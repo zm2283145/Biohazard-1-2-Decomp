@@ -54,6 +54,7 @@ DEFINES = {("f1", "US"): ["-DVERSION_F1_US"], ("f1", "PAL"): ["-DVERSION_F1_PAL"
            ("f2", "PAL"): ["-DNETFRONT_REGIONAL", "-DMENU_BUTTONS_WEST", "-DVERSION_F2_PAL"]}
 JUNK = 0x7F000000          # where the linker puts the sections this list does not place
 RESIDENT = ("main", "submain", "single")
+BUILT = {}                 # {(version, name): (address, linked code, the disc's bytes there)} of the last verify()
 
 
 def digest(data):
@@ -249,6 +250,7 @@ def verify(version):
                 good[section] = f"differs from the disc at {address + differ & ~3:#x}"
             else:
                 good[section] = ""
+            BUILT[version, row["name"]] = (address, code, image[address - base:address - base + len(code)])
         for row, section in wanted:
             why = good[section]
             if section.startswith(".text."):
@@ -325,7 +327,20 @@ def apply(rows, regional, module):
     return rows
 
 
-def main(versions):
+def show_difference(version, name, limit=24):
+    """Print the instructions of a listed function that differ from the disc's: address, the disc's, the build's."""
+    import rabbitizer
+    address, code, disc = BUILT[version, name]
+    shown = 0
+    for i in range(0, len(code), 4):
+        if code[i:i + 4] != disc[i:i + 4] and shown < limit:
+            shown += 1
+            words = [struct.unpack("<I", part.ljust(4, b"\0"))[0] for part in (disc[i:i + 4], code[i:i + 4])]
+            there, here = (rabbitizer.Instruction(w, vram=address + i).disassemble() for w in words)
+            print(f"      {address + i:x}: {' '.join(there.split()):42s} | {' '.join(here.split())}")
+
+
+def main(versions, differences=False):
     for version in versions:
         directory = OUT / version
         directory.mkdir(parents=True, exist_ok=True)
@@ -336,6 +351,8 @@ def main(versions):
         (directory / "regional.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
         for name, why in failed:
             print(f"  {version}: {name}: {why}")
+            if differences and (version, name) in BUILT:
+                show_difference(version, name)
         print(f"{version}: {len(doc['functions'])} regional-only functions verified, {len(failed)} listed entries "
               f"not verified, {sum(t['size'] for t in doc['tables']):,} data bytes")
 
@@ -343,7 +360,9 @@ def main(versions):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("versions", nargs="*", metavar="VERSION", help="retail IDs (default all US and PAL builds)")
-    chosen = parser.parse_args().versions or REGIONS
+    parser.add_argument("--diff", action="store_true", help="show how each unverified function differs from the disc")
+    args = parser.parse_args()
+    chosen = args.versions or REGIONS
     if any(v not in REGIONS for v in chosen):
         parser.error("expected one of " + ", ".join(REGIONS))
-    main(chosen)
+    main(chosen, args.diff)

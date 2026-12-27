@@ -1,0 +1,472 @@
+/* US FILE 1 ONLY | online > the US lobby client */
+/* NETWK.BIN of the US release (SLUS_207.65): the part of the lobby client that the Japanese game does not have. The US
+ * servers were not Capcom's own, so this client keeps the Japanese client's interface (the cnLBS_ functions, the
+ * request slots and the background jobs of CnetSys_w) and does the work through another library in the main
+ * executable. That library hands over whole lists (the lobbies of a plaza, the rooms of a lobby) and reports through
+ * callbacks that get two addresses: a result record and the data.
+ *
+ * The functions here are verified by tools/region_only.py against the addresses in config/regional/. CnetSys_w's
+ * US-only fields are read through US() with their offsets on the US disc:
+ *   0x12A0  the result byte of the answer being handled
+ *   0x3BD0  the place being entered, by level (plaza, lobby, room): 3 bytes
+ *   0x3BDA  the place the player is in, by level: 3 bytes
+ *   0x35500 the library's connection
+ *   0x35540 flags of the room being entered
+ *   0x355A4 the worlds the library knows: 101 records of 0x24 bytes, the id at 0x24 of a record
+ *   0x363DC the games (rooms) of the lobby: 30 records of 0x24 bytes, the id at 0x20 */
+#include "common.h"
+#include "capcom/lbnet_proto.h"
+#include "netwk_browser.h"
+#include "netwk_front.h"
+#include "netwk_ver.h"
+
+#define US(T, off) (*(T *)((u8 *)&CnetSys_w + (off)))
+
+/* A world (a plaza or a lobby) or a game (a room) as the library lists it. */
+typedef struct UsPlace {
+    char name[0x10];
+    s32 players;        /* 0x10 */
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 id;             /* 0x20 */
+} UsPlace;
+/* What the library's callbacks get: how the request went, and a list. */
+typedef struct UsResult {
+    u8 status;          /* 0 done, 0x27 failed */
+    u8 more;            /* 1 while more of the list is to come */
+    u16 left;           /* how much more */
+} UsResult;
+typedef struct UsPlaceList {
+    u8 unk0[8];
+    s32 count;          /* 0x08 */
+    UsPlace places[1];  /* 0x0C */
+} UsPlaceList;
+/* CnetSys_w's US-only part, as far as this file needs it by name. */
+typedef struct UsCnetSys {
+    u8 unk0[0x35584];
+    UsPlace plazaWorld;         /* 0x35584 the world that holds the lobbies */
+    UsPlace lobbyWorlds[101];   /* 0x355A8 by lobby number less 1 */
+    UsPlace games[30];          /* 0x363DC */
+} UsCnetSys;
+#define UsSys (*(UsCnetSys *)&CnetSys_w)
+#define US_WORLDS UsSys.lobbyWorlds
+#define US_GAMES UsSys.games
+/* The id of world n, counted from 1 (the id is the last word of a record). */
+typedef struct UsWorldId {
+    s32 id;
+    u8 next[0x20];
+} UsWorldId;
+#define US_WORLD_IDS ((UsWorldId *)((u8 *)&CnetSys_w + 0x355A4))
+
+extern u32 gUsGameCount;                        /* 0x643D48 */
+int UsNet_RequestGameList(int connection, int world, void *done);   /* the main executable, 0x1E2FA8 */
+void UsLobby_OnGameList();                      /* 0x588DF0 */
+
+/* Notes which place is being entered at one level. */
+void UsLobby_SetEntering(u8 level, u8 place) {
+    switch (level) {
+    case 0:
+        US(u8, 0x3BD0) = place;
+        break;
+    case 1:
+        US(u8, 0x3BD1) = place;
+        break;
+    case 2:
+        US(u8, 0x3BD2) = place;
+        break;
+    }
+}
+
+/* The player has left the place at one level. Leaving a room also clears the room's flags. */
+void UsLobby_ClearPlace(u8 level) {
+    switch (level) {
+    case 0:
+        US(u8, 0x3BDA) = 0;
+        break;
+    case 1:
+        US(u8, 0x3BDB) = 0;
+        break;
+    case 2:
+        US(u8, 0x3BDC) = 0;
+        US(u8, 0x35541) = 0;
+        break;
+    }
+}
+
+
+/* Tells a request's callback how the answer went: 0, or -1 when the result byte is set. */
+void UsLobby_ReportResult(int cb) {
+    CNET_RES res;
+
+    if (cb != 0) {
+        if (US(s8, 0x12A0) == 0) {
+            res.val = 0;
+        } else {
+            res.val = -1;
+        }
+        ((void (*)(CNET_RES *, CNET_RES *))cb)(&res, &res);
+    }
+}
+
+
+/* The index of the room with this id in the library's list of games, or -1. */
+int UsLobby_FindGame(int id) {
+    int i;
+
+    for (i = 0; i < 30; i++) {
+        if (US_GAMES[i].id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+/* The index of the lobby with this id in the library's list of worlds, or -1. */
+int UsLobby_FindWorld(int id) {
+    int i;
+
+    for (i = 0; i < 100; i++) {
+        if (US_WORLDS[i].id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+/* What the library is asked to list: a tag, a comparison and a value. */
+typedef struct UsListFilter {
+    struct {
+        s32 tag;
+        s32 kind;
+        s32 value;
+    } term[5];
+} UsListFilter;
+
+extern s32 gUsWorldNames[];                     /* 0x60C700: what a world's name must hold, by list */
+int UsNet_RequestWorldList(int connection, UsListFilter *filter, int count, void *done);    /* main, 0x1E5E6C */
+void UsLobby_OnPlazaList();                     /* 0x588750 */
+
+/* Burst job 2: asks the library for the game's worlds, which are the plazas, and reports the result.
+   The Japanese counterpart is __cnet_bgProg_ReadPlazaAllocation in cnlbs.c. */
+void __cnet_bgProg_ReadPlazaAllocation(void) {
+    CNET_BURST *b = &CnetSys_w.burst[2];
+    UsListFilter filter;
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0: {
+            int i;
+            b->x21++;
+            b->a08 = 1;
+            b->a0C = 1;
+            b->res = 0;
+            US(u16, 0x3BCA) = 0;
+            memset(CnetSys_w.plaza, 0, 0x68);
+            for (i = 1; i >= 0; i--) {
+                CnetSys_w.plaza[i].status = 3;
+            }
+            memset(UsSys.lobbyWorlds, 0, 0xE34);
+            memset(&filter, 0, 0x3C);
+            filter.term[0].tag = 0x4E414D45;
+            filter.term[0].kind = 0x41;
+            filter.term[0].value = gUsWorldNames[4];
+            UsNet_RequestWorldList(US(s32, 0x35500), &filter, 5, UsLobby_OnPlazaList);
+            break;
+        }
+        case 1:
+            if (b->res == 1) {
+                b->x21++;
+                b->res = 0;
+            } else if (b->res == 2) {
+                b->x21 = 6;
+            }
+            break;
+        case 2:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 3:
+        case 4:
+            break;
+        case 5:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 6:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+extern u32 gUsLobbyCount;                       /* 0x643D50 */
+
+/* The library's answer to burst job 2: the first world listed is the one that holds the lobbies. It is kept, and shown
+   as plaza 2. */
+void UsLobby_OnPlazaList(UsResult *result, UsPlaceList *list) {
+    UsPlace *place;
+
+    if (result->status == 0) {
+        CnetSys_w.burst[2].res = 1;
+        place = list->places;
+        if (list->count != 0) {
+            strcpy(UsSys.plazaWorld.name, place->name);
+            UsSys.plazaWorld.id = place->id;
+            UsSys.plazaWorld.players = place->players;
+            UsSys.plazaWorld.unk18 = place->unk18;
+            UsSys.plazaWorld.unk14 = place->unk14;
+            UsSys.plazaWorld.unk1C = place->unk1C;
+            CnetSys_w.plaza[1].id = 2;
+            CnetSys_w.plaza[1].status = 3;
+            CnetSys_w.plaza[1].ja = place->players;
+        }
+        US(u16, 0x3BCA) = 2;
+    } else if (result->status == 0x27) {
+        CnetSys_w.burst[2].res = 2;
+    }
+}
+
+/* The library's answer to burst job 3, a part of the list of lobbies. A lobby's number is the last two digits of its
+   world's name. */
+void UsLobby_OnLobbyList(UsResult *result, UsPlaceList *list) {
+    char name[0x14];
+    UsPlace *place;
+    int count;
+    int i;
+    int n;
+    int j;
+    int k;
+    int len;
+
+    if (result->status == 0) {
+        count = list->count;
+        place = list->places;
+        for (i = 0; i < count; i++) {
+            if (gUsLobbyCount < 99) {
+                memset(name, 0, 0x14);
+                strcpy(name, place->name);
+                len = strlen(name);
+                n = (name[len - 2] - '0') * 10;
+                n += name[len - 1] - '0';
+                k = n - 1;
+                if (0 <= k && k < 100) {
+                    strcpy(UsSys.lobbyWorlds[k].name, place->name);
+                    j = n - 1;
+                    UsSys.lobbyWorlds[k].id = place->id;
+                    UsSys.lobbyWorlds[k].players = place->players;
+                    UsSys.lobbyWorlds[k].unk18 = place->unk18;
+                    UsSys.lobbyWorlds[k].unk14 = place->unk14;
+                    UsSys.lobbyWorlds[k].unk1C = place->unk1C;
+                    CnetSys_w.lobby[j].id = n;
+                    CnetSys_w.lobby[j].status = 3;
+                    CnetSys_w.lobby[j].ja = place->players;
+                }
+                gUsLobbyCount++;
+            }
+            place++;
+        }
+        if (result->more != 1 || result->left == 0) {
+            CnetSys_w.burst[3].res = 1;
+            US(u16, 0x3BCC) = gUsLobbyCount;
+        }
+    } else if (result->status == 0x27) {
+        CnetSys_w.burst[3].res = 2;
+    }
+}
+
+/* Burst job 3: asks the library for the lobbies, which are the worlds with one of two names, and reports the result.
+   The Japanese counterpart is __cnet_bgProg_ReadLobbyAllocation in cnlbs.c. */
+void __cnet_bgProg_ReadLobbyAllocation(void) {
+    CNET_BURST *b = &CnetSys_w.burst[3];
+    UsListFilter filter;
+    CNET_RES res;
+    int count;
+    u8 plaza;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->a08 = 1;
+            b->a0C = 1;
+            b->res = 0;
+            US(u16, 0x12E6) = 0;
+            US(u16, 0x3BCC) = 0;
+            memset(CnetSys_w.lobby, 0, 0x1484);
+            memset(UsSys.lobbyWorlds, 0, 0xE34);
+            memset(&filter, 0, 0x3C);
+            plaza = US(u8, 0x3BDA);
+            if (plaza == 1) {
+                filter.term[0].tag = 0x4E414D45;
+                filter.term[0].kind = 0x44;
+                filter.term[0].value = gUsWorldNames[0];
+                filter.term[1].tag = 0x4E414D45;
+                filter.term[1].kind = 0x46;
+                filter.term[1].value = gUsWorldNames[1];
+                count = 5;
+            } else if (plaza == 2) {
+                filter.term[0].tag = 0x4E414D45;
+                filter.term[0].kind = 0x44;
+                filter.term[0].value = gUsWorldNames[2];
+                filter.term[1].tag = 0x4E414D45;
+                filter.term[1].kind = 0x46;
+                filter.term[1].value = gUsWorldNames[3];
+                count = 99;
+            }
+            gUsLobbyCount = 0;
+            UsNet_RequestWorldList(US(s32, 0x35500), &filter, count, UsLobby_OnLobbyList);
+            break;
+        case 1:
+            if (b->res == 1) {
+                b->res = 0;
+                b->x21 = 5;
+            } else if (b->res == 2) {
+                b->x21 = 6;
+            }
+            break;
+        case 2:
+        case 3:
+        case 4:
+            break;
+        case 5:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 6:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+/* The library's answer to burst job 4, a part of the list of games in the lobby. Each becomes a room, in the order
+   listed; a game with bit 30 of its flags set is left out. */
+void UsLobby_OnGameList(UsResult *result, UsPlaceList *list) {
+    UsPlace *place;
+    int count;
+    int i;
+    int g;
+
+    if (result->status == 0) {
+        count = list->count;
+        place = list->places;
+        for (i = 0; i < count; i++) {
+            if (!(place->unk18 & 0x40000000)) {
+                if (gUsGameCount < 30) {
+                    strcpy(UsSys.games[gUsGameCount].name, place->name);
+                    g = gUsGameCount;
+                    UsSys.games[g].id = place->id;
+                    UsSys.games[g].players = place->players;
+                    UsSys.games[g].unk1C = place->unk1C;
+                    UsSys.games[g].unk18 = place->unk18;
+                    UsSys.games[g].unk14 = place->unk14;
+                    if (place->players == place->unk1C) {
+                        CnetSys_w.room[g].status = 4;
+                    } else {
+                        CnetSys_w.room[g].status = 3;
+                    }
+                    CnetSys_w.room[gUsGameCount].id = gUsGameCount + 1;
+                    CnetSys_w.room[gUsGameCount].ri[0] = place->unk1C;
+                    CnetSys_w.room[gUsGameCount].ja = place->players;
+                    CnetSys_w.room[gUsGameCount].prop = (u32)place->unk18 >> 1;
+                    if (CnetSys_w.room[gUsGameCount].prop & 0x8000) {
+                        CnetSys_w.room[g].pwinfo = 1;
+                    } else {
+                        CnetSys_w.room[g].pwinfo = 0;
+                    }
+                    strcpy(CnetSys_w.room[g].name, place->name);
+                    gUsGameCount++;
+                }
+            }
+            place++;
+        }
+        US(u16, 0x3BCE) = 30;
+        if (result->more != 1 || result->left == 0) {
+            CnetSys_w.burst[4].res = 1;
+        }
+    } else if (result->status == 0x27) {
+        CnetSys_w.burst[4].res = 2;
+    }
+}
+
+/* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
+   Japanese job asks the server about each room in turn.
+   The Japanese counterpart is __cnet_bgProg_ReadRoomAllocation in
+   src/online/lobby/talking_to_the_server/cnlbs.c. */
+void __cnet_bgProg_ReadRoomAllocation(void) {
+    CNET_BURST *b = &CnetSys_w.burst[4];
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0: {
+            int i;
+            int j;
+            int m;
+            b->x21++;
+            b->a08 = 1;
+            b->a0C = 1;
+            b->res = 0;
+            m = b->val;
+            b->cnt = 0;
+            for (i = 0; i < 32; i++) {
+                if (m & 1) {
+                    b->cnt++;
+                }
+                m >>= 1;
+            }
+            US(u8, 0x35540) = 0;
+            US(s32, 0x35548) = 0;
+            US(u8, 0x35542) = 0;
+            US(u16, 0x12E6) = 0;
+            US(u16, 0x3BCE) = 0;
+            memset(UsSys.games, 0, 0x438);
+            memset(CnetSys_w.room, 0, 0x618);
+            for (j = 0; j < 30; j++) {
+                CnetSys_w.room[j].id = j + 1;
+                CnetSys_w.room[j].status = 1;
+            }
+            gUsGameCount = 0;
+            UsNet_RequestGameList(US(s32, 0x35500), US_WORLD_IDS[US(u8, 0x3BDB)].id, UsLobby_OnGameList);
+            break;
+        }
+        case 1:
+            if (b->res == 1) {
+                b->x21 = 5;
+            } else if (b->res == 2) {
+                b->x21 = 6;
+            }
+            break;
+        case 2:
+        case 3:
+        case 4:
+            break;
+        case 5:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 6:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}

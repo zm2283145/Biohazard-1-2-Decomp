@@ -537,6 +537,7 @@ def placements(functions, base, text, data=b""):
         return address in starts and (k == len(calls) or calls[k] >= address + len(f.code))
 
     names = {f.name for f, _ in candidates}
+    private = {s for f in functions for s in f.local}
     settled = {f.name: choices[0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
     # Twins (same code, another callee) can fit at one address together. One that calls a settled function
     # somewhere else, or calls an address another function settled at, is not placed, so the right twin keeps
@@ -552,6 +553,17 @@ def placements(functions, base, text, data=b""):
         del settled[name]
     for _ in range(4):
         unique = {name: choice[0] for name, choice in settled.items()}
+        # Twins can also differ only in the offset they load from one global (the getters of the plaza, lobby and
+        # room tables). A global that three or more settled functions put at one address, and none elsewhere,
+        # decides between them like a settled function does.
+        seen = defaultdict(list)
+        for name, (_, symbols) in settled.items():
+            for s, a in symbols.items():
+                if s not in names and s not in private and re.fullmatch(r"[A-Za-z_]\w*", s):
+                    seen[s].append(a)
+        for s, where in seen.items():
+            if len(where) >= 3 and len(set(where)) == 1:
+                unique.setdefault(s, where[0])
         called = defaultdict(set)
         for name, (_, symbols) in settled.items():
             for s, a in symbols.items():
