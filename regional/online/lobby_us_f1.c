@@ -403,7 +403,11 @@ typedef struct UsCnetPlayer {
 } UsCnetPlayer;
 
 typedef struct UsCnet {
-    u8 unk0[0x31F2];
+    u8 unk0[0x1636];
+    char roomName[0x10];        /* 0x1636 the room being made: its name, */
+    char roomPassword[9];       /* 0x1646 its password, */
+    u8 roomChoices[0x20];       /* 0x164F and the value chosen for each rule */
+    u8 unk166F[0x31F2 - 0x166F];
     UsCnetMember members[4];
     UsCnetMember annexMembers[4];
     u8 unk3AB2[0x50CC - 0x3AB2];
@@ -470,6 +474,9 @@ extern u8 gUsInGame;                            /* 0x679350 */
 void UsGame_ReadSettings(int own, int flags);   /* 0x58A600 */
 int UsGame_SettingsBusy(void);                  /* 0x58A830 */
 char *UsGame_SettingsName(void);                /* 0x58A840 */
+int UsGame_Settings15(void);
+char *UsGame_Settings25(void);
+s16 UsGame_Settings12(void);
 
 /* Burst job 5: reads a room's settings. In a game they come from the game the player is in, and the room takes that
    game's name; otherwise from the room's own flags. Another function moves the job on to step 1 or step 16.
@@ -1804,6 +1811,92 @@ void UsLobby_Job7(void) {
             b->state = 0;
             b->x21 = 0;
             b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+extern u16 gUsPlayerLimits[];                   /* 0x60C730 */
+extern s32 gUsTimeLimits[];                     /* 0x60C740, in frames */
+int Snap_CreateGame(int connection, char *name, char *password, u16 players, int unk, int value, void (*cb)());
+                                                /* 0x1E1A28 */
+
+/* Burst job 6: makes the game for the room being set up, and reports the result. In the first plaza the game takes
+   four players and the settings of the game the player came from. In the second, the chosen values of the rules
+   give the number of players (rule 0), the time (rule 1) and the flags, two bits a rule, and a password sets bit 7.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbse.c. */
+void __cnet_bgProg_RoomSetRule(void) {
+    CNET_BURST *b = &CnetSys_w.burst[6];
+    CNET_RES res;
+    int flags;
+    u16 players;
+    char *password;
+    int i;
+    u8 plaza;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->res = 0;
+            flags = 0;
+            plaza = US(u8, 0x3BDA);
+            if (plaza == 1) {
+                gUsRoomFlags = 0;
+                players = 4;
+                gUsGameTime = UsGame_Settings12() * 30;
+                memset(gUsCnet.roomName, 0, 0x10);
+                memset(gUsCnet.roomPassword, 0, 9);
+            } else if (plaza == 2) {
+                for (i = 0; i < (int)US(u8, 0x571A); i++) {      /* the number of rules, CnetSys_w.ruletbl */
+                    switch (i) {
+                    case 0:
+                        players = gUsPlayerLimits[gUsCnet.roomChoices[i]];
+                        flags = gUsCnet.roomChoices[i] & 3;
+                        break;
+                    case 1:
+                        flags |= (gUsCnet.roomChoices[i] & 3) << 2;
+                        gUsGameTime = gUsTimeLimits[gUsCnet.roomChoices[i]];
+                        break;
+                    case 2:
+                        flags |= (gUsCnet.roomChoices[i] & 3) << 4;
+                        break;
+                    case 3:
+                        flags |= (gUsCnet.roomChoices[i] & 1) << 6;
+                        break;
+                    }
+                }
+                if (UsGame_Settings15() == 0) {
+                    password = UsGame_Settings25();
+                    memset(gUsCnet.roomPassword, 0, 9);
+                    memcpy(gUsCnet.roomPassword, password, 8);
+                }
+                if (gUsCnet.roomPassword[0] != 0) {
+                    flags |= 0x80;
+                }
+                flags <<= 8;
+                flags |= gUsRoomFlags;
+                gUsRoomFlags = flags;
+            }
+            Snap_CreateGame(US(s32, 0x35500), gUsCnet.roomName, gUsCnet.roomPassword, players, 1, flags << 1,
+                            UsLobby_OnGameCreated);
+            break;
+        case 1:
+            if (b->res == 1) {
+                gUsGameState = 1;
+                res.val = 0;
+                b->state = 0;
+                b->x21 = 0;
+                b->cb(&res, &res);
+                CnetSys_w.rcat = 0x10;
+                CnetSys_w.last_id = US(u8, 0x3BDC);
+                _cnet_Return_CallBack(0x18);
+            } else if (b->res == 2) {
+                res.val = -1;
+                b->state = 0;
+                b->x21 = 0;
+                b->cb(&res, &res);
+            }
             break;
         }
     }

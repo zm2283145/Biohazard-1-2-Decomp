@@ -65,6 +65,7 @@ netwk,0x589040,__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us_f1.c
 netwk,0x589230,UsLobby_GetLastNumber,regional/online/lobby_us_f1.c
 netwk,0x589250,__cnet_bgProg_ReadRoomRule,regional/online/lobby_us_f1.c
 netwk,0x5893A0,UsLobby_OnGameCreated,regional/online/lobby_us_f1.c
+netwk,0x589450,__cnet_bgProg_RoomSetRule,regional/online/lobby_us_f1.c
 netwk,0x589730,UsLobby_OnLeft,regional/online/lobby_us_f1.c
 netwk,0x589780,UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
 netwk,0x589CA0,UsAnnex_RequestEntry,regional/online/lobby_us_f1.c
@@ -98,7 +99,6 @@ netwk,0x622360,.rodata.UsLobby_Job7,regional/online/lobby_us_f1.c
 netwk,0x585150,__cnet_SendSet_MiniDataRegist,
 netwk,0x585240,_cnet_Return_CallBack,
 netwk,0x588520,__cnet_SendReq_RoomMember,
-netwk,0x589450,__cnet_bgProg_RoomSetRule,
 netwk,0x589DD0,__cnet_SendReq_AnnexEntry,
 netwk,0x58A3B0,__cnet_SendReq_AnnexMember,
 netwk,0x58A600,UsGame_ReadSettings,
@@ -109,6 +109,8 @@ netwk,0x59AC60,UsFront_AskMatchEntry,
 netwk,0x60C700,gUsWorldNames,
 netwk,0x60C718,gUsDummyPassword,
 netwk,0x60C720,gUsMessages,
+netwk,0x60C730,gUsPlayerLimits,
+netwk,0x60C740,gUsTimeLimits,
 netwk,0x622080,gUsLostPlaceMessage,
 netwk,0x643D48,gUsGameCount,
 netwk,0x643D50,gUsLobbyCount,
@@ -129,6 +131,7 @@ netwk,0x67936C,gUsMatchDone,
 netwk,0x67B820,gUsOutMessage,
 netwk,0x67B912,gUsPlaceFlag,
 netwk,0x8A6510,gUsAnnexGame,
+main,0x1E1A28,Snap_CreateGame,
 main,0x1E1F1C,Snap_EnterWorld,
 main,0x1E231C,Snap_EnterGame,
 main,0x1E259C,Snap_LeaveWorld,
