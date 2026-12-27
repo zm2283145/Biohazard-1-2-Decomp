@@ -422,6 +422,11 @@ typedef struct UsCnetPlayer {
     char data[0xF0];
 } UsCnetPlayer;
 
+typedef struct UsCnetGameMember {
+    char id[0x10];
+    u8 unk10[0x104];
+} UsCnetGameMember;
+
 typedef struct UsCnet {
     u8 unk0[0x1636];
     char roomName[0x10];        /* 0x1636 the room being made: its name, */
@@ -432,18 +437,27 @@ typedef struct UsCnet {
     u8 unk2D96[0x31F2 - 0x2D96];
     UsCnetMember members[4];
     UsCnetMember annexMembers[4];
-    u8 unk3AB2[0x50CC - 0x3AB2];
+    u8 unk3AB2[0x3BDC - 0x3AB2];
+    u8 roomNumber;              /* 0x3BDC the room the player is in */
+    u8 unk3BDD[0x50CC - 0x3BDD];
     CNET_PIECE room[30];
     u8 unk56E4[0x2ECF0 - 0x56E4];
     UsCnetReportPlayer report[4];
     u8 unk2F230[0x2F608 - 0x2F230];
     u8 record[0x154];           /* 0x2F608 the player's record: the number of entries, then the entries */
-    u8 unk2F75C[0x31D6C - 0x2F75C];
+    char inviteFrom[0x10];      /* 0x2F75C the invitation shown: who sent it, */
+    char inviteText[0x300];     /* 0x2F76C and its text */
+    u8 unk2FA6C[0x31D6C - 0x2FA6C];
     u8 recordCount;             /* 0x31D6C the entries asked for: how many, */
     u8 recordNumbers[0x30];     /* 0x31D6D and their numbers */
     u8 unk31D9D[0x363DC - 0x31D9D];
     UsPlace games[30];
-    u8 unk36814[0x37540 - 0x36814];
+    u8 loadKind;                /* 0x36814 what the host is loading, */
+    u8 loadStep;                /* 0x36815 and how far it is */
+    u8 loaded[4];               /* 0x36816 how far each player of the game has loaded: 1, then 2 */
+    u8 unk3681A[0x36C6E - 0x3681A];
+    UsCnetGameMember gameMembers[4];
+    u8 unk370BE[0x37540 - 0x370BE];
     UsCnetPlayer players[4];
 } UsCnet;
 
@@ -3075,6 +3089,176 @@ s32 cnLBS_RecvData(s32 sock) {
     }
     __cnetSub_Run_BgProcess();
     return 1;
+}
+
+/* Who a notice is from. */
+typedef struct UsSender {
+    s32 unk0;
+    s32 unk4;
+    s32 handle;
+} UsSender;
+
+/* A player's names, as the host of a game sends them. */
+typedef struct UsNoticeNames {
+    u8 player;
+    u8 unk1;
+    char id[0x10];
+    char name[0x10];
+} UsNoticeNames;
+
+/* A part of a player's data, as the host of a game sends it. */
+typedef struct UsNoticeData {
+    u8 player;
+    u8 size;
+    u16 offset;
+    u8 bytes[1];
+} UsNoticeData;
+
+extern s8 D_006D8DB0;
+extern char gUsKickedMessage[];                 /* 0x6219D0 */
+extern char gUsHostLeftMessage[];               /* 0x621A10 */
+void UsFront_59A720(int handle, char *name);
+void UsFront_599B90(void);
+void UsFront_59ACC0(int handle);
+void UsFront_59A880(int handle);
+void UsFront_59A8E0(int handle);
+void UsFront_59ABE0(int handle, s32 *time);
+void UsFront_59ADF0(int handle);
+
+/* The library's notice of a message from another player of the game or the lobby; the byte at message + 8 says
+   which. */
+void UsLobby_OnGameNotice(UsSender *from, u8 *message) {
+    s32 code;
+    s32 time;
+    u8 *p;
+    int n;
+    u8 room;
+    int i;
+    UsNoticeNames *names;
+    UsNoticeData *data;
+
+    code = message[4];
+    p = message + 8;
+    switch (p[0]) {
+    case 1:     /* an invitation */
+        memset(gUsCnet.inviteFrom, 0, 0x310);
+        UsFront_59A720(from->handle, gUsCnet.inviteFrom);
+        memcpy(gUsCnet.inviteText, p + 4, 0x300);
+        gUsGameHandle = from->handle;
+        CnetSys_w.rcat = 0x10;
+        CnetSys_w.rres = 0;
+        _cnetEvent_JumpCallBack(12, 0);
+        break;
+    case 2:     /* a player wants to join the match */
+        room = US(u8, 0x3BDC);
+        n = CnetSys_w.room[room - 1].ma + 1;
+        if (n > 4) {
+            n = 4;
+        }
+        CnetSys_w.last_id = room;
+        CnetSys_w.room[gUsCnet.roomNumber - 1].ma = n;
+        if (UsFront_599BA0() == 0 && n >= 4) {
+            UsFront_599B90();
+        }
+        UsFront_59ACC0(from->handle);
+        CnetSys_w.rres = 0;
+        CnetSys_w.rcat = 0x10;
+        _cnet_Return_CallBack(0x21);
+        break;
+    case 3:     /* the host starts the game */
+        if (gUsGameState == 1) {
+            gUsRoomEntered = 0;
+            gUsGameReady = 0;
+            memset(&US(u8, 0x2EBDC), 0, 0x654);
+            if (gUsSkipWorldLeave == 0) {
+                if (D_006D8DB0 == 11 || D_006D8DB0 == 13) {
+                    UsFront_59A880(from->handle);
+                    _cnetEvent_JumpCallBack(1, 0);
+                } else {
+                    UsFront_59A8E0(from->handle);
+                }
+            } else {
+                if (D_006D8DB0 != 4) {
+                    UsFront_59A8E0(from->handle);
+                } else {
+                    UsFront_59A880(from->handle);
+                    _cnetEvent_JumpCallBack(1, 0);
+                }
+            }
+        }
+        break;
+    case 4:     /* a player has loaded the first part */
+        for (i = 0; i < 4; i++) {
+            UsFront_59A7A0((int)gUsCnet.gameMembers[i].id, &code);
+            if (code == from->handle) {
+                gUsCnet.loaded[i] = 1;
+            }
+        }
+        break;
+    case 16:    /* a player has loaded the second part */
+        for (i = 0; i < 4; i++) {
+            UsFront_59A7A0((int)gUsCnet.gameMembers[i].id, &code);
+            if (code == from->handle) {
+                gUsCnet.loaded[i] = 2;
+            }
+        }
+        break;
+    case 5:     /* what the host is loading */
+        if (gUsGameState != 0) {
+            gUsCnet.loadKind = p[5];
+            gUsCnet.loadStep = p[4];
+        }
+        break;
+    case 6:     /* a player's names */
+        if (gUsGameState != 0) {
+            names = (UsNoticeNames *)(p + 4);
+            strncpy(gUsCnet.players[names->player].id, names->id, 0x10);
+            strncpy(gUsCnet.players[names->player].name, names->name, 0x10);
+        }
+        break;
+    case 7:     /* a part of a player's data */
+        if (gUsGameState != 0) {
+            data = (UsNoticeData *)(p + 4);
+            memcpy(&gUsCnet.players[data->player].data[data->offset], data->bytes, data->size);
+        }
+        break;
+    case 8:
+        gUsGameReady = 1;
+        break;
+    case 10:    /* a player asks for the time left */
+        time = gUsGameTime;
+        UsFront_59ABE0(from->handle, &time);
+        break;
+    case 11:    /* the time left */
+        US(u16, 0x2EBCC) = *(u32 *)(p + 4) / 30;
+        CnetSys_w.rres = 0;
+        UsLobby_ReportResult((int)gUsTimeDone);
+        break;
+    case 12:    /* the answer to joining the match */
+        CnetSys_w.rres = 0;
+        UsLobby_ReportResult((int)gUsMatchDone);
+        break;
+    case 9:     /* the host has put the player out */
+        if (gUsGameState == 1) {
+            memset(gUsErrorMessage, 0, 0x300);
+            strcpy(gUsErrorMessage, gUsKickedMessage);
+            _cnetEvent_JumpCallBack(7, 0);
+        }
+        break;
+    case 13:    /* the host has left */
+        if (gUsGameState != 0) {
+            memset(gUsErrorMessage, 0, 0x300);
+            strcpy(gUsErrorMessage, gUsHostLeftMessage);
+            _cnetEvent_JumpCallBack(11, 0);
+        }
+        break;
+    case 14:
+        UsFront_59ADF0(from->handle);
+        break;
+    case 15:
+        gUsRoomEntered = 3;
+        break;
+    }
 }
 
 /* Sets the handlers and makes the library's request that ends the login. */

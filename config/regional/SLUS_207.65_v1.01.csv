@@ -3,6 +3,7 @@ netwk,0x582F20,UsLobby_Init,regional/online/lobby_us_f1.c
 netwk,0x582FB0,UsLobby_OnPlayerCame,regional/online/lobby_us_f1.c
 netwk,0x5831A0,UsLobby_OnPlayerLeft,regional/online/lobby_us_f1.c
 netwk,0x583420,UsLobby_RefreshLobbyUsers,regional/online/lobby_us_f1.c
+netwk,0x583440,UsLobby_OnGameNotice,regional/online/lobby_us_f1.c
 netwk,0x5839E0,UsLobby_Unused5839E0,regional/online/lobby_us_f1.c
 netwk,0x5839F0,UsLobby_PickAnnexMembers,regional/online/lobby_us_f1.c
 netwk,0x583AB0,UsLobby_OnPlayerData,regional/online/lobby_us_f1.c
@@ -136,13 +137,13 @@ netwk,0x58B570,UsChat_SendAndShow,regional/online/lobby_us_f1.c
 netwk,0x58B650,UsChat_Send,regional/online/lobby_us_f1.c
 netwk,0x58B750,cnLBS_Send_ChatBinaryTU,regional/online/lobby_us_f1.c
 netwk,0x58B7F0,func_00560F80,regional/online/lobby_us_f1.c
+netwk,0x621A60,.rodata.UsLobby_OnGameNotice,regional/online/lobby_us_f1.c
 netwk,0x622020,.rodata.UsLobby_Job15,regional/online/lobby_us_f1.c
 netwk,0x622230,.rodata.__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
 netwk,0x622250,.rodata.__cnet_bgProg_ReadLobbyAllocation,regional/online/lobby_us_f1.c
 netwk,0x622270,.rodata.__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us_f1.c
 netwk,0x622290,.rodata.UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
 netwk,0x622360,.rodata.UsLobby_Job7,regional/online/lobby_us_f1.c
-netwk,0x583440,UsLobby_OnGameNotice,
 netwk,0x584F70,UsLobby_EndJob0,
 netwk,0x585150,__cnet_SendSet_MiniDataRegist,
 netwk,0x585240,_cnet_Return_CallBack,
@@ -150,6 +151,7 @@ netwk,0x588520,__cnet_SendReq_RoomMember,
 netwk,0x589DD0,__cnet_SendReq_AnnexEntry,
 netwk,0x58A3B0,__cnet_SendReq_AnnexMember,
 netwk,0x599B50,UsFront_599B50,
+netwk,0x599B90,UsFront_599B90,
 netwk,0x599BA0,UsFront_599BA0,
 netwk,0x599F20,UsFront_599F20,
 netwk,0x59A040,UsFront_59A040,
@@ -157,10 +159,16 @@ netwk,0x59A0D0,UsFront_59A0D0,
 netwk,0x59A1C0,UsFront_CountChanged,
 netwk,0x59A310,UsFront_59A310,
 netwk,0x59A640,UsFront_FindPlayer,
+netwk,0x59A720,UsFront_59A720,
 netwk,0x59A7A0,UsFront_59A7A0,
+netwk,0x59A880,UsFront_59A880,
+netwk,0x59A8E0,UsFront_59A8E0,
 netwk,0x59AB80,UsFront_AskTimeLeft,
+netwk,0x59ABE0,UsFront_59ABE0,
 netwk,0x59AC60,UsFront_AskMatchEntry,
+netwk,0x59ACC0,UsFront_59ACC0,
 netwk,0x59AD90,UsFront_59AD90,
+netwk,0x59ADF0,UsFront_59ADF0,
 netwk,0x59BA00,UsFront_59BA00,
 netwk,0x60C668,gUsLoginErrorTexts,
 netwk,0x60C678,gUsConnectErrorTexts,
@@ -173,6 +181,8 @@ netwk,0x60C740,gUsTimeLimits,
 netwk,0x60C750,gUsRuleCounts,
 netwk,0x60C760,gUsRuleNames,
 netwk,0x60C7B0,gUsRuleChoiceNames,
+netwk,0x6219D0,gUsKickedMessage,
+netwk,0x621A10,gUsHostLeftMessage,
 netwk,0x621E88,gUsZeroText,
 netwk,0x621E90,gUsLoginErrorCode,
 netwk,0x621EC0,gUsCableMessage,
@@ -208,6 +218,7 @@ netwk,0x67936C,gUsMatchDone,
 netwk,0x67B7A0,gUsFind,
 netwk,0x67B820,gUsOutMessage,
 netwk,0x67B912,gUsPlaceFlag,
+netwk,0x6D8DB0,D_006D8DB0,
 netwk,0x8A54D0,gUsTopInfo,
 netwk,0x8A64E0,gUsPassword,
 netwk,0x8A64F0,gUsServerName,
