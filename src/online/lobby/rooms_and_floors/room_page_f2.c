@@ -43,6 +43,13 @@ extern u8 D_0062E6D5[];
 void room_subpage_dispatcher(NetF2Work *w);
 void RoomSlots_TakePlayers(NetResult res);
 
+s16 f2_D_005E88B0[48] = {
+    175, 176, 177, 175, 176, 178, 179, 180, 178, 179, 181, 182,
+    183, 181, 182, 184, 185, 186, 184, 185, 187, 188, 189, 187,
+    188, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200,
+    201, 202, 203, 204, 205, 205, 205, 205, 205, 0, 0, 0,
+};
+
 /* Goes back to the plaza menu and closes the message box.
    File 2 only. */
 void PlazaMenu_Return(NetF2Work *work, s32 how) {

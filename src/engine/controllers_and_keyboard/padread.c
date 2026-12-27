@@ -28,6 +28,78 @@ extern PadMap gAnalogPadMap[16]; /* map for an analog pad */
 void read_pad_socket(s32 port);
 static s32 scale_stick_axis(u32 v);
 
+#ifdef VERSION_F2
+extern unsigned char D_001FE000[];
+void f2_func_00100000();
+#else
+extern unsigned char htci_err_obj[];
+void func_00100000();
+#endif
+
+PadMap gAnalogPadMap[16] = {
+    { 0x1000, 1 },
+    { 0x4000, 1 },
+    { 0x8000, 1 },
+    { 0x2000, 1 },
+    { 0x40, 2 },
+    { 0x20, 2 },
+    { 0x2, 3 },
+    { 0x1, 3 },
+    { 0x80, 2 },
+    { 0x10, 2 },
+    { 0x8, 3 },
+    { 0x4, 3 },
+    { 0x200, 0 },
+    { 0x400, 0 },
+    { 0x100, 0 },
+    { 0x800, 0 },
+};
+
+PadMap gDigitalPadMap[16] = {
+    { 0x400, 0 },
+    { 0x1000, 0 },
+    { 0x2000, 0 },
+    { 0x800, 0 },
+    { 0x10, 0 },
+    { 0x8, 0 },
+    { 0x8000, 0 },
+    { 0x4000, 0 },
+    { 0x20, 0 },
+    { 0x4, 0 },
+    { 0x2, 0 },
+    { 0x1, 0 },
+    { 0x0, 0 },
+    { 0x0, 0 },
+    { 0x100, 0 },
+    { 0x200, 0 },
+};
+
+u8 gDpadCancelTable[16] = {
+    0, 1, 2, 0, 4, 5, 6, 4, 8, 9, 10, 8,
+    0, 1, 2, 0,
+};
+
+u8 gStickDirectionBits[16] = {
+    8, 9, 9, 1, 1, 5, 5, 4, 4, 6, 6, 2, 2, 10, 10, 8,
+};
+
+#ifdef VERSION_F2
+unsigned int gPadButtonBits[28] = {
+    0x00000001U, 0x00000002U, 0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U,
+    0x00000100U, 0x00000200U, 0x00000400U, 0x00000800U, 0x00001000U, 0x00002000U, 0x00004000U, 0x00008000U,
+    0x00010000U, 0x00020000U, 0x00040000U, 0x00080000U, (unsigned int)f2_func_00100000,
+    (unsigned int)D_001FE000, 0x00400000U, 0x00800000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int gPadButtonBits[28] = {
+    0x00000001U, 0x00000002U, 0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U,
+    0x00000100U, 0x00000200U, 0x00000400U, 0x00000800U, 0x00001000U, 0x00002000U, 0x00004000U, 0x00008000U,
+    0x00010000U, 0x00020000U, 0x00040000U, 0x00080000U, (unsigned int)func_00100000,
+    (unsigned int)htci_err_obj, 0x00400000U, 0x00800000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U,
+};
+#endif
+
 /* Updates a pad's button state: previous, current, newly pressed, newly released and changed.
    Both games. */
 // src: MH1 0x0018EFD0

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BA45C8.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    bn_expand2: moves the number's words into a new array with room for words entries; returns 0 for a static number
@@ -65,7 +65,6 @@
 #include "http/bignum.h"
 #include "http/types_5.h"
 
-extern int D_007153A0;
 
 extern int R_DIAG_check_stack(u32 stackPosition, const char *file, int line, int hit);
 
@@ -75,7 +74,9 @@ extern void R_free(void *block);
 
 extern void *memcpy(void *dest, const void *src, u32 size);
 
-extern char D_0071B448[];
+int D_007153A0 __attribute__((aligned(8))) = 0;
+
+char D_0071B448[24] = "./bn/../bn/bn_lib.c";
 
 // src: PES6 src/overlays/https/func_00BA45C8.c func_00BA45C8
 BIGNUM *bn_expand2(BIGNUM *number, int words) {

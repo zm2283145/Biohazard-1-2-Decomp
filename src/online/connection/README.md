@@ -13,7 +13,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | Function | What it does |
 |---|---|
 | `Ave_SifBindRpc` | Creates the RPC semaphore if needed and binds to the network library's RPC server, retrying until it is there |
-| `Ave_SifCallRpc` | Calls the network library through RPC, waiting for the answer, or without waiting when non-blocking calls are on |
+| `Ave_SifCallRpc` | Calls the network library through RPC and waits for the answer |
 | `Ave_SifCallRpcNb` | Starts a non-blocking RPC call to the network library; returns AVE_ERR_RPC when the previous one is still running or the call fails |
 
 ### [ave_rpc_receive.c](ave_rpc_receive.c)
@@ -42,19 +42,17 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 |---|---|
 | `Ave_SifUnBindRpc` | Forgets the RPC binding by clearing Ave_wrap_sif |
 | `Ave_SifCallRpcEnd` | Returns 1 when no call to the wrapper is in progress, 0 while one is |
-| `Ave_TcpInitialize` | Brings the network interface up: sends ifFlag and ifKind in the first two argument words of the buffer (AVE_FN_TCP_INITIALIZE) |
+| `Ave_TcpInitialize` |  |
 | `Ave_TcpTerminate` | Takes the network interface down (AVE_FN_TCP_TERMINATE) |
 | `Ave_Ifconfig` | Gives the interface its address, netmask and broadcast address (AVE_FN_IFCONFIG) |
 | `Ave_Ifdown` | Removes the address of the interface (AVE_FN_IFDOWN) |
-| `Ave_SetOpt` | Sets option number option of TCP connection sock to the len bytes at src (AVE_FN_SET_OPT; at most 256 bytes fit) |
-| `Ave_TcpOpen` | Opens a TCP connection to address addr, port port (AVE_FN_TCP_OPEN) |
 | `Ave_TcpAbort` | Aborts TCP connection sock (AVE_FN_TCP_ABORT) |
 | `Ave_TcpDelete` | Frees the handle of TCP connection sock (AVE_FN_TCP_DELETE) |
 | `Ave_RouteAdd` | Adds a route to dest through gateway (AVE_FN_ROUTE_ADD; seen: dest 0, the default route) |
 | `Ave_RouteDel` | Removes the route Ave_RouteAdd made (AVE_FN_ROUTE_DEL) |
 | `Ave_PppInit` | Starts the PPP layer of the wrapper (AVE_FN_PPP_INIT) |
 | `Ave_PppDisp` | Stops the PPP layer of the wrapper (AVE_FN_PPP_DISP) |
-| `Ave_PppStart` | Dials with the connection settings: phyMode, isPppoe and lineMode go in the three argument words; the payload (AveConfigArgs) gets the two modem chat scripts, ... |
+| `Ave_PppStart` | Starts the dial-up connection |
 | `Ave_PppFinish` | Hangs up the PPP connection (AVE_FN_PPP_FINISH) |
 | `Ave_PppSetOption` | Sets PPP option number option to the len bytes at src (AVE_FN_PPP_SET_OPTION; at most 256 bytes fit; seen: option 1 with a 4-byte value) |
 | `Ave_NdgInit` | Starts the Ethernet layer of the wrapper (AVE_FN_NDG_INIT) |
@@ -70,24 +68,26 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `Ave_DnsGetTicket` | Starts looking up host name name (copied with at most 511 characters and always terminated; AVE_FN_DNS_GET_TICKET) |
 | `Ave_DnsReleaseTicket` | Frees DNS request id (AVE_FN_DNS_RELEASE_TICKET) |
 | `Ave_DnsLookUp` | Asks for the answer to DNS request id (AVE_FN_DNS_LOOK_UP); when the result is not negative stores the address found in \*addr |
-| `Ave_DgGetDeviceInfo` | Reads device record number selector from the AVE module (AVE_FN_DG_GET_DEVICE_INFO; the game always asks for record 0) and stores its first three words in ... |
+| `Ave_DgGetDeviceInfo` | Copies the records of the network devices to dst: the result is their count, and each record is 0x30C bytes |
 | `Ave_DgSelectDevice` | Tells the AVE module to use the device with this id, the one Ave_DgGetDeviceInfo read (AVE_FN_DG_SELECT_DEVICE) |
+| `Ave_SetOpt` | Sets option number option of TCP connection sock to the len bytes at src (AVE_FN_SET_OPT; at most 256 bytes fit) |
+| `Ave_TcpOpen` | Opens a TCP connection to address addr, port port (AVE_FN_TCP_OPEN) |
 
 ### [ave_wrap_results.c](ave_wrap_results.c)
 
 | Function | What it does |
 |---|---|
-| `Ave_GetOpt` | Reads option number option of TCP connection sock (AVE_FN_GET_OPT) |
-| `Ave_TcpStat` | Reads the state of TCP connection sock (AVE_FN_TCP_STAT) |
-| `Ave_PppStatus` | Reads the status of the PPP connection (AVE_FN_PPP_STATUS) and copies it to \*out (AveInfo: phase, speed, error, the DNS servers PPP was given) |
+| `Ave_PppStatus` |  |
 | `Ave_PppGetUsbDeviceId` | Reads the USB device id of the PPP (modem) device (AVE_FN_PPP_GET_USB_DEVICE_ID) into \*out |
 | `Ave_DhcpGetDns` | Reads what DHCP gave for name resolution (AVE_FN_DHCP_GET_DNS): copies the domain name string to domain and the two DNS server addresses to \*primaryDns and ... |
 | `Ave_DhcpGetGateway` | Reads the router (gateway) address DHCP gave into \*out (AVE_FN_DHCP_GET_GATEWAY) |
 | `Ave_DhcpGetIfInfo` | Reads the address and netmask DHCP gave, and a third word (seen: its caller drops it), into \*address, \*netmask and \*broadcast (AVE_FN_DHCP_GET_IF_INFO) |
 | `Ave_DnsInit` | Starts the resolver with domain name domain (an empty string when NULL) and the DNS servers primaryDns and secondaryDns (AVE_FN_DNS_INIT) |
 | `Ave_DgGetDeviceInfoNum` | Asks the AVE module how many device records it has for the network devices (AVE_FN_DG_GET_DEVICE_INFO_NUM) and, when the result is not negative, stores the ... |
-| `Ave_DgGetOption` | Reads interface option number option (AVE_FN_DG_GET_OPTION) |
+| `Ave_DgGetOption` | Here it sends nothing and copies nothing out: only the call's result comes back |
 | `Ave_DhcpRequestNb` | Starts a DHCP request without waiting for the answer (AVE_FN_DHCP_REQUEST_NB) |
+| `Ave_GetOpt` | Reads option number option of TCP connection sock (AVE_FN_GET_OPT) |
+| `Ave_TcpStat` | Reads the state of TCP connection sock (AVE_FN_TCP_STAT) |
 
 ### [byte_swap_buffer.c](byte_swap_buffer.c)
 
@@ -190,7 +190,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `CpInetTcpInitialize` | Brings the network interface up for the device in use: its type (NET_DEV_\*) and driver pick the pair passed to Ave_TcpInitialize |
+| `CpInetTcpInitialize` | The US and PAL builds' wrapper takes no interface pair, so the device type and driver are not read |
 | `CpInetPppInitialize` | Starts the PPP module and sets its initialised flag |
 | `CpInetTcpGetOption` | Reads a TCP socket's two options into buf; returns the first error |
 | `CpInetTcpSetOption` | Sets a TCP socket's options from buf; returns the first error |
@@ -349,7 +349,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `CpInetPppSetOption` | Sets AVE PPP option 1 (4 bytes) from \*src |
 | `CpInetPppGetUsbDeviceID` | Returns the USB device id of the modem from AVE (Ave_PppGetUsbDeviceId) when that call returns 1, else -1 |
 | `CpInetNdgSetConfig` | Sets the interface's address and netmask from the pair in addrMask (Ave_Ifconfig), with the broadcast address worked out from them |
-| `CpInetNdgGetStatus` | Reads AVE interface option 8 (4 bytes) into buf |
+| `CpInetNdgGetStatus` | In the US and PAL builds the wrapper's result is the value itself: \*buf gets it, and a negative one is an error |
 | `CpInetDhcpGetIfInfo` | Reads the address and netmask DHCP got into the pair in addrMask; the broadcast address AVE also gives is dropped |
 | `CpInetDhcpGetDns` | Reads the domain name DHCP gave into domain and the two DNS servers into dnsServers |
 | `CpInetDhcpReleaseNb` | Gives the address DHCP lent (the first of addrMask) back to the server (Ave_DhcpReleaseNb); the game passes 5 as dhcpParam |
@@ -365,13 +365,14 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `CpInetTcpNbCallEnd` | Returns nonzero when the AVE wrapper has no RPC call in flight (Ave_SifCallRpcEnd), taken as an s16 |
 | `CpInetInterfaceProblemEnable` | Turns CpInetInterfaceProblem's checks on (enable nonzero) or off |
 | `CpInetInterfaceProblem` | Checks the connection and returns its problem code (0 for none, else NET_IF_ERR_\*) |
+| `clear_missing_link_problem` | Forgets the problem when it was a missing link, and returns the problem that is left |
 | `CpInetTcpTerminate` | Takes the AVE interface down, clears its started flag, marks the interface down (NET_IF_DOWN) and forgets any connection problem |
 | `CpInetTcpSend` | Sends len bytes of data on sock |
 | `CpInetDnsInitialize` | Starts the resolver with the domain name and two DNS servers (Ave_DnsInit) and marks DNS started |
 | `CpInetDnsDispose` | Stops the resolver and clears its started flag |
 | `CpInetDnsLookUp` | Asks for lookup id's answer; on success the address is in \*addr |
 | `CpInetPppGetDns` | Reads the PPP link's details (Ave_PppStatus) into out[0-5]: the local address, a second address-sized word, the two DNS servers and two more words |
-| `CpInetPppGetATScript` | Gives the modem chat scripts for a device: the first and second scripts (the second is always empty) |
+| `CpInetPppGetATScript` | The US and PAL builds have no modem scripts: both are the same empty text |
 | `CpInetPppIfDown` | Clears the connected flag and marks the interface closed (NET_IF_CLOSED) |
 | `CpInetNdgStart` | Starts the Ethernet link in link mode phyMode and marks the interface connecting (NET_IF_CONNECTING) |
 | `CpInetNdgIfDown` | Clears the interface's address (Ave_Ifdown), clears the connected flag and marks the interface closed (NET_IF_CLOSED) |
@@ -380,7 +381,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `CpInetDhcpDispose` | Stops AVE's DHCP client and clears its started flag |
 | `CpInetDhcpTimer` | Returns AVE's DHCP state: negative on a failure, 3 once an address is bound (seen: the LAN steps wait for 3) |
 | `CpInetDevChanged` | Checks for a device change (AVE has a new device record) |
-| `CpInetDevGetStatus` | Forgets the kept device change and reads AVE's device record (Ave_DgGetDeviceInfo): the device's id into \*deviceId; the other two words are dropped |
+| `CpInetDevGetStatus` | The US and PAL builds read every device's record (up to four) and give the id of record number query |
 | `wait_http_static_sema` | Takes the socket layer's lock (a semaphore) |
 | `signal_http_static_sema` | Releases the socket layer's lock |
 | `CpInetInterfaceGetStatus` | Returns the network interface status |
@@ -469,7 +470,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `CpInetPppStart` | Builds the AVE PPP start request from the dial-up settings in arg and starts the connection |
+| `CpInetPppStart` | The US and PAL builds pass the settings to the wrapper one by one, and send no modem options |
 
 ### [netstate.c](netstate.c)
 

@@ -12,8 +12,20 @@ int sceSifCallRpc();
 void *memset(void *, int, u32);
 
 
-extern NetDevice Modem_device_list[];   /* the USB modems the game knows, ended by a zero entry */
-extern NetDevice Ether_device_list[];   /* the USB Ethernet adaptors, ended by a zero entry */
+/* the USB modems the game knows, ended by a zero entry */
+NetDevice Modem_device_list[4] = {
+    { 2, 2, 0x572, 0x1272, 0, "Conexant", "V.90 Modem with USB Interface" },
+    { 2, 2, 0x572, 0x1232, 0, "Conexant", "V.90 Modem with USB Interface" },
+    { 2, 4, 0x5DB, 6, 0, "SUNTAC", "OnlineStation" },
+    { 0 },
+};
+
+/* the USB Ethernet adaptors, ended by a zero entry */
+NetDevice Ether_device_list[3] = {
+    { 1, 6, 0x4BB, 0x913, 0, "I-O Data", "USB-ET/TX-S" },
+    { 1, 6, 0x4BB, 0x920, 0, "I-O Data", "USB-ET/P2" },
+    { 0 },
+};
 
 /* search_sif_call_rpc: search processor link (SIF) call remote call (RPC).
    Sends a command to the device search RPC server and returns its result, or -1 on failure.

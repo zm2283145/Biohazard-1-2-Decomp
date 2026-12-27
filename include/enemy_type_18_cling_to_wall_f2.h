@@ -22,7 +22,7 @@ extern f32 D_00239D30;
 extern Vec3 D_00720298;    /* how far ahead it looks */
 
 void func_003404F0();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 s16 func_00346C50();
 s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);

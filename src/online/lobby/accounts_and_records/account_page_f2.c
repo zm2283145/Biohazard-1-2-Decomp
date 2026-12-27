@@ -19,6 +19,14 @@ void ui_draw_set_size(s32);
 void draw_lobby_text(s32, s32, s8, void *);
 u32 strlen(const char *);
 
+char **D_005DCE80[4] = {
+    (char **)0x24a760, (char **)0x24a764, (char **)0x24a768, (char **)0x24a76c,
+};
+
+char f2_D_005F9290[16] =
+    "%s%s\0\0\0\0"
+    "%2d/%2d";
+
 /* Draws the account page of the account chosen in the menu: its text, the account's name centred at the top and its two
    amounts with their labels.
    File 2 only. */

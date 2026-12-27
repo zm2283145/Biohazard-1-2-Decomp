@@ -407,7 +407,7 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `append_sprite_blend_state` | Writes the graphics chip's see-through settings for the menu's background picture: blend (0 to 5) picks how the picture mixes with what is behind it, and mode ... |
 | `append_sprite_texture_setup` | Writes the graphics chip's picture settings for a picture of width w and height h: where the picture is in the chip's memory (tbp) and where its colour list is ... |
 | `append_sprite_geometry` | Writes the two corners of a sprite, and in uv where its texture coordinates are |
-| `write_dma_tag` | Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command |
+| `write_dma_tag` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `append_background_sprite` | Appends one sprite of the background to its packet: how it blends, its texture and its corners, scaled to the screen's width |
 | `write_background_scroll_uv` | Writes the scrolling texture coordinates of the open tab |
 | `draw_screen_tab_strip` | Draws the strip of three tabs across the top of the screen, then the open one over it with its scrolling picture |

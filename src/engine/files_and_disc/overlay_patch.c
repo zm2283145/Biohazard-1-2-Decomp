@@ -29,6 +29,12 @@ typedef struct {
     s32 size;
 } PatchRec;
 
+#ifdef VERSION_F2
+char gPatchKey[] = "BIO-VOL2";
+#else
+char gPatchKey[] = "BIO-VOL1";
+#endif
+
 /* Copies the patch data for overlay id into place once the patch set is loaded.
    Both games. */
 void apply_overlay_patch(s32 id) {

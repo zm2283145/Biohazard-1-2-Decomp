@@ -70,7 +70,6 @@ extern s32 gVu1ProgLayouts[][2]; /* {bytes per vertex, VTX_ bits} */
 extern s32 gVu1GifInfos[][3]; /* {GS PRIM, GIF REGS, registers per vertex} */
 extern f32 flPS2FrameTexScaleY;
 extern f32 flPS2FrameTexScaleX;
-extern char gMeshSizeMismatchMsg[];
 void flPS2GetMLCLAY(ModelEntry *entry, MeshDesc *mesh);
 s32 flPS2CreateClay(ModelEntry *entry, MeshDesc *mesh);
 s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q);
@@ -211,6 +210,32 @@ static void Model_CollectTextures(ModelEntry *entry, s32 unused);
         (q)[2] = (v)[2];                                                                            \
         (q)[3] = (v)[3];                                                                            \
     }
+
+s32 gModelPktSteps[8] = {
+    208, 208, 240, 176, 192, 272, 0, 0,
+};
+
+s32 gVu1ProgLayouts[12][2] = {
+    { 48, 11 },
+    { 64, 15 },
+    { 32, 3 },
+    { 48, 7 },
+    { 32, 9 },
+    { 48, 13 },
+    { 16, 1 },
+    { 32, 5 },
+    { 80, 59 },
+    { 96, 63 },
+    { 64, 57 },
+    { 80, 61 },
+};
+
+s32 gVu1GifInfos[2][3] = {
+    { 92, 1042, 3 },
+    { 76, 65, 2 },
+};
+
+char gMeshSizeMismatchMsg[48] = "A = %x B = %x, %x @flPS2ConvClayData";
 
 /* match: reading a size through this loads it before the copy's other arguments, as the original does.
    Both games. */

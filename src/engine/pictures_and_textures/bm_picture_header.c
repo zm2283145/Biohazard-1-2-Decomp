@@ -9,6 +9,10 @@ s32 plReport(const char *fmt, ...);
 extern char D_00223AF0[]; /* the report when the picture is not "BM" */
 extern char D_00223B30[]; /* the report when it is not 24-bit */
 
+char D_00223AF0[64] = "This is not BMP image. @plBMPSetContextFromImage";
+
+char D_00223B30[64] = "Not support except 24bit. @plCreateContextFromBMPImage";
+
 /* Reads a 24-bit BM picture's header s into d: its width, height, row size and colour layout; 0 (with a report) when
    it is not "BM" or not 24-bit.
    Both games. */

@@ -1,10 +1,62 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > cvfs_0_cvFsError.c */
 /* CRI file system (CVFS): reporting errors, and the calls by file or directory name: sizes, free space,
    directories, deleting.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/cvfs.c. */
 #include "cri/cri_cvfs.h"
 #include "cri/string_2.h"
+
+char cvFsGetFileSize_1_illegal_file_name[80] =
+    "cvFsGetFileSize #1:illegal file name\0\0\0\0"
+    "cvFsGetFileSize #2:illegal device name";
+
+char cvFsGetFileSize_3_device_not_found[40] = "cvFsGetFileSize #3:device not found";
+
+char cvFsGetFileSize_4_vtbl_error[32] = "cvFsGetFileSize #4:vtbl error";
+
+char cvFsGetFileSizeEx_1_illegal_file_name[88] =
+    "cvFsGetFileSizeEx #1:illegal file name\0\0"
+    "cvFsGetFileSizeEx #2:illegal device name";
+
+char cvFsGetFileSizeEx_3_device_not_found[40] = "cvFsGetFileSizeEx #3:device not found";
+
+char cvFsGetFileSizeEx_4_vtbl_error[32] = "cvFsGetFileSizeEx #4:vtbl error";
+
+char cvFsGetFreeSize_5_device_not_found[40] = "cvFsGetFreeSize #5:device not found";
+
+char cvFsGetFreeSize_6_vtbl_error[32] = "cvFsGetFreeSize #6:vtbl error";
+
+char cvFsChangeDir_1_illegal_directory_name[80] =
+    "cvFsChangeDir #1:illegal directory name\0"
+    "cvFsChangeDir #2:illegal device name";
+
+char cvFsChangeDir_3_device_not_found[40] = "cvFsChangeDir #3:device not found";
+
+char cvFsChangeDir_4_vtbl_error[32] = "cvFsChangeDir #4:vtbl error";
+
+char cvFsMakeDir_1_illegal_directory_name[80] =
+    "cvFsMakeDir #1:illegal directory name\0\0\0"
+    "cvFsMakeDir #2:illegal device name";
+
+char cvFsMakeDir_3_device_not_found[32] = "cvFsMakeDir #3:device not found";
+
+char cvFsMakeDir_4_vtbl_error[32] = "cvFsMakeDir #4:vtbl error";
+
+char cvFsRemoveDir_1_illegal_directory_name[80] =
+    "cvFsRemoveDir #1:illegal directory name\0"
+    "cvFsRemoveDir #2:illegal device name";
+
+char cvFsRemoveDir_3_device_not_found[40] = "cvFsRemoveDir #3:device not found";
+
+char cvFsRemoveDir_4_vtbl_error[32] = "cvFsRemoveDir #4:vtbl error";
+
+char cvFsDeleteFile_1_illegal_file_name[80] =
+    "cvFsDeleteFile #1:illegal file name\0\0\0\0\0"
+    "cvFsDeleteFile #2:illegal device name";
+
+char cvFsDeleteFile_3_device_not_found[40] = "cvFsDeleteFile #3:device not found";
+
+char cvFsDeleteFile_4_vtbl_error[32] = "cvFsDeleteFile #4:vtbl error";
 
 /* Reports an error message to the user's error function. */
 // src: DW4 src/cri/cvfs.c cvFsError

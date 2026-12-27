@@ -10918,7 +10918,7 @@ netwk,cnLBS_Read_TimingValue,0x55ea80,100,shared,src/online/lobby/talking_to_the
 netwk,__cnet_SendReq_AnnexEntry,0x55eaf0,76,shared,src/online/lobby/talking_to_the_server/cnlbse.c,False,False,True
 netwk,_cnet_RecvFromLbs_AnswerAnnexEntry,0x55eb40,8,shared,src/online/lobby/talking_to_the_server/cnlbse.c,False,False,True
 netwk,Annex_RequestExit,0x55eb50,100,shared,src/online/lobby/talking_to_the_server/lobby_net.c,False,False,True
-netwk,__cnet_SendReq_AnnexExit,0x55ebc0,76,shared,src/online/lobby/talking_to_the_server/cnlbs.c,False,False,True
+netwk,__cnet_SendReq_AnnexExit,0x55ebc0,76,shared,src/online/lobby/talking_to_the_server/cnlbs_annex_exit.c,False,False,True
 netwk,_cnet_RecvFromLbs_AnswerAnnexExit,0x55ec10,8,shared,src/online/lobby/talking_to_the_server/cnlbs.c,False,False,True
 netwk,Annex_RequestPlayerCount,0x55ec20,100,shared,src/online/lobby/talking_to_the_server/cnlbs.c,False,False,True
 netwk,Cnet_GetAnnexPlayerCount,0x55ec90,20,shared,src/online/lobby/talking_to_the_server/lobby_client_cnet_small.c,False,False,True

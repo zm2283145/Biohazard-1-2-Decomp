@@ -11,7 +11,7 @@
 
 extern AdxmThreadPrmEx adxm_tprm;
 extern volatile int adxm_safe_thid;
-char adxm_safe_stack[2048] = {0};
+char adxm_safe_stack[2048] __attribute__((aligned(16))) = {0};
 extern int adxm_main_init_prio;
 
 int adxm_SuspendThread(int threadId);

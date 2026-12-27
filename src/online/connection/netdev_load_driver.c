@@ -20,6 +20,12 @@ s32 module_unload_00232D00(s32 id);
 void rpc_initialize();
 int sceSifSearchModuleByName();
 
+char lit_318_0036CDF0[32] =
+    "thpri=9\0"
+    "thpri=10";
+
+char lit_317_0036CDD0[32] = "Capcom_USB_Device_Searcher";
+
 /* Unloads the USB device searcher; for an Ethernet device then loads its adapter's driver and AVE's wrapper
    module, and starts the network library. Returns 1.
    Both games. */

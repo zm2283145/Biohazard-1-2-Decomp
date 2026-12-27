@@ -74,13 +74,76 @@
 #include "nethttp/sslc-2.1.0/crypto/x509/x509.h"
 
 /* a static of ASN1_UTCTIME_print in the donor; it stays in the game's data */
-extern char *D_00719A80[12];
 
 const char D_0071F830[] = "%s %2d %02d:%02d:%02d %d GMT";
 
 const char D_0071F850[] = "%c%02d:%02d";
 
 const char D_0071F860[] = "Bad time value";
+
+#ifdef VERSION_F2
+extern unsigned char D_0070E7D8[];
+
+extern unsigned char D_0070E7E8[];
+
+extern unsigned char D_0070E7F8[];
+
+extern unsigned char D_0070E808[];
+
+extern unsigned char D_0070E818[];
+
+extern unsigned char D_0070E828[];
+#else
+extern char D_0071F7D8[];
+
+extern char D_0071F7E8[];
+
+extern char D_0071F7F8[];
+
+extern char D_0071F808[];
+
+extern char D_0071F818[];
+
+extern char D_0071F828[];
+#endif
+
+char D_0071F7D0[16] __attribute__((section(".data.D_0071F7D0"))) =
+    "Dec\0\0\0\0\0"
+    "Nov";
+
+char D_0071F7E0[16] __attribute__((section(".data.D_0071F7E0"))) =
+    "Oct\0\0\0\0\0"
+    "Sep";
+
+char D_0071F7F0[16] __attribute__((section(".data.D_0071F7F0"))) =
+    "Aug\0\0\0\0\0"
+    "Jul";
+
+char D_0071F800[16] __attribute__((section(".data.D_0071F800"))) =
+    "Jun\0\0\0\0\0"
+    "May";
+
+char D_0071F810[16] __attribute__((section(".data.D_0071F810"))) =
+    "Apr\0\0\0\0\0"
+    "Mar";
+
+char D_0071F820[16] __attribute__((section(".data.D_0071F820"))) =
+    "Feb\0\0\0\0\0"
+    "Jan";
+
+#ifdef VERSION_F2
+char *D_00719A80[12] __attribute__((section(".data.D_00719A80"))) = {
+    (char *)D_0070E828, (char *)D_0071F820, (char *)D_0070E818, (char *)D_0071F810, (char *)D_0070E808,
+    (char *)D_0071F800, (char *)D_0070E7F8, (char *)D_0071F7F0, (char *)D_0070E7E8, (char *)D_0071F7E0,
+    (char *)D_0070E7D8, (char *)D_0071F7D0,
+};
+#else
+char *D_00719A80[12] __attribute__((section(".data.D_00719A80"))) = {
+    D_0071F828, (char *)D_0071F820, D_0071F818, (char *)D_0071F810, D_0071F808,
+    (char *)D_0071F800, D_0071F7F8, (char *)D_0071F7F0, D_0071F7E8, (char *)D_0071F7E0,
+    D_0071F7D8, (char *)D_0071F7D0,
+};
+#endif
 
 /* SSL-C 2.1.0 build: of this file only ASN1_UTCTIME_print is compiled.
  * X509_print_fp, X509_print, ASN1_STRING_print and X509_NAME_print are not

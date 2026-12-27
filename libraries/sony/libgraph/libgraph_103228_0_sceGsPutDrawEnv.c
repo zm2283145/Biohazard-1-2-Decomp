@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libgraph > libgraph_103228_0_sceGsPutDrawEnv.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libgraph/libgraph_103228.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -8,7 +8,7 @@
 
 extern int scePrintf(const char *, ...);
 
-extern char D_0021A280[];
+char D_0021A280[48] = "sceGsPutDrawEnv: DMA Ch.2 does not terminate\r\n";
 
 // src: SYPHON src/lib/libgraph/libgraph_103228.c sceGsPutDrawEnv
 int sceGsPutDrawEnv(unsigned long *tag)  {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfmpvps2_scan.c */
 /* CRI Sofdec video on the PlayStation 2 (SFMPVP): decoding pictures with Sony's MPEG library, if that is switched on.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfmpvps2.c. */
@@ -22,8 +22,11 @@ int sfmpvp_PutVibuf(SfdIpuStream *stream, char *src, int pos);
 void sfmpvp_SaveMpvp(SfdPly *player);
 void sfmpvp_RestoreMpvp(SfdPly *player);
 
-extern char D_00222598[];
 void viBufFlush(SfdIpuStream *stream);
+
+char D_00222598[24] = {
+    0, 0, 1, -73, 0, 0, 1, -73, 0, 0, 1, -73, 0, 0, 1, -73, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Whether the handle decodes with Sony's MPEG library. */
 // src: DW4 src/cri/sfmpvps2.c SFMPVP_IsSceMpegUsed

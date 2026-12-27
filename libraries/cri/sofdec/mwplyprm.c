@@ -1,11 +1,13 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwplyprm.c */
 /* CRI Sofdec player: the input joint, the reload time and the speed as a factor.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwplyprm.c. */
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char D_00221468[];
+char D_00221468[48] = "E1122624: mwPlyGetInputSj: handle is invalid.";
+
+char D_002214F8[48] = "E211051: mwPlySetFloatSpeed: handle is invalid.";
 
 /* The stream joint the player reads its movie from; 0 for a bad handle. */
 // src: DW4 src/cri/mwplyprm.c mwPlyGetInputSj

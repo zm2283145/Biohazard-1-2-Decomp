@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxdvd.c */
 /* CRI ADX on the PS2: setting up the DVD file system.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxdvd.c. */
@@ -115,3 +115,12 @@ int ADXPS2_SeekDvd(int lsn) {
 void ADXT_ConfigVsyncSvr(int sw) {
     adxt_vsync_svr_flag = sw;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+volatile char adxps2_rt_ver5[29] = " Build:Jul 28 2003 17:49:59\n";
+
+char D_0021CAC0[16] =
+    "CDV\0\0\0\0\0"
+    "HST";

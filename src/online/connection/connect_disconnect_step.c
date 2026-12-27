@@ -16,7 +16,6 @@ extern s32 D_0023BC08[2];
 extern NetConnInfo PppStatusv;
 extern u8 ConnWork[0x2C];
 extern s32 D_0031E814[];
-extern char D_00234E40[];
 int CpInetTcpClose(int *sock);
 s16 CpInetPppFinish(s32 unused);
 s16 CpInetNdgFinish(void);
@@ -26,6 +25,7 @@ void InetDbgPrint(int level, int id, int flags, char *format, ...);
 void *memset(void *dst, int c, unsigned int n);
 int InetDisconnectAll(s8 *step, s16 *timer);
 
+char D_00234E40[32] = "TCP&PPP DISCONNECTING...\n";
 
 /* Disconnects, a step a call; returns NET_STEP_STOPPED and goes back to the first protocol step when done, 0 before.
    Both games. */

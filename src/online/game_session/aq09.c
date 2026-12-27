@@ -240,3 +240,9 @@ void dispatch_received_control_channel(s32 id, ControlMsg *d) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* The debug line dispatch_received_control_channel shows (aq09.c). */
+char D_00824748[8] = "RO %d";

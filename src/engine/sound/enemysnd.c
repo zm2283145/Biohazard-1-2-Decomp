@@ -118,3 +118,19 @@ s32 load_enemy_sounds_step(u8 *types) {
     return r;
 }
 #undef file
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char gEnemyTqFileFmt[] = "%senemy.tq";
+#else
+char gEnemyTqFileFmt[] = "%senemy.tq";
+#endif
+
+char gSoundDirectory[24] = {"\144\141\164\141\134\162\157\155\134\163\157\165\156\144\134\160\163\062\134\163"
+                            "\156\144\134"};
+
+char gEnemyTsbFileFmt[] = "%senemy.tsb";
+
+char gDirAndNameFmt[8] = "%s%s";

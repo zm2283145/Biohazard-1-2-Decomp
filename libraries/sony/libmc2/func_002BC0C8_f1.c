@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > libmc2 > func_002BC0C8_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002BC0C8.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -38,9 +38,10 @@ extern int scePrintf(const char *, ...);
 
 extern E2BB520 *SyncDmaForRead(int);
 
-extern char D_002234B8[];
 
 extern void SyncDCache(void *, void *);
+
+char D_002234B8[16] = "SendDataHoge\n";
 
 /* Reads n pages from sec on into buf (command 1); returns n, or 0 when it fails. */
 // src: SYPHON src/lib/func_002BC0C8.c _sceMcCoreReadPage2

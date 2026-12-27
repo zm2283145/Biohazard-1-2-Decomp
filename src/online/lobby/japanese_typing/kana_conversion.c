@@ -23,6 +23,10 @@
 
 extern char gSymbolStartText[];     /* the text a symbol board copies into the typed kana when conversion starts */
 
+char gSymbolStartText[16] = {
+    32, 0, 0, 0, 0, 0, 0, 0, 46, 46, 46, 0, 0, 0, 0, 0,
+};
+
 /* sk_conv_init: soft keyboard, conversion init.
    Clears the keyboard's conversion state (candIdx to the end of clauseAfter) and its candidate lines, then starts the
    conversion dictionary (comkan_init). Runs when the keyboard opens and after each chat line is sent. The parameter

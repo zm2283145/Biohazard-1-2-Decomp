@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libnetcnfif > copy in netwk > my_open.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002BC960.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -14,7 +14,10 @@ extern int sceMc2GetInfo(int, int);
 extern int sceMc2GetDir(int, int, int, int, int *, int *);
 extern void delete_mc2_socket(void);
 
-extern char D_005FE160[];
+char D_005FE160[16] =
+    "mc1\0\0\0\0\0"
+    "aolnet/";
+
 // src: SYPHON src/lib/func_002BC960.c my_open
 int my_open(const char *name, int a1, int a2, int a3, int *out) {
     int buf[16];

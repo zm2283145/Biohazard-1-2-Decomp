@@ -13,6 +13,51 @@
 
 void Browser_LeaveWithResult(s8 result);
 
+#ifndef VERSION_F2
+void BsPoster00_PostData0(void);
+void BsPosterInit(void);
+void BsPosterMain(void);
+void BsPosterQuit(void);
+void BsRetValOnly();
+void func_005619D0(void);
+void func_005619F0(void);
+void func_00561A20(void);
+void func_00561A70(void);
+void func_00561B10(void);
+void func_00561B50(void);
+void func_00561BB0(void);
+void func_00561BF0(void);
+void skip_post_step_four();
+void skip_post_step_one();
+void skip_post_step_three();
+void skip_post_step_two();
+void wait_for_last_post_answer();
+void wait_for_post_answer();
+#endif
+
+#ifndef VERSION_F2
+void (*jtbl_005E1940[4])(void) = {
+    (void (*)(void))BsPosterInit, (void (*)(void))BsPosterMain, (void (*)(void))BsPosterQuit,
+    (void (*)(void))BsRetValOnly,
+};
+
+void (*jtbl_005E1950[7])(void) = {
+    (void (*)(void))BsPoster00_PostData0, (void (*)(void))skip_post_step_one, (void (*)(void))skip_post_step_two,
+    (void (*)(void))skip_post_step_three, (void (*)(void))skip_post_step_four, (void (*)(void))wait_for_post_answer,
+    (void (*)(void))wait_for_last_post_answer,
+};
+
+void (*jtbl_005E1970[4])(void) = {
+    (void (*)(void))func_005619D0, (void (*)(void))func_005619F0, (void (*)(void))func_00561BF0,
+    (void (*)(void))BsRetValOnly,
+};
+
+void (*jtbl_005E1980[5])(void) = {
+    (void (*)(void))func_00561A20, (void (*)(void))func_00561A70, (void (*)(void))func_00561B10,
+    (void (*)(void))func_00561B50, (void (*)(void))func_00561BB0,
+};
+#endif
+
 /* BsPosterQuit: lobby web browser, poster quit.
    Ends the page poster with success (the same code as MH1's BsPosterQuit).
    File 1 only. */

@@ -10,6 +10,58 @@
 
 void Screen_MakeKindWidgets(s32, s32);
 
+void Lobby_RunRankingLine();
+void Lobby_RunScrollBar();
+void func_005C04F0();
+void func_005C1060(u8 *w);
+
+u32 D_005E9D80[8] = {
+    0x00010089U, 0x00000000U, (u32)func_005C1060, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U,
+};
+
+u32 D_005E9DA0[48] = {
+    0x0080008BU, 0x00000000U, (u32)Lobby_RunRankingLine, 0x0080008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0081008BU,
+    0x00000000U, (u32)Lobby_RunRankingLine, 0x0081008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0082008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0082008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0083008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0083008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0084008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0084008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0085008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0085008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0000008FU, 0x00000000U, 0x00000000U,
+    0x00000090U, 0x00000000U, (u32)Lobby_RunScrollBar, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
+u32 D_005E9E60[64] = {
+    0x0080008BU, 0x00000000U, (u32)func_005C04F0, 0x0080008BU, 0x00000100U, (u32)func_005C04F0, 0x0080008BU,
+    0x00000200U, (u32)func_005C04F0, 0x0081008BU, 0x00000000U, (u32)func_005C04F0, 0x0081008BU, 0x00000100U,
+    (u32)func_005C04F0, 0x0081008BU, 0x00000200U, (u32)func_005C04F0, 0x0082008BU, 0x00000000U,
+    (u32)func_005C04F0, 0x0082008BU, 0x00000100U, (u32)func_005C04F0, 0x0082008BU, 0x00000200U,
+    (u32)func_005C04F0, 0x0083008BU, 0x00000000U, (u32)func_005C04F0, 0x0083008BU, 0x00000100U,
+    (u32)func_005C04F0, 0x0083008BU, 0x00000200U, (u32)func_005C04F0, 0x0084008BU, 0x00000000U,
+    (u32)func_005C04F0, 0x0084008BU, 0x00000100U, (u32)func_005C04F0, 0x0084008BU, 0x00000200U,
+    (u32)func_005C04F0, 0x0085008BU, 0x00000000U, (u32)func_005C04F0, 0x0085008BU, 0x00000100U,
+    (u32)func_005C04F0, 0x0085008BU, 0x00000200U, (u32)func_005C04F0, 0x0000008FU, 0x00000000U, 0x00000000U,
+    0x00000090U, 0x00000000U, (u32)Lobby_RunScrollBar, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u8 *D_005E9F60[12] = {
+    (u8 *)D_005E9D80, (u8 *)D_005E9DA0, (u8 *)D_005E9DA0, (u8 *)D_005E9E60, (u8 *)D_005E9E60, NULL, NULL,
+    (u8 *)0x180020, (u8 *)0x200130, NULL, NULL, NULL,
+};
+
+u8 D_005FAB20[16] = {
+    78, 79, 32, 82, 69, 67, 79, 82, 68, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+u8 D_005FAB50[16] = {
+    0x53, 0x43, 0x45, 0x4E, 0x41, 0x52, 0x49, 0x4F, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0, 0, 0,
+};
+
+u8 D_005FAB60[16] = {
+    0x46, 0x52, 0x45, 0x45, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* Moves the front end menu to its next state and builds the widgets of the next screen kind (Screen_MakeKindWidgets).
    File 1 only. */
 s32 FrontMenu_NextState(s32 a0, u8 *o) {

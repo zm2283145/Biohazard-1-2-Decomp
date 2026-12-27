@@ -1,10 +1,10 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > cvfs_0_cvFsGetDevName.c */
 /* CRI file system (CVFS): the name of a file's device.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/cvfs.c. */
 #include "cri/cri_cvfs.h"
 
-extern char cvFsGetDevName_1_vtbl_error[];
+char cvFsGetDevName_1_vtbl_error[32] = "cvFsGetDevName #1:vtbl error";
 
 /* The name of the device a file was opened on. */
 // src: DW4 src/cri/cvfs.c cvFsGetDevName

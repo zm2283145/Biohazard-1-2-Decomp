@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfmpv_scan5.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfmpv.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -32,6 +32,18 @@ void sfmpv_DoReformTc(SfdPly *player, M2vPicAtr *pic, long long id, int flag);
 int sfmpv_DestroySub(void *handle);
 
 void sfmpv_ReformTc(SfdPly *player, M2vPicAtr *pic, long long a, int b);
+
+int sfmpv_fps_round[10] = {
+    0, 24, 24, 25, 30, 30, 50, 60, 60, 0,
+};
+
+int sfmpv_conv_29_97[8] = {
+    107891, 17981, 1800, 1798, 28, 30, 10, 2,
+};
+
+int sfmpv_conv_59_94[8] = {
+    215783, 35963, 3600, 3596, 56, 60, 10, 4,
+};
 
 /* Outbreak's: a 32-bit time, through UTY_MulDiv */
 // src: DW4 src/cri/sfmpv.c sfmpv_Nfrm2Pts

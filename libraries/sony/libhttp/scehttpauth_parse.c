@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttpauth_parse.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttpauth.c).
    Reading authentication replies: the challenges of WWW-Authenticate and Proxy-Authenticate, and the check of the
@@ -34,11 +34,26 @@ int http_parse_digest_body(char *p, char **realm_out, char **nonce_out, char **o
    WWW-Authenticate and Proxy-Authenticate headers of resp, or 0. */
 extern char D_0071A858[];
 
-extern char D_0071A870[];
 
 extern char D_0071A888[];
 
-extern char D_0071A890[];
+char D_0071A870[32] =
+    "Proxy-Authenticate\0\0\0\0\0\0"
+    "Basic";
+
+char D_0071A890[32] =
+    "Digest\0\0"
+    "Digest username=\"";
+
+#ifndef VERSION_F2
+char D_0071A940[24] = "Authentication-Info";
+#endif
+
+char D_0071A958[24] = "Proxy-Authenticate-Info";
+
+#ifdef VERSION_F2
+char D_0071A940[] = "Authentication-Info";
+#endif
 
 // src: OPENBN src/http/scehttpauth.c sceHTTPParseAuth
 struct sceHTTPAuthList *sceHTTPParseAuth(struct sceHTTPResponse *resp) {

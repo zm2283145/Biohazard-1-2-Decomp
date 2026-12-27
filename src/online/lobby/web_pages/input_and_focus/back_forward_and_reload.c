@@ -25,6 +25,18 @@
 /* page object number i (NetBrowserWork.pageObj holds them as words) */
 #define PAGE_OBJ(i) ((BrowserObj *)gBrowserWork->pageObj[i])
 
+StickSpeeds D_005E1A50 = {
+    {0.0f, 2.0f, 8.0f, 12.0f},
+};
+
+StickSteps D_005E1A60 = {
+    {0, 1, 2, 3, 4, 3, 2, 1, 0, -1, -2, -3, -4, -3, -2, -1},
+};
+
+StickSteps D_005E1A70 = {
+    {-4, -3, -2, -1, 0, 1, 2, 3, 4, 3, 2, 1, 0, -1, -2, -3},
+};
+
 /* The page's pad, stick and keys, each frame. On a page with the pointer (PAGE_STYLE_POINTER), or with the stick at
    rest, the left stick moves the pointer (in File 2 kept inside an open list). Otherwise the stick, the pad's
    directions and the USB keyboard's arrows move the focus to the next or the previous object that can be chosen

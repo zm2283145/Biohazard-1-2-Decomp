@@ -1,4 +1,5 @@
 // cc: mwcps2-3.0.3-020716 -O3 -str readonly
+/* FILE 2 ONLY | engine > not sorted yet > archive_pictures_f2.c */
 /* PAL File 2 has a copy of these pictures for each language. */
 #ifdef VERSION_F2_PAL
 char *localize_file_name(char *name);
@@ -19,11 +20,13 @@ typedef struct F2BundleEntry {
 extern u8 *gLabelFile[];
 extern s32 D_00313868[];
 extern u16 D_003137BA[];
-extern char D_002474D0[];
-extern char D_00247500[];
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
 void *memcpy(void *dst, const void *src, u32 n);
 s32 sprintf(char *buf, const char *fmt, ...);
+
+char D_002474D0[48] = "data/rom/scene/item_msg/pit_comn.dat";
+
+char D_00247500[40] = "data/rom/scene/item_msg/pit_s%03d.dat";
 
 s32 load_archive_pictures_to_memory(u32 where) {
     char name[256];

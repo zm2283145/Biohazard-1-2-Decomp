@@ -42,6 +42,28 @@ void func_005D2F90(NET_RES_T);
 s32 cnLBS_Read_RoomAllocation();
 void func_005D2D10(NET_RES_T);
 
+#ifndef VERSION_F2
+extern u8 D_00600032[];
+extern u8 D_00600050[];
+#endif
+
+#ifndef VERSION_F2
+UiDef D_005ED250[5] = {
+    { 0x1A, 2, 0, 0, 184, 72, 56, 32, 0, 0, 56, 32 },
+    { 4, 4, 0, 0, 160, 76, 106, 18, 0, 190, 96, 18 },
+    { 4, 0, 0, 0, 176, 144, 72, 16, 96, 190, 72, 16 },
+    { 0x19, 3, 0, 0, 184, 72, 56, 32, 0, 0, 32, 32 },
+    { 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+
+s32 D_005ED300[48] = {
+    0, 66816, 0x20A00, 0x30F00, 0x41400, 0x51900, 0x71E00, 0x92300, 0xA2800, 0xB2D00, 0xC3200, 0xD3700, 0xE3C00,
+    0xF4100, 0x104600, 0x114B00, 0x125000, 0x125900, 0x12DA80, 0x135C00, 0x13DD80, 0x145F00, 0x14E080, 0x156200,
+    0x15E380, 0x166500, 0x166880, 0, (s32)D_00600032, 0x100021C, -1, 0, 0x1000200, 0x300000, 0x1600280, -1, 0,
+    0x1600200, (s32)D_00600050, 0xA001DF, -1, 0x1600000, 0x20001DF, 0x190009C, 0x100150, -1, 0x1800000, 0x1900150,
+};
+#endif
+
 /* Step 2 of the quick entry (screen 13): sends our short record, enters the chosen room (up to 0x708 frames for the
    answer in unk979), asks for Room_RequestLeave's answer and reads the plaza list again.
    File 1 only. */
@@ -1051,7 +1073,7 @@ typedef struct {
     char word[0x11];                /* 0x5B2 */
 } NetAccountPage;
 extern u8 *gBrowserState;
-extern char D_005FEBF8[];
+extern const char D_005FEBF8[];
 char *strcpy(char *, const char *);
 #define ACCOUNT ((NetAccountPage *)gBrowserState)
 
@@ -1441,3 +1463,9 @@ void initialize_thirty_rooms_and_start_browse(s8 *w) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* Clears the new password. */
+const char D_005FEBF8[] = "";

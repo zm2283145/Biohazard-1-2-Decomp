@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > rsa > rsa_obj_sign.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (rsa_obj_sign.c).
    RSA_sign: wraps a digest in a DigestInfo for its type and signs it. */
@@ -10,15 +10,25 @@
 #include "ssl/crypto/rsa/rsa_2.h"
 #include "rcom/rsa_int.h"
 
-extern char D_0071D7D0[];
 
-extern char D_0071D7E0[];
 
 extern char D_0071D7E8[];
 
-extern char D_0071D7F0[];
+char D_0071D7D0[16] = {
+    42, -122, 72, -122, -9, 13, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
-extern char D_0071D800[];
+char D_0071D7E0[16] = {
+    43, 14, 3, 2, 18, 0, 0, 0, 43, 14, 3, 2, 26, 0, 0, 0,
+};
+
+char D_0071D7F0[16] = {
+    42, -122, 72, -122, -9, 13, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_0071D800[8] = {
+    43, 36, 3, 2, 1, 0, 0, 0,
+};
 
 /* RSA_sign: maps the digest NID to its OID, then PK_encode_pkcs1_digest and PK_sign. */
 // src: OPENBN ref/sslc-2.1.0/crypto/rsa/rsa_obj_sign.c RSA_sign

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > not identified > 0035f970.c */
 /* From God Hand's decomp (god-hand-decomp, MIT): src/cod/0035f970.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -17,6 +17,11 @@
 
 extern int D_003EE338[];
 
+char D_00223048[48] = "E201194: sfx_InitHn: work size is short.";
+
+char D_00223078[32] = "E201281: SfxZHn: can't create.";
+
+char D_00223098[32] = "E202011: SfxAHn: can't create.";
 
 /* [0] open handle count, [1] number of records */
 

@@ -42,8 +42,6 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | `MatchPlayer_SetStateByCode` | Writes the state of every used shop slot found by code (by player id when code is 0) |
 | `MatchPlayer_GetStateByCode` | The state of the used shop slot found by code (by player id when code is 0), or 0 |
 
-### [aq_labels.c](aq_labels.c)
-
 ### [aq_leaf.c](aq_leaf.c)
 
 | Function | What it does |
@@ -123,22 +121,6 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | Function | What it does |
 |---|---|
 | `Lb_shop_init` |  |
-
-### [netaq_ptr_tables_f1.c](netaq_ptr_tables_f1.c)
-
-**File 1 only.**
-
-### [netaq_ptr_tables_f2.c](netaq_ptr_tables_f2.c)
-
-**File 2 only.**
-
-### [netaq_table_data_f1.c](netaq_table_data_f1.c)
-
-**File 1 only.**
-
-### [netaq_table_data_f2.c](netaq_table_data_f2.c)
-
-**File 2 only.**
 
 ### [own1_f2.c](own1_f2.c)
 

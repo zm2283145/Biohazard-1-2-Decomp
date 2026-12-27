@@ -59,6 +59,28 @@ extern s32 D_0023BC98;
 s32 usbKbConnectChk(s32 port);
 s32 sceUsbKbRead(s32 no, void *data);
 
+#ifndef VERSION_F2
+s32 UsbKb_Configure(s8 *step);
+
+s32 UsbKb_FinishSetup(s8 *step);
+
+s32 UsbKb_SetLeds(s8 *step);
+
+s32 UsbKb_SkipStep(s8 *step);
+
+s32 UsbKb_StartLibrary(s8 *step);
+
+s32 UsbKb_WaitForKeyboard(s8 *step);
+#endif
+
+#ifndef VERSION_F2
+KbStep jtbl_00219060[6] = {
+    (s32 (*)(s8 *step))UsbKb_SkipStep, (s32 (*)(s8 *step))UsbKb_StartLibrary,
+    (s32 (*)(s8 *step))UsbKb_WaitForKeyboard, (s32 (*)(s8 *step))UsbKb_SetLeds, (s32 (*)(s8 *step))UsbKb_Configure,
+    (s32 (*)(s8 *step))UsbKb_FinishSetup,
+};
+#endif
+
 /* Start the library: done (0) if it can't or no keyboard can connect.
    Both games. */
 // src: MH1 0x0023D3C0

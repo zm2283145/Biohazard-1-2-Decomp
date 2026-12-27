@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > 00347008.c */
 /* From God Hand's decomp (god-hand-decomp, MIT): src/cod/00347008.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -15,6 +15,9 @@ int mwsfsfx_CnvPictureStructure(MwsfdHn *hn);
 int mwsfsfx_CnvSfxChromaFormat(MwsfdHn *hn);
 int func_00347160(unsigned int flag);
 
+char D_00221550[40] = "E301272 : picture_structure is invalid.";
+
+char D_00221578[40] = "E301273 : chroma_format is invalid.";
 
 // src: GODHAND src/cod/00347008.c mwsfsfx_SetFrmDetail
 void mwsfsfx_SetPicFmtToSfx(MwsfdHn *hn, MwsfsfxFrm *sfx) {

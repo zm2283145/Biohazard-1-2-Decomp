@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libcdvd > cd_clock.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/cd_clock.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -7,8 +7,10 @@
 
 #include "sdk/libcdvd_3.h"
 
-extern char D_00219318[];
-extern char D_002192F8[];
+char D_002192F8[32] = "Libcdvd call Clock read 1\n";
+
+char D_00219318[40] = "Libcdvd call Clock read 2\n";
+
 // src: SOCOM2 src/lib/sdk/cd_clock.c sceCdReadClock
 int sceCdReadClock(sceCdCLOCK *rtc) {
 	int ret;

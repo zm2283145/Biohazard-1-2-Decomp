@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > adxt_3_f2.c */
 /* CRI ADX player: playing from memory or a stream joint, and silence.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c. */
@@ -17,6 +17,12 @@
 extern char E02080812_ADXT_StartSj_parameter_error[];
 extern char E02080810_ADXT_StartMemIdx_parameter_error[];
 extern char E8101207_can_t_create_sj_ADXT_StartMemIdx[];
+
+char D_0021CB78[40] = "E02080812 ADXT_StartSj: parameter error";
+
+char D_0021D2E0[48] = "E02080810 ADXT_StartMemIdx: parameter error";
+
+char D_0021D310[48] = "E8101207: can't create sj (ADXT_StartMemIdx)";
 
 /* Stops the player and plays the data that comes in through a stream joint. */
 // src: DW4 src/cri/adxt.c ADXT_StartSj

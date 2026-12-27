@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libvu0 > libvu0.c */
 /* From Kingdom Hearts' decomp (ethteck/kh1, used with the owner's permission): src/lib/libvu0.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -8,6 +8,10 @@
 #include "cri/common_8.h"
 #include "sdk/libvu0.h"
 #include "sdk/eeregs_3.h"
+
+u32 S5432[4] = {
+    0x362E9C14U, 0xB94FB21FU, 0x3C08873EU, 0xBE2AAAA4U,
+};
 
 // src: KH1ETHTECK src/lib/libvu0.c _sceVu0ecossin
 void _sceVu0ecossin(f32 t)  {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > stream joint > sj_mem_f2.c */
 /* CRI: a memory stream joint's error function, and PS2RNA_ClearBuf.
    From fzero-gx-decomp (CC0): src/dol/adx/sj_mem.c. */
@@ -11,9 +11,10 @@ typedef struct SjMem {
     void *errobj;                       /* 0x20 */
 } SjMem;
 
-extern char D_002260C8[];
 
 int scePrintf(const char *format, ...);
+
+char D_002260C8[40] = "PS2RNA_ClearBuf: not implemented\n";
 
 /* Sets the function that is told about the joint's errors, and the object it gets. */
 // src: FZERO src/dol/adx/sj_mem.c fn_80057B48

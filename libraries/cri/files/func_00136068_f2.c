@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > func_00136068_f2.c */
 /* CRI CVFS files: how much was transferred.
    From a matched decomp.me scratch (decomp.me/scratch/CNbD4). */
@@ -69,10 +69,12 @@ typedef struct {
 
 typedef CVS_FS_OBJ *CVFS;
 
-extern char f2_D_002245A0[];
-extern char f2_D_002245C0[];
 
 void cvFsError(const char *msg);
+
+char f2_D_002245A0[32] = "cvFsGetNumTr #1:handle error";
+
+char f2_D_002245C0[32] = "cvFsGetNumTr #2:vtbl error";
 
 /* How much of the file's last request its device has transferred. 0, after an error report, when the handle is NULL or
    the device has no such function. */

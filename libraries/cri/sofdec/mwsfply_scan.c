@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfply_scan.c */
 /* CRI Sofdec player: starting a file, stopping and pausing.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfply.c. */
@@ -9,6 +9,16 @@
 
 void mw_sfd_start_ex(MwsfdPly *ply);
 void mwply_SetFnameAll(MwsfdPly *ply, char *fname);
+
+char D_00220E20[40] = "E1122602 mwSfdStop: handle is invalid.";
+
+char D_00220E48[40] = "E1122604 mwSfdPause; handle is invalid.";
+
+char D_00220E70[40] = "E2007 mwSfdPause; can't pause (%s)";
+
+char D_00220E98[] = "ON";
+
+char D_00220EA0[8] = "OFF";
 
 /* Stops the player, starts it again on its own input buffer and asks for the file to be read. ofst and nsct go only
    to two empty functions. */

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2
+// cc: ee-gcc2.9-991111 -O2 -fdata-sections
 /* BOTH GAMES | libraries > sony > netgui > func_002DB028.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/sdk/netcnfif/func_002DB028.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -14,9 +14,9 @@
 extern int sceSifCallRpc(void *, int, unsigned int, void *, int, void *, int, void *, void *);
 M2C_UNK printf(M2C_UNK *, s32);
 s32 func_002DAF70();
-extern char D_005FE5F0[];
 extern char func_002DAF48[];
 
+char D_005FE5F0[48] = "[fatal error] c_sema in netcnfif(type=%d)\n";
 
 // src: PES6 src/sdk/netcnfif/func_002DB028.c func_002DB028
 s32 func_002DB028(void *arg0, void *arg1, s32 arg2) {

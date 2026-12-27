@@ -13,6 +13,47 @@ typedef struct {
     u8 item;                        /* 0x3: the item's number within its group */
 } LabelRecord;
 
+#ifdef VERSION_F2
+LabelGroup gLabelGroups[16] = {
+    { 0, 33 },
+    { 100, 20 },
+    { 150, 11 },
+    { 200, 12 },
+    { 250, 14 },
+    { 300, 19 },
+    { 400, 21 },
+    { 450, 7 },
+    { 0x2710, 0x1388 },
+    { 0, 0 },
+    { 0x1C00, 0x3630 },
+    { 0x4D41, 0x715E },
+    { 0x7F7F, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+};
+#else
+LabelGroup gLabelGroups[16] = {
+    { 0, 33 },
+    { 100, 20 },
+    { 150, 10 },
+    { 200, 12 },
+    { 250, 14 },
+    { 300, 19 },
+    { 400, 18 },
+    { 450, 7 },
+    { 0x2710, 0x1388 },
+    { 0, 0 },
+    { 0x1800, 0x302C },
+    { 0x4A3C, 0x6F5D },
+    { 0x7F7F, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+};
+#endif
+
+char gStrScenarioItem[32] = "\203\126\203\151\203\212\203\111\203\101\203\103\203\145\203\200";
 
 /* The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not
    loaded or has no such item.

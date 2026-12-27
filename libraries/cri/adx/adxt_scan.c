@@ -1,12 +1,13 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxt_scan.c */
 /* CRI ADX player: when it reads more of the file.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c. */
 #include "cri/cri_adxt.h"
 #include "cri/adxerrs.h"
 
-extern char E02080839_ADXT_SetReloadSct_parameter_error[];
-extern char E02080838_ADXT_SetReloadTime_parameter_error[];
+char E02080838_ADXT_SetReloadTime_parameter_error[48] = "E02080838 ADXT_SetReloadTime: parameter error";
+
+char E02080839_ADXT_SetReloadSct_parameter_error[48] = "E02080839 ADXT_SetReloadSct: parameter error";
 
 /* Sets below how much sound the player reads more: time seconds of nch channels at sfreq, at most the whole buffer. */
 void ADXT_SetReloadTime(AdxtObj *adxt, float time, int nch, int sfreq) {

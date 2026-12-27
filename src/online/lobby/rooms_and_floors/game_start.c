@@ -96,7 +96,6 @@ void stop_three_stream_channels(void);
 void start_music_if_idle(s32);
 void enter_screen_mode(s32);
 typedef struct { s16 unk0; u8 pad2[0xA]; } ObWidgetDef;
-extern ObWidgetDef D_005ECB80[];
 s32 alloc_menu_widget_obj(ObWidgetDef *);
 extern s8 gNetFront[];
 
@@ -132,6 +131,30 @@ extern u8 gNetFrontAwaitedRequest[];
 extern u8 gNetFrontServerMessage[];
 extern u8 D_0062EB91[];
 void McActInit(s32 layout);
+
+#ifdef VERSION_F2
+ObWidgetDef D_005ECB80[8] = {
+    { 174, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 171, { 0, 0, 0, 3, 0, 0, 0x20, 0x7C, 0x5C, 0 } },
+    { 170, { 0, 0, 0, 2, 0, 0, 0x20, 0x7C, 0x5C, 0 } },
+    { 169, { 0, 0, 0, 1, 0, 0, 0x20, 0x7C, 0x5C, 0 } },
+    { 168, { 0, 0, 0, 0, 0, 0, 0x20, 0x7C, 0x5C, 0 } },
+    { 173, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { -1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 0, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+};
+#else
+ObWidgetDef D_005ECB80[8] = {
+    { 164, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 161, { 0, 0, 0, 3, 0, 0, 0x30, 3, 0x5D, 0 } },
+    { 160, { 0, 0, 0, 2, 0, 0, 0x30, 3, 0x5D, 0 } },
+    { 159, { 0, 0, 0, 1, 0, 0, 0x30, 3, 0x5D, 0 } },
+    { 158, { 0, 0, 0, 0, 0, 0, 0x30, 3, 0x5D, 0 } },
+    { 163, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { -1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 0, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+};
+#endif
 
 /* Opens the screen shown before the game starts: closes the keyboard and any message box, and clears the match
    buffer.

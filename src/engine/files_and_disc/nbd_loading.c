@@ -84,6 +84,18 @@ u8 *record_pool_reserve(s32 count, s32 owner);
 void load_room_nbd_bundle(u8 room, u8 a, u8 b);
 void load_nbd_texture_bundle(const char *name, s16 *ids, s32 base);
 
+char gRoomNbdNameFmt[32] = "R%03d%02d%02d.NBD";
+
+char gPlayerHpNbdFmt[16] = "\045\163\120\114\134\110\120\045\060\062\144\056\116\102\104";
+
+char gNpcNbdFmt[16] = "\045\163\116\120\103\134\116\045\060\062\144\056\116\102\104";
+
+char gNpcNbdShortFmt[16] = "\045\163\116\120\103\134\116\045\144\056\116\102\104";
+
+char gPlayerNbdFmt[32] = "\045\163\120\114\134\120\045\060\062\144\137\045\060\062\144\056\116\102\104";
+
+char gPlayerExtraNbdFmt[24] = "\045\163\120\114\134\105\120\045\060\062\144\137\045\060\062\144\056\116\102\104";
+
 /* Loads a room's bundle: its textures into the next of the two key ranges, its model, and its object
    model if it has one.
    Both games. */
@@ -555,3 +567,14 @@ void func_001AA1F0(s32 file, DrawObjFull *obj) {
     flCompact();
 }
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gCommonFolder[16] = "\103\117\115\115\117\116\134";
+
+char gNbdExtension[8] = ".NBD";
+
+char gNbdNameFmt[8] = "%s.NBD";
+
+char gNbdPathFmt[] = "%s%s.NBD";

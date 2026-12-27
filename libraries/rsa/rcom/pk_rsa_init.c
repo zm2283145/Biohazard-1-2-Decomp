@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > pk_rsa_init.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (pk_rsa_init.c).
    pk_rsa_sslc_init: builds the RSA implementation record from the value list: the factors and their exponentiation
@@ -24,6 +24,14 @@ extern int g_rsa_min_types[3];
  * then it always loads n and, with flag 1, e and the context of the whole modulus. */
 // src: OPENBN ref/rcom-1.1.0/pk_rsa_init.c pk_rsa_sslc_init
 #line 25
+
+int D_007185C8[8] = {
+    16, 18, 22, 23, 19, 20, 24, 0,
+};
+
+int D_007185E8[3] = {
+    16, 17, 0,
+};
 
 /* @bug: when the context array cannot be allocated, the factor array is leaked, and several values are used without
    checking that they were found. */

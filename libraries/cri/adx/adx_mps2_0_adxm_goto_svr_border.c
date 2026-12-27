@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_mps2_0_adxm_goto_svr_border.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_mps2.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -36,7 +36,12 @@ Sint32 adxm_SuspendThread(Sint32 tid);
 
 void adxm_WakeupThread(Sint32 tid);
 
-extern char D_0021C138[];
+char D_0021C138[112] = {
+    49, 48, 54, 48, 49, 48, 50, 58, 32, 73, 110, 116, 101, 114, 110, 97, 108, 32, 69, 114, 114, 111, 114, 58, 32, 97,
+    100, 120, 109, 95, 103, 111, 116, 111, 95, 115, 118, 114, 95, 98, 111, 114, 100, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, -128, 71, 0, 0, 0, 72, 0, 0, 64, 72, 0, 0, -128, 72, 0, 0, -96, 72, 0, 0, -64, 72, 0, 0, -32, 72, 0, 0, 0, -55,
+    0, 0, -32, -56, 0, 0, -64, -56, 0, 0, -96, -56, 0, 0, -128, -56, 0, 0, 64, -56, 0, 0, 0, -56, 0, 0, -128, -57,
+};
 
 // src: SF3 src/anniversary/cri/libadxe/adx_mps2.c adxm_goto_svr_border
 void adxm_goto_svr_border(Sint32 tid, Sint32 priority)  {

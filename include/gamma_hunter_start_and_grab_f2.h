@@ -17,7 +17,7 @@ extern FourFloats *D_0023AB70[];
 extern s32 D_00249B54[];
 extern s32 D_00249B58[];
 
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void construct_actor_attached_type32_effect_unless_definition_excludes_candidate();
 void GammaHunter_PlayMotion(Thing *, s32, f32);
 void GammaHunter_StartAction();

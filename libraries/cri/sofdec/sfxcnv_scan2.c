@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfxcnv_scan2.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfxcnv.c.
    The functions below compile to the same bytes as Outbreak's. */
@@ -25,6 +25,8 @@ void sfxcnv_MakeColAdjTbl(SfxCnvTbl *tbl, SfxFrame *frm);
 void sfxcnv_MakeYuv422ColAdjTbl(SfxCnvTbl *tbl, SfxFrame *frm);
 void sfxcnv_MakeAlpFull(SfxCnvTbl *tbl, SfxFrame *frm);
 int sfxcnv_IsNeedUpdateTbl(SfxCnvTbl *tbl, unsigned int compo);
+
+char D_00222B20[48] = "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.";
 
 // src: DW4 src/cri/sfxcnv.c sfxcnv_MakeTable
 void sfxcnv_MakeTable(SfxCnvTbl *tbl, SfxFrame *frm, unsigned int compo) {

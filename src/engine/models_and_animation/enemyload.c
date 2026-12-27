@@ -71,6 +71,17 @@ extern Slot1468 D_003F3090[]; /* the NPCs' models */
 void load_held_item_model(u8 held, u8 model);
 void load_slot_character_model(u8 slot, u8 model, u8 kind, u8 held);
 
+char D_00238140[16] =
+    "NPC\\%s\0\0"
+    "_N.AMO";
+
+char D_00238150[32] = "%se%02d_%03d.bin";
+
+char D_00238170[32] = {
+    "\056\056\134\144\141\164\141\134\162\157\155\134\155\157\164\151\157\156\134\145"
+    "\156\145\155\171\134"
+};
+
 /* Clears the texture, model and motion slots and gives each model slot its buffers in the work memory.
    Both games. */
 /* match: the motion buffers are walked by a second pointer, set before the count: the original's registers. */

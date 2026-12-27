@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sud.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sud.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -23,7 +23,6 @@ typedef struct SudStats {
     int count;
 } SudStats;
 
-extern int sud_init_cnt;
 
 extern long long utytmr_unit;
 
@@ -32,6 +31,34 @@ extern char *volatile sud_version_ptr;
 char *sud_GetVersionStr(void);
 
 void utytmr_SetUnit(long long rate);
+
+int sud_init_cnt = 0;
+
+#ifdef VERSION_F2
+char f2_D_00229DB0[] = "D";
+#else
+char D_002231B0[] = "D";
+
+unsigned int D_002231D8[2] = {
+    0x00000050U, 0x00000000U,
+};
+#endif
+
+char D_002231E0[] = "I";
+
+#ifdef VERSION_F2
+unsigned int D_002231D8[2] = {
+    0x00000050U, 0x00000000U,
+};
+#endif
+
+char D_002231F0[16] = {
+    48, 48, 0, 0, 0, 0, 0, 0, 60, 0, 0, 0, 0, 0, 0, 0,
+};
+
+unsigned char D_002231A8[8] = {
+    0x41, 0, 0, 0, 0, 0, 0, 0,
+};
 
 // src: DW4 src/cri/sud.c SUD_Init
 void SUD_Init(void)  {
@@ -167,3 +194,28 @@ void SUD_SetFmtTypeToBuf(char *dst, int *flags) {
     strncpy(dst + 3, b.s[flags[1]], 1);
     strncpy(dst + 4, c.s[flags[2]], 1);
 }
+
+extern unsigned char D_002231A8[];
+extern unsigned int D_002231D8[];
+
+#ifdef VERSION_F2
+SudFlagChars D_002231B8 = {
+    { (char *)D_002231A8, f2_D_00229DB0 },
+};
+#else
+SudFlagChars D_002231B8 = {
+    { (char *)D_002231A8, D_002231B0 },
+};
+#endif
+
+unsigned int D_002231C0[4] = {
+    0x0000004EU, 0x00000000U, 0x00000043U, 0x00000000U,
+};
+
+SudFlagChars D_002231D0 = {
+    { (char *)D_002231C0, D_002231C8 },
+};
+
+SudFlagChars D_002231E8 = {
+    { (char *)D_002231D8, D_002231E0 },
+};

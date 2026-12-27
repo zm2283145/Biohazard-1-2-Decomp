@@ -135,6 +135,28 @@ class ReportTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     units_for("main", rows, 16, 64, tables=tables, data_start=0x2000)
 
+    def test_microcode_is_fully_linked_and_a_plain_table_file_is_not(self):
+        rows = [function("one", "shared")]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            vu = "src/engine/models_and_animation/vu1/dir3_bones.vu"
+            table = "src/engine/models_and_animation/model_tables.c"
+            for source in (vu, table, rows[0]["source"]):
+                (root / source).parent.mkdir(parents=True, exist_ok=True)
+                (root / source).write_text("/* one */\n")
+            with patch("folders.ROOT", root), patch("bytematch.ROOT", root):
+                tables = [dict(source=vu, section=".data", address=0x2000, size=32),
+                          dict(source=table, section=".data", address=0x2020, size=16)]
+                doc = report(units_for("main", rows, 16, 48, tables=tables, data_start=0x2000))
+                bytematch.validate(doc)
+                self.assertEqual((doc["measures"]["matched_data"], doc["measures"]["complete_data"]), ("48", "32"))
+                units = {u["metadata"].get("source_path"): u for u in doc["units"]}
+                self.assertTrue(units[vu]["metadata"]["complete"])
+                self.assertFalse(units[table]["metadata"]["complete"])
+                units[table]["metadata"]["complete"] = True
+                with self.assertRaises(ValueError):
+                    bytematch.validate(doc)
+
     def test_partial_file(self):
         rows = [function("one", "shared"), function("two", "draft"), function("three", "skipped")]
         doc = report(units_for("main", rows, 64, 32))
@@ -188,7 +210,7 @@ class ReportTests(unittest.TestCase):
         bytematch.validate(doc)
         self.assertEqual((doc["measures"]["matched_data"], doc["measures"]["total_data"]), ("32", "32"))
         unit = next(u for u in doc["units"] if u["name"] == "main/linker/alignment")
-        self.assertEqual(unit["measures"]["matched_data"], "11")
+        self.assertEqual((unit["measures"]["matched_data"], unit["measures"]["complete_data"]), ("11", "11"))
         for bad in (dict(pad, padding=8), dict(pad, padding=256), dict(pad, size=3), dict(pad, address=0x2006, size=10),
                     dict(pad, size=27), dict(pad, extra=1)):
             with self.assertRaises(ValueError):

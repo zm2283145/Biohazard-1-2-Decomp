@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfmpv.c */
 /* CRI Sofdec video (SFMPV): the library's parameters, the start code search and the small parts of the module.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfmpv.c. */
@@ -12,9 +12,6 @@ extern char sfmpv_work[];
 extern SfdMpvCond sfmpv_para;
 extern SfdMpvWorkBufs sfmpv_rfb_adr_tbl;
 extern SfdMpvFrameBufs sfmpv_ta_adr_tbl;
-extern int sfmpv_picusr_errcnt;
-extern int sfmpv_ptype_tbl[];
-extern int sfmpv_discard_wsiz;
 int sfmpv_ChkFatal(void);
 int sfmpv_ExecServerSub(SfdPly *player);
 int sfmpv_IsPrepFrmEnough(SfdPly *player);
@@ -26,6 +23,14 @@ int sfmpv_GetTermSrc(SfdPly *player);
 int sfmpv_AddReadSub(SfdPly *player, char *body);
 int SFMPVF_IsTermDec(SfdPly *player);
 int SFMPVF_GetNumFrm(SfdPly *player);
+
+int sfmpv_discard_wsiz = 0;
+
+int sfmpv_ptype_tbl[6] = {
+    0, 1, 2, 3, 4, 0,
+};
+
+int sfmpv_picusr_errcnt = 0;
 
 /* Sets the parameters of video decoders made from now on, with one block of memory for the reference frames and one
    for the output frames, both rounded up to 64 bytes. */

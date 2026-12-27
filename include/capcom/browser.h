@@ -934,7 +934,8 @@ void Browser_EmptyHook(void);
 void Portal_FailStep(void);
 void Browser_UpdateFrame(void);
 void Browser_InitHook(void);
-void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size, u8 field, u8 maxlen, u8 *s1, u8 *s2, u8 *s3);
+void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size, u8 field, u8 maxlen, const u8 *s1, const u8 *s2,
+              const u8 *s3);
 s32 Page_Load(void);
 void Page_RequestImages(void);
 s8 Page_CheckImages(void);
@@ -2004,7 +2005,8 @@ void Browser_EmptyHook(void);
 void Portal_FailStep(void);
 void Browser_UpdateFrame(void);
 void Browser_InitHook(void);
-void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size, u8 field, u8 maxlen, u8 *s1, u8 *s2, u8 *s3);
+void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size, u8 field, u8 maxlen, const u8 *s1, const u8 *s2,
+              const u8 *s3);
 s32 Page_Load(void);
 void Page_RequestImages(void);
 s8 Page_CheckImages(void);

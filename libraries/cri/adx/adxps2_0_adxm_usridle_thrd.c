@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_0_adxm_usridle_thrd.c */
 /* CRI ADX on the PS2: the two idle threads' functions.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -9,11 +9,8 @@
 #include "cri/svm.h"
 
 extern volatile int adxm_border_request;
-extern volatile int adxm_usridle_busy;
-extern volatile long long adxm_usridle_count;
 extern volatile long long adxm_usridle_exit_request;
 extern volatile long long adxm_usridle_exited;
-extern volatile long long adxm_mwidle_cnt;
 extern volatile int adxm_mwidleproc_exec_flag;
 extern volatile long long adxm_mwidle_loop;
 extern volatile long long adxm_mwidle_exit;
@@ -23,6 +20,12 @@ void adxm_SleepThread(void);
 int adxm_IsSetupThrdEx(void);
 int adxm_ResumeThread(int threadId);
 void adxm_WakeupThread(int threadId);
+
+volatile int adxm_usridle_busy = 0;
+
+volatile long long adxm_mwidle_cnt = 0;
+
+volatile long long adxm_usridle_count = 0;
 
 /* The user idle thread: runs the user idle servers, and sleeps when they have nothing to do or another thread waits
    for the end of a step. */

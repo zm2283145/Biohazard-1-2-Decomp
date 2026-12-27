@@ -1,11 +1,11 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxt_0_ADXT_GetNumSmplObuf.c */
 /* CRI ADX player: the samples in the output buffer.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c. */
 #include "cri/cri_adxt.h"
 #include "cri/adxerrs.h"
 
-extern char E02080837_ADXT_GetNumSmplObuf_parameter_error[];
+char E02080837_ADXT_GetNumSmplObuf_parameter_error[48] = "E02080837 ADXT_GetNumSmplObuf: parameter error";
 
 /* How many decoded samples of channel ch wait to be played. -1, after an error report, for a bad argument. */
 // src: DW4 src/cri/adxt.c ADXT_GetNumSmplObuf

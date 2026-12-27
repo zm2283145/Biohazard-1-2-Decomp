@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BC7270_3.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol.
    TLSv1_client_method: the TLS 1 client method, built from the base method on first use.
@@ -19,6 +19,8 @@ extern struct ssl_st;
 extern int ssl3_connect(struct ssl_st *);
 
 extern SSL_METHOD *tls1_get_client_method(int version);
+
+char D_0071F7A8[40] = "TLSv1 part of SSL-C 2.1.0 06-Mar-2001";
 
 // src: PES6 src/overlays/https/func_00BC7270.c func_00BC7270
 SSL_METHOD *TLSv1_client_method(void) {

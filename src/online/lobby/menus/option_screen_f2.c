@@ -32,6 +32,16 @@ void ui_draw_set_color(s32);
 void ui_draw_set_size(s32);
 void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 
+u32 f2_D_005F92D0[4] = {
+    0x0000F182U, 0x00000000U, 0x00009383U, 0x00000000U,
+};
+
+u8 f2_D_005F92E0[4] = {
+    221, 0, 0, 0,
+};
+
+char f2_D_005F94C0[16] = "%2d/2";
+
 /* Widget task: sets the widget's colour from the table D_005E89A0, by the chosen area (area[7]).
    @bug: the clamp lets index 0xA read past the ten colours.
    File 2 only. */

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > bn_genexp.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (bn_genexp.c). The exponent programs of the word
    method: BN_gen_exp_bits serializes an exponent into a header [lenHi, lenLo, windowBits, tableSize] and the windows of
@@ -19,6 +19,40 @@ extern const unsigned char g_exp_tab_e3[12];
 extern const unsigned char g_exp_tab_e17[12];
 
 extern const unsigned char g_exp_tab_e65537[12];
+
+extern unsigned char D_0071B4C8[];
+extern unsigned char D_0071B4CC[];
+
+unsigned int D_0071B490[8] = {
+    0x00010006U, 0x00010002U, 0x00010003U, 0x00010002U, 0x00010004U, 0x00010002U, 0x00010003U, 0x00010002U,
+};
+
+unsigned int D_0071B4B0[4] = {
+    0x00010005U, 0x00010002U, 0x00010003U, 0x00010002U,
+};
+
+unsigned int D_0071B4C0[4] = {
+    0x00010004U, 0x00010002U, 0x00010003U, 0x00010002U,
+};
+
+const unsigned char *D_007153B0[7] = {
+    (const unsigned char *)(D_0071B4CC + 0x3),
+    (const unsigned char *)(D_0071B4CC + 0x2), (const unsigned char *)D_0071B4CC,
+    (const unsigned char *)D_0071B4C8, (const unsigned char *)D_0071B4C0, (const unsigned char *)D_0071B4B0,
+    (const unsigned char *)D_0071B490,
+};
+
+const unsigned char D_0071B460[12] = {
+    0, 8, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
+};
+
+const unsigned char D_0071B470[12] = {
+    0, 8, 1, 1, 1, 4, 1, 0, 0, 0, 0, 0,
+};
+
+const unsigned char D_0071B480[12] = {
+    0, 8, 1, 1, 1, 0x10, 1, 0, 0, 0, 0, 0,
+};
 
 /* match: 64-bit words */
 // src: OPENBN ref/rcom-1.1.0/bn_genexp.c BN_gen_exp_bits

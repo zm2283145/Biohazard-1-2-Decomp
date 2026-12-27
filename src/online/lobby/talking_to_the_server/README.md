@@ -76,7 +76,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Lobby_ReadLobbyJoinedUsers` | Joined users of a lobby from its table entry (n - 1) |
 | `_cnet_RecvFromLbs_BothLobbyJoinUser` | The server tells how many users a lobby has |
 | `Cnet_GetLobbyStatusAt` | A lobby's status from its table entry (n - 1) |
-| `Lobby_CopyExplanation` | Copies out a lobby's explanation text |
+| `Lobby_CopyExplanation` | a US File 1 table entry holds no explanation |
 | `_cnet_RecvFromLbs_AnswerRoomNumOfRoom` | The server answers with the number of rooms |
 | `Lobby_ReadRoomJoinedUsers` | Joined users of a room from its table entry (n - 1) |
 | `_cnet_RecvFromLbs_BothRoomJoinUser` | The server tells how many users a room has |
@@ -144,7 +144,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_cnet_RecvFromLbs_AnswerAnnexExit` | The server's answer to leaving the annex: gives the result to the request's callback |
 | `Annex_RequestPlayerCount` | Asks how many players are in the annex; the callback gets the answer |
 | `__cnet_SendReq_MatchBattleCode` | Asks for the game session (0x6915 GAMESESSION) |
-| `__cnet_SendReq_AnnexExit` | Sends the request to leave the annex (0x6211); returns the packet's sequence number |
 | `__cnet_SendReq_RoomProperty` | Asks for a room's property; returns the packet's sequence number |
 | `_cnet_RecvFromLbs_AnswerPersonalDataRegisted` | The answer to the registration of the personal data: reports the result to the request's callback |
 | `cnLBS_Read_RoomStatus` | Asks for a room's status; cb is the callback |
@@ -166,14 +165,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `__cnet_SetEntryFloorInfo` | The plaza (kind 0), lobby (1) or room (2) the player asked to enter is now the one the player is in |
 | `_cnet_RecvFromLbs_AnswerPlazaName` | A plaza's name: stores it in the plaza table and as the last received item |
 | `_cnet_RecvFromLbs_BothPlazaStatus` | A plaza's status: stores it in the plaza table and as the last received item |
-| `_cnet_RecvFromLbs_BothPlazaExplain` | A plaza's explanation: stores it in the plaza table |
+| `_cnet_RecvFromLbs_BothPlazaExplain` | a US File 1 table entry holds no explanation |
 | `_cnet_RecvFromLbs_AnswerLobbyName` | A lobby's name: stores it in the lobby table and as the last received item |
 | `_cnet_RecvFromLbs_BothLobbyStatus` | A lobby's status: stores it in the lobby table and as the last received item |
 | `cnLBS_Read_LobbyExplain` | Asks for a lobby's explanation; cb is the callback |
-| `_cnet_RecvFromLbs_AnswerLobbyExplain` | A lobby's explanation: stores it in the lobby table |
+| `_cnet_RecvFromLbs_AnswerLobbyExplain` | a US File 1 table entry holds no explanation |
 | `_cnet_RecvFromLbs_BothRoomStatus` | A room's status: stores it in the room table and as the last received item |
 | `_cnet_RecvFromLbs_BothRoomName` | A room's name: stores it in the room table and as the last received item |
-| `_cnet_RecvFromLbs_BothRoomExplain` | A room's explanation: stores it in the room table |
+| `_cnet_RecvFromLbs_BothRoomExplain` | a US File 1 table entry holds no explanation |
 | `cnLBS_Get_RoomProperty` | Gives a room's property |
 | `_cnet_RecvFromLbs_BothRoomProperty` | A room's property: stores it in the room table |
 | `cnLBS_Get_RoomLeaveUser` | Copies out the record of the user who left the room |
@@ -224,6 +223,12 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `UserSearch_RequestByIdF2` | File 2's own request to search for a player by their 6-byte id (0x6707); returns the packet's sequence number |
 | `func_00557770` | File 2's own sender of message 0x61A1, which carries no data |
 | `Cnet_GetPlazaCountF2` | Copies out the number of plazas (File 2's own copy) |
+
+### [cnlbs_annex_exit.c](cnlbs_annex_exit.c)
+
+| Function | What it does |
+|---|---|
+| `__cnet_SendReq_AnnexExit` | Sends the request to leave the annex (0x6211); returns the packet's sequence number |
 
 ### [cnlbsd.c](cnlbsd.c)
 
@@ -496,10 +501,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_0054CAC0` | A message from another player: unless the sender is in D_008B5440, moves the kept message lines down one (up to 8), puts the new one first and plays the ... |
 | `RoomMembers_DropLeaver` | A player left: drops them from the four member slots, moves the others up and clears the last |
 | `RoomMember_Leave` | A member leaving the room (screen 0xC): removes it from the room's member list and from the 0x820-byte records at 0xC3048 of the data gScreenWorkMem points to, ... |
-
-### [lobby_modal_tables_f1.c](lobby_modal_tables_f1.c)
-
-**File 1 only.**
 
 ### [lobby_modal_tables_f2.c](lobby_modal_tables_f2.c)
 

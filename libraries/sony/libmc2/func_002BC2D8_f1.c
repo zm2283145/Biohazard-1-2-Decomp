@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > libmc2 > func_002BC2D8_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002BC2D8.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -32,13 +32,14 @@ extern void sceMc2SifCallback(void);
 
 extern E2BB520 *SyncDma(int);
 
-extern char D_002234C8[];
 
 extern int scePrintf(const char *, ...);
 
 extern void *memcpy(void *, const void *, unsigned int);
 
 extern void SyncDCache(void *, void *);
+
+char D_002234C8[48] = "libmc2: Invalid data length (over 8192)\n";
 
 /* Writes n pages, at most 0x2000 bytes, from buf (command 2); returns n, or 0 when it fails. */
 // src: SYPHON src/lib/func_002BC2D8.c _sceMcCoreWritePage

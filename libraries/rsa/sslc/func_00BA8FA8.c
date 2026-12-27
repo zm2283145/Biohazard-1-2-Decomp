@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BA8FA8.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    BN_default_init: initialises the big number library once, guarded by a flag it clears.
@@ -8,9 +8,10 @@
 
 M2C_UNK BN_library_init(M2C_UNK *);
 
-extern s32 D_007153D0;
 
 extern char D_0071B500[];
+
+s32 D_007153D0 __attribute__((aligned(8))) = 1;
 
 // src: PES6 src/overlays/https/func_00BA8FA8.c func_00BA8FA8
 s32 BN_default_init(void) {

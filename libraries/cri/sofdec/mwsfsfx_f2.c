@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > sofdec > mwsfsfx_f2.c */
 /* CRI Sofdec effects: composition mode, output Z values, Z tables and largest alpha value.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsfx.c. */
@@ -14,19 +14,28 @@
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char D_00228570[];
 extern char D_00228620[];
-extern char D_00228658[];
-extern char D_00228690[];
-extern char D_002286C8[];
-extern char D_00228788[];
-extern char D_002287B8[];
-extern char D_002287E8[];
-extern char D_00228818[];
-extern char D_00228958[];
 
 void *MWSFSFX_GetSfxHn(MwsfdPly *ply);
 void mwsfsfx_CnvFrmInfToSfx(MwsfdPly *ply, MwsfdFrm *frm, SfxFrame *prm);
+
+char D_00228570[56] = "E2011915: mwPlyFxGetCompoMode: handle is invalid.";
+
+char D_00228658[56] = "E2011919: mwPlyFxGetOutZscale: handle is invalid.";
+
+char D_00228690[56] = "E2011920: mwPlyFxSetOutZoffset: handle is invalid.";
+
+char D_002286C8[56] = "E2011921: mwPlyFxGetOutZoffset: handle is invalid.";
+
+char D_00228788[48] = "E202283: MWSFD_MakeTblZ16: handle is invalid.";
+
+char D_002287B8[48] = "E202284: MWSFD_MakeTblZ16: getfrm is failed.";
+
+char D_002287E8[48] = "E202285: MWSFD_MakeTblZ32: handle is invalid.";
+
+char D_00228818[48] = "E202286: MWSFD_MakeTblZ32: getfrm is failed.";
+
+char D_00228958[48] = "E304161: MWSFD_GetMaxAlpha: handle is invalid.";
 
 /* The composition mode of the movie's frames. 0, after an error report, when the player handle is not valid. */
 // src: DW4 src/cri/mwsfsfx.c mwPlyFxGetCompoMode

@@ -73,7 +73,7 @@ void Actor_QueueReaction(DrawObjFull *o, u8 code);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void request_bank2_sound_remapped();
 void Job_Clear();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void publish_selected_notification_ID_duration_and_active_record_candidate(u8 n, u16 v);
 void request_or_release_timed_claim_slot_using_local_session_owner();
 s32 classify_timed_claim_slot_against_local();

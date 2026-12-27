@@ -40,7 +40,7 @@ void Char_StepSupportPartner(DrawObjFull *o);
 extern u16 D_0038968C[];
 
 DrawObjFull *Char_GetLinked();
-void func_00340310();
+void f2_func_00340310();
 void flvecApplyMat33_2();
 u16 random_number(s32 n);
 s8 gate_actor_health_adjustment_and_refresh_remote_class_candidate();

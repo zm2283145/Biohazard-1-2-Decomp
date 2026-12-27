@@ -56,6 +56,66 @@ s32 flSndSetRev(u32 core, u32 mode, s32 depth, s32 delay, s32 feedback);
 void attenuate_spatial_sound_and_request(s32 bank, s32 id, s32 unused, f32 *pos, s32 k, s32 once, s32 flag);
 s32 copy_sound_source_position(void *obj, f32 *pos);
 
+#ifdef VERSION_F2
+void f2_func_001B9240();
+#endif
+
+#ifdef VERSION_F2
+void func_001B9520();
+
+void func_001B96E0();
+#else
+void service_room_sound_following_actor();
+
+void service_room_sound_retrigger();
+
+void service_room_sound_spatial();
+#endif
+
+#ifdef VERSION_F2
+void (*D_0021C9A0[18])(RoomSound *s) = {
+    (void (*)(RoomSound *s))f2_func_001B9240,
+    (void (*)(RoomSound *s))func_001B9520,
+    (void (*)(RoomSound *s))func_001B96E0,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+};
+#else
+void (*D_002170D0[18])(RoomSound *s) = {
+    (void (*)(RoomSound *s))service_room_sound_spatial,
+    (void (*)(RoomSound *s))service_room_sound_retrigger,
+    (void (*)(RoomSound *s))service_room_sound_following_actor,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+};
+#endif
+
 /* Tells whether byte 6 of the actor's resource definition is set.
    Both games. */
 s32 test_thing_def_flag_nonzero(Thing *t) {

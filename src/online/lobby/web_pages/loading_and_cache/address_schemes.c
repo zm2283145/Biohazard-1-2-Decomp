@@ -8,6 +8,33 @@
 #include "netwk_lobby_screens.h"
 #include "address_schemes_decls.h"
 
+extern u8 D_005F35F8[];
+extern u8 D_005F3608[];
+extern u8 D_005F3618[];
+
+char D_005F35E8[] = "file://";
+
+char D_005F35F0[48] = "http://\0"
+                      "https://\0\0\0\0\0\0\0\0"
+                      "memory://\0\0\0\0\0\0\0"
+                      "lbs://";
+
+char D_005F3620[48] = "afs://\0\0"
+                      "javascript:\0\0\0\0\0"
+                      "http:///\0\0\0\0\0\0\0\0"
+                      "../";
+
+char *UrlSchemeList[8] = {
+    (char *)D_005F35E8,
+    (char *)D_005F35F0,
+    (char *)D_005F35F8,
+    (char *)D_005F3608,
+    (char *)D_005F3618,
+    (char *)D_005F3620,
+    NULL,
+    NULL,
+};
+
 /* Puts the letters A to Z of p in lower case.
    File 1 JP/US + File 2 only.
    Both games. */

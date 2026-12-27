@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bio > b_print.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (b_print.c).
    BIO_printf: formats into a static 1024 byte buffer and writes it to a BIO. */
@@ -75,6 +75,10 @@ extern char D_0071B3A8[];
 /* match: the original's __FILE__ string stays in the game's data. */
 #undef __FILE__
 #define __FILE__ D_0071B3A8
+
+int D_00715370 = 0;
+
+char D_0071B3A8[24] = "./bio/../bio/b_print.c";
 
 /* @bug: vsprintf writes into the 1024 byte buffer without a limit. SSLeay does the same. */
 // src: OPENBN ref/sslc-2.1.0/crypto/bio/b_print.c BIO_printf

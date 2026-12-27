@@ -32,6 +32,36 @@ void *memset(void *, int, unsigned int);
 void widget_alpha_fade_out(F2FadeWidget *w);
 void widget_alpha_fade_in(F2FadeWidget *w);
 
+F2RowPos D_005D4100 = {
+    {
+        { 34, 65 },
+        { 34, 121 },
+        { 34, 177 },
+        { 34, 233 },
+        { 34, 289 },
+        { 474, 65 },
+        { 474, 121 },
+        { 474, 177 },
+        { 474, 233 },
+        { 474, 289 },
+    },
+};
+
+F2RowPos D_005D41F0 = {
+    {
+        { 272, 176 },
+        { 272, 304 },
+        { 337, 304 },
+        { 361, 193 },
+        { 280, 73 },
+        { 416, 128 },
+        { 208, 112 },
+        { 336, 272 },
+        { 192, 224 },
+        { 432, 232 },
+    },
+};
+
 /* Widget task: the cursor beside the chosen row; widget 0 scrolls it.
    File 2 only. */
 void func_00546CA0(NetWidget *w) {

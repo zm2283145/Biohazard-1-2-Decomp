@@ -31,7 +31,7 @@ void clear_active_byte_zero_for_both_actor_animation_track_banks();
 void *Effect_SpawnWithCounter();
 void func_00701FE0();
 void func_003404F0();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Dog_ChangeMotion(Thing *t, s32 motion, f32 start);
 void Knockback_StartRandomPair();
 s32 Enemy_ApplyHitDamage();

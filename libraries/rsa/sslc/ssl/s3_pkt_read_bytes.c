@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > s3_pkt_read_bytes.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (s3_pkt.c).
    ssl3_read_bytes: returns bytes of the wanted record type, handling alerts, change cipher spec, hello requests and
@@ -79,10 +79,15 @@ int do_change_cipher_spec();
 
 extern char D_0071E148[];
 
-extern char D_0071E150[];
 
 // src: OPENBN ref/sslc-2.1.0/ssl/s3_pkt.c ssl3_read_bytes
 #line 733
+
+#ifdef VERSION_F2
+char D_0071E150[] = "SSL alert number ";
+#else
+char D_0071E150[24] = "SSL alert number ";
+#endif
 
 /* @bug: on renegotiation the new state is chosen by new_session OR SSL_ST_BEFORE, which is never zero, so it is
    always SSL_ST_ACCEPT, even on a client. SSLeay has the same precedence slip. */

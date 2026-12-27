@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0 -mlong32 -fno-strength-reduce -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -mlong32 -fno-strength-reduce -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > http_connect.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp): asking a proxy for a tunnel (CONNECT), and opening a client's
    connection on a thread of its own while this one waits, with a kernel alarm for the connect timeout. Written from
@@ -36,6 +36,25 @@ extern char D_0071A470[]; /* "200 " */
 extern char D_0071A480[]; /* "libhttp open" */
 extern char D_0071A490[]; /* "libhttp c_wait0" */
 extern char D_0071A4A0[]; /* "libhttp c_wait1" */
+
+char D_0071A438[] = "%d";
+
+char D_0071A440[16] = "CONNECT ";
+
+char D_0071A450[32] =
+    ":\0\0\0\0\0\0\0"
+    " HTTP/1.0\015\n\015\n\0\0\0"
+    "HTTP";
+
+char D_0071A470[16] =
+    "200 \0\0\0\0"
+    "HTTPS";
+
+char D_0071A490[16] = "libhttp c_wait0";
+
+char D_0071A4A0[16] = "libhttp c_wait1";
+
+char D_0071A480[16] = "libhttp open";
 
 /* Sends the proxy a CONNECT for the client's host and reads its answer. Returns 0 when it says 200, else -1 with the
    error set and the socket closed.

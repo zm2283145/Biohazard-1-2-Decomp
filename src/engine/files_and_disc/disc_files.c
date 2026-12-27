@@ -152,3 +152,13 @@ s32 get_file_length(const char *name) {
     return size;
 }
 
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gDiscPrefix[8] = "cdrom0:";
+
+#ifdef VERSION_F2
+char gDiscFileVersion[] = ";1";
+#else
+char gDiscFileVersion[16] = ";1";
+#endif

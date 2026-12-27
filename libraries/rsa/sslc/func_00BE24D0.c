@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BE24D0.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    X509_PUBKEY_set: builds a public key info record from a key, with DSA parameters when they are to be saved.
@@ -90,7 +90,7 @@ extern int i2d_PublicKey(EVP_PKEY *key, unsigned char **output);
 
 extern int R_locked_add(int *reference, int amount, int lock, char *file, int line);
 
-extern char D_0071FAC0[];
+char D_0071FAC0[48] = "./crypto/asn1/../../crypto/asn1/x_pubkey.c";
 
 // src: PES6 src/overlays/https/func_00BE24D0.c func_00BE24D0
 int X509_PUBKEY_set(X509_PUBKEY **out, EVP_PKEY *key) {

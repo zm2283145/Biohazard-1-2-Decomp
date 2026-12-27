@@ -12,6 +12,7 @@
 #include "lobby_web_pages_browser_steps_decls.h"
 #include "screens_start_and_close_f1_decls.h"
 
+char D_005F8090[32] = "\203\112\203\176\201\133\203\206\201\105\203\162\203\137\203\223";
 
 /* Runs the network settings screens one step a frame: sets them up, sets the yes/no font, then runs
    run_settings_screens until it ends. 1 once done, -1 when the player gave up, 0 meanwhile.

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > adx > adxt_0_ADXT_SetLpFlg_f1.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -8,7 +8,7 @@
 
 #include "cri/adxrna.h"
 
-extern char E02080828_ADXT_SetLpFlg_parameter_error[];
+char E02080828_ADXT_SetLpFlg_parameter_error[48] = "E02080828 ADXT_SetLpFlg: parameter error";
 
 /* Switches looping on or off. */
 // src: DW4 src/cri/adxt.c ADXT_SetLpFlg

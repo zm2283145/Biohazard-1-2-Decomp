@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfxz.c */
 /* CRI SFX, depth part (SFXZ): its handles, the depth range and the tables from brightness to depth.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfxz.c. */
@@ -24,8 +24,10 @@ int SFXZ_GetZbufType(void);
 extern char D_002230C8[];
 extern char D_002230D0[];
 extern char D_002230D8[];
-extern char D_00223118[];
-extern char D_00222D40[];
+
+char D_00222D40[48] = "E201313: sfxcnv_CnvZbitToCft : zbit is invalid.";
+
+char D_00223118[104] = "E201314: SFXZ_SetZclip : zclip is invalid.\0\0\0\0\0\0\nCRI SUD/PS2EE Ver.0.03 Build:Jul 29 2003 15:13:53\n\0\0\0\0";
 
 /* Takes a free depth handle, or 0 when there is none. */
 // src: DW4 src/cri/sfxz.c SFXZ_Create

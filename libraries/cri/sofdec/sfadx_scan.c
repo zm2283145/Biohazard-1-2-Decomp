@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfadx_scan.c */
 /* CRI Sofdec audio element (ADX): the steps that bring the audio into ADXT, lined up with the video; time, pause and
    seek.
@@ -14,7 +14,6 @@
 #include "libc/math_2.h"
 #include "cri/cri_adxt.h"
 
-extern char sfadxt_silence[];
 
 void sfadxt_GetFreeChunk(SfdSj *sj, int n, SfdSjChunk *ck);
 void sfadxt_PutDataChunk(SfdSj *sj, int len, SfdSjChunk *ck);
@@ -29,6 +28,10 @@ int sfadxt_InsertSilence(SfdPly *h, int nch, int size);
 int sfadxt_AdjDiscard(char *records, int length, int *found);
 int sfadxt_GetNchSfreq(SfdPly *h, int *nch, int *rate);
 char *sfadxt_SearchAlign(SfdPly *h, char *buf, int size);
+
+char sfadxt_silence[32] =
+    "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "(c)CRI";
 
 /* Audio element: sets the playback speed, in thousandths, as a change of pitch in semitones and cents. */
 // src: DW4 src/cri/sfadx.c SFADXT_SetSpeed

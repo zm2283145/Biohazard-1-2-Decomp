@@ -23,6 +23,70 @@ void copy_markup_tag(void);
 void *memset(void *, int, u32);
 char *strcpy(char *, const char *);
 
+extern u8 D_005F2A48[];
+extern u8 D_005F2A58[];
+extern u8 D_005F2A68[];
+extern u8 D_005F2A78[];
+#ifdef VERSION_F2
+extern u8 f2_D_005F1278[];
+#else
+extern u8 D_005F2A88[];
+#endif
+
+#ifdef VERSION_F2
+char D_005F1280[16] =
+    "BODY\0\0\0\0"
+    "SIZE";
+
+char D_005F12A0[16] =
+    "CENTER\0\0"
+    "LEFT";
+
+u32 D_005F12C0[4] = {
+    0x00000043U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+char f2_D_005F1290[16] =
+    "COLOR\0\0\0"
+    "BR";
+
+char f2_D_005F12B0[16] =
+    "RIGHT\0\0\0"
+    "LF";
+
+char *D_005DE530[12] = {
+    (char *)f2_D_005F1278, (char *)D_005F1280, (char *)D_005F2A48, (char *)f2_D_005F1290, (char *)D_005F2A58,
+    (char *)D_005F12A0, (char *)D_005F2A68, (char *)f2_D_005F12B0, D_005F2A38, (char *)D_005F2A78, (char *)D_005F12C0,
+    NULL,
+};
+#else
+char D_005F2A40[16] =
+    "DUMMY\0\0\0"
+    "BODY";
+
+char D_005F2A50[16] =
+    "SIZE\0\0\0\0"
+    "COLOR";
+
+char D_005F2A60[16] =
+    "BR\0\0\0\0\0\0"
+    "CENTER";
+
+char D_005F2A70[16] =
+    "LEFT\0\0\0\0"
+    "RIGHT";
+
+u32 D_005F2A80[4] = {
+    0x0000464CU, 0x00000000U, 0x00000043U, 0x00000000U,
+};
+
+char *D_005DE530[12] = {
+    (char *)D_005F2A40, (char *)D_005F2A48, (char *)D_005F2A50, (char *)D_005F2A58, (char *)D_005F2A60,
+    (char *)D_005F2A68, (char *)D_005F2A70, (char *)D_005F2A78, D_005F2A38, (char *)D_005F2A80, (char *)D_005F2A88,
+    NULL,
+};
+#endif
+
 /* a lead byte of a two-byte Shift-JIS character
    Both games. */
 static inline int is_kanji_lead(u8 c) {
@@ -162,3 +226,16 @@ void apply_markup_tag(NetHtmlRun *run) {
     }
     D_0064AF82[0] = i;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char D_005F2A38[16] =
+    "END\0\0\0\0\0"
+    "DUMMY";
+#else
+/* The text message_markup stores in place of a tag that is too long. (The six words before it are
+   CallBack_Event_Login's switch table, which its C now makes.) */
+char D_005F2A38[] = "END";
+#endif

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfcre_0_MWSFD_Malloc.c */
 /* CRI Sofdec player, creation: taking memory.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfcre.c. */
@@ -6,10 +6,11 @@
 
 #define MWSFD_MALLOC_MAX 32
 
-extern char E2053001_MWSFD_Malloc_cnt_over[];
 void *mwsfcre_OrgMalloc(MwsfdPly *ply, int size);
 void *mwsfcre_UsrMalloc(int size);
 int mwsfcre_IncMallocCnt(MwsfdPly *ply);
+
+char E2053001_MWSFD_Malloc_cnt_over[40] = "E2053001 MWSFD_Malloc: cnt over.";
 
 /* Takes a block from the player's work area if it has one, otherwise through the user's malloc function, and notes
    it for mwsfcre_AllFree; 0 on an error. */

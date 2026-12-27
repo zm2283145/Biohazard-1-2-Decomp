@@ -134,3 +134,19 @@ void sfmps_UpdateOther(SfdPly *hn) {
     sys->stmidVid = prm->firstVid;
     sys->stmidAud = prm->firstAud;
 }
+
+#ifndef VERSION_F2   /* File 2's is in sfd_mps_f2.c */
+int SFMPS_Init();
+int SFMPS_Finish();
+int SFMPS_ExecServer();
+int SFMPS_Create();
+int SFMPS_Destroy();
+int SFMPS_Seek();
+
+/* the stream splitter's functions, as the playback server calls them */
+void *sfmps_handler[14] = {
+    SFMPS_Init, SFMPS_Finish, SFMPS_ExecServer, SFMPS_Create, SFMPS_Destroy,
+    SFMPS_Standby, SFMPS_Start, SFMPS_Stop, SFMPS_Pause, SFMPS_GetWrite,
+    SFMPS_AddWrite, SFMPS_GetRead, SFMPS_AddRead, SFMPS_Seek,
+};
+#endif

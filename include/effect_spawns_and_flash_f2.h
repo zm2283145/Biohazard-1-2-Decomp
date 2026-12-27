@@ -86,7 +86,7 @@ extern u8 D_0071F5D2[];    /* the effect of kind 0x92 */
 
 u16 random_number(s32 n);
 void func_003404F0();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 Obj250L *Effect_AllocForId();
 f32 Coll_GetFloorHeight();
 void func_00341EB0();

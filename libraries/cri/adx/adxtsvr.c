@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxtsvr.c */
 /* CRI ADXT server: the states a playing handle goes through (header, start, playing, end), its loop and link
    points, and the watch for stalled reads.
@@ -9,9 +9,18 @@
 #include "cri/adxdcd.h"
 #include "cri/adxcrs.h"
 
-extern int adxt_eos_rna_ndata;
 extern volatile int adxt_vsync_cnt;
 void adxt_trap_entry(void *obj);
+
+int adxt_dbg_nch __attribute__((aligned(8))) = 0;
+
+int adxt_eos_rna_ndata = 0;
+
+char D_0021D370[64] = "E9081001 adxt_stat_decinfo: can't play this number of channels";
+
+char D_0021D3C8[48] = "E02080842 ADXT_ExecHndl: parameter error";
+
+int adxt_dbg_ndt = 0;
 
 /* Trap at the loop start: keeps the decoder's history there and arms the loop-end trap. */
 // src: DW4 src/cri/adxtsvr.c adxt_trap_entry_lps

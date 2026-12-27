@@ -1010,7 +1010,7 @@ u32 D_00709270[4] = {
 
 /* D_007097E0 is the jump table of Effect_SampleTrackPose, built from C. */
 
-/* D_00709980 is the jump table of MotEvent_Effect, built from C. */
+/* the jump table of MotEvent_Effect comes from its C */
 
 /* D_00709A90 is the jump table of select_interaction_response_code_from_actor_policy_and_contact_candidate, built from C. */
 

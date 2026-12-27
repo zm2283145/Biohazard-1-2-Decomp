@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfsvr.c */
 /* CRI Sofdec server: starting playback, the vertical sync work and a player's step.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsvr.c. */
@@ -19,6 +19,12 @@ void SFD_VbIn(void);
 void mwsfsvr_SyncStartSst(MwsfdPly *ply);
 int MWSFSVM_Unlock(int *flag);
 int mwSfdExecDecSvrHndl(MwsfdPly *ply);
+
+int mwg_field_no = 0;
+
+MwsfdPly *mwsfd_hn_last = 0;
+
+volatile int mwg_vcnt = 0;
 
 /* Asks the server to stay out of the player and waits, up to 10 frames, until it has left it. */
 // src: DW4 src/cri/mwsfsvr.c mwsfsvr_ExecForceSvrBdr

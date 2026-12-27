@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2
+// cc: ee-gcc2.96 -O2 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > func_001A8738.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/ntgui2eu/sdk/libkernel/func_001A8738.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -28,6 +28,25 @@ extern const float D_00600D10[];
 #define one ((float)1.0)
 #define two8 ((float)2.5600000000e+02)
 #define twon8 ((float)3.9062500000e-03)
+
+const int init_jk[4] = {
+    4, 7, 9, 0,
+};
+
+const float PIo2[16] = {
+    1.5703125000e+00, /* 0x3fc90000 */
+    4.5776367188e-04, /* 0x39f00000 */
+    2.5987625122e-05, /* 0x37da0000 */
+    7.5437128544e-08, /* 0x33a20000 */
+    6.0026650317e-11, /* 0x2e840000 */
+    7.3896444519e-13, /* 0x2b500000 */
+    5.3845816694e-15, /* 0x27c20000 */
+    5.6378512969e-18, /* 0x22d00000 */
+    8.3009228831e-20, /* 0x1fc40000 */
+    3.2756352257e-22, /* 0x1bc60000 */
+    6.3331015649e-25, /* 0x17440000 */
+    0.0, 1.0, 256.0, 0.00390625, 0.0,
+};
 
 // src: PES6 src/overlays/ntgui2eu/sdk/libkernel/func_001A8738.c func_001A8738
 int func_001A8738(float *x, float *y, int e0, int nx, int prec, const __int32_t *ipio2)  {

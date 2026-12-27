@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > bio_scefd.c */
 /* NETHTTP.BIN: Sony's file-descriptor BIO for SSL-C: its control call and reading a line. The control call is
    SSL-C's file_ctrl (bss_file.c) moved onto sceOpen and sceLseek; it keeps the open mode as text next to the
@@ -32,7 +32,7 @@ int sceRead(int fd, void *buf, int n);
 
 int scefd_free(BIO *b);
 
-extern char D_0071BA30[];
+char D_0071BA30[16] = "\n";
 
 /* "\n" */
 

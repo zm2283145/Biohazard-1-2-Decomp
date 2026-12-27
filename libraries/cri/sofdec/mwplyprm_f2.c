@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > sofdec > mwplyprm_f2.c */
 /* CRI Sofdec player: channels, counts and speed.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwplyprm.c. */
@@ -11,20 +11,30 @@
 #include "cri/sfd_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char D_00227B88[];
-extern char D_00227C50[];
 extern char D_00227C80[];
-extern char D_00227CA8[];
-extern char D_00227CD8[];
-extern char D_00227D08[];
-extern char D_00227D38[];
-extern char D_00227EA8[];
 extern char D_00227FF8[];
-extern char D_002280C8[];
 
 void *MWSFD_GetAdxtHn(MwsfdPly *ply);
 void MWSFD_GetPlyInf(MwsfdPly *ply, SfdPlyInf *inf);
 void MWSFD_GetMvInf(MwsfdPly *ply, SfdMvInf *inf);
+
+char D_00227B88[48] = "E1122639: mwPlyGetAdxtHn: handle is invalid.";
+
+char D_00227C50[48] = "E1122616 mwPlySetAudioCh: handle is invalid.";
+
+char D_00227CA8[48] = "E2080801 mwPlyGetNumAudioCh: handle is invalid.";
+
+char D_00227CD8[48] = "E2080601 mwPlySetVideoCh: handle is invalid.";
+
+char D_00227D08[48] = "E2080602 mwPlySetVideoCh: Invalid ch no.";
+
+char D_00227D38[48] = "E2080802 mwPlyGetNumVideoCh: handle is invalid.";
+
+char D_00227EA8[56] = "E1122620: mwPlyGetNumTotalDec: handle is invalid.";
+
+char D_002280C8[48] = "E302251: mwPlySetSpeed: handle is invalid.";
+
+char f2_D_00227C80[40] = "E10911A mwPlySetAudioCh: Invalid ch no.";
 
 /* The ADX player that plays the movie's sound. 0, after an error report, when the player handle is not valid. */
 // src: DW4 src/cri/mwplyprm.c mwPlyGetAdxtHn

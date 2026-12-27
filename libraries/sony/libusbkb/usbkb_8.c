@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libusbkb > usbkb_8.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/usbkb/usbkb_8.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -12,6 +12,55 @@
 typedef struct { unsigned char key; char pad; unsigned short val; } K223F10;
 
 extern K223F10 D_004A5A50[2][21];
+
+K223F10 Keypad_table[2][21] = {
+    {
+        { 0x53, 0, 0x8053 },
+        { 0x54, 0, 47 },
+        { 0x55, 0, 42 },
+        { 0x56, 0, 45 },
+        { 0x57, 0, 43 },
+        { 0x58, 0, 10 },
+        { 0x59, 0, 0x804D },
+        { 0x5A, 0, 0x8051 },
+        { 0x5B, 0, 0x804E },
+        { 0x5C, 0, 0x8050 },
+        { 0x5D, 0, 0x805D },
+        { 0x5E, 0, 0x804F },
+        { 0x5F, 0, 0x804A },
+        { 0x60, 0, 0x8052 },
+        { 0x61, 0, 0x804B },
+        { 0x62, 0, 0x8049 },
+        { 0x63, 0, 0x804C },
+        { 0x67, 0, 61 },
+        { 0x85, 0, 44 },
+        { 0x86, 0, 61 },
+        { 0x8C, 0, 44 },
+    },
+    {
+        { 0x53, 0, 0x8053 },
+        { 0x54, 0, 47 },
+        { 0x55, 0, 42 },
+        { 0x56, 0, 45 },
+        { 0x57, 0, 43 },
+        { 0x58, 0, 10 },
+        { 0x59, 0, 49 },
+        { 0x5A, 0, 50 },
+        { 0x5B, 0, 51 },
+        { 0x5C, 0, 52 },
+        { 0x5D, 0, 53 },
+        { 0x5E, 0, 54 },
+        { 0x5F, 0, 55 },
+        { 0x60, 0, 56 },
+        { 0x61, 0, 57 },
+        { 0x62, 0, 48 },
+        { 0x63, 0, 46 },
+        { 0x67, 0, 61 },
+        { 0x85, 0, 44 },
+        { 0x86, 0, 61 },
+        { 0x8C, 0, 44 },
+    },
+};
 
 // src: SYPHON src/lib/usbkb/usbkb_8.c cnv_keypad
 unsigned int cnv_keypad(int set, unsigned char k)  {

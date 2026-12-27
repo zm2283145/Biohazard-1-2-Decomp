@@ -10,7 +10,6 @@ typedef struct { u8 unk0[8]; s8 on; s8 unk9; s16 frames; } F2Mark; /* 0xC */
 extern u8 *D_005DC3A4[];
 extern char D_005FD050[], D_005FD058[], D_005FD068[], f2_D_005FD060[];
 extern char **D_005DCD9C[], **D_005DCDA0[];
-extern s16 D_005EBAE0[];
 extern char *D_005DCF50[], *f2_D_005DCF40[];
 extern NetF2Friend tmp_friend_data[];
 extern F2Mark f2_D_006AE420[];
@@ -23,6 +22,36 @@ void ui_draw_set_color(s32);
 void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 void *memset(void *, int, unsigned int);
 void *strncpy(void *dst, const void *src, u32 n);
+
+char D_005F1050[16] = "  \220\332\221\261\222\206";
+
+char D_005F1060[16] = "  \226\242\220\332\221\261";
+
+char f2_D_005F1040[16] = "  \216\346\223\276\222\206";
+
+char f2_D_005F1070[16] = "\203Q\201[\203\200\222\206";
+
+char *f2_D_005DCF40[4] = {
+    (char *)f2_D_005F1040, (char *)D_005F1050, (char *)D_005F1060, (char *)f2_D_005F1070,
+};
+
+char D_005F1080[16] = "\216\346\223\276\216\270\224s";
+
+char *D_005DCF50[4] = {
+    (char *)D_005F1080, NULL, NULL, NULL,
+};
+
+s16 D_005EBAE0[8] = {
+    127, 159, 191, 223, 255, 287, 319, 0,
+};
+
+char D_005FD050[16] = {
+    37, 115, 37, 51, 100, 37, 115, 0, 37, 100, 0, 0, 0, 0, 0, 0,
+};
+
+char f2_D_005FD060[16] = {
+    37, 52, 100, 37, 115, 0, 0, 0, 37, 115, 0, 0, 0, 0, 0, 0,
+};
 
 /* Widget task: draws seven rows of the friend list from the first row shown: each friend's id, name, row number, a
    count (at most 9999) and state; a list with no friends shows its empty-list caption.

@@ -14,6 +14,20 @@
 #include "sce.h"
 #include "palettes_and_boards_decls.h"
 
+s8 han_zen_tbl_671[32] = {
+    -1, 6, 7, -1, -1, -1, 1, 2, -1, 14, 15, -1, -1, -1, 9, 10, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,
+};
+
+s8 daisyo_tbl_1423[32] = {
+    8, 9, 10, -1, -1, -1, 14, 15, 0, 1, 2, -1, -1, -1, 6, 7, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,
+};
+
+u8 palette_set_tbl[16] = {
+    0, 0, 0, 1, 0, 2, 0, 3, 1, 3, 4, 3, 0, 0, 0, 0,
+};
+
 /* Enter on the fixed-phrase palette (reibun, Capcom's word for example phrases): types the phrase under the cursor,
    unless the cursor is on the palette's own row (where its palette key sits: palette_set_tbl).
    File 1 JP/US + File 2 only.

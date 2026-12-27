@@ -20,9 +20,12 @@ void mcsls_send(void);
 void mcsls_set_error(int err, int errA, int errB);
 extern void (*_jump_tbl[])(void);
 #ifdef VERSION_F2
-extern s32 D_0024AE1C, D_0024AE18, D_00249560;
+extern s32 D_0023BBEC, D_0024AE18, D_00249560;
+
 extern s32 D_00325940[];        /* [1]: the most sent in one second, [2]: when */
+
 extern f32 mcsls_timeout_default; /* seconds without a queue flush that end the session */
+
 extern u8 gOptionsScenario[], gOptionsRoom[], D_003137BB[], D_003137BD[];
 #else
 extern s32 D_0023BBEC, D_0023BBE8;
@@ -35,6 +38,39 @@ void *memset(void *, int, u32);
 void tmplCCnNetMsg_CnClear(CCnNetMsg *m, void *buf, int size);
 int CnInetMcsInitialize(int sock);
 void mcsls_init(int sock, s8 me, u8 num);
+
+#ifndef VERSION_F2
+void mcsls_r0_close();
+void mcsls_r0_error();
+void mcsls_r0_start_init();
+#endif
+void mcsls_r0_game_move();
+void mcsls_r0_init();
+void mcsls_r0_pingpong();
+void mcsls_r0_user_drop();
+void mcsls_r0_wait_attend();
+void mcsls_r0_wait_start();
+#ifdef VERSION_F2
+void func_001CCAF0();
+void func_001CCB60();
+void func_001CCB70();
+#endif
+
+#ifdef VERSION_F2
+void (*_jump_tbl[12])(void) = {
+    (void (*)(void))mcsls_r0_init, (void (*)(void))mcsls_r0_wait_attend, (void (*)(void))mcsls_r0_pingpong,
+    (void (*)(void))mcsls_r0_wait_start, (void (*)(void))func_001CCAF0, (void (*)(void))mcsls_r0_game_move,
+    (void (*)(void))mcsls_r0_user_drop, (void (*)(void))func_001CCB60, (void (*)(void))func_001CCB70, NULL, NULL,
+    NULL,
+};
+#else
+void (*_jump_tbl[12])(void) = {
+    (void (*)(void))mcsls_r0_init, (void (*)(void))mcsls_r0_wait_attend, (void (*)(void))mcsls_r0_pingpong,
+    (void (*)(void))mcsls_r0_wait_start, (void (*)(void))mcsls_r0_start_init, (void (*)(void))mcsls_r0_game_move,
+    (void (*)(void))mcsls_r0_user_drop, (void (*)(void))mcsls_r0_error, (void (*)(void))mcsls_r0_close, NULL, NULL,
+    NULL,
+};
+#endif
 
 /* Reads a 16-bit value from a byte-swapped message.
    Both games. */
@@ -105,7 +141,7 @@ int mcsls_move(void) {
     t = mcsls_w.t_que + mcsls_w.dt;
     mcsls_w.t_que = t;
 #ifdef VERSION_F2
-    if (!(t <= mcsls_timeout_default)) {
+if (!(t <= mcsls_timeout_default)) {
         mcsls_set_error(4, mcsls_w.state, mcsls_w.step);
         mcsls_w.code = 0x12;
         if (mcsls_w.stallFrames >= MCSLS_STALL_LIMIT) {
@@ -134,7 +170,7 @@ int mcsls_move(void) {
         }
     }
 #else
-    if (!(t <= 50.0f)) {
+if (!(t <= 50.0f)) {
         mcsls_set_error(4, mcsls_w.state, mcsls_w.step);
         mcsls_w.code = 0x12;
         if (mcsls_w.stallFrames >= MCSLS_STALL_LIMIT) {
@@ -179,25 +215,39 @@ void mcsls_init(int sock, s8 me, u8 num) {
     mcsls_w.me = me;
     mcsls_w.sock = sock;
 #ifdef VERSION_F2
-    mcsls_w.num = num;
-    send_health_ans = 0;
-    mcsls_w.alive = num;
-    D_0024AE1C = 0;
-    D_0024AE18 = D_00249560;
-    mcsls_w.starting = 1;
-    mcsls_w.holdStart = 1;
-    D_00325940[0] = 0;
-    D_00325940[1] = 0;
-    D_00325940[2] = 0;
-    D_00325940[3] = 0;
+mcsls_w.num = num;
+
+send_health_ans = 0;
+
+mcsls_w.alive = num;
+#endif
+
+D_0023BBEC = 0;
+
+#ifdef VERSION_F2
+D_0024AE18 = D_00249560;
 #else
-    D_0023BBEC = 0;
-    mcsls_w.num = num;
-    D_0023BBE8 = 0;
-    mcsls_w.alive = num;
-    send_health_ans = 0;
-    mcsls_w.starting = 1;
-    mcsls_w.holdStart = 1;
+mcsls_w.num = num;
+
+D_0023BBE8 = 0;
+
+mcsls_w.alive = num;
+
+send_health_ans = 0;
+#endif
+
+mcsls_w.starting = 1;
+
+mcsls_w.holdStart = 1;
+
+#ifdef VERSION_F2
+D_00325940[0] = 0;
+
+D_00325940[1] = 0;
+
+D_00325940[2] = 0;
+
+D_00325940[3] = 0;
 #endif
     for (i = 0; i < mcsls_w.num; i++) {
         mcsls_w.pl[i].alive = 1;

@@ -21,7 +21,8 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | Function | What it does |
 |---|---|
 | `func_001BBFB0` | Draws the boot notice of the screen D_00313884 names: its picture and, for screen 3, its lines of text centred on the screen |
-| `boot_sequence_step` | Steps the boot sequence through its screens and fades |
+| `clear_setup_steps` | Clears the setup screens' step and timers: this file's own copy of clear_four_option_pairs |
+| `boot_sequence_step` | the language and the refresh rate are asked for first, and a button skips a notice |
 
 ### [bootinit.c](bootinit.c)
 
@@ -87,10 +88,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `func_001D40D0` | Builds the file name of asset n of the given kind, in File 2's second format, in a shared text buffer and returns it |
 | `load_event_list_to_addr` | Loads the event list to addr |
 | `load_event_list` | Loads the event list to addr |
-
-### [bootinit_tables_f2.c](bootinit_tables_f2.c)
-
-**File 2 only.**
 
 ### [boottask.c](boottask.c)
 
@@ -170,6 +167,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `end_movie_playback` | Ends movie playback: finishes Sofdec and stops the file system's threads if they are up |
 | `service_adx_vblank` | Runs the ADX sound manager's vertical blank work when it is active |
 | `flmwFlip` | Waits for the screen's vertical blank and swaps the displayed frame |
+| `tick_sync_counter` | Asks for the display swap, or, while the delay runs, counts that down instead (File 2: not_sorted_yet/own1_f2.c) |
 | `constant_zero_leaf_1AF5C0` | Returns 0 |
 | `get_frame_seconds` | Seconds the last frame took (always 0 in this build) |
 | `disabled_positioned_debug_text_sink` | A printf-style stub: returns 1 and prints nothing |
@@ -353,7 +351,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `apply_bgm_volume` | BGM volume (0-7); File 2 sets the streams' volume here |
 | `apply_saved_effect_gain` | Sets the sound effects' master gain from the saved effect volume and clears the room sound records |
 | `clear_all_four_room_sound_work_records` | Clears the four room sound records |
-| `start_session_options` | Start a session's options from the saved ones |
+| `start_session_options` | in the language of the setup screen, else English |
 | `apply_saved_options` | Takes the saved options into the running ones and applies the screen position and volumes |
 | `stop_three_stream_channels` | Stop streams that are playing |
 | `init_audio_streams` | Sets up the three ADX audio streams and their buffers; stops them and returns -1 when they were already set up |
@@ -386,6 +384,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `invoke_overlay_810F40_in_mode1` | Calls the overlay's entry at 0x820F30 when the session mode is 1 |
 | `route_session_op_two_zero_args` | A player is in the room now |
 | `route_session_op_810AC0_or_812B80` | Calls the overlay entry for the session mode (0: 0x820AA0, 1: 0x8229C0); modes 2 and 3 do nothing |
+| `route_session_pair_op` | Hands two numbers to the overlay for the session mode; modes 2 and 3 do nothing |
 | `unpause_three_nonnull_stream_channels` | Unpauses the three ADXT streams that are open |
 | `service_stream_volume_ramps` | Volume fades of the three ADX streams, once a frame |
 | `random_number` | Random numbers: 0 the game seed as is, 1 and 3 the next number from each generator (x \* 176 mod 65363), 2 a byte the game keeps |
@@ -444,6 +443,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `load_lobby_player_textures` | Loads the pictures of up to four entries of gLobbyPlayerPictureFiles listed in list (-1: none) into the entries after that |
 | `func_001D5200` | The status screen's textures (the "cockpit") and the room's item pictures |
 | `refresh_spk_spm_resource_tables` | Loads the room's sp and spm speech files into their places in gOptions.speech and binds their tables |
+| `clear_messages_or_speech` | Marks the messages' second part empty, or with 0 the room's speech |
 | `load_named_assets_pair` | Loads two fixed sound banks, into slots 1 and 12 |
 | `load_lobby_sound_bank` | Loads the selected lobby sound bank into slot 12, then starts the reverb effect with the 0x2500 setting |
 

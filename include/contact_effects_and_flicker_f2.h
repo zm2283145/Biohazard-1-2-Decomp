@@ -218,7 +218,7 @@ extern f32 D_002492B0;
 s32 get_session_mode_byte(void);
 u16 random_number(s32 n);
 void request_bank2_sound_remapped();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 f32 Coll_GetFloorHeight();
 s32 Task_Free();
 Obj250L *Effect_Spawn();

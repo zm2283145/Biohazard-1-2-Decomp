@@ -86,6 +86,9 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   globals) linked into `.load0` at the retail address that survive the full file comparison. The source that owns the section gets those
   bytes. They count as fully linked data only when that source also has matched functions and all of its
   known functions match; standalone data-only units earn matched data without counting as complete units.
+  Two kinds of data have no C function to go with them and count as fully linked by themselves: VU1 microcode built
+  from its `.vu` source, and the alignment the linker makes (both described below). This rule was changed on
+  27 December 2026; before that neither counted. No other data-only file counts.
   Original assembly and constants checked in NOLOAD sections earn no data credit.
 * **Alignment** between C data objects earns data credit only where the linker makes it. The link script then holds
   `ALIGN(n)` instead of the original's bytes, where `n` is the alignment the compiler gave the next object. For
@@ -97,12 +100,11 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   measure alignment yet. In the overlays all Metrowerks data is on 8 bytes, and the read-only section starts on a
   multiple of 128. A library variable that needs more than 8 says so in its C (`aligned(16)`), and the build stops if
   the compiler placed it elsewhere.
-* **Unexplained zeros**: 256 bytes in File 1 and 264 in File 2 are left. No code or pointer refers to them, and
-  nothing shows what they were, so they stay unmatched:
-  * 256 bytes after CRI's `ps2rna_psj_buf`, in both games (0x205D00 and 0x209D80). That is the size of one more of its
-    32 buffers, but the code makes at most 32.
-  * 8 bytes between `yn_spell_tbl_2236` and `D_005E8118` in File 2's lobby (0x5E8110). The code that searches the
-    first table takes its length from it, and that length leaves them out.
+* **Unexplained zeros**: none in File 1, and 8 bytes in File 2's lobby, between `yn_spell_tbl_2236` and `D_005E8118`
+  (0x5E8110). No code or pointer refers to them, and the length of the first table leaves them out, so they stay
+  unmatched. They lie where the chat window's files are linked. The US disc keeps an 8-byte table of chat colours at
+  that place, and the PAL disc also an 8-byte string of two spaces, so they are probably an unused variable of
+  those files.
 * **VU1 microprograms** (`src/engine/models_and_animation/vu1/*.vu`) earn data credit when `tools/vu1asm.py` turns
   the commented source into the original bytes. They never count as code or functions.
 * Headers, ELF tails and BSS are outside both bars.

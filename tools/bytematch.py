@@ -17,7 +17,7 @@ import build
 import csource
 import folders
 import functions
-from outbreak_report import CREDIT, UNTRACKED, is_data_only_source, report, units_for
+from outbreak_report import CREDIT, UNTRACKED, is_data_only_source, linked_without_code, report, units_for
 
 OUT = ROOT / "build/bytematch"
 VERSIONS = {g: build.VERSIONS[g] for g in ("f1", "f2")}
@@ -224,9 +224,11 @@ def validate(doc, *, incomplete=()):
                 or (functions and size != code) or int(m["matched_data"]) != linked_data
                 or (linked_data and ((functions and not matches) or linked_data != data))
                 or sum(int(s["size"]) for s in unit["sections"]) != code + data
-                or meta["complete"] != bool(path and path not in incomplete
-                                             and (meta["module_name"], path) not in incomplete
-                                             and functions and len(matches) == len(functions))
+                or meta["complete"] != (bool(path and path not in incomplete
+                                              and (meta["module_name"], path) not in incomplete
+                                              and functions and len(matches) == len(functions))
+                                         or bool(not functions and linked_data and linked_without_code(
+                                             path or unit["name"].removeprefix(meta["module_name"] + "/"))))
                 or int(m["complete_code"]) != (code if meta["complete"] else 0)
                 or int(m["complete_data"]) != (linked_data if meta["complete"] else 0)
                 or m["complete_units"] != int(meta["complete"])):

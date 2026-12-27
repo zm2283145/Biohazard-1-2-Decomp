@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > m2verr.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/m2verr.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -10,8 +10,12 @@
 void M2VERR_InitErrInf(M2vErrInf *inf);
 int m2verr_SetCodeSub(M2vErrInf *inf, int code);
 
-extern M2vErrInf m2verrinf;
-
+M2vErrInf m2verrinf = {
+    0,
+    0,
+    0,
+    { 0, 0 },
+};
 
 // src: DW4 src/cri/m2verr.c M2VERR_Init
 void M2VERR_Init(void) {

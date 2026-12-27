@@ -100,7 +100,7 @@ void Enemy45_SetStep();
 u16 random_number(s32 n);
 void func_003404F0();
 s32 Thing_PickTarget();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 dist);
 s8 Nav_NextPoint();
 void Enemy45_GoOnWithMotion();

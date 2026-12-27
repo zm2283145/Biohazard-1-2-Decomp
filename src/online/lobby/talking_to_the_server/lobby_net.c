@@ -34,6 +34,330 @@ extern void (*gNetHandlers[])(NetMsg m, NetMsg *pm);
 extern LobbyNet gLobbyNet;
 extern LobbyHdr gLobbyRecvHdr;
 
+#ifndef VERSION_F2
+void RoomData_CopyThreeTables();
+void _cnet_RecvFromLbs_AnswerEchoPacket();
+void _cnet_RecvFromLbs_AnswerPersonalRecordData();
+void _cnet_RecvFromLbs_AnswerPersonalRecordVide();
+void _cnet_RecvFromLbs_AnswerPlazaNumOfPlaza();
+void _cnet_RecvFromLbs_AnswerRegurationAgree();
+void _cnet_RecvFromLbs_AnswerRegurationData();
+void _cnet_RecvFromLbs_AnswerRoomNamePermission();
+void _cnet_RecvFromLbs_AnswerRoomNumOfRoom();
+void _cnet_RecvFromLbs_AnswerRoomNumOfRule();
+void _cnet_RecvFromLbs_AnswerRoomPasswordPermission();
+void _cnet_RecvFromLbs_AnswerRoomSetName();
+void _cnet_RecvFromLbs_AnswerRoomSetRule();
+void _cnet_RecvFromLbs_NoticeChatBinary();
+void _cnet_RecvFromLbs_NoticeChatBinaryTU();
+void _cnet_RecvFromLbs_NoticePatchData();
+void _cnet_RecvFromLbs_NoticePatchFooter();
+void _cnet_RecvFromLbs_NoticeRegurationAddress();
+void _cnet_RecvFromLbs_NoticeShutDown();
+void _cnet_RecvFromLbs_RequestBattleResult();
+void _cnet_RecvFromLbs_RequestConnectionPair();
+void _cnet_RecvFromLbs_RequestPersonalDataRegist();
+void _cnet_RecvFromLbs_RequestRegurationVersion();
+void _cnet_RecvFromLbs_RequestTelephoneNumber();
+#endif
+void _cnet_RecvFromLbs_AnswerAnnexEntry();
+void _cnet_RecvFromLbs_AnswerAnnexExit();
+void _cnet_RecvFromLbs_AnswerAnnexMember();
+void _cnet_RecvFromLbs_AnswerAppointJump();
+void _cnet_RecvFromLbs_AnswerChatBinaryTU();
+void _cnet_RecvFromLbs_AnswerChatMessageTU();
+void _cnet_RecvFromLbs_AnswerDlData();
+void _cnet_RecvFromLbs_AnswerLobbyEntry();
+void _cnet_RecvFromLbs_AnswerLobbyExit();
+void _cnet_RecvFromLbs_AnswerLobbyExplain();
+void _cnet_RecvFromLbs_AnswerLobbyMatchEntry();
+void _cnet_RecvFromLbs_AnswerLobbyMatchEntryUser();
+void _cnet_RecvFromLbs_AnswerLobbyMember();
+void _cnet_RecvFromLbs_AnswerLobbyName();
+void _cnet_RecvFromLbs_AnswerLobbyNumOfLobby();
+void _cnet_RecvFromLbs_AnswerLogOut();
+void _cnet_RecvFromLbs_AnswerMatchEntryUser();
+void _cnet_RecvFromLbs_AnswerMiniDataRegist();
+void _cnet_RecvFromLbs_AnswerPersonalDataChange();
+void _cnet_RecvFromLbs_AnswerPersonalDataRegisted();
+void _cnet_RecvFromLbs_AnswerPersonalRecordHeader();
+void _cnet_RecvFromLbs_AnswerPlazaEntry();
+void _cnet_RecvFromLbs_AnswerPlazaExit();
+void _cnet_RecvFromLbs_AnswerPlazaName();
+void _cnet_RecvFromLbs_AnswerRoomCreate();
+void _cnet_RecvFromLbs_AnswerRoomEntry();
+void _cnet_RecvFromLbs_AnswerRoomMatchEntryTypeList();
+void _cnet_RecvFromLbs_AnswerRoomMember();
+void _cnet_RecvFromLbs_AnswerRoomRestTime();
+void _cnet_RecvFromLbs_AnswerRoomSetFinish();
+void _cnet_RecvFromLbs_AnswerRuleControl();
+void _cnet_RecvFromLbs_AnswerRuleListHeadWord();
+void _cnet_RecvFromLbs_AnswerRuleListName();
+void _cnet_RecvFromLbs_AnswerRuleListNow();
+void _cnet_RecvFromLbs_AnswerRuleListNumOf();
+void _cnet_RecvFromLbs_AnswerRuleListPermission();
+void _cnet_RecvFromLbs_AnswerSearchUser();
+void _cnet_RecvFromLbs_AnswerSendMail();
+void _cnet_RecvFromLbs_AnswerSetRoomProperty();
+void _cnet_RecvFromLbs_AnswerShutDown();
+void _cnet_RecvFromLbs_AnswerTopInformation();
+void _cnet_RecvFromLbs_AnswerTopPageJump();
+void _cnet_RecvFromLbs_AnswerUserBinary();
+void _cnet_RecvFromLbs_AnswerUserId();
+void _cnet_RecvFromLbs_AnswerUserSearch();
+void _cnet_RecvFromLbs_BothAnnexJoinUser();
+void _cnet_RecvFromLbs_BothGameJoin();
+void _cnet_RecvFromLbs_BothLobbyJoinUser();
+void _cnet_RecvFromLbs_BothLobbyStatus();
+void _cnet_RecvFromLbs_BothPlazaExplain();
+void _cnet_RecvFromLbs_BothPlazaJoinUser();
+void _cnet_RecvFromLbs_BothPlazaStatus();
+void _cnet_RecvFromLbs_BothRoomExit();
+void _cnet_RecvFromLbs_BothRoomExplain();
+void _cnet_RecvFromLbs_BothRoomJoinInfo();
+void _cnet_RecvFromLbs_BothRoomJoinUser();
+void _cnet_RecvFromLbs_BothRoomName();
+void _cnet_RecvFromLbs_BothRoomPasswordInfo();
+void _cnet_RecvFromLbs_BothRoomProperty();
+void _cnet_RecvFromLbs_BothRoomStatus();
+void _cnet_RecvFromLbs_MatchBattleCode();
+void _cnet_RecvFromLbs_MatchGameRule();
+void _cnet_RecvFromLbs_MatchGameServerAddr();
+void _cnet_RecvFromLbs_MatchJoin();
+void _cnet_RecvFromLbs_MatchOpponentInfo();
+void _cnet_RecvFromLbs_MatchOpponentStatus();
+void _cnet_RecvFromLbs_MatchPlSide();
+void _cnet_RecvFromLbs_MatchStart();
+void _cnet_RecvFromLbs_NoticeAnnexCommer();
+void _cnet_RecvFromLbs_NoticeAnnexLeaver(void);
+void _cnet_RecvFromLbs_NoticeChatMessage();
+void _cnet_RecvFromLbs_NoticeChatMessageTU();
+void _cnet_RecvFromLbs_NoticeLobbyCommer();
+void _cnet_RecvFromLbs_NoticeLobbyFull();
+void _cnet_RecvFromLbs_NoticeLobbyLeaver();
+void _cnet_RecvFromLbs_NoticeLobbyRemove();
+void _cnet_RecvFromLbs_NoticeMailMessage();
+void _cnet_RecvFromLbs_NoticeMatchCancel();
+void _cnet_RecvFromLbs_NoticeMatchEntryUser();
+void _cnet_RecvFromLbs_NoticePatchStart();
+void _cnet_RecvFromLbs_NoticePlazaRemove();
+void _cnet_RecvFromLbs_NoticeRoomCommer();
+void _cnet_RecvFromLbs_NoticeRoomLeaver();
+void _cnet_RecvFromLbs_NoticeRoomMatchEntryTypeList();
+void _cnet_RecvFromLbs_NoticeRoomRemove();
+void _cnet_RecvFromLbs_NoticeShutDownOpponent();
+void _cnet_RecvFromLbs_NoticeUserId();
+void _cnet_RecvFromLbs_ReqestPatchLineCheck();
+void _cnet_RecvFromLbs_RequestAdminMessage();
+void _cnet_RecvFromLbs_RequestFirstData();
+void _cnet_RecvFromLbs_RequestPatchFinish();
+void _cnet_RecvFromLbs_RequestWarningMessage();
+void read_file_sizes_answer();
+#ifdef VERSION_F2
+void BsNormalMode();
+void Cnet_RecvLobbyCount();
+void Cnet_SendConnPair();
+void Cnet_SendPhone();
+void Cnet_TakeEcho();
+void Lbs_RecvServerMsg();
+void Lbs_RecvServerMsgCb();
+void Lbs_SendMatchRecord();
+void Notice_Read();
+void Patch_Recv();
+void Record_ReadPersonal();
+void Record_ReadPersonalText();
+void _cnet_RecvFromLbs_AnswerTimeLimits();
+void _cnet_RecvFromLbs_MatchEntry();
+void func_005565B0();
+void func_00559300();
+void func_0055B2B0();
+void func_0055B3E0();
+void func_0055BDF0();
+void func_0055C220();
+void func_0055C230();
+void func_0055F6D0();
+void func_005607A0();
+void func_00560960();
+void func_00560970();
+void func_00560980();
+void func_00560990();
+void func_00560B80();
+void func_00560DE0();
+void func_005616A0();
+void func_005619A0();
+#endif
+
+#ifdef VERSION_F2
+void (*gLobbyCmdHandler[260])(void) = {
+    (void (*)(void))_cnet_RecvFromLbs_RequestLineCheck, NULL, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLogOut,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerShutDown, (void (*)(void))Lbs_RecvServerMsg,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeShutDownOpponent, (void (*)(void))_cnet_RecvFromLbs_NoticeMatchCancel,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyFull, NULL, (void (*)(void))Cnet_TakeEcho,
+    (void (*)(void))Cnet_SendConnPair, NULL, (void (*)(void))Cnet_SendPhone, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_RequestFirstData, NULL, (void (*)(void))LobbyNotify_LoginDone,
+    (void (*)(void))_cnet_RecvFromLbs_RequestWarningMessage, NULL, (void (*)(void))_cnet_RecvFromLbs_NoticeUserId,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerUserId, (void (*)(void))Lbs_SendMatchRecord, NULL, NULL, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerBillEstimate, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerUserBinary,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerTopInformation, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerMiniDataRegist, NULL, (void (*)(void))Notice_Read, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerTimeLimits, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalRecordHeader, NULL, (void (*)(void))Record_ReadPersonal, NULL,
+    (void (*)(void))Record_ReadPersonalText, (void (*)(void))_cnet_RecvFromLbs_BothGameJoin,
+    (void (*)(void))_cnet_RecvFromLbs_BothGameJoin, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerTopPageJump, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerAppointJump, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaEntry,
+    NULL, (void (*)(void))func_00559300, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaName, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothPlazaJoinUser, (void (*)(void))_cnet_RecvFromLbs_BothPlazaJoinUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothPlazaStatus, (void (*)(void))_cnet_RecvFromLbs_BothPlazaStatus, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothPlazaExplain, (void (*)(void))_cnet_RecvFromLbs_BothPlazaExplain, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaExit, (void (*)(void))_cnet_RecvFromLbs_NoticePlazaRemove, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyEntry, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyExit, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyNumOfLobby, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyName,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothLobbyJoinUser, (void (*)(void))_cnet_RecvFromLbs_BothLobbyJoinUser,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothLobbyStatus, (void (*)(void))_cnet_RecvFromLbs_BothLobbyStatus, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyExplain, (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyRemove, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomCreate, NULL, (void (*)(void))func_0055B2B0, NULL,
+    (void (*)(void))func_0055B3E0, NULL, (void (*)(void))func_0055BDF0, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListHeadWord, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListPermission, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListNow, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListNumOf,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListName, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleControl, NULL, (void (*)(void))func_0055C220, NULL, NULL, NULL,
+    (void (*)(void))func_0055C230, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRoomSetFinish, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomEntry, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomExit, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeRoomLeaver, (void (*)(void))_cnet_RecvFromLbs_NoticeRoomCommer,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeRoomRemove, NULL, (void (*)(void))Cnet_RecvLobbyCount, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomName, (void (*)(void))_cnet_RecvFromLbs_BothRoomName, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinUser, (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomStatus, (void (*)(void))_cnet_RecvFromLbs_BothRoomStatus, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomPasswordInfo, (void (*)(void))_cnet_RecvFromLbs_BothRoomPasswordInfo,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRoomRestTime, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomMember, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinInfo,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinInfo, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomExplain,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomExplain, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomMatchEntryTypeList,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeRoomMatchEntryTypeList, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerSetRoomProperty, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomProperty,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomProperty, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchEntry, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerMatchEntryUser, (void (*)(void))_cnet_RecvFromLbs_AnswerMatchEntryUser,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeMatchEntryUser, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchStart, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchJoin, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchPlSide, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchGameRule, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchOpponentInfo, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchOpponentStatus, NULL, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchBattleCode, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchGameServerAddr,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalDataChange, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalDataRegisted, (void (*)(void))func_005565B0, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_NoticePatchStart, (void (*)(void))Patch_Recv, (void (*)(void))func_005607A0,
+    (void (*)(void))_cnet_RecvFromLbs_ReqestPatchLineCheck, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_RequestPatchFinish, NULL, (void (*)(void))func_00560960, NULL,
+    (void (*)(void))func_00560970, NULL, (void (*)(void))func_00560990, NULL, (void (*)(void))func_00560980, NULL,
+    NULL, NULL, NULL, (void (*)(void))read_file_sizes_answer, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerDlData,
+    (void (*)(void))Lbs_RecvServerMsgCb, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMatchEntry, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMatchEntryUser,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMatchEntryUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerAnnexEntry, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerAnnexExit, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothAnnexJoinUser, (void (*)(void))_cnet_RecvFromLbs_BothAnnexJoinUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerAnnexMember, (void (*)(void))_cnet_RecvFromLbs_NoticeAnnexLeaver,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeAnnexCommer, NULL, (void (*)(void))_cnet_RecvFromLbs_NoticeChatMessage,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerSearchUser, NULL, (void (*)(void))func_0055F6D0, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerUserSearch, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerUserSearch,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerSendMail, (void (*)(void))_cnet_RecvFromLbs_NoticeMailMessage,
+    (void (*)(void))_cnet_RecvFromLbs_RequestAdminMessage, NULL, NULL, (void (*)(void))func_00560B80, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerChatMessageTU, (void (*)(void))_cnet_RecvFromLbs_NoticeChatMessageTU,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerChatBinaryTU, (void (*)(void))func_00560DE0, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMember, (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyLeaver,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyCommer, (void (*)(void))BsNormalMode, (void (*)(void))func_005616A0,
+    (void (*)(void))func_005619A0, NULL, NULL, NULL,
+};
+#else
+void (*gLobbyCmdHandler[247])(void) = {
+    (void (*)(void))_cnet_RecvFromLbs_RequestLineCheck, NULL, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLogOut,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerShutDown, (void (*)(void))_cnet_RecvFromLbs_NoticeShutDown,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeShutDownOpponent, (void (*)(void))_cnet_RecvFromLbs_NoticeMatchCancel,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyFull, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerEchoPacket,
+    (void (*)(void))_cnet_RecvFromLbs_RequestConnectionPair, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_RequestTelephoneNumber, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_RequestFirstData, NULL, (void (*)(void))LobbyNotify_LoginDone,
+    (void (*)(void))_cnet_RecvFromLbs_RequestWarningMessage, NULL, (void (*)(void))_cnet_RecvFromLbs_NoticeUserId,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerUserId, (void (*)(void))_cnet_RecvFromLbs_RequestBattleResult, NULL,
+    NULL, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerBillEstimate, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerUserBinary, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerTopInformation,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerMiniDataRegist, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalRecordHeader, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalRecordData, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalRecordVide, (void (*)(void))_cnet_RecvFromLbs_BothGameJoin,
+    (void (*)(void))_cnet_RecvFromLbs_BothGameJoin, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerTopPageJump, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerAppointJump, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaEntry,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaNumOfPlaza, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaName, NULL, (void (*)(void))_cnet_RecvFromLbs_BothPlazaJoinUser,
+    (void (*)(void))_cnet_RecvFromLbs_BothPlazaJoinUser, NULL, (void (*)(void))_cnet_RecvFromLbs_BothPlazaStatus,
+    (void (*)(void))_cnet_RecvFromLbs_BothPlazaStatus, NULL, (void (*)(void))_cnet_RecvFromLbs_BothPlazaExplain,
+    (void (*)(void))_cnet_RecvFromLbs_BothPlazaExplain, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPlazaExit,
+    (void (*)(void))_cnet_RecvFromLbs_NoticePlazaRemove, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyEntry,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyExit, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyNumOfLobby, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyName,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothLobbyJoinUser, (void (*)(void))_cnet_RecvFromLbs_BothLobbyJoinUser,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothLobbyStatus, (void (*)(void))_cnet_RecvFromLbs_BothLobbyStatus, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyExplain, (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyRemove, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomCreate, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomNamePermission, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomPasswordPermission, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomNumOfRule, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListHeadWord, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListPermission, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListNow, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListNumOf,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRuleListName, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRuleControl, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRoomSetName,
+    NULL, NULL, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRoomSetRule, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomSetFinish, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRoomEntry,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomExit, NULL, (void (*)(void))_cnet_RecvFromLbs_NoticeRoomLeaver,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeRoomCommer, (void (*)(void))_cnet_RecvFromLbs_NoticeRoomRemove, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomNumOfRoom, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomName,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomName, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinUser,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinUser, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomStatus,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomStatus, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomPasswordInfo,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomPasswordInfo, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomRestTime, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerRoomMember,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinInfo, (void (*)(void))_cnet_RecvFromLbs_BothRoomJoinInfo,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomExplain, (void (*)(void))_cnet_RecvFromLbs_BothRoomExplain, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRoomMatchEntryTypeList,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeRoomMatchEntryTypeList, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerSetRoomProperty, NULL, (void (*)(void))_cnet_RecvFromLbs_BothRoomProperty,
+    (void (*)(void))_cnet_RecvFromLbs_BothRoomProperty, NULL, (void (*)(void))RoomData_CopyThreeTables, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerMatchEntryUser, (void (*)(void))_cnet_RecvFromLbs_AnswerMatchEntryUser,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeMatchEntryUser, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchStart, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchJoin, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchPlSide, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchGameRule, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchOpponentInfo, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchOpponentStatus, NULL, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_MatchBattleCode, NULL, (void (*)(void))_cnet_RecvFromLbs_MatchGameServerAddr,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalDataChange, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerPersonalDataRegisted,
+    (void (*)(void))_cnet_RecvFromLbs_RequestPersonalDataRegist, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_NoticePatchStart, (void (*)(void))_cnet_RecvFromLbs_NoticePatchData,
+    (void (*)(void))_cnet_RecvFromLbs_NoticePatchFooter, (void (*)(void))_cnet_RecvFromLbs_ReqestPatchLineCheck, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_RequestPatchFinish, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_RequestRegurationVersion, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeRegurationAddress, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRegurationAgree, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerRegurationData, NULL, NULL, NULL, NULL,
+    (void (*)(void))read_file_sizes_answer, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerDlData, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMatchEntry, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMatchEntryUser,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMatchEntryUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerAnnexEntry, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerAnnexExit, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_BothAnnexJoinUser, (void (*)(void))_cnet_RecvFromLbs_BothAnnexJoinUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerAnnexMember, (void (*)(void))_cnet_RecvFromLbs_NoticeAnnexLeaver,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeAnnexCommer, NULL, (void (*)(void))_cnet_RecvFromLbs_NoticeChatMessage,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerSearchUser, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_AnswerUserSearch, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerUserSearch,
+    NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerSendMail, (void (*)(void))_cnet_RecvFromLbs_NoticeMailMessage,
+    (void (*)(void))_cnet_RecvFromLbs_RequestAdminMessage, NULL, NULL,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeChatBinary, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerChatMessageTU,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeChatMessageTU, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerChatBinaryTU,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeChatBinaryTU, NULL, (void (*)(void))_cnet_RecvFromLbs_AnswerLobbyMember,
+    (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyLeaver, (void (*)(void))_cnet_RecvFromLbs_NoticeLobbyCommer,
+};
+#endif
+
 /* cnLBS_Set_CallBackNoticeEvent: lobby server request, set call back notice event.
    Keeps the handler of event route.
    Both games. */

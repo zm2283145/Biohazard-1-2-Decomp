@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > libmc2 > run6_donor_mc2fat_f1.c */
 /* libmc2 (PS2 memory card file system): free cluster search, path building, card format, file create and file write.
    From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/mc2fat/mc2fat.c.
@@ -149,6 +149,10 @@ int _sceMcFatFlushFatCache(int port);
 int _GetFreeEntrySize(int port, unsigned int cluster, int count, int *err);
 int _CreateEntry(int port, McEntry *entry, int cluster, int skip, int *err);
 int _SetEntryByPos(int port, McEntry *entry, int cluster, int index);
+
+const char D_00223470[] = " 1.2.0.0";
+
+const char D_00223480[] = "libmc2: Fatal Error [%08x]\n";
 
 static __inline__ int bcd_to_int(unsigned int v) {
     int tens = (v >> 4) * 10;

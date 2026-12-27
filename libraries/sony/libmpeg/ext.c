@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > ext.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libmpeg/ext.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -36,6 +36,10 @@ void _pictureDisplayExtension(_sceMpegDecoder *dec);
 void _copyrightExtension(_sceMpegDecoder *dec);
 
 void _pictureCodingExtension(_sceMpegDecoder *dec);
+
+char D_0021FBA8[40] = "load_chroma_intra_quantizer_matrix == 1";
+
+char D_0021FBD0[48] = "load_chroma_non_intra_quantizer_matrix == 1";
 
 /* Aligns to a byte and skips to the next 0x000001 start-code prefix. */
 // src: DW4 src/sony/libmpeg/ext.c _nextStartCode

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_scan.c */
 /* CRI ADXF: giving a handle its file.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -29,7 +29,7 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BB38[];
+char D_0021BB38[56] = "E9081901:illigal parameter fname=null.(ADXF_Open)";
 
 /* Gives a handle its file and reads the size; the sectors are counted without a last part of one. -1 without a name
    or when the file does not open. */

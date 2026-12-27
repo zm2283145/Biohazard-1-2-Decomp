@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > func_00135AF0_f2.c */
 /* CRI CVFS files: starting a write.
    From a matched decomp.me scratch (decomp.me/scratch/iaKiB). */
@@ -69,10 +69,12 @@ typedef struct {
 
 typedef CVS_FS_OBJ *CVFS;
 
-extern char f2_D_002242B8[];
-extern char D_002242D8[];
 
 void cvFsError(const char *msg);
+
+char f2_D_002242B8[32] = "cvFsReqWr #1:handle error";
+
+char D_002242D8[24] = "cvFsReqWr #2:vtbl error";
 
 /* Asks the file's device to write nsct sectors from buf, and returns its answer. 0, after an error report, when the
    handle is NULL or the device cannot write. */

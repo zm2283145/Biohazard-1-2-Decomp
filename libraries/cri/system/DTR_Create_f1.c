@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > system > DTR_Create_f1.c */
 /* CRI DTR: data transfers between two stream joints (SJ).
    From a matched decomp.me scratch (decomp.me/scratch/Vw9SM). */
@@ -41,11 +41,12 @@ typedef struct {
 typedef DTR_OBJ* DTR;
 
 extern DTR_OBJ dtr_obj[DTR_MAX_OBJ];
-extern char D_0021E588[];
 
 void SJCRS_Lock(void);
 void SJCRS_Unlock(void);
 void scePrintf(const char *fmt, ...);
+
+char D_0021E588[24] = "i:%d DTR_MAX_OBJ:%d\n";
 
 /* Takes a free transfer (NULL when all 32 are in use) and sets it up from sj to arg1, 0x40 bytes a block. */
 // src: DECOMPME Vw9SM.c DTR_Create

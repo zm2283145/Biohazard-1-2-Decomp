@@ -1,8 +1,10 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > bn_num_bits_word.c */
 /* NETHTTP.BIN: RCOM's bignum library: the number of bits of a word, from a table of the bits of a nibble. */
 
-extern const char D_0071B438[];
+const char D_0071B438[16] = {
+    0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4,
+};
 
 /* bits of 0..15 */
 int BN_num_bits_word(unsigned long l) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BB2368.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library: DSA_free_internal.
    From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/https/func_00BB2368.c. */
@@ -28,7 +28,9 @@ s32 R_locked_add(s32, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 
 M2C_UNK R_free(void *);
 
-extern char D_0071C160[];
+char D_0071C160[64] =
+    "./pubkey/dsa/../../pubkey/dsa/dsa_lib.c\0"
+    "./err/../err/err.c";
 
 // src: PES6 src/overlays/https/func_00BB2368.c func_00BB2368
 void DSA_free_internal(void *dsa) {

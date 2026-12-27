@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > func_0010B690.c */
 /* From Syphon Filter: The Omega Strain's decomp (zm2283145/syphon-filter-omega-strain-decomp, used with the author's permission): src/lib/libmpeg/func_0010B690.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -19,6 +19,12 @@ extern int _decodeOrSkip(void *, int, int);
 extern char D_004986E8[];
 extern char D_00498728[];
 extern char D_00498768[];
+
+char D_0021FCD8[64] = "image buffer needs to be aligned to 64byte boundary(0x%08x)";
+
+char D_0021FD18[64] = "Need to re-setup libipu since sceMpegGetPicture was aborted\n";
+
+char D_0021FD58[40] = "sceMpegGetPicture is aborted\n";
 
 // src: SYPHON src/lib/libmpeg/func_0010B690.c _getpic
 int _getpic(char *mp) {

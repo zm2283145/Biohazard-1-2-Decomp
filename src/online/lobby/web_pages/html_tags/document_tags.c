@@ -19,6 +19,9 @@ s32 tagAct_120(u8 **cur, u8 *text);
 void apply_body_settings(void);
 void stockBgImage(char *name);
 
+char lit_458_006677A8[16] = "#0000FF\0"
+                            "RECT";
+
 /* tagAct_000: web page, handle HTML tag 000.
    <!--, <HTML ...>, <MAP ...> and ends that do nothing.
    File 1 JP/US only.
@@ -243,3 +246,8 @@ s32 read_meta_http_equiv_attribute(u8 **cur, u8 *text) {
     }
     return 0;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gHtmlRefreshWord[] = "REFRESH";

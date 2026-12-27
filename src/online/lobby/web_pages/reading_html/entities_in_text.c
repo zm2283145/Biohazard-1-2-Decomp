@@ -27,6 +27,10 @@ char gEntityChars[9] = { 0x3C, 0x3E, 0x22, 0x26, 0x20, 0x22, 0x22, 0x27, 0x27 };
 #else
 #endif
 
+char gStrAmpersand[16] = {
+    38, 0, 0, 0, 0, 0, 0, 0, 35, 48, 48, 48, 48, 48, 48, 0,
+};
+
 /* Replaces each entity in s by its character, in place.
    File 1 JP/US + File 2 only.
    Both games. */

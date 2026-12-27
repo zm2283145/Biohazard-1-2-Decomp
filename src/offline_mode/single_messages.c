@@ -2,10 +2,6 @@
 /* Debug labels for offline play and the format strings on the results screen. */
 #include "common.h"
 
-char gSingleStarsMsg[] = "***";
-char D_0083B118[] = "RO %d";
-char D_0083B188[] = "S- %d";
-
 #ifdef VERSION_F2
 char gResultsNumberSpaceFmt[] = "%d ";
 char gResultsNamePercentFullWidthFmt[] = "%s    %3d\x81\x93";

@@ -38,8 +38,10 @@ extern DmaQueue gDmaQueue;
 
 s32 Tex_SetupRec(Image *img, u32 levels, u32 handle, s32 mode);
 u32 Tex_FindFree(void);
-extern char gPaletteNotOneRowMsg[];
-extern char gPaletteBitDepthMsg[];
+
+char gPaletteNotOneRowMsg[64] = "Supported only 1 palette. Unallocatable. @flCreatePaletteHandle";
+
+char gPaletteBitDepthMsg[64] = "Not supported texture bit depth @flCreatePaletteHandle";
 
 /*
  * flCreateTextureHandle: Capcom's low-level library, create texture handle.

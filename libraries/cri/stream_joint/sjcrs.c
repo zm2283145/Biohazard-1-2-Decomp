@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sjcrs.c */
 /* CRI stream joints (SJ): the lock around them.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sjcrs.c. */
@@ -9,8 +9,15 @@
 #include "cri/sj.h"
 
 extern int sjcrs_svr_cnt;
-extern int sjcrs_word;
 int *SJCRS_ClearWord(void) __asm__("SJCRS_Init");
+
+int sjcrs_word __attribute__((aligned(8))) = 0;
+
+#ifdef VERSION_F2
+int rna_crs_lvl = 0;
+#else
+int sjcrs_svr_cnt = 0;
+#endif
 
 /* Closes the lock: clears the count of servers at work. */
 // src: DW4 src/cri/sjcrs.c SJCRS_Finish

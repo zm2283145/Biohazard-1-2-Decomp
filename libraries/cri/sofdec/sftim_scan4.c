@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sftim_scan4.c */
 /* CRI Sofdec clock: the vertical blank, the application's clocks and where the video starts.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sftim.c. */
@@ -7,8 +7,10 @@
 
 void sftim_HnVbIn(SfdPly *hn);
 
-extern int D_00211750;
-extern int D_00211754;
+
+int D_00211750 = 0;
+
+int D_00211754 = 0;
 
 /* Counts a vertical blank and moves every handle's clock on. */
 // src: DW4 src/cri/sftim.c SFTIM_VbIn

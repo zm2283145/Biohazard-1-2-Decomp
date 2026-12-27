@@ -9,7 +9,7 @@
 
 extern ThreeSizes D_00720268;    /* how high it lifts, by size */
 
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 
 void Enemy18_MoveByMotion(ActorF2 *o);
 

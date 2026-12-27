@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections -DNO_ERR -Iinclude/newlib -Iinclude/gcc
 /* BOTH GAMES | libraries > rsa > sslc > ssl > s3_enc_generate_master_secret.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (s3_enc.c).
    ssl3_generate_master_secret: SSL 3's three rounds of SHA-1 inside MD5 over the premaster secret and both randoms. */
@@ -68,8 +68,16 @@
 #endif
 #line 145 /* the line number is part of the binary */
 
-/* a static of ssl3_generate_master_secret in the donor; it stays in the game's data */
-extern unsigned char *D_00718C20[3];
+/* the salts: a static of ssl3_generate_master_secret in the donor */
+char D_0071D9E0[8] __attribute__((aligned(16))) = "CCC";
+
+char D_0071D9E8[8] = "BB";
+
+char D_0071D9F0[8] = "A";
+
+unsigned char *D_00718C20[3] = {
+    (unsigned char *)D_0071D9F0, (unsigned char *)D_0071D9E8, (unsigned char *)D_0071D9E0,
+};
 
 // src: OPENBN ref/sslc-2.1.0/ssl/s3_enc.c ssl3_generate_master_secret
 int ssl3_generate_master_secret(s, out, p, len)

@@ -15,6 +15,208 @@
 void update_room_scenario_icon();
 void RoomList_RowMarkerWidgetCb();
 
+#ifndef VERSION_F2
+extern u8 D_005E9848[];
+void func_005B0E70();
+void func_005B0EF0();
+#endif
+void draw_room_entry_page(s8 *w);
+void place_scenario_icon_in_summary(u8 *w);
+void show_widget_and_reset_slide(u8 *o);
+#ifdef VERSION_F2
+extern u8 D_005E9848[];
+void MemberIcon_Show(u8 *o);
+void RoomSummary_DrawTexts(s8 *w);
+#endif
+
+#ifndef VERSION_F2
+char **D_005DE2F0[4] = {
+    (char **)0x23b550, (char **)0x23b554, (char **)0x23b558, (char **)0x23b55c,
+};
+#endif
+
+NetRowPos D_005E9800[8] = {
+    { 52, 118 },
+    { 52, 174 },
+    { 52, 230 },
+    { 52, 286 },
+    { 52, 342 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+};
+
+#ifdef VERSION_F2
+WidgetDef D_005E9820[5] = {
+    { 82, 0, 0, -1, { 0, 0 }, (void *)0x5abc60 },
+    { 100, 0, 0, 0, { 0, 0 }, (void *)0x5aae80 },
+    { 83, 0, 0, 0, { 0, 0 }, NULL },
+    { 0, 0, 0xFF, -1, { 0, 0 }, NULL },
+    { 0, 0, 0, 0, { 0, 0 }, NULL },
+};
+
+u32 D_005E9860[40] = {
+    0x0000004AU, 0x0000FF00U, (u32)RoomSummary_DrawTexts, 0x0001004DU, 0x00000000U, (u32)RoomSummary_DrawTexts,
+    0x0002004DU, 0x00000100U, (u32)RoomSummary_DrawTexts, 0x0003004DU, 0x00000200U, (u32)RoomSummary_DrawTexts,
+    0x0004004DU, 0x00000300U, (u32)RoomSummary_DrawTexts, 0x0005004DU, 0x00000400U, (u32)RoomSummary_DrawTexts,
+    0x0006004DU, 0x00000500U, (u32)RoomSummary_DrawTexts, 0x0007004DU, 0x00000600U, (u32)RoomSummary_DrawTexts,
+    0x0008004DU, 0x00000700U, (u32)RoomSummary_DrawTexts, 0x0009004DU, 0x00000800U, (u32)RoomSummary_DrawTexts,
+    0x000E009FU, 0x00000000U, (u32)show_widget_and_reset_slide, 0x00000064U, 0x00000000U,
+    (u32)place_scenario_icon_in_summary, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_005E9900[28] = {
+    0x0000004AU, 0x0000FF00U, (u32)RoomSummary_DrawTexts, 0x0001004DU, 0x00000000U, (u32)RoomSummary_DrawTexts,
+    0x0002004DU, 0x00000100U, (u32)RoomSummary_DrawTexts, 0x0003004DU, 0x00000200U, (u32)RoomSummary_DrawTexts,
+    0x0004004DU, 0x00000300U, (u32)RoomSummary_DrawTexts, 0x000B00CEU, 0x00000000U, (u32)MemberIcon_Show, 0x000C00CEU,
+    0x00000100U, (u32)MemberIcon_Show, 0x000D00CEU, 0x00000200U, (u32)MemberIcon_Show, 0x0000FFFFU, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
+u32 D_005E9970[36] = {
+    0x0000004AU, 0x0000FF00U, (u32)draw_room_entry_page,
+    0x0001004DU, 0x00000000U, (u32)draw_room_entry_page,
+    0x0002004DU, 0x00000100U, (u32)draw_room_entry_page,
+    0x0003004DU, 0x00000200U, (u32)draw_room_entry_page,
+    0x0004004DU, 0x00000300U, (u32)draw_room_entry_page,
+    0x0005004DU, 0x00000400U, (u32)draw_room_entry_page,
+    0x0006004DU, 0x00000500U, (u32)draw_room_entry_page,
+    0x0007004DU, 0x00000600U, (u32)draw_room_entry_page,
+    0x0008004DU, 0x00000700U, (u32)draw_room_entry_page,
+    0x00000064U, 0x00000000U, (u32)place_scenario_icon_in_summary, 0x0000FFFFU, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+WidgetDef D_005E9820[5] = {
+    { 78, 0, 0, -1, { 0, 0 }, (void *)0x5b0ef0 },
+    { 96, 0, 0, 0, { 0, 0 }, (void *)0x5b0110 },
+    { 79, 0, 0, 0, { 0, 0 }, NULL },
+    { 0, 0, 0xFF, -1, { 0, 0 }, NULL },
+    { 0, 0, 0, 0, { 0, 0 }, NULL },
+};
+
+u32 D_005E9860[40] = {
+    0x00000046U, 0x0000FF00U, (u32)func_005B0EF0, 0x00010049U, 0x00000000U, (u32)func_005B0EF0, 0x00020049U,
+    0x00000100U, (u32)func_005B0EF0, 0x00030049U, 0x00000200U, (u32)func_005B0EF0, 0x00040049U, 0x00000300U,
+    (u32)func_005B0EF0, 0x00050049U, 0x00000400U, (u32)func_005B0EF0, 0x00060049U, 0x00000500U,
+    (u32)func_005B0EF0, 0x00070049U, 0x00000600U, (u32)func_005B0EF0, 0x00080049U, 0x00000700U,
+    (u32)func_005B0EF0, 0x00090049U, 0x00000800U, (u32)func_005B0EF0, 0x000E0095U, 0x00000000U,
+    (u32)show_widget_and_reset_slide, 0x00000060U, 0x00000000U, (u32)place_scenario_icon_in_summary, 0x0000FFFFU,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_005E9900[28] = {
+    0x00000046U, 0x0000FF00U, (u32)func_005B0EF0, 0x00010049U, 0x00000000U, (u32)func_005B0EF0, 0x00020049U,
+    0x00000100U, (u32)func_005B0EF0, 0x00030049U, 0x00000200U, (u32)func_005B0EF0, 0x00040049U, 0x00000300U,
+    (u32)func_005B0EF0, 0x000B00B9U, 0x00000000U, (u32)func_005B0E70, 0x000C00B9U, 0x00000100U,
+    (u32)func_005B0E70, 0x000D00B9U, 0x00000200U, (u32)func_005B0E70, 0x0000FFFFU, 0x00000000U, 0x00000000U,
+    0x00000000U,
+};
+
+u32 D_005E9970[36] = {
+    0x00000046U, 0x0000FF00U, (u32)draw_room_entry_page,
+    0x00010049U, 0x00000000U, (u32)draw_room_entry_page,
+    0x00020049U, 0x00000100U, (u32)draw_room_entry_page,
+    0x00030049U, 0x00000200U, (u32)draw_room_entry_page,
+    0x00040049U, 0x00000300U, (u32)draw_room_entry_page,
+    0x00050049U, 0x00000400U, (u32)draw_room_entry_page,
+    0x00060049U, 0x00000500U, (u32)draw_room_entry_page,
+    0x00070049U, 0x00000600U, (u32)draw_room_entry_page,
+    0x00080049U, 0x00000700U, (u32)draw_room_entry_page,
+    0x00000060U, 0x00000000U, (u32)place_scenario_icon_in_summary, 0x0000FFFFU, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
+WidgetDef *D_005E9A00[4] = {
+    (WidgetDef *)D_005E9860, (WidgetDef *)D_005E9900, (WidgetDef *)D_005E9970, (WidgetDef *)D_005E9848,
+};
+
+NetMenuPos D_005E9A10[16] = {
+    { 0, 0 },
+    { 40, 80 },
+    { 40, 108 },
+    { 40, 136 },
+    { 40, 164 },
+    { 40, 192 },
+    { 40, 220 },
+    { 40, 248 },
+    { 40, 276 },
+    { 40, 304 },
+    { 352, 408 },
+    { 472, 86 },
+    { 472, 114 },
+    { 472, 142 },
+    { 344, 404 },
+    { 0, 0 },
+};
+
+#ifdef VERSION_F2
+NetDlgFrame D_005E9A50[12] = {
+    { 40, 80, 78, 79 },
+    { 40, 108, 78, 79 },
+    { 40, 136, 78, 79 },
+    { 40, 164, 78, 79 },
+    { 40, 192, 78, 79 },
+    { 40, 220, 78, 79 },
+    { 40, 248, 78, 79 },
+    { 40, 276, 78, 79 },
+    { 40, 304, 78, 79 },
+    { 40, 332, 78, 79 },
+    { 184, 360, 80, 81 },
+    { 0, 0, 0, 0 },
+};
+#else
+NetDlgFrame D_005E9A50[12] = {
+    { 40, 80, 74, 75 },
+    { 40, 108, 74, 75 },
+    { 40, 136, 74, 75 },
+    { 40, 164, 74, 75 },
+    { 40, 192, 74, 75 },
+    { 40, 220, 74, 75 },
+    { 40, 248, 74, 75 },
+    { 40, 276, 74, 75 },
+    { 40, 304, 74, 75 },
+    { 40, 332, 74, 75 },
+    { 184, 360, 76, 77 },
+    { 0, 0, 0, 0 },
+};
+#endif
+
+s16 D_005E9AB0[16] = {
+    0x53, 0x6F, 0x8B, 0xA7, 0xC3, 0xDF, 0xFB, 0x117, 0x133, 0x14F, 0x16B, 0, 0, 0, 0, 0,
+};
+
+#ifdef VERSION_F2
+char **D_005DCE90[4] = {
+    (char **)0x24a770, (char **)0x24a774, (char **)0x24a778, (char **)0x24a77c,
+};
+
+char f2_D_005F8F40[16] =
+    "%d/%d%s\0"
+    "-/-%s";
+
+char f2_D_005F8F50[16] = {
+    37, 50, 100, 0, 0, 0, 0, 0, 37, 115, 0, 0, 0, 0, 0, 0,
+};
+#else
+char D_005FA4A0[16] =
+    "%d/%d%s\0"
+    "-/-%s";
+
+char D_005FA4B0[16] = {
+    37, 50, 100, 0, 0, 0, 0, 0, 37, 115, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005FA4C0[16] = "AREA %02d";
+#endif
+
+#ifdef VERSION_F2
+char **D_005DE250[4] = {
+    (char **)0x24a6d0, (char **)0x24a6d4, (char **)0x24a6d8, (char **)0x24a6dc,
+};
+#endif
+
 /* The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor
    (update_room_scenario_icon); the page's table widgets last. Gives up when the widgets run out.
    File 1 JP/US + File 2 only.
@@ -1040,3 +1242,25 @@ s32 lookup_id_to_index(s32 id) {
     }
     return i;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char **D_005DE1F0[4] = {
+    (char **)0x24a670, (char **)0x24a674, (char **)0x24a678, (char **)0x24a67c,
+};
+#else
+char **D_005DE1F0[4] = {
+    (char **)0x23b450, (char **)0x23b454, (char **)0x23b458, (char **)0x23b45c,
+};
+#endif
+
+char D_005FA4D0[32] = {
+    -127, 81, 0, 0, 0, 0, 0, 0, -125, 118, -125, -116, -125, 67, -125, 86, -125, 105, -125, -118, -125, 73, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005FA4F0[24] = "\216g\227p\203L\203\203\203\211\203N\203^\201[";
+
+char D_005FA508[] = "%s%s";

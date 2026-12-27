@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsffrm.c */
 /* CRI Sofdec player: frame information between the Sofdec library's form and the player's, and whether a frame is
    ready.
@@ -8,12 +8,15 @@
 #include "cri/sfmpv.h"
 #include "cri/cri_mwsfd.h"
 
-extern char mwl_convPtypeFromSFD_Invalid_Ptype[];
-extern char mwl_convPtypeToSFD_Invalid_Ptype[];
-extern char E1122618_mwPlyIsNextFrmReady_inv_hn[];
 void mwl_convYccPlaneFromSFD(SfdPlanes *src, MwsfdPlanes *dst);
 int mwl_convBufFmtToSFD(unsigned int ptype);
 int mwl_convPtypeToSFD(unsigned int ptype);
+
+char mwl_convPtypeFromSFD_Invalid_Ptype[40] = "mwl_convPtypeFromSFD : Invalid Ptype";
+
+char mwl_convPtypeToSFD_Invalid_Ptype[40] = "mwl_convPtypeToSFD : Invalid Ptype";
+
+char E1122618_mwPlyIsNextFrmReady_inv_hn[56] = "E1122618: mwPlyIsNextFrmReady: handle is invalid.";
 
 /* The player's number for a frame buffer format of the Sofdec library; the two are the same. */
 // src: DW4 src/cri/mwsffrm.c mwl_convBufFmtFromSFD

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > initsys_0_InitSystemCallTableAddress.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/initsys.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -26,6 +26,21 @@ int *kFindAddress(int *p, int *end, int value);
 int *FindAddress(int *p, int *end, void *value);
 
 void setup(int number, void *handler);
+
+#ifndef VERSION_F2
+extern unsigned char copy_whole_words_for_kernel_syscall_table_discovery[];
+#endif
+
+#ifndef VERSION_F2
+SyscallEntry SysEntry_initsys[2] = {
+    { 131, (void *)kFindAddress },
+    { 90, (void *)copy_whole_words_for_kernel_syscall_table_discovery },
+};
+#endif
+
+#ifndef VERSION_F2
+int *_SyscallEntry __attribute__((aligned(8))) = 0;
+#endif
 
 /* Finds the system call table: the one place where kFindAddress and kCopy sit at their own slots. */
 // src: DW4 src/sony/libkernl/initsys.c InitSystemCallTableAddress

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsflsc_scan2.c */
 /* CRI Sofdec player: looping a movie file.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsflsc.c. */
@@ -8,8 +8,10 @@
 void mwPlyEntryFname(MwsfdPly *ply, const char *fname);
 void mwPlyStartSeamless(MwsfdPly *ply);
 void mwPlySetLpFlg(MwsfdPly *ply, int loop);
-extern char D_00221E80[];
-extern char D_00221EB0[];
+
+char D_00221E80[48] = "E1122630: mwPlyStartFnameLp: handle is invalid.";
+
+char D_00221EB0[48] = "E10915A: mwPlyStartFnameLp: fname is NULL.";
 
 /* Plays a file in a loop. */
 // src: DW4 src/cri/mwsflsc.c mwPlyStartFnameLp

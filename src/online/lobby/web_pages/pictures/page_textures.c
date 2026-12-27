@@ -22,6 +22,29 @@ void rescache_alloc_load_variantB(s32 id, s32 work);
 #pragma push
 /* match: the function below comes out at optimisation level 4 only. */
 #pragma optimization_level 4
+
+#ifdef VERSION_F2
+char gPathNowConnecting[32] = "DATA\\ROM\\NETWK\\NOW_CON.BMP";
+
+char gPathNowConnectingB[32] = "DATA\\ROM\\NETWK\\NOW_CONB.BMP";
+
+char gPathBrowserSkin[32] = "DATA\\ROM\\NETWK\\BS_SKIN.TM2";
+
+char gPathBrowserFocus[32] = "DATA\\ROM\\NETWK\\BS_FOCUS.TM2";
+
+char gPathBrowserFrame[32] = "DATA\\ROM\\NETWK\\BS_FRAME.TM2";
+#else
+char gPathNowConnecting[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\NOW_CON.BMP";
+
+char gPathNowConnectingB[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\NOW_CONB.BMP";
+
+char gPathBrowserSkin[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\BS_SKIN.TM2";
+
+char gPathBrowserFocus[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\BS_FOCUS.TM2";
+
+char gPathBrowserFrame[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\BS_FRAME.TM2";
+#endif
+
 /* Releases the cached textures the page holds.
    File 1 JP/US + File 2 only.
    Both games. */

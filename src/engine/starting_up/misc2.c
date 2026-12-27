@@ -18,6 +18,16 @@ void repeat_menu_directions(void *pad);
 void build_menu_input_snapshot(void);
 extern u8 gCtrl[], D_00306500[], D_00306530[], D_00306560[];
 
+u32 D_002167F0[12] = {
+    0x00000000u, 0x00000001u, 0x00000004u, 0x00000005u, 0x00000002u, 0x00000003u,
+    0x00000008u, 0x00000009u, 0x00000006u, 0x00000007u, 0x00000000u, 0x00000000u,
+};
+
+u32 D_00216820[12] = {
+    0x00000000u, 0x00000010u, 0x00000040u, 0x00000050u, 0x00000020u, 0x00000030u,
+    0x00000080u, 0x00000090u, 0x00000060u, 0x00000070u, 0x00000000u, 0x00000000u,
+};
+
 /* Starts a render pass unless one is already open.
    Both games. */
 void begin_render_pass_once(void) {

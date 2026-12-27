@@ -182,3 +182,11 @@ int des_set_key(des_cblock *key, des_key_schedule schedule) {
 
     return 0;
 }
+
+char D_0071F2A0[48] __attribute__((section(".data.D_0071F2A0"))) = "SHA1 part of RCOM 1.1.0 06-Mar-2001";
+
+unsigned int D_00719300[18] __attribute__((section(".data.D_00719300"))) = {
+    0x00000000U, 0x00000000U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000001U,
+    0x00000000U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000001U, 0x00000000U,
+    (unsigned int)D_0071F2A0, 0x00000000U,
+};

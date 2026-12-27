@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -fno-strength-reduce -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -fno-strength-reduce -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > http_client.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp): making a client, moving a body in blocks with progress reports,
    doing a request (on a thread of its own when the client asks for that) and reading one line of a response.
@@ -46,6 +46,8 @@ extern char D_0071A2C8[]; /* the request thread's name */
         (conn)->request_cb((conn), (result), (conn)->request_cb_arg); \
         SET_GP(gp); \
     }
+
+char D_0071A2C8[24] = "libhttp transaction";
 
 /* A new client with the default options and its I/O threads, or null. */
 struct sceHTTPClient *sceHTTPCreate(void) {

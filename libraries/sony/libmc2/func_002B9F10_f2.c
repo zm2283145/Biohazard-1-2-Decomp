@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > sony > libmc2 > func_002B9F10_f2.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002B9F10.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -29,6 +29,11 @@ extern unsigned int _sceMcFatGetNextClust(int,unsigned int,int*);
 extern int _sceMcFatFlushFatCache(int);
 extern int func_002BAD48(int);
 extern int func_00183FA0(int);
+
+const char f2_D_00229FD0[32] = {
+    47, 42, 0, 0, 0, 0, 0, 0, 115, 99, 101, 77, 99, 50, 95, 115, 101, 109, 97, 95, 115, 117, 98, 115, 0, 0, 0, 0, 0,
+    0, 0, 0,
+};
 
 /* Deletes a file or an empty directory: marks its entry unused and frees its clusters. */
 // src: SYPHON src/lib/func_002B9F10.c func_002B9F10

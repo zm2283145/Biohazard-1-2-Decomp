@@ -91,6 +91,12 @@ extern u8 D_00239F68[2]; /* the debug text's font sizes (width, height) */
 extern u8 D_00239F69[2];
 extern char D_0029C480[];
 
+AxisLine D_00216930[3] = {
+    {{1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
+    {{0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
+    {{0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f}},
+};
+
 /* The per-frame system step: on the first call it sets the system up, after that it runs once a frame.
    Both games. */
 s32 run_system_frame_step(void) {

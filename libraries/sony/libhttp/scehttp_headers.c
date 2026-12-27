@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttp_headers.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttp.c).
    Request preparation: adds the standard headers a request lacks (recording which in a mask), drops a stale
@@ -21,41 +21,24 @@ struct sceHTTPHeaderList *http_find_header(struct sceHTTPHeaderList *list, const
    User-Agent, Content-Type, Content-Length; the Accept* and User-Agent ones
    only if enabled in std_headers) and sets in *mask a bit for each one added.
    Then drops a Keep-Alive "Connection" header left by the last response. */
-extern char D_0071A060[];
 
 extern char D_0071A068[];
 
-extern char D_0071A070[];
 
-extern char D_0071A078[];
 
-extern char D_0071A088[];
 
-extern char D_0071A098[];
 
-extern char D_0071A0A0[];
 
-extern char D_0071A0B0[];
 
-extern char D_0071A0C8[];
 
-extern char D_0071A0D0[];
 
-extern char D_0071A0E0[];
 
-extern char D_0071A0F0[];
 
-extern char D_0071A100[];
 
-extern char D_0071A118[];
 
-extern char D_0071A120[];
 
-extern char D_0071A130[];
 
-extern char D_0071A158[];
 
-extern char D_0071A168[];
 
 extern char D_0071A170[];
 
@@ -63,6 +46,56 @@ extern char D_0071A180[];
 
 // src: OPENBN src/http/scehttp.c http_save_std_headers
 #line 252
+
+#ifdef VERSION_F2
+char f2_D_00709980[8] = "1.2.61";
+
+char *sceHTTPLibVersion = (char *)f2_D_00709980;
+#else
+char D_0071A980[8] = "1.2.61";
+
+char *sceHTTPLibVersion = (char *)D_0071A980;
+#endif
+
+char D_0071A078[16] = "*/*;q=0.01";
+
+char D_0071A098[8] = "";
+
+char D_0071A0B0[24] = "iso-8859-1;q=0.01";
+
+char D_0071A0D0[16] = "no-cache";
+
+char D_0071A100[24] = "unknown (sceHTTPSLib-";
+
+char D_0071A118[8] = ")";
+
+char D_0071A130[40] = "application/x-www-form-urlencoded";
+
+char D_0071A168[8] = "%d";
+
+char D_0071A060[16] =
+    "HOST\0\0\0\0"
+    "Host";
+
+#ifdef VERSION_F2
+char D_0071A070[] = "Accept";
+#else
+char D_0071A070[8] = "Accept";
+#endif
+
+char D_0071A088[16] = "Accept-Encoding";
+
+char D_0071A0A0[16] = "Accept-Charset";
+
+char D_0071A0C8[8] = "Pragma";
+
+char D_0071A0E0[16] = "Cache-Control";
+
+char D_0071A0F0[16] = "User-Agent";
+
+char D_0071A120[16] = "Content-Type";
+
+char D_0071A158[16] = "Content-Length";
 
 int prepare_headers(struct sceHTTPClient *conn, unsigned int *mask) {
     struct sceHTTPHeaderList *node;

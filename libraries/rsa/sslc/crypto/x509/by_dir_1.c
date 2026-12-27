@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > x509 > by_dir_1.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (by_dir.c).
    X509_LOOKUP_file: the file lookup method. */
@@ -19,7 +19,13 @@
 #include "ssl/crypto/lhash/lhash_2.h"
 #include "ssl/crypto/x509/x509_2.h"
 
-extern X509_LOOKUP_METHOD D_00715478;
+int by_file_ctrl();
+
+char D_0071BCD0[32] = "Load file into cache";
+
+X509_LOOKUP_METHOD D_00715478 = {
+    (char *)D_0071BCD0, 0, 0, 0, 0, by_file_ctrl, 0, 0, 0, 0,
+};
 
 // src: OPENBN ref/sslc-2.1.0/crypto/x509/by_dir.c X509_LOOKUP_hash_dir
 X509_LOOKUP_METHOD *X509_LOOKUP_file() {

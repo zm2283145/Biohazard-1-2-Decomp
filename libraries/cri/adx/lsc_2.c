@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > lsc_2.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/lsc.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -16,6 +16,8 @@
 #include "cri/cri_xpt_2.h"
 #include "cri/sj_3.h"
 #include "cri/string_5.h"
+
+char D_0021F038[32] = "E0009: Illigal parameter no=%d\n";
 
 // src: SF3 src/anniversary/cri/libadxe/lsc.c lsc_Alloc
 LSC lsc_Alloc()  {

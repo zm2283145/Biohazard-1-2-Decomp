@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_lsc.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_lsc.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -20,9 +20,21 @@ void LSC_SetLpFlg(void*, Sint32);
 
 void LSC_ResetEntry(void*);
 
-extern char D_0021BF70[];
+char D_0021BF70[48] = "E02080848 ADXT_EntryFname: parameter error";
 
-extern char D_0021BFA0[];
+char D_0021BFA0[32] = "E0010601:Can't entry file ";
+
+char D_0021BFC0[48] = "E02080855 ADXT_EntryAfs: parameter error";
+
+char D_0021BFF0[40] = "E0071301 ADXT_EntryAfs: can't entry ";
+
+char D_0021C048[48] = "E02080851 ADXT_SetSeamlessLp: parameter error";
+
+char D_0021C078[48] = "E02080852 ADXT_StartFnameLp: parameter error";
+
+char D_0021C0A8[48] = "E02080854 ADXT_GetNumFiles: parameter error";
+
+char D_0021C0D8[48] = "E02080849 ADXT_ResetEntry: parameter error";
 
 // src: SF3 src/anniversary/cri/libadxe/adx_lsc.c ADXT_EntryFname
 void ADXT_EntryFname(ADXT adxt, Char8* fname)  {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfcre_scan4.c */
 /* CRI Sofdec player, creation: taking the frame buffers, and reading a movie's header.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfcre.c. */
@@ -11,12 +11,14 @@ typedef struct MwsfdFrmBufs {
     void *dec;  /* the decoder's fixed work */
 } MwsfdFrmBufs;
 
-extern char E204161_mwPlyGetHdrInf_NULL_pointer[];
-extern char E204162_mwPlyGetHdrInf_bufsize_error[];
 int mwsfcre_ConvBufFmtFromMwsfd(int format);
 void *MWSFD_Malloc(MwsfdPly *ply, int size);
 int mwsfcre_DecideFtypeByHdrInf(SfdAnaInf *inf);
 int mwsfdcre_IsPlayableByHdrInf(MwsfdHdrInf *hdr);
+
+char E204161_mwPlyGetHdrInf_NULL_pointer[40] = "E204161: mwPlyGetHdrInf(): NULL pointer";
+
+char E204162_mwPlyGetHdrInf_bufsize_error[48] = "E204162: mwPlyGetHdrInf(): bufsize error";
 
 /* Takes the decoder's reference frames and its fixed work; -1 when there is no memory. */
 // src: DW4 src/cri/mwsfcre.c mwsfcre_MallocRfb

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libcdvd > sceCdRead.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libcdvd/sceCdRead.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -17,9 +17,14 @@ typedef struct {
     int *curPos;
 } CdReadCommand;
 
+int _sceCd_Read_cur_pos[4] = {
+    0, 0, 0, 0,
+};
 
-extern char D_002192D0[];
-extern char D_002192E8[];
+char D_002192D0[24] = "call cdread cmd\n";
+
+char D_002192E8[16] = "cdread end\n";
+
 // src: DW4 src/sony/libcdvd/sceCdRead.c sceCdRead
 int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mode) {
     CdReadCommand *cmd = (CdReadCommand *)_sceCd_ncmdsdata;

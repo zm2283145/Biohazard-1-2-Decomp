@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libgraph > func_001938B0.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/ntgui2eu/sdk/libdma/func_001938B0.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -10,8 +10,8 @@
 
 extern int func_0019DBD0(const char *fmt, ...);
 
+char D_0021A560[56] = "sceGsExecLoadImage: DMA Ch.2 does not terminate\r\n";
 
-extern char D_0021A560[];
 // src: PES6 src/overlays/ntgui2eu/sdk/libdma/func_001938B0.c func_001938B0
 int func_001938B0(void *pkt, void *img) {
     unsigned int i = 0;

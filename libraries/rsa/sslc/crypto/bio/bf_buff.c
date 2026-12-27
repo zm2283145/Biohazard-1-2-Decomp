@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bio > bf_buff.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (bf_buff.c).
    The buffering BIO filter: its method and constructor, with a 1024 byte buffer each way. */
@@ -80,6 +80,24 @@ int buffer_new();
 #define DEFAULT_BUFFER_SIZE 1024
 
 extern BIO_METHOD methods_buffer;
+
+#ifndef VERSION_F2
+extern unsigned char D_0071B3C8[];
+#endif
+int buffer_free();
+int buffer_gets();
+int buffer_puts();
+int buffer_read();
+int buffer_write();
+long buffer_ctrl();
+#ifdef VERSION_F2
+extern unsigned char D_0071B3C8[];
+#endif
+
+BIO_METHOD D_00715378 = {
+    521, (char *)D_0071B3C8, buffer_write, buffer_read, buffer_puts, buffer_gets, buffer_ctrl, buffer_new,
+    buffer_free,
+};
 
 // src: OPENBN ref/sslc-2.1.0/crypto/bio/bf_buff.c BIO_f_buffer
 BIO_METHOD *BIO_f_buffer() {

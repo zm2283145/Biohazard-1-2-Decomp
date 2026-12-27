@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > pem > pem_lib_readbio.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (pem_lib_readbio.c).
    PEM_read_bio: reads one PEM block, returning its name, header lines and decoded bytes. */
@@ -72,15 +72,20 @@
 #include "ssl/crypto/des/des.h"
 #endif
 
-extern char D_0071D3B0[];
 
-extern char D_0071D3C0[];
 
 extern char D_0071D3C8[];
 
 /* SSL-C: the EVP_ENCODE_CTX is allocated (EVP_ENCODE_CTX_new) and freed on both paths. */
 // src: OPENBN ref/sslc-2.1.0/crypto/pem/pem_lib_readbio.c PEM_read_bio
 #line 75
+
+char D_0071D3B0[16] = "-----BEGIN ";
+
+char D_0071D3C0[32] =
+    "-----\n\0\0"
+    "-----END \0\0\0\0\0\0\0"
+    "-";
 
 int PEM_read_bio(bp, name, header, data, len)
 BIO *bp;

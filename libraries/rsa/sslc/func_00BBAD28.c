@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BBAD28.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    PEM_ASN1_read_bio: reads PEM blocks until one with the wanted label (or an accepted older label), decrypts it if
@@ -93,11 +93,15 @@ extern char D_0071D318[];
 
 extern char D_0071D328[];
 
-extern char D_0071D340[];
 
-extern char D_0071D350[];
 
 extern char D_0071D368[];
+
+char D_0071D340[16] = "CERTIFICATE";
+
+char D_0071D350[48] =
+    "NEW CERTIFICATE REQUEST\0"
+    "CERTIFICATE REQUEST";
 
 // src: PES6 src/overlays/https/func_00BBAD28.c func_00BBAD28
 char *PEM_ASN1_read_bio(PemDecoder decode, char *label, BIO *input, char **out, PasswordCallback password) {

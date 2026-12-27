@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libpad2 > libpad2_26B298.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libdbc/libdbc_26B298.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -15,7 +15,8 @@ extern int sceDbcCreateSocket(S26B298* p, void* rbuf, void* sbuf);
 extern int scePrintf(const char* fmt, ...);
 extern void scePad2InitDmaDBuff(int i);
 
-extern char D_00223220[];
+char D_00223220[56] = "libpad2: buffer addr is not 64 byte align. %08x\n";
+
 // src: SYPHON src/lib/libdbc/libdbc_26B298.c scePad2CreateSocket
 int scePad2CreateSocket(P26B298* p, void* buf) {
     S26B298 s;

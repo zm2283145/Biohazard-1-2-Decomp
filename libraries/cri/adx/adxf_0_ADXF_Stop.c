@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_0_ADXF_Stop.c */
 /* CRI ADXF: stopping a read.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -30,11 +30,13 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BCD8[];
-extern char D_0021BD00[];
 
 void adxf_SetCmdHstry(int id, int kind, int prm0, int prm1, int prm2);
 void adxf_CloseSjStm(AdxfHandle *adxf);
+
+char D_0021BCD8[40] = "E9040822:'adxf' is NULL.(ADXF_Stop)";
+
+char D_0021BD00[48] = "E9040823:'adxf->stm' is NULL.(ADXF_Stop)";
 
 /* Stops the read and waits until it has stopped. Returns the read position; negative, after an error report, without
    a handle or a stream. */

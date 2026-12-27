@@ -34,6 +34,10 @@ void func_0059A980(void);
 void AskRom_SetDictionary(s32, s32);
 s32 load_lobby_dictionary_into_workspace(void);
 
+#ifndef VERSION_F2
+char D_005F29D8[] = "afs://02/3";
+#endif
+
 /* Saves a copy of the personal data, runs its steps (LobbyPage_RunBrowserStep) and, if the data changed, sends it to the
    server; then shows message 0x14 for up to 300 frames and goes on to load the lobby dictionary.
    Both games. */

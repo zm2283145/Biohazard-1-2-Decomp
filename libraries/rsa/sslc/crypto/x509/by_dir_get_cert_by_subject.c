@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > x509 > by_dir_get_cert_by_subject.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (by_dir.c).
    get_cert_by_subject: the directory lookup, loading files named after the subject's hash until the certificate
@@ -34,7 +34,6 @@ int get_cert_by_subject();
 
 extern char D_0071BC88[];
 
-extern char D_0071BC90[];
 
 extern char D_0071BCA0[];
 
@@ -44,6 +43,10 @@ extern char D_0071BCA0[];
 
 // src: OPENBN ref/sslc-2.1.0/crypto/x509/by_dir.c get_cert_by_subject
 #line 188
+
+char D_0071BC90[16] = "%s/%08lx.%s%d";
+
+char D_0071BCA0[48] = "./crypto/x509/../../crypto/x509/by_dir.c";
 
 /* @bug: for a revocation list the search key's data is never filled in, so the store is searched with uninitialised
    memory. */

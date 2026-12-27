@@ -1,13 +1,20 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsffrm_scan2.c */
 /* CRI Sofdec player: the frame's field type, giving it back, counts, and the colour adjustment switch.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsffrm.c. */
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char E301271_mwsffrm_DecideFrmType_Invalid_Pstruct[];
-extern char E1122615_mwPlyRelCurFrm_inv_hn[];
 extern char E202231_mwPlyGetNumSkipDisp_inv_hn[];
+
+char E301271_mwsffrm_DecideFrmType_Invalid_Pstruct[56] = "E301271: mwsffrm_DecideFrmType() : Invalid P"
+    "struct";
+
+char E1122615_mwPlyRelCurFrm_inv_hn[48] = "E1122615: mwPlyRelCurFrm: handle is invalid.";
+
+#ifndef VERSION_F2
+char E202231_mwPlyGetNumSkipDisp_inv_hn[56] = "E202231: mwPlyGetNumSkipDisp: handle is invalid.";
+#endif
 
 /* The frame type: 2 for a frame made of two fields, 0 for a whole one. */
 // src: DW4 src/cri/mwsffrm.c mwsffrm_DecideFrmType

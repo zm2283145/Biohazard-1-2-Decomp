@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxenc_1.c */
 /* CRI ADX keys of the encoder (ADXKEY): starting and ending, errors, and making keys.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxenc.c. */
@@ -13,10 +13,21 @@
 #endif
 #include "cri/skg.h"
 
-extern int adxkey_init_cnt;
 extern void (*adxkey_err_func)(void *obj, const char *msg);
 extern void *adxkey_err_obj;
 extern const char CRI_MW[];    /* "CRI-MW" */
+
+int adxkey_init_cnt = 0;
+
+const char D_0021CA18[] = "CRI-MW";
+
+#ifndef VERSION_F2
+char D_0021CA20[56] = "\nADXENC/PS2EE Ver.1.08 Build:Jul 28 2003 17:49:56\n";
+#endif
+
+#ifndef VERSION_F2
+void (*D_001FACCC)(void *obj, const char *msg) = 0;
+#endif
 
 /* Registers the function errors go to. */
 // src: DW4 src/cri/adxenc.c ADXKEY_EntryErrFunc

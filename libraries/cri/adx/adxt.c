@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxt.c */
 /* CRI ADX player: making and freeing a player, and what it plays.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c. */
@@ -17,21 +17,44 @@
 #define ACX_WORD(x) \
     ((int)((((unsigned int)(x) >> 24) | ((x) << 24)) | ((((x) << 8) & 0xFF0000) | (((x) >> 8) & 0xFF00))))
 
-extern char E02080805_ADXT_Destroy_parameter_error[];
-extern char E02080840_ADXT_SetSvrFreq_parameter_error[];
-extern char E02080811_ADXT_StartAfs_parameter_error[];
-extern char E8101202_ADXT_StartAfs_can_t_open[];
-extern char E02080809_ADXT_StartMem2_parameter_error[];
-extern char E02080807_ADXT_StartFname_parameter_error[];
 extern char E02080810_ADXT_StartMemIdx_parameter_error[];
 extern char E8101207_can_t_create_sj_ADXT_StartMemIdx[];
 extern char E02080860_ADXT_SetKeyString_parameter_error[];
-extern char E8101207_can_t_create_sj_ADXT_StartMem[];
 extern char D_0021CB28[]; /* "E02080804 ADXT_Create: parameter error" */
 extern int adxt_def_svrfreq;
 
 void adxt_detach_ac3(AdxtObj *adxt);
 void ADX_SetDecodeSteAsMonoSw(int sw);
+
+#ifndef VERSION_F2
+int adxt_def_svrfreq = 0;
+#endif
+
+char D_0021CB28[40] = "E02080804 ADXT_Create: parameter error";
+
+char E02080805_ADXT_Destroy_parameter_error[40] = "E02080805 ADXT_Destroy: parameter error";
+
+char E02080840_ADXT_SetSvrFreq_parameter_error[48] = "E02080840 ADXT_SetSvrFreq: parameter error";
+
+#ifndef VERSION_F2
+char E02080860_ADXT_SetKeyString_parameter_error[48] = "E02080860 ADXT_SetKeyString: parameter error";
+#endif
+
+char E02080811_ADXT_StartAfs_parameter_error[48] = "E02080811 ADXT_StartAfs: parameter error";
+
+char E8101202_ADXT_StartAfs_can_t_open[40] = "E8101202 ADXT_StartAfs: can't open ";
+
+char E02080807_ADXT_StartFname_parameter_error[48] = "E02080807 ADXT_StartFname: parameter error";
+
+char E02080809_ADXT_StartMem2_parameter_error[48] = "E02080809 ADXT_StartMem2: parameter error";
+
+char E8101207_can_t_create_sj_ADXT_StartMem[48] = "E8101207: can't create sj (ADXT_StartMem)\n";
+
+#ifndef VERSION_F2
+char E02080810_ADXT_StartMemIdx_parameter_error[48] = "E02080810 ADXT_StartMemIdx: parameter error";
+
+char E8101207_can_t_create_sj_ADXT_StartMemIdx[48] = "E8101207: can't create sj (ADXT_StartMemIdx)";
+#endif
 
 /* Stops a player and frees it with everything it made: output, decoder, stream, file list and joints. */
 // src: DW4 src/cri/adxt.c ADXT_Destroy

@@ -4,7 +4,7 @@
 
 #include "common.h"
 
-extern char gStrEmpty[];
+extern const char gStrEmpty[];
 extern s16 gCtrlCur[];
 extern u32 gCtrl[];
 void SoftKeyboard_set(s32, u8, u16, char *);

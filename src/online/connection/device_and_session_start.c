@@ -124,3 +124,13 @@ void CngSessionStart_online(CNGP2P *p) {
     p->state = 3;
 }
 #pragma pop
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+s32 Sce_device_list[2] __attribute__((aligned(16))) = {
+    1,
+    5,
+};
+
+char lit_456_0036CE10[16] = "dev9";

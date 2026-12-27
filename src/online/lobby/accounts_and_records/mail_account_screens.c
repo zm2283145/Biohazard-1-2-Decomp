@@ -16,6 +16,56 @@
 #include "mail_account_screens_decls.h"
 #include "capcom/browser.h"
 
+#ifdef VERSION_F2
+void set_area_marker_colour();
+#else
+extern u8 D_005FA968[];
+void switch_account_marker();
+#endif
+
+#ifdef VERSION_F2
+NetNodeDef D_005E9C90[4] = {
+    { 5, { 0, 0, 0, 0, 0, 0 }, NULL },
+    { 30, { 0, 0, 0, 0, 0, 0 }, NULL },
+    { 51, { 0, 0, 0, 0, 0, 0 }, (void (*)(void))set_area_marker_colour },
+    { -1, { 0, 0, 0, 0, 0, 0 }, NULL },
+};
+
+char f2_D_005F9240[32] = "\201\233\203{\203^\203\223\202\360\211\237\202\265\202\304\211\272\202\263"
+    "\202\242";
+#else
+char **D_005DE2E0[4] = {
+    (char **)0x23b540, (char **)0x23b544, (char **)0x23b548, (char **)0x23b54c,
+};
+
+NetNodeDef D_005E9C90[5] = {
+    { 5, { 0, 0, 0, 0, 0, 0 }, NULL },
+    { 30, { 0, 0, 0, 0, 0, 0 }, (void (*)(void))switch_account_marker },
+    { -1, { 0, 0, 0, 0, 0, 0 }, NULL },
+    { 0, { 0, 0, 0x60, 0xA9, 0x5F, 0 }, (void (*)(void))D_005FA968 },
+    { -22160, { 0x5F, 0, 0, 0, 0, 0 }, NULL },
+};
+
+char D_005FA8A0[32] = "\201\233\203{\203^\203\223\202\360\211\237\202\265\202\304\211\272\202\263\202\242";
+
+char D_005FA930[48] = "https://www01.kddi-mmbb.jp/00000002/CRS-top.jsp";
+
+u32 D_005FA960[4] = {
+    0x0000F182U, 0x00000000U, 0x00009383U, 0x00000000U,
+};
+
+u8 D_005FA970[4] = {
+    221, 0, 0, 0,
+};
+#endif
+
+#ifndef VERSION_F2
+u32 D_005FA8F0[16] = {
+    0x69835683U, 0x49838A83U, 0x5B818283U, 0x54836883U, 0x6F835B81U, 0x00005B81U, 0x00000000U, 0x00000000U,
+    0x8A837483U, 0x82835B81U, 0x68835B81U, 0x5B815483U, 0x5B816F83U, 0x00000000U, 0x73257325U, 0x00000000U,
+};
+#endif
+
 /* Forgets which accounts have been tried already: clears the list and its count.
    File 1 JP/US + File 2 only.
    Both games. */

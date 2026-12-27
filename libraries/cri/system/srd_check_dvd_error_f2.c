@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > system > srd_check_dvd_error_f2.c */
 /* CRI SRD sector reads: the drive's error.
    From a matched decomp.me scratch (decomp.me/scratch/y8to5). */
@@ -21,11 +21,16 @@ typedef SRD_OBJ* SRD;
 extern s32 volatile srd_debug_geterror;
 extern s32 volatile srd_geterror_call;
 extern s32 volatile srd_geterror_locked;
-extern char D_0021E1A0[];
 
 void scePrintf(const char *fmt, ...);
 void SRD_SetHistory(Sint32 arg0);
 s32 sceCdGetError();
+
+char D_0021E1A0[48] = {
+    "\123\122\104\072\040\104\162\151\166\145\040\105\162\162\157\162\040\050\163\143"
+    "\145\103\144\107\145\164\105\162\162\157\162\040\075\040\060\170\045\170\051\015"
+    "\012"
+};
 
 /* While a disc read runs, asks the drive for its error, under the resource lock when that is switched on. 1 when
    there is one, which is kept in unk34. */

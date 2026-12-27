@@ -62,9 +62,6 @@ extern char D_00238300[];   /* "efdata%02d.bin" */
 extern char D_00238218[];   /* "objS%02d" */
 extern char D_002380A8[];
 extern char D_002380B8[];
-extern char D_00238310[];
-extern char D_00238320[];
-extern char D_00238340[];
 extern u16 gOptionsScenario[];        /* (Options) */
 void *texset_find_by_key(u8 group, u16 id);
 void build_model_from_nbd_header(Slot1468 *slot, u8 *file, u8 flags, s16 *tex);
@@ -134,6 +131,87 @@ extern u8 *D_003065FC[]; /* (Options) */
 void initialize_and_relocate_collision_grid(u8 *walls);
 void initialize_and_relocate_floor_grid_b(u8 *ground);
 s32 load_room_collision_files(u8 room, u8 a, u8 b);
+
+char D_002380C0[32] = "%03d%02d%02d.bin";
+
+char D_002380E0[32] = {
+    "\104\101\124\101\134\122\117\115\134\115\117\104\105\114\134\123\124\137\110\111"
+    "\124\134\162\045\060\063\144\134\167\045\163"
+};
+
+char D_00238100[16] = "w%s";
+
+char D_00238110[32] = {
+    "\104\101\124\101\134\122\117\115\134\115\117\104\105\114\134\123\124\137\110\111"
+    "\124\134\162\045\060\063\144\134\147\045\163"
+};
+
+char D_00238130[16] =
+    "g%s\0\0\0\0\0"
+    "EM\\%s";
+
+#ifndef VERSION_F2
+char D_00238218[] = "objS%02d";
+
+char D_00238230[32] = {
+    "\045\163\162\045\060\063\144\134\145\045\060\063\144\045\060\062\144\045\060\062"
+    "\144\056\142\151\156"
+};
+
+char D_00238250[32] = "e%03d%02d%02d.bin";
+
+char D_00238270[32] = "ROOM EFFECT OVER!! (num %d)";
+
+char D_00238290[32] = "ROOM EFFECT OVER!! (size %x)";
+
+char D_002382B0[16] = "    ARE U OK?";
+
+char D_002382C0[16] = "   PUSH START";
+#endif
+
+char D_002382D0[16] = "ef%02d";
+
+char D_002382E0[32] = {
+    "\144\141\164\141\134\162\157\155\134\145\164\143\134\145\146\144\141\164\141\045"
+    "\060\062\144\056\142\151\156"
+};
+
+char D_00238300[16] = "efdata%02d.bin";
+
+char D_00238310[16] = "def%02d";
+
+char D_00238320[32] = {
+    "\144\141\164\141\134\162\157\155\134\145\164\143\134\144\145\146\144\141\164\045"
+    "\060\062\144\056\142\151\156"
+};
+
+char D_00238340[16] = "defdat%02d.bin";
+
+#ifdef VERSION_F2
+char D_00247528[] = "objS%02d";
+
+char D_00247540[16] = "\045\163\134\157\142\152\163\045\060\062\144\056\155\141\164";
+
+char D_00247550[16] = "\144\141\164\141\134\162\157\155\134\164\145\170\134\151\164";
+
+char D_00247560[32] = "%sr%03d\\e%03d%02d%02d.bin";
+
+char D_00247580[32] = "e%03d%02d%02d.bin";
+
+char D_002475A0[32] = "ROOM EFFECT OVER!! (num %d)";
+
+char D_002475C0[32] = "ROOM EFFECT OVER!! (size %x)";
+
+char D_002475E0[16] = "    ARE U OK?";
+
+char D_002475F0[16] = "   PUSH START";
+
+char D_002476E0[48] = {
+    "\144\141\164\141\134\162\157\155\134\155\157\164\151\157\156\134\160\154\141\171"
+    "\145\162\134\160\154\045\060\062\144\137\160\143\137\060\060\060\056\142\151\156"
+};
+#else
+#endif
 
 /* The render state models are loaded under.
    Both games. */
@@ -297,8 +375,11 @@ s32 build_model_from_raw_sections(Slot1468 *m, s32 mode, void *model, void *moti
 
 #ifdef VERSION_F2
 extern u8 D_4AD501[];       /* per set (0x1F48 bytes apart): filled */
+
 extern u8 gCharacterMotionSets[];     /* the motion sets, 0x1F48 bytes each */
+
 extern char D_002476E0[];
+
 void decode_motion_file_20_groups(u16 *file, void *set, s32 size, s32 a);
 
 /* Loads kind's motion set file into its place unless it is already filled.

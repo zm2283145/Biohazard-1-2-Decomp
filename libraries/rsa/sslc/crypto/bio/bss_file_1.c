@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bio > bss_file_1.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (bss_file.c).
    BIO_s_file: returns the method table named "file descriptor", which reads and writes through sceRead and sceWrite. */
@@ -86,3 +86,17 @@ BIO_METHOD *BIO_s_file() {
 
 #endif /* NO_STDIO */
 #endif /* HEADER_BSS_FILE_C */
+
+int scefd_free();
+int scefd_gets();
+int scefd_new();
+int scefd_puts();
+int scefd_read();
+int scefd_write();
+void scefd_ctrl();
+
+char D_0071B510[16] = "file descriptor";
+
+BIO_METHOD D_007153D8 = {
+    1284, (char *)D_0071B510, scefd_write, scefd_read, scefd_puts, scefd_gets, scefd_ctrl, scefd_new, scefd_free,
+};

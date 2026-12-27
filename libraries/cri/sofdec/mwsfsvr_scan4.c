@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfsvr_scan4.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsvr.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -38,6 +38,10 @@ void mwply_UpdateStat(MwsfdPly *ply);
 void mwlSfdExecDecSvrPlaying(MwsfdPly *ply);
 
 void mwsfsvr_CheckStmErr(MwsfdPly *ply);
+
+char D_00222150[48] = "E211141 MWSTM_ReqStart: can't start '%s'";
+
+char mwply_lnk_err_msg[] = "E99072103 mwPlyStartXX: can't link stream";
 
 // src: DW4 src/cri/mwsfsvr.c mwSfdExecDecSvrHndl
 int mwSfdExecDecSvrHndl(MwsfdPly *ply)  {

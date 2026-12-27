@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_0_ADXF_Seek.c */
 /* CRI ADXF: moving the read position.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -29,10 +29,12 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BD88[];
-extern char D_0021BDB0[];
 
 void adxf_SetCmdHstry(int id, int kind, int prm0, int prm1, int prm2);
+
+char D_0021BD88[40] = "E9040825:'adxf' is NULL.(ADXF_Seek)";
+
+char D_0021BDB0[40] = "E9040826:'type' is illigal.(ADXF_Seek)";
 
 /* Moves the read position by ofst sectors from the start (whence 0), from where it is (1) or from the end (2), and
    keeps it inside the file. Stops a running read. Returns the position; -3, after an error report, for a bad

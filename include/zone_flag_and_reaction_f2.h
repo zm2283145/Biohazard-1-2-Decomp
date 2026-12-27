@@ -93,7 +93,7 @@ s32 is_session_offline(void);
 s32 is_locally_controlled_actor();
 /* match: declared here with a short line number, as the original's caller saw it. */
 void TimedText_ShowMode0WithPriority(u16 text, s32 life, s32 prio);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void func_003404F0();
 void flvecCopy();
 f32 flvecInnerProduct();

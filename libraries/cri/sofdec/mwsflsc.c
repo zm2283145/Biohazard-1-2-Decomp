@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsflsc.c */
 /* CRI Sofdec player: playing a list of files without a gap (seamless playing).
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsflsc.c. */
@@ -6,9 +6,17 @@
 #include "cri/lsc.h"
 #include "cri/cri_adxf.h"
 
-extern char D_00221D88[];
-extern char D_00221DB8[];
-extern char D_00221DE8[];
+char D_00221D88[48] = "E1122633: mwPlyEntryFname: handle is invalid.";
+
+char D_00221DB8[48] = "E10915B: mwPlyEntryFname: fname is NULL.";
+
+char D_00221DE8[48] = "E204021: mwPlyEntryFname: Can't entry file'%s'";
+
+char D_00221E18[56] = "E1122634: mwPlyStartSeamless: handle is invalid.";
+
+char D_00221F48[48] = "E1122636: mwPlyEntryAfs: handle is invalid.";
+
+char D_00221F78[56] = "E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d";
 
 /* Puts a file at the end of the player's list; on an error the player goes to its error state. */
 // src: DW4 src/cri/mwsflsc.c mwPlyEntryFname

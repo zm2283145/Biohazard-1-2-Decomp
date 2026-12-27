@@ -22,9 +22,6 @@ extern s8 gChatFocus[];
 extern u16 gLobbyCount[];
 extern u8 gLobbyRowScenarios[8];
 extern u8 ClassInfo_by39[];
-extern F2DetailDef D_005E8150[3];
-extern NetListLine *D_005DC700[];
-extern char f2_D_005F8DF8[];
 extern F2Mark f2_D_006AE420[50];
 char *func_001C1EC0(u8);
 NetWidget *allocate_first_free_overlay_callback(void);
@@ -54,6 +51,97 @@ s32 FriendTimers_Find(F2Mark *, NetF2Friend *);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 void PlazaMenu_DrawPlayerCounts(NetWidget *w);
+
+extern u8 D_005EC360[];
+extern u8 D_005F1418[];
+extern u8 D_005EF978[];
+extern u8 D_005EF988[];
+extern u8 D_005EF998[];
+extern u8 D_005EF9A8[];
+extern u8 D_00640035[];
+extern u8 D_00640098[];
+extern u8 D_00600030[];
+extern u8 D_00600094[];
+extern u8 D_0060015C[];
+extern u8 f2_D_005E01F0[];
+extern u8 f2_D_005EF690[];
+extern u8 f2_D_005EFA20[];
+
+char D_005EF930[16] = "\203v\203\214\203C\222\206";
+
+u32 f2_D_005DC3C0[12] = {
+    0x02001201U, 0x00170182U, (u32)D_005F1418, 0x02001201U, 0x00170182U, (u32)D_005EF930, 0x02001202U,
+    0x00170138U, (u32)D_005EC360, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+char D_005EF950[32] = "\225\224\211\256\203G\203\212\203A\202\360\221I\221\360\202\265\202\304\202\255"
+    "\202\276\202\263\202\242\201B";
+
+char f2_D_005EF940[16] = "\214\273\215\335\202\314\216Q\211\301\220l\220\224";
+
+u32 D_005DC3F0[12] = {
+    0x00001000U, 0x00C001D0U, (u32)f2_D_005EF940, 0x00001001U, 0x00D00218U, (u32)D_005F1418, 0x00001002U,
+    0x01700030U, (u32)D_005EF950, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_005EF970[4] = {
+    0xC2897395U, 0x00000000U, 0xAB82F38BU, 0x00000000U,
+};
+
+u32 D_005EF990[4] = {
+    0xF5889E96U, 0x00000000U, 0x80835183U, 0x00008692U,
+};
+
+char D_005EF9B0[16] = "\225\241\224\324\225s";
+
+char D_005EF9C0[24] = "No.  TITLE & SCENARIO";
+
+char D_005EF9D8[] = "HEADS";
+
+u32 f2_D_005EF980[4] = {
+    0xE892DD90U, 0x00008692U, 0x578FE595U, 0x00008692U,
+};
+
+u32 f2_D_005EF9A0[4] = {
+    0xFA954A8AU, 0x00008692U, 0x8F8CF08FU, 0x00007395U,
+};
+
+char f2_D_005EF9E0[56] = "\220V\202\265\202\255\225\224\211\256\202\360\215\354\202\351\217\352\215"
+    "\207\202\315\201u\213\363\202\253\201v\202\360\221I\202\361\202\305\202\255\202\276\202\263\202"
+    "\242\201B";
+
+char f2_D_005F0060[16] = "<END>";
+
+u32 f2_D_005DC420[56] = {
+    0x00021200U, 0x007401F0U, (u32)D_005EF970, 0x00001200U, 0x007401F0U, (u32)D_005EF978, 0x00121200U,
+    0x007401F0U, (u32)f2_D_005EF980, 0x00151200U, 0x007401F0U, (u32)D_005EF988, 0x00131200U, 0x007401F0U,
+    (u32)D_005EF990, 0x00131200U, 0x007401F0U, (u32)D_005EF998, 0x00131200U, 0x007401F0U,
+    (u32)f2_D_005EF9A0, 0x00021200U, 0x007401F0U, (u32)D_005EF9A8, 0x00021200U, 0x007401F0U,
+    (u32)D_005EF9B0, 0x00001200U, 0x00B80218U, (u32)D_005F1418, 0x00001200U, 0x005E0036U, (u32)D_005F1418,
+    0x00041200U, 0x005E017EU, (u32)D_005F1418, 0x00001400U, 0x00750060U, (u32)D_005F1418, 0x00001000U,
+    (u32)f2_D_005F0060, (u32)D_005F1418, 0x00001000U, (u32)f2_D_005E01F0, (u32)D_005F1418, 0x00151000U,
+    0x00430036U, (u32)D_005EF9C0, 0x00151000U, 0x004301F0U, (u32)D_005EF9D8, 0x00001001U, 0x01780030U,
+    (u32)f2_D_005EF9E0, 0x00000000U, 0x00000000U,
+};
+
+u32 f2_D_005DC500[16] = {
+    0x00001001U, 0x0040020AU, (u32)D_005F1418, 0x00001401U, 0x003E0038U, (u32)f2_D_005EF690, 0x00001401U,
+    (u32)D_00600030, (u32)D_00640035, 0x00001401U, (u32)D_00600094, (u32)f2_D_005EFA20, 0x00001401U,
+    (u32)D_0060015C, (u32)D_00640098, 0x00000000U,
+};
+
+NetListLine *D_005DC700[4] = {
+    (NetListLine *)f2_D_005DC3C0, (NetListLine *)D_005DC3F0, (NetListLine *)f2_D_005DC420,
+    (NetListLine *)f2_D_005DC500,
+};
+
+F2DetailDef D_005E8150[3] = {
+    { 52, -58, 1 },
+    { 55, -26, 0 },
+    { 53, -26, 0 },
+};
+
+char f2_D_005F8DF8[] = "%4d%s(%s%4d%s)";
 
 /* Takes the menu choice: row 0 asks the server to enter the first lobby; the other lobby rows go to
    LobbyListScreen_Open; the rows after them open the mailbox, the friends page, the players page, the user search,
@@ -307,3 +395,31 @@ void FriendMarks_Update(NetF2Friend *list) {
         }
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u16 f2_D_005E8170[12][2] = {
+    { 80, 320 },
+    { 196, 320 },
+    { 268, 320 },
+    { 340, 320 },
+    { 412, 320 },
+    { 484, 320 },
+    { 560, 320 },
+    { 560, 264 },
+    { 560, 216 },
+    { 560, 168 },
+    { 560, 120 },
+    { 560, 72 },
+};
+
+u16 D_005E81D0[64] = {
+    273, 274, 275, 276, 277, 278, 265, 264, 263, 262, 261, 260, 299, 299, 300, 298, 302, 301, 0, 0, 294, 294, 295,
+    293, 297, 296, 0, 0, 86, 202, 274, 346, 418, 490, 0, 0, 66, 202, 274, 346, 418, 490, 0, 0, 0x7C7C, 0x7C80, 0x7F7E,
+    0x8280, 135, 0, 0, 0, 88, 144, 200, 256, 312, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char f2_D_005F8E08[] = "%4d\220l";
+
+char f2_D_005F8E10[16] = "???";

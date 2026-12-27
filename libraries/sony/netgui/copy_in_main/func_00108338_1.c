@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -Os -G0
+// cc: ee-gcc2.96 -Os -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > netgui > copy in main > func_00108338_1.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/ntgui2eu/softkb/func_00108338.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -13,6 +13,7 @@
 M2C_UNK func_0019DBD0(M2C_UNK *);
 extern char D_005F76F0[];
 
+char D_0021F608[40] = "PS2RNA_DiscardData: not implemented\n";
 
 // src: PES6 src/overlays/ntgui2eu/softkb/func_00108338.c func_00108338
 s32 func_00108338(void) {

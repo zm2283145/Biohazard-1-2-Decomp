@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsflsc_0_mwPlyReleaseLp.c */
 /* CRI Sofdec player: ending a loop.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsflsc.c. */
@@ -6,7 +6,8 @@
 
 void mwPlySetLpFlg(MwsfdPly *ply, int loop);
 void mwPlyReleaseSeamless(MwsfdPly *ply);
-extern char D_00221EE0[];
+
+char D_00221EE0[48] = "E1122631: mwPlyReleaseLp: handle is invalid.";
 
 /* Lets a looping movie end after the current round. */
 // src: DW4 src/cri/mwsflsc.c mwPlyReleaseLp

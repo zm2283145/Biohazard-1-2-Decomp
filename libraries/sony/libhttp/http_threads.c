@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > http_threads.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp), its I/O threads on the PS2: one receives and one sends while the
    caller waits on a semaphore, with a kernel alarm for the timeout. Written from the original code. */
@@ -32,6 +32,18 @@ extern char D_0071A4F8[]; /* "libhttp io_sdone" */
 extern char D_0071A510[]; /* "libhttp recieve" */
 extern char D_0071A520[]; /* "libhttp send" */
 void run_http_send_worker_semaphore_loop_candidate(struct sceHTTPClient *conn);
+
+char D_0071A4B0[48] =
+    "libhttp io_rwait\0\0\0\0\0\0\0\0"
+    "libhttp io_rdone";
+
+char D_0071A4E0[48] =
+    "libhttp io_swait\0\0\0\0\0\0\0\0"
+    "libhttp io_sdone";
+
+char D_0071A510[16] = "libhttp recieve";
+
+char D_0071A520[16] = "libhttp send";
 
 /* Receives len bytes, through SSL when the connection uses it; with once, a single receive. Returns the bytes
    received, or the failing call's result. */

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BCD1C8.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol.
    SSL_library_evp_setup: registers the ciphers and digests SSL uses, with their SSL 2 and SSL 3 aliases, and enables
@@ -37,7 +37,6 @@ extern void SSL_enable_RSA(void);
 
 M2C_UNK SSL_feature_set(M2C_UNK);
 
-extern char D_0071DEE0[];
 
 extern char D_0071DEE8[];
 
@@ -45,7 +44,13 @@ extern char D_0071DEF8[];
 
 extern char D_0071DF08[];
 
-extern char D_0071DF10[];
+char D_0071DEE0[48] =
+    "MD5\0\0\0\0\0"
+    "ssl2-md5\0\0\0\0\0\0\0\0"
+    "ssl3-md5\0\0\0\0\0\0\0\0"
+    "SHA1";
+
+char D_0071DF10[16] = "ssl3-sha1";
 
 // src: PES6 src/overlays/https/func_00BCD1C8.c func_00BCD1C8
 s32 SSL_library_evp_setup(void) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > rsa > pk_default_dh.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (pk_default_dh.c).
    DH_new and DH_set_default_meth: new objects take the method the installed hook returns. */
@@ -10,6 +10,8 @@
 #include "ssl/crypto/dh/dh.h"
 
 extern PK_METH *(*dh_default_meth_hook)(void);
+
+PK_METH *(*D_00716780)(void) = (PK_METH *(*)(void))PK_METH_dh;
 
 // src: OPENBN ref/sslc-2.1.0/crypto/rsa/pk_default_dh.c DH_new
 DH *DH_new(void) {

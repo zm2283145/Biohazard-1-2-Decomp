@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0 -DSKIP_ASM
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -DSKIP_ASM -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > libkernl.c */
 /* Sony's kernel library (libkernl): waiting for the vertical blank, printing a float, and debug exception handlers.
    From Digital Devil Saga's decomp (Megami-Decomps/dds-decomp, used with the owner's permission):
@@ -17,9 +17,7 @@
 
 extern void (*printfPutchar)(s32 character);
 extern void *debugHandlers[16];
-extern char D_0021A640[];
 extern char D_0021A648[];
-extern char D_0021A650[];
 
 void SetVSyncFlag(volatile u32 *flag, volatile u64 *result);
 void kprintf(const char *format, ...);
@@ -27,6 +25,16 @@ s32 ftoi(u64 bits);
 void _kDebugException();
 void *SetVTLBRefillHandler(s32 index, void *handler);
 void *SetVCommonHandler(s32 index, void *handler);
+
+void *_kDebugHandler[16] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_0021A640[16] =
+    "0.%d\0\0\0\0"
+    "e+%d";
+
+char D_0021A650[8] = "e%d";
 
 /* Waits for the next vertical blank by watching the interrupt controller; clears its flag before and after. */
 // src: DDS src/dds1/sdk/libkernl.c VSync

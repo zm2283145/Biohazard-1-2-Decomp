@@ -45,7 +45,7 @@ u16 random_number(s32 n);
 void Actor_PlayMotionOnAllTracks();
 s32 Thing_PickTarget();
 void func_0056A330(ActorF2 *a, u8 act, u8 step);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Enemy_PlayOrContinueMotion();
 s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 dist);
 void Enemy_ResetTimersForAction();

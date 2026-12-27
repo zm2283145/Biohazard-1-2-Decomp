@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > sofdec > mwplyprm_1_f1.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwplyprm.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -12,11 +12,16 @@
 
 void * MWSFD_GetAdxtHn__as_MWSFRNA_GetOutVol(MwsfdPly *ply) __asm__("MWSFRNA_GetOutVol");
 
-extern char D_00221368[];
 
 /* mwSfdGetOutVol in Outbreak: returns the movie's sound volume, or 0 for an invalid player. */
 // src: DW4 src/cri/mwplyprm.c mwPlyGetAdxtHn
 void *mwPlyGetAdxtHn(MwsfdPly *ply) __asm__("mwSfdGetOutVol");
+
+char D_002210D8[48] = "E2080601 mwPlySetVideoCh: handle is invalid.";
+
+char D_00221108[48] = "E2080602 mwPlySetVideoCh: Invalid ch no.";
+
+char D_00221368[48] = "E1122606 mwSfdGetOutVol: handle is invalid.";
 
 void *mwPlyGetAdxtHn(MwsfdPly *ply)  {
     if (!MWSFD_IsEnableHndl(ply)) {

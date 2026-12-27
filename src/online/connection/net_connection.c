@@ -25,7 +25,7 @@ extern s32 MyIPAddr, MyNetmask, MyGateway;
 extern s32 D_0023BC08[2];
 extern s32 D_0023BC10; /* prot_01: the Ethernet interface's status word, which must not be 0 */
 extern char MyDialOutline[], MyDialNumber[], MyUserName[], MyPassword[];
-extern char D_00234E08[]; /* "": the dial prefix when MyDialOutline is empty */
+extern const char D_00234E08[]; /* "": the dial prefix when MyDialOutline is empty */
 int CpInetTcpInitialize(int devType, int driver);
 int CpInetPppStart(NetDialArg *arg);
 s32 CpInetPppGetStatus(NetConnInfo *o);
@@ -58,7 +58,6 @@ u32 parse_ipv4_string(char *s);
 int CpInetInterfaceGetStatus(void);
 extern s16 gNetDnsReq;
 extern s32 gNetHostCacheNext;
-extern char lit_365_0036CF10[33];
 #include "collection_f2.h"
 
 
@@ -67,6 +66,8 @@ typedef s32 (*NetMsgFn)(s8 *handler, s8 *step, s8 *discStep, s16 *timer, u16 *ca
 
 int strncmp(const char *a, const char *b, u32 n);
 extern NetMsgFn gNetMsgHandlers[4];
+
+char lit_365_0036CF10[33] = "%03x NETR:%02d %02d %02d  ERR:%d";
 
 /* Empties the cache of the last eight host names InetDnsGetIPAddress looked up. Returns 0.
    Both games. */
@@ -264,7 +265,7 @@ s32 prot_00(s8 *handler, s8 *step, s8 *discStep, s16 *timer, s16 *cancelHold, s1
         Ppp_dial_param.flag = MyDialType;
         if (MyDialOutline[0] == 0) {
             Ppp_dial_param.authKind = 0;
-            Ppp_dial_param.authText = D_00234E08;
+            Ppp_dial_param.authText = (char *)D_00234E08;
         } else {
             Ppp_dial_param.authKind = 1;
             Ppp_dial_param.authText = MyDialOutline;
@@ -744,3 +745,8 @@ s32 prot_01(s8 *handler, s8 *step, s8 *discStep, s16 *timer, s16 *cancelHold, s1
         return 0;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+const char D_00234E08[8] = "";

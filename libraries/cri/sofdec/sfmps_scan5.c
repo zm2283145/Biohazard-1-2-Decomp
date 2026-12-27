@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfmps_scan5.c */
 /* CRI Sofdec stream splitter: the main loop, one unit (headers and a packet) at a time.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfmps.c. */
@@ -26,6 +26,18 @@ int sfmps_ChkSupply(SfdPly *hn, unsigned char *addr, int len, int total);
 void sfmps_SetMpsRaw(SfdPly *hn, MpsHn *mps, unsigned char *data, int len);
 void sfmps_SkipNext(SfdPly *hn, unsigned char *buf, int size, int *skip);
 void Sofdec_increment_program_context_word14_candidate(void *hn);
+
+int sfmps_CopyAudio();
+int sfmps_CopyPadding();
+int sfmps_CopyPrvate();
+int sfmps_CopyVideo();
+
+int (* const sfmps_CopyPketFn[4])(SfdPly *hn, int stm, unsigned char *data, int len, int pts) = {
+    (int (*const)(SfdPly *hn, int stm, unsigned char *data, int len, int pts))sfmps_CopyAudio,
+    (int (*const)(SfdPly *hn, int stm, unsigned char *data, int len, int pts))sfmps_CopyVideo,
+    (int (*const)(SfdPly *hn, int stm, unsigned char *data, int len, int pts))sfmps_CopyPrvate,
+    (int (*const)(SfdPly *hn, int stm, unsigned char *data, int len, int pts))sfmps_CopyPadding,
+};
 
 /* Takes the stream apart a unit at a time until the input runs dry or a unit fails. */
 // src: DW4 src/cri/sfmps.c sfmps_Demux

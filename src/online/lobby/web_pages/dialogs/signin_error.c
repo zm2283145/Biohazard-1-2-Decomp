@@ -24,6 +24,38 @@
 #define ERROR_CODE ((char *)(gBrowserAccount + ERROR_CODE_OFFSET))
 #define MESSAGE ((char *)(gBrowserAccount + MESSAGE_OFFSET))
 
+char gSignInErr102_0002[16] = "102-0002";
+
+char gSignInErr103_0002[16] = "103-0002";
+
+char gSignInErr102_4000[16] = "102-4000";
+
+char gSignInErr103_4000[16] = "103-4000";
+
+char gSignInErr102_4201[16] = "102-4201";
+
+char gSignInErr103_4201[16] = "103-4201";
+
+char gSignInErr102_4204[16] = "102-4204";
+
+char gSignInErr103_4204[16] = "103-4204";
+
+char gSignInErr102_4205[16] = "102-4205";
+
+char gSignInErr103_4205[16] = "103-4205";
+
+char gSignInErr102_4206[16] = "102-4206";
+
+char gSignInErr103_4206[16] = "103-4206";
+
+char gSignInErr102_4200[16] = "102-4200";
+
+char gSignInErr102_4203[16] = "102-4203";
+
+char gSignInErr102_8001[16] = "102-8001";
+
+char gMemoryPageUrlFormat[16] = "memory://%03d";
+
 /* Turns the sign-in error code into an error page and makes it the next page: returns 1 when it did, 0 when the page is
    a session or account data page (it leaves those alone), -1 when there is no code (under 8 characters) or the page is
    not a result or server-list data page.

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sjrbf.c */
 /* CRI ring buffer joint (SJRBF): its extra size and flow counts, and the error report of the SJUNI joint.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sjrbf.c. */
@@ -35,7 +35,7 @@ struct SjRbfObj {
     void *errobj;
 };
 
-extern char D_0021F708[];
+char D_0021F708[16] = "SJUNI Error";
 
 /* Reports an error of an SJUNI joint. DW4's SJRBF_Error has the same shape. */
 // src: DW4 src/cri/sjrbf.c SJRBF_Error

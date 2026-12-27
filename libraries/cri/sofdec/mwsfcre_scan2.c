@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfcre_scan2.c */
 /* CRI Sofdec player, creation: ending a player.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfcre.c. */
@@ -8,10 +8,11 @@
 #include "cri/lsc.h"
 
 extern MwsfdPlyVtbl mwply_vtbl;
-extern char E2053005_forgot_free[];
 int mwsfcre_GetMallocCnt(MwsfdPly *ply);
 void mwsfcre_AllFree(MwsfdPly *ply);
 void MWSFCRE_DestroySfd(void *sfd);
+
+char E2053005_forgot_free[24] = "E2053005: forgot free.";
 
 /* Stops a player, gives back everything it holds and frees its handle. */
 // src: DW4 src/cri/mwsfcre.c mwSfdDestroy

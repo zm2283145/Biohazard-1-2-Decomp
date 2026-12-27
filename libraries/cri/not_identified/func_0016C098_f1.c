@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -fno-strict-aliasing -g
+// cc: ee-gcc2.96 -O2 -G0 -fno-strict-aliasing -g -fdata-sections
 /* FILE 1 ONLY | libraries > cri > not identified > func_0016C098_f1.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/middleware/cri/cri_cvfs/func_0016C098.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -14,11 +14,14 @@ typedef struct {
     s32 (*fn)(void *, s32, s32, s32);
 } T;
 void * func_001C48E8__as_memset(void *, s32, u32) __asm__("memset");
-extern char D_0021DEE0[];
-extern char D_0021DF08[];
-extern char D_0021DF30[];
 extern s32 func_0016A8B0(s32);
 extern void func_0016A550(const char *);
+
+char D_0021DEE0[40] = "cvFsDelVolume #1:illegal device name";
+
+char D_0021DF08[40] = "cvFsDelVolume #2:illegal volume name";
+
+char D_0021DF30[40] = "cvFsDelVolume #3:device not found";
 
 /* Removes a volume from a device: the device's function gets its name with command 3. Returns that function's
    result, or -1. */

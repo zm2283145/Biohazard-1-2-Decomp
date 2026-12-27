@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfsfx_scan2.c */
 /* CRI Sofdec effects: converting decoded frames to the output formats, and the effects handle's settings.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsfx.c. */
@@ -13,18 +13,14 @@
 #define D_00221740 f2_D_00228340
 #define D_00221778 D_00228378
 #define D_002217B0 D_002283B0
-#define D_00221C48 D_00228848
+#define D_00221C48 D_00221C48
 #define D_00221C80 f2_D_00228880
-#define D_00221CB8 D_002288B8
-#define D_00221CF0 D_002288F0
+#define D_00221CB8 D_00221CB8
+#define D_00221CF0 D_00221CF0
 #endif
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char E2011911_mwPlyFxCnvFrmZ16_inv_hn[];
-extern char E2011912_mwPlyFxCnvFrmZ16_no_frm[];
-extern char E2011913_mwPlyFxCnvFrmZ32_inv_hn[];
-extern char E2011914_mwPlyFxCnvFrmZ32_no_frm[];
 extern char D_002215C0[], D_002215F8[];
 extern char D_00221630[], D_00221668[];
 extern char D_00221698[], D_002216D0[];
@@ -41,6 +37,70 @@ void SFX_CnvFrmRGB888(SfxHn *hn, SfxFrame *frm, void *buf);
 int SFX_GetTypeInterlace(SfxHn *hn);
 void SFX_CnvFrmClipARGB8888(SfxHn *sfx, SfxFrame *prm, void *out, int x, int y, int w, int h);
 void SFX_CnvFrmClipYUV422(SfxHn *sfx, SfxFrame *prm, void *out, int x, int y, int w, int h);
+
+#ifndef VERSION_F2
+char D_002215C0[56] = "E201195: mwPlyFxCnvFrmARGB8888: handle is invalid.";
+
+char D_002215F8[56] = "E201196: mwPlyFxCnvFrmARGB8888: getfrm is failed.";
+
+char D_00221630[56] = "E201197: mwPlyFxCnvFrmYUV422: handle is invalid.";
+
+char D_00221668[48] = "E201198: mwPlyFxCnvFrmYUV422: getfrm is failed.";
+#endif
+
+char D_00221698[56] = "E201199: mwPlyFxCnvFrmYUV422: handle is invalid.";
+
+char D_002216D0[56] = "E2011910: mwPlyFxCnvFrmYUV422: getfrm is failed.";
+
+#ifdef VERSION_F2
+char E2011911_mwPlyFxCnvFrmZ16_inv_hn[32] = "E2011911: mwPlyFxCnvFrmZ16: hand";
+#else
+char D_00221708[56] = "E212176: mwPlyFxCnvFrmMbARGB8888: handle is invalid.";
+
+char D_00221740[56] = "E212177: mwPlyFxCnvFrmMbARGB8888: getfrm is failed.";
+
+char D_00221778[56] = "E301284: mwPlyFxCnvFrmRGB888: handle is invalid.";
+
+char D_002217B0[48] = "E301285: mwPlyFxCnvFrmRGB888: getfrm is failed.";
+
+char E2011911_mwPlyFxCnvFrmZ16_inv_hn[48] = "E2011911: mwPlyFxCnvFrmZ16: handle is invalid.";
+#endif
+
+char E2011912_mwPlyFxCnvFrmZ16_no_frm[48] = "E2011912: mwPlyFxCnvFrmZ16: getfrm is failed.";
+
+char E2011913_mwPlyFxCnvFrmZ32_inv_hn[48] = "E2011913: mwPlyFxCnvFrmZ32: handle is invalid.";
+
+char E2011914_mwPlyFxCnvFrmZ32_no_frm[48] = "E2011914: mwPlyFxCnvFrmZ32: getfrm is failed.";
+
+#ifdef VERSION_F2
+char f2_D_002281C0[56] = "E201195: mwPlyFxCnvFrmARGB8888: handle is invalid.";
+
+char D_002281F8[56] = "E201196: mwPlyFxCnvFrmARGB8888: getfrm is failed.";
+
+char D_00228230[56] = "E201197: mwPlyFxCnvFrmYUV422: handle is invalid.";
+
+char D_00228268[48] = "E201198: mwPlyFxCnvFrmYUV422: getfrm is failed.";
+
+char D_00228308[56] = "E212176: mwPlyFxCnvFrmMbARGB8888: handle is invalid.";
+
+char f2_D_00228340[56] = "E212177: mwPlyFxCnvFrmMbARGB8888: getfrm is failed.";
+
+char D_00228378[56] = "E301284: mwPlyFxCnvFrmRGB888: handle is invalid.";
+
+char D_002283B0[48] = "E301285: mwPlyFxCnvFrmRGB888: getfrm is failed.";
+#endif
+
+char D_00221C48[56] = "E306165: MWSFD_CnvFrmClipARGB8888: handle is invalid.";
+
+#ifdef VERSION_F2
+char f2_D_00228880[56] = "E306166: MWSFD_CnvFrmClipARGB8888: getfrm is failed.";
+#else
+char D_00221C80[56] = "E306166: MWSFD_CnvFrmClipARGB8888: getfrm is failed.";
+#endif
+
+char D_00221CB8[56] = "E306167: MWSFD_CnvFrmClipYUV422: handle is invalid.";
+
+char D_00221CF0[56] = "E306168: MWSFD_CnvFrmClipYUV422: getfrm is failed.";
 
 /* The player's effects handle. */
 // src: DW4 src/cri/mwsfsfx.c MWSFSFX_GetSfxHn

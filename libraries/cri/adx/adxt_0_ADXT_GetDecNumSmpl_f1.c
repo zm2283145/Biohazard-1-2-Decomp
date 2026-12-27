@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > adx > adxt_0_ADXT_GetDecNumSmpl_f1.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -8,7 +8,7 @@
 
 #include "cri/adxrna.h"
 
-extern char E02080818_ADXT_GetDecNumSmpl_parameter_error[];
+char E02080818_ADXT_GetDecNumSmpl_parameter_error[48] = "E02080818 ADXT_GetDecNumSmpl: parameter error";
 
 /* Returns how many samples have been decoded, or -1 without a handle. */
 // src: DW4 src/cri/adxt.c ADXT_GetDecNumSmpl

@@ -25,6 +25,10 @@ int flPS2GetTextureSize(int pix, int w, int h, int mips);
 
 void flLogOut();
 
+char lit_401_0035BEB0[64] = "Not supported width...%d @flPS2GetTextureInfoFromContext";
+
+char lit_402_0035BEF0[64] = "Not supported height...%d @flPS2GetTextureInfoFromContext";
+
 /* Fills a texture's entry from context c and works out its GS sizes; 0 when the width or height is not a power of two
    from 32 to 1024.
    Both games. */

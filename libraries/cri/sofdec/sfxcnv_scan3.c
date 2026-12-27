@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfxcnv_scan3.c */
 /* CRI SFX: the conversion entries. Each picks the conversion for the stream's composition mode (0x11 opaque; 0x21,
    0x31, 0x41 and 0xF1 with alpha; 0x101 and 0x1001) or frame format and calls it. Written from Outbreak's code, with
@@ -14,21 +14,14 @@
 
 void sfxcnv_MakeTable(SfxHn *hn, SfxFrame *frm, unsigned int compo);
 
-extern char D_00222AF0[];
 extern char D_00222BD0[];
 void cft_MergeArgb8888mbAlpha(CftArgb8888mb *src, CftArgb8888mb *dst);
 void sfxcnv_CnvAlphFulArgb8888mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst);
 
-extern char D_00222AB0[];
 extern char D_00222AB8[];
 extern char D_00222C08[];
 extern char D_00222FA8[];
-extern char D_00222CA8[];
-extern char D_00222FE0[];
-extern char D_00222C40[];
 extern char D_00222B88[];
-extern char D_00222B50[];
-extern char D_00222C70[];
 void sfxcnv_CnvFrmYcc420plnToYuv422(SfxHn *hn, SfxFrame *frm, void *dst);
 void sfxcnv_CnvFrmYcc420plnToRgb888(SfxHn *hn, SfxFrame *frm, void *dst);
 void sfxcnv_CnvFrmYcc420plnToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst);
@@ -60,6 +53,44 @@ void CFT_Ycc420mbToArgb8888mb(SfxPlane *src, CftOutPic *out);
 void CFT_Ycc420mbToArgb8888mbUserTable(SfxPlane *src, CftOutPic *out, void *table);
 void empty_original_split_plane_auxiliary_output_hook_candidate(CftYccPln *src, void *dst, void *cbuf, int stride,
                                                               int height);
+
+char D_00222AF0[48] = "E201182: CnvToArgb8888 : compo is not support.";
+
+char D_00222B50[56] = "E212172: SFX_CnvFrmMbARGB8888 : frmfmt is not support.";
+
+#ifndef VERSION_F2
+char D_00222B88[72] = "E212173: sfxcnv_CnvFrmYcc420mbToArgb8888mb() : compo is not support.";
+
+char D_00222BD0[56] = "E212182: CnvToArgb8888mb : compo is not support.";
+
+char D_00222C08[56] = "E201183: SFX_CnvFrmYUV422 : frmfmt is not support.";
+#endif
+
+char D_00222C40[48] = "E201182: CnvToYuv422 : compo is not support.";
+
+char D_00222C70[56] = "E201193: SFX_CnvFrmY84C44 : frmfmt is not support.";
+
+char D_00222CA8[48] = "E201192: CnvToY84C44 : compo is not support.";
+
+#ifndef VERSION_F2
+char D_00222FA8[56] = "E301281: SFX_CnvFrmRgb888 : frmfmt is not support.";
+#endif
+
+char D_00222FE0[48] = "E301282: CnvToRgb888 : compo is not support.";
+
+#ifdef VERSION_F2
+char D_00229788[72] = "E212173: sfxcnv_CnvFrmYcc420mbToArgb8888mb() : compo is not support.";
+
+char f2_D_002297D0[56] = "E212182: CnvToArgb8888mb : compo is not support.";
+
+char D_00229808[56] = "E201183: SFX_CnvFrmYUV422 : frmfmt is not support.";
+
+char D_00229BA8[56] = "E301281: SFX_CnvFrmRgb888 : frmfmt is not support.";
+#endif
+
+char D_00222AB0[64] =
+    "COMPO\0\0\0"
+    "E201181: SFX_CnvFrmArgb8888 : frmfmt is not support.";
 
 /* Converts a frame of ARGB8888 macroblocks to ARGB8888: nothing to do for mode 0x11, the alpha merge for 0x21. */
 void sfxcnv_CnvFrmArgb8888mbToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst) {

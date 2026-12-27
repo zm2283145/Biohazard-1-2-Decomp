@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_bahx.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_bahx.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -20,6 +20,18 @@ extern void (*ahxsetsjifunc)(Sint32, SJ);
 extern void (*ahxsetdecsmplfunc)(Sint32, Sint32);
 
 extern void (*ahxtermsupplyfunc)(Sint32);
+
+#ifndef VERSION_F2
+void (*ac3setsjifunc)(Sint32, SJ) = 0;
+
+void (*ahxsetsjifunc)(Sint32, SJ) __attribute__((aligned(8))) = 0;
+#endif
+
+void (*ahxtermsupplyfunc)(Sint32) = 0;
+
+void (*ac3termsupplyfunc)(Sint32) = 0;
+
+void (*ahxsetdecsmplfunc)(Sint32, Sint32) = 0;
 
 // src: SF3 src/anniversary/cri/libadxe/adx_bahx.c ADXB_SetAc3InSj
 void ADXB_SetAc3InSj(ADXB adxb, SJ sj)  {

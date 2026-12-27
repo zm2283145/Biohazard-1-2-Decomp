@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > tty_0_sceTtyHandler.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/tty.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -58,13 +58,13 @@ void sceTtyHandler(int event, int param, TtyInfo *ti);
 
 void QueuePeekWriteDone(Queue *queue);
 
-extern char D_0021A5D0[];
+char D_0021A5D0[40] = "TTY: packet size larger than expect\n";
 
-extern char D_0021A5F8[];
+char D_0021A5F8[24] = "TTY: receive error";
 
-extern char D_0021A610[];
+char D_0021A610[24] = "TTY: send err %d\n";
 
-extern char D_0021A628[];
+char D_0021A628[24] = "TTY: err ti->wlen=%08x\n";
 
 // src: DW4 src/sony/libkernl/tty.c sceTtyHandler
 void sceTtyHandler(int event, int param, TtyInfo *ti)  {

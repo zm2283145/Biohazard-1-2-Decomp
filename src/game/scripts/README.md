@@ -94,8 +94,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scr_NextRoutine` | Op 0x07: on to the next routine |
 | `Scr_IfEventFlag` | Op 0x08: if event flag args[0] is (byte) args[1] |
 | `Scr_LoopBackAndYield` | Op 0x0A: back to the loop start |
-| `Scr_FlagOp` | Op 0x0B: args[0] 0: EvFlag_PutAsOurs, 1: sets/clears a scene bit, 2: EvFlag_PutAsScenario |
-| `Scr_SetFlag` | Op 0x0C: sets/clears (args[2]) bit args[1] of gGlobalFlags (args[0] 0) or D_0048ACD0 |
+| `Scr_FlagOp` | The PAL build reads the list into locals through a stepping copy of its pointer |
+| `Scr_SetFlag` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `Scr_NextRoutineAndYield` | Op 0x0D |
 | `Scr_CameraOn` | Op 0x10 |
 | `Scr_CameraOff` | Op 0x11 |
@@ -263,8 +263,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00673770` | Script condition: finds the NPC record with the id at +0 and the kind at +4 and compares the answer with the word at +0x10; test 4 asks whether the NPC is ... |
 | `func_00673870` | Script op: moves the first active enemy whose set bytes at 0xBC1 and 0xBC2 are those at +0 and +4 to the position from +8 on, and turns it to the heading at ... |
 | `func_00673A60` | Script command: sets one bit of a flag array |
-| `func_00673B40` | Script command: sets the first matching record with the three given values |
-| `func_00673B70` | Script command: runs a routine with three byte arguments |
+| `func_00673B40` | The PAL build reads the list into locals through a stepping copy of its pointer |
+| `func_00673B70` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `script_op_update_matching_scene_record_transform` | Script op: rewrites the position and one word of the first scene record that matches the given two bytes |
 | `f2_func_00673DB0` | Script op: sets how many of item +0 are left to the count at +4, at most a full stack; with a count of 0 an item with flag 0x40000 is taken from its holder ... |
 | `func_00673EA0` | Script command: runs a second routine with a halfword and a byte from the command |
@@ -335,7 +335,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `script_op_set_type_four_word68` | Script command: sets a word on every kind 4 zone record with the given second id; returns 0 |
 | `script_op_set_global_byte_4bae89_bit1` | Script command: sets bit 0 of the byte at 0x48C019; returns 0 |
 | `script_op_halfword_adapter_570120` | Script command: shows a text message for 60 frames |
-| `script_op_store_banked_halfword_4ba420` | Script command: stores a halfword in the banked table |
+| `script_op_store_banked_halfword_4ba420` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `script_op_clear_flag` | Script op: enemy group args[0] back (its bit in D_0048BBC0 cleared; the marks of its enemies gone) |
 | `script_op_resource_two_halfword_adapter` | Script command: puts an item back in its place |
 | `func_006CE2C0` | Script command: sets a room's variant and runs func_00825E30(2); returns 0 |
@@ -362,19 +362,19 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `set_second_script_flag_in_selected` | Sets script flag n in the current second flag set (and in its mirror sets in the main context) |
 | `clear_first_script_flag_in_selected` | Clears script flag n in the current first flag set (and in its mirror sets in the main context) |
 | `clear_second_script_flag_in_selected` | Clears script flag n in the current second flag set (and in its mirror sets in the main context) |
-| `script_op_route_global` | Op 0x0B online: flag args[1] set (args[2]) as args[0] says: 0 an event flag (told as ours), 1 a per-player flag, 2 an event flag (told as the scene's) |
-| `script_op_route_second_context` | Op 0x0C online: flag args[1] of the second event set on or off (args[2]), locally (args[0] 0) or told to the others too |
+| `script_op_route_global` | The PAL build reads the list into locals through a stepping copy of its pointer |
+| `script_op_route_second_context` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `script_op_1a1_set_single_actor_weight` | Op 0x1A1 online: the partner AI mode args[2] for player args[1] (args[0] 0), or for the partners playing character args[1] |
 | `script_op_1a4_set_active_single_actor` | Op 0x1A4 online: The partner script ops (offline): on player args[0] when it is a partner |
 | `script_op_1a5_set_eight_active_single` | Op 0x1A5 online: Every partner: unk1034 = (args[0] == 1) |
-| `script_op_1a6_set_single_actor` |  |
+| `script_op_1a6_set_single_actor` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `script_op_1a7_clear_single_actor` | Op 0x1A7 online |
 | `script_op_1a8_set_eight_active_single` | Op 0x1A8 online: Every partner: unk10A8 = args[0] (0-2) |
 | `script_op_1a9_deactivate_single_actor` | Op 0x1A9 online: Partner args[0] leaves |
 | `script_op_1aa_condition_single_actor` | Op 0x1AA online: if partner args[0] is player args[1] at place args[2] and within 30 of it |
 | `BitTest` | Bit n of a flag array (the word is read before the mask is made) |
 | `script_op_1ab_deactivate_selected_single` | Op 0x1AB online: Our partner leaves when event flag args[1] (args[0] 0: the shared one, else this player's) is args[2] |
-| `script_op_1a0_select_single_resource` | Op 0x1A0 online |
+| `script_op_1a0_select_single_resource` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `func_006CDA90` | Op 0x50 online: Sets the value of the zones (and, for the player, the offline switches) of kind 0 with id args[0] or kind 2 with ids args[0], args[2] to args[1] |
 | `script_op_f3_set_scene_half_66` | Op 0xF3 online: Sets the value (0x66) of the zone with id args[0] (kind 2: both of its halves) to args[1] |
 | `script_op_f0_clear_room_mask_byte` | Op 0xF0 online: Clears what script_op_f1_set_room_mask_byte marks |
@@ -526,7 +526,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `func_00670F30` | Script op: raises the event flag at +8 when some player's character record matches the kind at +0 and the id at +4; always returns 0 |
 | `func_00671410` | Script command: clears one bit of the upper scene render mask |
 | `func_00671690` | Script command: stores the halfword at 0x475078 |
-| `func_006716B0` | Script command: sets two values on the door zone with the given id |
+| `func_006716B0` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `func_00671710` | Script command: has our character react with reaction args[0] (unkAD4, unkAD5); returns 0 |
 | `func_00671810` | Script command: sets byte 0x549 of a player |
 | `func_00671D00` | Script command: gives our character flag 0x400, keeps the map from being opened and closes the game's menus; returns 0 |
@@ -552,7 +552,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `func_006D5050` | Tells whether the line from the actor to the one in D_24B264 is blocked on grid 0 |
 | `func_006D57E0` | Tells whether the actor's saved action (0xCDA) is 1, 5 or 6; the two branches on its definition test the same |
 | `MotionEvents_006C5480` | Motion events of things of kind 0x2B (D_00718320): the sounds and attacks of each motion as its listed frames pass; variants other than 0 (0xBD2) use ... |
-| `func_006D8C10` | Script command: sets two values on the door zone with the given id |
+| `func_006D8C10` | The PAL build reads the list into locals through a stepping copy of its pointer |
 | `func_006D97F0` | Script op: for each computer-controlled partner sets the byte at 0x10D0 to 2, 1 or 0 for args[0] of 2, 1 or anything else |
 | `func_006D9C00` | Script command: sets byte 0x32 and status 0x10000000 of one of the first three players, when it is in use |
 | `func_006DAF40` | Plays motion 0xA, waits two frames (scaled by the frame rate) after it ends, then turns the actor half a turn and puts it in action 5 |

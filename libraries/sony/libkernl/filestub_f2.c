@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > sony > libkernl > filestub_f2.c */
 /* Sony's kernel library (libkernl): file calls that the sound processor carries out.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission):
@@ -75,6 +75,10 @@ _sceFsIob *new_iob(void);
 int _sceFsWaitS(int cmd);
 void _sceFsSigSema(void);
 int _sceCallCode(const char *name, int cmd);
+
+char D_00221408[8] = "....";
+
+char *D_001F03F0 = (char *)D_00221408;
 
 /* Nonzero when fileio's version differs from libkernl's and neither is the wildcard. */
 // src: DW4 src/sony/libkernl/filestub.c _fs_version

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttps_https_ssl_setup.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttps.c).
    HTTPS set-up and diagnostics: installing the allocator hooks and client method, converting certificate times and
@@ -41,12 +41,53 @@ void signal_output(void);
 /* Installs the memory hooks (the user's, or xmalloc and friends) for the
    SSL and RSA libraries, initializes SSL and picks the client method from
    mode (0 = SSLv23, 1 = SSLv2, 2 = SSLv3, 3 = TLSv1). Returns 0, or < 0. */
-extern char D_0071A9A0[];
 
 extern char D_0071A9C8[];
 
 // src: OPENBN src/http/scehttps.c https_ssl_setup
 #line 68
+
+char D_0071A9A0[64] =
+    "SSL_library_init() failed. err = 0x%x\n\0\0"
+    "invalid SSL version\n";
+
+char D_0071B008[32] = "invalid UTC time len. len = %d\n";
+
+char D_0071B028[32] = "invalid GEN time len. len = %d\n";
+
+char D_0071B048[48] = "current time: %s, %s cert's not_before: %s\n";
+
+char D_0071B078[8] = "local";
+
+char D_0071B080[8] = "recved";
+
+char D_0071B088[48] = "current time: %s, %s cert's not_after : %s\n";
+
+char D_0071B1B8[32] = "      Certificate version: %d\n";
+
+char D_0071B1D8[24] = "      Valid from:%s - ";
+
+char D_0071B1F0[32] =
+    "%s\n\0\0\0\0\0"
+    "      Valid to  :%s - ";
+
+char D_0071B210[32] = "      Public key is %d bits\n";
+
+char D_0071B230[32] = "      The Serial Number is:%s\n";
+
+char D_0071B250[32] = "      The issuer name is\n";
+
+char D_0071B270[32] = "      The subject name is\n";
+
+char D_0071B290[32] = "      Extension Count: %d\n";
+
+char D_0071B2B0[16] = "      %s\n";
+
+char D_0071B2C0[16] = {
+    9, 0, 0, 0, 0, 0, 0, 0, 37, 115, 58, 37, 115, 10, 0, 0,
+};
+
+char D_0071B2D0[8] = "";
 
 int https_init_common(int mode) {
     int ret;

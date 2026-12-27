@@ -1,11 +1,11 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttpredirect_parse.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttpredirect.c). HTTP redirection: the Location headers of a response
    and the redirection option of a connection. */
 
 #include "http/scehttp_2.h"
 
-extern char D_0071A970[];
+char D_0071A970[16] = "Location";
 
 // src: OPENBN src/http/scehttpredirect.c sceHTTPParseLocations
 char **sceHTTPParseLocations(struct sceHTTPResponse *resp) {

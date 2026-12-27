@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > thread_0_topThread.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/thread.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -31,7 +31,7 @@ int RotateThreadReadyQueue(int priority);
 
 extern int topSema;
 
-extern char D_0021A598[];
+char D_0021A598[40] = "## internel error in libkernl.a!\n";
 
 // src: DW4 src/sony/libkernl/thread.c topThread
 void topThread(ThreadRequestQueue *queue)  {

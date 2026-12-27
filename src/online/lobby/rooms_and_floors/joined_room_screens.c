@@ -16,6 +16,30 @@ extern u8 gNetAreaList[];
 void lobby_substate_dispatch(u8 *);
 void prepare_ctx_state_machine(u8 *, s32);
 
+#ifndef VERSION_F2
+void **D_005DE2D0[4] = {
+    (void **)0x23b530, (void **)0x23b534, (void **)0x23b538, (void **)0x23b53c,
+};
+#endif
+
+s16 D_005E9C60[16] = {
+    80, 108, 136, 164, 192, 220, 248, 276, 304, 332, 0, 0, 0, 0, 0, 0,
+};
+
+s16 D_005E9C80[4][2] = {
+    { 472, 86 },
+    { 472, 114 },
+    { 472, 142 },
+    { 472, 170 },
+};
+
+char D_005FA5D0[16] = "%2d  %2d  ";
+
+char D_005FA840[32] = {
+    37, 115, 37, 115, 0, 0, 0, 0, -125, 118, -125, -116, -125, 67, -125, 86, -125, 105, -125, -118, -125, 73, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0,
+};
+
 #ifdef VERSION_F2
 void lobby_substate_dispatch(u8 *w);
 void prepare_ctx_state_machine(u8 *w, s32 other);
@@ -293,7 +317,9 @@ s32 open_chat_line_on_key(void);
 
 #ifdef VERSION_F2
 void softkbd_try_open(void);
+
 void func_005A3680(s32);
+
 /* The room's ready menu: asks for the time left when told to, then lets the player confirm (go on), cancel (pick the
    last entry) or move the cursor; File 2 also opens the soft keyboard.
    File 2 only. */
@@ -393,10 +419,15 @@ void cnLBS_MatchStart();
 
 #ifdef VERSION_F2
 void func_005AF620(NetFrontWork *);
+
 void func_005AF780(NetFrontWork *);
+
 void PlayRecord_FillPage(NetFrontWork *);
+
 void RoomListMenu_RunF2(NetFrontWork *);
+
 s32 MemberList_ShiftShown();
+
 void softkbd_try_open(void);
 
 /* The room's member screen: asks for the time left when told to, builds the room summary or its detail panels, lets the

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bio > bss_mem.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (bss_mem.c).
    The memory BIO: its method, reading bytes and lines out of the buffer, which move the rest down. */
@@ -78,7 +78,17 @@ int mem_gets();
 
 #endif
 
-extern BIO_METHOD mem_method;
+int mem_free();
+int mem_new();
+int mem_puts();
+int mem_write();
+long mem_ctrl();
+
+char D_0071BA40[16] = "memory buffer";
+
+BIO_METHOD mem_method = {
+    1025, (char *)D_0071BA40, mem_write, mem_read, mem_puts, mem_gets, mem_ctrl, mem_new, mem_free,
+};
 
 // src: OPENBN ref/sslc-2.1.0/crypto/bio/bss_mem.c BIO_s_mem
 BIO_METHOD *BIO_s_mem() {

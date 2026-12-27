@@ -39,8 +39,8 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | Function | What it does |
 |---|---|
 | `DrawList_PublishMain` | Closes the main draw list (the one the font and 2D primitives are added to) with an end tag, queues it on the VIF1 channel when it holds anything, and flips it ... |
-| `DrawList_BuildSecond` | Builds the second list (GAME.BIN fills it) and closes it |
-| `DrawList_SendFrame` | Sends the frame's draw lists |
+| `DrawList_BuildSecond` |  |
+| `DrawList_SendFrame` | PAL File 2 draws all its text through the one list, so the second list only gets its packet ended here |
 | `Text_WidenToDoubleByte` | Copies Shift-JIS text to dst, turning each single-byte character into its double-byte form (gDoubleByteForms) and copying double-byte characters as they are, ... |
 
 ### [effect_draw.c](effect_draw.c)

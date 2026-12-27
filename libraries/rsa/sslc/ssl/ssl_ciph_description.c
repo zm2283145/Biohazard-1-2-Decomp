@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > ssl_ciph_description.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (ssl_ciph.c).
    SSL_CIPHER_description: one printable line for a cipher suite: protocol, key exchange, authentication, cipher with
@@ -66,7 +66,6 @@
 #include "nethttp/sslc-2.1.0/ssl/ssl_locl.h"
 #undef ERR_file_name
 
-extern char *D_00719944;
 
 extern char D_0071F300[];
 
@@ -92,28 +91,44 @@ extern char D_0071F390[];
 
 extern char D_0071F3C8[];
 
-extern char D_0071F4A0[];
 
 extern char D_0071F4A8[];
 
-extern char D_0071F4B0[];
 
 extern char D_0071F4B8[];
 
-extern char D_0071F4C0[];
 
 extern char D_0071F4C8[];
 
-extern char D_0071F4D0[];
 
-extern char D_0071F4E0[];
 
 extern char D_0071F4E8[];
 
-extern char D_0071F4F0[];
 
 // src: OPENBN ref/sslc-2.1.0/ssl/ssl_ciph.c SSL_CIPHER_description
 #line 639
+
+char D_0071F470[48] = "%-23s %s Kx=%-8s Au=%-4s Enc=%-9s Mac=%-4s%s";
+
+char *D_00719944 = (char *)D_0071F470;
+
+char D_0071F4A0[16] = " export";
+
+char D_0071F4C0[16] =
+    "DH/RSA\0\0"
+    "DH/DSS";
+
+char D_0071F4D0[16] = "Fortezza";
+
+char D_0071F4E0[16] =
+    "DSA(%d)\0"
+    "None";
+
+char D_0071F4F0[16] = "%s(%d)";
+
+char D_0071F4B0[16] =
+    "unknown\0"
+    "RSA(%d)";
 
 /* @bug: an export ephemeral Diffie-Hellman suite is described as "DSA(bits)". */
 char *SSL_CIPHER_description(cipher, buf, len)

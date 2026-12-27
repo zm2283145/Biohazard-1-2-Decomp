@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > pk_rsa_get.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (pk_rsa_get.c).
    pk_rsa_get: the RSA method's properties: the exponentiation method's name and the modulus length. */
@@ -6,7 +6,7 @@
 #include "rcom/pk_rsa_impl.h"
 #include "rcom/bn_me.h"
 
-extern char D_0071D408[];
+char D_0071D408[] = "-";
 
 /* The getInfoFn of the RSA method. 258: the method name of the modular exponentiation context `which`
  * (0 the modulus, N the CRT context of factor N, limited to primeCount), "-" when there is none;

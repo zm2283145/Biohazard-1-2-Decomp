@@ -1,5 +1,5 @@
 {
-  "inputs": "2a5c52c3d4648d44f34a329e06b998c002cf091ce45083365ac7cfcb324818f3",
+  "inputs": "136884d5057fcd80f667769d1c0e35b853abf4158aa9c774e9ab0e230fba7493",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,11 +11,11 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "b567e94c8b36affa145de1647a6dee86269973b538a68b2df35341b87e542094",
-    "objects": "9e09d6e4ff4bfd34a80ee3ac3db8771dc7c9ddd7992283e082aa1fe1bd1ba348",
+    "audit": "dd7a36531effcb482f288d622df07b74add7e43adee065d960eb7c5f7c979564",
+    "objects": "bb7147b8b7b921768794379312aef6d6b1a49d2b605909d41f045e29f91c2699",
     "functions": "b8385f8c42add3fd368dfb64877e86ba791fd30141ecb593f1c889b3efc9a2f0",
-    "regional": "2643fa7fb2516ba93cbd8070c62706ba45feac5120d7e5df45b6b467a1ee5ded",
-    "report": "7bee991b3361f945f800261e479a22f265bc56377b7faf219dc73fcf31c184db",
+    "regional": "cc83257b7c2d319a7c7a2577041e889b92db90c43e23a6978c161a55e70b42f3",
+    "report": "8cd59ddd531dab92f92342e0b750238fc0763d3aa2b9e84b3fd4fc3c598c80c8",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1053,6 +1053,11 @@
         "size": 44
       },
       {
+        "name": "draw_options_screen",
+        "address": 7613040,
+        "size": 28
+      },
+      {
         "name": "update_options_screen",
         "address": 7613072,
         "size": 48
@@ -1146,7 +1151,7 @@
       "Char_UpdateHeadLook",
       "Coll_AddObjectTriangle",
       "Coll_NearestTriangleHitWithRadius",
-      "Coll_SphereVsTriangle",
+      "Coll_ResolveHits",
       "Crowd_ClearFigures",
       "Eff_StepFollowCurveSeven",
       "Effect_ResetPool",
@@ -1164,7 +1169,7 @@
       "Game_InitSession",
       "GiantBee_Init",
       "GiantBee_WanderInAir",
-      "Hit_SweepLine",
+      "ItemMenu_Run",
       "ItemSlot_GetInfo",
       "Job_AskThreeChoicesThenReply",
       "Job_GiveEventToPlayer",
@@ -1178,8 +1183,6 @@
       "Menu_LoadPlayerItems",
       "Moth_Update",
       "MsgPlay_GetModelNode",
-      "Msg_LoadEventFile",
-      "Msg_ReadEventFile",
       "Msg_ReleaseSceneResources",
       "Neptune_TakeHit",
       "Net_RecvFlagMsg",
@@ -1212,10 +1215,11 @@
       "cycle_ui_subpage",
       "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
       "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
-      "draw_inventory_screen",
       "draw_item_action_buttons",
       "draw_item_screen_item_model",
       "draw_menu_page_five",
+      "draw_options_screen",
+      "draw_player_item_panel",
       "find_room_message_block",
       "format_selected_item_text",
       "func_00547530",
@@ -1229,6 +1233,7 @@
       "func_0067B2C0",
       "func_006897A0",
       "func_006AB9D0",
+      "func_006B4C70",
       "func_006C0840",
       "func_006CCE30",
       "func_006CCEE0",
@@ -1260,23 +1265,25 @@
       "set_inactive_auxiliary_descriptor_room_position_and_heading",
       "set_remapped_model_slot_style_word",
       "set_window_text_en",
+      "show_item_notice_lines",
       "show_local_player_obtained_item_text",
       "solve_two_link_model_constraint",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
-      "update_aligned_actor"
+      "update_aligned_actor",
+      "update_item_text_task"
     ]
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "d2a542b72fee5f57b4b4e9c403265d9401394b6f385b94198b4c45b7d0936d55",
-    "objects": "c4fa97a631d6021a1b3ca945272f32df0f906d80feeda0b147494e5aa13a6428",
+    "audit": "a6dda79a30be865034fc7882775a767c0c2ae04320e0da70581dfd8a8d1d23a7",
+    "objects": "7b9046d3afa0f00d572d9dc2bbb1756256d6935ee3d9bed049655a6f31f76986",
     "functions": "b69c2e087e4997f75b5d2c95544bf761cedaa12941caee4fb59ebb07bd0261f8",
-    "regional": "6291d8f644c550f0276997704a21f65d82e9edf039921f3050f97f0ea0263265",
-    "report": "aedd93a0997d4dd7bd5ff80e3e852ecf4c869385600d1ed583d5b0c29c25cadf",
+    "regional": "8093a44541e5fdb3f589518f8057c8545c988b2d7494012556b5c5bcc0fcf06a",
+    "report": "4575cf59e751f8b95ca067541c734092a65ba93055b697d9f91c150e640656b6",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -2314,6 +2321,11 @@
         "size": 44
       },
       {
+        "name": "draw_options_screen",
+        "address": 7613808,
+        "size": 28
+      },
+      {
         "name": "update_options_screen",
         "address": 7613840,
         "size": 48
@@ -2407,7 +2419,7 @@
       "Char_UpdateHeadLook",
       "Coll_AddObjectTriangle",
       "Coll_NearestTriangleHitWithRadius",
-      "Coll_SphereVsTriangle",
+      "Coll_ResolveHits",
       "Crowd_ClearFigures",
       "Eff_StepFollowCurveSeven",
       "Effect_ResetPool",
@@ -2426,7 +2438,7 @@
       "Game_InitSession",
       "GiantBee_Init",
       "GiantBee_WanderInAir",
-      "Hit_SweepLine",
+      "ItemMenu_Run",
       "ItemSlot_GetInfo",
       "Job_AskThreeChoicesThenReply",
       "Job_GiveEventToPlayer",
@@ -2440,9 +2452,7 @@
       "Menu_LoadPlayerItems",
       "Moth_Update",
       "MsgPlay_GetModelNode",
-      "Msg_LoadEventFile",
       "Msg_Play",
-      "Msg_ReadEventFile",
       "Msg_ReleaseSceneResources",
       "Neptune_TakeHit",
       "Net_RecvFlagMsg",
@@ -2475,10 +2485,11 @@
       "cycle_ui_subpage",
       "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
       "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
-      "draw_inventory_screen",
       "draw_item_action_buttons",
       "draw_item_screen_item_model",
       "draw_menu_page_five",
+      "draw_options_screen",
+      "draw_player_item_panel",
       "find_room_message_block",
       "format_selected_item_text",
       "func_00547530",
@@ -2492,6 +2503,7 @@
       "func_0067B2C0",
       "func_006897A0",
       "func_006AB9D0",
+      "func_006B4C70",
       "func_006C0840",
       "func_006CCE30",
       "func_006CCEE0",
@@ -2523,12 +2535,14 @@
       "set_inactive_auxiliary_descriptor_room_position_and_heading",
       "set_remapped_model_slot_style_word",
       "set_window_text_en",
+      "show_item_notice_lines",
       "show_local_player_obtained_item_text",
       "solve_two_link_model_constraint",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
-      "update_aligned_actor"
+      "update_aligned_actor",
+      "update_item_text_task"
     ]
   },
   "SLUS_209.84": {
@@ -2536,10 +2550,10 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "c4fa979f77decf642b326c5b785de8c6a1c267f9df119ae1a7cfe1887898a4be",
-    "objects": "8d2b782672aea3f121a107788b3d149e03f56f9dec455254b2fdff3909ba4eda",
-    "functions": "9d5bdbb6451cca131dcee3048c4b630879faec40700a960411e7d3d629a18476",
-    "regional": "548e79be9205421f050e8255fb4d90d28ce07769bfab94ac58c2c0d128b8cbf3",
-    "report": "ea9a7322b9118989168fed43ead1cce944664bcbd49f4e06f8dc513050fc8b6b",
+    "objects": "b2d9ff9d4845c99b1c9409b4b65d0a5ec97799bb30b533e675b32be3d6b7ae69",
+    "functions": "036e32fdc534c74fd879883f1a0b2a443807174e35a57b5309e86fb0182bd790",
+    "regional": "11bc242b304846713c92b0fc633b875755bd60a66abf4d94f21536fa13214ae3",
+    "report": "d3694d0e6b7b7a9c85adc7234134e6695ab8d512d1c9e682e135f0b80727dd49",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttps_open.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttps.c): opening the TLS connection. */
 
@@ -41,33 +41,49 @@ void ssl_alert_cb(SSL *ssl, int where, int ret);
 
 int bio_dump_cb(void *unused1, int type, const char *src, int len, int unused5, int ret);
 
-extern char D_0071AAD8[];
+char D_0071AAD8[24] = "SSL_CTX_new() failed\n";
 
-extern char D_0071AAF0[];
+#ifdef VERSION_F2
+char D_0071AAF0[] = "cert file = %s\n";
+#else
+char D_0071AAF0[16] = "cert file = %s\n";
+#endif
 
-extern char D_0071AB00[];
+char D_0071AB00[32] = "cert file import failed\n";
 
-extern char D_0071AB20[];
+char D_0071AB20[32] = "user cert importing failed\n";
 
-extern char D_0071AB40[];
+char D_0071AB40[16] = "key file = %s\n";
 
-extern char D_0071AB50[];
+#ifdef VERSION_F2
+char D_0071AB50[] = "key file import failed\n";
+#else
+char D_0071AB50[24] = "key file import failed\n";
+#endif
 
-extern char D_0071AB68[];
+char D_0071AB68[40] = "user private key importing failed\n";
 
-extern char D_0071AB90[];
+#ifdef VERSION_F2
+char D_0071AB90[] = "SSL_new() failed\n";
+#else
+char D_0071AB90[24] = "SSL_new() failed\n";
+#endif
 
-extern char D_0071ABA8[];
+char D_0071ABA8[32] = "BIO_new_socket() failed.\n";
 
-extern char D_0071ABC8[];
+char D_0071ABC8[24] = "SSL Handshake Start!!\n";
 
-extern char D_0071ABE0[];
+#ifdef VERSION_F2
+char D_0071ABE0[] = "SSL Handshake failure. err = 0x%x\n";
+#else
+char D_0071ABE0[40] = "SSL Handshake failure. err = 0x%x\n";
+#endif
 
-extern char D_0071AC08[];
+char D_0071AC08[24] = "System call error\n";
 
-extern char D_0071AC20[];
+char D_0071AC20[16] = "socket closed\n";
 
-extern char D_0071AC30[];
+char D_0071AC30[32] = "SSL Handshake Completed!!\n";
 
 // src: OPENBN src/http/scehttps.c sceHTTPSOpen
 int sceHTTPSOpen(struct sceHTTPClient *c) {

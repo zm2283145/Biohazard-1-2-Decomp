@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > picture.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libmpeg/picture.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -13,8 +13,11 @@
 
 
 /* Decodes the picture into its frame or field slot and marks the slot's picture decoded. */
-extern char D_0021FC00[];
-extern char D_0021FC20[];
+
+char D_0021FC00[32] = "odd number of field pictures";
+
+char D_0021FC20[32] = "unknown picture sutructure";
+
 // src: DW4 src/sony/libmpeg/picture.c _decPicture
 int _decPicture(_sceMpegDecoder *dec) {
     _sceMpegPicture *picture;

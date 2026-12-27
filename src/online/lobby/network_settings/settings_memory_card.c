@@ -25,6 +25,8 @@ extern MC_W MemcardWork;
 s32 yn_mc_error_conv(s32);
 void McActListSet(int, char *, u8 *);
 
+char lit_230_00541190[16] = "BISLPM-65286NET";
+
 /* Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code.
    File 1 JP/US + File 2 only.
    Both games. */

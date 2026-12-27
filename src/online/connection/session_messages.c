@@ -54,6 +54,10 @@ int CnInetCheckMcsPacket2(void *msg, s32 *len);
 void CCnNetMsg_CnPurgeData(CCnNetMsg *, int);
 int CCnNetMsgBob_CnGetReadSize(CCnNetMsg *);
 
+#ifndef VERSION_F2
+s32 _mcs_sock = -1;
+#endif
+
 /* Receives up to 900 bytes (and no more than the free space) into the message buffer; returns the byte count.
    Both games. */
 // src: MH1 0x00230070

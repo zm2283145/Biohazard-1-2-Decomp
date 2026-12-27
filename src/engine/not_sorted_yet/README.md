@@ -15,6 +15,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | Function | What it does |
 |---|---|
 | `load_archive_pictures_to_memory` |  |
+| `localize_file_name` | Puts the language's suffix in front of a file name's extension |
 
 ### [helpers_own1_f2.c](helpers_own1_f2.c)
 
@@ -171,6 +172,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `draw_fade_overlay` | Draws the full-screen fade in its colour with its level as the alpha, when it is shown and not zero (File 1's LevelFade_Draw) |
 | `draw_brightness_overlay` | The brightness option: above 0x80 the screen is brightened (added white, alpha level - 0x80), below it darkened (black, alpha (0x80 - level) \* 2); 0x80 draws ... |
 | `draw_screen_effects_f2` | The frame's screen effects (File 1's Fade_DrawFullAndArea): clears the screen to black, draws the fade to black when the first option is 0, then the coloured ... |
+| `draw_save_yes_no_choice_no_shadow` | The save screen's yes/no choice drawn without the text's shadow, for mode 4 |
 | `draw_save_yes_no_choice` | Draws the save screen's yes/no choice, the chosen one in red (File 1's draw_yes_no_choice), after the string D_00243830 or D_00243838 |
 | `load_next_timed_text` | Loads the next entry of a menu's list: its two numbers, and up to two of its message strings |
 | `func_001C2930` | Runs the timed message list one frame: waits for the entry's start frame, shows its lines until its end frame, then loads the next one |
@@ -186,11 +188,11 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `load_cockpit_pictures` | Loads pictures 0x2600 to 0x2603 from one packed file and then, unless it is already cached, the language's or the numbered picture as 0x2604 |
-| `load_init_tex_pictures` | Loads the pictures of the init.tex bundle into the resource cache: at most four, the last one under the id 0xA |
+| `load_cockpit_pictures` |  |
+| `load_init_tex_pictures` |  |
 | `load_demo_common_pictures` | The same bundle read for the ids 1 up: each picture's cache entry is stored in the array given |
 | `Profile_DecodeInPlace` |  |
-| `update_flagged_player_objects` | Once the game is idle, updates each player object that is flagged and clears its flag |
+| `update_flagged_player_objects` |  |
 | `request_bank0_event_sound` |  |
 | `load_npc_motion_table_if_allowed` | Loads the motion table of the character with this id (one of the ids listed in D_00247710, ended by -1) into the roster grid, from the file named after the id ... |
 | `count_text_cells_by_encoding` | The same count for the file's text encoding: with a UTF-8 font, glyphs the font has count 1 and others 2, a control character 2, the tags none; with any other ... |

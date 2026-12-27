@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > func_001367D0_f2.c */
 /* CRI CVFS files: a device's second extra function.
    From a matched decomp.me scratch (decomp.me/scratch/TiPov). */
@@ -69,10 +69,12 @@ typedef struct {
 
 typedef CVS_FS_OBJ *CVFS;
 
-extern char f2_D_00224980[];
-extern char f2_D_002249A0[];
 
 void cvFsError(const char *msg);
+
+char f2_D_00224980[32] = "cvFsOptFn2 #1:handle error";
+
+char f2_D_002249A0[32] = "cvFsOptFn2 #2:vtbl error";
 
 /* Calls the second extra function of the file's device. 0, after an error report, when the handle is NULL or the device
    has no such function. */

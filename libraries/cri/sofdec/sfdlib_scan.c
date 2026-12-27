@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfdlib_scan.c */
 /* CRI Sofdec library: starting it.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfdlib.c. */
@@ -17,6 +17,8 @@ long sfd_InitLib(SfdInitPrm *prm);
 void sfd_InitSj(int size);
 void sfd_InitModules(void);
 void sfd_InitOther(void);
+
+int sflib_sizeof_sfdhn = 0;
 
 /* Starts the library. */
 /* match: the do while (0) keeps the size in the register the next call takes it in; without it there is one instruction

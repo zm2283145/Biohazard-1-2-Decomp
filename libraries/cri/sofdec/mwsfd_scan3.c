@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfd_scan3.c */
 /* CRI Sofdec player library: starting it, and the Sofdec library's error function.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfd.c. */
@@ -6,6 +6,26 @@
 #include "cri/stdio_2.h"
 #include "cri/string_2.h"
 #include "cri/cri_adxt.h"
+
+char mwsfd_ver_str[80] =
+    "\nMWSFD/PS2EE Ver.2.88 Build:Jul 29 2003 15:13:55\n\0"
+    "Append: GCC2096 SCE2800\n";
+
+char D_00220AE8[40] = "E1122611 mwPlyInitSfdFx: iprm is NULL.";
+
+char D_00220B10[40] = "E2005 mwPlyInitSfdFx: can't init GSC";
+
+char D_00220B38[32] = "ERR20010421A : mwPlyInitSfdFx";
+
+char D_00220B98[24] = "DATA ERROR(%08X)";
+
+char D_00220BB0[24] = "DEC ERROR(%08X): ";
+
+char D_00220BC8[56] = "SFD ERROR(%08X): width, height of cprm is short.";
+
+char D_00220C00[96] = "SFD ERROR(%08X): Picture data size is large. Please increase MAXBPS of creation parameter.";
+
+char D_00220C60[16] = "SFD ERROR(%08X)";
 
 /* Clears the work area and takes over the caller's parameters, or without them the defaults: 59.94 Hz, display
    cycle 1, display latency 1, no decode server. */

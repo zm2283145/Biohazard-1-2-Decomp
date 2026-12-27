@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > libmc2 > func_002BBE18_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002BBE18.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -21,7 +21,7 @@ extern void sceMc2SifCallback(void);
 extern E2BB520 *SyncDma(int);
 extern int scePrintf(const char *, ...);
 
-extern char D_002234A8[];
+char D_002234A8[16] = "** PANIC!\n";
 
 /* Sends command 6 with the card's geometry; returns the answer's result, or 0 when the geometry is not known. */
 // src: SYPHON src/lib/func_002BBE18.c _sceMcCoreWriteBack

@@ -3,34 +3,19 @@
 /* NETHTTP.BIN: remaining RSA SSL-C, RCOM, and libhttp method and parameter tables. */
 // src: OPENBN ref/sslc-2.1.0 SSL-C / RCOM / libhttp tables
 
-extern unsigned int D_00715370[];
-extern unsigned int D_007153A0[];
 extern unsigned int D_007153A8[];
-extern unsigned int D_00718600[];
-extern unsigned int D_00718608[];
 extern unsigned int D_007186B0[];
 extern unsigned int D_007186B8[];
-extern unsigned int D_00718720[];
 extern unsigned int D_00718728[];
 extern unsigned int D_00718B60[];
 extern unsigned char D_007191B0[];
 extern unsigned int D_00719208[];
-extern unsigned int D_00719948[];
 extern unsigned char D_007199C8[];
 extern unsigned int D_00719AB0[];
 extern unsigned int D_00719AB8[];
-extern unsigned int D_00719AE0[];
-extern unsigned int D_0071A098[];
-extern unsigned int D_0071B2D0[];
 extern unsigned int D_0071B500[];
-extern unsigned int D_0071D590[];
 extern unsigned int SSLv23_data[];
 extern unsigned int TLSv1_data[];
-extern unsigned int Write_dump_buf_len[];
-extern unsigned char X509_free[];
-extern unsigned char X509_new[];
-extern unsigned char d2i_X509[];
-extern unsigned char i2d_X509[];
 extern unsigned int meth[];
 extern unsigned int sceHTTPLibCListSema[];
 extern unsigned char ssl23_default_timeout[];
@@ -81,36 +66,18 @@ extern unsigned char tls1_clear[];
 extern unsigned char tls1_default_timeout[];
 extern unsigned char tls1_free[];
 extern unsigned char tls1_new[];
-extern unsigned int user_cert_X509[];
-extern unsigned int x509_list[];
 
 unsigned int sceHTTPLibCListSema[2] = { 0 };
 
-unsigned int x509_list[2] = { 0 };
-
-unsigned int Write_dump_buf_len[2] = { 0 };
-
 unsigned int meth[2] = { 0 };
-
-unsigned int user_cert_X509[2] = { 0 };
-
-unsigned int D_00715370[2] = { 0 };
-
-unsigned int D_007153A0[2] = { 0 };
 
 unsigned int D_007153A8[2] = { 0 };
 
 unsigned int time_func[2] = { 0 };
 
-unsigned int D_00718600[2] = { 0 };
-
-unsigned int D_00718608[2] = { 0 };
-
 unsigned int D_007186B0[2] = { 0 };
 
 unsigned int D_007186B8[2] = { 0 };
-
-unsigned int D_00718720[2] = { 0 };
 
 unsigned int D_00718728[2] = { 0 };
 
@@ -146,8 +113,6 @@ unsigned int D_00719208[24] = {
     (unsigned int)D_007191B0, 0x00000000U, 0x00000001U,
 };
 
-unsigned int D_00719948[2] = { 0 };
-
 unsigned int TLSv1_data[24] = {
     0x00000301U, (unsigned int)tls1_new, (unsigned int)tls1_clear, (unsigned int)tls1_free,
     (unsigned int)ssl_undefined_function, (unsigned int)ssl_undefined_function, (unsigned int)ssl3_read,
@@ -163,14 +128,4 @@ unsigned int D_00719AB0[2] = { 0 };
 
 unsigned int D_00719AB8[2] = { 0 };
 
-unsigned int D_00719AE0[4] = {
-    (unsigned int)i2d_X509, (unsigned int)d2i_X509, (unsigned int)X509_new, (unsigned int)X509_free,
-};
-
-unsigned int D_0071A098[2] = { 0 };
-
-unsigned int D_0071B2D0[2] = { 0 };
-
 unsigned int D_0071B500[4] = { 0 };
-
-unsigned int D_0071D590[2] = { 0 };

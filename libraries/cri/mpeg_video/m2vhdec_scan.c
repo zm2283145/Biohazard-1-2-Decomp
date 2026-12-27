@@ -1,10 +1,30 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > m2vhdec_scan.c */
 /* CRI M2V movie decoder: reading the headers of an MPEG-2 video stream.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/m2vhdec.c. */
 #include "cri/m2v_ob.h" /* Outbreak's layout */
 #include "cri/string_2.h"
 #include "cri/cri_adxt.h"
+
+const double val_picrate[16] = {
+    1.0, 23.976, 24.0, 25.0, 29.97, 30.0, 50.0, 59.94, 60.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+};
+
+const int tbl_block_count[4] = {
+    0, 6, 8, 12,
+};
+
+const double val_dar[16] = {
+    1.0, 1.0, 3.0 / 4.0, 9.0 / 16.0, 1.0 / 2.21, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+};
+
+int D_002200E0[4] = {
+    128, 256, 512, 1024,
+};
+
+int D_002200F0[4] = {
+    8, 4, 2, 1,
+};
 
 /* Empty in this build. */
 // src: DW4 src/cri/m2vhdec.c resetQuantiserMatrix

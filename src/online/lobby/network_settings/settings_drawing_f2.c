@@ -20,6 +20,30 @@ s32 yn_mc_get_current(u8 *);
    access adds in another order) */
 #define SETTING_NAME(n) ((char *)gNetSettingsWork + (n) * 0x1340 + 0xAF00)
 
+char f2_D_005FC610[24] = "\220\332\221\261\213@\212\355:\216g\227p\202\305\202\253\202\334\202\271\202\361";
+
+char D_005FC628[] = "\220\332\221\261\213@\212\355:%s/%s";
+
+char D_005FC870[32] = "        \220\332\221\261\213@\212\355  %s/%s";
+
+char f2_D_005FC890[32] = "        \216g\227p\202\305\202\253\202\334\202\271\202\361";
+
+char D_005FC8B0[32] = "  \220\332\221\261\213@\212\355\202\314\217\332\215\327  %s";
+
+char D_005FC8D0[32] = "    \203\206\201[\203U\201[\202h\202c  %s";
+
+char D_005FC8F0[32] = "    \203z\203X\203g\203l\201[\203\200  %s";
+
+char f2_D_005FC910[32] = "    \202h\202o\203A\203h\203\214\203X  %s";
+
+char f2_D_005FC930[32] = "    \203l\203b\203g\203}\203X\203N  %s";
+
+char D_005FC950[32] = "\203f\203t\203H\203\213\203g\203\213\201[\203^  %s";
+
+char D_005FC970[32] = "\203v\203\211\203C\203}\203\212\202c\202m\202r  %s";
+
+char D_005FC990[24] = "\203Z\203J\203\223\203_\203\212\202c\202m\202r  %s";
+
 /* Draws the two settings entries shown (greyed when not usable) and, once there are two or more, the device chosen.
    File 2 only. */
 void yn_connect_font_sub(void) {
@@ -243,3 +267,11 @@ void Yn_CopyShortened(u8 *dst, u8 *src, s32 max) {
     }
     *dst = 0;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char D_005FC9A8[] = "%s";
+
+char D_005FC9B0[16] = "<C3>\0\0\0\0"
+                      "<C7>";

@@ -196,27 +196,3 @@ char D_0035AD20[32] = "data\\rom\\motion\\ep50_tbl.bin";
 char D_0035AD40[32] = "data\\rom\\motion\\ep55_tbl.bin";
 
 char D_0035AD60[32] = "data\\rom\\motion\\ep56_tbl.bin";
-
-char D_0035BA50[16] = "PS2continue.sfd";
-
-char D_0035BA60[16] = "%02d_%d_%d";
-
-char D_0035BA70[16] = "PS2opening.sfd";
-
-char D_0035BA80[24] = "PS2opening_Evl.sfd";
-
-char D_0035BAC0[16] = "TIME = %d";
-
-char D_0035BAD0[16] = "FRM  = %d";
-
-char D_0035BAE0[16] = "STAT = %s";
-
-char D_0035BBA0[32] = "demo/continue.adx";
-
-char D_0035BBC0[32] = "PS2title1_jpn.sfd";
-
-char D_0035BBE0[32] = "PS2title2_jpn.sfd";
-
-char D_0035BC00[32] = "PS2title1_eng.sfd";
-
-char D_0035BC20[24] = "PS2title2_eng.sfd";

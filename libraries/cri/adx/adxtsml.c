@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxtsml.c */
 /* CRI ADX player: seamless playing of a list of files.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxtsml.c. */
@@ -6,7 +6,7 @@
 #include "cri/adxcrs.h"
 #include "cri/adxerrs.h"
 
-extern char D_0021C018[];
+char D_0021C018[48] = "E02080850 ADXT_StartSeamless: parameter error";
 
 /* Plays the files in the player's list one after the other without a gap. */
 // src: DW4 src/cri/adxtsml.c ADXT_StartSeamless

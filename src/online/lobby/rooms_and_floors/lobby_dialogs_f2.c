@@ -11,7 +11,6 @@ extern s8 gNetFront[];
 extern s8 gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
 extern s32 D_0062EBA0[];
 extern NetF2Friend tmp_friend_data[];
-extern char **f2_D_005DCED0[];
 extern char **D_005DCEC8[], **D_005DCECC[], **D_005DCED4[];
 extern u8 ClassInfo_by39[];
 extern s16 D_0024AB10[4];
@@ -50,6 +49,10 @@ s8 PlazaTable_GetByte2(u16);
 void *memset(void *, int, unsigned int);
 void *strncpy(void *dst, const void *src, u32 n);
 char *strcpy(char *, const char *);
+
+char **f2_D_005DCED0[4] = {
+    (char **)0x24a7b0, (char **)0x24a7b4, (char **)0x24a7b8, (char **)0x24a7bc,
+};
 
 /* Widget task: draws the two captions under a list while the dialog is of the first two kinds.
    File 2 only. */

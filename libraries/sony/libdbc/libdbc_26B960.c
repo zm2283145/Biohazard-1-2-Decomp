@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libdbc > libdbc_26B960.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libdbc/libdbc_26B960.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -15,6 +15,18 @@ extern E26B960 D_004FBB88[];
 typedef struct { char pad[0x7C]; int f7c; } R26B960;
 
 extern R26B960* scePad2GetSide(int port);
+
+char D_00223258[8] = "ERROR";
+
+char D_00223260[16] =
+    "EXECCMD\0"
+    "STABLE";
+
+#ifdef VERSION_F2
+char f2_D_00229E70[16] = "NOLINK";
+#else
+char D_00223270[16] = "NOLINK";
+#endif
 
 // src: SYPHON src/lib/libdbc/libdbc_26B960.c scePad2CheckDma
 int scePad2CheckDma(int port)  {

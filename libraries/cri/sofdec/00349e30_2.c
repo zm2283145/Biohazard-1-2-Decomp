@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > 00349e30_2.c */
 /* From God Hand's decomp (god-hand-decomp, MIT): src/cod/00349e30.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -10,6 +10,10 @@
 #define func_0036CA38 sfxcnv_MakeYuv422ColAdjTbl
 
 extern void SFD_SetOutVol(int a0, int a1);
+
+char D_00222F48[48] = "E202282: SFX_MakeTblZ16 : zclip is not set.";
+
+char D_00222F78[48] = "E202281: SFX_MakeTblZ32 : zclip is not set.";
 
 // src: GODHAND src/cod/00349e30.c func_0036CA38
 void func_0036CA38(int *a0, int a1)  { SFD_SetOutVol(*(int *)((char *)a0 + 0x3C), a1); }

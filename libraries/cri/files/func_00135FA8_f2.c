@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > func_00135FA8_f2.c */
 /* CRI CVFS files: the sector length.
    From a matched decomp.me scratch (decomp.me/scratch/DkuoU). */
@@ -69,10 +69,12 @@ typedef struct {
 
 typedef CVS_FS_OBJ *CVFS;
 
-extern char f2_D_00224520[];
-extern char f2_D_00224540[];
 
 void cvFsError(const char *msg);
+
+char f2_D_00224520[32] = "cvFsGetSctLen #1:handle error";
+
+char f2_D_00224540[32] = "cvFsGetSctLen #2:vtbl error";
 
 /* The sector length of the file's device. 0, after an error report, when the handle is NULL or the device has no such
    function. */

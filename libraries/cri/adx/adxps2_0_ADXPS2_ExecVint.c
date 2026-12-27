@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_0_ADXPS2_ExecVint.c */
 /* CRI ADX on the PS2: the vertical blank interrupt.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -13,15 +13,53 @@ extern volatile int adxm_vsync_busy;
 extern volatile int adxm_fs_busy;
 extern volatile int adxm_usrvsync_busy;
 extern volatile int adxm_usrvsync_thid;
-extern volatile int adxm_vsync_thid;
 extern volatile int adxm_fs_thid;
 extern volatile int adxt_vsync_cnt;
 extern volatile int adxps2_exec_vint;
-extern long long adxm_vint_cnt;
 extern int (*adxm_old_cbf)(int arg);
 
 int adxm_IsSetupThrdEx(void);
 void adxm_iWakeupThread(int threadId);
+
+long long adxm_vint_cnt = 0;
+
+int (*adxm_old_cbf)(int arg) = 0;
+
+unsigned int adxm_id_safe[2] = { 0 };
+
+volatile int adxm_vsync_thid = 0;
+
+int adxm_id_fs = 0;
+
+unsigned int adxm_id_main[2] = { 0 };
+
+unsigned int adxm_id_usridle[2] = { 0 };
+
+unsigned int adxm_safe_loop[2] = { 0 };
+
+unsigned int adxm_safe_exit[2] = { 0 };
+
+unsigned int adxm_usrvsync_exit_request[2] = { 0 };
+
+unsigned int adxm_usrvsync_exited[2] = { 0 };
+
+unsigned int adxm_vsync_loop[2] = { 0 };
+
+unsigned int adxm_vsync_exit[2] = { 0 };
+
+unsigned int adxm_fs_exit_request[2] = { 0 };
+
+unsigned int adxm_fs_exited[2] = { 0 };
+
+unsigned int adxm_mwidle_loop[2] = { 0 };
+
+unsigned int adxm_mwidle_exit[2] = { 0 };
+
+unsigned int adxm_usridle_loop[2] = { 0 };
+
+unsigned int adxm_usridle_exit[2] = { 0 };
+
+unsigned int adxps2_server_busy[2] = { 0 };
 
 /* The vertical blank interrupt: wakes the vertical sync, file system and user vertical sync threads that are not
    busy, runs the interrupt servers, and then calls the handler that was there before. */

@@ -27,6 +27,14 @@ void *scePowerOffHandler(void (*func)(void *), void *data);
 #define SET_POWER_OFF_HANDLER sceCdPOffCallback
 #endif
 
+#ifdef VERSION_F2
+char D_0023DFA0[16] = "hdd:\0\0\0\0"
+                      "dev9x:";
+#else
+char gDev9xDevice[16] = "dev9x:\0\0"
+                        "cdrom0:";
+#endif
+
 /* Starts the thread that waits for the console's power-off (PowerOffThread, woken through the semaphore by the
    CD/DVD library's power-off callback).
    Both games. */

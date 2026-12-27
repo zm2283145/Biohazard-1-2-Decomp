@@ -61,3 +61,25 @@ int SFMPS_GetWrite(SfdHandle *handle, void *transfer) {
 int SFMPS_GetConcatCnt(SfdHandle *handle) {
     return SFMPS_WORK(handle)->concat_count;
 }
+
+int SFMPS_Init();
+int func_00169DD8();
+int func_00169DF8();
+int func_0016B668();
+int func_0016B670();
+int func_0016B678();
+int func_0016B680();
+int func_0016B688();
+int func_0016B6C8();
+int func_0016B6E8();
+int SFMPS_Create();
+int SFMPS_Destroy();
+int SFMPS_AddWrite();
+int SFMPS_Seek();
+
+/* the stream splitter's functions, as the playback server calls them */
+void *sfmps_handler[14] = {
+    SFMPS_Init, func_00169DD8, func_00169DF8, SFMPS_Create, SFMPS_Destroy,
+    func_0016B668, func_0016B670, func_0016B678, func_0016B680, func_0016B688,
+    SFMPS_AddWrite, func_0016B6C8, func_0016B6E8, SFMPS_Seek,
+};

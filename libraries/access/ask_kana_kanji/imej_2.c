@@ -76,7 +76,6 @@ extern u8 *temp_top, *temp_end;
 extern int temp_page, old_temp, old_suji, entry2upd, mainlower, mainupper;
 extern u8 temp_updated;
 extern u8 header[0x400];
-extern u8 title[];
 extern u8 mainindex[0x1000];
 extern u8 mydicname[];
 extern u8 *entry2code;
@@ -112,6 +111,15 @@ void clear_entid_tmpall();
 int tmpoffset();
 s32 isnum(u8 *s);
 int tmp_touroku(u8 *key, WD *w, int rt);
+
+u8 title[34] = {
+    0x41, 0x53, 0x4B, 0x20, 0x43, 0x6F, 0x70, 0x79, 0x72, 0x69, 0x67, 0x68, 0x74, 0x20, 0x28, 0x43, 0x29, 0x20, 0x41,
+    0x43, 0x43, 0x45, 0x53, 0x53, 0x20, 0x43, 0x4F, 0x2E, 0x2C, 0x4C, 0x54, 0x44, 0x2E, 0,
+};
+
+char D_005F8150[32] = "\202O\202P\202Q\202R\202S\202T\202U\202V\202W\202X";
+
+char D_005F8170[32] = "\201Z\210\352\223\361\216O\216l\214\334\230Z\216\265\224\252\213\343";
 
 /* Learns word w in the temporary dictionary with learning counter 1; classes 0x28 and 0x29 become 0x27. Returns 3, or
    -3 when no dictionary is open. */

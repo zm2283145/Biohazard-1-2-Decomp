@@ -294,3 +294,10 @@ void Html_Csv(u8 kind) {
     }
     gHtml->csvKind = CSV_KIND_NONE;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gStrOk[8] = "OK";     /* Html_Csv: a <CSV> block's result */
+
+char gStr00[8] = "00";     /* Html_Csv: a menu block with no rows */

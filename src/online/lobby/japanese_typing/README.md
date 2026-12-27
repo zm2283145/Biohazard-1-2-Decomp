@@ -35,12 +35,4 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `cmd_next_bun` | cmd_next_bun: command, next bun (clause) |
 | `sk_zenkaku_ck` | sk_zenkaku_ck: soft keyboard, zenkaku (full-width) check |
 
-### [symbol_cand_tables_f1.c](symbol_cand_tables_f1.c)
-
-**File 1 only.**
-
-### [symbol_cand_tables_f2.c](symbol_cand_tables_f2.c)
-
-**File 2 only.**
-
 Made by `tools/signs.py`.

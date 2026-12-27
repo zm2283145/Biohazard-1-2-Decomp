@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttps.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttps.c).
    HTTPS debug traces: the SSL state and alert callbacks, which print one character per step, the BIO byte capture
@@ -66,11 +66,26 @@ int bio_dump_cb(void *unused1, int type, const char *src, int len, int unused5, 
 
 /* SSL info callback: records the protocol version, traces each client
    state change with one character and flushes the trace buffers. */
-extern char D_0071AC90[];
 
 extern char D_0071AC98[];
 
-extern char D_0071ACA0[];
+char D_0071AC90[16] =
+    "SSLv2\0\0\0"
+    "SSLv3";
+
+char D_0071ACA0[16] = "TLSv1";
+
+X509 **x509_list = 0;
+
+int Read_dump_buf_len = 0;
+
+int Write_dump_buf_len = 0;
+
+int htnocert = 0;
+
+X509 *user_cert_X509 = 0;
+
+EVP_PKEY *user_pkey = 0;
 
 /* loaded certificates (g_https_ncert entries) */
 // src: OPENBN src/http/scehttps.c https_info_cb

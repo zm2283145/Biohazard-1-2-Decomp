@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > ssl_set_pkey.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (ssl_set_pkey.c).
    ssl_set_pkey: stores a private key in the slot for its type, dropping a certificate that does not match it. */
@@ -150,3 +150,11 @@ EVP_PKEY *pkey;
     c->valid=0;
     return(1);
     }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char D_0071E130[32] = {
+    46, 47, 115, 115, 108, 47, 46, 46, 47, 115, 115, 108, 47, 115, 115, 108, 95, 114, 115, 97, 46, 99, 0, 0, 37, 100,
+    0, 0, 0, 0, 0, 0,
+};

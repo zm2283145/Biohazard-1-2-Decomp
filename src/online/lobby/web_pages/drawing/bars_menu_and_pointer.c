@@ -792,3 +792,9 @@ void DlgInput_Draw(BrowserObj *obj) {
     gBrowserWork->dlgInputState = BDLG_INPUT_IDLE;
     gBrowserState->page = PAGE_LOAD_IMAGES;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* Clears the keyboard's text. */
+const char gStrEmpty[] = "";

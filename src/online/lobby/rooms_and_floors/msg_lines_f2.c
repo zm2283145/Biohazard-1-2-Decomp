@@ -19,6 +19,14 @@ void set_second_font_clut(s32);
 void set_second_font_color(u32);
 s32 measure_text_width(char *);
 
+char D_005F1ED0[16] = {
+    37, 115, 0, 0, 0, 0, 0, 0, 60, 67, 51, 62, 0, 0, 0, 0,
+};
+
+char D_005F1EE0[16] = {
+    49, 0, 0, 0, 0, 0, 0, 0, 60, 67, 55, 62, 0, 0, 0, 0,
+};
+
 /* Draws a message line; a "%s" in it is replaced by the text "1" (passed through the text converter unless an
    option turns that off), between two wrapper strings.
    File 2 only. */
