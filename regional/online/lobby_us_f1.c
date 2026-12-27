@@ -63,7 +63,7 @@ typedef struct UsWorldId {
 #define US_WORLD_IDS ((UsWorldId *)((u8 *)&CnetSys_w + 0x355A4))
 
 extern u32 gUsGameCount;                        /* 0x643D48 */
-int UsNet_RequestGameList(int connection, int world, void *done);   /* the main executable, 0x1E2FA8 */
+int Snap_RequestGameList(int connection, int world, void *done);   /* the main executable, 0x1E2FA8 */
 void UsLobby_OnGameList();                      /* 0x588DF0 */
 
 /* Notes which place is being entered at one level. */
@@ -167,7 +167,7 @@ typedef struct UsListFilter {
 } UsListFilter;
 
 extern s32 gUsWorldNames[];                     /* 0x60C700: what a world's name must hold, by list */
-int UsNet_RequestWorldList(int connection, UsListFilter *filter, int count, void *done);    /* main, 0x1E5E6C */
+int Snap_RequestWorldList(int connection, UsListFilter *filter, int count, void *done);    /* main, 0x1E5E6C */
 void UsLobby_OnPlazaList();                     /* 0x588750 */
 
 /* Burst job 2: asks the library for the game's worlds, which are the plazas, and reports the result.
@@ -195,7 +195,7 @@ void __cnet_bgProg_ReadPlazaAllocation(void) {
             filter.term[0].tag = 0x4E414D45;
             filter.term[0].kind = 0x41;
             filter.term[0].value = gUsWorldNames[4];
-            UsNet_RequestWorldList(US(s32, 0x35500), &filter, 5, UsLobby_OnPlazaList);
+            Snap_RequestWorldList(US(s32, 0x35500), &filter, 5, UsLobby_OnPlazaList);
             break;
         }
         case 1:
@@ -346,7 +346,7 @@ void __cnet_bgProg_ReadLobbyAllocation(void) {
                 count = 99;
             }
             gUsLobbyCount = 0;
-            UsNet_RequestWorldList(US(s32, 0x35500), &filter, count, UsLobby_OnLobbyList);
+            Snap_RequestWorldList(US(s32, 0x35500), &filter, count, UsLobby_OnLobbyList);
             break;
         case 1:
             if (b->res == 1) {
@@ -378,11 +378,22 @@ void __cnet_bgProg_ReadLobbyAllocation(void) {
 
 /* The library's answer to burst job 4, a part of the list of games in the lobby. Each becomes a room, in the order
    listed; a game with bit 30 of its flags set is left out. */
+/* The lobby client's work area once more, as one object with the members this file reads by name. The disc's code
+   keeps the number of games in a register across stores to these members, which the compiler only does for members
+   of a named object, not for the addresses the US() macro forms. */
+typedef struct UsCnet {
+    u8 unk0[0x50CC];
+    CNET_PIECE room[30];
+    u8 unk56E4[0x363DC - 0x56E4];
+    UsPlace games[30];
+} UsCnet;
+
+extern UsCnet gUsCnet;                          /* 0x643E10, the address of CnetSys_w */
+
 void UsLobby_OnGameList(UsResult *result, UsPlaceList *list) {
     UsPlace *place;
     int count;
     int i;
-    int g;
 
     if (result->status == 0) {
         count = list->count;
@@ -390,28 +401,29 @@ void UsLobby_OnGameList(UsResult *result, UsPlaceList *list) {
         for (i = 0; i < count; i++) {
             if (!(place->unk18 & 0x40000000)) {
                 if (gUsGameCount < 30) {
-                    strcpy(UsSys.games[gUsGameCount].name, place->name);
-                    g = gUsGameCount;
-                    UsSys.games[g].id = place->id;
-                    UsSys.games[g].players = place->players;
-                    UsSys.games[g].unk1C = place->unk1C;
-                    UsSys.games[g].unk18 = place->unk18;
-                    UsSys.games[g].unk14 = place->unk14;
-                    if (place->players == place->unk1C) {
-                        CnetSys_w.room[g].status = 4;
-                    } else {
-                        CnetSys_w.room[g].status = 3;
+                    strcpy(gUsCnet.games[gUsGameCount].name, place->name);
+                    {
+                        gUsCnet.games[gUsGameCount].id = place->id;
+                        gUsCnet.games[gUsGameCount].players = place->players;
+                        gUsCnet.games[gUsGameCount].unk1C = place->unk1C;
+                        gUsCnet.games[gUsGameCount].unk18 = place->unk18;
+                        gUsCnet.games[gUsGameCount].unk14 = place->unk14;
+                        if (place->players == place->unk1C) {
+                            gUsCnet.room[gUsGameCount].status = 4;
+                        } else {
+                            gUsCnet.room[gUsGameCount].status = 3;
+                        }
+                        gUsCnet.room[gUsGameCount].id = gUsGameCount + 1;
+                        gUsCnet.room[gUsGameCount].ri[0] = place->unk1C;
+                        gUsCnet.room[gUsGameCount].ja = place->players;
+                        gUsCnet.room[gUsGameCount].prop = (u32)place->unk18 >> 1;
+                        if (gUsCnet.room[gUsGameCount].prop & 0x8000) {
+                            gUsCnet.room[gUsGameCount].pwinfo = 1;
+                        } else {
+                            gUsCnet.room[gUsGameCount].pwinfo = 0;
+                        }
+                        strcpy(gUsCnet.room[gUsGameCount].name, place->name);
                     }
-                    CnetSys_w.room[gUsGameCount].id = gUsGameCount + 1;
-                    CnetSys_w.room[gUsGameCount].ri[0] = place->unk1C;
-                    CnetSys_w.room[gUsGameCount].ja = place->players;
-                    CnetSys_w.room[gUsGameCount].prop = (u32)place->unk18 >> 1;
-                    if (CnetSys_w.room[gUsGameCount].prop & 0x8000) {
-                        CnetSys_w.room[g].pwinfo = 1;
-                    } else {
-                        CnetSys_w.room[g].pwinfo = 0;
-                    }
-                    strcpy(CnetSys_w.room[g].name, place->name);
                     gUsGameCount++;
                 }
             }
@@ -701,9 +713,9 @@ int cnLBS_Read_MatchEntryJoinUser(int room, int cb) {
 }
 
 extern void (*gUsLeaveDone)();                  /* 0x679364 */
-int UsNet_LeaveWorld(int connection, void (*cb)());     /* 0x1E259C */
-int UsNet_LeaveGame(int connection, void (*cb)());      /* 0x1E26FC */
-int UsNet_SetGameValue(int connection, int tag, void *value, int size, int unk, void (*cb)());  /* 0x1E285C */
+int Snap_LeaveWorld(int connection, void (*cb)());     /* 0x1E259C */
+int Snap_LeaveGame(int connection, void (*cb)());      /* 0x1E26FC */
+int Snap_SetGameValue(int connection, int tag, void *value, int size, int unk, void (*cb)());  /* 0x1E285C */
 int cnLBS_PlazaEntry(int id, void (*cb)());
 
 /* The library's answer when the player leaves a lobby (cnLBS_LobbyExit): passed on as the Japanese server's answer
@@ -745,13 +757,13 @@ int cnLBS_LobbyExit(void (*cb)()) {
         if (slot != -1) {
                 seq = __cnet_SendReq_PieceExit(1);
             CnetSys_w.bg[slot].rcmd = seq;
-            CnetSys_w.bg[slot].cmd = UsNet_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyExit);
+            CnetSys_w.bg[slot].cmd = Snap_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyExit);
             return slot;
         }
         return -1;
     } else if (plaza == 2) {
         gUsLeaveDone = cb;
-        UsNet_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyExitToPlaza);
+        Snap_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyExitToPlaza);
         return 0;
     }
     return -1;
@@ -780,7 +792,7 @@ int UsLobby_RequestLobbyLeave(void (*cb)()) {
     if (slot != -1) {
         seq = __cnet_SendReq_PieceExit(1);
         CnetSys_w.bg[slot].rcmd = seq;
-        CnetSys_w.bg[slot].cmd = UsNet_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyLeave);
+        CnetSys_w.bg[slot].cmd = Snap_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyLeave);
         return slot;
     }
     return -1;
@@ -825,19 +837,19 @@ int Room_RequestLeave(void (*cb)()) {
         gUsGameState = 3;
         if (gUsInGame != 0) {
             value = 0x40000000;
-            UsNet_SetGameValue(US(s32, 0x35500), 0x53544154, &value, 4, 0, UsLobby_OnNothing);
+            Snap_SetGameValue(US(s32, 0x35500), 0x53544154, &value, 4, 0, UsLobby_OnNothing);
         }
         seq = __cnet_SendReq_PieceExit(2);
         CnetSys_w.bg[slot].rcmd = seq;
-        CnetSys_w.bg[slot].cmd = UsNet_LeaveGame(US(s32, 0x35500), UsLobby_OnRoomLeave);
+        CnetSys_w.bg[slot].cmd = Snap_LeaveGame(US(s32, 0x35500), UsLobby_OnRoomLeave);
         return slot;
     }
     return -1;
 }
 
 void UsFront_CountChanged(CNET_RES *unused);    /* 0x59A1C0 */
-int UsNet_WatchWorldValue(int connection, int world, int tag, void (*cb)());   /* 0x1E2D60 */
-int UsNet_EnterWorld(int connection, int world, void (*cb)());                  /* 0x1E1F1C */
+int Snap_WatchWorldValue(int connection, int world, int tag, void (*cb)());   /* 0x1E2D60 */
+int Snap_EnterWorld(int connection, int world, void (*cb)());                  /* 0x1E1F1C */
 
 typedef struct UsWorldValue {
     s32 world;
@@ -867,7 +879,7 @@ void UsLobby_OnPlazaEntry(UsResult *result) {
     if (result->status == 0) {
         US(s8, 0x12A0) = 0;
         __cnet_SetEntryFloorInfo(0);
-        UsNet_WatchWorldValue(US(s32, 0x35500), UsSys.plazaWorld.id, 0x55534552, UsLobby_OnPlazaValue);
+        Snap_WatchWorldValue(US(s32, 0x35500), UsSys.plazaWorld.id, 0x55534552, UsLobby_OnPlazaValue);
     } else if (result->status == 0x27) {
         US(s8, 0x12A0) = -1;
     }
@@ -897,7 +909,7 @@ int cnLBS_PlazaEntry(int id, void (*cb)()) {
         if (slot != -1) {
             seq = __cnet_SendReq_PieceEntry(0, id);
             CnetSys_w.bg[slot].rcmd = seq;
-            CnetSys_w.bg[slot].cmd = UsNet_EnterWorld(US(s32, 0x35500), UsSys.plazaWorld.id, UsLobby_OnPlazaEntry);
+            CnetSys_w.bg[slot].cmd = Snap_EnterWorld(US(s32, 0x35500), UsSys.plazaWorld.id, UsLobby_OnPlazaEntry);
             UsLobby_SetEntering(0, id);
             return slot;
         }
@@ -964,8 +976,102 @@ int UsLobby_ReadLobbyUsers(int id, void (*cb)()) {
         } else {
             world = US_WORLD_IDS[(u16)id].id;
         }
-        CnetSys_w.bg[slot].cmd = UsNet_WatchWorldValue(US(s32, 0x35500), world, 0x55534552, UsLobby_OnLobbyValue);
+        CnetSys_w.bg[slot].cmd = Snap_WatchWorldValue(US(s32, 0x35500), world, 0x55534552, UsLobby_OnLobbyValue);
         return slot;
+    }
+    return -1;
+}
+
+/* Copies the last part of a lobby's name. */
+int UsLobby_ReadLobbyNameTail(int id, char *out) {
+    strcpy(out, &CnetSys_w.lobby[(u16)id - 1].name[0x13]);
+    return 0;
+}
+
+extern char gUsLostPlaceMessage[];              /* 0x622080 */
+
+/* The library's answer when the player is put back into the second plaza after a lobby could not be entered: the
+   lobby entry has failed either way. If the plaza cannot be entered either, the player is nowhere and the event
+   handler is told with a message. */
+void UsLobby_OnPlazaReentry(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = -1;
+        UsLobby_ReportResult((int)gUsLeaveDone);
+    } else if (result->status == 0x27) {
+        strcpy(CnetSys_w.srvmsg, gUsLostPlaceMessage);
+        _cnetEvent_JumpCallBack(2, 0);
+    }
+}
+
+/* The library's answer when the player enters a lobby. A failure from the second plaza first puts the player back
+   into that plaza; otherwise the answer is passed on as the Japanese server's would be. */
+void UsLobby_OnLobbyEntry(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        __cnet_SetEntryFloorInfo(1);
+    } else if (result->status == 0x27) {
+        if (US(u8, 0x3BDA) == 1) {
+            US(s8, 0x12A0) = -1;
+        } else {
+            Snap_EnterWorld(US(s32, 0x35500), UsSys.plazaWorld.id, UsLobby_OnPlazaReentry);
+            return;
+        }
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceEntry(1, 0);
+    _cnet_Return_CallBack(0);
+}
+
+/* The library's answer when the player has left the second plaza to enter one of its lobbies: now the lobby is
+   entered. */
+void UsLobby_OnPlazaLeftForLobby(UsResult *result) {
+    int slot;
+    int seq;
+
+    if (result->status == 0) {
+        slot = __cnetSub_Set_BgProcess(1, 0, gUsLeaveDone);
+        if (slot != -1) {
+            seq = __cnet_SendReq_PieceEntry(1, 0);
+            CnetSys_w.bg[slot].rcmd = seq;
+            CnetSys_w.bg[slot].cmd = Snap_EnterWorld(US(s32, 0x35500), US_WORLD_IDS[US(u8, 0x3BD1)].id,
+                                                      UsLobby_OnLobbyEntry);
+        } else {
+            strcpy(CnetSys_w.srvmsg, gUsLostPlaceMessage);
+            _cnetEvent_JumpCallBack(2, 0);
+        }
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+        UsLobby_ReportResult((int)gUsLeaveDone);
+    }
+}
+
+/* Enters lobby id; cb is the callback. From the second plaza the player first leaves that plaza's world. Returns
+   the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/net_levels_enter.c. */
+int cnLBS_LobbyEntry(int id, void (*cb)()) {
+    int slot;
+    int seq;
+    u8 plaza;
+
+    gUsGameState = 0;
+    plaza = US(u8, 0x3BDA);
+    if (plaza == 1) {
+        slot = __cnetSub_Set_BgProcess(1, 0, cb);
+        if (slot != -1) {
+            seq = __cnet_SendReq_PieceEntry(1, id);
+            CnetSys_w.bg[slot].rcmd = seq;
+            seq = Snap_EnterWorld(US(s32, 0x35500), US_WORLD_IDS[(u16)id].id, UsLobby_OnLobbyEntry);
+            UsLobby_SetEntering(1, id);
+            CnetSys_w.bg[slot].cmd = seq;
+            return slot;
+        }
+        return -1;
+    } else if (plaza == 2) {
+        UsLobby_SetEntering(1, id);
+        gUsLeaveDone = cb;
+        Snap_LeaveWorld(US(s32, 0x35500), UsLobby_OnPlazaLeftForLobby);
+        return 0;
     }
     return -1;
 }
@@ -1008,7 +1114,7 @@ void __cnet_bgProg_ReadRoomAllocation(void) {
                 CnetSys_w.room[j].status = 1;
             }
             gUsGameCount = 0;
-            UsNet_RequestGameList(US(s32, 0x35500), US_WORLD_IDS[US(u8, 0x3BDB)].id, UsLobby_OnGameList);
+            Snap_RequestGameList(US(s32, 0x35500), US_WORLD_IDS[US(u8, 0x3BDB)].id, UsLobby_OnGameList);
             break;
         }
         case 1:
