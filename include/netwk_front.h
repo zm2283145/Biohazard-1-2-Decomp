@@ -339,17 +339,18 @@ typedef struct {
     char member[0x4F][0x41];
 } NetFoundRoom;
 
-/* A mail's line in the front work (0x9D bytes). */
+/* A mail's line in the front work (0x9D bytes; 0xA5 in US File 1, whose ids are 0x10 bytes). */
 typedef struct {
     u8 unread;
-    char id[8];                     /* 0x01: the sender's id */
+    char id[F1_US(8, 0x10)];        /* 0x01: the sender's id */
     char name[0x14];                /* 0x09: the sender's name */
     char text[0x80];                /* 0x1D: the body, four lines of 0x30 columns at most */
 } NetMailLine;
 
-/* The front end work as File 1's mail list sees it (the US layout is not checked). */
+/* The front end work as File 1's mail list sees it. US File 1 (SLUS_207.65 0x5C9E50): the count at 0x988, the lines
+   from 0x98C, the open mail at 0xEB4 and the written one at 0xF59. */
 typedef struct {
-    u8 unk0[0x980];
+    u8 unk0[NFU(0x980)];
     u8 count;                       /* 0x980: the mails listed */
     u8 unk981[3];
     NetMailLine line[8];            /* 0x984 */
