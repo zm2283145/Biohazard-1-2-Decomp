@@ -26,6 +26,7 @@ netwk,0x584E00,cnLBS_Read_TopInformation,regional/online/lobby_us_f1.c
 netwk,0x584FC0,UsLobby_SetSettings,regional/online/lobby_us_f1.c
 netwk,0x584FF0,cnLBS_Read_PersonalRecord,regional/online/lobby_us_f1.c
 netwk,0x585100,LobbyRecord_CopyPersonal,regional/online/lobby_us_f1.c
+netwk,0x5855D0,cnLBS_RecvData,regional/online/lobby_us_f1.c
 netwk,0x5858A0,UsLobby_StartLeaveAll,regional/online/lobby_us_f1.c
 netwk,0x585930,UsLobby_OnJob15,regional/online/lobby_us_f1.c
 netwk,0x585980,UsLobby_Job15,regional/online/lobby_us_f1.c
@@ -159,6 +160,7 @@ netwk,0x59A640,UsFront_FindPlayer,
 netwk,0x59A7A0,UsFront_59A7A0,
 netwk,0x59AB80,UsFront_AskTimeLeft,
 netwk,0x59AC60,UsFront_AskMatchEntry,
+netwk,0x59AD90,UsFront_59AD90,
 netwk,0x59BA00,UsFront_59BA00,
 netwk,0x60C668,gUsLoginErrorTexts,
 netwk,0x60C678,gUsConnectErrorTexts,
@@ -177,6 +179,8 @@ netwk,0x621EC0,gUsCableMessage,
 netwk,0x621F10,gUsConnectErrorCode,
 netwk,0x621F50,gUsAddressFormat,
 netwk,0x621F60,gUsMailFormat,
+netwk,0x621F70,gUsTooFewMessage,
+netwk,0x621FE0,gUsNoStartMessage,
 netwk,0x622080,gUsLostPlaceMessage,
 netwk,0x643D48,gUsGameCount,
 netwk,0x643D50,gUsLobbyCount,

@@ -3014,6 +3014,69 @@ int cnLBS_LoginLobbyServer(CNET_LOGIN cfg, int cb) {
 
 #undef W
 
+extern char gUsTooFewMessage[];                 /* 0x621F70 */
+extern char gUsNoStartMessage[];                /* 0x621FE0 */
+void UsFront_59AD90(int handle);
+void __cnetSub_Run_BgProcess(void);
+void UsPing_Poll(void);
+
+/* One frame of the US service; sock is kept and not used. Runs the connection speed test. In a game, counts the
+   time down, and when it runs out raises event 1, or event 11 with a message when the host has fewer than two
+   players. In a room, counts down to asking the game for its state, and raises event 11 with a message when the
+   answer does not come. Then runs the requests. Returns 1, or 0 when not logged in.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbs.c. */
+s32 cnLBS_RecvData(s32 sock) {
+    int state;
+
+    if (CnetSys_w.active == 0) {
+        return 0;
+    }
+    CnetSys_w.sock = sock;
+    CnetSys_w.rcnt++;
+    if (gUsNet.pinging != 0) {
+        UsPing_Poll();
+    }
+    state = gUsGameState;
+    if (state != 0 && gUsInGame != 0 && gUsGameTime >= 0) {
+        gUsGameTime--;
+        if (gUsGameTime < 0 && (u8)state != 3) {
+            gUsGameState = 3;
+            gUsGameTime = 0;
+            if (UsFront_599BA0() == 1) {
+                if (CnetSys_w.room[US(u8, 0x3BDC) - 1].ma < 2) {
+                    memset(gUsErrorMessage, 0, 0x300);
+                    strcpy(gUsErrorMessage, gUsTooFewMessage);
+                    _cnetEvent_JumpCallBack(11, 0);
+                } else {
+                    _cnetEvent_JumpCallBack(1, 0);
+                }
+            } else {
+                _cnetEvent_JumpCallBack(1, 0);
+            }
+        }
+    }
+    if (gUsGameState != 0 && gUsInGame == 0 && gUsRoomCountdown >= 0) {
+        gUsRoomCountdown--;
+        if (gUsRoomCountdown < 0) {
+            if (gUsRoomEntered == 1) {
+                gUsRoomEntered = 2;
+                gUsRoomCountdown = 1800;
+                UsFront_59AD90(gUsGameHandle);
+            } else if (gUsRoomEntered == 2) {
+                gUsRoomEntered = 0;
+                memset(gUsErrorMessage, 0, 0x300);
+                strcpy(gUsErrorMessage, gUsNoStartMessage);
+                _cnetEvent_JumpCallBack(11, 0);
+            } else if (gUsRoomEntered == 3) {
+                gUsRoomEntered = 1;
+                gUsRoomCountdown = 1800;
+            }
+        }
+    }
+    __cnetSub_Run_BgProcess();
+    return 1;
+}
+
 /* Sets the handlers and makes the library's request that ends the login. */
 void UsLobby_FinishLogin(void) {
     UsLobby_SetHandlers();
