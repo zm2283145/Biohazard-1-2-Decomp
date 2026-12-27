@@ -383,6 +383,14 @@ s32 MsgTarget_OpenKeyboard(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
    File 2 only. */
 s32 MsgTarget_TakeFriend(NetF2Work *work, NetF2Dialog *dlg) {
     work->unk443 = 1;
+#if defined(NETFRONT_REGIONAL)
+    /* the US and PAL discs have no mail: always the player search */
+    dlg->state = 5;
+    dlg->step = 0;
+    UserSearch_Open();
+    strncpy(work->target[0].id, work->edit.id, NETF2_ID_LEN);
+    strncpy(work->target[0].name, work->edit.name, 0x10);
+#else
     if (*(s16 *)dlg->unkE == 0) {
         dlg->state = 6;
         dlg->step = 0;
@@ -396,6 +404,7 @@ s32 MsgTarget_TakeFriend(NetF2Work *work, NetF2Dialog *dlg) {
         strncpy(work->target[0].id, work->edit.id, 8);
         strncpy(work->target[0].name, work->edit.name, 0x10);
     }
+#endif
     memset(&work->target[1], 0, sizeof(NetF2Target));
     memset(&work->target[2], 0, sizeof(NetF2Target));
     return -1;
