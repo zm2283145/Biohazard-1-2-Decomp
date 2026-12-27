@@ -278,6 +278,9 @@ s32 NetSettings_Unscramble(u16 *block) {
 /* Unscrambles the save data loaded into the work memory and copies its parts into the game's settings and caches; -1
    when the block is bad.
    File 1 only. */
+#ifdef VERSION_F1_US
+extern s8 D_us_00323AF7;
+#endif
 s32 NetSettings_Unpack(void) {
     u8 *block = (u8 *)(gOptionsWorkMemory[0] + 0x31F000);
     u8 *header = block + 8;
@@ -290,6 +293,9 @@ s32 NetSettings_Unpack(void) {
     apply_saved_options();
     gAutosaveOn[0] = ((s8 *)header)[0x18];
     gHasSuspendedGame[0] = ((s8 *)header)[0x19];
+#ifdef VERSION_F1_US    /* US File 1 keeps one more byte of the header */
+    D_us_00323AF7 = ((s8 *)header)[0x1A];
+#endif
     memcpy(gSystemSave, data, 0x4234);
     if (gHasSuspendedGame[0] != 0) {
         memcpy(gSuspendedGame, data + 0x10000, 0x7000);

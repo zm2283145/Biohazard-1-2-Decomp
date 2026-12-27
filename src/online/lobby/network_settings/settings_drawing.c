@@ -2270,8 +2270,12 @@ void yn_connect_font_sub(void) {
             yn_set_pal(0x80000080);
             strcpy(name, D_005FDD38);
         } else {
+#ifdef VERSION_F1_US    /* US File 1 prints the name as it is stored */
+            Yn_CopyForPrint(name, (u8 *)found, 0x2C);
+#else
             Yn_CopyForPrint(text, (u8 *)found, 0x2C);
             yn_utf8_to_sjis(name, text);
+#endif
         }
         sprintf(text, D_005FDD48, (i + 1) + gNetSettingsWork->listTop, name);
         yn_printf(0x2C, i * 0x1A + 0xCC, text);
@@ -2490,8 +2494,12 @@ void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
         yn_printf(x, y, line);
         yn_set_pal(0x80808080);
     } else {
+#ifdef VERSION_F1_US
+        Yn_CopyForPrint(text, src, len);
+#else
         Yn_CopyForPrint(line, src, len);
         yn_utf8_to_sjis(text, line);
+#endif
         sprintf(line, D_005FDD48, n + 1, text);
         yn_printf(x, y, line);
     }

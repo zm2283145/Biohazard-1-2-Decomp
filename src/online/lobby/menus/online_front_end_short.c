@@ -53,7 +53,7 @@ extern u8 gBrowserLeaving;
 void set_background_colour(s32);
 void Lobby_GetTimeLimit(s8 *);
 #ifdef VERSION_F1_US
-void func_us_001B4A60(void);
+void load_big_font(void);
 #endif
 
 /* The front end's first screen: loads the font, then the dictionary for the soft keyboard, and goes on to screen 1
@@ -67,7 +67,7 @@ void func_005402C0(void) {
     case 0:
         set_background_colour(0);
 #ifdef VERSION_F1_US    /* US File 1 calls a function of its main program that takes nothing (SLUS_207.65 0x1B4A60) */
-        func_us_001B4A60();
+        load_big_font();
 #else
         load_font_and_start_text_list(7);
 #endif

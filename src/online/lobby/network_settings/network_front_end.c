@@ -912,6 +912,9 @@ void start_game_from_lobby(void) {
    game reads, releases the lobby's pictures and effects, and switches to the game's task. File 2's record is longer,
    and it applies the option flags itself.
    File 1 only. */
+#ifdef VERSION_F1_US
+void release_big_font(void);
+#endif
 void start_game_from_lobby(void) {
     u8 *p;
 
@@ -929,6 +932,9 @@ void start_game_from_lobby(void) {
     } else {
         p[1] &= ~2;
     }
+#ifdef VERSION_F1_US
+    release_big_font();     /* regional/text/big_font_us_f1.c */
+#endif
     clr_set_work();
     clear_frame_callbacks();
     D_003065C2[0] = 1;

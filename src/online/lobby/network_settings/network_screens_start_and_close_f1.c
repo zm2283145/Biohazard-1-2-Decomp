@@ -59,6 +59,9 @@ s32 NetSettings_RunSession(void) {
 /* Closes the netcnf screens and, once the network is ready, resets the sequence's state.
    File 1 JP/US only.
    File 1 only. */
+#ifdef VERSION_F1_US
+extern s8 gUsWrongVersionTries; /* 0x8A54C0: see FrontEnd_WaitTimers */
+#endif
 s32 Netcnf_CloseScreens(void) {
     s32 result = 0;
 
@@ -86,6 +89,9 @@ s32 Netcnf_CloseScreens(void) {
             D_0068C605[0] = 0;
             D_0068C5FC[0] = 0;
             D_0023C0B0 = 0;
+#ifdef VERSION_F1_US
+            gUsWrongVersionTries = 0;
+#endif
             if (D_0068C678[0] == 0) {
                 memset(D_0068C678, 0, 0x80);
                 sprintf(D_0068C678, D_005F8090);
