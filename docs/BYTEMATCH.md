@@ -401,9 +401,13 @@ A reference resolves to the address the list gives the name, or else to the addr
 Japanese-named function or label. A name with neither links as address zero, so the function cannot match. The
 tool prints each listed function that did not verify, with the first address that differs.
 
+A source whose first line is `// cc: ee-gcc2.96 -O0 ...` is compiled with that ee-gcc and those flags. The US and
+PAL discs' network library in `regional/network/` is built this way. Its `$gp`-relative references use the disc's own
+`$gp`. A variable the source declares without a value has no bytes on the disc, so it takes the address of its label.
+
 Staging writes the verified functions to `config/progress/<version>.regional.json`, apart from the functions with
 Japanese names in `<version>.csv` and `<version>.objects.json`. The record holds hashes of the list, each source
-and the build's inputs, so a change to any of them needs a new run. In the reports these functions count as matched,
+with the `regional/` headers it includes, and the build's inputs, so a change to any of them needs a new run. In the reports these functions count as matched,
 their source file is never reported as complete, and the PROGRESS.md table shows their number in its own column.
 
 ### How the US and PAL functions are counted
