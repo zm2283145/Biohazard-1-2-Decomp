@@ -33,6 +33,12 @@ typedef struct {
     u16 year;
 } SaveTime;
 
+#ifdef VERSION_F1_US
+extern u8 gSuspendedGameUnk1B[];    /* saved with the suspended game */
+extern char D_002F87F0[];           /* name of the patch set in use */
+char *strncpy(char *dst, const char *src, u32 n);
+#endif
+
 void scramble_save_image(u16 *s);
 
 s32 unscramble_save_image(u16 *s);
@@ -69,6 +75,9 @@ void fill_save_header(u8 *p) {
     memcpy(p + 8, gSavedOptions, 0x10);
     p[0x18] = gAutosaveOn[0];
     p[0x19] = 0;
+#ifdef VERSION_F1_US
+    p[0x1B] = 0;
+#endif
 }
 
 /* Clears the first 64 KB of the save image's sections and copies the game records to their start.
@@ -86,9 +95,14 @@ void reset_save_image(u8 *b) {
    File 1 only. */
 void write_suspended_game_to_save(u8 *head, u8 *b) {
     head[0x19] = gHasSuspendedGame[0];
+#ifdef VERSION_F1_US
+    head[0x1B] = gSuspendedGameUnk1B[0];
+#endif
     memset(b + 0x10000, 0, 0x1FBC0);
     memcpy(b + 0x10000, gSuspendedGame, 0x7000);
+#ifndef VERSION_F1_US
     memcpy(b + 0x17000, gBootInfo, 0x30);
+#endif
 }
 
 /* Copies the update patch and its header into the save image.
@@ -120,6 +134,9 @@ void read_options_from_save(u8 *a) {
     apply_saved_options();
     gAutosaveOn[0] = ((s8 *)a)[0x18];
     gHasSuspendedGame[0] = ((s8 *)a)[0x19];
+#ifdef VERSION_F1_US
+    gSuspendedGameUnk1B[0] = ((s8 *)a)[0x1B];
+#endif
 }
 
 /* Puts the saved game records back.
@@ -132,15 +149,33 @@ void read_game_records_from_save(u8 *b) {
    File 1 only. */
 void read_suspended_game_from_save(u8 *b) {
     memcpy(gSuspendedGame, b + 0x10000, 0x7000);
+#ifndef VERSION_F1_US
     memcpy(gBootInfo, b + 0x17000, 0x30);
     gLoadedSuspendedGame[0] = gHasSuspendedGame[0];
+#endif
 }
 
 /* Puts the saved update patch and its header back.
    File 1 only. */
 void read_update_patch_from_save(u8 *b) {
+#ifdef VERSION_F1_US
+    s32 i;
+    u8 *info;
+
+#endif
     memcpy(gUpdatePatch, b + 0x2FBC0, 0x8000);
     memcpy(gUpdatePatchInfo, b + 0x37BC0, 0x40);
+#ifdef VERSION_F1_US
+    /* the patch's build becomes the one in use; the loop tests the first letter every time */
+    for (i = 0, info = gUpdatePatchInfo; i < 8; i++) {
+        if (*info != 0) {
+            break;
+        }
+    }
+    if (i != 8) {
+        strncpy(D_002F87F0, (char *)info, 8);
+    }
+#endif
 }
 
 /* Unscrambles the save image in buf2 and puts each of its sections back; -1 when it is not a good save.
@@ -169,7 +204,9 @@ void clear_suspended_game_from_menus(SaveScreenWork *w) {
     case 1:
         gHasSuspendedGame[0] = 0;
         memset(gSuspendedGame, 0, 0x7000);
+#ifndef VERSION_F1_US
         memset(gBootInfo, 0, 0x30);
+#endif
         break;
     case 2:
     case 3:

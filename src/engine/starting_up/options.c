@@ -815,7 +815,9 @@ void func_001AF000(s32 to, void *msg, s32 kind, s32 a3) {
         func_00821170(to, msg, kind, a3);
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_00820860(to, msg, kind, a3);
+#endif
         break;
     case 2:
     case 3:
@@ -834,7 +836,9 @@ void announce_own_player_left_room(s32 player) {
         func_00821B10(player, 0, 0);
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_008212F0(player, 0, 0);
+#endif
         break;
     case 2:
     case 3:
@@ -849,7 +853,11 @@ s32 is_session_up(void) {
     case 0:
         return func_00821750();
     case 1:
+#ifdef VERSION_F1_PAL
+        return 1;
+#else
         return func_00820F20();
+#endif
     case 2:
     case 3:
         break;
@@ -864,7 +872,11 @@ s32 is_player_in_session(s32 i) {
     case 0:
         return func_00821D00(i);
     case 1:
+#ifdef VERSION_F1_PAL
+        return 1;
+#else
         return func_00821570(i);
+#endif
     case 2:
     case 3:
         break;
@@ -879,7 +891,11 @@ s32 get_first_room_owner(s32 room) {
     case 0:
         return func_00821D20(room);
     case 1:
+#ifdef VERSION_F1_PAL
+        return 0;
+#else
         return func_00821590(room);
+#endif
     case 2:
     case 3:
         break;
@@ -895,7 +911,9 @@ void route_session_op_8101D0_or_811BB0(s32 a) {
         func_008201D0(a);
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_00821B50(a);
+#endif
         break;
     case 2:
     case 3:
@@ -916,7 +934,9 @@ void route_session_op_810200_or_811DE0(void) {
         }
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_00821D60();
+#endif
         break;
     case 2:
     case 3:
@@ -937,7 +957,9 @@ void route_session_op_810840_or_812920(void) {
         }
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_00822760();
+#endif
         break;
     case 2:
     case 3:
@@ -948,9 +970,13 @@ void route_session_op_810840_or_812920(void) {
 /* Calls the overlay's entry at 0x820F30 when the session mode is 1.
    Both games. */
 void invoke_overlay_810F40_in_mode1(void) {
+#ifdef VERSION_F1_PAL
+    get_session_mode_byte();
+#else
     if (get_session_mode_byte() == 1) {
         func_00820F30();
     }
+#endif
 }
 
 /* A player is in the room now.
@@ -961,7 +987,9 @@ void route_session_op_two_zero_args(u8 player) {
         func_00821950(player, 0, 0);
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_00821130(player, 0, 0);
+#endif
         break;
     case 2:
     case 3:
@@ -977,7 +1005,9 @@ void route_session_op_810AC0_or_812B80(void) {
         func_00820AA0();
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_008229C0();
+#endif
         break;
     case 2:
     case 3:
@@ -1444,7 +1474,9 @@ void announce_player_left_room(s32 player) {
         func_00821B10(player, 0, 0);
         break;
     case 1:
+#ifndef VERSION_F1_PAL
         func_00821400(player, 0, 0);
+#endif
         break;
     case 2:
     case 3:
@@ -1459,7 +1491,11 @@ s32 test_first_room_owner_by_session_mode(s32 player) {
     case 0:
         return func_00821C30(player);
     case 1:
+#ifdef VERSION_F1_PAL
+        return 1;
+#else
         return func_008214A0(player);
+#endif
     case 2:
     case 3:
     default:
@@ -1474,7 +1510,11 @@ s32 test_any_room_owner_by_session_mode(s32 player) {
     case 0:
         return func_00821C80(player);
     case 1:
+#ifdef VERSION_F1_PAL
+        return 0;
+#else
         return func_008214F0(player);
+#endif
     case 2:
     case 3:
     default:

@@ -137,6 +137,8 @@ void check_game_file_sizes(void) {
     }
 }
 
+void play_bank_sound_default(s32 id, s32 bank);
+
 /* Counts the HDD's partitions by size (from 128 MB up to the largest allowed) and how many more of each
    would fit in the free space.
    Both games. */
@@ -144,10 +146,18 @@ s32 count_hdd_partitions_by_size(void) {
     IoDirent ent;
     s32 dir;
     s32 total;
+#ifdef VERSION_F2_US
+    s32 r;
+    u32 limit;
+#else
     u32 max;
+#endif
     u32 used;
     u32 *entSize;
     u32 count;
+#ifdef VERSION_F2_US
+    s32 max;
+#endif
     HddPartSize *p;
     u32 i;
     u32 size;
@@ -159,9 +169,17 @@ s32 count_hdd_partitions_by_size(void) {
     if ((total = sceDevctl(gHddDevice, 0x4802, NULL, 0, NULL, 0)) < 0) {
         return total;
     }
+#ifdef VERSION_F2_US
+    /* 32 times the largest partition the drive takes: the sizes above it are folded into it below */
+    if ((r = sceDevctl(gHddDevice, 0x4801, NULL, 0, NULL, 0)) < 0) {
+        return r;
+    }
+    max = r << 5;
+#else
     if ((s32)(max = sceDevctl(gHddDevice, 0x4801, NULL, 0, NULL, 0)) < 0) {
         return max;
     }
+#endif
     for (size = HDD_SMALLEST_PARTITION; size <= max; size <<= 1) {
         gHddPartSizes[gHddSizesCounted].sectors = size;
         if (size >= 0x200000) {
@@ -191,7 +209,12 @@ s32 count_hdd_partitions_by_size(void) {
         }
     }
     sceDclose(dir);
+#ifdef VERSION_F2_US
+    count = gHddSizesCounted;
+    last = count - 1;
+#else
     last = gHddSizesCounted - 1;
+#endif
     do {
         for (n = last, size = max; size >= HDD_SMALLEST_PARTITION; n--, size >>= 1) {
             if (used % size == 0 && used + size < total) {
@@ -202,6 +225,18 @@ s32 count_hdd_partitions_by_size(void) {
             }
         }
     } while (size >= HDD_SMALLEST_PARTITION);
+#ifdef VERSION_F2_US
+    last = 0;   /* the largest size within the limit */
+    for (i = 0, limit = max / 32; i < count; i++) {
+        p = &gHddPartSizes[i];
+        if (p->sectors < limit) {
+            last++;
+        } else if (p->sectors > limit) {
+            gHddPartSizes[last].total += p->total * p->sectors / limit;
+            p->total = 0;
+        }
+    }
+#endif
     return 0;
 }
 
@@ -311,6 +346,9 @@ s32 run_hdd_check_screen(Task *t) {
             t->unkB[0]--;
         } else {
             if (pressed & 0xFFF0) {
+#ifdef VERSION_F1_US
+                play_bank_sound_default(0, 0);
+#endif
                 return 0;
             }
             draw_message_line_list(get_hdd_install_msg_group(2), 0x30, 0x188);
@@ -322,6 +360,9 @@ s32 run_hdd_check_screen(Task *t) {
             t->unkB[0]--;
         } else {
             if (pressed & 0xFFF0) {
+#ifdef VERSION_F1_US
+                play_bank_sound_default(0, 0);
+#endif
                 return 0;
             }
             draw_message_line_list(get_hdd_install_msg_group(2), 0x30, 0x188);
@@ -400,7 +441,9 @@ void pick_hdd_install_layout(HddJob *job) {
                 break;
             }
         }
+#ifndef VERSION_F2_US
         gHddLargestPartition = i - 1;
+#endif
         if (n < 0) {
             break;
         }
@@ -451,13 +494,31 @@ void install_load_two_disc_files(HddJob *job) {
 void install_create_game_partition(HddJob *job) {
     char arg[128];
     char name[128];
+#ifdef VERSION_F1_US
+    s8 *counts;
+    s32 i;
+#elif defined(VERSION_F2_US)
+    s8 *counts = gHddLayoutExtents[gHddLayout];
+    s32 i = 0;
+#else
     s8 *counts = gHddLayoutExtents[gHddLayout];
     s32 i = gHddLargestPartition;
+#endif
     s32 fd;
     s32 n;
     char *sub;
     s32 r;
 
+#ifdef VERSION_F2_US
+    /* the last partition size the layout lists */
+    while (counts[i + 1] >= 0) {
+        i++;
+    }
+#endif
+#ifdef VERSION_F1_US
+    i = gHddLargestPartition;
+    counts = gHddLayoutExtents[gHddLayout];
+#endif
     build_partition_name(name, gGamePartitionName, 0x1234);
     sprintf(arg, gPartitionArgsFmt, name, gHddPartSizes[i].name);
     if ((r = sceOpen(arg, 0x203)) < 0) {
@@ -529,7 +590,11 @@ void install_write_resource_files(HddJob *job) {
     e = (s32 *)job->resData;
     i = 0;
     count = e[1];
+#ifdef VERSION_F2_US
+    for (e += 2; i < count - 1; i++) {
+#else
     for (e += 2; i < count; i++) {
+#endif
         offset = *e++;
         size = *e++;
         build_hdd_file_path(path, gHddResFileNames[i]);
@@ -618,10 +683,16 @@ void complete_hdd_install(HddJob *job) {
    arguments are unused: it works on gHddJob.
    Both games. */
 void abort_hdd_install(HddJob *arg, s32 err) {
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US)
+    HddJob *job = gHddJob;
+
+    gHddPartitionState = 2;
+#else
     HddJob *job;
 
     gHddPartitionState = 2;
     job = gHddJob;
+#endif
     if (job != NULL) {
         if (job->srcFd != 0) {
             sceClose(job->srcFd);

@@ -90,6 +90,12 @@ void draw_text_at_cursor(char *s);
 s32 classify_font_char_span(u8 *s);
 s32 measure_text_width(u8 *s);
 void draw_unicode_text(DrawList *dl, const u8 *s);
+/* The length of a line, to tell whether it is empty: US File 1 v2.00 measures it, for UTF-8 text. */
+#ifdef VERSION_F1_US_200
+#define TEXT_LENGTH(s) measure_text_width((u8 *)(s))
+#else
+#define TEXT_LENGTH(s) strlen(s)
+#endif
 u8 *expand_unicode_glyph(DrawList *dl, s32 g);
 u8 *get_next_glyph_buffer(DrawList *dl);
 s32 lookup_font_codepoint(DrawList *dl, u32 c);
@@ -1266,7 +1272,7 @@ void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 alpha) {
         goto advance;
     flush:
         *o = 0;
-        if (strlen((char *)buf) != 0) {
+        if (TEXT_LENGTH((char *)buf) != 0) {
             draw_text_at_cursor((char *)buf);
             buf[0] = 0;
             o = buf;
@@ -1278,7 +1284,7 @@ void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 alpha) {
         cx += size >> shift;
     }
     *o = 0;
-    if (strlen((char *)buf) != 0) {
+    if (TEXT_LENGTH((char *)buf) != 0) {
         draw_text_at_cursor((char *)buf);
     }
 }

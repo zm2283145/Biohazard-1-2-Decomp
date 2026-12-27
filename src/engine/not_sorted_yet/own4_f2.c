@@ -37,6 +37,13 @@ extern u16 gOptionsScenario[];
 /* Loads pictures 0x2600 to 0x2603 from one packed file and then, unless it is already cached, the language's or
    the numbered picture as 0x2604.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+char *localize_file_name(char *name);
+#define LOCALIZED(name) localize_file_name(name)
+#else
+#define LOCALIZED(name) (name)
+#endif
+
 void load_cockpit_pictures(void) {
     char path[0x100];
     s32 size;
@@ -47,7 +54,7 @@ void load_cockpit_pictures(void) {
     char *name;
     s32 i;
 
-    strcpy(path, D_00247840);
+    strcpy(path, LOCALIZED(D_00247840));
     name = path;
     if (gfx_decode_image_dispatch(name, buf, 1, 0) != 0) {
         lz_decompress_halfwords(buf, out);
@@ -58,11 +65,17 @@ void load_cockpit_pictures(void) {
         if (rescache_lookup_current(id) == 0) {
             if (D_003065A7[0] == 0) {
                 sprintf(path, D_00247868, D_00247880, gOptionsScenario[0]);
+#ifdef VERSION_F2_PAL
+                strcpy(path, localize_file_name(path));
+#endif
                 if (gfx_decode_image_dispatch(name, picture, 1, 0) != 0) {
                     rescache_alloc_load_variantA(id, picture);
                 }
             } else {
                 sprintf(path, D_002478A0, gOptionsScenario[0]);
+#ifdef VERSION_F2_PAL
+                strcpy(path, localize_file_name(path));
+#endif
                 size = gfx_decode_image_dispatch(name, picture, 0x10001, 0);
                 lz_decompress_halfwords(picture, out);
                 if (size != 0) {
@@ -75,6 +88,13 @@ void load_cockpit_pictures(void) {
 
 /* Loads the pictures of the init.tex bundle into the resource cache: at most four, the last one under the id 0xA.
    File 2 only. */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern char sSnapPicture[];   /* snap.tm2, the network library's logo */
+#ifdef VERSION_F2_US
+extern char sEsrbPicture[];   /* esrb.tm2, the age rating */
+#endif
+#endif
+
 void load_init_tex_pictures(void) {
     char path[0x100];
     u8 *buf = gOptionsWorkMemory[0];
@@ -83,6 +103,9 @@ void load_init_tex_pictures(void) {
     s32 n;
     s32 next;
     s32 i;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    u8 *picture;
+#endif
 
     strcpy(path, D_002478B0);
     if (gfx_decode_image_dispatch(path, buf, 1, 0) != 0) {
@@ -99,6 +122,17 @@ void load_init_tex_pictures(void) {
             }
             rescache_alloc_load_variantA(next++, out);
         }
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        picture = gOptionsWorkMemory[0];
+        if (gfx_decode_image_dispatch(sSnapPicture, picture, 1, 0) != 0) {
+            rescache_alloc_load_variantA(5, picture);
+        }
+#ifdef VERSION_F2_US
+        if (gfx_decode_image_dispatch(sEsrbPicture, gOptionsWorkMemory[0], 1, 0) != 0) {
+            rescache_alloc_load_variantA(6, picture);
+        }
+#endif
+#endif
     }
 }
 
@@ -113,7 +147,7 @@ void load_demo_common_pictures(s32 *entries) {
     s32 id;
     s32 i;
 
-    strcpy(path, D_00247810);
+    strcpy(path, LOCALIZED(D_00247810));
     if (gfx_decode_image_dispatch(path, buf, 1, 0) != 0) {
         n = *(s32 *)(buf + 4);
         p = (InitTexEntry *)(buf + 8);
@@ -167,15 +201,27 @@ extern u8 gPlayers[];
 /* Once the game is idle, updates each player object that is flagged and clears its flag.
    File 2 only. */
 void update_flagged_player_objects(void) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    u8 *flag;
+#endif
     u32 i;
     u8 cur;
 
     if (is_session_offline() == 1) {
         for (i = 0; i < D_0023BE14; i++) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            flag = &(D_4747E0 + i)[0x7545];
+
+            if ((D_4747E0 + i)[0x7545] != 0) {
+                func_543780(gPlayers + i * 0x1100);
+                *flag = 0;
+            }
+#else
             if (D_4747E0[i + 0x7545] != 0) {
                 func_543780(gPlayers + i * 0x1100);
                 D_4747E0[i + 0x7545] = 0;
             }
+#endif
         }
         return;
     }
@@ -568,7 +614,11 @@ s32 start_object_stream(u8 *o, s32 ch, s32 id) {
         return -1;
     }
     if (id > 0xC7) {
+#ifdef VERSION_F2_PAL
+        return -1;
+#else
         id = 0;
+#endif
     }
     st = query_stream_channel(ch + 1, 0);
     if (st == 1 || st == 2) {
@@ -614,7 +664,7 @@ void load_select_pictures(s32 unused, s32 *entries) {
     set_current_asset_registry_key(0x4200);
     buf = gOptionsWorkMemory[0];
     out = (u8 *)((u32)buf + 0x100000); /* match: added as an integer, so the constant is built in a register first */
-    if (gfx_decode_image_dispatch(D_002478D0, buf, 1, 0) != 0) {
+    if (gfx_decode_image_dispatch(LOCALIZED(D_002478D0), buf, 1, 0) != 0) {
         s32 i; /* match: declared here, and offset kept apart, or i and n swap registers */
 
         p = (InitTexEntry *)(buf + 8);

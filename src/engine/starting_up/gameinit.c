@@ -54,6 +54,21 @@ extern char D_00239B90[];       /* "1000" */
 char *strncpy(char *dst, const char *src, u32 n);
 
 /* The game's persistent state (what goes into a save), cleared at start-up. */
+#ifdef VERSION_F1_PAL
+typedef struct {
+    u8 unk0[0x1C];
+    u8 unk1C;
+    u8 unk1D;
+    u8 nameCount;               /* 0x1E */
+    u8 unk1F;
+    u8 unk20[0x48 - 0x20];
+    char names[1][0x18];        /* 0x48 */
+    u8 unk60[0x2340 - 0x60];
+    s32 unk2340;
+    u8 unk2344[0x235C - 0x2344];
+    u32 unlocked[(0x241C - 0x235C) / 4];     /* 0x235C: bit set */
+} GameState;
+#else
 typedef struct {
     u8 unk0[0x1C];
     u8 unk1C;
@@ -70,6 +85,7 @@ typedef struct {
     u8 unk407C[0x4094 - 0x407C];
     u32 unlocked[(0x4234 - 0x4094) / 4];     /* 0x4094: bit set */
 } GameState;
+#endif
 
 extern GameState gSystemSave;
 extern s16 D_002167D0[];        /* bits set at start, -1 terminated */
@@ -314,9 +330,14 @@ void init_new_game_state(void) {
 
     memset(&gSystemSave, 0, sizeof(GameState));
     gSystemSave.unk1C = 1;
+#ifdef VERSION_F1_PAL
+    gSystemSave.unk2340 |= 1;
+    gSystemSave.unk1F |= 3;
+#else
     gSystemSave.unk4078 |= 1;
     gSystemSave.unk2394 |= 1;
     gSystemSave.unk23 |= 3;
+#endif
     /* match: the test reads the bit as an int (the cast) and the body reads it again; with `(bit = D[i]) != -1` the
        table and the bit swap registers, and without the cast the body's read is sign-extended again */
     for (i = 0; (s32)D_002167D0[i] != -1; i++) {
