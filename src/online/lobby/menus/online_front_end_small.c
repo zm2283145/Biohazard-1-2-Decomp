@@ -6151,8 +6151,17 @@ char D_005EE110[16] = "r0411350";
 
 /* Both games. */
 void func_00540080(void) {
+#ifdef VERSION_F1_US
+    extern s8 D_us_008A6550;
+    extern s32 gUsWrongVersionCode;     /* regional/online/lobby_us_f1.c */
+
+    memset(gLobbyRecord, 0, 0xA0);
+    D_us_008A6550 = 0;
+    gUsWrongVersionCode = 0x11;
+#else
     memset(gLobbyRecord, 0, BY_GAME(0x9C, F2_WEST(0xA4, 0xAC)));
     D_0023C290 = 0;
+#endif
 }
 
 typedef struct {
@@ -8978,7 +8987,7 @@ void init_avatar_idle(u8 *w) {
             w[0xF4 + i] = 1;
         }
         w[0xF5] = 0;
-        w[1] = 1;
+        w[1] = F1_US(1, 0);     /* US File 1 shows the walker only once it is placed (Avatar_WalkToPlace) */
         w[0x524] = 5;
         *(f32 *)(w + 0xBA8) = 1.0f;
         *(NetScale *)(w + 0xB4) = D_005D6120[w[0xB98]];
