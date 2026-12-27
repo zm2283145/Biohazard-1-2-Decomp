@@ -25,6 +25,10 @@
 
 void *memset(void *, int, u32);
 s32 gfx_decode_image_dispatch(u8 *source, s32 to, s32 flags, s32);
+#ifdef VERSION_F1_US
+extern s32 us_D_002B8480;   /* US File 1 only (SLUS_207.65 0x2B8480, in the main program): set to 1 when the browser
+                               starts in any mode but 1 */
+#endif
 
 /* Clears the browser's work and loads its first pictures. mode 1 starts it with the page view on.
    File 1 JP/US + File 2 only.
@@ -53,6 +57,9 @@ void Browser_Start(u8 mode) {
         gBrowserWork->netError = 0;
         return;
     }
+#ifdef VERSION_F1_US
+    us_D_002B8480 = 1;
+#endif
     BrowserWork_InitFreeList();
     HttpTaskInitialize();
     gBrowserAccount = gAccountTexts;
