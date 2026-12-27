@@ -134,7 +134,7 @@ void UsLobby_ReportResult(int cb) {
 
 
 /* The index of the room with this id in the library's list of games, or -1. */
-int UsLobby_FindGame(int id) {
+static int UsLobby_FindGame(int id) {
     int i;
 
     for (i = 0; i < 30; i++) {
@@ -1074,6 +1074,209 @@ int cnLBS_LobbyEntry(int id, void (*cb)()) {
         return 0;
     }
     return -1;
+}
+
+int Snap_WatchGameValue(int connection, int game, int tag, void (*cb)());      /* 0x1E2B18 */
+
+/* One member of the games, addressed as a table of its own, like US_WORLD_PART (0x10 players, 0x1C the most
+   players, 0x20 the id). */
+#define US_GAME_PART(member) ((UsWorldId *)((u8 *)&CnetSys_w + 0x363DC + (member)))
+
+/* The library's news of a value of a game: 'USER' is its number of players and 'MAXI' the most it takes. Then
+   passed on as the Japanese server's answer would be. */
+void UsLobby_OnGameValue(UsResult *result, void *data) {
+    int k;
+
+    if (result->status == 0) {
+        UsWorldValue *news = data;
+
+        US(s8, 0x12A0) = 0;
+        k = UsLobby_FindGame(news->world);
+        if (k != -1) {
+            US_GAME_PART(0x20)[k].id = news->world;
+            switch (news->tag) {
+            case 0x55534552:
+                US_GAME_PART(0x10)[k].id = news->value;
+                CnetSys_w.room[k].ja = news->value;
+                break;
+            case 0x4D415849:
+                US_GAME_PART(0x1C)[k].id = news->value;
+                CnetSys_w.room[k].ri[0] = news->value;
+                CnetSys_w.room[k].ri[3] = 2;
+                break;
+            }
+        }
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceJoinUser(2, 0);
+    _cnet_Return_CallBack(0);
+}
+
+/* Asks for the number of players in room id; cb is the callback. Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int LobbyReq_Level2Name(int id, void (*cb)()) {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    int seq;
+
+    if (slot != -1) {
+        seq = __cnet_SendReq_PieceJoinUser(2, id);
+        CnetSys_w.bg[slot].rcmd = seq;
+        CnetSys_w.bg[slot].cmd = Snap_WatchGameValue(US(s32, 0x35500), US_GAME_IDS[(u16)id].id, 0x55534552,
+                                                      UsLobby_OnGameValue);
+        return slot;
+    }
+    return -1;
+}
+
+/* Asks for the most players room id takes; cb is the callback. Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int cnLBS_Read_RoomJoinInfo(int id, void (*cb)()) {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    int seq;
+
+    if (slot != -1) {
+        seq = __cnet_SendReq_PieceJoinUser(2, id);
+        CnetSys_w.bg[slot].rcmd = seq;
+        CnetSys_w.bg[slot].cmd = Snap_WatchGameValue(US(s32, 0x35500), US_GAME_IDS[(u16)id].id, 0x4D415849,
+                                                      UsLobby_OnGameValue);
+        return slot;
+    }
+    return -1;
+}
+
+extern char *gUsMessages[];                     /* 0x60C720 */
+extern char gUsDummyPassword[];                 /* 0x60C718 "dummy" */
+extern s32 gUsRoomCountdown;                    /* 0x679360 */
+extern u8 gUsRoomEntered;                       /* 0x679352 */
+int Snap_EnterGame(int connection, int game, int password, int value, void (*cb)());   /* 0x1E231C */
+
+typedef struct UsRefusal {
+    s32 unk0;
+    s32 reason;
+} UsRefusal;
+
+/* Makes one of the US messages the server's message. */
+void UsLobby_SetServerMessage(int which) {
+    memset(CnetSys_w.srvmsg, 0, 0x300);
+    strcpy(CnetSys_w.srvmsg, gUsMessages[which & 0xFF]);
+}
+
+/* The library's answer when the player enters a game. A refusal becomes a message: one for reason 15, another for
+   the rest. Then passed on as the Japanese server's answer would be. */
+void UsLobby_OnRoomEntry(UsResult *result, UsRefusal *refusal) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        __cnet_SetEntryFloorInfo(2);
+        gUsRoomCountdown = 150;
+        gUsRoomEntered = gUsGameState = 1;
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+        if (refusal->reason == 15) {
+            UsLobby_SetServerMessage(1);
+        } else {
+            UsLobby_SetServerMessage(2);
+        }
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_RoomEntry(0, gUsDummyPassword);
+    _cnet_Return_CallBack(0);
+}
+
+/* Enters room id with a password; cb is the callback. Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/net_levels_enter.c. */
+int cnLBS_RoomEntry(int id, int password, void (*cb)()) {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    int seq;
+
+    if (slot != -1) {
+        seq = __cnet_SendReq_RoomEntry(id, password);
+        CnetSys_w.bg[slot].rcmd = seq;
+        seq = Snap_EnterGame(US(s32, 0x35500), US_GAME_IDS[(u16)id].id, password, 1, UsLobby_OnRoomEntry);
+        UsLobby_SetEntering(2, id);
+        CnetSys_w.bg[slot].cmd = seq;
+        return slot;
+    }
+    return -1;
+}
+
+extern s32 gUsRoomFlags;                        /* 0x679354 */
+int __cnet_SendReq_SetRoomProperty(int value);         /* 0x587FD0 */
+
+/* The library's answer to UsLobby_SetRoomProperty: passed on as the Japanese server's answer would be. */
+void UsLobby_OnRoomProperty(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_SetRoomProperty(0);
+    _cnet_Return_CallBack(0);
+}
+
+/* Sets the room's property; cb is the callback. In the first plaza it goes into the game's 'STAT' value, together
+   with the room's flags; in the second it is only kept as the room's flags. Returns the request's slot, -1 when none
+   is free. */
+int UsLobby_SetRoomProperty(int property, void (*cb)()) {
+    int slot;
+    int seq;
+    int value;
+    u8 plaza = US(u8, 0x3BDA);
+
+    if (plaza == 1) {
+        slot = __cnetSub_Set_BgProcess(1, 0, cb);
+        if (slot != -1) {
+            seq = __cnet_SendReq_SetRoomProperty(property);
+            CnetSys_w.bg[slot].rcmd = seq;
+            value = (gUsRoomFlags | property) << 1;
+            CnetSys_w.bg[slot].cmd = Snap_SetGameValue(US(s32, 0x35500), 0x53544154, &value, 4, 0,
+                                                        UsLobby_OnRoomProperty);
+            return slot;
+        }
+        return -1;
+    } else if (plaza == 2) {
+        gUsRoomFlags = property;
+        return 0;
+    }
+    return -1;
+}
+
+void UsLobby_OnRoomClosed(UsResult *result);
+
+/* Sets the game's 'STAT' value to a property with bit 30, which takes the game off the list of games; cb is the
+   callback. Returns the request's slot, -1 when none is free. */
+int UsLobby_CloseRoom(int property, void (*cb)()) {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    int seq;
+    int value;
+
+    if (slot != -1) {
+        seq = __cnet_SendReq_SetRoomProperty(property);
+        CnetSys_w.bg[slot].rcmd = seq;
+        value = property << 1;
+        value |= 0x40000000;
+        CnetSys_w.bg[slot].cmd = Snap_SetGameValue(US(s32, 0x35500), 0x53544154, &value, 4, 0, UsLobby_OnRoomClosed);
+        return slot;
+    }
+    return -1;
+}
+
+/* The library's answer to UsLobby_CloseRoom; the same code as UsLobby_OnRoomProperty. */
+void UsLobby_OnRoomClosed(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_SetRoomProperty(0);
+    _cnet_Return_CallBack(0);
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
