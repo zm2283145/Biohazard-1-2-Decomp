@@ -4044,25 +4044,16 @@ int UsLobby_StartFindInGame(char *name, void (*cb)()) {
 }
 #endif
 
-/* The two callbacks below take the address of the record before they test the count; File 2's builds have it
-   written that way, and the File 1 builds are left as they were. */
+/* The two callbacks below take the address of the record before they test the count. */
 void UsLobby_OnFoundWorld(UsResult *result, UsPlaceList *list) {
-#ifdef VERSION_F2
     UsPlace *from;
-#endif
 
     if (result->status == 0) {
         CnetSys_w.burst[16].res = 1;
-#ifdef VERSION_F2
         from = list->places;
         if (list->count != 0) {
             gUsFind.foundWorld = *from;
         }
-#else
-        if (list->count != 0) {
-            gUsFind.foundWorld = list->places[0];
-        }
-#endif
     } else if (result->status == 0x27) {
         gUsFind.world = 0;
         CnetSys_w.burst[16].res = 2;
@@ -4072,22 +4063,14 @@ void UsLobby_OnFoundWorld(UsResult *result, UsPlaceList *list) {
 
 /* The library's answer to burst job 16's request for the game the player is in. */
 void UsLobby_OnFoundGame(UsResult *result, UsFoundGameList *list) {
-#ifdef VERSION_F2
     UsFoundGame *from;
-#endif
 
     if (result->status == 0) {
         CnetSys_w.burst[16].res = 1;
-#ifdef VERSION_F2
         from = list->games;
         if (list->count != 0) {
             gUsFind.foundGame = *from;
         }
-#else
-        if (list->count != 0) {
-            gUsFind.foundGame = list->games[0];
-        }
-#endif
     } else if (result->status == 0x27) {
         gUsFind.world = 0;
         CnetSys_w.burst[16].res = 2;

@@ -65,7 +65,7 @@ void draw_menu_border(void) {
 }
 
 #ifdef VERSION_F1_US
-extern char gItemUseLineFormatUs[];
+extern u8 gItemUseLineFormatUs[];
 #endif
 
 /* Shows the local player's character name and an inventory help text (0x13, or 0x16 when the flag is set) as a
