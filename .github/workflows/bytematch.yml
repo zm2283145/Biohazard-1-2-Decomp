@@ -21,8 +21,6 @@ jobs:
       - run: python -I tests/test_bytematch.py
       - name: Reproduce both Japanese reports from verified metadata
         run: python -I tools/bytematch.py ci
-      - name: Generate US and PAL reports from disc inventories
-        run: python -I tools/region_progress.py
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -35,32 +33,40 @@ jobs:
           name: SLPM_656.92_report
           path: build/bytematch/SLPM_656.92_report/report.json
           if-no-files-found: error
+      # Any source change makes the US and PAL reports stale until somebody with the discs stages them again.
+      # That must not hold back the Japanese reports above.
+      - name: Generate US and PAL reports from disc inventories
+        id: regional
+        continue-on-error: true
+        run: python -I tools/region_progress.py
+      - if: steps.regional.outcome == 'failure'
+        run: echo "::warning::The US and PAL reports are stale or invalid, so they were not uploaded. See the step above."
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.regional.outcome == 'success'
         with:
           name: SLUS_207.65_v1.01_report
           path: build/bytematch/SLUS_207.65_v1.01_report/report.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.regional.outcome == 'success'
         with:
           name: SLUS_207.65_v2.00_report
           path: build/bytematch/SLUS_207.65_v2.00_report/report.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.regional.outcome == 'success'
         with:
           name: SLES_515.89_report
           path: build/bytematch/SLES_515.89_report/report.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.regional.outcome == 'success'
         with:
           name: SLUS_209.84_report
           path: build/bytematch/SLUS_209.84_report/report.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.regional.outcome == 'success'
         with:
           name: SLES_533.19_report
           path: build/bytematch/SLES_533.19_report/report.json
