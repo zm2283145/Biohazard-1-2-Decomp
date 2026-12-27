@@ -8,12 +8,9 @@
 extern s32 Inet_interface_status[];
 
 
-/* CpInetPppStart: network layer, dial-up connection (PPP) start.
-   Builds the AVE PPP start request from the dial-up settings in arg and starts the connection. Returns AVE's result.
-   Both games. */
-// src: MH1 0x00235E40
 #ifdef VERSION_F1_US
-/* The US and PAL builds pass the settings to the wrapper one by one, and send no modem options. */
+/* CpInetPppStart: network layer, dial-up connection (PPP) start.
+   The US and PAL builds pass the settings to the wrapper one by one, and send no modem options. */
 int CpInetPppStart(NetDialArg *arg) {
     s16 authFlag;
     s16 lineMode;
@@ -47,6 +44,10 @@ int CpInetPppStart(NetDialArg *arg) {
     return (s16)v;
 }
 #else
+/* CpInetPppStart: network layer, dial-up connection (PPP) start.
+   Builds the AVE PPP start request from the dial-up settings in arg and starts the connection. Returns AVE's result.
+   Both games. */
+// src: MH1 0x00235E40
 int CpInetPppStart(NetDialArg *arg) {
     AveConfig st;
     char dummy[4];

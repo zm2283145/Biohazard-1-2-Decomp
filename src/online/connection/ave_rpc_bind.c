@@ -49,7 +49,8 @@ s16 Ave_SifBindRpc(void) {
 }
 
 #ifdef VERSION_F1_US
-/* Calls the network library through RPC and waits for the answer. send and recv are not used: what is sent is
+/* Ave_SifCallRpc: AVE TCP network module, processor link (SIF) call remote call (RPC).
+   Calls the network library through RPC and waits for the answer. send and recv are not used: what is sent is
    always SifRpcSend and the reply always SifRpcRecv.
    US and PAL builds. */
 int Ave_SifCallRpc(int cmd, void *send, int ssize, void *recv, int rsize) {

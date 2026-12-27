@@ -25,14 +25,9 @@ s16 Ave_TcpStat(s16 sock, u16 *state, u16 *sendSpace, u16 *recvLen);
 
 
 
-/* CpInetTcpInitialize: network layer, TCP initialize.
-   Brings the network interface up for the device in use: its type (NET_DEV_*) and driver pick the pair passed to
-   Ave_TcpInitialize. Returns the AVE result; a type other than the three would return an unset value (the
-   original's own gap; not checked whether any caller can pass one).
-   Both games. */
-// src: MH1 0x002354C0
 #ifdef VERSION_F1_US
-/* The US and PAL builds' wrapper takes no interface pair, so the device type and driver are not read. */
+/* CpInetTcpInitialize: network layer, TCP initialize.
+   The US and PAL builds' wrapper takes no interface pair, so the device type and driver are not read. */
 int CpInetTcpInitialize(int devType, int driver) {
     s16 r = Ave_TcpInitialize();
 
@@ -41,6 +36,12 @@ int CpInetTcpInitialize(int devType, int driver) {
     return r;
 }
 #else
+/* CpInetTcpInitialize: network layer, TCP initialize.
+   Brings the network interface up for the device in use: its type (NET_DEV_*) and driver pick the pair passed to
+   Ave_TcpInitialize. Returns the AVE result; a type other than the three would return an unset value (the
+   original's own gap; not checked whether any caller can pass one).
+   Both games. */
+// src: MH1 0x002354C0
 int CpInetTcpInitialize(int devType, int driver) {
     int r;
 

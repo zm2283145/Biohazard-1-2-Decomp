@@ -10,17 +10,19 @@ s16 Ave_DnsGetTicket(char *name);
 
 s16 Ave_DnsReleaseTicket(s16 id);
 
+/* What the two ticket functions return. The US and PAL builds keep the wrapper's result in a full word. */
+#ifdef VERSION_F1_US
+typedef s32 DnsTicketResult;
+#else
+typedef s16 DnsTicketResult;
+#endif
+
 /* CpInetDnsGetTicket: network layer, DNS get ticket.
    Asks the network library for a DNS ticket; any failure is returned as -1.
    Both games. */
 // src: MH1 0x00235AD0
-#ifdef VERSION_F1_US
-s32 CpInetDnsGetTicket(char *name) {
-    s32 r = Ave_DnsGetTicket(name);
-#else
-s16 CpInetDnsGetTicket(char *name) {
-    s16 r = Ave_DnsGetTicket(name);
-#endif
+DnsTicketResult CpInetDnsGetTicket(char *name) {
+    DnsTicketResult r = Ave_DnsGetTicket(name);
 
     switch (r) {
 #ifndef VERSION_F1_US
@@ -37,13 +39,8 @@ s16 CpInetDnsGetTicket(char *name) {
    Gives a DNS ticket back to the network library; any failure is returned as -1.
    Both games. */
 // src: MH1 0x00235B20
-#ifdef VERSION_F1_US
-s32 CpInetDnsReleaseTicket(s16 id) {
-    s32 r = Ave_DnsReleaseTicket(id);
-#else
-s16 CpInetDnsReleaseTicket(s16 id) {
-    s16 r = Ave_DnsReleaseTicket(id);
-#endif
+DnsTicketResult CpInetDnsReleaseTicket(s16 id) {
+    DnsTicketResult r = Ave_DnsReleaseTicket(id);
 
     switch (r) {
 #ifndef VERSION_F1_US

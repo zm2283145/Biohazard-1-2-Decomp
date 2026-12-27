@@ -76,19 +76,9 @@ s32 CpInetNdgSetConfig(s32 *addrMask) {
     return -(Ave_Ifconfig(addr, netmask, addr | ~(addr & netmask)) < 0);
 }
 
-/*
- * CpInetNdgGetStatus: network layer, Ethernet (NDG) get status.
- * Reads AVE interface option 8 (4 bytes) into buf. Returns 0 when
- * exactly 4 bytes came back, else -1.
- * Both games.
- */
-// src: MH2 0x00308810
-// src: MH1 0x00236520
 #ifdef VERSION_F1_US
-#pragma push
-#pragma optimization_level 4
-#pragma optimize_for_size off
-/* In the US and PAL builds the wrapper's result is the value itself: *buf gets it, and a negative one is an error. */
+/* CpInetNdgGetStatus: network layer, Ethernet (NDG) get status.
+   In the US and PAL builds the wrapper's result is the value itself: *buf gets it, and a negative one is an error. */
 s32 CpInetNdgGetStatus(void *buf) {
     s16 result = Ave_DgGetOption();
 
@@ -98,8 +88,15 @@ s32 CpInetNdgGetStatus(void *buf) {
     *(s32 *)buf = result;
     return 0;
 }
-#pragma pop
 #else
+/*
+ * CpInetNdgGetStatus: network layer, Ethernet (NDG) get status.
+ * Reads AVE interface option 8 (4 bytes) into buf. Returns 0 when
+ * exactly 4 bytes came back, else -1.
+ * Both games.
+ */
+// src: MH2 0x00308810
+// src: MH1 0x00236520
 s32 CpInetNdgGetStatus(void *buf) {
     return -(Ave_DgGetOption(8, sizeof(s32), buf) != 4);
 }

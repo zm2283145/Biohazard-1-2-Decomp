@@ -320,6 +320,15 @@ s32 CpInetPppGetDns(s32 *out) {
     return result;
 }
 
+#ifdef VERSION_F1_US
+/* CpInetPppGetATScript: network layer, dial-up connection (PPP) get at script.
+   The US and PAL builds have no modem scripts: both are the same empty text. */
+s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char **chats) {
+    chats[0] = gUsEmptyChat;
+    chats[1] = gUsEmptyChat;
+    return 0;
+}
+#else
 /*
  * CpInetPppGetATScript: network layer, dial-up connection (PPP) get at script.
  * Gives the modem chat scripts for a device: the first and second
@@ -332,14 +341,6 @@ s32 CpInetPppGetDns(s32 *out) {
  */
 // src: MH2 0x00307FC0
 // src: MH1 0x00235CD0
-#ifdef VERSION_F1_US
-/* The US and PAL builds have no modem scripts: both are the same empty text. */
-s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char **chats) {
-    chats[0] = gUsEmptyChat;
-    chats[1] = gUsEmptyChat;
-    return 0;
-}
-#else
 s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char **chats) {
     switch (devType) {
     case NET_DEV_MODEM:
@@ -501,14 +502,6 @@ s32 CpInetDevChanged(s32 *out) {
     return result;
 }
 
-/*
- * Forgets the kept device change and reads AVE's device record (Ave_DgGetDeviceInfo):
- * the device's id into *deviceId; the other two words are dropped. query is passed to
- * AVE (seen: 0). Returns AVE's result (positive when a record was read).
- * Both games.
- */
-// src: MH2 0x00308B30
-// src: MH1 0x00236840
 #ifdef VERSION_F1_US
 /* The US and PAL builds read every device's record (up to four) and give the id of record number query. */
 s32 CpInetDevGetStatus(s32 query, s32 *deviceId) {
@@ -521,6 +514,14 @@ s32 CpInetDevGetStatus(s32 query, s32 *deviceId) {
     return result;
 }
 #else
+/*
+ * Forgets the kept device change and reads AVE's device record (Ave_DgGetDeviceInfo):
+ * the device's id into *deviceId; the other two words are dropped. query is passed to
+ * AVE (seen: 0). Returns AVE's result (positive when a record was read).
+ * Both games.
+ */
+// src: MH2 0x00308B30
+// src: MH1 0x00236840
 s32 CpInetDevGetStatus(s32 query, s32 *deviceId) {
     s32 unk4;
     s32 unk8;

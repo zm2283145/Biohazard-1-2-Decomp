@@ -44,6 +44,7 @@ s32 Ave_SifCallRpcEnd(void) {
    copying the reply out. Ave_SetOpt and Ave_GetOpt are not in those builds; Ave_TcpOpen is with the rest of the
    library's TCP calls in regional/network. */
 
+/* Ave_TcpInitialize: AVE TCP network module, TCP initialize. */
 s16 Ave_TcpInitialize(void) {
     s16 callResult;
 
@@ -54,6 +55,9 @@ s16 Ave_TcpInitialize(void) {
     return callResult;
 }
 
+/* Ave_TcpTerminate: AVE TCP network module, TCP terminate.
+   Takes the network interface down (AVE_FN_TCP_TERMINATE). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_TcpTerminate(void) {
     s16 callResult;
 
@@ -64,6 +68,8 @@ s16 Ave_TcpTerminate(void) {
     return callResult;
 }
 
+/* Gives the interface its address, netmask and broadcast address (AVE_FN_IFCONFIG). Returns the wrapper result.
+   This is the US and PAL form. */
 s16 Ave_Ifconfig(s32 address, s32 netmask, s32 broadcast) {
     AvePayload *payload;
     s16 callResult;
@@ -79,6 +85,7 @@ s16 Ave_Ifconfig(s32 address, s32 netmask, s32 broadcast) {
     return callResult;
 }
 
+/* Removes the address of the interface (AVE_FN_IFDOWN). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_Ifdown(void) {
     s16 callResult;
 
@@ -89,6 +96,8 @@ s16 Ave_Ifdown(void) {
     return callResult;
 }
 
+/* Ave_TcpAbort: AVE TCP network module, TCP abort.
+   Aborts TCP connection sock (AVE_FN_TCP_ABORT). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_TcpAbort(s16 sock) {
     s16 callResult;
 
@@ -100,6 +109,9 @@ s16 Ave_TcpAbort(s16 sock) {
     return callResult;
 }
 
+/* Ave_TcpDelete: AVE TCP network module, TCP delete.
+   Frees the handle of TCP connection sock (AVE_FN_TCP_DELETE). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_TcpDelete(s16 sock) {
     s16 callResult;
 
@@ -111,6 +123,9 @@ s16 Ave_TcpDelete(s16 sock) {
     return callResult;
 }
 
+/* Ave_RouteAdd: AVE TCP network module, route add.
+   Adds a route to dest through gateway (AVE_FN_ROUTE_ADD; seen: dest 0, the default route). Returns the wrapper
+   result. This is the US and PAL form. */
 s16 Ave_RouteAdd(s32 dest, s32 gateway) {
     AvePayload *payload;
     s16 callResult;
@@ -125,6 +140,8 @@ s16 Ave_RouteAdd(s32 dest, s32 gateway) {
     return callResult;
 }
 
+/* Removes the route Ave_RouteAdd made (AVE_FN_ROUTE_DEL). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_RouteDel(s32 dest, s32 gateway) {
     AvePayload *payload;
     s16 callResult;
@@ -139,6 +156,8 @@ s16 Ave_RouteDel(s32 dest, s32 gateway) {
     return callResult;
 }
 
+/* Ave_PppInit: AVE TCP network module, dial-up connection (PPP) set up.
+   Starts the PPP layer of the wrapper (AVE_FN_PPP_INIT). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_PppInit(void) {
     s16 callResult;
 
@@ -149,6 +168,8 @@ s16 Ave_PppInit(void) {
     return callResult;
 }
 
+/* Ave_PppDisp: AVE TCP network module, draw dial-up connection (PPP).
+   Stops the PPP layer of the wrapper (AVE_FN_PPP_DISP). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_PppDisp(void) {
     s16 callResult;
 
@@ -159,7 +180,8 @@ s16 Ave_PppDisp(void) {
     return callResult;
 }
 
-/* Starts the dial-up connection. Here the caller passes each setting by itself: the two flags, the five texts
+/* Ave_PppStart: AVE TCP network module, dial-up connection (PPP) start.
+   Starts the dial-up connection. Here the caller passes each setting by itself: the two flags, the five texts
    (0x100 bytes each in what is sent) and the three argument words. */
 s16 Ave_PppStart(s16 unk0, s16 authFlag, char *confText, char *authName, char *authKey, char *authText, char *chat0,
                  s16 isPppoe, s32 phyMode, s16 lineMode) {
@@ -184,6 +206,8 @@ s16 Ave_PppStart(s16 unk0, s16 authFlag, char *confText, char *authName, char *a
     return callResult;
 }
 
+/* Ave_PppFinish: AVE TCP network module, dial-up connection (PPP) finish.
+   Hangs up the PPP connection (AVE_FN_PPP_FINISH). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_PppFinish(void) {
     s16 callResult;
 
@@ -194,6 +218,9 @@ s16 Ave_PppFinish(void) {
     return callResult;
 }
 
+/* Ave_PppSetOption: AVE TCP network module, dial-up connection (PPP) set option.
+   Sets PPP option number option to the len bytes at src (AVE_FN_PPP_SET_OPTION; at most 256 bytes fit; seen:
+   option 1 with a 4-byte value). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_PppSetOption(s16 option, s16 len, void *src) {
     AvePayload *payload;
     s16 callResult;
@@ -209,6 +236,9 @@ s16 Ave_PppSetOption(s16 option, s16 len, void *src) {
     return callResult;
 }
 
+/* Ave_NdgInit: AVE TCP network module, Ethernet (NDG) set up.
+   Starts the Ethernet layer of the wrapper (AVE_FN_NDG_INIT). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_NdgInit(void) {
     s16 callResult;
 
@@ -219,6 +249,9 @@ s16 Ave_NdgInit(void) {
     return callResult;
 }
 
+/* Ave_NdgDisp: AVE TCP network module, draw Ethernet (NDG).
+   Stops the Ethernet layer of the wrapper (AVE_FN_NDG_DISP). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_NdgDisp(void) {
     s16 callResult;
 
@@ -229,6 +262,9 @@ s16 Ave_NdgDisp(void) {
     return callResult;
 }
 
+/* Ave_NdgStart: AVE TCP network module, Ethernet (NDG) start.
+   Starts the Ethernet link in mode phyMode (sent in the first argument word; AVE_FN_NDG_START). Returns the
+   wrapper result. This is the US and PAL form. */
 s16 Ave_NdgStart(s32 phyMode) {
     s16 callResult;
 
@@ -240,6 +276,9 @@ s16 Ave_NdgStart(s32 phyMode) {
     return callResult;
 }
 
+/* Ave_NdgPolling: AVE TCP network module, Ethernet (NDG) polling.
+   Asks whether the Ethernet link is up (AVE_FN_NDG_POLLING). Returns the wrapper result: nonzero once the link is
+   up (seen: the connect steps wait for nonzero). This is the US and PAL form. */
 s16 Ave_NdgPolling(void) {
     s16 callResult;
 
@@ -250,6 +289,8 @@ s16 Ave_NdgPolling(void) {
     return callResult;
 }
 
+/* Ave_NdgFinish: AVE TCP network module, Ethernet (NDG) finish.
+   Stops the Ethernet link (AVE_FN_NDG_FINISH). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_NdgFinish(void) {
     s16 callResult;
 
@@ -260,6 +301,9 @@ s16 Ave_NdgFinish(void) {
     return callResult;
 }
 
+/* Ave_DhcpInit: AVE TCP network module, automatic network address (DHCP) set up.
+   Starts the DHCP client of the wrapper (AVE_FN_DHCP_INIT). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_DhcpInit(void) {
     s16 callResult;
 
@@ -270,6 +314,9 @@ s16 Ave_DhcpInit(void) {
     return callResult;
 }
 
+/* Ave_DhcpDisp: AVE TCP network module, draw automatic network address (DHCP).
+   Stops the DHCP client of the wrapper (AVE_FN_DHCP_DISP). Returns the wrapper result. This is the US and PAL
+   form. */
 s16 Ave_DhcpDisp(void) {
     s16 callResult;
 
@@ -280,6 +327,9 @@ s16 Ave_DhcpDisp(void) {
     return callResult;
 }
 
+/* Ave_DhcpTimer: AVE TCP network module, automatic network address (DHCP) timer.
+   Returns the state of the DHCP client (AVE_FN_DHCP_TIMER); seen: the connect steps take 3 as address obtained
+   and negative as failed. This is the US and PAL form. */
 s16 Ave_DhcpTimer(void) {
     s16 callResult;
 
@@ -290,6 +340,8 @@ s16 Ave_DhcpTimer(void) {
     return callResult;
 }
 
+/* Gives the leased address back (AVE_FN_DHCP_RELEASE_NB); dhcpArg is sent as given (seen: 5). Returns the wrapper
+   result. This is the US and PAL form. */
 s16 Ave_DhcpReleaseNb(s32 address, s32 dhcpArg) {
     AvePayload *payload;
     s16 callResult;
@@ -304,6 +356,8 @@ s16 Ave_DhcpReleaseNb(s32 address, s32 dhcpArg) {
     return callResult;
 }
 
+/* Ave_DnsDisp: AVE TCP network module, draw DNS.
+   Stops the resolver (AVE_FN_DNS_DISP). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_DnsDisp(void) {
     s16 callResult;
 
@@ -314,6 +368,10 @@ s16 Ave_DnsDisp(void) {
     return callResult;
 }
 
+/* Ave_DnsGetTicket: AVE TCP network module, DNS get ticket.
+   Starts looking up host name name (copied with at most 511 characters and always terminated;
+   AVE_FN_DNS_GET_TICKET). Returns the wrapper result: the id of the request for Ave_DnsLookUp and
+   Ave_DnsReleaseTicket, or negative on error. This is the US and PAL form. */
 s16 Ave_DnsGetTicket(char *name) {
     AvePayload *payload;
     s16 callResult;
@@ -328,6 +386,8 @@ s16 Ave_DnsGetTicket(char *name) {
     return callResult;
 }
 
+/* Ave_DnsReleaseTicket: AVE TCP network module, DNS release ticket.
+   Frees DNS request id (AVE_FN_DNS_RELEASE_TICKET). Returns the wrapper result. This is the US and PAL form. */
 s16 Ave_DnsReleaseTicket(s16 id) {
     s16 callResult;
 
@@ -339,6 +399,10 @@ s16 Ave_DnsReleaseTicket(s16 id) {
     return callResult;
 }
 
+/* Ave_DnsLookUp: AVE TCP network module, DNS look up.
+   Asks for the answer to DNS request id (AVE_FN_DNS_LOOK_UP); when the result is not negative stores the address
+   found in *addr. Returns the wrapper result (seen: CpInetDnsLookUp tells -6 and -2 apart from other errors).
+   This is the US and PAL form. */
 s16 Ave_DnsLookUp(s16 id, s32 *addr) {
     s16 callResult;
 
@@ -351,9 +415,6 @@ s16 Ave_DnsLookUp(s16 id, s32 *addr) {
     return callResult;
 }
 
-#pragma push
-#pragma optimization_level 4
-#pragma optimize_for_size off
 /* Copies the records of the network devices to dst: the result is their count, and each record is 0x30C bytes.
    Returns -1 when count is over 4 or the call fails. */
 s16 Ave_DgGetDeviceInfo(void *dst, s32 count) {
@@ -375,8 +436,9 @@ s16 Ave_DgGetDeviceInfo(void *dst, s32 count) {
     Ave_SifCallRpcSemaSignal();
     return n;
 }
-#pragma pop
 
+/* Tells the AVE module to use the device with this id, the one Ave_DgGetDeviceInfo read
+   (AVE_FN_DG_SELECT_DEVICE). Returns the wrapper result, 0 on success. This is the US and PAL form. */
 s16 Ave_DgSelectDevice(s32 deviceId) {
     s16 callResult;
 
