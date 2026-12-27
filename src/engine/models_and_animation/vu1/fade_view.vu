@@ -1,0 +1,663 @@
+/* BOTH GAMES | src > engine > models_and_animation > vu1 > fade_view.vu */
+/* Draws a textured triangle strip with colours in the vertices. The colour is multiplied by a fade colour.
+   Vu1Pkt_FadeView builds its header.
+   A triangle that crosses the edge of the view is clipped here, not left to the GS: it is left out of the strip, and
+   clip_triangle sends the part inside as a fan. For that, the program keeps the last three vertices as they were
+   before the division (LAST_1 is the newest).
+   A vertex is a position, a colour and a texture coordinate. The strip goes on across batches as in plain.vu. */
+
+.program Vu1Prog_FadeView
+
+.const CLIP_LAST_3 = 0x3ffff
+.const AMBIENT = 0
+.const FADE = 1
+.const TO_SCREEN_X = 2
+.const TO_SCREEN_Y = 3
+.const TO_SCREEN_Z = 4
+.const TO_SCREEN_W = 5
+.const TO_CLIP_X = 6
+.const TO_CLIP_Y = 7
+.const TO_CLIP_Z = 8
+.const TO_CLIP_W = 9
+.const VIEWPORT_X = 10
+.const VIEWPORT_Y = 11
+.const VIEWPORT_Z = 12
+.const VIEWPORT_W = 13
+.const HELD_NEW_ST = 914
+.const HELD_NEW_RGBA = 915
+.const HELD_NEW_XYZ = 916
+.const HELD_OLD_ST = 917
+.const HELD_OLD_RGBA = 918
+.const HELD_OLD_XYZ = 919
+.const CLIP_TAG = 934
+.const POLY_A = 935
+.const POLY_B = 975
+.const LAST_1_ST = 1015
+.const LAST_1_RGBA = 1016
+.const LAST_1_CLIP = 1017
+.const LAST_2_ST = 1018
+.const LAST_2_RGBA = 1019
+.const LAST_2_CLIP = 1020
+.const LAST_3_ST = 1021
+.const LAST_3_RGBA = 1022
+.const LAST_3_CLIP = 1023
+
+; Masks for the clip flags. All three of the last vertices beyond one plane: FCOR gives 1.
+.const ALL_MINUS_Z = 0xfdf7df
+.const ALL_PLUS_Z = 0xfefbef
+.const ALL_MINUS_X = 0xffdf7d
+.const ALL_PLUS_X = 0xffefbe
+.const ALL_MINUS_Y = 0xff7df7
+.const ALL_PLUS_Y = 0xffbefb
+; The flag of one vertex: the one before the latest, and the latest.
+.const PREV_MINUS_Z = 0x800
+.const PREV_PLUS_Z = 0x400
+.const PREV_MINUS_X = 0x80
+.const PREV_PLUS_X = 0x40
+.const PREV_MINUS_Y = 0x200
+.const PREV_PLUS_Y = 0x100
+.const NEXT_MINUS_Z = 0x20
+.const NEXT_PLUS_Z = 0x10
+.const NEXT_MINUS_X = 0x2
+.const NEXT_PLUS_X = 0x1
+.const NEXT_MINUS_Y = 0x8
+.const NEXT_PLUS_Y = 0x4
+
+.reg toScreenX = vf01
+.reg toScreenY = vf02
+.reg toScreenZ = vf03
+.reg toScreenW = vf04
+.reg toClipX = vf05
+.reg toClipY = vf06
+.reg toClipZ = vf07
+.reg toClipW = vf08
+.reg fade = vf09
+.reg input = vi02
+.reg in = vi05
+.reg packet = vi03
+.reg kind = vi06
+.reg gifCount = vi08
+.reg mask = vi11
+.reg gifTag = vf31
+.reg left = vi07
+.reg wanted = vi11
+.reg setting = vf31
+.reg position = vf29
+.reg colour = vf30
+.reg noDraw = vi09
+.reg stq = vf26
+.reg outside = vi01
+.reg allOutside = vi01
+.reg mainReturn = vi15
+.reg saved = vi14
+.reg unused = vi08
+.reg from = vi09
+.reg to = vi10
+.reg last3Rgba = vf23
+.reg last3St = vf26
+.reg last3Clip = vf29
+.reg prevBit = vi05
+.reg nextBit = vi06
+.reg side = vf31
+.reg passReturn = vi13
+.reg axis = vi07
+.reg edges = vi04
+.reg made = vi11
+.reg corners = vi04
+.reg tagCount = vi12
+.reg clipTag = vf31
+.reg viewportX = vf27
+.reg viewportY = vf28
+.reg fan = vi02
+.reg viewportZ = vf29
+.reg viewportW = vf30
+.reg firstClip = vf29
+.reg firstRgba = vf30
+.reg firstSt = vf31
+.reg nextClip = vf21
+.reg nextRgba = vf22
+.reg nextSt = vf23
+.reg prevClip = vf24
+.reg prevRgba = vf25
+.reg prevSt = vf26
+.reg flags = vi01
+.reg test = vi12
+.reg cutReturn = vi01
+.reg cutClip = vf28
+.reg cutRgba = vf29
+.reg cutSt = vf30
+.reg prevSide = vf28
+.reg nextSide = vf29
+.reg turns = vi12
+.reg span = vf30
+.reg t = vf27
+
+.vif nop
+
+.mpg 0
+    ; Run once for each model: keep the header's values in registers.
+        NOP                                             | LQ.xyzw toScreenX, TO_SCREEN_X(vi00)
+        NOP                                             | LQ.xyzw toScreenY, TO_SCREEN_Y(vi00)
+        NOP                                             | LQ.xyzw toScreenZ, TO_SCREEN_Z(vi00)
+        NOP                                             | LQ.xyzw toScreenW, TO_SCREEN_W(vi00)
+        NOP                                             | LQ.xyzw toClipX, TO_CLIP_X(vi00)
+        NOP                                             | LQ.xyzw toClipY, TO_CLIP_Y(vi00)
+        NOP                                             | LQ.xyzw toClipZ, TO_CLIP_Z(vi00)
+        NOP                                             | LQ.xyzw toClipW, TO_CLIP_W(vi00)
+        NOP                                             | LQ.xyzw fade, FADE(vi00)
+    [E] NOP                                             | NOP
+        NOP                                             | NOP
+
+batch:
+    ; Run for each batch. XTOP gives the half of the double buffer that has just been filled.
+        NOP                                             | XTOP input
+        NOP                                             | IADDIU in, input, 0
+        NOP                                             | IADDIU packet, input, 200
+        NOP                                             | ILWR.x kind, (in)
+        NOP                                             | IADDIU in, in, 1
+        NOP                                             | ILWR.x gifCount, (in)
+    .reg out = vi04
+        NOP                                             | IADDIU out, packet, 0
+        NOP                                             | IADDIU mask, vi00, 0x7fff
+        NOP                                             | LQ.xyzw gifTag, 0(in)
+        NOP                                             | IAND left, mask, gifCount
+        NOP                                             | IADDIU wanted, vi00, 1
+        NOP                                             | IADDIU in, in, 1
+    ; Kind 1 branches to the vertices. The GIF tag goes out first either way.
+        NOP                                             | IBEQ wanted, kind, vertices
+        NOP                                             | SQI.xyzw gifTag, (out++)
+
+copy_setting:
+    ; Any other kind holds settings for the GS. Copy them behind the tag.
+        NOP                                             | LQ.xyzw setting, 0(in)
+        NOP                                             | IADDI left, left, -1
+        NOP                                             | IADDIU in, in, 1
+        NOP                                             | IADDIU out, out, 1
+        NOP                                             | IBNE left, vi00, copy_setting
+        NOP                                             | SQ.xyzw setting, -1(out)
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | XGKICK packet
+    [E] NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | B batch
+        NOP                                             | NOP
+
+vertices:
+    ; Begin with the two vertices held back from the last batch, which the tag does not count.
+        NOP                                             | IADDIU gifCount, gifCount, 2
+        NOP                                             | ISW.x gifCount, -1(out)
+    .reg oldSt = vf10
+    .reg oldRgba = vf11
+    .reg oldXyz = vf12
+    .reg newSt = vf13
+    .reg newRgba = vf14
+    .reg newXyz = vf15
+        NOP                                             | LQ.xyzw oldSt, HELD_OLD_ST(vi00)
+        NOP                                             | LQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        NOP                                             | LQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        NOP                                             | LQ.xyzw newSt, HELD_NEW_ST(vi00)
+        NOP                                             | LQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        NOP                                             | LQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                             | SQI.xyzw oldSt, (out++)
+        NOP                                             | SQI.xyzw oldRgba, (out++)
+        NOP                                             | SQI.xyzw oldXyz, (out++)
+        NOP                                             | SQI.xyzw newSt, (out++)
+        NOP                                             | SQI.xyzw newRgba, (out++)
+        NOP                                             | SQI.xyzw newXyz, (out++)
+
+next_vertex:
+    ; The loop starts part-way through a vertex. Its end does the first part of the next one.
+        NOP                                             | LQ.xyzw position, 0(in)
+        NOP                                             | LQ.xyzw colour, 1(in)
+    .reg st = vf31
+    .reg last2Clip = vf10
+    .reg last1Clip = vf11
+    .reg last2Rgba = vf12
+    .reg screen = vf28
+    .reg last1Rgba = vf13
+    .reg rgba = vf30
+    .reg last2St = vf14
+    .reg last1St = vf15
+    .reg clip = vf27
+        NOP                                             | LQ.xyzw st, 2(in)
+        NOP                                             | ILW.w noDraw, 0(in)
+        MULAx.xyzw ACC, toScreenX, position.x           | LQ.xyzw last2Clip, LAST_2_CLIP(vi00)
+        MADDAy.xyzw ACC, toScreenY, position.y          | LQ.xyzw last1Clip, LAST_1_CLIP(vi00)
+        MADDAz.xyzw ACC, toScreenZ, position.z          | LQ.xyzw last2Rgba, LAST_2_RGBA(vi00)
+        MADDw.xyzw screen, toScreenW, vf00w             | LQ.xyzw last1Rgba, LAST_1_RGBA(vi00)
+        MUL.xyzw rgba, colour, fade                     | LQ.xyzw last2St, LAST_2_ST(vi00)
+        MULAx.xyzw ACC, toClipX, position.x             | LQ.xyzw last1St, LAST_1_ST(vi00)
+        MADDAy.xyzw ACC, toClipY, position.y            | SQ.xyzw last2Clip, LAST_3_CLIP(vi00)
+        MADDAz.xyzw ACC, toClipZ, position.z            | DIV Q, vf00w, screen.w
+        FTOI0.xyzw rgba, rgba                           | SQ.xyzw last1Clip, LAST_2_CLIP(vi00)
+        MADDw.xyzw clip, toClipW, vf00w                 | SQ.xyzw last2Rgba, LAST_3_RGBA(vi00)
+    ; Clip the vertex and look at the last three: with any outside, their triangle is not drawn.
+        CLIPw.xyz last2Clip, last2Clip                  | SQ.xyzw last1Rgba, LAST_2_RGBA(vi00)
+        CLIPw.xyz last1Clip, last1Clip                  | SQ.xyzw last2St, LAST_3_ST(vi00)
+        NOP                                             | SQ.xyzw rgba, 1(out)
+        CLIPw.xyz clip, clip                            | SQ.xyzw rgba, LAST_1_RGBA(vi00)
+        MULq.xyzw screen, screen, Q                     | SQ.xyzw clip, LAST_1_CLIP(vi00)
+        MULq.xyz stq, st, Q                             | SQ.xyzw last1St, LAST_2_ST(vi00)
+        NOP                                             | SQ.xyzw st, LAST_1_ST(vi00)
+        NOP                                             | IADDIU out, out, 3
+        FTOI4.xyzw screen, screen                       | IADDIU in, in, 3
+        NOP                                             | SQ.xyzw stq, -3(out)
+        NOP                                             | IADDI left, left, -1
+        NOP                                             | IBNE noDraw, vi00, store_vertex
+        NOP                                             | SQ.xyz screen, -1(out)
+        NOP                                             | FCAND vi01, CLIP_LAST_3
+        NOP                                             | IBEQ outside, vi00, store_vertex
+        NOP                                             | NOP
+        NOP                                             | IBNE noDraw, vi00, store_vertex
+        NOP                                             | FCOR vi01, ALL_MINUS_Z
+        NOP                                             | IBNE allOutside, vi00, no_draw
+        NOP                                             | FCOR vi01, ALL_PLUS_Z
+        NOP                                             | IBNE allOutside, vi00, no_draw
+        NOP                                             | FCOR vi01, ALL_MINUS_Y
+        NOP                                             | IBNE allOutside, vi00, no_draw
+        NOP                                             | FCOR vi01, ALL_PLUS_Y
+        NOP                                             | IBNE allOutside, vi00, no_draw
+        NOP                                             | FCOR vi01, ALL_MINUS_X
+        NOP                                             | IBNE allOutside, vi00, no_draw
+        NOP                                             | FCOR vi01, ALL_PLUS_X
+        NOP                                             | IBNE allOutside, vi00, no_draw
+        NOP                                             | NOP
+        NOP                                             | BAL mainReturn, clip_triangle
+        NOP                                             | NOP
+
+no_draw:
+    ; 0x8000, the GS's ADC bit
+        NOP                                             | IADDIU noDraw, vi00, 0x7fff
+        NOP                                             | IADDIU noDraw, noDraw, 1
+
+store_vertex:
+        NOP                                             | IBNE left, vi00, next_vertex
+        NOP                                             | ISW.w noDraw, -1(out)
+    ; Keep the last two vertices for the next batch.
+    .reg newXyz = vf10
+    .reg newRgba = vf11
+    .reg newSt = vf12
+    .reg oldXyz = vf13
+    .reg oldRgba = vf14
+    .reg oldSt = vf15
+        NOP                                             | LQD.xyzw newXyz, (--out)
+        NOP                                             | LQD.xyzw newRgba, (--out)
+        NOP                                             | LQD.xyzw newSt, (--out)
+        NOP                                             | LQD.xyzw oldXyz, (--out)
+        NOP                                             | LQD.xyzw oldRgba, (--out)
+        NOP                                             | LQD.xyzw oldSt, (--out)
+        NOP                                             | SQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                             | SQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        NOP                                             | SQ.xyzw newSt, HELD_NEW_ST(vi00)
+        NOP                                             | SQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        NOP                                             | SQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        NOP                                             | SQ.xyzw oldSt, HELD_OLD_ST(vi00)
+    ; Hand the packet to the GS and wait for the next batch.
+        NOP                                             | XGKICK packet
+    [E] NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | B batch
+        NOP                                             | NOP
+
+clip_triangle:
+    ; Clip the triangle of the last three vertices against the six planes of the view and send what is left to the GS as a
+    ; fan of its own. This is a subroutine: mainReturn has the way back. First save the registers it uses, in the space just
+    ; below CLIP_TAG.
+        NOP                                             | IADDIU saved, vi00, CLIP_TAG
+        NOP                                             | SQD.xyzw vf21, (--saved)
+        NOP                                             | SQD.xyzw vf22, (--saved)
+        NOP                                             | SQD.xyzw vf23, (--saved)
+        NOP                                             | SQD.xyzw vf24, (--saved)
+        NOP                                             | SQD.xyzw vf25, (--saved)
+        NOP                                             | SQD.xyzw vf26, (--saved)
+        NOP                                             | SQD.xyzw vf27, (--saved)
+        NOP                                             | SQD.xyzw vf28, (--saved)
+        NOP                                             | SQD.xyzw vf29, (--saved)
+        NOP                                             | SQD.xyzw vf30, (--saved)
+        NOP                                             | SQD.xyzw vf31, (--saved)
+        NOP                                             | ISUBIU saved, saved, 1
+        NOP                                             | ISWR.x vi02, (saved)
+        NOP                                             | ISWR.y vi03, (saved)
+        NOP                                             | ISWR.z vi04, (saved)
+        NOP                                             | ISWR.w vi05, (saved)
+        NOP                                             | ISUBIU saved, saved, 1
+        NOP                                             | ISWR.x vi06, (saved)
+        NOP                                             | ISWR.y vi07, (saved)
+        NOP                                             | ISWR.z vi08, (saved)
+        NOP                                             | ISWR.w vi09, (saved)
+        NOP                                             | ISUBIU saved, saved, 1
+        NOP                                             | ISWR.x vi10, (saved)
+        NOP                                             | ISWR.y vi11, (saved)
+        NOP                                             | ISWR.z vi12, (saved)
+        NOP                                             | ISWR.w vi13, (saved)
+    ; The first polygon, in POLY_A: the oldest vertex, the middle one, the newest, and the oldest again to close it. A corner
+    ; is three quadwords: clip space position, colour, texture coordinate.
+        NOP                                             | IADDIU unused, vi00, 0
+        NOP                                             | IADDIU from, vi00, POLY_A
+        NOP                                             | IADDIU to, vi00, POLY_B
+        NOP                                             | LQ.xyzw last3Rgba, LAST_3_RGBA(vi00)
+    .reg last2Rgba = vf24
+    .reg last1Rgba = vf25
+    .reg last2St = vf27
+    .reg last1St = vf28
+    .reg last2Clip = vf30
+    .reg last1Clip = vf31
+        NOP                                             | LQ.xyzw last2Rgba, LAST_2_RGBA(vi00)
+        NOP                                             | LQ.xyzw last1Rgba, LAST_1_RGBA(vi00)
+        NOP                                             | LQ.xyzw last3St, LAST_3_ST(vi00)
+        ITOF0.xyzw last3Rgba, last3Rgba                 | LQ.xyzw last2St, LAST_2_ST(vi00)
+        ITOF0.xyzw last2Rgba, last2Rgba                 | LQ.xyzw last1St, LAST_1_ST(vi00)
+        ITOF0.xyzw last1Rgba, last1Rgba                 | LQ.xyzw last3Clip, LAST_3_CLIP(vi00)
+        NOP                                             | LQ.xyzw last2Clip, LAST_2_CLIP(vi00)
+        NOP                                             | LQ.xyzw last1Clip, LAST_1_CLIP(vi00)
+        NOP                                             | SQ.xyzw last3Rgba, 1(from)
+        NOP                                             | SQ.xyzw last2Rgba, 4(from)
+        NOP                                             | SQ.xyzw last1Rgba, 7(from)
+        NOP                                             | SQ.xyzw last3Rgba, 10(from)
+        NOP                                             | SQ.xyzw last3St, 2(from)
+        NOP                                             | SQ.xyzw last2St, 5(from)
+        NOP                                             | SQ.xyzw last1St, 8(from)
+        NOP                                             | SQ.xyzw last3St, 11(from)
+        NOP                                             | SQ.xyzw last3Clip, 0(from)
+        NOP                                             | SQ.xyzw last2Clip, 3(from)
+        NOP                                             | SQ.xyzw last1Clip, 6(from)
+        NOP                                             | SQ.xyzw last3Clip, 9(from)
+    ; One pass for each plane, from one buffer to the other and back: -z, +z, -x, +x, -y, +y. A pass sets the plane's flags,
+    ; its axis and its side (-1 or 1), goes round the edges, then closes the new polygon.
+        NOP                                             | IADDIU from, vi00, POLY_A
+        NOP                                             | IADDIU to, vi00, POLY_B
+        NOP                                             | IADDIU prevBit, vi00, PREV_MINUS_Z
+        NOP                                             | IADDIU nextBit, vi00, NEXT_MINUS_Z
+        SUBw.x side, vf00, vf00w                        | BAL passReturn, first_corner
+        NOP                                             | IADDIU axis, vi00, 2
+        NOP                                             | IADDIU edges, vi00, 3
+        NOP                                             | IADDIU made, vi00, 0
+        NOP                                             | BAL passReturn, clip_edge
+        NOP                                             | NOP
+        NOP                                             | BAL passReturn, close_polygon
+        NOP                                             | IADDIU from, vi00, POLY_B
+        NOP                                             | IADDIU from, vi00, POLY_B
+        NOP                                             | IADDIU to, vi00, POLY_A
+        NOP                                             | IADDIU prevBit, vi00, PREV_PLUS_Z
+        NOP                                             | IADDIU nextBit, vi00, NEXT_PLUS_Z
+        ADDw.x side, vf00, vf00w                        | BAL passReturn, begin_pass
+        NOP                                             | IADDIU axis, vi00, 2
+        NOP                                             | BAL passReturn, clip_edge
+        NOP                                             | NOP
+        NOP                                             | BAL passReturn, close_polygon
+        NOP                                             | IADDIU from, vi00, POLY_A
+        NOP                                             | IADDIU prevBit, vi00, PREV_MINUS_X
+        NOP                                             | IADDIU nextBit, vi00, NEXT_MINUS_X
+        SUBw.x side, vf00, vf00w                        | BAL passReturn, begin_a_to_b
+        NOP                                             | IADDIU axis, vi00, 0
+        NOP                                             | BAL passReturn, clip_edge
+        NOP                                             | NOP
+        NOP                                             | BAL passReturn, close_polygon
+        NOP                                             | IADDIU from, vi00, POLY_B
+        NOP                                             | IADDIU prevBit, vi00, PREV_PLUS_X
+        NOP                                             | IADDIU nextBit, vi00, NEXT_PLUS_X
+        ADDw.x side, vf00, vf00w                        | BAL passReturn, begin_b_to_a
+        NOP                                             | IADDIU axis, vi00, 0
+        NOP                                             | BAL passReturn, clip_edge
+        NOP                                             | NOP
+        NOP                                             | BAL passReturn, close_polygon
+        NOP                                             | IADDIU from, vi00, POLY_A
+        NOP                                             | IADDIU prevBit, vi00, PREV_MINUS_Y
+        NOP                                             | IADDIU nextBit, vi00, NEXT_MINUS_Y
+        SUBw.x side, vf00, vf00w                        | BAL passReturn, begin_a_to_b
+        NOP                                             | IADDIU axis, vi00, 1
+        NOP                                             | BAL passReturn, clip_edge
+        NOP                                             | NOP
+        NOP                                             | BAL passReturn, close_polygon
+        NOP                                             | IADDIU from, vi00, POLY_B
+        NOP                                             | IADDIU prevBit, vi00, PREV_PLUS_Y
+        NOP                                             | IADDIU nextBit, vi00, NEXT_PLUS_Y
+        ADDw.x side, vf00, vf00w                        | BAL passReturn, begin_b_to_a
+        NOP                                             | IADDIU axis, vi00, 1
+        NOP                                             | BAL passReturn, clip_edge
+        NOP                                             | NOP
+        NOP                                             | BAL passReturn, close_polygon
+        NOP                                             | IADDIU from, vi00, POLY_A
+    ; Send the polygon. The program's packet has a second place, as far past the first as y of the batch's first quadword
+    ; says. The GS takes the empty tag first, which makes sure that it has finished the fan before.
+        NOP                                             | IADDIU from, vi00, POLY_A
+        NOP                                             | IADDIU to, vi00, POLY_B
+        NOP                                             | IADD corners, vi00, made
+        NOP                                             | IADDIU made, vi00, 0
+        NOP                                             | ILW.x tagCount, CLIP_TAG(vi00)
+    .reg out = vi06
+        NOP                                             | ILWR.y out, (input)
+        NOP                                             | LQ.xyzw clipTag, CLIP_TAG(vi00)
+        NOP                                             | LQ.xyzw viewportX, VIEWPORT_X(vi00)
+        NOP                                             | LQ.xyzw viewportY, VIEWPORT_Y(vi00)
+        NOP                                             | IADD tagCount, tagCount, corners
+        NOP                                             | IADD out, out, packet
+        NOP                                             | IADDIU fan, out, 0
+        NOP                                             | SQI.xyzw clipTag, (out++)
+        NOP                                             | LQ.xyzw viewportZ, VIEWPORT_Z(vi00)
+        NOP                                             | LQ.xyzw viewportW, VIEWPORT_W(vi00)
+        NOP                                             | XGKICK fan
+        NOP                                             | NOP
+        NOP                                             | ISW.x tagCount, -1(out)
+
+send_corner:
+    ; Each corner: to the screen, divided by w, with its colour limited to 128 again
+    .reg clip = vf24
+    .reg rgba = vf25
+    .reg st = vf26
+    .reg screen = vf23
+        NOP                                             | LQI.xyzw clip, (from++)
+        NOP                                             | LQI.xyzw rgba, (from++)
+        NOP                                             | LQI.xyzw st, (from++)
+        NOP                                             | NOP
+        MULAx.xyzw ACC, viewportX, clip.x               | NOP
+        MADDAy.xyzw ACC, viewportY, clip.y              | NOP
+        MADDAz.xyzw ACC, viewportZ, clip.z              | NOP
+    [I] MADDw.xyzw screen, viewportW, clip.w            | LOI 128.0
+        MINIi.xyz rgba, rgba, I                         | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | DIV Q, vf00w, screen.w
+        FTOI0.xyzw rgba, rgba                           | WAITQ
+.vif nop
+
+.mpg 256
+        MULq.xyzw screen, screen, Q                     | NOP
+        MULq.xyz st, st, Q                              | NOP
+        NOP                                             | NOP
+        NOP                                             | IADDI corners, corners, -1
+        FTOI4.xyzw screen, screen                       | IADDIU out, out, 3
+        NOP                                             | SQ.xyzw st, -3(out)
+        NOP                                             | SQ.xyzw rgba, -2(out)
+        NOP                                             | IBNE corners, vi00, send_corner
+        NOP                                             | SQ.xyzw screen, -1(out)
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | XGKICK fan
+
+restore_registers:
+    ; Put the registers back and return.
+        NOP                                             | ILWR.x vi10, (saved)
+        NOP                                             | ILWR.y vi11, (saved)
+        NOP                                             | ILWR.z vi12, (saved)
+        NOP                                             | ILWR.w vi13, (saved)
+        NOP                                             | IADDIU saved, saved, 1
+        NOP                                             | ILWR.x vi06, (saved)
+        NOP                                             | ILWR.y vi07, (saved)
+        NOP                                             | ILWR.z vi08, (saved)
+        NOP                                             | ILWR.w vi09, (saved)
+        NOP                                             | IADDIU saved, saved, 1
+        NOP                                             | ILWR.x vi02, (saved)
+        NOP                                             | ILWR.y vi03, (saved)
+        NOP                                             | ILWR.z vi04, (saved)
+        NOP                                             | ILWR.w vi05, (saved)
+        NOP                                             | IADDIU saved, saved, 1
+        NOP                                             | LQI.xyzw vf31, (saved++)
+        NOP                                             | LQI.xyzw vf30, (saved++)
+        NOP                                             | LQI.xyzw vf29, (saved++)
+        NOP                                             | LQI.xyzw vf28, (saved++)
+        NOP                                             | LQI.xyzw vf27, (saved++)
+        NOP                                             | LQI.xyzw vf26, (saved++)
+        NOP                                             | LQI.xyzw vf25, (saved++)
+        NOP                                             | LQI.xyzw vf24, (saved++)
+        NOP                                             | LQI.xyzw vf23, (saved++)
+        NOP                                             | LQI.xyzw vf22, (saved++)
+        NOP                                             | LQI.xyzw vf21, (saved++)
+        NOP                                             | JR mainReturn
+        NOP                                             | NOP
+
+close_polygon:
+    ; Copy the new polygon's first corner to its end, which closes it. If the plane left nothing, there is nothing to send.
+        NOP                                             | LQI.xyzw firstClip, (from++)
+        NOP                                             | LQI.xyzw firstRgba, (from++)
+        NOP                                             | LQI.xyzw firstSt, (from++)
+        NOP                                             | NOP
+        NOP                                             | SQI.xyzw firstClip, (to++)
+        NOP                                             | SQI.xyzw firstRgba, (to++)
+        NOP                                             | IBEQ made, vi00, restore_registers
+        NOP                                             | SQI.xyzw firstSt, (to++)
+        NOP                                             | JR passReturn
+        NOP                                             | NOP
+
+begin_a_to_b:
+    ; Start a pass, with the buffer to read and the one to write. The polygon has as many edges as the last pass made
+    ; corners.
+        NOP                                             | IADDIU from, vi00, POLY_A
+        NOP                                             | B begin_pass
+        NOP                                             | IADDIU to, vi00, POLY_B
+
+begin_b_to_a:
+        NOP                                             | IADDIU from, vi00, POLY_B
+        NOP                                             | IADDIU to, vi00, POLY_A
+
+begin_pass:
+        NOP                                             | IADD edges, vi00, made
+        NOP                                             | IADDIU made, vi00, 0
+
+first_corner:
+        NOP                                             | LQI.xyzw nextClip, (from++)
+        NOP                                             | LQI.xyzw nextRgba, (from++)
+        NOP                                             | JR passReturn
+        NOP                                             | LQI.xyzw nextSt, (from++)
+
+clip_edge:
+    ; One edge, from the corner before to the next one. Which of the two are outside this plane?
+        MULw.xyzw prevClip, nextClip, vf00w             | LQI.xyzw nextClip, (from++)
+        MULw.xyzw prevRgba, nextRgba, vf00w             | LQI.xyzw nextRgba, (from++)
+        MULw.xyzw prevSt, nextSt, vf00w                 | LQI.xyzw nextSt, (from++)
+        NOP                                             | NOP
+        CLIPw.xyz prevClip, prevClip                    | NOP
+        CLIPw.xyz nextClip, nextClip                    | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | FCGET flags
+        NOP                                             | NOP
+        NOP                                             | IAND test, flags, prevBit
+        NOP                                             | NOP
+        NOP                                             | IBEQ test, vi00, prev_inside
+        NOP                                             | NOP
+        NOP                                             | IAND test, flags, nextBit
+        NOP                                             | NOP
+        NOP                                             | IBNE test, vi00, next_edge
+        NOP                                             | NOP
+    ; It comes in: the point where it crosses the plane. (The next corner is written as the next edge's first.)
+        NOP                                             | BAL cutReturn, cut_edge
+        NOP                                             | NOP
+        NOP                                             | SQI.xyzw cutClip, (to++)
+        NOP                                             | SQI.xyzw cutRgba, (to++)
+        NOP                                             | SQI.xyzw cutSt, (to++)
+        NOP                                             | B next_edge
+        NOP                                             | IADDIU made, made, 1
+
+prev_inside:
+    ; The first corner is inside. If the edge goes out, keep that corner and the point where it crosses the plane.
+        NOP                                             | IAND test, flags, nextBit
+        NOP                                             | NOP
+        NOP                                             | IBEQ test, vi00, both_inside
+        NOP                                             | NOP
+        NOP                                             | BAL cutReturn, cut_edge
+        NOP                                             | NOP
+        NOP                                             | SQI.xyzw prevClip, (to++)
+        NOP                                             | SQI.xyzw prevRgba, (to++)
+        NOP                                             | SQI.xyzw prevSt, (to++)
+        NOP                                             | SQI.xyzw cutClip, (to++)
+        NOP                                             | SQI.xyzw cutRgba, (to++)
+        NOP                                             | SQI.xyzw cutSt, (to++)
+        NOP                                             | B next_edge
+        NOP                                             | IADDIU made, made, 2
+
+both_inside:
+    ; All of it is inside: keep the first corner.
+        NOP                                             | SQI.xyzw prevClip, (to++)
+        NOP                                             | SQI.xyzw prevRgba, (to++)
+        NOP                                             | SQI.xyzw prevSt, (to++)
+        NOP                                             | IADDIU made, made, 1
+
+next_edge:
+        NOP                                             | ISUBIU edges, edges, 1
+        NOP                                             | NOP
+        NOP                                             | IBNE edges, vi00, clip_edge
+        NOP                                             | NOP
+        NOP                                             | JR passReturn
+        NOP                                             | NOP
+
+cut_edge:
+    ; Where the edge crosses the plane. An end's distance from it is its x, y or z less side times its w.
+        MULx.w prevSide, prevClip, side.x               | NOP
+        MULx.w nextSide, nextClip, side.x               | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        SUBw.xyzw prevSide, prevClip, prevSide.w        | NOP
+        SUBw.xyzw nextSide, nextClip, nextSide.w        | NOP
+        NOP                                             | IADD turns, vi00, axis
+        NOP                                             | NOP
+
+turn_axis:
+    ; Turn the vectors until the axis is in x.
+        NOP                                             | IBEQ turns, vi00, cut
+        NOP                                             | NOP
+        NOP                                             | MR32.xyzw prevSide, prevSide
+        NOP                                             | MR32.xyzw nextSide, nextSide
+        NOP                                             | ISUBIU turns, turns, 1
+        NOP                                             | NOP
+        NOP                                             | B turn_axis
+        NOP                                             | NOP
+
+cut:
+    ; t = |prev / (next - prev)|, the part of the edge up to the plane. All three values are blended by it.
+        SUB.xyz span, nextSide, prevSide                | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | DIV Q, prevSide.x, span.x
+        NOP                                             | WAITQ
+        ADDq.x t, vf00, Q                               | NOP
+        SUB.xyzw cutClip, nextClip, prevClip            | NOP
+        SUB.xyzw cutRgba, nextRgba, prevRgba            | NOP
+        SUB.xyzw cutSt, nextSt, prevSt                  | NOP
+        ABS.x t, t                                      | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        MULx.xyzw cutClip, cutClip, t.x                 | NOP
+        MULx.xyzw cutRgba, cutRgba, t.x                 | NOP
+        MULx.xyzw cutSt, cutSt, t.x                     | NOP
+        NOP                                             | NOP
+        ADD.xyzw cutClip, cutClip, prevClip             | NOP
+        ADD.xyzw cutRgba, cutRgba, prevRgba             | NOP
+        ADD.xyzw cutSt, cutSt, prevSt                   | NOP
+        NOP                                             | NOP
+        NOP                                             | JR cutReturn
+        NOP                                             | NOP
+.vif base 14
+.vif offset 450
+.vif stcycl 4 4
+; The GIF tag for clipped triangles: a blended, textured, shaded triangle fan.
+; Each corner has ST, RGBAQ and XYZF2.
+.unpack CLIP_TAG 0x8000 0x302ec000 0x412 0x0
+.vif nop
+.vif nop

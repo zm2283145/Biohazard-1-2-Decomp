@@ -1,0 +1,314 @@
+/* BOTH GAMES | src > engine > models_and_animation > vu1 > lit_fade_fog.vu */
+/* Draws a lit, textured triangle strip with fog. The colour is multiplied by a fade colour. Vu1Pkt_LitFadeFog builds
+   its header.
+   The lights are one directional and two point lights. FOG holds the distance of full fog and 1 / (that less the
+   distance where fog starts).
+   A vertex is a position, a normal and a texture coordinate. The strip goes on across batches as in plain.vu. */
+
+.program Vu1Prog_LitFadeFog
+
+.const CLIP_LAST_3 = 0x3ffff
+.const AMBIENT = 0
+.const FADE = 1
+.const FOG = 2
+.const TO_SCREEN_X = 3
+.const TO_SCREEN_Y = 4
+.const TO_SCREEN_Z = 5
+.const TO_SCREEN_W = 6
+.const TO_CLIP_X = 7
+.const TO_CLIP_Y = 8
+.const TO_CLIP_Z = 9
+.const TO_CLIP_W = 10
+.const LIGHT_X = 11
+.const LIGHT_Y = 12
+.const LIGHT_Z = 13
+.const ATTENUATION = 14
+.const LIGHT_1 = 15
+.const LIGHT_2 = 16
+.const LIGHT_3 = 17
+.const LIGHT_1_AMBIENT = 18
+.const LIGHT_2_AMBIENT = 19
+.const LIGHT_3_AMBIENT = 20
+.const HELD_NEW_ST = 1018
+.const HELD_NEW_RGBA = 1019
+.const HELD_NEW_XYZ = 1020
+.const HELD_OLD_ST = 1021
+.const HELD_OLD_RGBA = 1022
+.const HELD_OLD_XYZ = 1023
+
+.reg toScreenX = vf01
+.reg toScreenY = vf02
+.reg toScreenZ = vf03
+.reg toScreenW = vf04
+.reg toClipX = vf05
+.reg toClipY = vf06
+.reg toClipZ = vf07
+.reg toClipW = vf08
+.reg fade = vf09
+.reg fog = vf10
+.reg lightX = vf11
+.reg lightY = vf12
+.reg lightZ = vf13
+.reg attenuation = vf14
+.reg input = vi02
+.reg in = vi05
+.reg packet = vi03
+.reg kind = vi06
+.reg gifCount = vi08
+.reg out = vi04
+.reg mask = vi11
+.reg gifTag = vf31
+.reg left = vi07
+.reg wanted = vi11
+.reg setting = vf31
+.reg diffuse = vf29
+.reg light1 = vf22
+.reg light2 = vf23
+.reg light3 = vf24
+.reg light1Ambient = vf25
+.reg light2Ambient = vf26
+.reg light3Ambient = vf27
+.reg ambient = vf28
+.reg colour1 = vf15
+.reg matAmbient = vf30
+.reg colour2 = vf16
+.reg colour3 = vf17
+.reg ambient1 = vf18
+.reg ambient2 = vf19
+.reg ambient3 = vf20
+.reg ambientAll = vf21
+.reg alpha = vi15
+.reg position = vf29
+.reg screen = vf28
+.reg toLightX = vf22
+.reg toLightY = vf23
+.reg toLightZ = vf24
+.reg st = vf31
+.reg distSq = vf25
+.reg stq = vf27
+.reg clip = vf26
+.reg fogAmount = vf28
+.reg noDraw = vi09
+.reg falloff = vf25
+.reg normal = vf30
+.reg lit = vf22
+.reg fogInt = vi13
+.reg rgba = vf30
+.reg outside = vi01
+
+.vif nop
+
+.mpg 0
+    ; Run once for each model: keep the header's values in registers.
+        NOP                                             | LQ.xyzw toScreenX, TO_SCREEN_X(vi00)
+        NOP                                             | LQ.xyzw toScreenY, TO_SCREEN_Y(vi00)
+        NOP                                             | LQ.xyzw toScreenZ, TO_SCREEN_Z(vi00)
+        NOP                                             | LQ.xyzw toScreenW, TO_SCREEN_W(vi00)
+        NOP                                             | LQ.xyzw toClipX, TO_CLIP_X(vi00)
+        NOP                                             | LQ.xyzw toClipY, TO_CLIP_Y(vi00)
+        NOP                                             | LQ.xyzw toClipZ, TO_CLIP_Z(vi00)
+        NOP                                             | LQ.xyzw toClipW, TO_CLIP_W(vi00)
+        NOP                                             | LQ.xyzw fade, FADE(vi00)
+        NOP                                             | LQ.xyzw fog, FOG(vi00)
+        NOP                                             | LQ.xyzw lightX, LIGHT_X(vi00)
+        NOP                                             | LQ.xyzw lightY, LIGHT_Y(vi00)
+        NOP                                             | LQ.xyzw lightZ, LIGHT_Z(vi00)
+        NOP                                             | LQ.xyzw attenuation, ATTENUATION(vi00)
+    [E] NOP                                             | NOP
+        NOP                                             | NOP
+
+batch:
+    ; Run for each batch. XTOP gives the half of the double buffer that has just been filled.
+        NOP                                             | XTOP input
+        NOP                                             | IADDIU in, input, 0
+        NOP                                             | IADDIU packet, input, 200
+        NOP                                             | ILWR.x kind, (in)
+        NOP                                             | IADDIU in, in, 1
+        NOP                                             | ILWR.x gifCount, (in)
+        NOP                                             | IADDIU out, packet, 0
+        NOP                                             | IADDIU mask, vi00, 0x7fff
+        NOP                                             | LQ.xyzw gifTag, 0(in)
+        NOP                                             | IAND left, mask, gifCount
+        NOP                                             | IADDIU wanted, vi00, 1
+        NOP                                             | IADDIU in, in, 1
+    ; Kind 1 branches to the vertices. The GIF tag goes out first either way.
+        NOP                                             | IBEQ wanted, kind, vertices
+        NOP                                             | SQI.xyzw gifTag, (out++)
+
+copy_setting:
+    ; Any other kind holds settings for the GS. Copy them behind the tag.
+        NOP                                             | LQ.xyzw setting, 0(in)
+        NOP                                             | IADDI left, left, -1
+        NOP                                             | IADDIU in, in, 1
+        NOP                                             | IBNE left, vi00, copy_setting
+        NOP                                             | SQI.xyzw setting, (out++)
+    ; Work out the material once for the vertices that follow: its diffuse colour times each light's colour, and its
+    ; ambient colour times each light's ambient part and the scene's. Full is 128 for the GS.
+        NOP                                             | LQI.xyzw diffuse, (in++)
+        NOP                                             | LQ.xyzw light1, LIGHT_1(vi00)
+        NOP                                             | LQ.xyzw light2, LIGHT_2(vi00)
+        NOP                                             | LQ.xyzw light3, LIGHT_3(vi00)
+        NOP                                             | LQ.xyzw light1Ambient, LIGHT_1_AMBIENT(vi00)
+        MUL.xyzw light1, diffuse, light1                | LQ.xyzw light2Ambient, LIGHT_2_AMBIENT(vi00)
+        MUL.xyzw light2, diffuse, light2                | LQ.xyzw light3Ambient, LIGHT_3_AMBIENT(vi00)
+        MUL.xyzw light3, diffuse, light3                | LQ.xyzw ambient, AMBIENT(vi00)
+    [I] MUL.xyzw diffuse, diffuse, fade                 | LOI 128.0
+        MULi.xyzw colour1, light1, I                    | LQI.xyzw matAmbient, (in++)
+        MULi.xyzw colour2, light2, I                    | NOP
+        MULi.xyzw colour3, light3, I                    | NOP
+        FTOI0.xyzw diffuse, diffuse                     | NOP
+        MUL.xyzw ambient1, matAmbient, light1Ambient    | NOP
+        MUL.xyzw ambient2, matAmbient, light2Ambient    | NOP
+        MUL.xyzw ambient3, matAmbient, light3Ambient    | NOP
+        MUL.xyzw ambientAll, matAmbient, ambient        | MTIR alpha, diffuse.w
+        MINIi.xyzw colour1, colour1, I                  | NOP
+        MINIi.xyzw colour2, colour2, I                  | NOP
+        MINIi.xyzw colour3, colour3, I                  | NOP
+        MINIi.xyzw ambient1, ambient1, I                | NOP
+        MINIi.xyzw ambient2, ambient2, I                | NOP
+        MINIi.xyzw ambient3, ambient3, I                | NOP
+        MINIi.xyzw ambientAll, ambientAll, I            | NOP
+        NOP                                             | XGKICK packet
+    [E] NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | B batch
+        NOP                                             | NOP
+
+vertices:
+    ; Begin with the two vertices held back from the last batch, which the tag does not count.
+        NOP                                             | LQ.xyzw position, 0(in)
+        NOP                                             | IADDIU gifCount, gifCount, 2
+        NOP                                             | ISW.x gifCount, -1(out)
+    .reg oldSt = vf22
+    .reg oldRgba = vf23
+    .reg oldXyz = vf24
+    .reg newSt = vf25
+    .reg newRgba = vf26
+    .reg newXyz = vf27
+        NOP                                             | LQ.xyzw oldSt, HELD_OLD_ST(vi00)
+        MULAx.xyzw ACC, toScreenX, position.x           | LQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        MADDAy.xyzw ACC, toScreenY, position.y          | LQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        MADDAz.xyzw ACC, toScreenZ, position.z          | NOP
+        MADDw.xyzw screen, toScreenW, vf00w             | SQI.xyzw oldSt, (out++)
+    ; y and z: from the vertex to the two point lights. x stays the first light's direction, which has no position.
+        SUBx.yz toLightX, lightX, position.x            | SQI.xyzw oldRgba, (out++)
+        SUBy.yz toLightY, lightY, position.y            | SQI.xyzw oldXyz, (out++)
+        SUBz.yz toLightZ, lightZ, position.z            | NOP
+        ADDx.x toLightX, lightX, vf00x                  | DIV Q, vf00w, screen.w
+        ADDx.x toLightY, lightY, vf00x                  | LQ.xyzw newSt, HELD_NEW_ST(vi00)
+        ADDx.x toLightZ, lightZ, vf00x                  | LQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        NOP                                             | LQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        MULA.yz ACC, toLightX, toLightX                 | LQ.xyzw st, 2(in)
+        MADDA.yz ACC, toLightY, toLightY                | SQI.xyzw newSt, (out++)
+        MADD.yz distSq, toLightZ, toLightZ              | SQI.xyzw newRgba, (out++)
+        MULq.xyz screen, screen, Q                      | SQI.xyzw newXyz, (out++)
+        MULq.xyz stq, st, Q                             | NOP
+        MULAx.xyzw ACC, toClipX, position.x             | NOP
+
+next_vertex:
+    ; The loop starts part-way through a vertex. Its end does the first part of the next one.
+        MADDAy.xyzw ACC, toClipY, position.y            | ERSQRT P, distSq.y
+        FTOI4.xyz screen, screen                        | RSQRT Q, vf00w, distSq.z
+        MADDAz.xyzw ACC, toClipZ, position.z            | SQ.xyzw stq, 0(out)
+        MADDw.xyzw clip, toClipW, vf00w                 | NOP
+        NOP                                             | NOP
+        NOP                                             | SQ.xyz screen, 2(out)
+    ; Fog: how far the vertex is from full fog, as 0 to 255
+        SUBw.x fogAmount, fog, screen.w                 | NOP
+    ; Clip the vertex and look at the last three: with any outside, their triangle is not drawn.
+        CLIPw.xyz clip, clip                            | NOP
+        NOP                                             | NOP
+        NOP                                             | NOP
+        MULy.x fogAmount, fogAmount, fog.y              | NOP
+        NOP                                             | FCAND vi01, CLIP_LAST_3
+        NOP                                             | ILW.w noDraw, 0(in)
+        NOP                                             | NOP
+        MULq.z toLightX, toLightX, Q                    | NOP
+        MULq.z toLightY, toLightY, Q                    | NOP
+    [I] MULq.z toLightZ, toLightZ, Q                    | LOI 255.0
+        MULq.z falloff, attenuation, Q                  | NOP
+        MULi.x fogAmount, fogAmount, I                  | MFP.y falloff, P
+        NOP                                             | NOP
+        NOP                                             | IADDIU out, out, 3
+        NOP                                             | IADDI left, left, -1
+        MUL.y toLightX, toLightX, falloff               | LQ.xyzw normal, 1(in)
+        MUL.y toLightY, toLightY, falloff               | NOP
+        MUL.y toLightZ, toLightZ, falloff               | IADDIU in, in, 3
+        MUL.y falloff, attenuation, falloff             | NOP
+    ; How much each light reaches the vertex
+        MULAx.xyzw ACC, toLightX, normal.x              | NOP
+        MADDAy.xyzw ACC, toLightY, normal.y             | NOP
+        MADDz.xyzw lit, toLightZ, normal.z              | LQ.xyzw position, 0(in)
+    ; Each point light weakens with distance: attenuation / distance, at most 1.
+        MINIw.yz falloff, falloff, vf00w                | NOP
+        MINIi.x fogAmount, fogAmount, I                 | NOP
+        NOP                                             | NOP
+        MAXx.xyz lit, lit, vf00x                        | NOP
+        NOP                                             | NOP
+        MAXx.x fogAmount, fogAmount, vf00x              | NOP
+        NOP                                             | NOP
+        MUL.yz lit, lit, falloff                        | NOP
+        NOP                                             | NOP
+        FTOI4.x fogAmount, fogAmount                    | NOP
+        NOP                                             | LQ.xyzw st, 2(in)
+    ; Those amounts times the lights' colours, then the ambient light
+        MULAx.xyz ACC, colour1, lit.x                   | NOP
+        MADDAy.xyz ACC, colour2, lit.y                  | NOP
+        MADDAz.xyz ACC, colour3, lit.z                  | MTIR fogInt, fogAmount.x
+        MADDAw.xyz ACC, ambient1, vf00w                 | NOP
+        MADDAy.xyz ACC, ambient2, falloff.y             | NOP
+        MADDAz.xyz ACC, ambient3, falloff.z             | NOP
+        MADDw.xyz rgba, ambientAll, vf00w               | NOP
+        MULAx.xyzw ACC, toScreenX, position.x           | NOP
+        MADDAy.xyzw ACC, toScreenY, position.y          | NOP
+    [I] MADDAz.xyzw ACC, toScreenZ, position.z          | LOI 128.0
+        MINIi.xyzw rgba, rgba, I                        | NOP
+        MADDw.xyzw screen, toScreenW, vf00w             | NOP
+        SUBx.yz toLightX, lightX, position.x            | NOP
+        SUBy.yz toLightY, lightY, position.y            | NOP
+        MUL.xyzw rgba, rgba, fade                       | NOP
+        SUBz.yz toLightZ, lightZ, position.z            | DIV Q, vf00w, screen.w
+        ADDx.x toLightX, lightX, vf00x                  | NOP
+        ADDx.x toLightY, lightY, vf00x                  | NOP
+        FTOI0.xyz rgba, rgba                            | NOP
+        ADDx.x toLightZ, lightZ, vf00x                  | NOP
+        MULA.yz ACC, toLightX, toLightX                 | ISW.w alpha, -2(out)
+        MADDA.yz ACC, toLightY, toLightY                | IBEQ outside, vi00, store_vertex
+        MADD.yz distSq, toLightZ, toLightZ              | SQ.xyz rgba, -2(out)
+    ; 0x8000, the GS's ADC bit
+        NOP                                             | IADDIU noDraw, vi00, 0x7fff
+        NOP                                             | IADDIU noDraw, noDraw, 1
+
+store_vertex:
+        MULq.xyz screen, screen, Q                      | IADD noDraw, noDraw, fogInt
+        MULq.xyz stq, st, Q                             | IBNE left, vi00, next_vertex
+        MULAx.xyzw ACC, toClipX, position.x             | ISW.w noDraw, -1(out)
+    ; Keep the last two vertices for the next batch.
+    .reg newXyz = vf22
+    .reg newRgba = vf23
+    .reg newSt = vf24
+    .reg oldXyz = vf25
+    .reg oldRgba = vf26
+    .reg oldSt = vf27
+        NOP                                             | LQD.xyzw newXyz, (--out)
+        NOP                                             | LQD.xyzw newRgba, (--out)
+        NOP                                             | LQD.xyzw newSt, (--out)
+        NOP                                             | LQD.xyzw oldXyz, (--out)
+        NOP                                             | LQD.xyzw oldRgba, (--out)
+        NOP                                             | LQD.xyzw oldSt, (--out)
+        NOP                                             | SQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                             | SQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        NOP                                             | SQ.xyzw newSt, HELD_NEW_ST(vi00)
+        NOP                                             | SQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        NOP                                             | SQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        NOP                                             | SQ.xyzw oldSt, HELD_OLD_ST(vi00)
+    ; Hand the packet to the GS and wait for the next batch.
+        NOP                                             | XGKICK packet
+    [E] NOP                                             | NOP
+        NOP                                             | NOP
+        NOP                                             | B batch
+        NOP                                             | NOP
+.vif base 21
+.vif offset 498
+.vif nop
+.vif nop

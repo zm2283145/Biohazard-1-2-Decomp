@@ -23,6 +23,8 @@ Built into NETDNAS.BIN, the disc check installer (File 2). A file whose name end
 | [dnas_glue.c](dnas_glue.c) | Both games | `func_006CD690`, `func_006C9900`, `func_006CB818`, `func_006CB5F8`, `func_00732FA8` and 1 more |
 | [dnas_rsa_tables_f1.c](dnas_rsa_tables_f1.c) | File 1 only |  |
 | [dnas_rsa_tables_f2.c](dnas_rsa_tables_f2.c) | File 2 only |  |
+| [dnas_small_tables_f1.c](dnas_small_tables_f1.c) | File 1 only |  |
+| [dnas_small_tables_f2.c](dnas_small_tables_f2.c) | File 2 only |  |
 | [dnasmsg.c](dnasmsg.c) | Both games | `func_006C5388`, `func_006C54D8`, `func_006C5530`, `func_006C55C0` |
 | [dnasmsg_parse.c](dnasmsg_parse.c) | Both games | `func_006C6D80`, `func_006C6E50`, `func_006C53E8` |
 | [dnasnet.c](dnasnet.c) | Both games | `func_006CA308`, `func_006CA340`, `func_006CA3B8`, `func_006CA3F8`, `func_006CB408` and 4 more |

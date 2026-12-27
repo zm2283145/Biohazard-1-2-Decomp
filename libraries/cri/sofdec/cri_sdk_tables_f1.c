@@ -519,9 +519,9 @@ extern unsigned int srd_build[];
 extern unsigned int srd_filesystem64[];
 extern char text_ADXENC_DLL_Ver_1_09_Oct_6_2004[];
 
-extern unsigned char D_001D9B00[];
-extern unsigned char D_001DA800[];
-extern unsigned char D_001DADD0[];
+extern unsigned char Vu1Prog_FadeView[];
+extern unsigned char Vu1Prog_LitFog[];
+extern unsigned char Vu1Prog_LitFogBones[];
 extern unsigned char Vu1Prog_Plain[];
 extern unsigned char Vu1Prog_PlainNoTexture[];
 extern unsigned char Vu1Prog_Fade[];
@@ -530,22 +530,22 @@ extern unsigned char Vu1Prog_ScrollFlat[];
 extern unsigned char Vu1Prog_Scroll[];
 extern unsigned char Vu1Prog_FadeScroll[];
 extern unsigned char Vu1Prog_FadeScrollFog[];
-extern unsigned char D_001DD160[];
-extern unsigned char D_001DD800[];
-extern unsigned char D_001DE480[];
-extern unsigned char D_001DEA70[];
-extern unsigned char D_001DF620[];
-extern unsigned char D_001DFB90[];
+extern unsigned char Vu1Prog_LitFadeFogScrollCull[];
+extern unsigned char Vu1Prog_LitFadeFogScrollBonesCull[];
+extern unsigned char Vu1Prog_LitFadeFogScroll[];
+extern unsigned char Vu1Prog_LitFadeFogScrollBones[];
+extern unsigned char Vu1Prog_LitFadeFog[];
+extern unsigned char Vu1Prog_LitFadeFogBones[];
 extern unsigned char D_001E0000[];
-extern unsigned char D_001E0750[];
-extern unsigned char D_001E16C0[];
-extern unsigned char D_001E2520[];
-extern unsigned char D_001E3280[];
-extern unsigned char D_001E3DB0[];
-extern unsigned char D_001E4C10[];
-extern unsigned char D_001E6380[];
+extern unsigned char Vu1Prog_PointFadeFogScrollView[];
+extern unsigned char Vu1Prog_PointFadeScrollView[];
+extern unsigned char Vu1Prog_FadeScrollView[];
+extern unsigned char Vu1Prog_LitFogScrollBones[];
+extern unsigned char Vu1Prog_FadeScrollFogView[];
+extern unsigned char Vu1Prog_LitFogViewBones[];
+extern unsigned char Vu1Prog_LitFogView[];
 extern unsigned char D_001E8000[];
-extern unsigned char D_001E8BA0[];
+extern unsigned char Vu1Prog_Dir3ScrollFogBones[];
 extern unsigned char Vu1Prog_Dir3ScrollFog[];
 extern unsigned char Vu1Prog_Dir3Scroll[];
 extern unsigned char D_001F0200[];
@@ -1157,17 +1157,17 @@ unsigned int D_002122A0[6] = {
 };
 
 unsigned int gVu1ProgInfo00[12] = {
-    (unsigned int)D_001D9B00, 0x00000000U, 0x00000000U, 0x00000CC0U, (unsigned int)Vu1Pkt_FadeView,
+    (unsigned int)Vu1Prog_FadeView, 0x00000000U, 0x00000000U, 0x00000CC0U, (unsigned int)Vu1Pkt_FadeView,
     0x00000003U, 0x00000005U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo01[12] = {
-    (unsigned int)D_001DA800, 0x00000000U, 0x00000000U, 0x000005B0U, (unsigned int)Vu1Pkt_LitFog,
+    (unsigned int)Vu1Prog_LitFog, 0x00000000U, 0x00000000U, 0x000005B0U, (unsigned int)Vu1Pkt_LitFog,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo02[12] = {
-    (unsigned int)D_001DADD0, 0x00000000U, 0x00000000U, 0x00000B20U, (unsigned int)Vu1Pkt_LitFogBones,
+    (unsigned int)Vu1Prog_LitFogBones, 0x00000000U, 0x00000000U, 0x00000B20U, (unsigned int)Vu1Pkt_LitFogBones,
     0x00000000U, 0x00000008U, 0x00000000U, 0x00000C80U, 0x43000000U, (unsigned int)D_002127C0, 0x00000000U,
 };
 
@@ -1217,7 +1217,7 @@ unsigned int gVu1ProgInfo0B[12] = {
 };
 
 unsigned int gVu1ProgInfo0C[12] = {
-    (unsigned int)D_001E8BA0, 0x00000000U, 0x00000000U, 0x00000B10U,
+    (unsigned int)Vu1Prog_Dir3ScrollFogBones, 0x00000000U, 0x00000000U, 0x00000B10U,
     (unsigned int)Vu1Pkt_Dir3ScrollFogBones, 0x00000000U, 0x00000008U, 0x00000000U, 0x00000C80U,
     0x43000000U, (unsigned int)D_002129B0, 0x00000000U,
 };
@@ -1228,71 +1228,71 @@ unsigned int gVu1ProgInfo0D[12] = {
 };
 
 unsigned int gVu1ProgInfo0E[12] = {
-    (unsigned int)D_001E3DB0, 0x00000000U, 0x00000000U, 0x00000E20U, (unsigned int)Vu1Pkt_FadeScrollFogView,
+    (unsigned int)Vu1Prog_FadeScrollFogView, 0x00000000U, 0x00000000U, 0x00000E20U, (unsigned int)Vu1Pkt_FadeScrollFogView,
     0x00000003U, 0x00000005U, 0x00000000U, 0x00000B40U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo0F[12] = {
-    (unsigned int)D_001E6380, 0x00000000U, 0x00000000U, 0x00001100U, (unsigned int)Vu1Pkt_LitFogView,
+    (unsigned int)Vu1Prog_LitFogView, 0x00000000U, 0x00000000U, 0x00001100U, (unsigned int)Vu1Pkt_LitFogView,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo10[12] = {
-    (unsigned int)D_001E4C10, 0x00000000U, 0x00000000U, 0x00001728U, (unsigned int)Vu1Pkt_LitFogViewBones,
+    (unsigned int)Vu1Prog_LitFogViewBones, 0x00000000U, 0x00000000U, 0x00001728U, (unsigned int)Vu1Pkt_LitFogViewBones,
     0x00000000U, 0x00000008U, 0x00000000U, 0x00000640U, 0x43000000U, (unsigned int)D_00212A80, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo11[12] = {
-    (unsigned int)D_001E3280, 0x00000000U, 0x00000000U, 0x00000B08U, (unsigned int)Vu1Pkt_LitFogScrollBones,
+    (unsigned int)Vu1Prog_LitFogScrollBones, 0x00000000U, 0x00000000U, 0x00000B08U, (unsigned int)Vu1Pkt_LitFogScrollBones,
     0x00000000U, 0x00000008U, 0x00000000U, 0x00000C80U, 0x43000000U, (unsigned int)D_00212AC0, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo12[12] = {
-    (unsigned int)D_001DD160, 0x00000000U, 0x00000000U, 0x00000688U, (unsigned int)Vu1Pkt_LitFadeFogScroll,
+    (unsigned int)Vu1Prog_LitFadeFogScrollCull, 0x00000000U, 0x00000000U, 0x00000688U, (unsigned int)Vu1Pkt_LitFadeFogScroll,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo13[12] = {
-    (unsigned int)D_001DD800, 0x00000000U, 0x00000000U, 0x00000C58U,
+    (unsigned int)Vu1Prog_LitFadeFogScrollBonesCull, 0x00000000U, 0x00000000U, 0x00000C58U,
     (unsigned int)Vu1Pkt_LitFadeFogScrollBones, 0x00000000U, 0x00000008U, 0x00000000U, 0x00000C80U,
     0x43000000U, (unsigned int)D_00212B30, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo14[12] = {
-    (unsigned int)D_001DE480, 0x00000000U, 0x00000000U, 0x000005D0U, (unsigned int)Vu1Pkt_LitFadeFogScroll,
+    (unsigned int)Vu1Prog_LitFadeFogScroll, 0x00000000U, 0x00000000U, 0x000005D0U, (unsigned int)Vu1Pkt_LitFadeFogScroll,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo15[12] = {
-    (unsigned int)D_001DEA70, 0x00000000U, 0x00000000U, 0x00000B90U,
+    (unsigned int)Vu1Prog_LitFadeFogScrollBones, 0x00000000U, 0x00000000U, 0x00000B90U,
     (unsigned int)Vu1Pkt_LitFadeFogScrollBones, 0x00000000U, 0x00000008U, 0x00000000U, 0x00000C80U,
     0x43000000U, (unsigned int)D_00212BA0, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo16[12] = {
-    (unsigned int)D_001DF620, 0x00000000U, 0x00000000U, 0x00000550U, (unsigned int)Vu1Pkt_LitFadeFog,
+    (unsigned int)Vu1Prog_LitFadeFog, 0x00000000U, 0x00000000U, 0x00000550U, (unsigned int)Vu1Pkt_LitFadeFog,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo17[12] = {
-    (unsigned int)D_001DFB90, 0x00000000U, 0x00000000U, 0x00000B98U, (unsigned int)Vu1Pkt_LitFadeFogBones,
+    (unsigned int)Vu1Prog_LitFadeFogBones, 0x00000000U, 0x00000000U, 0x00000B98U, (unsigned int)Vu1Pkt_LitFadeFogBones,
     0x00000000U, 0x00000008U, 0x00000000U, 0x00000C80U, 0x43000000U, (unsigned int)D_00212C10, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo18[12] = {
-    (unsigned int)D_001E0750, 0x00000000U, 0x00000000U, 0x00000F30U,
+    (unsigned int)Vu1Prog_PointFadeFogScrollView, 0x00000000U, 0x00000000U, 0x00000F30U,
     (unsigned int)Vu1Pkt_PointFadeFogScrollView, 0x00000003U, 0x00000001U, 0x00000000U, 0x00000C80U,
     0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo19[12] = {
-    (unsigned int)D_001E16C0, 0x00000000U, 0x00000000U, 0x00000E20U,
+    (unsigned int)Vu1Prog_PointFadeScrollView, 0x00000000U, 0x00000000U, 0x00000E20U,
     (unsigned int)Vu1Pkt_PointFadeScrollView, 0x00000003U, 0x00000001U, 0x00000000U, 0x00000C80U,
     0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo1A[12] = {
-    (unsigned int)D_001E2520, 0x00000000U, 0x00000000U, 0x00000D20U, (unsigned int)Vu1Pkt_FadeScrollView,
+    (unsigned int)Vu1Prog_FadeScrollView, 0x00000000U, 0x00000000U, 0x00000D20U, (unsigned int)Vu1Pkt_FadeScrollView,
     0x00000003U, 0x00000005U, 0x00000000U, 0x00000B40U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 

@@ -6,6 +6,12 @@
 
 Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
+## Folders here
+
+| Folder | What it is | Functions in C |
+|---|---|---|
+| [vu1/](vu1) |  | 0 |
+
 ## Files here
 
 ### [anim.c](anim.c)

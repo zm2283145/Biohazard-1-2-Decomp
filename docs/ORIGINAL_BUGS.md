@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-160 bugs are marked so far.
+162 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -17,6 +17,8 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`engine/models_and_animation/enemyload.c:257`](../src/engine/models_and_animation/enemyload.c#L257) | `load_model_textures` | both | the texture array holds 6 entries, so a seventh id and the end mark -1 are written past its end. Both games. |
 | [`engine/models_and_animation/mesh_packets.c:1103`](../src/engine/models_and_animation/mesh_packets.c#L1103) | `flPS2SetMaterialData_sub_mult` | both | with a second texture, its mipmap addresses go to context 1's registers (0x34, 0x36) instead of context 2's (0x35, 0x37), so they replace the first texture's. Both games. |
 | [`engine/models_and_animation/motionload.c:718`](../src/engine/models_and_animation/motionload.c#L718) | `load_door_skeleton_matrices` | both | the world matrix again, not b->pose: both outputs get the same 0x40 bytes |
+| [`engine/models_and_animation/vu1/lit_fade_fog_bones.vu:10`](../src/engine/models_and_animation/vu1/lit_fade_fog_bones.vu#L10) | `Vu1Prog_LitFadeFogBones` | both | between bones, the fog value of one vertex is put in the register that already holds the address of the next vertex's fourth bone. From a batch's second such vertex on, the fourth bone's matrix is then read from the wrong place, which shows whenever its weight is not 0. |
+| [`engine/models_and_animation/vu1/lit_fog_view_bones.vu:12`](../src/engine/models_and_animation/vu1/lit_fog_view_bones.vu#L12) | `Vu1Prog_LitFogViewBones` | both | between bones, the fog value of one vertex is put in the register that already holds the address of the next vertex's fourth bone. From a batch's second such vertex on, the fourth bone's matrix is then read from the wrong place, which shows whenever its weight is not 0. |
 | [`engine/movies/movie_f2.c:234`](../src/engine/movies/movie_f2.c#L234) | `func_0034D0F0` | File 2 | the same extra copy of the unset rest[j] as in Msg_InsertTwoHeaders, and a count of 3 below that leaves the moved messages out. |
 | [`engine/not_sorted_yet/helpers_own1_f2.c:777`](../src/engine/not_sorted_yet/helpers_own1_f2.c#L777) | `get_count_percents` | File 2 | meant to find the largest share, it keeps the last one larger than its neighbour before it. |
 | [`engine/pictures_and_textures/texture.c:52`](../src/engine/pictures_and_textures/texture.c#L52) | `flCreateTextureHandle` | both | Tex_FindFree gives 257 (0x101) when all 256 records are in use, not 0, so the test below never catches it and the record at index 256, past the end of gTexRecs, is overwritten. packet_tim2.c does not test at all. Both games. / |

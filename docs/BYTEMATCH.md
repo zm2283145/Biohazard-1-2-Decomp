@@ -81,7 +81,7 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   files approximate the original compilation units. Unknown functions without a source stay in
   separate units.
 * **Data** covers initialized, file-backed data ranges in the split configurations. These include
-  some unsplit VU microcode. Each executable and overlay earns credit for live C `.rodata`,
+  the VU1 microcode. Each executable and overlay earns credit for live C `.rodata`,
   `.data` and `.sdata` sections (switch tables, lookup tables, string literals and initialized
   globals) linked into `.load0` at the retail address that survive the full file comparison. The source that owns the section gets those
   bytes. They count as fully linked data only when that source also has matched functions and all of its
@@ -95,7 +95,7 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   measure alignment yet.
 * **VU1 microprograms** (`src/engine/models_and_animation/vu1/*.vu`) earn data credit when `tools/vu1asm.py` turns
   the commented source into the original bytes. They never count as code or functions.
-  Headers, ELF tails and BSS are outside both bars.
+* Headers, ELF tails and BSS are outside both bars.
 * **Functions** counts every C function in the target outside DNAS. Handwritten assembly routines (including inline assembly functions in C
   files) and `nop` padding are excluded from both numerator and denominator, matching
   [PROGRESS.md](../PROGRESS.md).

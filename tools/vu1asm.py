@@ -12,6 +12,7 @@ VU1 runs two instructions at once, so a line holds a pair: `upper | lower`. Writ
     label:                  a branch target
     [E] / [I]               before the upper half: end of the program / the lower half is a LOI number
     .vif base 12            another VIF command of the packet: nop, stcycl CL WL, offset N, base N
+    .unpack 934 0x8000 1 2 0    one quadword (x y z w) that the packet puts at this VU1 data address
     ; ...                   a comment
 
 The packet is one DMA `ret` tag with its VIF commands. Nothing here reads the disc: tools/build.py compares the
@@ -80,6 +81,7 @@ for code, op_name, fields in [
 
 MASKED_LOWER = set("LQ SQ ILW ISW MOVE MR32 LQI SQI LQD SQD MFIR ILWR ISWR RNEXT RGET MFP ELENG ERLENG".split())
 VIF = {"nop": (0x00, 0), "stcycl": (0x01, 2), "offset": (0x02, 1), "base": (0x03, 1)}
+UNPACK_V4_32 = 0x6C << 24       # quadwords of four words; bits 16-23 hold how many
 
 
 class Source:
@@ -225,6 +227,13 @@ class Source:
                     if len(values) != count:
                         raise ValueError(f".vif {name} takes {count} numbers")
                     body.extend(struct.pack("<I", code << 24 | (values[1] << 8 | values[0] if count == 2 else sum(values))))
+                elif word == ".unpack":
+                    close()
+                    pairs = None
+                    address, *values = args[0].split()
+                    if len(values) != 4:
+                        raise ValueError(".unpack takes an address and four words")
+                    body.extend(struct.pack("<5I", UNPACK_V4_32 | 1 << 16 | self.number(address, 10), *(self.number(v, 32) for v in values)))
                 elif word.startswith("."):
                     raise ValueError(f"unknown directive {word}")
                 elif not line.endswith(":"):

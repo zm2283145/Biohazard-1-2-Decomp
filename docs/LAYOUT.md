@@ -45,8 +45,9 @@ mode and network setup helpers).
 | .bss | 0x23ba00 + 0xf8c00 | 0x24ac00 + 0xf7100 |
 | Overlay slots cleared by crt0 | up to 0x8b9180 | up to 0x86be00 |
 
-The data region still needs splitting: VU microcode (upper-NOP `0x000002FF` pairs) from ~0x1d9b00, an EE
-kernel-mode block (`mfc0`/`mtc0`, addresses 0x8007xxxx) ending at 0x1ed8a8 (F1), then .data/.rodata/.sdata.
+The data region starts with the 29 VU1 microprograms, 66,432 bytes that are the same in both games
+(`src/engine/models_and_animation/vu1/`). After them come .data, .rodata and .sdata, with an EE kernel-mode block
+(`mfc0`/`mtc0`, addresses 0x8007xxxx) ending at 0x1ed8a8 (F1).
 
 ## Toolchain and middleware
 

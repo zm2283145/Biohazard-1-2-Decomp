@@ -1,5 +1,5 @@
 {
-  "inputs": "db3febd62bbd76df358129bcb8d0561c4253f36aac68be70a4b4fd494ea4bd72",
+  "inputs": "b9db6b1d1f7193dc5301b5c684272fe095181e51554f62b483e65634874e71a0",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,10 +12,28 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "c47ea1869fd506895734d9df6d3bbf7dc1ef5437b94c60e5679a1b97c4a008c3",
+    "report": "c94e1ef7d0d1ad9e89d7fbb43377d8dd7aa353ca8fc23a9842c7b6e7a1ddc268",
     "audit": "e179253fd1daa6493bdc60730c39912fc401ccb97ec89d0782db81e2f42c9d28",
     "tables": {
       "main": [
+        {
+          "source": "src/engine/models_and_animation/vu1/fade_view.vu",
+          "section": ".data",
+          "address": 1940224,
+          "size": 3328
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog.vu",
+          "section": ".data",
+          "address": 1943552,
+          "size": 1488
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_bones.vu",
+          "section": ".data",
+          "address": 1945040,
+          "size": 2880
+        },
         {
           "source": "src/engine/models_and_animation/vu1/plain.vu",
           "section": ".data",
@@ -63,6 +81,102 @@
           "section": ".data",
           "address": 1953280,
           "size": 864
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll_cull.vu",
+          "section": ".data",
+          "address": 1954144,
+          "size": 1696
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll_bones_cull.vu",
+          "section": ".data",
+          "address": 1955840,
+          "size": 3200
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll.vu",
+          "section": ".data",
+          "address": 1959040,
+          "size": 1520
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll_bones.vu",
+          "section": ".data",
+          "address": 1960560,
+          "size": 2992
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog.vu",
+          "section": ".data",
+          "address": 1963552,
+          "size": 1392
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_bones.vu",
+          "section": ".data",
+          "address": 1964944,
+          "size": 3008
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/point_fade_fog_scroll_view.vu",
+          "section": ".data",
+          "address": 1967952,
+          "size": 3952
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/point_fade_scroll_view.vu",
+          "section": ".data",
+          "address": 1971904,
+          "size": 3680
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/fade_scroll_view.vu",
+          "section": ".data",
+          "address": 1975584,
+          "size": 3424
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_scroll_bones.vu",
+          "section": ".data",
+          "address": 1979008,
+          "size": 2864
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/fade_scroll_fog_view.vu",
+          "section": ".data",
+          "address": 1981872,
+          "size": 3680
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_view_bones.vu",
+          "section": ".data",
+          "address": 1985552,
+          "size": 6000
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_view.vu",
+          "section": ".data",
+          "address": 1991552,
+          "size": 4416
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/dir3_bones_cull.vu",
+          "section": ".data",
+          "address": 1995968,
+          "size": 3136
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/dir3_bones.vu",
+          "section": ".data",
+          "address": 1999104,
+          "size": 2720
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/dir3_scroll_fog_bones.vu",
+          "section": ".data",
+          "address": 2001824,
+          "size": 2864
         },
         {
           "source": "src/engine/models_and_animation/vu1/dir3_scroll_fog.vu",
@@ -116770,10 +116884,28 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "bd0d11703e182874e8d4f668364b072f99da77b7220b3a4ef7be1673198936a6",
+    "report": "1da1fa57ca53f0fae43482efe83b533a1d1c7190f903fe68a97828d748671f47",
     "audit": "fbc42795542323ed4a6bd6d0772a6b0984f1e5e0bbf6d657fda8726ea3f5365b",
     "tables": {
       "main": [
+        {
+          "source": "src/engine/models_and_animation/vu1/fade_view.vu",
+          "section": ".data",
+          "address": 1956736,
+          "size": 3328
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog.vu",
+          "section": ".data",
+          "address": 1960064,
+          "size": 1488
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_bones.vu",
+          "section": ".data",
+          "address": 1961552,
+          "size": 2880
+        },
         {
           "source": "src/engine/models_and_animation/vu1/plain.vu",
           "section": ".data",
@@ -116821,6 +116953,102 @@
           "section": ".data",
           "address": 1969792,
           "size": 864
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll_cull.vu",
+          "section": ".data",
+          "address": 1970656,
+          "size": 1696
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll_bones_cull.vu",
+          "section": ".data",
+          "address": 1972352,
+          "size": 3200
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll.vu",
+          "section": ".data",
+          "address": 1975552,
+          "size": 1520
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_scroll_bones.vu",
+          "section": ".data",
+          "address": 1977072,
+          "size": 2992
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog.vu",
+          "section": ".data",
+          "address": 1980064,
+          "size": 1392
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fade_fog_bones.vu",
+          "section": ".data",
+          "address": 1981456,
+          "size": 3008
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/point_fade_fog_scroll_view.vu",
+          "section": ".data",
+          "address": 1984464,
+          "size": 3952
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/point_fade_scroll_view.vu",
+          "section": ".data",
+          "address": 1988416,
+          "size": 3680
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/fade_scroll_view.vu",
+          "section": ".data",
+          "address": 1992096,
+          "size": 3424
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_scroll_bones.vu",
+          "section": ".data",
+          "address": 1995520,
+          "size": 2864
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/fade_scroll_fog_view.vu",
+          "section": ".data",
+          "address": 1998384,
+          "size": 3680
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_view_bones.vu",
+          "section": ".data",
+          "address": 2002064,
+          "size": 6000
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/lit_fog_view.vu",
+          "section": ".data",
+          "address": 2008064,
+          "size": 4416
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/dir3_bones_cull.vu",
+          "section": ".data",
+          "address": 2012480,
+          "size": 3136
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/dir3_bones.vu",
+          "section": ".data",
+          "address": 2015616,
+          "size": 2720
+        },
+        {
+          "source": "src/engine/models_and_animation/vu1/dir3_scroll_fog_bones.vu",
+          "section": ".data",
+          "address": 2018336,
+          "size": 2864
         },
         {
           "source": "src/engine/models_and_animation/vu1/dir3_scroll_fog.vu",

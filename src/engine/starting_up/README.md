@@ -142,6 +142,14 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 
 **File 2 only.**
 
+### [engine_small_tables_f1.c](engine_small_tables_f1.c)
+
+**File 1 only.**
+
+### [engine_small_tables_f2.c](engine_small_tables_f2.c)
+
+**File 2 only.**
+
 ### [engine_table_data_f1.c](engine_table_data_f1.c)
 
 **File 1 only.**

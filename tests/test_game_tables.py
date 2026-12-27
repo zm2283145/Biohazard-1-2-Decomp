@@ -121,6 +121,10 @@ D_00200010:
         packet = vu1asm.Source(head + body + "").assemble()
         self.assertEqual(packet[:16].hex(), "0200006000000000" "00000000" "0000044a")
         self.assertEqual(packet[16:48].hex(), "fd03e201bc09e201" "00000043ff020080" "fd070352ff020000" "3c030080ff020040")
+        tag = vu1asm.Source(head + "    NOP | NOP\n.unpack AT 0x8000 1 2 3\n.vif nop\n").assemble()
+        self.assertEqual(tag[24:44].hex(), "fd03016c" "00800000" "01000000" "02000000" "03000000")
+        with self.assertRaises(ValueError):
+            vu1asm.Source(head + "    NOP | NOP\n.unpack AT 1 2 3\n").assemble()
         for bad in ("NOP | LQ.xyzw n, 0(vi00)", "NOP | B nowhere", "NOP | LOI 1.0", "NOP | IADDI n, n, 16", "NOP"):
             with self.assertRaises(ValueError):
                 vu1asm.Source(head + bad + "\n").assemble()

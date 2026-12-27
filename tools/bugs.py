@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""List the original games' own bugs that the C marks, so that the PC port and players can find them in one place.
+"""List the original games' own bugs that the source marks, so that the PC port and players can find them in one place.
 
     python3 -I tools/bugs.py            # lists them
     python3 -I tools/bugs.py --write    # makes docs/ORIGINAL_BUGS.md again
     python3 -I tools/bugs.py --check    # changes nothing; fails when docs/ORIGINAL_BUGS.md is out of date
 
 A bug is marked in the C with a comment that has `@bug:` in it (`/* @bug: what goes wrong. */` or `//! @bug ...`), in the
-function or just above it. The C keeps the bug, since the build has to give the original's bytes. It needs no disc.
+function or just above it. A VU1 program (.vu) has it in the comment at its top. The source keeps the bug, since the
+build has to give the original's bytes. It needs no disc.
 """
 import argparse
 import collections
@@ -29,6 +30,8 @@ GAME = {folders.BOTH: "both", folders.ONLY["SLPM_654.28"]: "File 1", folders.ONL
 OLD_STYLE = re.compile(csource.HEAD.pattern.replace(r"\)\s*\{", r"\)(?:\s*[A-Za-z_][^;{}()]*;)+\s*\{"), re.M)
 assert OLD_STYLE.pattern != csource.HEAD.pattern
 
+PROGRAM = re.compile(r"^\.program (\w+)", re.M)
+
 Bug = collections.namedtuple("Bug", "path line function games says")
 
 
@@ -44,9 +47,26 @@ def functions_of(cfile):
     return sorted(out, key=lambda f: f.start)
 
 
-def found():
-    """[Bug] in the games' own C, in path and line order."""
+def words(bug):
+    """A marked comment's text from @bug on, on one line."""
+    return re.sub(r"\s*\n[ \t]*\*?[ \t]*", " ", bug[1]).removesuffix("*/").strip(" *")
+
+
+def in_programs():
+    """[Bug] in the VU1 programs."""
     out = []
+    for file in sorted((ROOT / "src").rglob("*.vu")):
+        path, text = file.relative_to(ROOT).as_posix(), file.read_text()
+        for m in COMMENT.finditer(text):
+            if bug := BUG.search(m[0]):
+                out.append(Bug(path, text.count("\n", 0, m.start() + bug.start()) + 1, PROGRAM.search(text)[1],
+                               GAME.get(folders.owner(path), "both"), words(bug)))
+    return out
+
+
+def found():
+    """[Bug] in the games' own source, in path and line order."""
+    out = in_programs()
     for path, text in sorted(csource.project_files().items()):
         if not path.endswith(".c") or csource.is_library(path) or "@bug" not in text:
             continue
@@ -55,13 +75,12 @@ def found():
             bug = BUG.search(m[0])
             if not bug:
                 continue
-            says = re.sub(r"\s*\n[ \t]*\*?[ \t]*", " ", bug[1]).removesuffix("*/").strip(" *")
             around = [f for f in functions if f.start <= m.start() < f.end] or \
                      [f for f in functions if f.start >= m.end()][:1]
             name = around[0].name if around else "(outside any function)"
             out.append(Bug(path, text.count("\n", 0, m.start() + bug.start()) + 1, name,
-                           GAME.get(folders.owner(path), "both"), says))
-    return out
+                           GAME.get(folders.owner(path), "both"), words(bug)))
+    return sorted(out, key=lambda b: (b.path, b.line))
 
 
 def page(bugs):

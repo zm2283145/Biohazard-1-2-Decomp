@@ -11,7 +11,7 @@ Built into the main executable, NETDNAS.BIN, the disc check installer (File 2). 
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [copy_in_insdnas/](copy_in_insdnas) | The copy of this library that is built into the disc check installer (File 2) | 1 |
-| [copy_in_netdnas/](copy_in_netdnas) | The copy of this library that is built into NETDNAS.BIN | 5 |
+| [copy_in_netdnas/](copy_in_netdnas) | The copy of this library that is built into NETDNAS.BIN | 6 |
 
 ## Files here
 
