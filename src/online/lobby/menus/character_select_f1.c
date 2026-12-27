@@ -6,6 +6,7 @@
    player pick a costume, and on confirm keeps the choice in the boot information. CharSelect_Draw draws it.
    The helpers the step calls are static: the compiler then knows which registers they leave alone, and the
    original's calls rely on that. */
+#include "netwk_ver.h"
 #include "common.h"
 #include "netwk_boot_info.h"
 #include "capcom/types_4.h"
@@ -404,7 +405,7 @@ void CharSelect_RunChoice(NetSelectWork *s) {
     s->frames++;
     s->idle++;
     if (s->idle >= 9000) {
-        s->pressed |= 0x20;
+        s->pressed |= NET_PAD_OK;
     }
     switch (s->sel) {
     case 0:
@@ -482,7 +483,7 @@ void CharSelect_RunChoice(NetSelectWork *s) {
                         request_bank_twelve_sound_by_event(2);
                     }
                 }
-                if (s->pressed & 0x10) {
+                if (s->pressed & NET_PAD_BACK) {
                     CharSelect_HideGlow(s);
                     request_bank_twelve_sound_by_event(1);
                     s->result = 1;
@@ -490,7 +491,7 @@ void CharSelect_RunChoice(NetSelectWork *s) {
                     s->timer2 = 20;
                     AreaFade_Start(7);
                     configure_stream_channel_level_ramp(0, 0, 0x1C);
-                } else if (s->pressed & 0x20) {
+                } else if (s->pressed & NET_PAD_OK) {
                     CharSelect_HideGlow(s);
                     request_bank_twelve_sound_by_event(s->cursor + 8);
                     s->sel = 3;
@@ -518,16 +519,24 @@ void CharSelect_RunChoice(NetSelectWork *s) {
                     wp = &s->order[i];
                     *wp = (*wp + 1) & 7;
                 }
+#ifdef VERSION_F1_US    /* US File 1 goes back to the first costume on every turn */
+                s->subSel = 0;
+#endif
             } else {
                 s->cursor = (s->cursor + 1) & 7;
                 for (i = 0; i < 8; i++) {
                     wp = &s->order[i];
                     *wp = (*wp - 1) & 7;
                 }
+#ifdef VERSION_F1_US
+                s->subSel = 0;
+#endif
             }
+#ifndef VERSION_F1_US
             if (s->cursor < 5 && s->subSel > 1) {
                 s->subSel = 1;
             }
+#endif
             s->sel--;
         } else {
             advance_char_carousel((NetSwingWork *)s);

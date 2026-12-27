@@ -3,6 +3,7 @@
 /* BOTH GAMES | online > lobby > accounts and records > ported_results_short.c */
 #include "common.h"
 #include "netwk_front.h"
+#include "netwk_ver.h"
 #include "netwk_widget.h"
 #include "actor_step.h"
 #include "collection_f2.h"
@@ -110,6 +111,13 @@ void RoomEntry_ReadRules(NetFrontWork *w) {
     }
 }
 
+/* The text of a listed room that this screen goes by: US File 1 reads the one after the 0x10-byte id. */
+#ifdef VERSION_F1_US
+#define SHOWN_NAME unk288
+#else
+#define SHOWN_NAME name
+#endif
+
 /* The hand-over screen's member page: builds the room's detail or the match details, shows the picked member's
    record (copied from the four members' records whenever the member shown changes), and runs the menu under it: its
    second entry goes on to the next phase, its third swaps the two views, cancel jumps to the second. The record's
@@ -141,10 +149,10 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
         D_0023C1C8 = 0;
         w->unk97E = 0;
         p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-        shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+        shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
         p += l->cur;
         memcpy(shown, p, sizeof(NetPlayerRec));
-        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 1:
@@ -158,7 +166,7 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
         w->unk962 = 1;
         if (w->step3 == 0) {
             p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
             if (shown->unk3 == 0) {
                 for (i = 0; i < 4; i++, p++) {
                     if (p->name[0] != 0 && strcmp(shown->name, p->name) == 0 && p->unk3 != 0) {
@@ -181,7 +189,7 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
                     if (D_0023C1C4 > 5) {
                         cursor_nav_short(&D_0023C1C8, (u16)(D_0023C1C4 - 5), 2);
                     }
-                    if (input_pressed(0x20) != 0) {
+                    if (input_pressed(NET_PAD_OK) != 0) {
                         switch (l->choice) {
                         case 0:
                             break;
@@ -198,31 +206,31 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
                             w->step3 ^= 1;
                             l->unk8D8 = l->choice;
 #ifdef VERSION_F2
-                            if (l->rec[l->cur].name[0] == 0) {
+                            if (l->rec[l->cur].SHOWN_NAME[0] == 0) {
                                 l->cur = 0;
                             }
                             p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
                             p += l->cur;
                             if (w->step3 == 0) {
-                                shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+                                shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
                                 memcpy(shown, p, sizeof(NetPlayerRec));
-                                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info,
-                                       0xD0);
+                                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info,
+                                       F1_US(0xD0, 0xD4));
                                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                             }
 #else
                             p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-                            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+                            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
                             p += l->cur;
                             memcpy(shown, p, sizeof(NetPlayerRec));
-                            memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                            memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
 #endif
                             request_bank12_sound_by_event(1);
                             break;
                         }
                         w->countdown = 1;
-                    } else if (input_pressed(0x10) != 0) {
+                    } else if (input_pressed(NET_PAD_BACK) != 0) {
                         if (l->choice != 1) {
                             request_bank12_sound_by_event(2);
                             l->choice = 1;
@@ -230,10 +238,10 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
                     } else if (MEMBER_VIEW_STEP(w) != 0) {
                         D_0023C1C8 = 0;
                         p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-                        shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+                        shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
                         p += l->cur;
                         memcpy(shown, p, sizeof(NetPlayerRec));
-                        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                     }
                 }
@@ -241,10 +249,10 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
         } else {
             if (MEMBER_VIEW_STEP(w) != 0) {
                 p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-                shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+                shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
                 p += l->cur;
                 memcpy(shown, p, sizeof(NetPlayerRec));
-                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
             } else if (input_pressed(0x80) != 0) {
                 (*(s8 *)&w->unk97B)++;
@@ -257,7 +265,7 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
             } else if (gMemberLineCount[0] <= 9
                        || cursor_nav_byte((s8 *)&w->unk97E, (u8)(gMemberLineCount[0] - 9), 2) == 0) {
                 cursor_nav_byte(&l->choice, 2, 3);
-                if (input_pressed(0x20) != 0) {
+                if (input_pressed(NET_PAD_OK) != 0) {
                     switch (l->choice) {
                     case 0:
                         break;
@@ -274,43 +282,43 @@ void Handoff_RunMemberScreen(NetFrontWork *w) {
                         w->step3 ^= 1;
                         l->unk8D8 = l->choice;
 #ifdef VERSION_F2
-                        if (l->rec[l->cur].name[0] == 0) {
+                        if (l->rec[l->cur].SHOWN_NAME[0] == 0) {
                             l->cur = 0;
                         }
                         p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
                         p += l->cur;
                         if (w->step3 != 0) {
-                            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+                            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
                             memcpy(shown, p, sizeof(NetPlayerRec));
-                            memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                            memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                         }
 #else
                         p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-                        shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+                        shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
                         p += l->cur;
                         memcpy(shown, p, sizeof(NetPlayerRec));
-                        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
 #endif
                         request_bank12_sound_by_event(1);
                         break;
                     }
                     w->countdown = 1;
-                } else if (input_pressed(0x10) != 0 && l->choice != 1) {
+                } else if (input_pressed(NET_PAD_BACK) != 0 && l->choice != 1) {
                     request_bank12_sound_by_event(2);
                     l->choice = 1;
                 }
             }
             PlayRecord_FillPage(w);
         }
-        if (l->picked.name[0] == 0) {
+        if (l->picked.SHOWN_NAME[0] == 0) {
             D_0023C1C8 = 0;
             p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
-            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8));
+            shown = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8));
             p += l->cur;
             memcpy(shown, p, sizeof(NetPlayerRec));
-            memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+            memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         }
         break;
