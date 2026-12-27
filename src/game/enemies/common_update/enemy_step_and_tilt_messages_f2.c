@@ -7,6 +7,13 @@
 #include "enemy_step_and_tilt_messages_f2.h"
 
 /* Applies a message with an enemy's step, both timers, its place and what it is interested in. Returns the enemy, or
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1]; u8 v[1]; } f_D_00760628;
+} D_00760627;
+#undef D_00760628
+#define D_00760628 (D_00760627.f_D_00760628.v)
    NULL when it is not there.
    Runs when Enemy_ApplyMessage calls it.
    Name: worked out from what it does.

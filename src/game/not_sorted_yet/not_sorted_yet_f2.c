@@ -67,7 +67,12 @@ void func_00548E30(Thing *t, s32 a);
 void func_00548D70(Thing *t, s32 a);
 void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-extern void (*D_0071A2E0[])(Thing *);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x20]; void (*v[1])(Thing *); } f_D_0071A2E0;
+} D_0071A2C0;
+#undef D_0071A2E0
+#define D_0071A2E0 (D_0071A2C0.f_D_0071A2E0.v)
 s32 refresh_variant_f_contact_and_priority_target_returning_boolean_candidate(Thing *t);
 f32 read_category_resource_float_at_bba_index(Thing *t);
 
@@ -79,7 +84,12 @@ void Enemy_PlaySoundAtFrame(s32 id, Thing *t, s32 a, s32 b, f32 speed);
     (o)->act[2] = 0; \
     (o)->act[3] = 0
 
-extern u8 *D_00313814[];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 *v[1]; } f_D_00313814;
+} D_003065F4;
+#undef D_00313814
+#define D_00313814 (D_003065F4.f_D_00313814.v)
 extern Obj250L *D_0024AF94;
 void func_005B1210(f32 a);
 void Job_Clear(void *j);
@@ -117,7 +127,8 @@ extern void (*D_0071A190[])(Thing *t);
 
 void Actor_QueueReaction(void *o, u8 code);
 
-extern Job D_00387890[];
+#undef D_00387890
+#define D_00387890 ((Job *)(((u8 *)gJobs) + 0x330))
 void func_005719B0(Job *j, DrawObjFull *o);
 
 /* Where the character is told to go (unkFDC) and the yaw to take there; object.h's File 2 layout has them 4 bytes too

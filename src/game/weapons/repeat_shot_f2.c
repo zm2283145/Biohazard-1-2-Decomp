@@ -8,6 +8,16 @@
 #include "repeat_shot_f2.h"
 
 /* Has the character stand again with its weapon down.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_0071E090;
+    struct { u8 _pad[0x10]; u8 v[1]; } f_D_0071E098;
+} D_0071E088;
+#undef D_0071E090
+#define D_0071E090 (D_0071E088.f_D_0071E090.v)
+#undef D_0071E098
+#define D_0071E098 (D_0071E088.f_D_0071E098.v)
    File 2 only. */
 static inline void Char_LowerWeapon(DrawObjFull *o, s16 idle, f32 blend) {
     o->motionKind = 0;

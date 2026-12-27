@@ -8,6 +8,20 @@
 #include "zone_flag_and_reaction_f2.h"
 
 /* Sets the zone's flag when a player it is for comes in, and shows its line when it has one.
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 v[1]; } f_D_00490109;
+} D_0048AEA9;
+#undef D_00490109
+#define D_00490109 (D_0048AEA9.f_D_00490109.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; u8 v[1]; } f_D_00308096;
+} D_002F88D0;
+#undef D_00308096
+#define D_00308096 (D_002F88D0.f_D_00308096.v)
    Runs as entry 3 of the table that dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate reads.
    Name: worked out from what it does.
    Games: File 2 only.

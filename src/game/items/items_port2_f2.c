@@ -27,6 +27,13 @@ extern u8 gRoomItemId[];
 
 /* Works out the damage a character's attack does to an enemy.
 
+
+extern union {
+    u8 _non_gp[16];
+    struct { s32 v[1]; } f_D_0038ADE4;
+} D_00389664;
+#undef D_0038ADE4
+#define D_0038ADE4 (D_00389664.f_D_0038ADE4.v)
    In: a, the enemy; b, the attacker; rec, the attack's record (its 20th byte, 0x13, is the weapon number); mult, a
    multiplier. Out: the damage; and, through out, how hard the enemy reacts (0 to 2).
    The damage, by weapon number:

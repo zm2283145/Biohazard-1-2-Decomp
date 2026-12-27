@@ -67,7 +67,12 @@ typedef struct SavedPose {
 extern ActorD gPlayers[];
 extern s32 D_24AFCC;
 extern u32 D_0048FFF8[];
-extern void (*D_0071C450[])(ActorD *);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x50]; void (*v[1])(ActorD *); } f_D_0071C450;
+} D_0071C400;
+#undef D_0071C450
+#define D_0071C450 (D_0071C400.f_D_0071C450.v)
 extern void (*D_249AD0[2])(ActorD *, s32);
 extern void (*D_249AD8[2])(ActorD *);
 
@@ -111,12 +116,19 @@ extern s8 D_4912C8[];
 extern u8 gWeapons[][0x44];
 extern f32 D_006E6C50[];
 extern f32 D_00728430[];
-extern u8 D_007530B1[][16];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1]; u8 v[1][16]; } f_D_007530B1;
+} D_007530B0;
+#undef D_007530B1
+#define D_007530B1 (D_007530B0.f_D_007530B1.v)
 extern s8 D_00753180[];
-extern s8 D_00753181[];
+#undef D_00753181
+#define D_00753181 ((s8 *)(((u8 *)D_00753180) + 0x1))
 extern ActorD *gNpcList;
 extern s16 D_0023BF0C;
-extern u8 D_396E1C[][0x40];
+#undef D_396E1C
+#define D_396E1C ((u8 (*)[0x40])(((u8 *)gRoomObjects) + 0xC))
 void Char_DropHeldItems(ActorD *a, s32 x);
 s32 Char_FindItemSlot(ActorD *a, u16 id);
 void Char_SaveStart(ActorD *a);
@@ -180,7 +192,12 @@ void func_00703700(Npc *n);
 void func_00703720(Npc *n);
 void func_00703730(Npc *n);
 
-extern void (*jtbl_0074FF90[])(Thing *t);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x10]; void (*v[1])(Thing *t); } f_jtbl_0074FF90;
+} D_0074FF80;
+#undef jtbl_0074FF90
+#define jtbl_0074FF90 (D_0074FF80.f_jtbl_0074FF90.v)
 extern void (*jtbl_24A410)(Thing *t);
 extern void (*jtbl_24A570)(Thing *t);
 

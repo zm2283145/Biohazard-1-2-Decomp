@@ -9,9 +9,12 @@
 #include "gamedecl.h"
 extern s8 gRoomObjectsActive;
 extern f32 gRoomGrid[];
-extern f32 D_00397218[];
-extern s16 D_0039721C[];
-extern s16 D_0039721E[];
+#undef D_00397218
+#define D_00397218 ((f32 *)(((u8 *)gRoomGrid) + 0x8))
+#undef D_0039721C
+#define D_0039721C ((s16 *)(((u8 *)gRoomGrid) + 0xC))
+#undef D_0039721E
+#define D_0039721E ((s16 *)(((u8 *)gRoomGrid) + 0xE))
 
 /* Turns a world position into a cell of the grid (50 units wide, from the origin gRoomGrid, D_00397218), stores
    the cell in out when given, and returns 1 when the cell lies inside the grid; 0 when there is no position, no grid

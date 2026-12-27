@@ -20,6 +20,20 @@
 #define ROOM_CAMERA_KINDS 12
 
 /* Puts the room at the x and z offset its current camera needs, taken from a table by the camera's kind; a camera of
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; f32 v[1]; } f_D_007177D4;
+} D_007177D0;
+#undef D_007177D4
+#define D_007177D4 (D_007177D0.f_D_007177D4.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x194]; u8 v[1]; } f_D_3B3394;
+} D_003AEF84;
+#undef D_3B3394
+#define D_3B3394 (D_003AEF84.f_D_3B3394.v)
    kind 12 or more has no entry, and the room goes back to offset 0.
    File 2 only. */
 void set_room_offset_from_camera(void) {

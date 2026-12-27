@@ -8,6 +8,13 @@
 #include "item_use_steps_f2.h"
 
 /* Uses one of the item in a character's hand and puts away what is used up. Returns what apply_owned_resource_quantity_policy did.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; s32 v[1]; } f_D_0038ADDC;
+} D_00389658;
+#undef D_0038ADDC
+#define D_0038ADDC (D_00389658.f_D_0038ADDC.v)
    Runs when update_held_item calls it.
    Name: worked out from what it does.
    Games: File 2 only.

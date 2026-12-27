@@ -7,6 +7,79 @@
 #include "play_phase_f2.h"
 
 /* Runs a frame of play: the game, or only the menus over it; goes to the status phase, or leaves play when the scenario
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x2]; s32 v[1]; } f_D_491368;
+} D_491366;
+#undef D_491368
+#define D_491368 (D_491366.f_D_491368.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1]; u8 v[1]; } f_D_491371;
+} D_00491370;
+#undef D_491371
+#define D_491371 (D_00491370.f_D_491371.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; u8 v[1]; } f_D_491364;
+} D_00491360;
+#undef D_491364
+#define D_491364 (D_00491360.f_D_491364.v)
+    u8 _non_gp[16];
+    struct { s8 v[1]; } f_D_491347;
+} D_0048C007;
+#undef D_491347
+#define D_491347 (D_0048C007.f_D_491347.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0xA]; s8 v[1]; } f_D_491346;
+} D_0048BFFC;
+#undef D_491346
+#define D_491346 (D_0048BFFC.f_D_491346.v)
+    u8 _non_gp[16];
+    struct { u8 v[1]; } f_D_4912CB;
+} D_0048BF8B;
+#undef D_4912CB
+#define D_4912CB (D_0048BF8B.f_D_4912CB.v)
+    u8 _non_gp[16];
+    struct { s8 v[1]; } f_D_4912C9;
+    struct { u8 _pad[0x1]; u8 v[1]; } f_D_4912CA;
+} D_0048BF89;
+#undef D_4912C9
+#define D_4912C9 (D_0048BF89.f_D_4912C9.v)
+#undef D_4912CA
+#define D_4912CA (D_0048BF89.f_D_4912CA.v)
+    u8 _non_gp[16];
+    struct { s32 v[1]; } f_D_4912B8;
+} D_0048BF78;
+#undef D_4912B8
+#define D_4912B8 (D_0048BF78.f_D_4912B8.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0xB]; u8 v[1]; } f_D_313867;
+} D_0030663C;
+#undef D_313867
+#define D_313867 (D_0030663C.f_D_313867.v)
+    u8 _non_gp[16];
+    struct { u8 v[1]; } f_D_3137B8;
+} D_003065A8;
+#undef D_3137B8
+#define D_3137B8 (D_003065A8.f_D_3137B8.v)
    ends, a message is up or the game is left.
    match: a goto here, as the original jumps the same way.
    Runs when GameTask_RunPhase calls it.

@@ -59,10 +59,30 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 extern DrawObjFull gPlayers[];
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 
-extern u8 D_00717958[];
-extern u8 D_00717968[];
-extern u8 D_00717998[];
-extern u8 D_007179A8[];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_00717958;
+} D_006D5950;
+#undef D_00717958
+#define D_00717958 (D_006D5950.f_D_00717958.v)
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_00717968;
+} D_006D5960;
+#undef D_00717968
+#define D_00717968 (D_006D5960.f_D_00717968.v)
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_00717998;
+} D_006D5990;
+#undef D_00717998
+#define D_00717998 (D_006D5990.f_D_00717998.v)
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_007179A8;
+} D_006D59A0;
+#undef D_007179A8
+#define D_007179A8 (D_006D59A0.f_D_007179A8.v)
 s32 Char_TakeMotionChange(DrawObjFull *o);
 void Char_StartMotion(DrawObjFull *o, s32 motion, f32 start, f32 blend);
 void Char_StartMotionRef(DrawObjFull *o, void *ref, f32 start, f32 blend);
@@ -97,7 +117,8 @@ typedef struct {
     Vec3 v;
     f32 pad;
 } Vec3Pad;
-extern Vec3Pad D_007530B4[];
+#undef D_007530B4
+#define D_007530B4 ((Vec3Pad *)((u8 *)D_007530B0 + 0x4))
 
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 void func_0065C9F0(s32 frame, void *t, s32 base, s32 count, f32 speed);

@@ -9,6 +9,20 @@
 #include "room_camera_and_door_jobs_f2.h"
 
 /* Once flag 0x04000000 is set, the job holds the camera it names, then shows its line for 110 frames. A player who is
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { DoorByte v[1]; } f_D_0047972B;
+} D_47972B;
+#undef D_0047972B
+#define D_0047972B (D_47972B.f_D_0047972B.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; RoomDoorBits v[1]; } f_D_00490218;
+} D_0048AFB4;
+#undef D_00490218
+#define D_00490218 (D_0048AFB4.f_D_00490218.v)
    out ends it, and the camera goes back to normal.
    File 2 only. */
 void Job_HoldCameraFlag26(Job *job) {

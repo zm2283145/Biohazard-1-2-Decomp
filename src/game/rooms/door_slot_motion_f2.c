@@ -17,6 +17,13 @@
 #include "door_slot_tasks.h"
 
 /* For a player (type 0), starts the task that slides door model `model` along its own z; `set` picks the curve.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0xA0]; DoorCurveKey *v[1]; } f_D_006ED8D0;
+} D_006ED840;
+#undef D_006ED8D0
+#define D_006ED8D0 (D_006ED840.f_D_006ED8D0.v)
    File 2 only. */
 void start_door_slide_along_z_task(Character *o, u8 model, u8 set) {
     DoorCurveTask *t;

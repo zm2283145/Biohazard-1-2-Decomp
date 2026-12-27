@@ -7,6 +7,36 @@
 #include "item_asking_notices_f2.h"
 
 /* Shows help line 0x13 (mode 0) or 0x16 with the character's name in it, in the middle of the screen.
+
+extern union {
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x3EA]; PlayerHalf v[1]; } f_D_47CDDA;
+    struct { u8 _pad[0x3EC]; PlayerByte v[1]; } f_D_47CDDC;
+    struct { u8 _pad[0x3F4]; PlayerHalf v[1]; } f_D_47CDE4;
+    struct { u8 _pad[0x3F6]; PlayerByte v[1]; } f_D_47CDE6;
+} D_47C9F0;
+#undef D_47CDDA
+#define D_47CDDA (D_47C9F0.f_D_47CDDA.v)
+#undef D_47CDDC
+#define D_47CDDC (D_47C9F0.f_D_47CDDC.v)
+#undef D_47CDE4
+#define D_47CDE4 (D_47C9F0.f_D_47CDE4.v)
+#undef D_47CDE6
+#define D_47CDE6 (D_47C9F0.f_D_47CDE6.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; PlayerByte v[1]; } f_D_47C8E4;
+} D_47C8E0;
+#undef D_47C8E4
+#define D_47C8E4 (D_47C8E0.f_D_47C8E4.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x100]; u8 v[1]; } f_D_00720890;
+} D_00720790;
+#undef D_00720890
+#define D_00720890 (D_00720790.f_D_00720890.v)
    File 2 only. */
 void ItemNotice_ShowCharacterLine(DrawObjFull *o, u8 mode) {
     char name[32];

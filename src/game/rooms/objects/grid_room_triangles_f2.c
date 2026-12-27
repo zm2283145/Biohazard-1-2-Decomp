@@ -7,6 +7,13 @@
 #include "grid_room_triangles_f2.h"
 
 /* Adds a triangle to the list of the room's things, its corners in the order of its normal. Returns 0 when 47 are in
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0xC0]; GridTri v[1]; } f_D_0070E750;
+} D_0070E6D0;
+#undef D_0070E750
+#define D_0070E750 (D_0070E6D0.f_D_0070E750.v)
    it.
    Runs when Grid_AddCollision calls it.
    Name: worked out from what it does.

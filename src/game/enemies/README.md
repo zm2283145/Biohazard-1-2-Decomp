@@ -527,7 +527,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `Enemy41_TiltToFloor` | Works out how its front and its rear are to lean from the floor `ahead` of it and `behind` it; `back` when it goes backwards |
+| `Enemy41_TiltToFloor` | Works out how its front and its rear are to lean from the floor `ahead` of it and `behind` it; `back` when it goes extern union { u8 _non_gp[16]; struct { u8 ... |
 
 ### [enemy_type_41_take_hit_f2.c](enemy_type_41_take_hit_f2.c)
 

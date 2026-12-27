@@ -1452,7 +1452,12 @@ extern void *D_00718700[];
 extern f32 gEnemySpeeds[][3];
 
 void func_005B0270(Thing *t);
-extern void (*jtbl_00717C48[])(Thing *t);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x10]; void (*v[1])(Thing *t); } f_jtbl_00717C48;
+} jtbl_00717C38;
+#undef jtbl_00717C48
+#define jtbl_00717C48 (jtbl_00717C38.f_jtbl_00717C48.v)
 void Enemy_ForgetTargets();
 extern f32 D_0047092C[];
 s16 S16_ClampAbs(s16 v, s16 limit);

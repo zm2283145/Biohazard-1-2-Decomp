@@ -663,7 +663,7 @@ Drafts that do not match the game yet: `setup_file_image_packet_buffers`.
 
 | Function | What it does |
 |---|---|
-| `Menu_RunPickUpQuestion` | Runs the question whether an item is taken: yes takes it into the chosen place or a free one of the bag, no leaves it |
+| `Menu_RunPickUpQuestion` | Runs the question whether an item is taken: yes takes it into the chosen place or a free one of the bag, no leaves extern union { extern union { extern union { ... |
 
 ### [message_files_f2.c](message_files_f2.c)
 
@@ -732,7 +732,7 @@ Drafts that do not match the game yet: `setup_file_image_packet_buffers`.
 
 | Function | What it does |
 |---|---|
-| `Timer_Draw` | Draws the clock of the scenario: minutes, seconds and hundredths, or a sign that fades in and out when it has stopped |
+| `Timer_Draw` | Draws the clock of the scenario: minutes, seconds and hundredths, or a sign that fades in and out when it has extern union { u8 _non_gp[16]; struct { u8 ... |
 
 ### [virus_meter.c](virus_meter.c)
 

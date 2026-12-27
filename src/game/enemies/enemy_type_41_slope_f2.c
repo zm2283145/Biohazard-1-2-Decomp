@@ -7,6 +7,22 @@
 #include "enemy_type_41_slope_f2.h"
 
 /* Works out how its front and its rear are to lean from the floor `ahead` of it and `behind` it; `back` when it goes
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x78]; Vec3 v; } f_D_0076AEB8;
+    struct { u8 _pad[0x88]; Vec3 v; } f_D_0076AEC8;
+    struct { u8 _pad[0x98]; Vec3 v; } f_D_0076AED8;
+    struct { u8 _pad[0xA8]; Vec3 v; } f_D_0076AEE8;
+} D_0076AE40;
+#undef D_0076AEB8
+#define D_0076AEB8 (D_0076AE40.f_D_0076AEB8.v)
+#undef D_0076AEC8
+#define D_0076AEC8 (D_0076AE40.f_D_0076AEC8.v)
+#undef D_0076AED8
+#define D_0076AED8 (D_0076AE40.f_D_0076AED8.v)
+#undef D_0076AEE8
+#define D_0076AEE8 (D_0076AE40.f_D_0076AEE8.v)
    backwards.
    @bug: both leans go a step towards where they are to be and are then set to it at once, so `step` changes nothing.
    Runs when Enemy41_StepDie calls it.

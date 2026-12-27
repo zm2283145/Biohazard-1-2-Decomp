@@ -8,6 +8,13 @@
 #include "enemy_shots_from_above_f2.h"
 
 /* On the machine that runs the room, picks three nav points to fire at and, one time in three, a player who is in the
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1532]; PlayerPlace v[1]; } f_D_47AC68;
+} D_00479736;
+#undef D_47AC68
+#define D_47AC68 (D_00479736.f_D_47AC68.v)
    room.
    Runs when Enemy_TakeHitAndMarkDead and Enemy_TickWaitAsRoomOwner call it.
    Name: worked out from what it does.

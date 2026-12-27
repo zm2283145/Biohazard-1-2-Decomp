@@ -8,6 +8,16 @@
 #include "timer_draw_f2.h"
 
 /* Draws the clock of the scenario: minutes, seconds and hundredths, or a sign that fades in and out when it has
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0xC]; s32 v[1]; } f_D_388DDC;
+    struct { u8 _pad[0x10]; TimerShown *v[1]; } f_D_388DE0;
+} gJobHooks;
+#undef D_388DDC
+#define D_388DDC (gJobHooks.f_D_388DDC.v)
+#undef D_388DE0
+#define D_388DE0 (gJobHooks.f_D_388DE0.v)
    stopped. In the extra scenarios also how many enemies are left.
    File 2 only. */
 void Timer_Draw(void) {

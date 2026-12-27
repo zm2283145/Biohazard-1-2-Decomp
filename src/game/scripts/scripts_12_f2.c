@@ -31,7 +31,8 @@ typedef struct {
 extern u8 D_0048AE10[];
 s32 Char_IsOutOfGame(ActorF2 *a, s32 x);
 extern u8 D_47C804[];
-extern u8 D_47C805[];
+#undef D_47C805
+#define D_47C805 ((u8 *)(((u8 *)D_47C804) + 0x1))
 extern u8 D_47C806[];
 void destroy_first_matching_inventory_content(DrawObjFull *player, u16 item);
 

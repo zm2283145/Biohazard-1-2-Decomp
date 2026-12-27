@@ -7,6 +7,27 @@
 #include "effect_spawns_by_kind_f2.h"
 
 /* Starts the effect of number n for its owner, at its place from a bone; effects 10 and 14 are left out online under
+
+extern union {
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; s8 v[1]; } f_D_3134E8;
+} D_3134E4;
+#undef D_3134E8
+#define D_3134E8 (D_3134E4.f_D_3134E8.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x18]; u8 v[1]; } f_D_00717AB8;
+} D_006D5A80;
+#undef D_00717AB8
+#define D_00717AB8 (D_006D5A80.f_D_00717AB8.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x138]; PulseLight v; } f_D_003060D8;
+} D_00305FA0;
+#undef D_003060D8
+#define D_003060D8 (D_00305FA0.f_D_003060D8.v)
    rule 1.
    Runs when MotEvent_Effect and func_00631EE0 call it.
    Name: worked out from what it does.

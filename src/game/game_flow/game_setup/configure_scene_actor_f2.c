@@ -8,6 +8,13 @@
 #include "configure_scene_actor_f2.h"
 
 /* Sets up a character of a scene: takes over the player who plays that character when there is one, and clears the
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0xB0]; u8 v[1]; } f_D_3618D0;
+} D_00360010;
+#undef D_3618D0
+#define D_3618D0 (D_00360010.f_D_3618D0.v)
    player's own model.
    File 2 only. */
 void configure_scene_actor(ScenePlayer *o, ScenePlace *slot, s8 kind) {

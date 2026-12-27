@@ -11,6 +11,20 @@
 #include "ctrl_bits.h"
 
 /* Stands the character up again: action 1, step 0, with its standing motion.
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x369]; PlayerByteWide v[1]; } f_D_47C27B;
+} D_47BF12;
+#undef D_47C27B
+#define D_47C27B (D_47BF12.f_D_47C27B.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x6]; PlayerByteWide v[1]; } f_D_47BD39;
+} D_47BD33;
+#undef D_47BD39
+#define D_47BD39 (D_47BD33.f_D_47BD39.v)
    File 2 only. */
 static inline void stand_again(DrawObjFull *o, f32 blend) {
     ActorF2 *a = (ActorF2 *)o;

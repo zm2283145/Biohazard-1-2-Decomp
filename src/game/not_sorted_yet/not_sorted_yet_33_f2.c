@@ -10,7 +10,8 @@
 #include "effect.h"
 
 extern u8 D_00717390[];
-extern u8 D_00717398[];
+#undef D_00717398
+#define D_00717398 ((u8 *)(((u8 *)D_00717390) + 0x8))
 
 void announce_own_player_left_room(s32 id);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);

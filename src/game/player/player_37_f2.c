@@ -45,7 +45,12 @@ extern SpawnPoint D_48EC70[];
 extern f32 D_00239CCC;
 extern s32 D_24AFC8;
 extern u32 D_24AFCC;
-extern void (*jtbl_0071F708[])(ActorD *a);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x38]; void (*v[1])(ActorD *a); } f_jtbl_0071F708;
+} jtbl_0071F6D0;
+#undef jtbl_0071F708
+#define jtbl_0071F708 (jtbl_0071F6D0.f_jtbl_0071F708.v)
 
 void Char_ClearStart(ActorD *a);
 RenderWork *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant,

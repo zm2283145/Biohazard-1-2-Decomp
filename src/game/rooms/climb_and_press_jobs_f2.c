@@ -8,6 +8,20 @@
 #include "climb_and_press_jobs_f2.h"
 
 /* Has the player climb at a zone that no one else has claimed: he goes to the spot, climbs, and the zone's flag is set.
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1]; u8 v[1]; } f_D_00491367;
+} D_491366;
+#undef D_00491367
+#define D_00491367 (D_491366.f_D_00491367.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; u8 v[1]; } f_D_004912DA;
+} D_004912D6;
+#undef D_004912DA
+#define D_004912DA (D_004912D6.f_D_004912DA.v)
    Runs as entry 0 of the table that Scr_TriggerRoomModelTurn, Zone_StartInteractionForCharacter and
    script_op_start_actor_callback read.
    Name: worked out from what it does.

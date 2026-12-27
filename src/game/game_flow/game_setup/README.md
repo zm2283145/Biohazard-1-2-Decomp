@@ -14,7 +14,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `configure_scene_actor` | Sets up a character of a scene: takes over the player who plays that character when there is one, and clears the player's own model |
+| `configure_scene_actor` | Sets up a character of a scene: takes over the player who plays that character when there is one, and clears the extern union { u8 _non_gp[16]; struct { u8 ... |
 
 ### [event_message_cues.c](event_message_cues.c)
 

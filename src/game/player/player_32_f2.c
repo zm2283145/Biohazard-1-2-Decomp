@@ -133,16 +133,44 @@ void func_006F4F30(Thing *t);
 void func_006F50A0(Thing *t);
 void func_006F52C0(Thing *t);
 void func_006F5390(Thing *t);
-extern void (*jtbl_0074ECB0[])(Thing *);
-extern void (*jtbl_0074FFD0[])(Thing *);
+#undef jtbl_0074ECB0
+#define jtbl_0074ECB0 ((void (**)(Thing *))(((u8 *)D_0074EC88) + 0x28))
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x30]; void (*v[1])(Thing *t); } f_jtbl_0074FFB0;
+    struct { u8 _pad[0x50]; void (*v[1])(Thing *); } f_jtbl_0074FFD0;
+} D_0074FF80;
+#undef jtbl_0074FFB0
+#define jtbl_0074FFB0 (D_0074FF80.f_jtbl_0074FFB0.v)
+#undef jtbl_0074FFD0
+#define jtbl_0074FFD0 (D_0074FF80.f_jtbl_0074FFD0.v)
 void func_005B29C0(Thing *t, s32 a);
 extern void (*jtbl_24A408[2])(Thing *t);
-extern void (*jtbl_007501B0[])(Thing *t);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x20]; void (*v[1])(Thing *t); } f_jtbl_007501B0;
+} D_00750190;
+#undef jtbl_007501B0
+#define jtbl_007501B0 (D_00750190.f_jtbl_007501B0.v)
 extern void (*jtbl_0074ECD0[])(Thing *t);
-extern void (*jtbl_0074FF60[])(Thing *t);
-extern void (*jtbl_0074FFB0[])(Thing *t);
-extern void (*jtbl_00750140[])(Thing *t);
-extern void (*jtbl_00750170[])(Thing *t);
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x30]; void (*v[1])(Thing *t); } f_jtbl_0074FF60;
+} D_0074FF30;
+#undef jtbl_0074FF60
+#define jtbl_0074FF60 (D_0074FF30.f_jtbl_0074FF60.v)
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x30]; void (*v[1])(Thing *t); } f_jtbl_00750140;
+} D_00750110;
+#undef jtbl_00750140
+#define jtbl_00750140 (D_00750110.f_jtbl_00750140.v)
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x10]; void (*v[1])(Thing *t); } f_jtbl_00750170;
+} D_00750160;
+#undef jtbl_00750170
+#define jtbl_00750170 (D_00750160.f_jtbl_00750170.v)
 
 void func_006F6CE0(Thing *t);
 void func_006F70D0(Thing *t);
@@ -154,7 +182,12 @@ typedef struct NpcCycle NpcCycle;
 void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *c);
 void Actor_QueueReaction(Thing *t, s32 code);
 
-extern u8 D_00491192[];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x2]; u8 v[1]; } f_D_00491192;
+} D_00491190;
+#undef D_00491192
+#define D_00491192 (D_00491190.f_D_00491192.v)
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void Job_Clear(Job *t);
 

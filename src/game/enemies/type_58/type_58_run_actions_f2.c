@@ -7,6 +7,16 @@
 #include "type_58_run_actions_f2.h"
 
 /* Breaks: runs the function of its variant, and cannot be hit any more.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x20]; void (*v[1])(); } f_jtbl_0073F1B0;
+    struct { u8 _pad[0x40]; void (*v[1])(); } f_jtbl_0073F1D0;
+} D_0073F190;
+#undef jtbl_0073F1B0
+#define jtbl_0073F1B0 (D_0073F190.f_jtbl_0073F1B0.v)
+#undef jtbl_0073F1D0
+#define jtbl_0073F1D0 (D_0073F190.f_jtbl_0073F1D0.v)
    Runs as entry 2 of the table that Enemy_RunActionAndRestorePos reads.
    Name: worked out from what it does.
    Games: File 2 only.

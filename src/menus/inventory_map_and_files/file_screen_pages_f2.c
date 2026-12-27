@@ -52,11 +52,27 @@ extern u8 *D_0023BFB4;
 extern u8 D_00491364[];
 extern u8 gGamePlayerNo[];
 extern u8 D_00723F95[];
-extern s32 D_00723EB4[];
-extern s32 D_00723EB8[];
-extern s32 D_00723EBC[];
-extern s32 D_00723EC0[];
-extern u8 D_00755258[];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x14]; s32 v[1]; } f_D_00723EB4;
+    struct { u8 _pad[0x18]; s32 v[1]; } f_D_00723EB8;
+    struct { u8 _pad[0x1C]; s32 v[1]; } f_D_00723EBC;
+    struct { u8 _pad[0x20]; s32 v[1]; } f_D_00723EC0;
+} D_00723EA0;
+#undef D_00723EB4
+#define D_00723EB4 (D_00723EA0.f_D_00723EB4.v)
+#undef D_00723EB8
+#define D_00723EB8 (D_00723EA0.f_D_00723EB8.v)
+#undef D_00723EBC
+#define D_00723EBC (D_00723EA0.f_D_00723EBC.v)
+#undef D_00723EC0
+#define D_00723EC0 (D_00723EA0.f_D_00723EC0.v)
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1C0]; u8 v[1]; } f_D_00755258;
+} D_00755098;
+#undef D_00755258
+#define D_00755258 (D_00755098.f_D_00755258.v)
 s32 count_sprites(UiSprite *s);
 void draw_ui_sprites(UiSprite *s, s32 n, u32 color);
 void set_font_square_size(s32 n);

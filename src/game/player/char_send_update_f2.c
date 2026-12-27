@@ -8,6 +8,13 @@
 #include "enums/actor_type.h"
 
 /* Tells the others what our character does (kind 1), what it did with items (7), or what lies on the object it stands
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x16]; GridRow40 v[1]; } f_D_396E26;
+} gRoomObjects;
+#undef D_396E26
+#define D_396E26 (gRoomObjects.f_D_396E26.v)
    on (9).
    File 2 only. */
 void Char_SendOwnUpdate(DrawObjFull *o, u8 kind) {

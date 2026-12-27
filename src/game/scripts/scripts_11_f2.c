@@ -28,8 +28,18 @@ ZoneRec *Zone_FindDoor(u8 id);
 #define VEC_D2C(a) ((f32 *)&(a)->unkD2C)
 extern u8 D_475080[];
 extern DrawObjFull gPlayers[];
-extern u8 D_47C279[][0x1100];       /* (in gPlayers) byte 0x549 of each player */
-extern u8 D_4900F0[][3];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x367]; u8 v[1][0x1100]; } f_D_47C279;
+} D_47BF12;
+#undef D_47C279
+#define D_47C279 (D_47BF12.f_D_47C279.v)       /* (in gPlayers) byte 0x549 of each player */
+extern union {
+    u8 _non_gp[16];
+    struct { u8 v[1][3]; } f_D_4900F0;
+} D_0048AE90;
+#undef D_4900F0
+#define D_4900F0 (D_0048AE90.f_D_4900F0.v)
 extern u8 D_0048AF30[];
 void configure_stream_channel_level_ramp(s32 n, s32 limit, s32 frames);
 void FlagBank_Set(u32 n);

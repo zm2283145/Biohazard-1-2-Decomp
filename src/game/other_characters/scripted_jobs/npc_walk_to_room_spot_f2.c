@@ -8,6 +8,16 @@
 #include "npc_walk_to_room_spot_f2.h"
 
 /* Walks to the spot of the room, one for room 0x41 and one for the others, for as long as a scripted action does not
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; u8 v[1]; } f_D_0074ED34;
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_0074ED38;
+} D_0074ED30;
+#undef D_0074ED34
+#define D_0074ED34 (D_0074ED30.f_D_0074ED34.v)
+#undef D_0074ED38
+#define D_0074ED38 (D_0074ED30.f_D_0074ED38.v)
    hold it.
    File 2 only. */
 void Npc_WalkToRoomSpot(ActorF2 *a) {

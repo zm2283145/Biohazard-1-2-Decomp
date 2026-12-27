@@ -52,7 +52,12 @@ typedef struct {
 
 extern EnemySet gEnemySets[];
 extern f32 gEnemySpeedsColumn1[];
-extern void *D_0071E3D0[];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; void *v[1]; } f_D_0071E3D0;
+} D_0071E3CC;
+#undef D_0071E3D0
+#define D_0071E3D0 (D_0071E3CC.f_D_0071E3D0.v)
 extern u32 D_0048FFF4[];
 
 void or_primary_animation_track_flags_82(Thing *t);

@@ -43,7 +43,8 @@ typedef struct {
     s32 unk8[0x20];
 } Unk3896D0;
 
-extern Unk3896D0 D_3896D0;
+#undef D_3896D0
+#define D_3896D0 (*(Unk3896D0 *)(((u8 *)gJobs) + 0x8E0))
 extern u8 D_0071A05A[];     /* unk2A of the enemy sets (0x60 bytes each) */
 
 /* The members of a callback task that func_00595390 fills in. */

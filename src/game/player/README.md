@@ -271,7 +271,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `Char_SendOwnUpdate` | Tells the others what our character does (kind 1), what it did with items (7), or what lies on the object it stands on (9) |
+| `Char_SendOwnUpdate` | Tells the others what our character does (kind 1), what it did with items (7), or what lies on the object it stands extern union { u8 _non_gp[16]; struct { u8 ... |
 
 ### [char_start_aim_pose_f2.c](char_start_aim_pose_f2.c)
 

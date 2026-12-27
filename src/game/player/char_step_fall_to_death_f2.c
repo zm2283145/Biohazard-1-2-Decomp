@@ -8,6 +8,13 @@
 #include "char_step_fall_to_death_f2.h"
 
 /* Moves a place by a speed.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; u8 v[1]; } f_D_007179B8;
+} D_006D59B0;
+#undef D_007179B8
+#define D_007179B8 (D_006D59B0.f_D_007179B8.v)
    match: the first number of the speed is read as a plain float.
    File 2 only. */
 static inline void add_speed(Vec3 *at, Vec3 *speed) {

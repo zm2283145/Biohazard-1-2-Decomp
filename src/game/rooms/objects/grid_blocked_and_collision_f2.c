@@ -8,6 +8,13 @@
 #include "grid_blocked_and_collision_f2.h"
 
 /* Once a frame: updates who stands on the objects when that is due, and notes which object is at each of eight cells.
+
+extern union {
+    u8 _non_gp[16];
+    struct { f32 v[1]; } f_D_397210;
+} gRoomGrid;
+#undef D_397210
+#define D_397210 (gRoomGrid.f_D_397210.v)
    Runs when Game_UpdateFrame and RoomObj_LoadGrid call it.
    Name: worked out from what it does.
    Games: File 2 only.

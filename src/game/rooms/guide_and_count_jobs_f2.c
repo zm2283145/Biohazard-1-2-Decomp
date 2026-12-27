@@ -8,6 +8,13 @@
 #include "guide_and_count_jobs_f2.h"
 
 /* Whether event flag n is set.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; PlayerCounter v[1]; } f_D_491234;
+} D_0048BF00;
+#undef D_491234
+#define D_491234 (D_0048BF00.f_D_491234.v)
    File 2 only. */
 static inline s32 EvFlag_IsSet(u32 n) {
     u32 word = gEventFlags[n >> 5];

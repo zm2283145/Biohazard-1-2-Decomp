@@ -8,6 +8,13 @@
 #include "light_set_from_keys_f2.h"
 
 /* Sets a light for this frame: between two keys its place follows a bent way, and its colours, reach and strength
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x8]; s32 v[1]; } f_D_3617E8;
+} gMsgWork;
+#undef D_3617E8
+#define D_3617E8 (gMsgWork.f_D_3617E8.v)
    change evenly.
    File 2 only. */
 void Light_SetFromKeys(s8 n) {

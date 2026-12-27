@@ -23,7 +23,8 @@ extern EnemySet gEnemySets[];
 extern u32 gEventFlags[];
 extern void (*jtbl_0071C470[])(ActorD *a);
 extern void (*jtbl_0071F6D0[])(ActorD *a);
-extern void (*jtbl_0071F6F0[])(ActorD *a);
+#undef jtbl_0071F6F0
+#define jtbl_0071F6F0 ((void (**)(ActorD *a))(((u8 *)jtbl_0071F6D0) + 0x20))
 s32 Effect_Free();
 s32 get_first_room_owner(u16 slot);
 s8 tick_actor_animation_tracks_candidate(ActorD *a, f32 speed);

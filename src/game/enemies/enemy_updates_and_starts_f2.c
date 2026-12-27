@@ -8,6 +8,13 @@
 #include "enemy_updates_and_starts_f2.h"
 
 /* Updates a crow for one frame: hits, the step of its action, movement, knockbacks and the message of the frame.
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x40]; u16 v[1][4][8]; } f_D_00737AD0;
+} D_00737A90;
+#undef D_00737AD0
+#define D_00737AD0 (D_00737A90.f_D_00737AD0.v)
    Runs as entry 5 of the table that Placement_CreateRoomEnemies reads.
    Name: worked out from what it does.
    Games: File 2 only.

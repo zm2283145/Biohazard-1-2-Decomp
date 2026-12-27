@@ -74,8 +74,11 @@ typedef struct {
 } GridObjectSlot;
 
 extern GridObjectSlot gRoomObjects[];
-extern s16 D_0039721C[];
-extern s16 D_0039721E[];
+extern u8 gRoomGrid[16];
+#undef D_0039721C
+#define D_0039721C ((s16 *)(((u8 *)&gRoomGrid) + 0xC))
+#undef D_0039721E
+#define D_0039721E ((s16 *)(((u8 *)&gRoomGrid) + 0xE))
 
 void publish_room_grid_object_center(u8 slot);
 

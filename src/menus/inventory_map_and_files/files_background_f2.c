@@ -8,6 +8,19 @@
 #include "files_background_f2.h"
 
 /* match: the small functions here are static, for then the compiler knows which registers they leave alone. */
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x12]; PlayerHold v[1]; } f_D_00477986;
+    struct { u8 _pad[0x14]; PlayerHold v[1]; } f_D_0047C8FC;
+    struct { u8 _pad[0x16]; PlayerHold v[1]; } f_D_0047C8FE;
+} D_47C8E8;
+#undef D_00477986
+#define D_00477986 (D_47C8E8.f_D_00477986.v)
+#undef D_0047C8FC
+#define D_0047C8FC (D_47C8E8.f_D_0047C8FC.v)
+#undef D_0047C8FE
+#define D_0047C8FE (D_47C8E8.f_D_0047C8FE.v)
 static void write_dma_tag(u32 *p, u32 n);
 
 /* Writes the graphics chip's see-through settings for the menu's background picture: blend (0 to 5) picks how the

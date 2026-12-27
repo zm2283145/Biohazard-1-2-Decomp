@@ -9,6 +9,13 @@
 #include "enums/act_giant_spider.h"
 
 /* Runs it for a frame: its target, a hit, its action, how it moves and changes to another surface, and what it tells
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; Row4 *v[1]; } f_D_0073E254;
+} D_0073E250;
+#undef D_0073E254
+#define D_0073E254 (D_0073E250.f_D_0073E254.v)
    the others.
    File 2 only. */
 void GiantSpider_UpdateF2(ActorF2 *o) {

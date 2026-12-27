@@ -126,7 +126,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `GiantSpider_UpdateF2` | Runs it for a frame: its target, a hit, its action, how it moves and changes to another surface, and what it tells the others |
+| `GiantSpider_UpdateF2` | Runs it for a frame: its target, a hit, its action, how it moves and changes to another surface, and what it tells extern union { u8 _non_gp[16]; struct { u8 ... |
 
 ### [giant_spider_walk_and_die_f2.c](giant_spider_walk_and_die_f2.c)
 

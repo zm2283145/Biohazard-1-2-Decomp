@@ -22,7 +22,12 @@ typedef struct {
 extern NameRange D_006FE4E0[];
 extern u8 D_006FE508[];
 extern u8 D_006FE509[];
-extern s32 D_00723EC4[];
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x24]; s32 v[1]; } f_D_00723EC4;
+} D_00723EA0;
+#undef D_00723EC4
+#define D_00723EC4 (D_00723EA0.f_D_00723EC4.v)
 extern u8 *D_24B230;
 extern u8 D_00720890[];
 extern u8 D_00720910[];

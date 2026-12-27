@@ -8,6 +8,32 @@
 #include "players_after_update_f2.h"
 
 /* After the players' update: what they hold, their zones, head look and face, and the numbers of the score of our own.
+
+extern union {
+
+extern union {
+    u8 _non_gp[16];
+    struct { u8 _pad[0x1FE0]; s32 v[1]; } f_D_0038ADD0;
+} gJobs;
+#undef D_0038ADD0
+#define D_0038ADD0 (gJobs.f_D_0038ADD0.v)
+    u8 _non_gp[16];
+    struct { u8 _pad[0x4]; s32 v[1]; } f_D_0038ADE8;
+    struct { u8 _pad[0x8]; s32 v[1]; } f_D_0038ADEC;
+    struct { u8 _pad[0xC]; s32 v[1]; } f_D_0038ADF0;
+    struct { u8 _pad[0x10]; s32 v[1]; } f_D_0038ADF4;
+    struct { u8 _pad[0x14]; s32 v[1]; } f_D_0038ADF8;
+} D_00389664;
+#undef D_0038ADE8
+#define D_0038ADE8 (D_00389664.f_D_0038ADE8.v)
+#undef D_0038ADEC
+#define D_0038ADEC (D_00389664.f_D_0038ADEC.v)
+#undef D_0038ADF0
+#define D_0038ADF0 (D_00389664.f_D_0038ADF0.v)
+#undef D_0038ADF4
+#define D_0038ADF4 (D_00389664.f_D_0038ADF4.v)
+#undef D_0038ADF8
+#define D_0038ADF8 (D_00389664.f_D_0038ADF8.v)
    Runs when Game_UpdateFrame and Room_FinishLoading call it.
    Name: worked out from what it does (first given by a fan's label list).
    Games: File 2 only.
