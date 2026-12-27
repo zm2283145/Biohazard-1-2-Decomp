@@ -812,7 +812,8 @@ void Cnet_GetAnnexPlayerCount(void *);
 
 /* Answer to a request: unless the front end is on screen 6, keeps the result on success and clears it on failure.
    Both games. */
-void AnnexCount_OnResult(CNET_RES res) {
+void AnnexCount_OnResult(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             Cnet_GetAnnexPlayerCount(gAnnexPlayerCount);
