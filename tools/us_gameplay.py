@@ -281,8 +281,11 @@ def externalize_literals(path):
     return out
 
 
+PAL_OLD_BUILD, PAL_BUILD = "mwcps2-3.0b38-030307", "mwcps2-3.0b52-030722"
+
+
 def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False, us_layout=False,
-                     file2_region=None):
+                     file2_region=None, pal_build=False):
     if pal_sources and game != "f2":
         raise ValueError("the PAL source overrides are specific to File 2")
     if pal_actors and game != "f1":
@@ -307,12 +310,19 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
     if file2_region:
         if game != "f2":
             raise ValueError("the regional File 2 layout is specific to File 2")
-        output = ROOT / "build" / file2_region.lower() / "f2_layout"
+        output = ROOT / "build" / file2_region.lower() / ("f2_layout_build" if pal_build else "f2_layout")
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
             continue
         cc, flags = build.compiler_for(ROOT / source, game)
+        if pal_build:
+            # The PAL disc of File 2 came later than the Japanese one. Where a Japanese file needs the March 2003
+            # build of the compiler, PAL code fits the July build that the rest of the game uses (the March build
+            # writes `addi` for a subtracted constant where the PAL code has `addiu`). Same options otherwise.
+            if cc != PAL_OLD_BUILD:
+                continue
+            cc = PAL_BUILD
         # The regional overlays use absolute loads for small globals that the JP
         # compiler addresses through GP, including the enemy route motion IDs.
         if "-sdatathreshold" not in flags:
@@ -1792,8 +1802,9 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
     elif us_layout:
         # The same whole-file choice for a US File 1 disc (VERSION_F1_US) and for the US and PAL discs of File 2
         # (VERSION_F2_US, VERSION_F2_PAL): a file is rebuilt with the disc's own layout only where that adds
-        # placements and moves none.
-        functions = file1_pal(functions, (), us_layout, overlay, base, size,
+        # placements and moves none. For PAL File 2, enemy_ver holds the files rebuilt with the later compiler
+        # build as well (compile_gameplay pal_build), chosen by the same rule.
+        functions = file1_pal(functions, (), us_layout, overlay, base, size, enemy_ver,
                               same_game="f2" if spec["game"] == "f2" else None)
     placements = find_placements(functions, overlay, base, size, spec["game"])
     placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
@@ -1869,7 +1880,8 @@ def main():
             verify(version, functions, inputs, compiled["f2"], actors, enemy_ver)
         elif version == "SLES_533.19":
             layout = list(compile_gameplay("f2", manifest, file2_region="PAL"))
-            verify(version, file2_pal(functions, manifest), inputs, us_layout=layout)
+            newer = list(compile_gameplay("f2", manifest, file2_region="PAL", pal_build=True))
+            verify(version, file2_pal(functions, manifest), inputs, us_layout=layout, enemy_ver=newer)
         elif VERSIONS[version]["game"] == "f1":
             if "f1_us" not in compiled:
                 compiled["f1_us"] = list(compile_gameplay("f1", manifest, us_layout=True))
