@@ -298,11 +298,16 @@ void cnLBS_Get_ServerMessage(void *);
    Both games. */
 void PlazaList_OnResult(NET_RES(res)) {
     NET_RES_TAKE(res)
+#ifdef VERSION_F1_US    /* match: US File 1 reads the second byte where it is used */
+#define PLAZA_SUB res.unk1[0]
+#else
+#define PLAZA_SUB sub
     s8 sub = res.unk1[0];
+#endif
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
         if (res.val == 2) {
-            switch ((s8)sub) {
+            switch ((s8)PLAZA_SUB) {
             case 10: {
                 s32 count;
 
