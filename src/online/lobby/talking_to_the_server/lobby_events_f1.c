@@ -2017,9 +2017,17 @@ void draw_id_and_handle_windows(LobbyLayoutWork *w) {
                 ui_draw_set_color(e[1].color);
                 ui_draw_set_size(e[1].size);
                 sprintf(buf, D_005F2A18, e[1].text, D_005FFF42);
+#ifdef VERSION_F1_US    /* half-width text */
+                x = 0x140 - (s32)strlen(buf) * 10 / 2;
+#else
                 x = 0x140 - (s32)(strlen(buf) >> 1) * 0x14 / 2;
+#endif
                 draw_lobby_text(x, 0xD3, 2, e[1].text);
+#ifdef VERSION_F1_US
+                x += e[1].size / 2 * 0xC;
+#else
                 x += e[1].size / 2 * 0xB;
+#endif
                 ui_draw_set_color(0x12);
                 draw_lobby_text(x, 0xD3, 2, D_005FFF42);
                 break;

@@ -98,8 +98,13 @@ void *memset(void *, int, u32);
 void func_0059A980(void) {
     s32 i;
 
+#ifdef VERSION_F1_US    /* US File 1 sets the two the other way round */
+    D_0023B7C0 = 1;
+    dic_fd = -1;
+#else
     dic_fd = -1;
     D_0023B7C0 = 1;
+#endif
     dic_rw = 0x8002;
     D_0023B7A0 = (s32)D_006907CE;
     (&D_0023B7A0)[1] = 1;
