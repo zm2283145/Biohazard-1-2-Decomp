@@ -2722,12 +2722,16 @@ void yn_dialog_font_setting(void) {
     config = (NetcnfData *)e->config;
     if (e->state == 1) {
         sprintf(raw, D_005FDFB0, e->name, e->vendor);
-        Yn_CopyForPrint(text, (u8 *)raw, 0x2E);
+        Yn_CopyForPrint(text, (u8 *)raw, F1_US(0x2E, 0x2C));
     } else {
+#ifndef VERSION_F1_US   /* US File 1 leaves the colour alone here */
         yn_set_pal(0x80000080);
+#endif
         strcpy(text, D_005FDFD0);
     }
+#ifndef VERSION_F1_US
     yn_set_pal(0x80808080);
+#endif
     yn_printf(0x44, y, text);
     y += 0x19;
     if (config != 0 && e->state == 1) {
@@ -2789,11 +2793,15 @@ void yn_dialog_font_setting(void) {
         sprintf(text, D_005FE0B0, raw);
         yn_printf(0x44, y, text);
         if (config->dns2Address[0] == 0) {
+#ifdef VERSION_F1_US    /* US File 1 has one text for an empty second address */
+            strcpy(raw, D_005FB9F0);
+#else
             if (config->dns1Address[0] == 0) {
                 strcpy(raw, D_005FB9F0);
             } else {
                 strcpy(raw, D_005FDDC8);
             }
+#endif
         } else {
             yn_dialog_font_ip_sub((u8 *)raw, (u8 *)config->dns2Address);
         }
