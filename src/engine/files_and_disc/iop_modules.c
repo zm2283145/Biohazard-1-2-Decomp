@@ -53,6 +53,9 @@ void set_up_hdd_driver_stack(void) {
             return;
         }
     }
+#ifdef VERSION_F2_PAL   /* no hard disk support: only the expansion bay, for the network adapter */
+    ps2HddPowerOffSet();
+#else
     if (load_and_start_iop_module(gAtadIrxPath, 0, NULL) < 0) {
         return;
     }
@@ -68,6 +71,7 @@ void set_up_hdd_driver_stack(void) {
     sceDevctl(gHddDevice, 0x4803, &D_0024ADD0, 1, NULL, 0);
 #endif
     check_game_file_sizes();
+#endif
 }
 
 /* load_and_start_iop_module: load and start second processor (IOP) module.

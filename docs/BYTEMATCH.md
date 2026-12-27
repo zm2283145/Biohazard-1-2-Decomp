@@ -266,7 +266,16 @@ A lone pointer variable, such as the one to a CRI library's version text, is con
 the same on both discs, at least 16 characters long and there only once, with one pointer to it.
 
 A function of the main executable counts as handwritten, and so stays out of the total, when its code is that of a
-routine that is handwritten on the Japanese discs (less what the linker fills in).
+routine that is handwritten on the Japanese discs (less what the linker fills in). A short routine must be the same to
+the bit, and at least 5 instructions long. Four routines per disc have no such twin in Japan and are listed by the hash
+of their code in `tools/region_functions.py` (`ASSEMBLY`), with the evidence that they were written in assembly:
+a later version of Sony's `_copyRefImage`, and three sine and cosine routines for the vector unit.
+
+A function that the skip list keeps out of the files both games share still counts when a game's own file builds it.
+DNAS is the exception: it is in no report.
+
+Two functions can hand one symbol two addresses when a version's own branch calls something else but gives the same
+instructions. The build whose references agree with the other functions is then the one that counts.
 
 The US and PAL builds of File 1 have 0x20 more bytes in each item cell of the in-game menu
 (`include/menu_ver.h`), so the menu state past its 81 cells is 0xA20 bytes further on. The

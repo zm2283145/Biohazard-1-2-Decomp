@@ -177,6 +177,11 @@ s32 validate_single_picture_tim2_header(Tim2File *tim) {
     u32 fmt;
 
     if (tim->magic[0] != 'T' || tim->magic[1] != 'I' || tim->magic[2] != 'M' || tim->magic[3] != '2') {
+#ifdef VERSION_F2_PAL
+        if (tim->magic[0] == 'C' && tim->magic[1] == 'L' && tim->magic[2] == 'T' && tim->magic[3] == '2') {
+            return 0;       /* a file with only a palette */
+        }
+#endif
         return 0;
     }
     fmt = tim->format;

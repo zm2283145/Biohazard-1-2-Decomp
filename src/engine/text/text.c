@@ -25,6 +25,10 @@ extern char *D_002180F0[90];        /* the extra characters' names */
 extern char **D_0021ECC0[];         /* per language: the extra characters' names */
 #endif
 
+#ifdef VERSION_F1_PAL
+extern char **gExtraNamesByLanguage[];  /* per language: the extra characters' names */
+#endif
+
 extern char *D_002176F0[];
 
 /* The event list's text is stored inverted: dst = each byte of src xor 0xFF, up to its end.
@@ -158,6 +162,11 @@ char *get_alternate_character_name(s32 n) {
         return NULL;
     }
     return D_0021ECC0[LANGUAGE][n];
+#elif defined(VERSION_F1_PAL)
+    if (n < 0 || n >= 90) {
+        return NULL;
+    }
+    return gExtraNamesByLanguage[gOptions.language][n];
 #else
     if (n < 0 || n >= 90) {
         return NULL;

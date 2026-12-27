@@ -393,9 +393,64 @@ void clear_all_four_room_sound_work_records(void) {
 
 /* Start a session's options from the saved ones.
    Both games. */
+#ifdef VERSION_F2_PAL   /* in the language of the setup screen, else English */
+void start_session_options(void) {
+    Options *o;
+
+    gOptions.language = gSavedOptions[9];
+    gOptions.unkF = 1;
+    gOptions.halfRate = 1;
+    gOptions.unkB5 = 1;
+    o = &gOptions;
+    if (gOptions.language == 0) {
+        o->language = 1;
+    }
+    o->unk3 = 2;
+    o->unk4 = 1;
+    o->unk7 = 0;
+    o->unk8 = 0;
+    o->unk2 = 1;
+    o->unk1 = 0;
+    o->unk6 = 1;
+    o->sound = gSavedOptions[0];
+    o->bgmVol = gSavedOptions[1];
+    o->seVol = gSavedOptions[2];
+    o->buttonType = gSavedOptions[3];
+    o->vibration = gSavedOptions[4];
+    o->adjustX = gSavedOptions[6];
+    o->adjustY = gSavedOptions[7];
+    o->brightness = gSavedOptions[5];
+    o->unkB = 1;
+    clamp_saved_options();
+    o->online = 0;
+    o->unk18 = 0;
+    o->unk19 = 0;
+    o->scenario = 0;
+    o->room = 0;
+    o->roomVariant = 0;
+    o->unk20 = 0;
+    o->nextRoom = 0;
+    o->unk24 = 0;
+    o->unk26 = 0;
+    o->unk28 = 0;
+    o->unk29 = 0;
+    o->unk2A = 0;
+    o->sessionReady = 0;
+    o->unk3B = 0;
+    o->scenario = 0xFFFF;
+    func_001B6990(0x1B);
+    func_001B6990(0x50);
+    func_001B6990(0x51);
+    func_001B6990(0x54);
+    set_screen_adjust(o->adjustX, o->adjustY);
+    apply_stereo_mono_option(gOptions.sound);
+    apply_se_volume(gOptions.seVol);
+    apply_bgm_volume(gOptions.bgmVol);
+}
+#else
 void start_session_options(void) {
     /* match: each version sets these in another order. The US and PAL games start in English. */
-#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#ifdef VERSION_F2_US
     gOptions.unkF = 1;
     gOptions.halfRate = 1;
     gOptions.unkB5 = 1;
@@ -477,6 +532,7 @@ void start_session_options(void) {
     apply_se_volume(gOptions.seVol);
     apply_bgm_volume(gOptions.bgmVol);
 }
+#endif
 
 /* Takes the saved options into the running ones and applies the screen position and volumes.
    Both games. */
@@ -1026,6 +1082,26 @@ void route_session_op_810AC0_or_812B80(void) {
         break;
     }
 }
+
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+void session_pair_op_offline(s32 a, s32 b);
+void session_pair_op_online(s32 a, s32 b);
+
+/* Hands two numbers to the overlay for the session mode; modes 2 and 3 do nothing. */
+void route_session_pair_op(s32 a, s32 b) {
+    switch (get_session_mode_byte()) {
+    case 0:
+        session_pair_op_offline(a, b);
+        break;
+    case 1:
+        session_pair_op_online(a, b);
+        break;
+    case 2:
+    case 3:
+        break;
+    }
+}
+#endif
 
 /* Unpauses the three ADXT streams that are open.
    Both games. */

@@ -1096,6 +1096,22 @@ s32 flPS2SendRenderState_ALPHA(u32 state, u32 context) {
    Both games. */
 s32 flPS2SendRenderState_FOGCOL(u32 fogcol) {
     PktQw *p;
+#ifdef VERSION_F2_PAL
+    u32 keep;
+
+    p = (PktQw *)flPS2GetSystemTmpBuff(0x30, 0x10);
+    keep = (u32)p;
+    p->ud[0] = (2 + 0x70000000) | 0x80000000;
+    p->uw[2] = 0x13000000;
+    p->uw[3] = 2 | 0x51000000;
+    p++;
+    p->ud[0] = (u64)1 | 0x8000 | ((u64)0x10000000 << 32);
+    p->ud[1] = 0xE;
+    p++;
+    p->ud[0] = (u64)((fogcol >> 16) & 0xFF) | ((u64)((fogcol >> 8) & 0xFF) << 8) | ((u64)(fogcol & 0xFF) << 16);
+    p->ud[1] = 0x3D;
+    DmaQueue_AddChain(0, keep & 0x0FFFFFFF, (u32 *)keep, &flPs2VIF1Control);
+#else
 
     p = (PktQw *)flPS2GetSystemTmpBuff(0x30, 0x10);
     p[0].ud[0] = (2 + 0x70000000) | 0x80000000;
@@ -1106,6 +1122,7 @@ s32 flPS2SendRenderState_FOGCOL(u32 fogcol) {
     p[GS_AD].ud[0] = (u64)((fogcol >> 16) & 0xFF) | ((u64)((fogcol >> 8) & 0xFF) << 8) | ((u64)(fogcol & 0xFF) << 16);
     p[GS_AD].ud[1] = 0x3D;
     DmaQueue_AddChain(0, (u32)p & 0x0FFFFFFF, (u32 *)p, &flPs2VIF1Control);
+#endif
     return 1;
 }
 

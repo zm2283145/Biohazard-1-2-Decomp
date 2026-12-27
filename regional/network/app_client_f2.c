@@ -1964,9 +1964,9 @@ int App_RequestListNames(AppClient *client) {
 }
 
 int App_OnListNames(AppClient *client) {
-    u8 count;
     u8 i;
     u8 k;
+    u8 count;
     u16 list;
     u16 old;
 
@@ -1979,9 +1979,9 @@ int App_OnListNames(AppClient *client) {
     gAppPlayers.lists = list;
     if (old > list) {
         for (; list < old; list++) {
-            for (k = 0; k < 64; k++) {
-                if (gAppKnownLists[k] == list) {
-                    gAppKnownLists[k] = NO_LIST;
+            for (i = 0; i < 64; i++) {
+                if (gAppKnownLists[i] == list) {
+                    gAppKnownLists[i] = NO_LIST;
                 }
             }
         }
@@ -2017,7 +2017,7 @@ int App_OnListNames(AppClient *client) {
         gAppPlayers.entries[gAppPlayers.list + i].version = 0;
     }
     gAppPlayers.asked += count;
-    if (gAppPlayers.lists > gAppPlayers.asked) {
+    if (gAppPlayers.asked < gAppPlayers.lists) {
         gAppPlayers.list += count;
         client->step = STEP_LIST_NAMES;
     } else {
@@ -2106,7 +2106,7 @@ int App_OnList(AppClient *client) {
         } else if (changed == 0) {
             gAppPlayers.done += gAppPlayers.entries[gAppPlayers.list].count;
             gAppPlayers.list++;
-            if (gAppPlayers.lists > gAppPlayers.list && client->mode != APP_PLAYER_LIST) {
+            if (gAppPlayers.list < gAppPlayers.lists && client->mode != APP_PLAYER_LIST) {
                 gAppPlayers.done = 0;
                 gAppPlayers.at = 0;
                 client->step = STEP_LIST;

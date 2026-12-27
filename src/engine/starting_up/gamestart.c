@@ -8,6 +8,10 @@
 
 extern char *D_00216C20[];     /* the font files in ROMDATA.AFS */
 void set_up_main_list_in_own_memory(s32 n, u8 *buf, s32 size, s32 vram);
+#ifdef VERSION_F1_US
+void release_big_font(void);
+extern s32 gBigFontMemory;
+#endif
 void begin_immediate_text_list(void);
 void set_active_font_render_flag(s32 n);
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 byNumber);
@@ -202,15 +206,33 @@ void start_boot_systems(void) {
     clear_fade_work();
 }
 
+/* match: File 1's US build keeps n's new value in one register only with opt_propagation off. */
+#pragma push
+#ifdef VERSION_F1_US
+#pragma opt_propagation off
+#endif
 /* Reads font file n (the top bit is dropped) into the work area, makes it the font and resets the text settings.
    Both games. */
 void load_font_file(u32 n) {
+#ifdef VERSION_F1_US
+    u8 *buf;
+
+    if (gBigFontMemory != 0) {
+        release_big_font();
+    }
+    buf = (u8 *)(gOptions.workMemory + 0xA0000);
+    n &= 0x7FFFFFFF;
+#else
 #ifndef VERSION_F2_PAL
     u32 id = n & 0x7FFFFFFF;
 #endif
     u8 *buf = (u8 *)(gOptions.workMemory + 0xA0000);
+#endif
 
-#ifdef VERSION_F2_PAL
+#ifdef VERSION_F1_US
+    if (gfx_decode_image_dispatch(D_00216C20[n], buf, 1, 0) > 0) {
+        set_up_main_list_in_own_memory(n, buf, 0x400, gOptions.fontTbp);
+#elif defined(VERSION_F2_PAL)
     if (gfx_decode_image_dispatch(D_00216C20[0], buf, 1, 0) > 0) {
         set_up_main_list_in_own_memory(0, buf, 0x400, gOptions.fontTbp);
 #else
@@ -221,3 +243,4 @@ void load_font_file(u32 n) {
         set_active_font_render_flag(0);
     }
 }
+#pragma pop

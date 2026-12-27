@@ -23,7 +23,7 @@ import bytematch
 import folders
 import mwo_sections
 from outbreak_regions import VERSIONS, loaded_sections
-from outbreak_report import CREDIT
+from outbreak_report import CREDIT, UNTRACKED
 
 OUT = ROOT / "build/regions"
 REGIONS = [v for v, spec in VERSIONS.items() if spec["region"] != "JP"]
@@ -40,7 +40,10 @@ def object_tools():
 
 def eligible(row):
     return (row["status"] in CREDIT and row["source"].endswith(".c")
-            and row["draft"] == "False" and row["shared_skip"] == "False" and row["size"] >= 8)
+            and row["draft"] == "False" and row["size"] >= 8
+            # The skip list leaves a function out of the files both games share. A game's own file still builds it.
+            # DNAS is in no report, so its programs keep the old rule.
+            and (row["shared_skip"] == "False" or row["status"] == "version" and row["module"] not in UNTRACKED))
 
 
 def _cross_game_donors(version, spec, inputs):
@@ -487,7 +490,49 @@ def choose_layouts(japanese, regional, base, text, data, fallback=(), cross_game
                 current = list(cur_by_name.values())
                 cur_placed = merged_placed
                 placed_names = merged_names
-    return current
+    return own_branches(current, cur_placed, (regional, *fallback), base, text)
+
+
+def own_branches(current, placed, pools, base, text):
+    """Settle symbols that two placed functions put at different addresses. A version's branch of a source can call
+    another function and still give the same instructions, so either compile fits the place. Where the one that was
+    taken names a disputed symbol at an address fewer functions agree on, take the compile whose references agree."""
+    from us_gameplay import references
+
+    users = defaultdict(lambda: defaultdict(set))
+    for _, f, refs in placed:
+        own = own_ro_syms(f)
+        for s, a in refs.items():
+            if s not in own and not s.startswith((".", "@")):
+                users[s][a].add(f.name)
+    disputed = {s for s, places in users.items() if len(places) > 1}
+    if not disputed:
+        return current
+    others = defaultdict(list)
+    for pool in pools:
+        for g in pool:
+            others[g.name].append(g)
+
+    def odd(refs, name):
+        """How many references put a symbol elsewhere than most of the other functions do."""
+        count = 0
+        for s, a in refs.items():
+            votes = {x: len(who - {name}) for x, who in users.get(s, {}).items()}
+            if votes and max(votes.values()) > votes.get(a, 0):
+                count += 1
+        return count
+
+    swapped = {}
+    for a, f, refs in placed:
+        if disputed.isdisjoint(refs):
+            continue
+        best = odd(refs, f.name)
+        for g in others[f.name]:
+            if best and len(g.code) == len(f.code) and g is not f:
+                r = references(g, text[a - base:a - base + len(g.code)])
+                if r is not None and odd(r, f.name) < best:
+                    swapped[f.name], best = g, odd(r, f.name)
+    return [swapped.get(f.name, f) for f in current]
 
 
 def entry_points(base, text):
@@ -509,6 +554,8 @@ def entry_points(base, text):
                 j += 1
             if j < len(words):
                 starts.add(base + j * 4)
+        elif w == 0x0000000c and words[i + 1:i + 3] == [0, 0]:      # the exit system call does not return
+            starts.add(base + i * 4 + 12)
     starts.update(calls)
     return starts, sorted(calls)
 
@@ -550,6 +597,12 @@ def placements(functions, base, text, data=b"", unique_out=None):
 
     names = {f.name for f, _ in candidates}
     private = {s for f in functions for s in f.local}
+    settled = {f.name: choices[0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
+    # A function that never returns (an endless loop) leaves no return in front of the next one: that one starts where
+    # a settled function ends.
+    sizes = {f.name: len(f.code) for f, _ in candidates}
+    ends = {(address + sizes[name] + 7) & ~7 for name, (address, _) in settled.items()} - starts
+    starts |= {address for address in ends if address % 4 == 0}
     settled = {f.name: choices[0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
     # Twins (same code, another callee) can fit at one address together. One that calls a settled function
     # somewhere else, or calls an address another function settled at, is not placed, so the right twin keeps

@@ -104,11 +104,12 @@ void draw_boot_notice(void) {
 
 /* Clears the setup screens' step and timers. */
 static void clear_four_option_pairs(void) {
+    Options *o = &gOptions;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        gOptions.unkD0[i] = 0;
-        (&gOptions.setupPage)[i] = 0;
+        o->unkD0[i] = 0;
+        (&o->setupPage)[i] = 0;
     }
 }
 

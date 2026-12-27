@@ -40,6 +40,7 @@ s32 main(s32 argc, char **argv) {
 #endif
     while (1) {
         run_system_frame_step();
+#ifndef VERSION_F1_PAL   /* PAL File 1 has no online game */
         if (!CpInetTcpConnected()) {
             continue;
         }
@@ -47,5 +48,6 @@ s32 main(s32 argc, char **argv) {
             continue;
         }
         CpInetInterfaceProblem(*CurDevice, MyEtherInitMode == 1);
+#endif
     }
 }

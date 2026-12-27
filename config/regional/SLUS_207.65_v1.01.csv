@@ -857,3 +857,12 @@ main,0x1B0480,update_loading_screen,regional/files_and_disc/online_loading_us.c
 main,0x2B8470,gLoadingLocked,
 main,0x2B8478,gLoadingOnline,
 main,0x2B8480,gLoadingNoPicture,
+main,0x1B4A20,release_big_font,regional/text/big_font_us_f1.c
+main,0x1B4A60,load_big_font,regional/text/big_font_us_f1.c
+main,0x1AA270,read_room_archive_file,regional/files_and_disc/overlays_f1.c
+main,0x1A9590,load_online_overlay,regional/files_and_disc/overlays_f1.c
+main,0x1B3A20,update_hellfire_room_flags,regional/text/hellfire_flags_f1.c
+main,0x2BA0B0,gBigFontMemory,
+main,0x3B50D0,gRoomStep,
+main,0x4B9BC0,D_0048ADD0,
+main,0x5705F0,PlayerFlag_Put,

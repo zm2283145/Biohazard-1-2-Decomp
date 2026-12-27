@@ -453,9 +453,17 @@ void McActInit(s32 layout) {
    Runs one step of the current memory card job.
    Both games. */
 void McActMain(void) {
+#ifdef VERSION_F2_PAL
+    ADXM_Lock();
+#else
     adxm_lock_counted();
+#endif
     mc_act_jmp[MemcardWork.job](&MemcardWork);
+#ifdef VERSION_F2_PAL
+    ADXM_Unlock();
+#else
     adxm_unlock_counted();
+#endif
 }
 
 /* McActStopSet: memory card job, stop set.

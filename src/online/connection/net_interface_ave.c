@@ -20,8 +20,8 @@ typedef struct UsNetDevice {
 } UsNetDevice;
 
 extern UsNetDevice gUsNetDevices[4];    /* US File 1: 0x343C90 */
-extern char gUsEmptyChat[];             /* US File 1: 0x236060 */
 #endif
+extern char gUsEmptyChat[];             /* the modem script of the US and PAL builds: no text */
 
 extern char PppAtScript1[256];
 
@@ -121,6 +121,10 @@ s32 CpInetInterfaceProblemEnable(s32 enable) {
     return Inet_interface_problem_disable = !enable;
 }
 
+#ifdef VERSION_F2_PAL
+#define NET_IF_ERR_NO_LINK 3    /* the network device gives no status, or says it has no link */
+#endif
+
 /*
  * CpInetInterfaceProblem: network layer, interface problem.
  * Checks the connection and returns its problem code (0 for none, else NET_IF_ERR_*). Does
@@ -139,6 +143,9 @@ s32 CpInetInterfaceProblemEnable(s32 enable) {
 s32 CpInetInterfaceProblem(s32 devType, s32 useDhcp) {
     NetConnInfo info;
     s32 change;
+#ifdef VERSION_F2_PAL
+    s32 linked;
+#endif
 
     if (Inet_interface_problem_status != 0) {
         return Inet_interface_problem_status;
@@ -155,6 +162,16 @@ s32 CpInetInterfaceProblem(s32 devType, s32 useDhcp) {
             Inet_interface_problem_status = NET_IF_ERR_QUERY;
             break;
         }
+#ifdef VERSION_F2_PAL
+        if (CpInetNdgGetStatus(&linked) < 0) {
+            Inet_interface_problem_status = NET_IF_ERR_NO_LINK;
+            break;
+        }
+        if (linked == 0) {
+            Inet_interface_problem_status = NET_IF_ERR_NO_LINK;
+            break;
+        }
+#endif
         switch (CpInetDevChanged(&change)) {
         case 0:
             break;
@@ -174,6 +191,18 @@ s32 CpInetInterfaceProblem(s32 devType, s32 useDhcp) {
     }
     return Inet_interface_problem_status;
 }
+
+#ifdef VERSION_F2_PAL
+/* Forgets the problem when it was a missing link, and returns the problem that is left. */
+s32 clear_missing_link_problem(void) {
+    switch (Inet_interface_problem_status) {
+    case NET_IF_ERR_NO_LINK:
+        Inet_interface_problem_status = 0;
+        break;
+    }
+    return Inet_interface_problem_status;
+}
+#endif
 
 /*
  * CpInetTcpTerminate: network layer, TCP terminate.
@@ -320,7 +349,7 @@ s32 CpInetPppGetDns(s32 *out) {
     return result;
 }
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
 /* CpInetPppGetATScript: network layer, dial-up connection (PPP) get at script.
    The US and PAL builds have no modem scripts: both are the same empty text. */
 s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char **chats) {

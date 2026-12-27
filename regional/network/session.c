@@ -271,6 +271,25 @@ void mcsls_app_push(u8 *data, int size) {
     mcsls_w.napp++;
 }
 
+#ifdef VERSION_F2_PAL
+/* A command's size rounded up to a multiple of 4. The other discs work it out in the loops below.
+   The pointer to a pointer and the pragma are only there to give this disc's instructions. */
+static __inline int command_length(u8 *command) {
+    u8 *size;
+    u8 **at = &size;
+    int length;
+
+    *at = command + COMMAND_SIZE;
+    length = **at;
+    if (length % 4 != 0) {
+        length += 4 - length % 4;
+    }
+    return length;
+}
+
+#pragma push
+#pragma opt_loop_invariants off
+#endif
 /* Sorts the queued commands: those that must arrive go to one send queue, the rest to the other. Each also goes to our
    own receive queue, as the other players' commands do. */
 int mcsls_app_que_send(void) {
@@ -300,11 +319,16 @@ int mcsls_app_que_send(void) {
                 return 0;
             }
             CCnNetMsg_CnRead(&from, command, COMMAND_HEAD);
+#ifdef VERSION_F2_PAL
+            left -= COMMAND_HEAD;
+            length = command_length(command);
+#else
             length = command[COMMAND_SIZE];
             left -= COMMAND_HEAD;
             if (length % 4 != 0) {
                 length += 4 - length % 4;
             }
+#endif
             if (command[COMMAND_KIND] != COMMAND_RELIABLE) {
                 plain += length;
             } else {
@@ -329,11 +353,16 @@ int mcsls_app_que_send(void) {
                 return 0;
             }
             CCnNetMsg_CnRead(&from, command, COMMAND_HEAD);
+#ifdef VERSION_F2_PAL
+            left -= COMMAND_HEAD;
+            length = command_length(command);
+#else
             length = command[COMMAND_SIZE];
             left -= COMMAND_HEAD;
             if (length % 4 != 0) {
                 length += 4 - length % 4;
             }
+#endif
             if (command[COMMAND_KIND] != COMMAND_RELIABLE) {
                 CCnNetMsg_CnWrite(&udp_send_buff, command, COMMAND_HEAD);
                 CCnNetMsg_CnWrite(&udp_send_buff, CCnNetMsg_CnGetReadTopPtr(&from), length - COMMAND_HEAD);
@@ -350,6 +379,9 @@ int mcsls_app_que_send(void) {
     }
     return 1;
 }
+#ifdef VERSION_F2_PAL
+#pragma pop
+#endif
 
 /* Takes the next tagged piece of the game's data. Returns its length, or 0 when there is none. */
 int mcsls_app_pull(u8 **data, int *tag) {
