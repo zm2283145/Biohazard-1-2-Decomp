@@ -7113,6 +7113,9 @@ void SubMenu_BuildWidgets(u8 *w);
    File 1 only. */
 void CharList_RunTask(NetFrontWork *w) {
     s32 i;
+#ifdef VERSION_F1_US
+    void func_0034AA60(void);
+#endif
 
     switch (w->step2) {
     case 0:
@@ -7184,9 +7187,13 @@ void CharList_RunTask(NetFrontWork *w) {
         break;
     case 3:
         if (--w->countdown < 0) {
+#ifndef VERSION_F1_US
             w->step2 = 5;
+#endif
             clear_overlay_callback_pool();
+#ifndef VERSION_F1_US
             Movie_EndAndLoadFont();
+#endif
             w->unkC = D_002F88B8[0] = SEL_LIST(w)[(s8)w->unk8D0[7]];
             w->unk8 = D_002F88BC[0] = read_session_selection_count(w->unkC);
             w->unk9 = 0;
@@ -7194,6 +7201,10 @@ void CharList_RunTask(NetFrontWork *w) {
             w->unk6 = D_002F88B6[0];
             D_002F88B6[0] = LobbyDialog_GetGrow();
             D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
+#ifdef VERSION_F1_US    /* US File 1 keeps the movie going and waits eight more frames in step 5 */
+            w->step2 = 5;
+            w->countdown = 8;
+#endif
         }
         break;
     case 4:
@@ -7201,13 +7212,22 @@ void CharList_RunTask(NetFrontWork *w) {
             w->step = 0;
             w->step2 = 0;
             clear_overlay_callback_pool();
+#ifdef VERSION_F1_US
+            func_0034AA60();
+#else
             Movie_PlaySmallLoop();
+#endif
         }
         break;
     case 5:
-        fade_screen_in(0, 1);
-        DemoWork_Setup(1);
-        w->step2++;
+#ifdef VERSION_F1_US
+        if (--w->countdown < 0)
+#endif
+        {
+            fade_screen_in(0, 1);
+            DemoWork_Setup(1);
+            w->step2++;
+        }
         break;
     case 6:
         if (func_005D4A70() != 0) {
@@ -9928,14 +9948,15 @@ typedef struct { u8 unk_0x0[0x430]; s8 step; s8 timer; } NetMsgBox;
 void func_00547D10(u8 *w) {
     NetMsgBox *m = (NetMsgBox *)w;
 
+    /* The two server texts are at other places in US File 1 work. */
     switch (m->step) {
     case 0:
         m->step++;
         m->timer = 0x10;
-        if ((s8)w[0xA57C] != 0) {
-            create_modal_for_tagged_text(0x14, w + 0xA57C);
-        } else if ((s8)w[0x4BF4] != 0) {
-            create_modal_for_tagged_text(0x14, w + 0x4BF4);
+        if ((s8)w[F1_US(0xA57C, 0x4F2C)] != 0) {
+            create_modal_for_tagged_text(0x14, w + F1_US(0xA57C, 0x4F2C));
+        } else if ((s8)w[F1_US(0x4BF4, 0x3E2E)] != 0) {
+            create_modal_for_tagged_text(0x14, w + F1_US(0x4BF4, 0x3E2E));
         } else {
             create_predefined_modal_text_callback(-0x70);
         }
@@ -9955,7 +9976,7 @@ void func_00547D10(u8 *w) {
         }
         ui_draw_set_size(0x14);
         ui_draw_set_color(0x15);
-        draw_lobby_text(0xDC, 0x160, 2, *D_005DE244[0]);
+        draw_lobby_text(F1_US(0xDC, 0xE1), 0x160, 2, *D_005DE244[0]);
         break;
     case 3:
         m->timer--;
