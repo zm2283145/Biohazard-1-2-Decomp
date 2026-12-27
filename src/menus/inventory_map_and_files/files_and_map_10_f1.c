@@ -64,6 +64,10 @@ void draw_menu_border(void) {
     flSetRenderState(0x6C, 1);
 }
 
+#ifdef VERSION_F1_US
+extern char gItemUseLineFormatUs[];
+#endif
+
 /* Shows the local player's character name and an inventory help text (0x13, or 0x16 when the flag is set) as a
    centred message.
    File 1 only. */
@@ -86,8 +90,9 @@ void show_item_use_message(u8 *o, u8 mode) {
     }
     if (mode == 0) {
 #ifdef VERSION_F1_US
-        /* The US text of this line starts with the words and ends with the name. */
-        sprintf(D_00720890, D_0070DC78, get_inventory_action_help_text_unchecked(0x13), name);
+        /* The US text of this line starts with the words and ends with the name and a full stop. It has a format
+           of its own, in front of the shared one. */
+        sprintf(D_00720890, gItemUseLineFormatUs, get_inventory_action_help_text_unchecked(0x13), name);
 #else
         sprintf(D_00720890, D_0070DC78, name, get_inventory_action_help_text_unchecked(0x13));
 #endif
