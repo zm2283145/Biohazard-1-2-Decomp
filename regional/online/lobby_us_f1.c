@@ -2514,6 +2514,7 @@ void UsLobby_OnPlayerLeft(int unused, s32 *who) {
     int i;
     int idx;
     int n;
+    UsCnet *m;       /* the work area moved on by i members */
 
     memset(&gUsCnet.newMember, 0, 0x114);
     code = *who;
@@ -2547,10 +2548,11 @@ void UsLobby_OnPlayerLeft(int unused, s32 *who) {
         }
     } else {
         for (i = 0; i < 4; i++) {
-            UsFront_59A7A0((int)gUsCnet.members[i].id, (s32 *)&code);
+            m = (UsCnet *)((u8 *)&gUsCnet + i * 0x118);
+            UsFront_59A7A0((int)m->members[0].id, (s32 *)&code);
             if (code == *who) {
-                strncpy(gUsCnet.newMember.id, gUsCnet.members[i].id, 0x10);
-                memset(&gUsCnet.members[i], 0, 0x118);
+                strncpy(gUsCnet.newMember.id, m->members[0].id, 0x10);
+                memset(&m->members[0], 0, 0x118);
                 CnetSys_w.rres = 0;
                 CnetSys_w.rcat = 0x10;
                 _cnet_Return_CallBack(0x25);
@@ -2601,6 +2603,156 @@ void UsLobby_OnPlayerData(int unused, s32 *news) {
             }
         }
     }
+}
+
+void Snap_SetHandler(int connection, int event, void (*handler)());    /* 0x1DA244 */
+void UsLobby_OnGameNotice();                    /* 0x583440 */
+void UsFront_599F20();
+void UsFront_59A040();
+void UsFront_59A0D0();
+
+/* Gives the library the handlers of its notices. */
+void UsLobby_SetHandlers(void) {
+    int connection = US(s32, 0x35500);
+
+    Snap_SetHandler(connection, 13, UsLobby_OnChat);
+    Snap_SetHandler(connection, 3, UsLobby_RefreshLobbyUsers);
+    Snap_SetHandler(connection, 7, UsLobby_RefreshLobbyUsers);
+    Snap_SetHandler(connection, 19, UsLobby_OnGameNotice);
+    Snap_SetHandler(connection, 21, UsLobby_Unused5839E0);
+    Snap_SetHandler(connection, 4, UsFront_599F20);
+    Snap_SetHandler(connection, 5, UsFront_59A040);
+    Snap_SetHandler(connection, 2, UsLobby_OnPlayerCame);
+    Snap_SetHandler(connection, 6, UsLobby_OnPlayerLeft);
+    Snap_SetHandler(connection, 11, UsLobby_OnChat);
+    Snap_SetHandler(connection, 8, UsFront_59A0D0);
+    Snap_SetHandler(connection, 10, UsLobby_OnPlayerData);
+}
+
+/* The console's second timer, which times the answers to pings. */
+#define T1_COUNT (*(volatile u32 *)0x10000800)
+#define T1_MODE (*(volatile u32 *)0x10000810)
+
+/* The start of the US service's part of the work area (CnetSys_w + 0x35500), which the disc's code addresses by
+   itself. */
+typedef struct UsNet {
+    s32 connection;             /* 0x00 */
+    u8 unk4[0x31];
+    u8 gameReady;               /* 0x35 */
+    u8 pinging;                 /* 0x36 a measurement of the connection is running */
+    u8 pingAnswers;             /* 0x37 */
+    u8 pingLost;                /* 0x38 */
+    u8 unk39[3];
+    s32 pingTotal;              /* 0x3C the time the answers took, in frames */
+} UsNet;
+
+extern UsNet gUsNet;                            /* 0x679310 */
+#define gUsPinging gUsNet.pinging
+#define gUsPingAnswers gUsNet.pingAnswers
+#define gUsPingLost gUsNet.pingLost
+#define gUsPingTotal gUsNet.pingTotal
+extern s32 gUsPingResultTotal;                  /* 0x8A6528 */
+extern s32 gUsPingResultAnswers;                /* 0x8A6520 */
+extern s32 gUsPingResultLost;                   /* 0x8A6518 */
+extern char gUsZeroText[];                      /* 0x621E88 "0" */
+extern char gUsServerName[];                    /* 0x8A64F0 */
+int Snap_SendPing(int connection, int unk, void *data, int size, void (*cb)());    /* 0x1E52C0 */
+void UsPing_OnAnswer(int unused, s8 *packet);
+void UsLobby_EndJob0(void);                     /* 0x584F70 */
+
+/* Starts measuring the connection: sends the first of eight pings, unless a measurement is running. */
+void UsPing_Start(void) {
+    u8 packet[0x40];
+
+    if (gUsPinging == 0) {
+        gUsPingTotal = 0;
+        gUsPinging = 1;
+        gUsPingAnswers = 0;
+        gUsPingLost = 0;
+        T1_MODE = 0x800;
+        T1_COUNT = 0;
+        T1_MODE = 0x283;
+        memset(packet, 0x55, 0x40);
+        packet[0] = gUsPingAnswers + gUsPingLost;
+        Snap_SendPing(US(s32, 0x35500), 0, packet, 0x40, UsPing_OnAnswer);
+    }
+}
+
+/* Counts a ping's answer, which took time frames, or with a negative time a lost ping. Sends the next ping, or after
+   the eighth stops the timer and keeps the results. */
+void UsPing_Count(int time) {
+    u8 packet[0x40];
+
+    if (time < 0) {
+        gUsPingLost++;
+    } else {
+        gUsPingAnswers++;
+        gUsPingTotal += time;
+    }
+    if (gUsPingAnswers + gUsPingLost < 8) {
+        T1_MODE = 0x800;
+        T1_COUNT = 0;
+        T1_MODE = 0x283;
+        memset(packet, 0x55, 0x40);
+        packet[0] = gUsPingAnswers + gUsPingLost;
+        Snap_SendPing(US(s32, 0x35500), 0, packet, 0x40, UsPing_OnAnswer);
+    } else {
+        T1_MODE = 0x800;
+        T1_COUNT = 0;
+        T1_MODE = 0x83;
+        gUsPinging = 0;
+        gUsPingResultTotal = gUsPingTotal;
+        gUsPingResultAnswers = gUsPingAnswers;
+        gUsPingResultLost = gUsPingLost;
+    }
+}
+
+/* Each frame of a measurement: a ping is lost when two seconds have gone by or the timer has run over. */
+void UsPing_Poll(void) {
+    if (T1_COUNT / 0x3840 >= 2 || (T1_MODE & 0x800)) {
+        UsPing_Count(-1);
+    }
+}
+
+/* The answer to a ping: counted, with the time it took in frames, when it is the one being waited for. */
+void UsPing_OnAnswer(int unused, s8 *packet) {
+    if (packet[0] == gUsPingAnswers + gUsPingLost) {
+        UsPing_Count(T1_COUNT * 30 / 0x3840);
+    }
+}
+
+/* The library's answer once the player is back in no world: starts measuring the connection and, whatever the
+   answer, reports the login as done to burst slot 0's callback. */
+void UsLobby_OnLoginReady(UsResult *result) {
+    CNET_RES res;
+
+    UsPing_Start();
+    if (result->status == 0) {
+        strcpy(&US(char, 0x1A4C), gUsZeroText);
+        strncpy(&US(char, 0x1A5C), gUsServerName, 0x10);
+        res.id = 2;
+        res.val = 0;
+        CnetSys_w.burst[0].cb(&res, &res);
+        UsLobby_EndJob0();
+    } else if (result->status == 0x27) {
+        strcpy(&US(char, 0x1A4C), gUsZeroText);
+        strncpy(&US(char, 0x1A5C), gUsServerName, 0x10);
+        res.id = 2;
+        res.val = 0;
+        CnetSys_w.burst[0].cb(&res, &res);
+        UsLobby_EndJob0();
+    }
+}
+
+/* Sets the handlers and makes the library's request that ends the login. */
+void UsLobby_FinishLogin(void) {
+    UsLobby_SetHandlers();
+    Snap_1E3B68(US(s32, 0x35500), 0xF7E00001, UsLobby_OnLoginReady);
+}
+
+/* Leaves the world, then finishes the login. */
+void UsLobby_LeaveWorldThenLogin(void) {
+    Snap_LeaveWorld(US(s32, 0x35500), UsLobby_FinishLogin);
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
