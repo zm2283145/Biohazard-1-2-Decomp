@@ -9,7 +9,7 @@ extern s8 D_006A72F0[0x32];
 extern u8 tmp_friend_data[];
 extern s32 gScreenWorkMem[];
 typedef struct {
-char id[8];
+char id[NET_ID_LEN];
 char handle[0x10];
 s32 state;
 u8 unk1C[0x30 - 0x1C];
