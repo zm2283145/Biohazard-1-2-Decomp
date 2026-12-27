@@ -283,7 +283,7 @@ typedef struct AveWrapBuf {
 
 /* Ave_PppStart's payload in these builds: the two flags and five texts. */
 typedef struct AveUsConfigArgs {
-    s16 unk0;
+    s16 alwaysOne;          /* the one caller passes 1; what it selects is not known */
     s16 authFlag;
     char text[5][0x100];
 } AveUsConfigArgs;
@@ -312,8 +312,8 @@ s16 Ave_RouteAdd(s32 dest, s32 gateway);
 s16 Ave_RouteDel(s32 dest, s32 gateway);
 s16 Ave_PppInit(void);
 s16 Ave_PppDisp(void);
-s16 Ave_PppStart(s16 unk0, s16 authFlag, char *confText, char *authName, char *authKey, char *authText, char *chat0,
-                 s16 isPppoe, s32 phyMode, s16 lineMode);
+s16 Ave_PppStart(s16 alwaysOne, s16 authFlag, char *confText, char *authName, char *authKey, char *authText,
+                 char *chat0, s16 isPppoe, s32 phyMode, s16 lineMode);
 s16 Ave_PppFinish(void);
 s16 Ave_PppStatus(AveInfo *out);
 s16 Ave_PppGetUsbDeviceId(s32 *out);

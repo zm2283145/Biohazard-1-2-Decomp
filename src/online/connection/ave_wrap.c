@@ -183,8 +183,8 @@ s16 Ave_PppDisp(void) {
 /* Ave_PppStart: AVE TCP network module, dial-up connection (PPP) start.
    Starts the dial-up connection. Here the caller passes each setting by itself: the two flags, the five texts
    (0x100 bytes each in what is sent) and the three argument words. */
-s16 Ave_PppStart(s16 unk0, s16 authFlag, char *confText, char *authName, char *authKey, char *authText, char *chat0,
-                 s16 isPppoe, s32 phyMode, s16 lineMode) {
+s16 Ave_PppStart(s16 alwaysOne, s16 authFlag, char *confText, char *authName, char *authKey, char *authText,
+                 char *chat0, s16 isPppoe, s32 phyMode, s16 lineMode) {
     AveUsConfigArgs *payload;
     s16 callResult;
 
@@ -193,7 +193,7 @@ s16 Ave_PppStart(s16 unk0, s16 authFlag, char *confText, char *authName, char *a
     SifRpcSend.arg[1] = phyMode;
     SifRpcSend.arg[2] = lineMode;
     payload = (AveUsConfigArgs *)&SifRpcSend.data;
-    payload->unk0 = unk0;
+    payload->alwaysOne = alwaysOne;
     payload->authFlag = authFlag;
     strcpy(payload->text[0], confText);
     strcpy(payload->text[1], authName);
