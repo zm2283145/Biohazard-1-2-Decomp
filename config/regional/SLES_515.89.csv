@@ -218,7 +218,6 @@ game,0x6F3700,gMapColors,
 game,0x70BC10,gMapScreen,
 game,0x70FC54,gMapPictureMemory,
 game,0x6B1B00,ItemNotice_ShowCharacterLine,regional/menus/item_notices_pal.c
-main,0x1AE9A0,measure_text_width,
 main,0x1B56C0,get_inventory_action_help_text_unchecked,
 main,0x1B5750,get_default_character_name_unchecked,
 main,0x1B5780,get_alternate_character_name,
