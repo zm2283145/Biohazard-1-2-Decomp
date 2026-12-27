@@ -56,7 +56,7 @@ s32 func_005B6B00(u8 *w, NetFriendMenu *m) {
     switch (m->step) {
     case 0:
         m->unkC = 0;
-        cursor_nav_byte(&m->cursor, 3, 3);
+        cursor_nav_byte(&m->cursor, F1_US(3, 2), 3);    /* US File 1 has one entry fewer */
         if (input_pressed(PAD_OK) != 0) {
             if ((m->cursor == 2 || m->cursor == 3) && UserSearch_IsIdLengthValid(w) == 0) {
                 request_bank12_sound_by_event(5);
@@ -86,6 +86,13 @@ s32 func_005B6B00(u8 *w, NetFriendMenu *m) {
                 m->step = 0;
                 m->sub = 0;
                 break;
+#ifdef VERSION_F1_US
+            case 2:
+                m->screen = 5;
+                m->step = 0;
+                m->sub = 0;
+                break;
+#else
             case 2:
                 m->screen = 4;
                 m->step = 0;
@@ -97,6 +104,7 @@ s32 func_005B6B00(u8 *w, NetFriendMenu *m) {
                 m->step = 0;
                 m->sub = 0;
                 break;
+#endif
             }
         }
         break;
@@ -168,7 +176,8 @@ void init_member_id_keyboard(u8 *w, s8 *step) {
     step[1]++;
     step[2] = 0;
     SoftKeyboard_pos_set(76.0f, 0x118);
-    SoftKeyboard_set(1, 6, 6, (char *)w + NFU(0xF0A));
+    /* US File 1 types the handle here, 15 letters of any kind */
+    SoftKeyboard_set(1, F1_US(6, 0), F1_US(6, 0xF), (char *)w + F1_US(0xF0A, 0xF6A));
 }
 
 /* Reads the ID keyboard: when the ID is confirmed it looks it up in the saved list and copies that member's comment;
