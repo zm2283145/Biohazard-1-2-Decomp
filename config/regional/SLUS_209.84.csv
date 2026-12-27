@@ -1013,3 +1013,11 @@ main,0x15C250,clear_messages_or_speech,regional/starting_up/clear_messages_us.c
 main,0x259CD8,D_00243838,
 main,0x8115F0,session_pair_op_online,
 main,0x811D40,session_pair_op_offline,
+netwk,0x60B190,ListRefresh_Tick,regional/online/lobby_front_f2.c
+netwk,0x60B1E0,ListRefresh_Start,regional/online/lobby_front_f2.c
+netwk,0x60B210,ListRefresh_Stop,regional/online/lobby_front_f2.c
+netwk,0x60B220,ListRefresh_Take,regional/online/lobby_front_f2.c
+netwk,0x5B5310,UsFront_5B5310,
+netwk,0x5B54C0,UsFront_5B54C0,
+netwk,0x5F48A0,FrontTexts_Setup,regional/online/lobby_front_f2.c
+main,0x3009B4,gScreenWorkMem,
