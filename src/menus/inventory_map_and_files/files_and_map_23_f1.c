@@ -236,7 +236,11 @@ void fill_item_cell_text(NoticeMsg *msg, NoticeInfo *out) {
             return;
         }
         strcpy(descBuf, (char *)D_0023BFC0 + (first << 6) + 0x204);
+#if INVCELL_EXTRA
         strcpy(nameBuf, (char *)D_0023BFC0 + first * (0x40 + INVCELL_EXTRA) + 0x2204);
+#else
+        strcpy(nameBuf, (char *)D_0023BFC0 + (first << 6) + 0x2204);
+#endif
         out->entry = entry;
     }
     String_CopyInverted(descBuf, out->name);

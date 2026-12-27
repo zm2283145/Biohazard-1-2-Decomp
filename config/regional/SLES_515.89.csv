@@ -262,9 +262,6 @@ game,0x6C3620,gStartRoomsByPlayer,
 main,0x1B5B60,func_1C1D40,
 main,0x1B5B80,get_button_hint_text,
 main,0x1B5BA0,get_in_game_options_text,
-main,0x1B6380,EndingSubtitles_Start,
-main,0x1B63F0,EndingSubtitles_Begin,
-main,0x1B6400,EndingSubtitles_Update,
 main,0x1AEA80,count_text_cells_by_encoding,
 main,0x1A34C0,setup_screen_ok,regional/starting_up/setup_screens_pal.c
 main,0x1A3500,setup_screen_back,regional/starting_up/setup_screens_pal.c

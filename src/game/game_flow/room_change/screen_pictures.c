@@ -277,10 +277,10 @@ void conditionally_release_stream_start_wait(s32 a);
 
 #ifdef VERSION_F1_PAL
 /* SLES_515.89's main program: the subtitles of the second ending movie. The Japanese disc has none.
-   Names: worked out from what they do. */
-void EndingSubtitles_Start(void);     /* 0x1B6380: clears the subtitle work and picks the chosen language's lines */
-void EndingSubtitles_Begin(void);     /* 0x1B63F0: called when the movie starts */
-void EndingSubtitles_Update(void);    /* 0x1B6400: once a frame while the movie runs */
+   They are written out in regional/text/captions_pal_f1.c. */
+void prepare_captions(void);   /* 0x1B6380: clears the subtitle work and picks the chosen language's lines */
+void start_captions(void);     /* 0x1B63F0: called when the movie starts */
+void run_captions(void);     /* 0x1B6400: once a frame while the movie runs */
 void draw_queued_messages(void);
 void register_unique_render_callback_up(void (*f)(void));
 void unregister_render_callback(void (*f)(void));
@@ -452,7 +452,7 @@ void GamePhase_ScenarioEnd(void) {
         if (--g->timer == 0) {
 #ifdef VERSION_F1_PAL
             /* SLES_515.89 shows the second ending movie with subtitles in the chosen language. */
-            EndingSubtitles_Start();
+            prepare_captions();
             register_unique_render_callback_up(draw_queued_messages);
 #endif
             prepare_stream_channel_afs_start(1, 0, (s32)D_0070A7F0, 0);
@@ -472,7 +472,7 @@ void GamePhase_ScenarioEnd(void) {
         g->timer--;
         if (Movie_GetState() == 2 || g->timer == 0) {
 #ifdef VERSION_F1_PAL
-            EndingSubtitles_Begin();
+            start_captions();
 #endif
             conditionally_release_stream_start_wait(1);
             g->step++;
@@ -486,7 +486,7 @@ void GamePhase_ScenarioEnd(void) {
             g->step = 9;
 #ifdef VERSION_F1_PAL
         } else {
-            EndingSubtitles_Update();
+            run_captions();
             if (gCtrl[0] & 0x8000) {
                 unregister_render_callback(draw_queued_messages);
                 clear_message_queue();
