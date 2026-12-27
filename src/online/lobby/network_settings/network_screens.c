@@ -2997,7 +2997,7 @@ void disp_spr_sub(s32 part) {
         break;
     case 0x2:
         if (use_net_picture(2) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E4BB0, D_005E3690), 2, 0);
+            Sprites_DrawShifted(D_005E4BB0, 2, 0);
         }
         break;
     case 0x4:
@@ -3012,23 +3012,23 @@ void disp_spr_sub(s32 part) {
         break;
     case 0x10:
         if (use_net_picture(2) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E4EB0, D_005E3990), 3, 0);
+            Sprites_DrawShifted(D_005E4EB0, 3, 0);
         }
         break;
     case 0x20:
         if (use_net_picture(2) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E5030, D_005E3B10), 3, 0);
+            Sprites_DrawShifted(D_005E5030, 3, 0);
         }
         break;
     case 0x40:
         if (use_net_picture(7) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E5010, D_005E3AF0), 1, 0);
+            Sprites_DrawShifted(D_005E5010, 1, 0);
         }
         break;
     case 0x80:
         if (use_net_picture(2) != 0) {
             memset(buf, 0, 0xB4);
-            memcpy(buf, BY_GAME(D_005E4C40, D_005E3720), 0x3C);
+            memcpy(buf, D_005E4C40, 0x3C);
             buf[0] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][0];
             buf[10] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][1];
             buf[12] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][3];
@@ -3507,7 +3507,7 @@ void disp_spr_sub(s32 part) {
     case 0x400:
         if (use_net_picture(3) != 0) {
             memset(buf, 0, 0xB4);
-            memcpy(buf, BY_GAME(D_005E4CC0, D_005E37A0), 0xB4);
+            memcpy(buf, D_005E4CC0, 0xB4);
             buf[1] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][0];
             buf[11] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][0];
             buf[21] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][0];
@@ -3525,12 +3525,12 @@ void disp_spr_sub(s32 part) {
         break;
     case 0x800:
         if (use_net_picture(7) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E4F10, D_005E39F0), 9, 0);
+            Sprites_DrawShifted(D_005E4F10, 9, 0);
         }
         break;
     case 0x1000:
         memset(buf, 0, 0xB4);
-        memcpy(buf, BY_GAME(D_005E4D80, D_005E3860), 0x14);
+        memcpy(buf, D_005E4D80, 0x14);
         if (use_net_picture(4) != 0) {
             if (++NET_WORK.unk38[0] > 60) {
                 NET_WORK.unk38[0] = 0;
@@ -3583,7 +3583,7 @@ void disp_spr_sub(s32 part) {
         break;
     case 0x4000:
         if (use_net_picture(6) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E4DF0, D_005E38D0), 1, 0);
+            Sprites_DrawShifted(D_005E4DF0, 1, 0);
             if (NET_WORK.unk15 == 1) {
                 if (++NET_WORK.unk38[2] >= 60) {
                     NET_WORK.unk38[2] = 0;
@@ -3690,7 +3690,7 @@ void disp_spr_sub(s32 part) {
         break;
     case 0x2000000:
         if (use_net_picture(6) != 0) {
-            Sprites_DrawShifted(BY_GAME(D_005E5070, D_005E3B50), 1, 0);
+            Sprites_DrawShifted(D_005E5070, 1, 0);
             Ncm_mssage_disp_req(0x79);
             Ncm_mssage_disp_req(0x7A);
         }
@@ -3753,7 +3753,7 @@ void disp_spr_sub(s32 part) {
     case 0x80000:
         if (use_net_picture(2) != 0) {
             memset(buf, 0, 0xB4);
-            memcpy(buf, BY_GAME(D_005E4C40, D_005E3720), 0x3C);
+            memcpy(buf, D_005E4C40, 0x3C);
             buf[0] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][0];
             buf[10] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][1];
             buf[12] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][3];

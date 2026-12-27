@@ -63,7 +63,7 @@ void f2_func_001B9240();
 #ifdef VERSION_F2
 void func_001B9520();
 
-void func_001B96E0();
+void update_following_room_sound();
 #else
 void service_room_sound_following_actor();
 
@@ -76,7 +76,7 @@ void service_room_sound_spatial();
 void (*D_0021C9A0[18])(RoomSound *s) = {
     (void (*)(RoomSound *s))f2_func_001B9240,
     (void (*)(RoomSound *s))func_001B9520,
-    (void (*)(RoomSound *s))func_001B96E0,
+    (void (*)(RoomSound *s))update_following_room_sound,
     NULL,
     NULL,
     NULL,
