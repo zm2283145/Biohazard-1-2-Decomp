@@ -79,7 +79,7 @@ void UsLobby_SetEntering(u8 level, u8 place) {
 }
 
 /* The player has left the place at one level. Leaving a room also clears the room's flags. */
-void UsLobby_ClearPlace(u8 level) {
+static void UsLobby_ClearPlace(u8 level) {
     switch (level) {
     case 0:
         US(u8, 0x3BDA) = 0;
@@ -400,6 +400,148 @@ void UsLobby_OnGameList(UsResult *result, UsPlaceList *list) {
         }
     } else if (result->status == 0x27) {
         CnetSys_w.burst[4].res = 2;
+    }
+}
+
+extern u8 gUsInGame;                            /* 0x679350 */
+void UsGame_ReadSettings(int own, int flags);   /* 0x58A600 */
+int UsGame_SettingsBusy(void);                  /* 0x58A830 */
+char *UsGame_SettingsName(void);                /* 0x58A840 */
+
+/* Burst job 5: reads a room's settings. In a game they come from the game the player is in, and the room takes that
+   game's name; otherwise from the room's own flags. Another function moves the job on to step 1 or step 16.
+   The Japanese counterpart is __cnet_bgProg_ReadRoomRule in src/online/lobby/talking_to_the_server/cnlbs.c. */
+void __cnet_bgProg_ReadRoomRule(void) {
+    CNET_BURST *b = &CnetSys_w.burst[5];
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->res = 0;
+            if (gUsInGame != 0) {
+                UsGame_ReadSettings(0, 0);
+                if (UsGame_SettingsBusy() == 0) {
+                    memcpy(CnetSys_w.room[b->x14 - 1].name, UsGame_SettingsName(), 15);
+                }
+            } else {
+                UsGame_ReadSettings(1, CnetSys_w.room[b->x14 - 1].prop);
+            }
+            break;
+        case 1:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 16:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+/* The ids of the games, by room number, which counts from 1. */
+#define US_GAME_IDS ((UsWorldId *)((u8 *)&CnetSys_w + 0x363D8))
+
+typedef struct UsCreated {
+    s32 unk0;
+    s32 id;
+} UsCreated;
+
+/* The library's answer to burst job 6, which makes a game: the room the player chose takes the new game's id and
+   the name that was asked for. */
+void UsLobby_OnGameCreated(UsResult *result, UsCreated *made) {
+    if (result->status == 0) {
+        int n = US(u8, 0x3BDC);
+
+        CnetSys_w.burst[6].res = 1;
+        gUsInGame = 1;
+        US_GAME_IDS[n].id = made->id;
+        strcpy(CnetSys_w.room[n - 1].name, &US(char, 0x1636));
+    } else if (result->status == 0x27) {
+        CnetSys_w.burst[6].res = 2;
+    }
+}
+
+extern u8 gUsPlaceFlag;                         /* 0x67B912: cleared when the player has left every place */
+int Room_RequestLeave(void (*cb)());            /* 0x587C50 */
+int UsLobby_RequestLobbyLeave(void (*cb)());    /* 0x587330 */
+
+/* The answer to either request of burst job 12. */
+void UsLobby_OnLeft(CNET_RES *answer) {
+    CNET_RES res = *answer;
+
+    if (res.val == 0) {
+        CnetSys_w.burst[12].res = 1;
+    } else {
+        CnetSys_w.burst[12].res = 2;
+    }
+}
+
+/* Burst job 12: takes the player out of the room, then out of the lobby, skipping a place the player is not in,
+   and reports the result. */
+void UsLobby_LeaveEverything(void) {
+    CNET_BURST *b = &CnetSys_w.burst[12];
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->res = 0;
+            if (US(u8, 0x3BDC) == 0) {
+                b->x21 = 2;
+            } else {
+                Room_RequestLeave(UsLobby_OnLeft);
+            }
+            break;
+        case 1:
+            if (b->res == 1) {
+                b->x21++;
+                b->res = 0;
+            } else if (b->res == 2) {
+                b->x21 = 5;
+            }
+            break;
+        case 2:
+            b->x21++;
+            b->res = 0;
+            if (US(u8, 0x3BDB) == 0 && US(u8, 0x3BDA) != 2) {
+                b->x21 = 4;
+            } else {
+                UsLobby_RequestLobbyLeave(UsLobby_OnLeft);
+            }
+            break;
+        case 3:
+            if (b->res == 1) {
+                b->x21++;
+                b->res = 0;
+            } else if (b->res == 2) {
+                b->x21 = 5;
+            }
+            break;
+        case 4:
+            UsLobby_ClearPlace(0);
+            UsLobby_ClearPlace(1);
+            UsLobby_ClearPlace(2);
+            gUsPlaceFlag = 0;
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 5:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
     }
 }
 
