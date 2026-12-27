@@ -686,7 +686,8 @@ void refresh_scripted_actor_up_alignment_and_commit_local_world_motion(Thing *t)
         t->mtx[13] = t->pos[1];
         t->mtx[14] = t->pos[2];
     }
-    build_up_alignment_quaternion_for_one_or_two_modes_candidate((u8 *)t + 0xD18, (u8 *)t + 0xD00, FIELD(t, s8, CHR(0xBA3)));
+    build_up_alignment_quaternion_for_one_or_two_modes_candidate(
+        (u8 *)t + ENM(0xD18), (u8 *)t + ENM(0xD00), FIELD(t, s8, CHR(0xBA3)));
     consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0064B0F0(t);
 }
 
@@ -798,7 +799,7 @@ void classify_command_admission(Npc *n) {
 
     if (life == 0) {
         dispatch_class64_script_phases(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {

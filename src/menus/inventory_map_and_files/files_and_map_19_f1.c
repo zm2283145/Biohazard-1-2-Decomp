@@ -3,6 +3,7 @@
    versions have another layout. */
 
 #include "common.h"
+#include "ver.h"
 #include "uiscreen.h"
 #include "options.h"
 #include "enemy.h"
@@ -57,7 +58,7 @@ typedef struct {
 /* One player's record (stride 0x10E0), seen at its flags word. */
 typedef struct {
     u32 flags;
-    u8 pad4[0x10E0 - 4];
+    u8 pad4[CHR(0x10E0) - 4];
 } FlagsView;
 
 extern UiSprite D_006FEAD0[];

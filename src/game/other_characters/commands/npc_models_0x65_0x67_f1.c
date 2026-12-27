@@ -106,7 +106,7 @@ void Npc67_Update(Npc *n) {
 void Npc67_Start(Npc *n) {
     n->state = 2;
     n->visible = 1;
-    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
 }
 
 /* State 2 of Npc67: while the NPC lives, runs its room script and its retry sequence; when it is hurt it goes to
@@ -117,7 +117,7 @@ void Npc67_UpdateNormal(Npc *n) {
 
     if (life == 0) {
         Npc67_RunRoomScript(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {
@@ -152,7 +152,7 @@ void Npc67_EndRoute(Npc *n) {
 /* State 7 of Npc67: runs the NPC's retry sequence.
    File 1 only. */
 void Npc67_RetrySequence(Npc *n) {
-    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
 }
 
 /* State 4 of Npc67: does nothing.
@@ -274,7 +274,7 @@ void Npc65_Update(Npc *n) {
 void Npc65_Start(Npc *n) {
     n->state = 2;
     n->visible = 1;
-    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
 }
 
 /* State 2 of Npc65: while the NPC lives, runs its scenario script and its retry sequence; when it is hurt it goes to
@@ -285,7 +285,7 @@ void Npc65_UpdateNormal(Npc *n) {
 
     if (life == 0) {
         Npc65_RunScenarioScript(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {
@@ -320,7 +320,7 @@ void Npc65_EndRoute(Npc *n) {
 /* State 7 of Npc65: runs the NPC's retry sequence.
    File 1 only. */
 void Npc65_RetrySequence(Npc *n) {
-    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+    tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
 }
 
 /* State 4 of Npc65: does nothing.

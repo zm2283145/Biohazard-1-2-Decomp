@@ -30,10 +30,10 @@ void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(Draw
 extern s16 D_0023A7E8;
 extern u32 gEventFlags[];
 extern EnemySet gEnemySets[];
-void tick_fade_linked_sequence(DrawObjFull *o);
+void tick_fade_linked_sequence(Enemy *o);
 void set_seven_sequence_part_visibility_bytes_from_mask_38(DrawObjFull *o);
 extern s16 D_0023A7EC;
-s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);
 
 /* Runs the actor's action from a table of five.
    File 1 only. */
@@ -78,7 +78,7 @@ void dispatch_linked_sequence_or_timed_fallback_by_secondary_byte(DrawObjFull *o
 /* Fades a linked sequence and, when its timer runs out, shows the parts a mask chooses.
    File 1 only. */
 void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(DrawObjFull *o) {
-    tick_fade_linked_sequence(o);
+    tick_fade_linked_sequence((Enemy *)o);
     if (o->act[2] == 0) {
         if (--o->timer2 < 0) {
             set_seven_sequence_part_visibility_bytes_from_mask_38(o);
@@ -90,14 +90,14 @@ void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(Draw
 /* Advances a linked sequence's animation and ends the actor's action when it finishes; after the frame threshold the
    colour fades out evenly and the actor hides once its alpha runs out.
    File 1 only. */
-void tick_fade_linked_sequence(DrawObjFull *o) {
+void tick_fade_linked_sequence(Enemy *o) {
     s32 step;
     u8 alpha;
 
     if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
         o->act[0] = 3;
     }
-    if (o->unk1E4 > (f32)o->timer1) {
+    if (o->layers[0].frame > (f32)o->timer1) {
         step = 0xFF / ((D_0023A7EC - D_0023A7E8) / 2);
         if (o->color[3] < step) {
             o->visible = 0;
@@ -113,7 +113,7 @@ void tick_fade_linked_sequence(DrawObjFull *o) {
 
 /* Lowers the object's colour by a fixed step each call and, once it is dark, hides the object and moves it on.
    File 1 only. */
-void fade_linked_sequence_rgba(DrawObjFull *o) {
+void fade_linked_sequence_rgba(Enemy *o) {
     s32 step = (D_0023A7EC - D_0023A7E8) / 2;
     s32 v = 0xFF / step;
 

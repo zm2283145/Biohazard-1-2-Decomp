@@ -3,6 +3,7 @@
    differs; the original assembly still builds. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "effect.h"
 #include "item.h"
@@ -37,9 +38,9 @@ s32 pack_actor_health_d14_and_hundred(DrawObjFull *o) {
     s32 pct;
 
     pct = 100.0f * ((f32)o->hp / (f32)o->maxHp);
-    if (FIELD(o, u16, 0xD14) < 400) {
+    if (FIELD(o, u16, CHR(0xD14)) < 400) {
         code = 0x100;
-    } else if (FIELD(o, u16, 0xD14) < 600) {
+    } else if (FIELD(o, u16, CHR(0xD14)) < 600) {
         code = 0x101;
     } else {
         code = 0x102;
@@ -60,9 +61,9 @@ s32 pack_actor_health_d14_hundred(DrawObjFull *o) {
     s32 pct;
 
     pct = 100.0f * ((f32)o->hp / (f32)o->maxHp);
-    if (FIELD(o, u16, 0xD14) < 200) {
+    if (FIELD(o, u16, CHR(0xD14)) < 200) {
         code = 0x200;
-    } else if (FIELD(o, u16, 0xD14) < 800) {
+    } else if (FIELD(o, u16, CHR(0xD14)) < 800) {
         code = 0x201;
     } else {
         code = 0x202;
@@ -83,9 +84,9 @@ s32 pack_actor_health_hundred(DrawObjFull *o) {
     s32 pct;
 
     pct = 100.0f * ((f32)o->hp / (f32)o->maxHp);
-    if (FIELD(o, u16, 0xD14) < 400) {
+    if (FIELD(o, u16, CHR(0xD14)) < 400) {
         code = 0x300;
-    } else if (FIELD(o, u16, 0xD14) < 800) {
+    } else if (FIELD(o, u16, CHR(0xD14)) < 800) {
         code = 0x301;
     } else {
         code = 0x302;

@@ -15,14 +15,14 @@
 /* Clears o's unkFD0, unkFD2 and unkFD3 and counts unk1150 up.
    Both games. */
 static void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(void *o) {
-    FIELD(o, u8, VER(0xFD0, 0xFEC)) = 0;
-    FIELD(o, s32, VER(0x1150, 0x1168))++;
-    FIELD(o, u8, VER(0xFD2, 0xFEE)) = 0;
-    FIELD(o, u8, VER(0xFD3, 0xFEF)) = 0;
+    FIELD(o, u8, CHR_VER(0xFD0, 0xFEC)) = 0;
+    FIELD(o, s32, CHR_VER(0x1150, 0x1168))++;
+    FIELD(o, u8, CHR_VER(0xFD2, 0xFEE)) = 0;
+    FIELD(o, u8, CHR_VER(0xFD3, 0xFEF)) = 0;
 }
 
 typedef struct {
-    u8 pad[VER(0xFD2, 0xFEE)];
+    u8 pad[CHR_VER(0xFD2, 0xFEE)];
     u8 phase;           /* 0 and 1 are handled here */
 } ScenView;
 
@@ -32,17 +32,17 @@ typedef struct {
    Both games. */
 void initialize_idle_and_immediately_advance_scenario29_phase_candidate(Thing *t) {
     ScenView *v = (ScenView *)t;
-    switch (FIELD(t, u8, VER(0xFD2, 0xFEE))) {
+    switch (FIELD(t, u8, CHR_VER(0xFD2, 0xFEE))) {
     case 0:
-        if (!(FIELD(t, u32, VER(0xBA0, 0xBB8)) & VER(0x80000, 0x8000000))) {
-            if (FIELD(t, u8, VER(0xFB7, 0xFD3)) != 0) {
+        if (!(FIELD(t, u32, CHR_VER(0xBA0, 0xBB8)) & VER(0x80000, 0x8000000))) {
+            if (FIELD(t, u8, CHR_VER(0xFB7, 0xFD3)) != 0) {
                 t->act[0] = 0;
                 t->act[1] = 0;
                 t->act[2] = 0;
                 t->act[3] = 0;
-                FIELD(t, u8, VER(0xFB8, 0xFD4)) = 0;
+                FIELD(t, u8, CHR_VER(0xFB8, 0xFD4)) = 0;
             }
-            *(u8 *)((s32)t + VER(0xFB7, 0xFD3)) = 0;
+            *(u8 *)((s32)t + CHR_VER(0xFB7, 0xFD3)) = 0;
             t->visible = 1;
         }
         v->phase++;

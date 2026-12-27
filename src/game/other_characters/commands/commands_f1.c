@@ -138,7 +138,7 @@ void initialize_room_route_command_state_one(Npc *n) {
 void enter_room_route_command_two_enable(Npc *n) {
     n->state = 2;
     n->visible = 1;
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments.
@@ -162,7 +162,7 @@ void func_0068FD20(Npc *n) {
 /* Runs the NPC's related record retry sequence.
    File 1 only. */
 void func_0068FD30(Npc *n) {
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* (empty)
@@ -300,7 +300,7 @@ void initialize_room_route_command_reset(Npc *n) {
 void enter_scenario29_command_two_enable(Npc *n) {
     n->state = 2;
     n->visible = 1;
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments.
@@ -324,7 +324,7 @@ void func_00690820(Npc *n) {
 /* Runs the NPC's related record retry sequence.
    File 1 only. */
 void func_00690830(Npc *n) {
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* (empty)

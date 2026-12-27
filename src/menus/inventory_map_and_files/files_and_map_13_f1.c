@@ -383,7 +383,7 @@ typedef struct {
     u8 page[4];
     u8 mode;                /* 0x4: 0 closed, 1 the items, 2 the map, 3 the files list, 4 and 5 the files */
     u8 pad5[0x10 - 5];
-    u8 screen[0x32BC - 0x10]; /* 0x10: the UiScreen */
+    u8 screen[MENU_AT(0x32BC) - 0x10]; /* 0x10: the UiScreen */
     f32 scale;              /* 0x32BC */
 } StatusMenuView;
 
@@ -518,9 +518,9 @@ void func_006AE420(s32 a, u8 player) {
         D_0023BFBC->unk3074[0] = 0;
         D_0023BFBC->unk3074[1] = 0;
         D_0023BFBC->unk3074[2] = 0;
-        FIELD(D_0023BFBC, s16, 0x307A) = count_found_files();
-        FIELD(D_0023BFBC, s16, 0x307C) = 0;
-        FIELD(D_0023BFBC, u8, 0x307F) = 0;
+        FIELD(D_0023BFBC, s16, MENU_AT(0x307A)) = count_found_files();
+        FIELD(D_0023BFBC, s16, MENU_AT(0x307C)) = 0;
+        FIELD(D_0023BFBC, u8, MENU_AT(0x307F)) = 0;
         if (open_file_by_number(file) == 0) {
             close_status_menu();
             return;

@@ -12,7 +12,7 @@
 
 /* The member of an actor that object.h does not name yet: the counter at 0xD14. */
 typedef struct {
-    u8 pad0[VER(0xD14, 0xD18)];   /* the counter is at 0xD18 in File 2 */
+    u8 pad0[CHR_VER(0xD14, 0xD18)];   /* the counter is at 0xD18 in File 2 */
     u16 counter;
 } CounterView;
 

@@ -183,7 +183,6 @@ main,0x100218,8,original
 main,0x100220,120,original
 main,0x100408,208,original
 main,0x104cb8,176,original
-main,0x105c10,16,original
 main,0x106958,152,original
 main,0x106ba8,192,original
 main,0x109068,280,original
@@ -368,9 +367,6 @@ main,0x1486a0,10088,original
 main,0x14ae08,9976,original
 main,0x15a060,1664,original
 main,0x1626b0,160,original
-main,0x166228,184,original
-main,0x1684b0,352,original
-main,0x17e9a0,56,original
 main,0x17f678,360,original
 main,0x17fa68,464,original
 main,0x17fc38,80,original

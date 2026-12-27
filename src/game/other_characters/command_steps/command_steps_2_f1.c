@@ -48,7 +48,7 @@ void classify_command_admission_or_tick_room8(Npc *n) {
 
     if (life == 0) {
         dispatch_room8_four_demo_phases(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {
@@ -94,7 +94,7 @@ void gate_actor_6c_command_adapter(Npc *n) {
 
     if (life == 0) {
         admit_actor_6c_command_sequence(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {

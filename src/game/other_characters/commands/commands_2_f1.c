@@ -102,7 +102,7 @@ void classify_command_admission_or_tick_room(Npc *n) {
 
     if (life == 0) {
         dispatch_room_one_two_script(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {
@@ -166,7 +166,7 @@ void classify_command_admission_or_tick(Npc *n) {
 
     if (life == 0) {
         tick_room_script_only_when_scenario_3243da_equals29(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + CHR(0x10A4));
         return;
     }
     if (life == 1) {

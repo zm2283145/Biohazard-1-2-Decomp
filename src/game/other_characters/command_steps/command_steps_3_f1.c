@@ -9,7 +9,7 @@ typedef struct {
     u8 pad[0xABC];
     Vec3 saved;
     s32 savedYaw;
-    u8 padAC8[0xFB7 - 0xAC8 - 4];
+    u8 padAC8[CHR(0xFB7) - 0xAC8 - 4];
     u8 mode;
     s8 sub;
     u8 padFB9[0x1124 - 0xFB9];

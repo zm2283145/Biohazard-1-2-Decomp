@@ -39,17 +39,17 @@ extern u32 gEventFlags[];
 s32 condition_compare_actor_unsigned_d14(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
-        return FIELD(p, u16, 0xD14) == c->val;
+        return FIELD(p, u16, CHR(0xD14)) == c->val;
     case 1:
-        return FIELD(p, u16, 0xD14) != c->val;
+        return FIELD(p, u16, CHR(0xD14)) != c->val;
     case 2:
-        return FIELD(p, u16, 0xD14) < c->val;
+        return FIELD(p, u16, CHR(0xD14)) < c->val;
     case 3:
-        return FIELD(p, u16, 0xD14) > c->val;
+        return FIELD(p, u16, CHR(0xD14)) > c->val;
     case 4:
-        return FIELD(p, u16, 0xD14) <= c->val;
+        return FIELD(p, u16, CHR(0xD14)) <= c->val;
     case 5:
-        return FIELD(p, u16, 0xD14) >= c->val;
+        return FIELD(p, u16, CHR(0xD14)) >= c->val;
     default:
         return 0;
     }
@@ -60,17 +60,17 @@ s32 condition_compare_actor_unsigned_d14(TalkCond *c, DrawObjFull *p) {
 s32 condition_compare_actor_unsigned_d16(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
-        return FIELD(p, u16, 0xD16) == c->val;
+        return FIELD(p, u16, CHR(0xD16)) == c->val;
     case 1:
-        return FIELD(p, u16, 0xD16) != c->val;
+        return FIELD(p, u16, CHR(0xD16)) != c->val;
     case 2:
-        return FIELD(p, u16, 0xD16) < c->val;
+        return FIELD(p, u16, CHR(0xD16)) < c->val;
     case 3:
-        return FIELD(p, u16, 0xD16) > c->val;
+        return FIELD(p, u16, CHR(0xD16)) > c->val;
     case 4:
-        return FIELD(p, u16, 0xD16) <= c->val;
+        return FIELD(p, u16, CHR(0xD16)) <= c->val;
     case 5:
-        return FIELD(p, u16, 0xD16) >= c->val;
+        return FIELD(p, u16, CHR(0xD16)) >= c->val;
     default:
         return 0;
     }
@@ -287,17 +287,17 @@ s32 condition_compare_actor_d32_to_selector(TalkCond *c, DrawObjFull *p) {
 s32 condition_compare_actor_unsigned_d30(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
-        return FIELD(p, u16, 0xD30) == c->val;
+        return FIELD(p, u16, CHR(0xD30)) == c->val;
     case 1:
-        return FIELD(p, u16, 0xD30) != c->val;
+        return FIELD(p, u16, CHR(0xD30)) != c->val;
     case 2:
-        return FIELD(p, u16, 0xD30) < c->val;
+        return FIELD(p, u16, CHR(0xD30)) < c->val;
     case 3:
-        return FIELD(p, u16, 0xD30) > c->val;
+        return FIELD(p, u16, CHR(0xD30)) > c->val;
     case 4:
-        return FIELD(p, u16, 0xD30) <= c->val;
+        return FIELD(p, u16, CHR(0xD30)) <= c->val;
     case 5:
-        return FIELD(p, u16, 0xD30) >= c->val;
+        return FIELD(p, u16, CHR(0xD30)) >= c->val;
     default:
         return 0;
     }
@@ -504,23 +504,23 @@ s32 condition_compare_indexed_actor_fb0_byte(TalkCond *c, DrawObjFull *p) {
 s32 condition_compare_indexed_actor_d34(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0: {
-        u32 f = ((u32 *)((u8 *)p + 0xD34))[c->arg];
+        u32 f = ((u32 *)((u8 *)p + CHR(0xD34)))[c->arg];
 
         return f == c->val;
     }
     case 1: {
-        u32 f = ((u32 *)((u8 *)p + 0xD34))[c->arg];
+        u32 f = ((u32 *)((u8 *)p + CHR(0xD34)))[c->arg];
 
         return f != c->val;
     }
     case 2:
-        return ((u32 *)((u8 *)p + 0xD34))[c->arg] < c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD34)))[c->arg] < c->val;
     case 3:
-        return ((u32 *)((u8 *)p + 0xD34))[c->arg] > c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD34)))[c->arg] > c->val;
     case 4:
-        return ((u32 *)((u8 *)p + 0xD34))[c->arg] <= c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD34)))[c->arg] <= c->val;
     case 5:
-        return ((u32 *)((u8 *)p + 0xD34))[c->arg] >= c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD34)))[c->arg] >= c->val;
     default:
         return 0;
     }
@@ -532,23 +532,23 @@ s32 condition_compare_indexed_actor_d34(TalkCond *c, DrawObjFull *p) {
 s32 condition_compare_indexed_actor_d54(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0: {
-        u32 f = ((u32 *)((u8 *)p + 0xD54))[c->arg];
+        u32 f = ((u32 *)((u8 *)p + CHR(0xD54)))[c->arg];
 
         return f == c->val;
     }
     case 1: {
-        u32 f = ((u32 *)((u8 *)p + 0xD54))[c->arg];
+        u32 f = ((u32 *)((u8 *)p + CHR(0xD54)))[c->arg];
 
         return f != c->val;
     }
     case 2:
-        return ((u32 *)((u8 *)p + 0xD54))[c->arg] < c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD54)))[c->arg] < c->val;
     case 3:
-        return ((u32 *)((u8 *)p + 0xD54))[c->arg] > c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD54)))[c->arg] > c->val;
     case 4:
-        return ((u32 *)((u8 *)p + 0xD54))[c->arg] <= c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD54)))[c->arg] <= c->val;
     case 5:
-        return ((u32 *)((u8 *)p + 0xD54))[c->arg] >= c->val;
+        return ((u32 *)((u8 *)p + CHR(0xD54)))[c->arg] >= c->val;
     default:
         return 0;
     }

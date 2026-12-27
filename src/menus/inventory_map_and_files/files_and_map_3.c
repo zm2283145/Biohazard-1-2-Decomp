@@ -114,7 +114,7 @@ typedef struct {
 typedef struct {
     u8 pad0[3];
     u8 player;          /* 0x03 */
-    u8 pad4[VER(0xC7C, 0xC8C) - 4];
+    u8 pad4[CHR_VER(0xC7C, 0xC8C) - 4];
     u8 selected;        /* the selected item id */
     u8 padNext[11];
     u8 items[32];       /* the item ids of the thirty-two cells */

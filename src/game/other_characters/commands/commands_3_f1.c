@@ -28,7 +28,7 @@ typedef struct {
 extern u8 gGamePlayerNo[];
 extern Vec3 D_006FBAE8;
 extern Vec3 D_006FBAF8;
-extern u32 D_00477970[][0x10E0 / 4];
+extern u32 D_00477970[][CHR(0x10E0) / 4];
 void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(Thing *t);
 void save_actor_6d6de0_transform();
 

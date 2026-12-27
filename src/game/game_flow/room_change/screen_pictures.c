@@ -236,10 +236,10 @@ void ErrorPicture_Load(void) {
     void *buf;
 
     func_001CFC50();
-    if (rescache_lookup_current(0x4000) == 0) {
+    if (rescache_lookup_current(ERROR_PICTURE) == 0) {
         buf = (void *)gOptions.workMemory;
         if (gfx_decode_image_dispatch(D_0070A7A0, buf, 1, 0) != 0) {
-            rescache_alloc_load_variantA(0x4000, buf);
+            rescache_alloc_load_variantA(ERROR_PICTURE, buf);
         }
     }
 }

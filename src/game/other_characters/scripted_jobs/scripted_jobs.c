@@ -555,7 +555,7 @@ void admit_and_publish_actor_command_state_two_then_route_motion_candidate(Npc *
         n->state = 2;
         n->visible = 1;
     }
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + VER(0x10A4, 0x10C0)));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR_VER(0x10A4, 0x10C0)));
 }
 
 /* File 1 only. */
@@ -576,7 +576,7 @@ void tail_enter_actor_command_625670_candidate(Npc *n) {
 
 /* File 1 only. */
 void tail_route_actor_motion_from_field_10a4_candidate(Npc *n) {
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* File 1 only. */
@@ -590,7 +590,7 @@ void classify_actor_command_admission_or_tick_6bc590_candidate(Npc *n) {
 
     if (r == 0) {
         tick_actor_sixteen_phase_fixed_position_command_script_candidate(n);
-        tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+        tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
         return;
     }
     if (r == 1) {

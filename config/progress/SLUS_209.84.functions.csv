@@ -470,8 +470,6 @@ netwk,0x5a4b60,160,original
 netwk,0x5a4c00,16,original
 netwk,0x5a4c10,1152,original
 netwk,0x5a5170,560,original
-netwk,0x5a53a0,96,original
-netwk,0x5a5400,80,original
 netwk,0x5a5480,80,original
 netwk,0x5a54d0,48,original
 netwk,0x5a5500,240,original
@@ -606,7 +604,6 @@ netwk,0x5c6ab0,800,original
 netwk,0x5c6dd0,1696,original
 netwk,0x5c7790,1024,original
 netwk,0x5c7b90,1152,original
-netwk,0x5c9220,80,original
 netwk,0x5cbed0,64,original
 netwk,0x5ccc10,80,original
 netwk,0x5cd370,176,original
@@ -634,7 +631,6 @@ netwk,0x5d7ba0,528,original
 netwk,0x5d92f0,80,original
 netwk,0x5d98d0,80,original
 netwk,0x5da9a0,1008,original
-netwk,0x5db640,368,original
 netwk,0x5dcf70,400,original
 netwk,0x5ddcc0,80,original
 netwk,0x5decf0,864,original
@@ -1149,7 +1145,6 @@ main,0x100408,208,original
 main,0x103750,24,original
 main,0x1039f0,88,original
 main,0x104f00,176,original
-main,0x106aa0,16,original
 main,0x106af8,96,original
 main,0x107a18,152,original
 main,0x107c68,192,original
@@ -1363,8 +1358,6 @@ main,0x133ee0,112,original
 main,0x1343b0,360,original
 main,0x1347a0,16,original
 main,0x134bc0,368,original
-main,0x134f70,224,original
-main,0x135130,224,original
 main,0x135630,208,original
 main,0x135c40,912,original
 main,0x136aa0,32,original
@@ -1453,7 +1446,6 @@ main,0x148d80,384,original
 main,0x148f00,16,original
 main,0x149030,768,original
 main,0x1493b0,160,original
-main,0x1495b0,112,original
 main,0x1496b0,208,original
 main,0x149780,336,original
 main,0x1498d0,400,original
@@ -1461,7 +1453,6 @@ main,0x149b10,288,original
 main,0x149e70,112,original
 main,0x14a390,3760,original
 main,0x14b240,240,original
-main,0x14bee0,80,original
 main,0x14d1c0,104,original
 main,0x14d990,48,original
 main,0x14da90,48,original
@@ -1957,9 +1948,7 @@ main,0x1b5d30,24,original
 main,0x1b6698,24,original
 main,0x1b84d0,160,original
 main,0x1ba108,112,original
-main,0x1bc048,184,original
 main,0x1bdb10,24,original
-main,0x1be2d0,352,original
 main,0x1ccac8,128,original
 main,0x1d26b8,32,original
 main,0x1d26d8,72,original
@@ -2092,7 +2081,6 @@ main,0x1f4cd0,576,original
 main,0x1f4f10,304,original
 main,0x1f5090,192,original
 main,0x1f51b0,32,original
-main,0x1f5250,224,original
 main,0x1f5330,2720,original
 main,0x1f5dd0,3216,original
 main,0x1f6b60,1584,original

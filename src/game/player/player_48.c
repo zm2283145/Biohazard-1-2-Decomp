@@ -586,7 +586,7 @@ s32 func_006511E0(Thing *t) {
             t->next->prev = NULL;
             gNpcList = t->next;
         }
-        memset(t, 0, 0x1170);
+        memset(t, 0, CHR(0x1170));
         t->kind = kind;
         return 1;
     } else if (D_0023BE00 == t) {
@@ -597,13 +597,13 @@ s32 func_006511E0(Thing *t) {
             t->prev->next = NULL;
             D_0023BE00 = t->prev;
         }
-        memset(t, 0, 0x1170);
+        memset(t, 0, CHR(0x1170));
         t->kind = kind;
         return 1;
     } else {
         t->prev->next = t->next;
         t->next->prev = t->prev;
-        memset(t, 0, 0x1170);
+        memset(t, 0, CHR(0x1170));
         t->kind = kind;
         return 1;
     }
@@ -658,7 +658,7 @@ void initialize_command_state_one(Npc *n) {
 void enter_command_state_two(Npc *n) {
     n->state = 2;
     n->visible = 1;
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments.
@@ -682,7 +682,7 @@ void tail_enter_command_625670_from_6bda50(Npc *n) {
 /* Runs the NPC's related record retry sequence.
    File 1 only. */
 void tail_route_actor_motion_10a4_from_6bda50(Npc *n) {
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + CHR(0x10A4)));
 }
 
 /* (empty)

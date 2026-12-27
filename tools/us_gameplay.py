@@ -88,6 +88,100 @@ class Function:
     game: str = ""
     jp_address: int = 0
     literals: tuple = ()
+    tables: tuple = ()
+
+
+def split_jump_tables(path):
+    """Give each switch jump table of a multi-switch function its own .rodata.<func>.<n> section.
+
+    mwo_sections.rename names every jump table right before .text.<func> as .rodata.<func>.
+    When a function has two or more switch tables, distinct section names let GNU ld place each
+    verified table independently. Single-switch functions keep .rodata.<func> unchanged.
+    Returns {func_name: (("@<n>", section_name, table_bytes), ...)}.
+    """
+    d = bytearray(Path(path).read_bytes())
+    assert d[:4] == b"\x7fELF" and d[4] == 1 and d[5] == 1, "ELF32 LE only"
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    shstr = bytearray(d[shdrs[e_shstrndx][4]:shdrs[e_shstrndx][4] + shdrs[e_shstrndx][5]])
+
+    def sec_name(idx):
+        off = shdrs[idx][0]
+        return shstr[off:shstr.index(b"\0", off)].decode()
+
+    sym_idx = next((i for i, s in enumerate(shdrs) if s[1] == mwo_sections.SHT_SYMTAB), None)
+    if sym_idx is None:
+        return {}
+    sym_sh = shdrs[sym_idx]
+    str_sh = shdrs[sym_sh[6]]
+    symtab = bytes(d[sym_sh[4]:sym_sh[4] + sym_sh[5]])
+    strtab = bytes(d[str_sh[4]:str_sh[4] + str_sh[5]])
+
+    def sym_name(idx):
+        st_name, = struct.unpack_from("<I", symtab, idx * 16)
+        return strtab[st_name:strtab.index(b"\0", st_name)].decode()
+
+    at_by_sec = {}
+    for k in range(len(symtab) // 16):
+        st_name, st_value, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", symtab, k * 16)
+        if st_value == 0 and (st_info & 0xf) == mwo_sections.STT_OBJECT and 0 < st_shndx < e_shnum:
+            nm = strtab[st_name:strtab.index(b"\0", st_name)].decode()
+            if nm.startswith("@"):
+                at_by_sec[st_shndx] = nm
+
+    rel_by_target = {s[7]: i for i, s in enumerate(shdrs) if s[1] == mwo_sections.SHT_REL}
+    by_fn = defaultdict(list)
+    for i, s in enumerate(shdrs):
+        sname = sec_name(i)
+        if sname.startswith(".rodata.") and i in rel_by_target:
+            by_fn[sname[len(".rodata."):]].append(i)
+
+    out = {}
+    renamed = False
+    for fn, sec_indices in by_fn.items():
+        if len(sec_indices) < 2:
+            continue
+        entries = []
+        ok = True
+        for sec_i in sec_indices:
+            sec = shdrs[sec_i]
+            rel_sh = shdrs[rel_by_target[sec_i]]
+            at_sym = at_by_sec.get(sec_i)
+            if not at_sym or sec[5] == 0 or sec[5] % 4 or rel_sh[5] != (sec[5] // 4) * 8:
+                ok = False
+                break
+            rels = []
+            for off in range(rel_sh[4], rel_sh[4] + rel_sh[5], 8):
+                r_off, r_info = struct.unpack_from("<II", d, off)
+                rels.append((r_off, r_info & 0xff, sym_name(r_info >> 8)))
+            if sorted(rels) != [(k, 2, fn) for k in range(0, sec[5], 4)]:
+                ok = False
+                break
+            entries.append((sec_i, rel_by_target[sec_i], at_sym, bytes(d[sec[4]:sec[4] + sec[5]])))
+        if not ok:
+            continue
+        fn_tables = []
+        for sec_i, rel_i, at_sym, raw in entries:
+            new_ro = f".rodata.{fn}.{at_sym[1:]}"
+            new_rel = f".rel{new_ro}"
+            shdrs[sec_i][0] = len(shstr)
+            shstr += new_ro.encode() + b"\0"
+            shdrs[rel_i][0] = len(shstr)
+            shstr += new_rel.encode() + b"\0"
+            fn_tables.append((at_sym, new_ro, raw))
+            renamed = True
+        out[fn] = tuple(fn_tables)
+
+    if renamed:
+        if len(d) % 4:
+            d += bytes(4 - len(d) % 4)
+        shdrs[e_shstrndx][4], shdrs[e_shstrndx][5] = len(d), len(shstr)
+        d += shstr
+        for i, s in enumerate(shdrs):
+            struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
+        Path(path).write_bytes(d)
+    return out
 
 
 def externalize_literals(path):
@@ -244,6 +338,8 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             if unused:
                 build.run([build.CROSS + "objcopy", *(f"--weaken-symbol={n}" for n in unused), obj])
         literals_by_fn = externalize_literals(obj)
+        multi_tables = split_jump_tables(obj)
+        sections = dict(mwo_sections.sections(obj))
         rels = defaultdict(list)
         for line in build.run([build.CROSS + "readelf", "-Wr", obj]).splitlines():
             if line.startswith("Relocation section "):
@@ -257,6 +353,11 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             text = ".text." + name
             table = ".rodata." + name
             code = mwo_sections.section_bytes(obj, text)
+            if name in multi_tables:
+                yield Function(name, source, obj, code, rels[text], b"", local,
+                               game=game, jp_address=japanese[name],
+                               literals=literals_by_fn.get(name, ()), tables=multi_tables[name])
+                continue
             data = mwo_sections.section_bytes(obj, table) if table in sections and rels[table] else b""
             if data and sorted(rels[table]) != [(i, "R_MIPS_32", name) for i in range(0, len(data), 4)]:
                 continue
@@ -338,6 +439,20 @@ def table_matches(f, start, refs, overlay, base, size):
     """Check every relocated case and float literal against the disc before using a placement."""
     if not literals_match(f, refs, overlay, base, size):
         return False
+    if f.tables:
+        if {name for name in refs if name.startswith("@")} != {sym for sym, _, _ in f.tables}:
+            return False
+        for sym, _, tbytes in f.tables:
+            if not tbytes or len(tbytes) % 4:
+                return False
+            offset = refs[sym] - base + 64
+            if not 64 + size <= offset <= len(overlay) - len(tbytes):
+                return False
+            for i, (delta,) in enumerate(struct.iter_unpack("<I", tbytes)):
+                if (delta % 4 or delta >= len(f.code)
+                        or struct.unpack_from("<I", overlay, offset + 4 * i)[0] != start + delta):
+                    return False
+        return True
     tables = [a for name, a in refs.items() if name.startswith("@")]
     if not f.table:
         return not tables
@@ -717,7 +832,11 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
                 continue
             pattern = jb[s:s + w]
             # Zero runs, fills and single repeated floats are not distinctive.
-            if len(set(pattern)) < 4 or jb.count(pattern) != 1:
+            distinct = len(set(pattern))
+            words = {pattern[k:k + 4] for k in range(0, w, 4)} if w % 4 == 0 else set()
+            if distinct < 3 or (distinct == 3 and (back != 0 or w < 16 or len(words) < 3)):
+                continue
+            if jb.count(pattern) != 1:
                 continue
             pos = ub.find(pattern)
             if pos >= 0 and ub.rfind(pattern) == pos:
@@ -800,6 +919,7 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols, el
             return int(m.group(1), 16)
         return None
 
+    sym_addrs = set(symbols.values())
     anchors = sorted((s, next(iter(seen))) for name, seen in uses.items()
                      if len(seen) == 1 and len(next(iter(seen.values()))) >= 2
                      and (s := source_of(name)) is not None and jdata <= s < jload + len(jp))
@@ -817,7 +937,7 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols, el
                 by_start[start] = rows[name]
                 placed[rows[name]["address"]] = start
     for name, seen in uses.items():
-        if not name.startswith(("jtbl_", "D_")) or len(seen) != 1:
+        if name in rows or len(seen) != 1:
             continue
         (target, refs), = seen.items()
         if len(refs) != 1:
@@ -836,6 +956,8 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols, el
         lo, hi = row["address"], row["address"] + row["size"]
         checked, i = 0, 0
         while j + 4 * i + 4 <= len(table) and u + 4 * i + 4 <= len(overlay) and i < 256:
+            if i > 0 and (source + 4 * i) in sym_addrs and checked >= 2:
+                break
             entry, = struct.unpack_from("<I", table, j + 4 * i)
             regional, = struct.unpack_from("<I", overlay, u + 4 * i)
             if entry == 0 or regional == 0:
@@ -1118,13 +1240,12 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
         every = {r["name"]: r for module in jp_images for r in staged[module]}
         yield from fingerprints(game, jp_images, us_images, uses, symbols, every, starts)
         yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols, confirmed=resident)
+        yield from bss_brackets(game, jp_images["game"], us_images["game"], uses, symbols)
         yield from data_brackets(game, jp_images, us_images, uses, symbols)
 
     for name, seen in uses.items():
-        if resident and len(seen) == 1:
-            (address, _), = seen.items()
-            if resident.get(name) == address:
-                yield name, address
+        if resident and (address := resident.get(name)) in seen:
+            yield name, address
 
     jp_main = loaded_sections(elf)["main"]
     yield from switch_tables(game, uses, functions, jp, jload, jload + 64 + jsize, overlay, load, symbols,
@@ -1135,16 +1256,44 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
     # regional object that keeps it in the overlay) holds the same value as the Japanese
     # original. Only words that are not zero count. A word that points into the Japanese
     # overlay counts when the regional word moved as far as the nearest label at or below
-    # the Japanese target, at most 0x100 below it, that two callers confirm.
+    # the Japanese target, at most 0x100 below it, that two callers confirm, or points
+    # directly at a confirmed target or at the static record right before the pointer.
+    main_symbols = {**symbols, **linked_labels(elf, "main")}
+
     def jp_address(name):
         base_name = name.partition("__")[0]
-        if base_name in symbols:
-            return symbols[base_name]
-        if re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
-            return int(base_name[2:], 16)
+        if base_name in main_symbols:
+            return main_symbols[base_name]
+        if re.fullmatch(r"(?:D|jtbl)_[0-9A-F]{6,8}", base_name):
+            return int(base_name.split("_")[1], 16)
         return None
 
-    anchors = {}
+    # Under -sdatathreshold 0, 4- and 8-byte uninitialized globals that Japan places in
+    # main .sbss move into the regional gameplay overlay's .bss in declaration order.
+    jm_bss = jp_main[0] + len(jp_main[1]) + len(jp_main[2])
+    ov_bss = load + len(overlay)
+    sb_anchors, sb_lone = [], []
+    for name, seen in uses.items():
+        if len(seen) != 1:
+            continue
+        (target, srcs), = seen.items()
+        s = jp_address(name)
+        if s is not None and jm_bss <= s < 0x260000 and ov_bss <= target < 0x2000000:
+            if len(srcs) >= 2:
+                sb_anchors.append((s, target))
+            else:
+                sb_lone.append((name, s, target))
+    sb_anchors.sort()
+    for name, s, target in sb_lone:
+        delta = target - s
+        k = bisect_right(sb_anchors, (s, float("inf")))
+        lo_sb = [p for p in sb_anchors[:k] if p[0] < s][-1:]
+        hi_sb = [p for p in sb_anchors[k:] if p[0] > s][:1]
+        if (lo_sb and hi_sb and hi_sb[0][0] - lo_sb[0][0] <= 0x100
+                and lo_sb[0][1] - lo_sb[0][0] == delta == hi_sb[0][1] - hi_sb[0][0]):
+            yield name, target
+
+    anchors = dict(anchors)
     for name, seen in uses.items():
         if len(seen) == 1:
             (target, sources), = seen.items()
@@ -1156,12 +1305,10 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
         if len(seen) != 1:
             continue
         (target, _), = seen.items()
-        if re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
-            value = literal(base_name, 4)
-        elif (addr := symbols.get(base_name)) is not None and vram <= addr <= vram + length - 4:
-            value = main[offset + addr - vram:offset + addr - vram + 4]
-        else:
+        addr = jp_address(base_name)
+        if addr is None or not vram <= addr <= vram + length - 4:
             continue
+        value = main[offset + addr - vram:offset + addr - vram + 4]
         u = target - load
         if len(value) != 4 or value == bytes(4) or not 64 + size <= u <= len(overlay) - 4:
             continue
@@ -1169,12 +1316,25 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
             yield name, target
             continue
         pointer = int.from_bytes(value, "little")
+        rptr = int.from_bytes(overlay[u:u + 4], "little")
+        if target % 4 == 0 and anchors.get(pointer) == rptr:
+            yield name, target
+            continue
+        if target % 4 == 0 and 16 <= target - rptr <= 128:
+            span = target - rptr
+            if (jload + 64 + jsize <= pointer <= jload + len(jp) - span
+                    and load + 64 + size <= rptr
+                    and data.count(struct.pack("<I", rptr)) == 1):
+                rec = jp[pointer - jload:pointer - jload + span]
+                if any(rec) and overlay[rptr - load:target - load] == rec:
+                    yield name, target
+                    continue
         if not jload + 64 <= pointer < jload + len(jp) or target % 4:
             continue
         i = bisect_right(below, pointer)
         if i and pointer - below[i - 1] <= 0x100:
             j0 = below[i - 1]
-            if int.from_bytes(overlay[u:u + 4], "little") - pointer == anchors[j0] - j0:
+            if rptr - pointer == anchors[j0] - j0:
                 yield name, target
 
     if game == "f1":
@@ -1298,11 +1458,26 @@ def corroborate(placements, evidence=None, confirmed_out=None):
                 break
             for name, a in found:
                 uses[name][a].add("retail")
-    confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
-                 if len(seen) == 1 and len(sources) >= 2}
+    confirmed = {
+        name: a
+        for name, seen in uses.items()
+        for a, sources in seen.items()
+        if len(sources) >= 2 and (
+            len(seen) == 1
+            or ("retail" in sources and all(len(s2) == 1 and "retail" not in s2 for a2, s2 in seen.items() if a2 != a))
+        )
+    }
     if confirmed_out is not None:
         confirmed_out.update(confirmed)
     for start, f, symbols in placements:
+        if f.tables:
+            own = {name: address for name, address in symbols.items() if own_rodata(f, name)}
+            if own.keys() != {sym for sym, _, _ in f.tables}:
+                continue
+            external = {name: a for name, a in symbols.items() if not own_rodata(f, name)}
+            if all(confirmed.get(name) == a for name, a in external.items()):
+                yield start, f, external, tuple((own[sym], sec_name, tbytes) for sym, sec_name, tbytes in f.tables)
+            continue
         tables = [address for name, address in symbols.items() if own_rodata(f, name)]
         if len(tables) != (1 if f.table else 0):
             continue
@@ -1320,7 +1495,12 @@ def link(directory, overlay, load, size, selected, header=64):
     for start, f, symbols, table in selected:
         sections.append((start, f.obj, ".text." + f.name, len(f.code)))
         externs.update(symbols)
-        if table is not None:
+        if isinstance(table, tuple):
+            for t_addr, sec_name, t_bytes in table:
+                if not load + header + size <= t_addr <= load + len(overlay) - len(t_bytes):
+                    raise ValueError(f"{f.name}: table outside initialized data")
+                sections.append((t_addr, f.obj, sec_name, len(t_bytes)))
+        elif table is not None:
             if not load + header + size <= table <= load + len(overlay) - len(f.table):
                 raise ValueError(f"{f.name}: table outside initialized data")
             sections.append((table, f.obj, ".rodata." + f.name, len(f.table)))
@@ -1329,9 +1509,9 @@ def link(directory, overlay, load, size, selected, header=64):
         # Supply its verified entry address to those outside callers as well.
         if f.name not in f.local and externs.pop(f.name, start) != start:
             raise ValueError(f"{f.name}: inconsistent target")
-        if table is not None and externs.pop(".rodata." + f.name, table) != table:
-            raise ValueError(f"{f.name}: inconsistent shared rodata target")
-        if table is not None:
+        if isinstance(table, int):
+            if externs.pop(".rodata." + f.name, table) != table:
+                raise ValueError(f"{f.name}: inconsistent shared rodata target")
             for st_val, ro_sym in f.ro_symbols:
                 if externs.pop(ro_sym, table + st_val) != table + st_val:
                     raise ValueError(f"{f.name}: inconsistent rodata symbol {ro_sym}")
@@ -1422,7 +1602,7 @@ def neighbour_placements(functions, placed, text, base, starts, fits, game, step
             start, refs = places[0]
             if start - prev_us == f.jp_address - prev_jp or next_us - start == next_jp - f.jp_address:
                 yield start, f, refs
-            continue
+                continue
         # Several look-alikes (such as system call wrappers): the gap between the
         # neighbours must be exactly as long as in Japan, and every candidate the
         # Japanese gap holds must fit at its own Japanese distance from them.
@@ -1521,8 +1701,13 @@ def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=()):
     eligible = {(f.source, f.name) for f in functions}
     for variants in (later, actors, enemy_ver):
         shared = [f for f in variants if (f.source, f.name) in eligible]
-        chosen = pal_layouts(find_placements(functions, overlay, base, size),
-                             find_placements(shared, overlay, base, size))
+        if not shared:
+            continue
+        game = shared[0].game if shared[0].game == "f1" else None
+        rebuilt = {f.source for f in shared}
+        mixed = [f for f in functions if f.source not in rebuilt] + shared
+        chosen = pal_layouts(find_placements(functions, overlay, base, size, game),
+                             find_placements(mixed, overlay, base, size, game))
         functions = ([f for f in functions if f.source not in chosen] +
                      [f for f in shared if f.source in chosen])
     return functions
@@ -1623,8 +1808,13 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
         raise ValueError(f"{version}: no gameplay matches")
     link(directory, overlay, load, size, selected)
     matches = [dict(name=f.name, source=f.source, address=start, size=len(f.code)) for start, f, _, _ in selected]
-    tables = [dict(name=f.name, address=table, size=len(f.table))
-              for _, f, _, table in selected if table is not None]
+    tables = []
+    for _, f, _, table in selected:
+        if isinstance(table, tuple):
+            for t_addr, _, t_bytes in table:
+                tables.append(dict(name=f.name, address=t_addr, size=len(t_bytes)))
+        elif table is not None:
+            tables.append(dict(name=f.name, address=table, size=len(f.table)))
     tables.sort(key=lambda entry: entry["address"])
     doc = dict(version=version, module="game", address=base, inputs=inputs, tools=gameplay_tools(), tables=tables,
                text_sha256=hashlib.sha256(overlay[64:64 + size]).hexdigest(),

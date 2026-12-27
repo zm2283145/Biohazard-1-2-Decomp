@@ -394,7 +394,7 @@ void Menu_LoadPlayerItems(UiScreen *scr, s32 player, s32 reset) {
     u8 wide;
 
     if (reset == 1) {
-        memset(scr, 0, 0x3138);
+        memset(scr, 0, MENU_AT(0x3138));
         scr->sel = player;
         player = scr->sel;
     }

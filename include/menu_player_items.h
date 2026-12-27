@@ -20,12 +20,12 @@ typedef struct {
     u8 pad4D;
     s8 row;
     s8 col;
-    u8 pad50[0x94 - 0x50];
+    u8 pad50[0x94 + INVCELL_EXTRA - 0x50];
     u8 *desc;
 } InvCellMenu;
 
 typedef struct {
-    u8 pad0[0x304C];
+    u8 pad0[MENU_AT(0x304C)];
     s16 handSlot[4];
 } UiHandSlots;
 

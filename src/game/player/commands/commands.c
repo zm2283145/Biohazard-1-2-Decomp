@@ -130,7 +130,7 @@ void Command_RouteResult(Npc *o) {
             o->way = 0;
             o->visible = 1;
         }
-        tick_actor_related_record_retry_sequence_candidate(o, (u8 *)o + 0x10A4);
+        tick_actor_related_record_retry_sequence_candidate(o, (u8 *)o + CHR(0x10A4));
         return;
     }
 #endif
@@ -151,7 +151,7 @@ void poll_actor_command_transition_and_route_primary_state_candidate(Npc *o) {
     s32 r;
 
     /* match: integer-address read of the step byte, so the later accesses don't share its address register */
-    switch (*(s8 *)((s32)o + VER(0x1140, 0x1158))) {
+    switch (*(s8 *)((s32)o + CHR_VER(0x1140, 0x1158))) {
     case 0:
         if (is_session_submode_1_or_2() == 1 && test_registry_entity_owned_by_current_local_actor(1, o->slot)) {
             pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(o, 1);
