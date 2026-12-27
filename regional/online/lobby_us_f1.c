@@ -2147,6 +2147,224 @@ void UsGame_FillReport(char *out) {
     }
 }
 
+/* The number of lobbies. */
+int UsLobby_GetLobbyCount(u16 *out) {
+    *out = US(u16, 0x3BCC);
+    return 0;
+}
+
+/* The status of a lobby from its table entry (n - 1). */
+int UsLobby_GetLobbyStatus(int idx, u8 *out) {
+    *out = CnetSys_w.lobby[(u16)idx - 1].status;
+    return 0;
+}
+
+/* What the search for a player keeps, a part of the lobby client's work area (CnetSys_w + 0x37990) that the disc's
+   code addresses by itself. */
+typedef struct UsFoundGame {
+    s32 words[10];
+} UsFoundGame;
+
+typedef struct UsFoundGameList {
+    u8 unk0[8];
+    s32 count;          /* 0x08 */
+    UsFoundGame games[1];
+} UsFoundGameList;
+
+typedef struct UsFind {
+    char name[0x10];            /* 0x00 the player looked for */
+    u8 unk10[0x14];
+    s32 found;                  /* 0x24 */
+    s32 world;                  /* 0x28 the id of the world the player is in, */
+    s32 game;                   /* 0x2C and of the game */
+    s32 unk30;
+    UsPlace foundWorld;         /* 0x34 */
+    UsFoundGame foundGame;      /* 0x58 */
+} UsFind;
+
+extern UsFind gUsFind;                          /* 0x67B7A0 */
+extern char gUsFindMessage[0x201];              /* 0x6730EC */
+
+void UsLobby_FindJob(void);
+void UsFront_FindPlayer(char *name, void (*cb)());     /* 0x59A640 */
+void UsFront_59A310(void);                      /* 0x59A310 */
+int Snap_1E63F8(int connection, UsListFilter *filter, int count, void (*cb)());    /* 0x1E63F8 */
+
+/* Starts burst job 16, which looks for the player called name; cb is the callback. Returns 0, or -1 while the job
+   is running. */
+int UsLobby_StartFind(char *name, void (*cb)()) {
+    if (CnetSys_w.burst[16].state == 0) {
+        memset(gUsFindMessage, 0, 0x201);
+        strncpy(gUsFind.name, name, 0x10);
+        CnetSys_w.burst[16].cb = cb;
+        CnetSys_w.burst[16].state = 1;
+        CnetSys_w.burst[16].run = (void (*)(int))UsLobby_FindJob;
+        CnetSys_w.burst[16].x21 = 0;
+        return 0;
+    }
+    return -1;
+}
+
+/* The library's answer to burst job 16's request for the world the player is in. */
+void UsLobby_OnFoundWorld(UsResult *result, UsPlaceList *list) {
+    if (result->status == 0) {
+        CnetSys_w.burst[16].res = 1;
+        if (list->count != 0) {
+            gUsFind.foundWorld = list->places[0];
+        }
+    } else if (result->status == 0x27) {
+        gUsFind.world = 0;
+        CnetSys_w.burst[16].res = 2;
+        gUsFind.game = 0;
+    }
+}
+
+/* The library's answer to burst job 16's request for the game the player is in. */
+void UsLobby_OnFoundGame(UsResult *result, UsFoundGameList *list) {
+    if (result->status == 0) {
+        CnetSys_w.burst[16].res = 1;
+        if (list->count != 0) {
+            gUsFind.foundGame = list->games[0];
+        }
+    } else if (result->status == 0x27) {
+        gUsFind.world = 0;
+        CnetSys_w.burst[16].res = 2;
+        gUsFind.game = 0;
+    }
+}
+
+/* Burst job 16: asks the front end where the player is, then the library for that world and that game by their
+   ids, and reports success whatever was found. */
+void UsLobby_FindJob(void) {
+    CNET_BURST *b = &CnetSys_w.burst[16];
+    UsListFilter filter;
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->a08 = 0;
+            b->a0C = 0;
+            b->res = 0;
+            memset(&gUsFind.foundWorld, 0, 0x24);
+            memset(&gUsFind.foundGame, 0, 0x28);
+            UsFront_FindPlayer(gUsFind.name, UsLobby_AdvanceJob16);
+            break;
+        case 1:
+            break;
+        case 2:
+            if (gUsFind.found != 0) {
+                if (gUsFind.world != 0) {
+                    b->x21++;
+                    memset(&filter, 0, 0x3C);
+                    filter.term[0].tag = 0x4F494400;
+                    filter.term[0].kind = 1;
+                    filter.term[0].value = (s32)&gUsFind.world;
+                    Snap_RequestWorldList(US(s32, 0x35500), &filter, 1, UsLobby_OnFoundWorld);
+                } else {
+                    b->x21 = 0x63;
+                }
+            } else {
+                b->x21 = 0x63;
+            }
+            break;
+        case 3:
+            if (b->res != 0) {
+                b->x21++;
+                b->res = 0;
+            }
+            break;
+        case 4:
+            if (gUsFind.game != 0) {
+                b->x21++;
+                memset(&filter, 0, 0x3C);
+                filter.term[0].tag = 0x4F494400;
+                filter.term[0].kind = 1;
+                filter.term[0].value = (s32)&gUsFind.game;
+                Snap_1E63F8(US(s32, 0x35500), &filter, 1, UsLobby_OnFoundGame);
+            } else {
+                b->x21 = 0x63;
+            }
+            break;
+        case 5:
+            if (b->res != 0) {
+                b->x21 = 0x63;
+                b->res = 0;
+            }
+            break;
+        case 6:
+        case 0x63:
+            UsFront_59A310();
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+int UsLobby_Unused58B550(void) {
+    return 0;
+}
+
+int UsLobby_Unused58B560(void) {
+    return 0;
+}
+
+/* A chat message as it goes to the other players. */
+typedef struct UsChatMessage {
+    u8 kind;
+    u8 idLength;
+    char id[0x11];
+    u8 size;
+    char data[0x40];
+} UsChatMessage;
+
+/* The last chat line, for the front end. */
+typedef struct UsChatLine {
+    char unk0[0x10];
+    char id[0x14];
+    char text[0x100];
+    u8 kind;
+    u8 unk125[3];
+} UsChatLine;
+
+extern char gUsOwnId[];                         /* 0x67931E the player's own id */
+extern UsChatLine gUsChatLine;                  /* 0x6732EE */
+int Snap_1E3D60(int connection, void *data, int size, u16 flags);  /* 0x1E3D60 */
+
+/* Sends a chat message of a kind with the player's id; outside every place the library is told so (0x1000). */
+void UsChat_Send(int kind, void *data, int size) {
+    UsChatMessage message;
+    u8 *length;
+    u16 flags;
+
+    memset(&message, 0, 0x54);
+    message.kind = kind;
+    length = &message.idLength;
+    *length = strlen(gUsOwnId);
+    memcpy(message.id, gUsOwnId, *length);
+    message.size = size;
+    memcpy(message.data, data, (u16)size);
+    flags = 0;
+    if (gUsGameState == 0 && gUsPlaceFlag == 0) {
+        flags = 0x1000;
+    }
+    Snap_1E3D60(US(s32, 0x35500), &message, 0x54, flags);
+}
+
+/* Sends a chat message and shows it to the player as well (event 5). */
+void UsChat_SendAndShow(int kind, char *text, int size) {
+    UsChat_Send(kind, text, size);
+    memset(&gUsChatLine, 0, 0x128);
+    gUsChatLine.kind = kind;
+    memcpy(gUsChatLine.id, gUsOwnId, strlen(gUsOwnId));
+    strncpy(gUsChatLine.text, text, (u16)size);
+    _cnetEvent_JumpCallBack(5, 0);
+}
+
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
    Japanese job asks the server about each room in turn.
    The Japanese counterpart is __cnet_bgProg_ReadRoomAllocation in
