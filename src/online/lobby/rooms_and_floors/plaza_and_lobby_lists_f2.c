@@ -68,6 +68,13 @@ void PlazaList_Step(NetF2Work *w) {
         PlazaList_StepEnterChosen(w);
         break;
     }
+#if defined(NETFRONT_REGIONAL)
+    {
+        s32 ListRefresh_Take();
+
+        ListRefresh_Take(w, 0);      /* the US and PAL discs' list refresh timer */
+    }
+#endif
 }
 
 /* Empties the plaza, lobby and room lists and asks the server for the plazas.
