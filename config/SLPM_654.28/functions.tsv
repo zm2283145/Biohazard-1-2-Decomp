@@ -2230,7 +2230,7 @@ game	00604750	69	Enemy_UpdatePlayerInterest	C	688C10 604870
 game	00604870	305	Enemy_ScoreAllTargets	C	634640 5794A0 6054B0 604D40 579870
 game	00604D40	228	Enemy_ScoreTargetInView	C	5794A0 5797A0 636F60 602F10 605140 6054B0
 game	006050D0	26	Enemy_ForgetTargets	C	
-game	00605140	211	func_00605140	left	605490
+game	00605140	211	func_00605140	C	605490
 game	00605490	8	func_00605490	C	
 game	006054B0	34	Enemy_DecayInterest	C	
 game	00605540	44	derive_positive_counter	C	

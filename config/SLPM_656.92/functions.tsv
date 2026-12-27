@@ -2308,7 +2308,7 @@ game	00613180	107	Enemy_LookForRival	C	549A00 613CF0
 game	00613330	47	Enemy_ListActive	C	
 game	006133F0	227	Enemy_ScoreTargetInView	C	57DEA0 57E190 63C9E0 611000 6137F0 613B60
 game	00613780	26	Enemy_ForgetTargets	C	
-game	006137F0	211	func_00605140	left	613B40
+game	006137F0	211	func_00605140	C	613B40
 game	00613B40	8	func_00605490	C	
 game	00613B60	35	Enemy_FadeAwareness	C	
 game	00613BF0	44	derive_positive_counter	C	

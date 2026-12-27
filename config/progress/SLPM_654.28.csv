@@ -7953,7 +7953,7 @@ game,Enemy_UpdatePlayerInterest,0x604750,276,shared,src/game/enemies/targeting/t
 game,Enemy_ScoreAllTargets,0x604870,1220,shared,src/game/enemies/targeting/targeting_3.c,False,False,True
 game,Enemy_ScoreTargetInView,0x604d40,912,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,Enemy_ForgetTargets,0x6050d0,104,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,func_00605140,0x605140,844,draft,src/game/enemies/targeting/targeting.c,False,True,True
+game,func_00605140,0x605140,844,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,func_00605490,0x605490,32,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,Enemy_DecayInterest,0x6054b0,136,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,derive_positive_counter,0x605540,176,shared,src/game/enemies/targeting/targeting_2.c,False,False,True

@@ -443,18 +443,24 @@ s16 Enemy_GetRandomLongWait(void) {
     return n;
 }
 
-#ifdef NON_MATCHING /* 2 of 211 instructions differ in both games: 0x4C and 0x68 swap daddu $s3, $a1, $zero (target) and
-                       mov.s $f20, $f12 (scale) across parameter-order, local-copy and compiler-build trials */
 extern s32 D_006FB4A0[];
 extern f32 D_00239CD0;
 extern s16 D_0070F540[2][10];
 
 s32 func_00605490(u8 i, u8 mask);
 
+/* Never called, so it is left out of the game. It has to be compiled before func_00605140 all the same: once the
+   compiler has turned a float into a double in this file, it orders the start of func_00605140 the way the game has it
+   (target is copied to $s3 before the division, and scale to $f20 after it).
+   Both games. */
+static double scale_as_double(f32 scale) {
+    return scale;
+}
+
 /* Scores a visible target in D_0070F540[group][slot] and adds the clamped delta (0 to 0x1FFF) to t->interest[group][slot],
    weighting 400 - 2 * dist / D_006FB4A0[a] by character/NPC preference, motionGroup flags (unkC23) and scale.
    Both games. */
-void func_00605140(Thing *t, DrawObjFull *target, s32 dist, u8 a, u8 group, u8 slot, f32 scale) {
+void func_00605140(Thing *t, DrawObjFull *target, u32 dist, u8 a, u8 group, u8 slot, f32 scale) {
     s32 score;
     u32 c;
     u8 flags;
@@ -474,7 +480,7 @@ void func_00605140(Thing *t, DrawObjFull *target, s32 dist, u8 a, u8 group, u8 s
         } else {
             w1 = 1.0f;
         }
-        c = (u8)t->unkC20;
+        c = (u8)VER_LABEL(t->unkC20, t->f2_unkC28[0x14]);     /* File 2 keeps the two weights one byte earlier */
         w2 = (f32)c;
         w2 /= 10.0f;
         if (w1 == 0.0f || w2 == 0.0f) {
@@ -482,7 +488,7 @@ void func_00605140(Thing *t, DrawObjFull *target, s32 dist, u8 a, u8 group, u8 s
         }
         score = (s32)((f32)score * ((w1 + w2) / 2.0f));
     } else {
-        c = (u8)t->unkC21;
+        c = (u8)VER_LABEL(t->unkC21, t->unkC20);
         w2 = (f32)c / 10.0f;
         if (w2 == 0.0f) {
             return;
@@ -519,7 +525,6 @@ void func_00605140(Thing *t, DrawObjFull *target, s32 dist, u8 a, u8 group, u8 s
         }
     }
 }
-#endif
 
 /* Whether entry i of D_0023AC78 has any of mask's bits.
    Both games. */

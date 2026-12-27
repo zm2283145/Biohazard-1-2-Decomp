@@ -1,11 +1,11 @@
 # File 1, File 2 and regional handoff (2026-12-27)
 
-This note records where the Japanese File 1 (`SLPM_654.28`), Japanese File 2 (`SLPM_656.92`), US and PAL builds stand on `main` (`d45f7f1d8`), what blocks the single remaining Japanese function, and the highest-yield regional tasks next.
+This note records where the Japanese File 1 (`SLPM_654.28`), Japanese File 2 (`SLPM_656.92`), US and PAL builds stand on `main` (`d45f7f1d8`), how the last Japanese function was matched, and the highest-yield regional tasks next.
 
 ## Current state across all seven retail discs
 
-- **Japanese File 1 (`SLPM_654.28`)**: **`14,473 / 14,474` (`100.0%`, `1` left)** — all 8 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`99.98%` Code / `99.99%` Functions (`16,118 / 16,119`) / `99.55%` Fully linked** (`79.96%` Data).
-- **Japanese File 2 (`SLPM_656.92`)**: **`15,454 / 15,455` (`100.0%`, `1` left)** — all 9 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`, `insdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`99.98%` Code / `99.99%` Functions (`17,382 / 17,383`) / `99.82%` Fully linked** (`81.10%` Data).
+- **Japanese File 1 (`SLPM_654.28`)**: **`14,474 / 14,474` (`100.0%`, `0` left)** — all 8 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`100%` Code / `100%` Functions (`16,119 / 16,119`) / `99.68%` Fully linked** (`79.96%` Data).
+- **Japanese File 2 (`SLPM_656.92`)**: **`15,455 / 15,455` (`100.0%`, `0` left)** — all 9 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`, `insdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`100%` Code / `100%` Functions (`17,383 / 17,383`) / `99.89%` Fully linked** (`81.10%` Data).
 - **US and PAL regional builds (`d45f7f1d8`, plus incoming `*_reg.c` SDK donors)**:
   - `SLES_515.89` (PAL File 1): `8,917 / 9,926` (`89.8%` overall; ~`8,920` / `89.9%` with `*_reg.c`), `4,125` gameplay (`91.0%`, `407` left)
   - `SLUS_207.65_v1.01` (US File 1 v1.01): `12,909 / 14,659` (`88.1%` overall; ~`12,922` / `88.2%` with `*_reg.c`), `4,315` gameplay (`94.7%`, `244` left)
@@ -13,15 +13,24 @@ This note records where the Japanese File 1 (`SLPM_654.28`), Japanese File 2 (`S
   - `SLUS_209.84` (US File 2): `13,189 / 15,710` (`84.0%` overall; ~`13,200` with `*_reg.c`), `4,810` gameplay (`91.4%`, `455` left)
   - `SLES_533.19` (PAL File 2): `11,965 / 15,339` (`78.0%` overall; ~`12,003` / `78.3%` with `*_reg.c`), `4,473` gameplay (`84.9%`, `796` left)
 
-## Sole remaining Japanese function: `func_00605140` (`0x00605140` F1 / `0x006137F0` F2)
+## The last Japanese function: `func_00605140` (`0x00605140` File 1 / `0x006137F0` File 2), matched
 
-`func_00605140` (`Enemy_RaiseInterest` in `src/game/enemies/targeting/targeting.c`) matches `209 / 211` words in both Japanese games. Only `+0x4C` and `+0x68` swap (`daddu $s3, $a1, $zero` vs `mov.s $f20, $f12` in `bgez`'s delay slot).
+`func_00605140` (`Enemy_RaiseInterest` in `src/game/enemies/targeting/targeting.c`) now matches in both Japanese games,
+so neither has an unfinished function.
 
-**Binary-oracle root cause in `mwcps2-3.0b52-030722` (`mwccps2.exe`):**
-1. `score *= 1.5` in the second half (`0x00605348..0x006053B4`) emits `jal litodp` / `jal dpmul` / `jal dptoli`. In `mwccps2.exe` (`0x4bb080`), `jal` (`opcode 0x3c`) attaches a leftover 32-bit MIPS phantom `USE $a1` (`r5`), putting `$a1` into `BB0->live_out` (`initial use_count = 2`).
-2. Pre-RA (`0x4c4140` -> `0x4c3630`) scores ready register copies as `16 - (1 + W if last_use_and_not_live_out(src) else 0) + (W if used_or_live_out(dst) else 0)`. `$a0, $t0, $t1, $f12` score `15`, while `$a1` (`target`) scores `17`, ordering Pre-RA `[s4, s2, s1, f20, ..., s3]`.
-3. Post-RA (`0x4c4200`, `POST_RA_VTBL[7] = 0x4c2790`) gives `swc1 $f20 -> mov.s $f20` a 3-cycle WAR latency (`earliest_ready = cycle(swc1) + 3`). With `(s32)(dist << 1) / D_006FB4A0[a]` (the LHS `(s32)` cast is required for retail's `div $zero, $a2, $a0`; omitting it evaluates `D_006FB4A0[a]` first and emits `div $zero, $a0, $a2` with 14 diffs), `swc1 $f20` issues at `+0x34` (Cycle 6), making `mov.s $f20` ready at Cycle 9 (`<= 10`) ahead of `daddu $s3, $a1`.
-4. Already tested and ruled out: all 14 `mwcps2-*` builds (`2.4` through `3.0.1b103`), 20 flag sets (`-O4,p`, `-O3,s`, `-sym on`, `-inline *`, `-sdatathreshold *`, `-fp single`, `-opt *`, `-lang=c`), the full 5-file retail `targeting` TU (`0x006030A0..0x00605690`) with `static` `func_00605490` and preceding `double` soft-float helpers (the mechanism that solved `Crowd_DebugMoveFigure` `0x00663560` in `52d257aad`), and 150+ BB0/tail/local/parameter/cast AST permutations.
+The draft differed in two instructions that swapped places at `+0x4C` and `+0x68` (`daddu $s3, $a1, $zero` and
+`mov.s $f20, $f12`). No rewrite of the function clears that. What decides the order is what the compiler has seen
+earlier in the same file: once any earlier function that is not `inline` has turned a `float` into a `double`
+(the `fptodp` helper), `mwcps2-3.0b52-030722` schedules the opening the way the game has it. The earlier function does
+not have to be called or kept: `static double scale_as_double(f32 scale)`, placed before `func_00605140`, is enough,
+and it is not part of the linked game. Earlier functions that use only `litodp`, `dpmul`, `dptoli`, `dpadd` or `dptofp`
+do not have this effect. The same kind of dependency solved `Crowd_DebugMoveFigure` (`0x00663560`) in `52d257aad`.
+
+When a function with `double` arithmetic differs only in instruction order, try it with a function that uses each
+soft-float helper placed before it.
+
+File 2 reads the two weights one byte earlier than the struct's File 2 offsets (`0xC3C` and `0xC3D`), which
+`VER_LABEL` now selects.
 
 ## High-yield regional roadmap
 
