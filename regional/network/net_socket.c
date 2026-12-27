@@ -21,11 +21,11 @@ char *strcpy(char *to, const char *from);
 char *strtok(char *text, const char *separators);
 s32 atoi(const char *text);
 
-s16 NetTcp_Connect(u32 address, u16 port, u16 localPort);
+s16 Ave_TcpOpen(u32 address, u16 port, u16 localPort);
 s16 NetTcp_Listen(u32 address, u16 port, u16 localPort);
 s16 NetTcp_Accept(s16 handle);
-s16 NetTcp_Close(s16 handle);
-s16 NetTcp_Status(s16 handle, s16 *state, s16 *unsent, s16 *waiting);
+s16 Ave_TcpClose(s16 handle);
+s16 Ave_TcpStat(s16 handle, s16 *state, s16 *unsent, s16 *waiting);
 s16 NetTcp_Send(s16 handle, void *data, s16 size);
 s16 NetTcp_Receive(s16 handle, void *data, s16 size);
 s16 NetTcp_Caller(s16 handle, s16 *caller, u32 *address, u16 *port);
@@ -214,7 +214,7 @@ s32 Net_Connect(s32 socket, NetSocketAddress *address, s32 size) {
         *__errno() = NET_EFAULT;
         return -1;
     }
-    handle = NetTcp_Connect(to->address, to->port, 0);
+    handle = Ave_TcpOpen(to->address, to->port, 0);
     if (handle < 0) {
         return handle;
     }
@@ -622,7 +622,7 @@ s32 Net_Close(s32 socket) {
         return -1;
     }
     if (found->type == NET_TCP) {
-        NetTcp_Close(found->handle);
+        Ave_TcpClose(found->handle);
         found->state = NET_SOCKET_CLOSING;
     } else if (found->type == NET_UDP) {
         Net_ReceiveAllUdp();
@@ -822,9 +822,9 @@ static s16 Net_UpdateSocket(register NetSocket *socket) {
     if (socket->state == NET_SOCKET_IDLE) {
         return 0;
     }
-    result = NetTcp_Status(socket->handle, &state, &unsent, &waiting);
+    result = Ave_TcpStat(socket->handle, &state, &unsent, &waiting);
     if (result < 0) {
-        NetTcp_Close(socket->handle);
+        Ave_TcpClose(socket->handle);
         socket->state = NET_SOCKET_CLOSING;
         return result;
     }

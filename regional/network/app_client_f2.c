@@ -18,6 +18,18 @@
 #define PAGE_CHUNK 0x2D2
 #define WAIT 1800
 #define NO_LIST 0xFFFF
+#ifdef VERSION_F2_PAL
+#define SEND_ROOM 0x100
+#define TOP_PAGE "06/%02d/TOP_INFOR.HTM" /* the player's language */
+#define STATES_CHUNK 12
+#define MESSAGE_COUNT 0x49
+#else
+#define SEND_ROOM 0x80
+#define TOP_PAGE "04/TOP_INFOR.HTM"
+#define STATES_CHUNK 4
+#define MESSAGE_COUNT 0x45
+#endif
+#define EXTRA_SIZE 0x100
 
 /* What the game wants from the server. */
 enum { APP_EVERYTHING, APP_PLAYERS, APP_RECORD, APP_PAGE, APP_PLAYER_LIST, APP_MODE5, APP_FAREWELL, APP_FIRST };
@@ -25,6 +37,23 @@ enum { APP_EVERYTHING, APP_PLAYERS, APP_RECORD, APP_PAGE, APP_PLAYER_LIST, APP_M
 enum { APP_REQUEST = 1, APP_ANSWER = 2, APP_NOTICE = 0x10 };
 
 enum { APP_START, APP_CONNECT, APP_EXCHANGE, APP_CLOSE, APP_FAILED = 7 };
+
+/* The steps of the conversation: most ask for something, and the step after it waits for the answer. */
+enum {
+    STEP_START, STEP_1, STEP_UNK60, STEP_UNK60_SENT, STEP_LISTS, STEP_LISTS_SENT, STEP_LIST_NAMES,
+    STEP_LIST_NAMES_SENT, STEP_LIST, STEP_LIST_SENT, STEP_PLAYERS, STEP_PLAYERS_SENT, STEP_STATES, STEP_STATES_SENT,
+    STEP_TIMES, STEP_TIMES_SENT, STEP_NEWS, STEP_NEWS_SENT, STEP_NEWS_PART, STEP_NEWS_PART_SENT, STEP_UNK5C,
+    STEP_UNK5C_SENT, STEP_22, STEP_FILE, STEP_FILE_SENT, STEP_NOTICES, STEP_NOTICES_SENT, STEP_NOTICE,
+    STEP_NOTICE_SENT, STEP_OPTIONS, STEP_OPTIONS_SENT, STEP_PAGE, STEP_PAGE_SENT, STEP_PAGE_DATA, STEP_PAGE_DATA_SENT,
+    STEP_ADDRESSES, STEP_ADDRESSES_SENT,
+#ifdef VERSION_F2_PAL
+    STEP_EXTRA, STEP_EXTRA_SENT, STEP_EXTRA_PART, STEP_EXTRA_PART_SENT,
+#endif
+    STEP_TEXTS, STEP_TEXTS_SENT, STEP_TEXT, STEP_TEXT_SENT, STEP_RECORD, STEP_RECORD_SENT, STEP_AGAIN,
+    STEP_AGAIN_SENT, STEP_GOODBYE, STEP_46, STEP_GOODBYE_SENT, STEP_TICKET, STEP_TICKET_SENT, STEP_HELLO_SENT,
+    STEP_NOTHING, STEP_NOTHING_SENT, STEP_NOTHING2, STEP_NOTHING2_SENT, STEP_TERMS, STEP_TERMS_SENT, STEP_TERMS_PART,
+    STEP_TERMS_PART_SENT, STEP_LINKS, STEP_LINKS_SENT, STEP_LINK, STEP_LINK_SENT
+};
 
 typedef struct AppHeader {
     u16 size;
@@ -266,9 +295,9 @@ extern int gWebPort;
 extern char gWebAddress[0x100];
 extern char gSnapAddress[0x100];
 extern u8 gAppLanguage;
-extern u8 gAppOption1[4];
-extern u8 gAppOption2[4];
-extern u8 gAppOption3[4];
+extern u8 gSessionDropSeconds[4];
+extern u8 gSessionReliableInterval[4];
+extern u8 gSessionPlainInterval[4];
 extern char gAppUserName[];
 extern char gAppUserPassword[];
 extern u8 gAppHasDisk;
@@ -286,7 +315,15 @@ extern u8 gAppCommandHigh[0x50];
 extern u8 gAppCommandLow[0x50];
 extern u8 gAppDirections[0x50];
 extern u8 gAppCategories[0x50];
-extern int (*gAppHandlers[0x45])(AppClient *client);
+#ifdef VERSION_F2_PAL
+/* The first texts in the player's language. */
+extern char **App_FirstNoticeTexts(void);
+extern s8 *App_FirstNoticeCount(void);
+extern char **App_FirstTerms(void);
+extern u32 gAppExtraSize;
+extern char gAppExtraText[EXTRA_SIZE];
+#endif
+extern int (*gAppHandlers[MESSAGE_COUNT])(AppClient *client);
 extern char *gAppKey;
 extern int (*gAppStates[8])(AppClient *client);
 extern char gAppDigits[];
@@ -333,7 +370,7 @@ void App_Init(int mode) {
     memset(&gAppServer, 0, sizeof(gAppServer));
     memset(&gAppClient, 0, sizeof(gAppClient));
     gAppClient.mode = mode;
-    gAppClient.sendRoom = 0x80;
+    gAppClient.sendRoom = SEND_ROOM;
     if ((int)gAppClient.sendRoom > 0xFFFF) {
         gAppClient.sendRoom = 0xFFFF;
     }
@@ -372,9 +409,15 @@ int App_InitEverything(void) {
     memset(gAppTermsWork, 0, 0x1000);
     memset(gAppLinksWork, 0, 0x1000);
     gAppFile.data = gAppFileBuffer;
+#ifdef VERSION_F2_PAL
+    gAppNoticeTextsIn = App_FirstNoticeTexts();
+    gAppNoticeCountIn = App_FirstNoticeCount();
+    gAppTermsIn = App_FirstTerms();
+#else
     gAppNoticeTextsIn = gAppFirstNoticeTexts;
     gAppNoticeCountIn = &gAppFirstNoticeCount;
     gAppTermsIn = gAppFirstTerms;
+#endif
     gAppNews.texts[0] = gAppNewsText[0];
     gAppNews.texts[1] = gAppNewsText[1];
     gAppPlayers.buffer = gAppPlayerBuffer;
@@ -841,6 +884,9 @@ int App_AnswerHello(AppClient *client) {
     char *password = gAppUserPassword;
     u8 info[4] = { 0 };
     DeviceStatus status = { 0 };
+#ifdef VERSION_F2_PAL
+    u8 language = gAppLanguage;
+#endif
     int result;
 
     DeviceGetOptionalStatus(&status.unk0, &status.unk2, &status.unk4, &status.unk6);
@@ -851,8 +897,13 @@ int App_AnswerHello(AppClient *client) {
     client->key = App_Read16(client);
     App_StartMessage(client, 0, APP_ANSWER, 0);
     App_WriteString(client, name);
+#ifdef VERSION_F2_PAL
+    App_Write8(client, 6);
+    App_Write8(client, language | 0x10);
+#else
     App_Write8(client, 4);
     App_Write8(client, 1);
+#endif
     App_WriteString(client, password);
     App_Write8(client, info[0]);
     App_Write8(client, info[1]);
@@ -862,7 +913,7 @@ int App_AnswerHello(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 50;
+    client->step = STEP_HELLO_SENT;
     return 0;
 }
 
@@ -874,7 +925,7 @@ int App_RequestUnk60(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 3;
+    client->step = STEP_UNK60_SENT;
     return 0;
 }
 
@@ -884,7 +935,7 @@ int App_OnUnk60(AppClient *client) {
     } else {
         gAppNews.unk60 = App_Read32(client);
     }
-    client->step = 16;
+    client->step = STEP_NEWS;
     return 0;
 }
 
@@ -896,7 +947,7 @@ int App_RequestTimes(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 15;
+    client->step = STEP_TIMES_SENT;
     return 0;
 }
 
@@ -921,7 +972,7 @@ int App_OnTimes(AppClient *client) {
         gAppNews.times[6] = App_Read16(client);
         gAppNews.times[7] = App_Read16(client);
     }
-    client->step = 4;
+    client->step = STEP_LISTS;
     return 0;
 }
 
@@ -933,7 +984,7 @@ int App_RequestUnk5C(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 21;
+    client->step = STEP_UNK5C_SENT;
     return 0;
 }
 
@@ -945,15 +996,15 @@ int App_OnUnk5C(AppClient *client) {
     }
     switch (client->mode) {
         case APP_RECORD:
-            client->step = 41;
+            client->step = STEP_RECORD;
             break;
         case APP_PLAYERS:
         case APP_EVERYTHING:
         case APP_FIRST:
-            client->step = 14;
+            client->step = STEP_TIMES;
             break;
         default:
-            client->step = 45;
+            client->step = STEP_GOODBYE;
             break;
     }
     return 0;
@@ -971,7 +1022,7 @@ int App_RequestOptions(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 30;
+    client->step = STEP_OPTIONS_SENT;
     return 0;
 }
 
@@ -985,15 +1036,15 @@ int App_OnOptions(AppClient *client) {
     if (client->mode == APP_EVERYTHING || client->mode == APP_FIRST) {
         value = App_Read32(client);
         if (value != 0) {
-            memcpy(gAppOption1, &value, 4);
+            memcpy(gSessionDropSeconds, &value, 4);
         }
         value = App_Read32(client);
         if (value != 0) {
-            memcpy(gAppOption2, &value, 4);
+            memcpy(gSessionReliableInterval, &value, 4);
         }
         value = App_Read32(client);
         if (value != 0) {
-            memcpy(gAppOption3, &value, 4);
+            memcpy(gSessionPlainInterval, &value, 4);
         }
         App_Read32(client);
         App_Read32(client);
@@ -1010,7 +1061,7 @@ int App_OnOptions(AppClient *client) {
         App_Read32(client);
         value = App_Read32(client);
     }
-    client->step = 31;
+    client->step = STEP_PAGE;
     return 0;
 }
 
@@ -1023,7 +1074,7 @@ int App_RequestNews(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 17;
+    client->step = STEP_NEWS_SENT;
     return 0;
 }
 
@@ -1048,7 +1099,7 @@ int App_OnNews(AppClient *client) {
                 return 0;
             }
             if (strncmp(gAppNews.title, gAppNews.newTitle, 0x1F) == 0) {
-                client->step = 20;
+                client->step = STEP_UNK5C;
             } else {
                 gAppNews.newCount = App_Read16(client);
                 if (gAppNews.newCount <= 0) {
@@ -1072,14 +1123,14 @@ int App_OnNews(AppClient *client) {
                     }
                 }
                 App_ForgetNews();
-                client->step = 18;
+                client->step = STEP_NEWS_PART;
             }
             client->fileAt = 0;
             gAppNews.at = 0;
             gAppNews.number = 0;
             break;
         case 2:
-            client->step = 20;
+            client->step = STEP_UNK5C;
             break;
         default:
             App_ForgetNews();
@@ -1100,7 +1151,7 @@ int App_RequestNewsPart(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 19;
+    client->step = STEP_NEWS_PART_SENT;
     return 0;
 }
 
@@ -1137,13 +1188,13 @@ int App_OnNewsPart(AppClient *client) {
             gAppNews.count = gAppNews.newCount;
             gAppNews.loaded = 1;
             strncpy(gAppNews.title, gAppNews.newTitle, sizeof(gAppNews.title));
-            client->step = 20;
+            client->step = STEP_UNK5C;
         } else {
-            client->step = 18;
+            client->step = STEP_NEWS_PART;
         }
     } else {
         gAppNews.at = end;
-        client->step = 18;
+        client->step = STEP_NEWS_PART;
     }
     if (gAppNews.sizes[number] != 0) {
         if (App_ReadText(client, gAppNews.texts[number] + at, size) < 0) {
@@ -1163,7 +1214,7 @@ int App_RequestNotices(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 26;
+    client->step = STEP_NOTICES_SENT;
     return 0;
 }
 
@@ -1191,9 +1242,9 @@ int App_OnNotices(AppClient *client) {
         }
         gAppNotices.at = 0;
         gAppNotices.number = 0;
-        client->step = 27;
+        client->step = STEP_NOTICE;
     } else {
-        client->step = 55;
+        client->step = STEP_TERMS;
     }
     return 0;
 }
@@ -1209,7 +1260,7 @@ int App_RequestNotice(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 28;
+    client->step = STEP_NOTICE_SENT;
     return 0;
 }
 
@@ -1234,7 +1285,7 @@ int App_OnNotice(AppClient *client) {
         App_Fail(client, -1);
         return 0;
     }
-    client->step = 27;
+    client->step = STEP_NOTICE;
     index = number;
     size = CHUNK;
     end = at + CHUNK;
@@ -1245,7 +1296,7 @@ int App_OnNotice(AppClient *client) {
         if (gAppNotices.number >= gAppNotices.count || gAppNotices.number >= 8) {
             gAppNotices.number = 0;
             gAppNotices.at = 0;
-            client->step = 55;
+            client->step = STEP_TERMS;
         }
     } else {
         gAppNotices.at = end;
@@ -1267,7 +1318,7 @@ int App_RequestTerms(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 56;
+    client->step = STEP_TERMS_SENT;
     return 0;
 }
 
@@ -1284,7 +1335,7 @@ int App_OnTerms(AppClient *client) {
         count = 2;
     }
     if (count == 0) {
-        client->step = 59;
+        client->step = STEP_LINKS;
     } else {
         gAppTerms.count = count;
         for (i = 0; i < count; i++) {
@@ -1293,7 +1344,7 @@ int App_OnTerms(AppClient *client) {
         }
         gAppTerms.at = 0;
         gAppTerms.number = 0;
-        client->step = 57;
+        client->step = STEP_TERMS_PART;
     }
     return 0;
 }
@@ -1309,7 +1360,7 @@ int App_RequestTermsPart(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 58;
+    client->step = STEP_TERMS_PART_SENT;
     return 0;
 }
 
@@ -1334,7 +1385,7 @@ int App_OnTermsPart(AppClient *client) {
         App_Fail(client, -1);
         return 0;
     }
-    client->step = 57;
+    client->step = STEP_TERMS_PART;
     index = number;
     size = CHUNK;
     end = at + CHUNK;
@@ -1345,7 +1396,7 @@ int App_OnTermsPart(AppClient *client) {
         if (gAppTerms.number >= gAppTerms.count || gAppTerms.number >= 2) {
             gAppTerms.number = 0;
             gAppTerms.at = 0;
-            client->step = 59;
+            client->step = STEP_LINKS;
         }
     } else {
         gAppTerms.at = end;
@@ -1364,7 +1415,7 @@ int App_RequestPage(AppClient *client) {
 
     client->unk9C = 0;
     if (client->givenPath == 0) {
-        sprintf(gAppPathBuffer, "04/TOP_INFOR.HTM", gAppLanguage);
+        sprintf(gAppPathBuffer, TOP_PAGE, gAppLanguage);
         client->path = gAppPathBuffer;
     } else {
         client->path = client->givenPath;
@@ -1384,7 +1435,7 @@ int App_RequestPage(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 32;
+    client->step = STEP_PAGE_SENT;
     return 0;
 }
 
@@ -1398,7 +1449,7 @@ int App_OnPageInfo(AppClient *client) {
     }
     answer = (u8)App_Read8(client);
     if (answer == 0) {
-        client->step = 45;
+        client->step = STEP_GOODBYE;
         return -62;
     }
     if (answer == 1) {
@@ -1413,16 +1464,16 @@ int App_OnPageInfo(AppClient *client) {
         client->pageSize = App_Read32(client);
         if (client->pageSize == 0) {
             if (client->mode == APP_PAGE) {
-                client->step = 45;
+                client->step = STEP_GOODBYE;
             } else if (client->mode == APP_EVERYTHING) {
-                client->step = 25;
+                client->step = STEP_NOTICES;
             } else {
-                client->step = 59;
+                client->step = STEP_LINKS;
             }
         } else {
             client->pageAt = 0;
             client->pageChunk = PAGE_CHUNK;
-            client->step = 33;
+            client->step = STEP_PAGE_DATA;
         }
     } else {
         App_Fail(client, -1);
@@ -1442,7 +1493,7 @@ int App_RequestPageData(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 34;
+    client->step = STEP_PAGE_DATA_SENT;
     return 0;
 }
 
@@ -1479,7 +1530,7 @@ int App_OnPageData(AppClient *client) {
         client->pageChunk = room - at;
         last = 1;
     } else {
-        client->step = 33;
+        client->step = STEP_PAGE_DATA;
     }
     if (App_ReadText(client, out, client->pageChunk) < 0) {
         App_Fail(client, -1);
@@ -1488,11 +1539,11 @@ int App_OnPageData(AppClient *client) {
     if (last) {
         client->resultSize = at + client->pageChunk;
         if (client->mode == APP_PAGE) {
-            client->step = 45;
+            client->step = STEP_GOODBYE;
         } else if (client->mode == APP_EVERYTHING) {
-            client->step = 25;
+            client->step = STEP_NOTICES;
         } else {
-            client->step = 59;
+            client->step = STEP_LINKS;
         }
     }
     client->pageAt = end;
@@ -1507,7 +1558,7 @@ int App_RequestTexts(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 38;
+    client->step = STEP_TEXTS_SENT;
     return 0;
 }
 
@@ -1526,7 +1577,7 @@ int App_OnTexts(AppClient *client) {
     }
     gAppNotices.count = count;
     if (count == 0) {
-        client->step = 2;
+        client->step = STEP_UNK60;
     } else {
         for (i = 0; i < count; i++) {
             k = i;
@@ -1536,7 +1587,7 @@ int App_OnTexts(AppClient *client) {
         }
         gAppNotices.at = 0;
         gAppNotices.number = 0;
-        client->step = 39;
+        client->step = STEP_TEXT;
     }
     return 0;
 }
@@ -1552,7 +1603,7 @@ int App_RequestText(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 40;
+    client->step = STEP_TEXT_SENT;
     return 0;
 }
 
@@ -1578,16 +1629,16 @@ int App_OnText(AppClient *client) {
             gAppNotices.number++;
             if (gAppNotices.number >= gAppNotices.count || gAppNotices.number >= 8) {
                 if (client->mode == APP_PAGE) {
-                    client->step = 45;
+                    client->step = STEP_GOODBYE;
                 } else {
-                    client->step = 2;
+                    client->step = STEP_UNK60;
                 }
             } else {
-                client->step = 39;
+                client->step = STEP_TEXT;
             }
         } else {
             gAppNotices.at = end;
-            client->step = 39;
+            client->step = STEP_TEXT;
         }
         if (App_ReadText(client, gAppWork + number * TEXT_SIZE + at + 0x1000, size) < 0) {
             App_Fail(client, -1);
@@ -1608,7 +1659,7 @@ int App_RequestLinks(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 60;
+    client->step = STEP_LINKS_SENT;
     return 0;
 }
 
@@ -1627,7 +1678,7 @@ int App_OnLinks(AppClient *client) {
     }
     gAppLinks.count = count;
     if (count == 0) {
-        client->step = 45;
+        client->step = STEP_GOODBYE;
     } else {
         for (i = 0; i < count; i++) {
             k = i;
@@ -1637,7 +1688,7 @@ int App_OnLinks(AppClient *client) {
         }
         gAppLinks.at = 0;
         gAppLinks.number = 0;
-        client->step = 61;
+        client->step = STEP_LINK;
     }
     return 0;
 }
@@ -1653,7 +1704,7 @@ int App_RequestLink(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 62;
+    client->step = STEP_LINK_SENT;
     return 0;
 }
 
@@ -1681,13 +1732,13 @@ int App_OnLink(AppClient *client) {
         gAppLinks.at = 0;
         gAppLinks.number++;
         if (gAppLinks.number >= gAppLinks.count || gAppLinks.number >= 8) {
-            client->step = 45;
+            client->step = STEP_GOODBYE;
         } else {
-            client->step = 61;
+            client->step = STEP_LINK;
         }
     } else {
         gAppLinks.at = end;
-        client->step = 61;
+        client->step = STEP_LINK;
     }
     if (App_ReadText(client, gAppLinksWork + number * LINK_SIZE + at, size) < 0) {
         App_Fail(client, -1);
@@ -1708,7 +1759,7 @@ int App_RequestAddresses(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 36;
+    client->step = STEP_ADDRESSES_SENT;
     return 0;
 }
 
@@ -1744,9 +1795,103 @@ int App_OnAddresses(AppClient *client) {
             strncpy(gSnapAddress, text, 0x100);
         }
     }
-    client->step = 29;
+#ifdef VERSION_F2_PAL
+    client->step = STEP_EXTRA;
+#else
+    client->step = STEP_OPTIONS;
+#endif
     return 0;
 }
+
+#ifdef VERSION_F2_PAL
+/* A text of up to 255 bytes that only the PAL disc asks for. What it is for is not known. */
+int App_RequestExtra(AppClient *client) {
+    int result;
+
+    App_StartMessage(client, 0x45, APP_REQUEST, 0);
+    App_Write8(client, 1);
+    result = App_Send(client);
+    if (result < -1) {
+        return result;
+    }
+    client->step = STEP_EXTRA_SENT;
+    return 0;
+}
+
+int App_OnExtra(AppClient *client) {
+    u32 size;
+
+    if (client->header->result == -1) {
+        App_Fail(client, 9);
+        return 0;
+    }
+    if ((u8)App_Read8(client) != 1) {
+        App_Fail(client, -1);
+        return 0;
+    }
+    size = App_Read32(client);
+    if (size >= EXTRA_SIZE) {
+        App_Fail(client, -1);
+        return 0;
+    }
+    if (size == 0) {
+        gAppExtraSize = 0;
+        client->step = STEP_OPTIONS;
+    } else {
+        gAppExtraSize = size;
+        memset(gAppExtraText, 0, EXTRA_SIZE);
+        client->fileAt = 0;
+        client->step = STEP_EXTRA_PART;
+    }
+    return 0;
+}
+
+int App_RequestExtraPart(AppClient *client) {
+    int result;
+    int size;
+
+    App_StartMessage(client, 0x47, APP_REQUEST, 0);
+    App_Write8(client, 1);
+    App_Write32(client, client->fileAt);
+    size = gAppExtraSize;
+    App_Write16(client, size - client->fileAt);
+    result = App_Send(client);
+    if (result < -1) {
+        return result;
+    }
+    client->step = STEP_EXTRA_PART_SENT;
+    return 0;
+}
+
+int App_OnExtraPart(AppClient *client) {
+    int size;
+    u32 end;
+    u32 at;
+
+    if (client->header->result == -1) {
+        App_Fail(client, 9);
+        return 0;
+    }
+    if ((u8)App_Read8(client) != 1) {
+        App_Fail(client, -1);
+        return 0;
+    }
+    at = App_Read32(client);
+    size = App_Read16(client);
+    end = at + size;
+    if (end >= gAppExtraSize || end >= EXTRA_SIZE) {
+        client->step = STEP_OPTIONS;
+    } else {
+        client->fileAt = end;
+        client->step = STEP_EXTRA_PART;
+    }
+    if (App_ReadText(client, gAppExtraText + at, size) < 0) {
+        App_Fail(client, -1);
+        return 0;
+    }
+    return 0;
+}
+#endif
 
 int App_RequestLists(AppClient *client) {
     int result;
@@ -1761,7 +1906,7 @@ int App_RequestLists(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 5;
+    client->step = STEP_LISTS_SENT;
     return 0;
 }
 
@@ -1777,7 +1922,7 @@ int App_OnLists(AppClient *client) {
     if (changed == 1) {
         gAppPlayers.unk4 = App_Read32(client);
         gAppPlayers.version = App_Read32(client);
-        client->step = 6;
+        client->step = STEP_LIST_NAMES;
         gAppPlayers.chunk = 8;
         gAppPlayers.asked = 0;
         gAppPlayers.done = 0;
@@ -1789,13 +1934,13 @@ int App_OnLists(AppClient *client) {
             gAppPlayers.done = 0;
             gAppPlayers.at = 0;
             gAppPlayers.list = 0;
-            client->step = 12;
+            client->step = STEP_STATES;
         } else {
             gAppPlayers.asked = 0;
             gAppPlayers.done = 0;
             gAppPlayers.at = 0;
             gAppPlayers.list = 0;
-            client->step = 8;
+            client->step = STEP_LIST;
         }
     } else {
         App_Fail(client, -1);
@@ -1814,7 +1959,7 @@ int App_RequestListNames(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 7;
+    client->step = STEP_LIST_NAMES_SENT;
     return 0;
 }
 
@@ -1874,7 +2019,7 @@ int App_OnListNames(AppClient *client) {
     gAppPlayers.asked += count;
     if (gAppPlayers.lists > gAppPlayers.asked) {
         gAppPlayers.list += count;
-        client->step = 6;
+        client->step = STEP_LIST_NAMES;
     } else {
         switch (client->mode) {
             case APP_PLAYER_LIST:
@@ -1885,12 +2030,12 @@ int App_OnListNames(AppClient *client) {
                         gAppPlayers.done += gAppPlayers.entries[i].count;
                     }
                 }
-                client->step = 8;
+                client->step = STEP_LIST;
                 break;
             default:
                 gAppPlayers.at = 0;
                 gAppPlayers.list = 0;
-                client->step = 8;
+                client->step = STEP_LIST;
                 break;
         }
     }
@@ -1907,7 +2052,7 @@ int App_RequestList(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 9;
+    client->step = STEP_LIST_SENT;
     return 0;
 }
 
@@ -1946,10 +2091,10 @@ int App_OnList(AppClient *client) {
                 gAppPlayers.entries[gAppPlayers.list].count = 0;
                 gAppPlayers.firstList = 0;
                 gAppPlayers.list = 0;
-                client->step = 4;
+                client->step = STEP_LISTS;
                 break;
             default:
-                client->step = 45;
+                client->step = STEP_GOODBYE;
                 break;
         }
     } else {
@@ -1957,14 +2102,14 @@ int App_OnList(AppClient *client) {
         if (changed == 1) {
             gAppPlayers.unk8 = App_Read32(client);
             gAppPlayers.entries[gAppPlayers.list].version = App_Read32(client);
-            client->step = 10;
+            client->step = STEP_PLAYERS;
         } else if (changed == 0) {
             gAppPlayers.done += gAppPlayers.entries[gAppPlayers.list].count;
             gAppPlayers.list++;
             if (gAppPlayers.lists > gAppPlayers.list && client->mode != APP_PLAYER_LIST) {
                 gAppPlayers.done = 0;
                 gAppPlayers.at = 0;
-                client->step = 8;
+                client->step = STEP_LIST;
             } else {
                 gAppPlayers.done = 0;
                 gAppPlayers.at = 0;
@@ -1974,10 +2119,10 @@ int App_OnList(AppClient *client) {
                 } else {
                     gAppPlayers.total = 0xFF;
                 }
-                client->step = 12;
+                client->step = STEP_STATES;
             }
         } else {
-            client->step = 4;
+            client->step = STEP_LISTS;
         }
         gAppPlayers.chunk = 8;
     }
@@ -1996,7 +2141,7 @@ int App_RequestPlayers(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 11;
+    client->step = STEP_PLAYERS_SENT;
     return 0;
 }
 
@@ -2027,10 +2172,10 @@ int App_OnPlayers(AppClient *client) {
                 gAppPlayers.entries[gAppPlayers.list].count = 0;
                 gAppPlayers.firstList = 0;
                 gAppPlayers.list = 0;
-                client->step = 4;
+                client->step = STEP_LISTS;
                 break;
             default:
-                client->step = 45;
+                client->step = STEP_GOODBYE;
                 break;
         }
     } else {
@@ -2138,7 +2283,7 @@ int App_OnPlayers(AppClient *client) {
         gAppPlayers.asked += gAppPlayers.total;
         if (gAppPlayers.entries[gAppPlayers.list].count > gAppPlayers.asked) {
             gAppPlayers.at += gAppPlayers.total;
-            client->step = 10;
+            client->step = STEP_PLAYERS;
         } else {
             for (i = gAppPlayers.done; i < 64; i++) {
                 if (gAppKnownLists[i] == gAppPlayers.list) {
@@ -2150,14 +2295,14 @@ int App_OnPlayers(AppClient *client) {
                 gAppPlayers.done = 0;
                 gAppPlayers.at = 0;
                 gAppPlayers.list = gAppPlayers.firstList;
-                client->step = 12;
+                client->step = STEP_STATES;
             } else {
                 gAppPlayers.list++;
                 if (gAppPlayers.lists > gAppPlayers.list) {
                     gAppPlayers.asked = 0;
                     gAppPlayers.done = 0;
                     gAppPlayers.at = 0;
-                    client->step = 8;
+                    client->step = STEP_LIST;
                 } else {
                     gAppPlayers.at = 0;
                     gAppPlayers.list = 0;
@@ -2169,7 +2314,7 @@ int App_OnPlayers(AppClient *client) {
                     gAppPlayers.asked = 0;
                     gAppPlayers.done = 0;
                     gAppPlayers.at = 0;
-                    client->step = 12;
+                    client->step = STEP_STATES;
                 }
             }
         }
@@ -2182,7 +2327,7 @@ int App_RequestStates(AppClient *client) {
     s8 i;
     int result;
 
-    gAppPlayers.chunk = 4;
+    gAppPlayers.chunk = STATES_CHUNK;
     left = gAppPlayers.entries[gAppPlayers.list].count - gAppPlayers.asked;
     if (gAppPlayers.chunk > left) {
         gAppPlayers.chunk = left;
@@ -2198,7 +2343,7 @@ int App_RequestStates(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 13;
+    client->step = STEP_STATES_SENT;
     return 0;
 }
 
@@ -2217,10 +2362,10 @@ int App_OnStates(AppClient *client) {
                 break;
             case APP_PLAYER_LIST:
             case APP_MODE5:
-                client->step = 4;
+                client->step = STEP_LISTS;
                 break;
             default:
-                client->step = 45;
+                client->step = STEP_GOODBYE;
                 break;
         }
     } else {
@@ -2244,7 +2389,7 @@ int App_OnStates(AppClient *client) {
         if (gAppPlayers.chunk > count - gAppPlayers.at) {
             gAppPlayers.chunk = count - gAppPlayers.at;
         }
-        client->step = 12;
+        client->step = STEP_STATES;
     } else {
         switch (client->mode) {
             case APP_EVERYTHING:
@@ -2254,13 +2399,13 @@ int App_OnStates(AppClient *client) {
                 if (++gAppPlayers.list < gAppPlayers.lists) {
                     gAppPlayers.asked = 0;
                     gAppPlayers.at = 0;
-                    client->step = 12;
+                    client->step = STEP_STATES;
                 } else {
-                    client->step = 45;
+                    client->step = STEP_GOODBYE;
                 }
                 break;
             case APP_PLAYER_LIST:
-                client->step = 16;
+                client->step = STEP_NEWS;
                 break;
             default:
                 App_Fail(client, -1);
@@ -2287,7 +2432,7 @@ int App_OnEnd(AppClient *client) {
         App_Fail(client, 9);
         return 0;
     }
-    client->step = 45;
+    client->step = STEP_GOODBYE;
     return 0;
 }
 
@@ -2316,14 +2461,14 @@ int App_SendRecord(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 42;
+    client->step = STEP_RECORD_SENT;
     return 0;
 }
 
 int App_OnRecordSent(AppClient *client) {
     AppHeader *header = client->header;
 
-    client->step = 45;
+    client->step = STEP_GOODBYE;
     if (header->result == -1) {
         return -59;
     }
@@ -2338,7 +2483,7 @@ int App_SendAgain(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 44;
+    client->step = STEP_AGAIN_SENT;
     return 0;
 }
 
@@ -2392,7 +2537,7 @@ int App_SendTicket(AppClient *client) {
     if (result < -1) {
         return result;
     }
-    client->step = 49;
+    client->step = STEP_TICKET_SENT;
     return 0;
 }
 
@@ -2416,7 +2561,7 @@ int App_OnTicket(AppClient *client) {
             }
             gAppMessage.text = gAppWork + 0x14;
         case 0:
-            client->step = 37;
+            client->step = STEP_TEXTS;
             break;
         default:
             App_Fail(client, -1);
@@ -2439,7 +2584,7 @@ int App_OnMove(AppClient *client) {
             return 0;
         }
     }
-    client->step = 45;
+    client->step = STEP_GOODBYE;
     gAppServer.moved = 1;
     return 0;
 }
@@ -2448,13 +2593,13 @@ int App_OnMove(AppClient *client) {
 int App_OnFileInfo(AppClient *client) {
     switch (client->mode) {
         case APP_PLAYERS:
-            client->step = 48;
+            client->step = STEP_TICKET;
             break;
         case APP_PAGE:
-            client->step = 31;
+            client->step = STEP_PAGE;
             break;
         case APP_RECORD:
-            client->step = 16;
+            client->step = STEP_NEWS;
             break;
         case APP_PLAYER_LIST:
             gAppPlayers.firstList = (int)client->givenPath;
@@ -2462,19 +2607,19 @@ int App_OnFileInfo(AppClient *client) {
             gAppPlayers.asked = 0;
             gAppPlayers.done = 0;
             gAppPlayers.list = gAppPlayers.firstList;
-            client->step = 8;
+            client->step = STEP_LIST;
             break;
         case APP_MODE5:
-            client->step = 4;
+            client->step = STEP_LISTS;
             break;
         case APP_FAREWELL:
-            client->step = 16;
+            client->step = STEP_NEWS;
             break;
         case APP_EVERYTHING:
         case APP_FIRST:
             gAppFile.exists = App_Read8(client);
             if (gAppFile.exists == 0) {
-                client->step = 35;
+                client->step = STEP_ADDRESSES;
             } else if (gAppFile.exists == 1) {
                 if (App_ReadText(client, client->fileName, 14) < 0) {
                     App_Fail(client, -1);
@@ -2488,7 +2633,7 @@ int App_OnFileInfo(AppClient *client) {
                 gAppFile.size = client->fileSize;
                 client->unk74 = App_Read32(client);
                 client->fileAt = 0;
-                client->step = 23;
+                client->step = STEP_FILE;
             } else {
                 App_Fail(client, -1);
                 return 0;
@@ -2516,7 +2661,7 @@ int App_RequestFile(AppClient *client) {
             return result;
         }
         client->fileAt += size;
-        client->step = 24;
+        client->step = STEP_FILE_SENT;
     }
     return 0;
 }
@@ -2549,9 +2694,9 @@ int App_OnFile(AppClient *client) {
             return 0;
         }
         if (client->fileSize == at + size) {
-            client->step = 45;
+            client->step = STEP_GOODBYE;
         } else {
-            client->step = 23;
+            client->step = STEP_FILE;
         }
     }
     return 0;
@@ -2674,7 +2819,7 @@ int App_Exchange(AppClient *client) {
         case 0:
             return 0;
     }
-    for (i = 0; i < 0x45; i++) {
+    for (i = 0; i < MESSAGE_COUNT; i++) {
         if (gAppDirections[i] != 8 && gAppCategories[i] == header->category &&
             gAppCommandHigh[i] == header->commandHigh && gAppCommandLow[i] == header->commandLow &&
             gAppHandlers[i] != 0) {
@@ -2692,189 +2837,197 @@ int App_Exchange(AppClient *client) {
     }
     result = 0;
     switch (client->step) {
-        case 0:
+        case STEP_START:
             App_StepProgress(client, 16, 1);
             break;
-        case 31:
+        case STEP_PAGE:
             App_StepProgress(client, 30, 1);
             result = App_RequestPage(client);
             break;
-        case 32:
+        case STEP_PAGE_SENT:
             App_StepProgress(client, 32, 1);
             break;
-        case 33:
+        case STEP_PAGE_DATA:
             App_StepProgress(client, 33, 2);
             result = App_RequestPageData(client);
             break;
-        case 34:
+        case STEP_PAGE_DATA_SENT:
             App_StepProgress(client, 49, 2);
             break;
-        case 25:
+        case STEP_NOTICES:
             App_StepProgress(client, 50, 1);
             result = App_RequestNotices(client);
             break;
-        case 26:
+        case STEP_NOTICES_SENT:
             App_StepProgress(client, 59, 1);
             break;
-        case 27:
+        case STEP_NOTICE:
             App_StepProgress(client, 60, 2);
             result = App_RequestNotice(client);
             break;
-        case 28:
+        case STEP_NOTICE_SENT:
             App_StepProgress(client, 80, 2);
             break;
-        case 2:
+        case STEP_UNK60:
             App_StepProgress(client, 30, 1);
             result = App_RequestUnk60(client);
             break;
-        case 3:
+        case STEP_UNK60_SENT:
             App_StepProgress(client, 31, 1);
             break;
-        case 4:
+        case STEP_LISTS:
             if (client->mode == APP_PLAYERS) {
                 App_StepProgress(client, 60, 1);
             }
             result = App_RequestLists(client);
             break;
-        case 5:
+        case STEP_LISTS_SENT:
             if (client->mode == APP_PLAYERS) {
                 App_StepProgress(client, 62, 1);
             }
             break;
-        case 6:
+        case STEP_LIST_NAMES:
             if (client->mode == APP_PLAYERS) {
                 App_StepProgress(client, 63, 2);
             }
             result = App_RequestListNames(client);
             break;
-        case 7:
+        case STEP_LIST_NAMES_SENT:
             if (client->mode == APP_PLAYERS) {
                 App_StepProgress(client, 70, 2);
             }
             break;
-        case 8:
+        case STEP_LIST:
             App_StepProgress(client, 71, 1);
             result = App_RequestList(client);
             break;
-        case 9:
+        case STEP_LIST_SENT:
             App_StepProgress(client, 74, 1);
             break;
-        case 10:
+        case STEP_PLAYERS:
             App_StepProgress(client, 75, 4);
             result = App_RequestPlayers(client);
             break;
-        case 11:
+        case STEP_PLAYERS_SENT:
             App_StepProgress(client, 84, 4);
             break;
-        case 12:
+        case STEP_STATES:
             App_StepProgress(client, 85, 1);
             result = App_RequestStates(client);
             break;
-        case 13:
+        case STEP_STATES_SENT:
             App_StepProgress(client, 89, 1);
             break;
-        case 14:
+        case STEP_TIMES:
             App_StepProgress(client, 58, 1);
             result = App_RequestTimes(client);
             break;
-        case 15:
+        case STEP_TIMES_SENT:
             App_StepProgress(client, 59, 1);
             break;
-        case 16:
+        case STEP_NEWS:
             App_StepProgress(client, 41, 1);
             result = App_RequestNews(client);
             break;
-        case 17:
+        case STEP_NEWS_SENT:
             App_StepProgress(client, 45, 1);
             break;
-        case 18:
+        case STEP_NEWS_PART:
             App_StepProgress(client, 46, 4);
             result = App_RequestNewsPart(client);
             break;
-        case 19:
+        case STEP_NEWS_PART_SENT:
             App_StepProgress(client, 55, 4);
             break;
-        case 20:
+        case STEP_UNK5C:
             App_StepProgress(client, 56, 1);
             result = App_RequestUnk5C(client);
             break;
-        case 21:
+        case STEP_UNK5C_SENT:
             App_StepProgress(client, 57, 1);
             break;
-        case 23:
+        case STEP_FILE:
             result = App_RequestFile(client);
             App_StepProgress(client, 17, 4);
             break;
-        case 24:
+        case STEP_FILE_SENT:
             App_StepProgress(client, 29, 4);
             break;
-        case 35:
+        case STEP_ADDRESSES:
             result = App_RequestAddresses(client);
             App_StepProgress(client, 30, 1);
             break;
-        case 36:
+        case STEP_ADDRESSES_SENT:
             App_StepProgress(client, 32, 1);
             break;
-        case 29:
+#ifdef VERSION_F2_PAL
+        case STEP_EXTRA:
+            result = App_RequestExtra(client);
+            break;
+        case STEP_EXTRA_PART:
+            result = App_RequestExtraPart(client);
+            break;
+#endif
+        case STEP_OPTIONS:
             result = App_RequestOptions(client);
             App_StepProgress(client, 30, 1);
             break;
-        case 30:
+        case STEP_OPTIONS_SENT:
             App_StepProgress(client, 32, 1);
             break;
-        case 37:
+        case STEP_TEXTS:
             App_StepProgress(client, 17, 1);
             result = App_RequestTexts(client);
             break;
-        case 38:
+        case STEP_TEXTS_SENT:
             App_StepProgress(client, 19, 1);
             break;
-        case 39:
+        case STEP_TEXT:
             App_StepProgress(client, 20, 2);
             result = App_RequestText(client);
             break;
-        case 40:
+        case STEP_TEXT_SENT:
             App_StepProgress(client, 29, 2);
             break;
-        case 41:
+        case STEP_RECORD:
             result = App_SendRecord(client);
             break;
-        case 43:
+        case STEP_AGAIN:
             result = App_SendAgain(client);
             break;
-        case 45:
+        case STEP_GOODBYE:
             App_StepProgress(client, 90, 1);
             result = App_SendGoodbye(client);
-            client->step = 47;
+            client->step = STEP_GOODBYE_SENT;
             break;
-        case 46:
+        case STEP_46:
             App_StepProgress(client, 91, 1);
             break;
-        case 47:
+        case STEP_GOODBYE_SENT:
             App_StepProgress(client, 93, 1);
             break;
-        case 48:
+        case STEP_TICKET:
             result = App_SendTicket(client);
             break;
-        case 51:
+        case STEP_NOTHING:
             result = App_RequestNothing(client);
             break;
-        case 53:
+        case STEP_NOTHING2:
             result = App_RequestNothing2(client);
             break;
-        case 55:
+        case STEP_TERMS:
             result = App_RequestTerms(client);
             break;
-        case 57:
+        case STEP_TERMS_PART:
             result = App_RequestTermsPart(client);
             break;
-        case 59:
+        case STEP_LINKS:
             result = App_RequestLinks(client);
             break;
-        case 61:
+        case STEP_LINK:
             result = App_RequestLink(client);
             break;
-        case 62:
+        case STEP_LINK_SENT:
             break;
     }
     if (result < 0) {

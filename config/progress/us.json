@@ -1,21 +1,21 @@
 {
-  "inputs": "c8d66303d4655245756bb84b20b6821ebd6f4a4d565f06a39b9f963594dd6e24",
+  "inputs": "ca686a2a0fb0f25f0fe30c9125a6b30be5ee5eeb481cc77bea390e233a5f493c",
   "tools": {
-    "us_gameplay.py": "61ddabe7f70b2f0ffda1763cbd52682104b12952765cc01da8552f17e2f395cd",
+    "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "4014e4568edb4dd8ba413955952166dc3e2fccd7212b0176321ff02022ce5e7a",
-    "region_progress.py": "7a82ef01140eff18a18bb44d6aeb06029551c8f8a001fc2db5761edbaa7dcfee",
+    "region_progress.py": "3c6ddf4d21ffb7a88c3ff607fda71c9750709d941e57c78cacca0b9cc6a33b2b",
     "region_only.py": "3f1c04d1ba3890e5da440a903bd5593db97064c4975a2d26e25e1085de3262ed"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "1460f77069e94a2dd74004c7663aefcfd138091c7f4e5fabb369c463f0f7a659",
-    "objects": "4cbd5abb0ff2d2c44cd18939b9f1a80669dbfcf3b485b3b215f636d52d1e2307",
-    "functions": "80105addf9f89d7a9de8d9ffaf21d1312bbfb65fc18096b11ea7684b3467cdf4",
-    "regional": "62094c95766e136f73266b6b93fa211b7e501d48308839711fa2ecaa8251ac68",
-    "report": "e657800587da0da7e12a76a910c0c72c39d054b891c64734a344b2a9cf5896b7",
+    "audit": "ed71fb31524d76703103b0d4aa7d60bfbf8ec29f6aa956f000a8f0c950cb7f20",
+    "objects": "48567184825dc4db7e27e7f344b74cb889c1b293d8f93c3e9e6ec0bbd420bac5",
+    "functions": "f7dfbabf7e256fcac6ce110a27d7be2a14ad1f9b15127347898c58cfaca2fdf5",
+    "regional": "22997063e1dc1cf3b3176ecf4e8ca398b9672e751790ba773d2238777b1ab1b2",
+    "report": "4635cfa46fe4bc6e70649de6c217553c8946d3a5fd8e1dbcf5c5d36580034f6c",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -26,6 +26,11 @@
         "name": "Job_SlideTwoDoorSlots",
         "address": 7592784,
         "size": 28
+      },
+      {
+        "name": "Job_RunLiftMenu",
+        "address": 7592832,
+        "size": 36
       },
       {
         "name": "Zone_PlaceActorAtKind1Pose",
@@ -46,6 +51,11 @@
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 7593232,
         "size": 32
+      },
+      {
+        "name": "Char_StepSideRoll",
+        "address": 7593264,
+        "size": 28
       },
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
@@ -343,6 +353,11 @@
         "size": 36
       },
       {
+        "name": "TalkCond_TimerValue",
+        "address": 7596960,
+        "size": 24
+      },
+      {
         "name": "condition_compare_actor_unsigned_d14",
         "address": 7596992,
         "size": 24
@@ -483,9 +498,29 @@
         "size": 24
       },
       {
+        "name": "GameTask_RunPhase",
+        "address": 7597920,
+        "size": 64
+      },
+      {
         "name": "GamePhase_ChangeRoom",
         "address": 7597984,
         "size": 32
+      },
+      {
+        "name": "GamePhase_WaitForOnlinePlayers",
+        "address": 7598048,
+        "size": 32
+      },
+      {
+        "name": "GamePhase_ShowResultsOnline",
+        "address": 7599232,
+        "size": 36
+      },
+      {
+        "name": "GamePhase_ShowResults",
+        "address": 7599280,
+        "size": 40
       },
       {
         "name": "GamePhase_ScenarioIntro",
@@ -668,6 +703,11 @@
         "size": 40
       },
       {
+        "name": "Char_UpdateHeadLook",
+        "address": 7602288,
+        "size": 28
+      },
+      {
         "name": "Char_ChoosePushStep",
         "address": 7602320,
         "size": 48
@@ -741,6 +781,11 @@
         "name": "Char_WalkThroughDoorAndLeave",
         "address": 7602944,
         "size": 36
+      },
+      {
+        "name": "Net_RecvFlagMsg",
+        "address": 7603168,
+        "size": 44
       },
       {
         "name": "serialize_actor_state_message_candidate",
@@ -968,6 +1013,11 @@
         "size": 24
       },
       {
+        "name": "gameplay_ui_update_dispatch",
+        "address": 7612144,
+        "size": 24
+      },
+      {
         "name": "func_006AE420",
         "address": 7612304,
         "size": 24
@@ -1028,6 +1078,11 @@
         "size": 28
       },
       {
+        "name": "Job_RunSevenStopLiftMenu",
+        "address": 7613536,
+        "size": 36
+      },
+      {
         "name": "Job_RunLightPuzzle",
         "address": 7613584,
         "size": 56
@@ -1056,18 +1111,160 @@
         "name": "Job_TurnRoomModelsAndBack",
         "address": 7613840,
         "size": 32
+      },
+      {
+        "name": "Job_PutFlagsByItemCountAndPair",
+        "address": 7613872,
+        "size": 32
       }
+    ],
+    "lone": [
+      "AlphaHunter_Init",
+      "AlphaHunter_Update",
+      "CharModel_ReleaseSlotAssets",
+      "Char_BounceHeadingOffWall",
+      "Char_GetStrideFrame",
+      "Char_HeldByLeechman",
+      "Char_HeldInLeapingJaws",
+      "Char_LinkFace",
+      "Char_LoadFaceMotion",
+      "Char_StepSideRoll",
+      "Char_StepTiltTurn",
+      "Char_TakeHitByKind",
+      "Char_UpdateFace",
+      "Char_UpdateHeadLook",
+      "Coll_AddObjectTriangle",
+      "Coll_NearestTriangleHitWithRadius",
+      "Coll_SphereVsTriangle",
+      "Crowd_ClearFigures",
+      "Eff_StepFollowCurveSeven",
+      "Effect_ResetPool",
+      "Effect_SelectVariant",
+      "Enemy58_Init",
+      "Enemy_GetAngleToPlayerOrOverride",
+      "Enemy_ScoreTargetInView",
+      "GamePhase_LeaveGame",
+      "GamePhase_ShowResults",
+      "GamePhase_ShowResultsOnline",
+      "GamePhase_WaitForOnlinePlayers",
+      "GameTask_RunPhase",
+      "Game_ClearAllSubsystems",
+      "Game_InitSession",
+      "GiantBee_Init",
+      "GiantBee_WanderInAir",
+      "Hit_SweepLine",
+      "ItemSlot_GetInfo",
+      "Job_AskThreeChoicesThenReply",
+      "Job_GiveEventToPlayer",
+      "Job_PlayModelCurvesOnCountdowns",
+      "Job_PutFlagsByItemCountAndPair",
+      "Job_RandomizeEightFlags",
+      "Job_RunLiftMenu",
+      "Job_RunSevenStopLiftMenu",
+      "Leechman_ChooseAction",
+      "Licker_WalkToGoalStep",
+      "Menu_LoadPlayerItems",
+      "Moth_Update",
+      "MsgPlay_GetModelNode",
+      "Msg_LoadEventFile",
+      "Msg_ReadEventFile",
+      "Msg_ReleaseSceneResources",
+      "Neptune_TakeHit",
+      "Net_RecvFlagMsg",
+      "Player_Step",
+      "Pose_LaunchArc",
+      "Room_FinishLoading",
+      "Room_StepVariantEActor",
+      "SaveNotice_Draw",
+      "Scr_StartEvent",
+      "SeveredArms_Init",
+      "SoundSlot_ResetPool",
+      "Speech_UpdateAll",
+      "TalkCond_TimerValue",
+      "Task_FadeOutRoomLights",
+      "Task_FlickerThenFadeLight",
+      "Task_TurnRoomModelWithOwner",
+      "Thanatos_UpdateScripted",
+      "Thanatos_WaitStep",
+      "TimedText_Request",
+      "Zombie_DropOnFlag",
+      "Zombie_GrabAWaitForHold",
+      "Zombie_Update",
+      "Zone_ResetPool",
+      "animate_z_rotation_child_using_split_curve_and_time_tables_candidate",
+      "apply_resource_health_status_effects_and_local_followups_candidate",
+      "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
+      "collision_proxy_request_class_zero_actor",
+      "construct_actor_attached_type32_effect_unless_definition_excludes_candidate",
+      "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
+      "copy_special_item_description",
+      "cycle_ui_subpage",
+      "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
+      "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
+      "draw_inventory_screen",
+      "draw_item_action_buttons",
+      "draw_item_screen_item_model",
+      "draw_menu_page_five",
+      "find_room_message_block",
+      "format_selected_item_text",
+      "func_00547530",
+      "func_005A5BA0",
+      "func_005DDFB0",
+      "func_0062CF10",
+      "func_00631290",
+      "func_00651E10",
+      "func_00652B30",
+      "func_0067B2C0",
+      "func_006897A0",
+      "func_006AB9D0",
+      "func_006C0840",
+      "func_006CCE30",
+      "func_006CCEE0",
+      "func_006D11C0",
+      "func_006D1FC0",
+      "gameplay_ui_update_dispatch",
+      "get_item_cell_text",
+      "init_in_game_menu",
+      "initialize_or_restore_actor_slot_models",
+      "instantiate_scene_global_color_program",
+      "interpret_context_filtered_room_script",
+      "load_files_screen_data",
+      "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
+      "lookup_halfword_from_one_two_matching",
+      "lookup_route_point_progress_byte",
+      "mark_member_bit",
+      "queue_ground_projected_effect",
+      "queue_menu_background",
+      "rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate",
+      "render_queued_resource_instance_with_position_state_candidate",
+      "report_item_transfer",
+      "reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_table_candidate",
+      "reset_ui_state_for_previous_subpage",
+      "route_or_apply_selected_actor_resource_notification_and_peer_cache",
+      "script_op_condition_mapped_resource_presence",
+      "script_op_set_grid_object_pos",
+      "script_op_warp_partner_to_room",
+      "search_room_route",
+      "set_inactive_auxiliary_descriptor_room_position_and_heading",
+      "set_remapped_model_slot_style_word",
+      "set_window_text_en",
+      "show_local_player_obtained_item_text",
+      "solve_two_link_model_constraint",
+      "task_slide_door_slot_along_z",
+      "task_swing_door_slot",
+      "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
+      "update_aligned_actor"
     ]
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "549dff7a2d4dcd58feac795c2ea4ec4473272273de858bb0da7d280109b07cf6",
-    "objects": "c2571512cb94e97a4c3d75b848c87233feccb4b6acf15f76a3d70ab9f1c02d64",
-    "functions": "4c558126897815b392be968c6d3a9f3aae018b851ac45c535e81a169e3317e73",
-    "regional": "a9ad94d120b61114e6eb1b2bf937c0d68c60209780c55121e6c58ae7143b4b68",
-    "report": "29497e48a96859af96b06eedf526112d9fee9cacd5fee41ac6d41e2be6c02822",
+    "audit": "00cdffcda9c2886071f41da2bba624c22627dbc22c1edf430f7b326a8f1ee61c",
+    "objects": "b9343eb197f0f9fc1abbd86cca3ad56b05106553cc8618bd930a92883951167a",
+    "functions": "7db0f6ad0ce674bf8f801e40121c3911bc8ab31017d219be9af01a24e3e8b416",
+    "regional": "d9d66377bd23e068b277438b6d0a007c0e81d2478eb6dc21877958a535ab148f",
+    "report": "421d8401935bbe9a59301b52242cf5f47905c72f0c370bbb1e4a0994d0a6e209",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1078,6 +1275,11 @@
         "name": "Job_SlideTwoDoorSlots",
         "address": 7593552,
         "size": 28
+      },
+      {
+        "name": "Job_RunLiftMenu",
+        "address": 7593600,
+        "size": 36
       },
       {
         "name": "Zone_PlaceActorAtKind1Pose",
@@ -1098,6 +1300,11 @@
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 7594000,
         "size": 32
+      },
+      {
+        "name": "Char_StepSideRoll",
+        "address": 7594032,
+        "size": 28
       },
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
@@ -1395,6 +1602,11 @@
         "size": 36
       },
       {
+        "name": "TalkCond_TimerValue",
+        "address": 7597728,
+        "size": 24
+      },
+      {
         "name": "condition_compare_actor_unsigned_d14",
         "address": 7597760,
         "size": 24
@@ -1535,9 +1747,34 @@
         "size": 24
       },
       {
+        "name": "GameTask_RunPhase",
+        "address": 7598688,
+        "size": 64
+      },
+      {
         "name": "GamePhase_ChangeRoom",
         "address": 7598752,
         "size": 32
+      },
+      {
+        "name": "GamePhase_WaitForOnlinePlayers",
+        "address": 7598816,
+        "size": 32
+      },
+      {
+        "name": "GamePhase_ShowResultsOnline",
+        "address": 7600000,
+        "size": 36
+      },
+      {
+        "name": "GamePhase_ShowResults",
+        "address": 7600048,
+        "size": 40
+      },
+      {
+        "name": "GamePhase_ScenarioIntro",
+        "address": 7600672,
+        "size": 40
       },
       {
         "name": "Dog_LeapAttackStep",
@@ -1715,6 +1952,11 @@
         "size": 40
       },
       {
+        "name": "Char_UpdateHeadLook",
+        "address": 7603056,
+        "size": 28
+      },
+      {
         "name": "Char_ChoosePushStep",
         "address": 7603088,
         "size": 48
@@ -1788,6 +2030,11 @@
         "name": "Char_WalkThroughDoorAndLeave",
         "address": 7603712,
         "size": 36
+      },
+      {
+        "name": "Net_RecvFlagMsg",
+        "address": 7603936,
+        "size": 44
       },
       {
         "name": "serialize_actor_state_message_candidate",
@@ -2015,6 +2262,11 @@
         "size": 24
       },
       {
+        "name": "gameplay_ui_update_dispatch",
+        "address": 7612912,
+        "size": 24
+      },
+      {
         "name": "func_006AE420",
         "address": 7613072,
         "size": 24
@@ -2075,6 +2327,11 @@
         "size": 28
       },
       {
+        "name": "Job_RunSevenStopLiftMenu",
+        "address": 7614304,
+        "size": 36
+      },
+      {
         "name": "Job_RunLightPuzzle",
         "address": 7614352,
         "size": 56
@@ -2103,18 +2360,162 @@
         "name": "Job_TurnRoomModelsAndBack",
         "address": 7614608,
         "size": 32
+      },
+      {
+        "name": "Job_PutFlagsByItemCountAndPair",
+        "address": 7614640,
+        "size": 32
       }
+    ],
+    "lone": [
+      "AlphaHunter_Init",
+      "AlphaHunter_Update",
+      "CharModel_ReleaseSlotAssets",
+      "Char_BounceHeadingOffWall",
+      "Char_GetStrideFrame",
+      "Char_HeldByLeechman",
+      "Char_HeldInLeapingJaws",
+      "Char_LinkFace",
+      "Char_LoadFaceMotion",
+      "Char_StepSideRoll",
+      "Char_StepTiltTurn",
+      "Char_TakeHitByKind",
+      "Char_UpdateFace",
+      "Char_UpdateHeadLook",
+      "Coll_AddObjectTriangle",
+      "Coll_NearestTriangleHitWithRadius",
+      "Coll_SphereVsTriangle",
+      "Crowd_ClearFigures",
+      "Eff_StepFollowCurveSeven",
+      "Effect_ResetPool",
+      "Effect_SelectVariant",
+      "Enemy58_Init",
+      "Enemy_GetAngleToPlayerOrOverride",
+      "Enemy_ScoreTargetInView",
+      "GamePhase_LeaveGame",
+      "GamePhase_ScenarioIntro",
+      "GamePhase_ShowResults",
+      "GamePhase_ShowResultsOnline",
+      "GamePhase_WaitForOnlinePlayers",
+      "GameTask_RunPhase",
+      "Game_ClearAllSubsystems",
+      "Game_InitSession",
+      "GiantBee_Init",
+      "GiantBee_WanderInAir",
+      "Hit_SweepLine",
+      "ItemSlot_GetInfo",
+      "Job_AskThreeChoicesThenReply",
+      "Job_GiveEventToPlayer",
+      "Job_PlayModelCurvesOnCountdowns",
+      "Job_PutFlagsByItemCountAndPair",
+      "Job_RandomizeEightFlags",
+      "Job_RunLiftMenu",
+      "Job_RunSevenStopLiftMenu",
+      "Leechman_ChooseAction",
+      "Licker_WalkToGoalStep",
+      "Menu_LoadPlayerItems",
+      "Moth_Update",
+      "MsgPlay_GetModelNode",
+      "Msg_LoadEventFile",
+      "Msg_Play",
+      "Msg_ReadEventFile",
+      "Msg_ReleaseSceneResources",
+      "Neptune_TakeHit",
+      "Net_RecvFlagMsg",
+      "Player_Step",
+      "Pose_LaunchArc",
+      "Room_FinishLoading",
+      "Room_StepVariantEActor",
+      "SaveNotice_Draw",
+      "Scr_StartEvent",
+      "SeveredArms_Init",
+      "SoundSlot_ResetPool",
+      "Speech_UpdateAll",
+      "TalkCond_TimerValue",
+      "Task_FadeOutRoomLights",
+      "Task_FlickerThenFadeLight",
+      "Task_TurnRoomModelWithOwner",
+      "Thanatos_UpdateScripted",
+      "Thanatos_WaitStep",
+      "TimedText_Request",
+      "Zombie_DropOnFlag",
+      "Zombie_GrabAWaitForHold",
+      "Zombie_Update",
+      "Zone_ResetPool",
+      "animate_z_rotation_child_using_split_curve_and_time_tables_candidate",
+      "apply_resource_health_status_effects_and_local_followups_candidate",
+      "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
+      "collision_proxy_request_class_zero_actor",
+      "construct_actor_attached_type32_effect_unless_definition_excludes_candidate",
+      "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
+      "copy_special_item_description",
+      "cycle_ui_subpage",
+      "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
+      "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
+      "draw_inventory_screen",
+      "draw_item_action_buttons",
+      "draw_item_screen_item_model",
+      "draw_menu_page_five",
+      "find_room_message_block",
+      "format_selected_item_text",
+      "func_00547530",
+      "func_005A5BA0",
+      "func_005DDFB0",
+      "func_0062CF10",
+      "func_00631290",
+      "func_00651E10",
+      "func_00652B30",
+      "func_0067B2C0",
+      "func_006897A0",
+      "func_006AB9D0",
+      "func_006C0840",
+      "func_006CCE30",
+      "func_006CCEE0",
+      "func_006D11C0",
+      "func_006D1FC0",
+      "gameplay_ui_update_dispatch",
+      "get_item_cell_text",
+      "init_in_game_menu",
+      "initialize_or_restore_actor_slot_models",
+      "instantiate_scene_global_color_program",
+      "interpret_context_filtered_room_script",
+      "load_files_screen_data",
+      "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
+      "lookup_halfword_from_one_two_matching",
+      "lookup_route_point_progress_byte",
+      "mark_member_bit",
+      "queue_ground_projected_effect",
+      "queue_menu_background",
+      "rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate",
+      "render_queued_resource_instance_with_position_state_candidate",
+      "report_item_transfer",
+      "reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_table_candidate",
+      "reset_ui_state_for_previous_subpage",
+      "route_or_apply_selected_actor_resource_notification_and_peer_cache",
+      "script_op_condition_mapped_resource_presence",
+      "script_op_set_grid_object_pos",
+      "script_op_warp_partner_to_room",
+      "search_room_route",
+      "set_inactive_auxiliary_descriptor_room_position_and_heading",
+      "set_remapped_model_slot_style_word",
+      "set_window_text_en",
+      "show_local_player_obtained_item_text",
+      "solve_two_link_model_constraint",
+      "task_slide_door_slot_along_z",
+      "task_swing_door_slot",
+      "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
+      "update_aligned_actor"
     ]
   },
   "SLUS_209.84": {
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "8ec016173d83d0fa8ba32ef74d67c4aa793ff6a0c0f87758c32a11047f9e1ddc",
-    "objects": "166f02a0eae2ff0deeae665a4dba89ac745ce7dc49cc20de2556c9ac4254976c",
-    "functions": "3ccdb811cbfec51b81b60087958f0161d85c284b4c490e187bcc70868a1fec76",
-    "regional": "a8531f19dc18bb00618093b200d12af05cd84979ffca1233feb6b1f9cf860bdc",
-    "report": "82f85f62ed227ff09dd601506eb5deb5031f410ae202c1570d4bb0d8275433af",
+    "audit": "441c939b98552e7911109170eec0cbfb3310ce7e5462ef77cdaaf99ae63dea3b",
+    "objects": "5551661a1c442419db28ec81a5e1580eed4b6301e9e3aa4764e1aa24302d2b9d",
+    "functions": "e021d488570d31b69ea5e01d02ceb2a15b624c4934ea6c53bdd20fd9f4445883",
+    "regional": "eeea4faf6cf6beb4a8a288fb6c73e899e4ac6d7549f096d9004f60e3e7a8577b",
+    "report": "3585eb9de49c298379d4c9f282a07c532d4b71167ab698c135819e8069b250d8",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -2127,9 +2528,19 @@
         "size": 24
       },
       {
+        "name": "Char_CheckAimStep",
+        "address": 7995920,
+        "size": 220
+      },
+      {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 7996144,
         "size": 32
+      },
+      {
+        "name": "Char_StepSideRoll",
+        "address": 7996192,
+        "size": 28
       },
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
@@ -2239,6 +2650,11 @@
       {
         "name": "func_0058E6A0",
         "address": 7997584,
+        "size": 28
+      },
+      {
+        "name": "Job_AskToResetSetCounter",
+        "address": 7997680,
         "size": 28
       },
       {
@@ -2402,6 +2818,11 @@
         "size": 36
       },
       {
+        "name": "TalkCond_TimerValue",
+        "address": 7999904,
+        "size": 24
+      },
+      {
         "name": "func_005CB440",
         "address": 7999936,
         "size": 24
@@ -2535,6 +2956,41 @@
         "name": "GamePhase_ChangeRoom",
         "address": 8000832,
         "size": 32
+      },
+      {
+        "name": "GamePhase_PlayMessage",
+        "address": 8000864,
+        "size": 24
+      },
+      {
+        "name": "GamePhase_WaitForOnlinePlayers",
+        "address": 8000896,
+        "size": 32
+      },
+      {
+        "name": "func_005CFFF0",
+        "address": 8001008,
+        "size": 72
+      },
+      {
+        "name": "func_005D06A0",
+        "address": 8001088,
+        "size": 84
+      },
+      {
+        "name": "ResultScreen_DrawPlayersDifficulty",
+        "address": 8001392,
+        "size": 24
+      },
+      {
+        "name": "GamePhase_ShowResultsOnline",
+        "address": 8001536,
+        "size": 36
+      },
+      {
+        "name": "GamePhase_ShowResults",
+        "address": 8001584,
+        "size": 40
       },
       {
         "name": "GamePhase_ScenarioIntro",
@@ -2747,6 +3203,11 @@
         "size": 24
       },
       {
+        "name": "Enemy_ScoreAll",
+        "address": 8004416,
+        "size": 24
+      },
+      {
         "name": "func_00628FB0",
         "address": 8004736,
         "size": 32
@@ -2777,6 +3238,11 @@
         "size": 40
       },
       {
+        "name": "Char_UpdateHeadLook",
+        "address": 8005136,
+        "size": 28
+      },
+      {
         "name": "Char_ChoosePushStep",
         "address": 8005168,
         "size": 48
@@ -2795,6 +3261,11 @@
         "name": "Char_TakeIfNearer",
         "address": 8005296,
         "size": 24
+      },
+      {
+        "name": "Char_PlaceInNewRoom",
+        "address": 8005488,
+        "size": 32
       },
       {
         "name": "Char_StartWalkMotion",
@@ -2850,6 +3321,11 @@
         "name": "Char_StepRowOfBlows",
         "address": 8005872,
         "size": 88
+      },
+      {
+        "name": "Char_StepWaitForTouchF2",
+        "address": 8005968,
+        "size": 48
       },
       {
         "name": "Enemy18_SetStepTimer",
@@ -2962,6 +3438,11 @@
         "size": 88
       },
       {
+        "name": "Speech_Update",
+        "address": 8007856,
+        "size": 28
+      },
+      {
         "name": "func_006A07D0",
         "address": 8008112,
         "size": 32
@@ -3057,6 +3538,16 @@
         "size": 44
       },
       {
+        "name": "draw_options_screen",
+        "address": 8013856,
+        "size": 28
+      },
+      {
+        "name": "update_options_screen",
+        "address": 8013888,
+        "size": 52
+      },
+      {
         "name": "Npc65_Update",
         "address": 8013984,
         "size": 32
@@ -3147,6 +3638,11 @@
         "size": 44
       },
       {
+        "name": "Job_RunThreeDigitLock",
+        "address": 8014624,
+        "size": 24
+      },
+      {
         "name": "Enemy44_StepHoldTarget",
         "address": 8014720,
         "size": 24
@@ -3186,6 +3682,205 @@
         "address": 8015568,
         "size": 52
       }
+    ],
+    "lone": [
+      "AlphaHunter_InitF2",
+      "Caterpillar_ChooseMove",
+      "Caterpillar_StepWatchForPrey",
+      "Caterpillar_TiltToFloor",
+      "Caterpillar_WaitBeforeNextMove",
+      "CharModel_ReleaseSlotAssets",
+      "Char_CheckAimStep",
+      "Char_FindThingInView",
+      "Char_GetStrideFrame",
+      "Char_LinkFace",
+      "Char_LoadFaceMotion",
+      "Char_PickEnemyInReach",
+      "Char_PlaceHandItem",
+      "Char_PlaceInNewRoom",
+      "Char_SendOwnState",
+      "Char_SetPulseLight",
+      "Char_StepSideRoll",
+      "Char_StepWaitForTouchF2",
+      "Char_TickGaugeFlags",
+      "Char_UpdateFace",
+      "Char_UpdateHeadLook",
+      "Char_UseHandItem",
+      "Coll_SphereVsTriangle",
+      "Command_UpdateEndFlags",
+      "Crowd_ClearFigures",
+      "Dog_StartF2",
+      "Dog_StepLeap",
+      "Door_MendAndMoveSwitch",
+      "Eff_StepFollowCurveSeven",
+      "Effect_QueueList1",
+      "Effect_ResetPool",
+      "Effect_SelectVariant",
+      "Effect_SpawnAtBoneByKind",
+      "Effects_LoadTextureLists",
+      "Enemy35_Update",
+      "Enemy41_TakeHit",
+      "Enemy41_TakeHitB",
+      "Enemy41_TiltToFloor",
+      "Enemy41_Update",
+      "Enemy41_UpdateB",
+      "Enemy44_StepWalkToSpot",
+      "Enemy45_Start",
+      "Enemy58_Start",
+      "Enemy_ChaseOrPickStepA",
+      "Enemy_ChaseOrPickStepB",
+      "Enemy_FireAtShotSpots",
+      "Enemy_GetAngleToPlayerOrOverride",
+      "Enemy_ListActive",
+      "Enemy_LookForRival",
+      "Enemy_PickBestPlayer",
+      "Enemy_RunFrameUnhittable",
+      "Enemy_ScoreAll",
+      "Enemy_ScoreTargetInView",
+      "Enemy_StayAtTargetHead",
+      "Enemy_StepHurtMotion",
+      "Enemy_WaitForCharacterInView",
+      "Enemy_WritePlaceTiltMsg6",
+      "GamePhase_LeaveGame",
+      "GamePhase_PlayMessage",
+      "GamePhase_ResumeSuspendedGame",
+      "GamePhase_RunPlay",
+      "GamePhase_ShowResults",
+      "GamePhase_ShowResultsOnline",
+      "GamePhase_WaitForOnlinePlayers",
+      "GameTask_Run",
+      "Game_ClearAllSubsystems",
+      "Game_InitSession",
+      "Game_LoadMapAfterSpeech",
+      "GiantBee_Init",
+      "GiantBee_WanderInAir",
+      "Grid_AddRoomTriangle",
+      "Hit_RollDamage",
+      "Inventory_DrawVirusPercent",
+      "ItemNotice_SendOrShow",
+      "ItemObj_New",
+      "ItemSlot_GetFullCount",
+      "ItemSlot_GetInfo",
+      "Job_AskToResetSetCounter",
+      "Job_RunSignLock",
+      "Job_RunThreeDigitLock",
+      "Job_SetLampPattern",
+      "Msg_LoadEventFile",
+      "Msg_LoadResources",
+      "Msg_ReadEventFile",
+      "Msg_RunFrame",
+      "Msg_TickCue",
+      "Npc_PlaceFromScenario",
+      "Npc_SetUpFromTable",
+      "Placement_CreateRoomEnemies",
+      "Player_ResetProgressF2",
+      "Players_Update",
+      "ResultScreen_DrawPlayersDifficulty",
+      "RoomCamera_RunItemOrDoorView",
+      "RoomObj_BuildBlockedGrid",
+      "Room_FinishLoading",
+      "Scenario_LoadData",
+      "SeveredArms_Init",
+      "Shot_Update",
+      "SoundSlot_ResetPool",
+      "Speech_Update",
+      "Speech_UpdateAll",
+      "TalkCond_TimerValue",
+      "Talk_Update",
+      "Task_LightFollowPlayer",
+      "Task_ShakeCameraByKeys",
+      "TentacleTip_LeapAtTarget",
+      "Thanatos_StepStand",
+      "Thanatos_UpdateScripted",
+      "TimedText_Request",
+      "Zombie_WaitForEventThenLeave",
+      "Zone_ResetPool",
+      "Zone_ShowMessageOnEntryF2",
+      "apply_model_style_override_and_advance_interaction_records_candidate",
+      "apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence",
+      "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
+      "cache_ten_localized_resource_strings_in_bounded_slots_candidate",
+      "classify_interaction_status_from_room_masks_and_scene_slot_state_candidate",
+      "clear_text_window",
+      "cycle_ui_subpage",
+      "dispatch_scene_record_operation",
+      "dispatch_step_5D7DE0",
+      "draw_inventory_screen",
+      "draw_item_action_buttons",
+      "draw_options_screen",
+      "draw_yes_no_question",
+      "format_selected_item_text",
+      "func_00547530",
+      "func_0055DA90",
+      "func_00561940",
+      "func_00586940",
+      "func_0058B640",
+      "func_005A5BA0",
+      "func_005C10C0",
+      "func_005C5A20",
+      "func_005CFFF0",
+      "func_005D06A0",
+      "func_00629DC0",
+      "func_00631EE0",
+      "func_00637630",
+      "func_00651E10",
+      "func_00652B30",
+      "func_0067ED70",
+      "func_006897A0",
+      "func_006899A0",
+      "func_0068D570",
+      "func_0068F4A0",
+      "func_006ACB10",
+      "func_006C4300",
+      "func_006CCE30",
+      "func_006CCEE0",
+      "func_006D0830",
+      "func_006D36F0",
+      "func_006E75A0",
+      "func_006F89F0",
+      "func_0070AE60",
+      "func_00713D80",
+      "get_item_cell_text",
+      "init_in_game_menu",
+      "initialize_or_restore_actor_slot_models",
+      "instantiate_scene_global_color_program",
+      "instantiate_table_driven_render_effect_or_delayed_effect_spawner",
+      "interpret_context_filtered_room_script",
+      "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
+      "load_screen_data_packs",
+      "load_spawn_table_and_place_actors",
+      "lookup_halfword_from_one_two_matching",
+      "pickup_confirmation_ui_service",
+      "postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate",
+      "queue_ground_projected_effect",
+      "queue_menu_background",
+      "rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate",
+      "render_queued_resource_instance_with_position_state_candidate",
+      "render_registered_timer_digits_or_pulsing_status_glyph_candidate",
+      "report_item_transfer",
+      "request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate",
+      "reset_ui_state_for_previous_subpage",
+      "resolve_scenario_callback_pointer",
+      "run_room_item_take_request",
+      "script_op_1aa_condition_single_actor",
+      "script_op_clear_strided_halfword_bank",
+      "script_op_warp_partner_to_room",
+      "search_room_route",
+      "service_auxiliary_descriptor_delayed",
+      "service_scene_record_request",
+      "set_inactive_auxiliary_descriptor_room_position_and_heading",
+      "set_room_offset_from_camera",
+      "show_item_notice_lines",
+      "show_local_player_obtained_item_text",
+      "solve_two_link_model_constraint",
+      "start_files_background",
+      "task_slide_door_slot_along_z",
+      "task_swing_door_slot",
+      "test_selected_control_lock_byte_or_player_BA0_mask80000_candidate",
+      "tick_actor_saved_transform_restore_sequence_candidate",
+      "update_nearest_npc_choice",
+      "update_options_screen",
+      "update_resource_instance_list_and_conditional_followup_candidate"
     ]
   }
 }
