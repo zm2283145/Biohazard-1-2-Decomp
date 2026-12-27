@@ -109,7 +109,7 @@ s32 find_archive_member_index_by_name(RoomPart *pt, const char *name) {
 void service_online_file_load(void) {
     s32 m;
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
     update_loading_screen();
 #endif
     if (gOptions.sessionReady == 0) {
@@ -118,7 +118,9 @@ void service_online_file_load(void) {
     m = get_session_mode_byte();
     switch (m) {
     case 1:
+#ifndef VERSION_F1_PAL
         func_822180();
+#endif
         break;
     case 0:
     case 2:

@@ -467,7 +467,7 @@ void place_scenario_icon_in_config(s8 *w) {
             w[1] = 0;
         }
         if ((s = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != 0) {
-            *(s16 *)(w + 0x26) = strlen(s) * 10 + 0x84;
+            *(s16 *)(w + 0x26) = SHOWN_LENGTH(s) * 10 + 0x84;
             *(s16 *)(w + 0x28) = 0x6C;
             *(s16 *)(w + 0x22) = (s8)read_profile_record_byte_one_when_valid(*(s8 *)gLobbyDialogGrow)
                     + BY_GAME(0x5F, 0x63);

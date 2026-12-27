@@ -1734,18 +1734,6 @@ void __cnet_SendReq_MatchBattleCode(void) {
     Write_Socket(&send_work);
 }
 
-/* __cnet_SendReq_AnnexExit: request to the lobby server, annex exit.
-   Sends the request to leave the annex (0x6211); returns the packet's sequence number.
-   Both games. */
-// src: guess in Capcom's pattern; the same shape as MH1 0x005A3470
-int __cnet_SendReq_AnnexExit(void) {
-    int cmd = SetSendCommand(&send_work, LBS_CMD(0xD5, 0xDA)) & 0xFFFF;
-
-    SetSendCommandLen(&send_work);
-    Write_Socket(&send_work);
-    return cmd;
-}
-
 /* __cnet_SendReq_RoomProperty: request to the lobby server, room property.
    Asks for a room's property; returns the packet's sequence number.
    Both games. */

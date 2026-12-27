@@ -972,7 +972,7 @@ s8 *pad_name_to_36(s8 *name) {
 
     memset(D_006A72B0, 0, 0x40);
     memset(D_006A72B0, 0x20, F2_REG(0x24, 0x19, 0x11));
-    len = strlen((char *)name);
+    len = SHOWN_LENGTH((char *)name);
     for (i = 0; i < len; i++) {
         D_006A72B0[i] = name[i];
     }

@@ -17,6 +17,15 @@
 #define LBS_CMD(file1, file2) (file1)
 #endif
 
+/* The length of a text the lobby shows. PAL File 2 asks the text drawing code (SLES_533.19 main 0x1AE3E0) where the
+   other builds call strlen. */
+#ifdef VERSION_F2_PAL
+int measure_text_width(); /* no parameter list: the files that use it declare it with char * or with u8 * */
+#define SHOWN_LENGTH(s) measure_text_width((void *)(s))
+#else
+#define SHOWN_LENGTH(s) strlen(s)
+#endif
+
 /* The regional builds (VERSION_F1_US, or NETFRONT_REGIONAL for File 2 US and PAL) have 8 bytes more between
  * 0x45C and 0x498, and 0x50 (File 1) or 0x70 (File 2) more between 0x982 and 0xFA6 (measured from the discs' code). */
 #if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)

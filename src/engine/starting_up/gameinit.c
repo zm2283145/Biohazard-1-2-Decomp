@@ -232,12 +232,23 @@ void initialize_small_unaligned_bump_arena(u32 base, u32 size) {
     gSmallArena.left = size;
 }
 
-/* Takes size bytes from the small bump allocator and returns their address, or 0 when it is full.
+/* Takes size bytes from the small bump allocator and returns their address, or 0 when it is full. In PAL File 1 a size
+   of -1 takes all that is left.
    Both games. */
 u32 alloc_small_arena_bytes(u32 size) {
     Arena *a = &gSmallArena;
     u32 p = 0;
 
+#ifdef VERSION_F1_PAL
+    if (size == -1) {
+        size = a->left;
+        if (size != 0) {
+            p = a->base + a->used;
+            a->used += size;
+            a->left = 0;
+        }
+    } else
+#endif
     if (a->left >= size) {
         p = a->base + a->used;
         a->used += size;

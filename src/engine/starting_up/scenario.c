@@ -271,6 +271,21 @@ void load_scenario_movie_archive(void) {
     while (ADXF_GetPtStat(2) != 3) {
     }
 }
+#elif defined(VERSION_F1_PAL)
+s32 func_0034B080(u16 scenario);
+s32 begin_filename_AFS_load_using_shared_aligned_scratch_mode_zero(s32 ptid, const char *name, void *dir, void *buf);
+s32 ADXF_GetPtStat(s32 ptid);
+extern const char kMovieArchiveName[];      /* "BIN/%02d.dat" */
+
+/* The scenario's movie archive: partition 2, named by the scenario's place in the scenario list. */
+void load_scenario_movie_archive(void) {
+    char name[0x10];
+
+    sprintf(name, kMovieArchiveName, func_0034B080(gOptions.scenario));
+    begin_filename_AFS_load_using_shared_aligned_scratch_mode_zero(2, name, 0, D_0035C580);
+    while (ADXF_GetPtStat(2) != 3) {
+    }
+}
 #else
 /* The scenario's movie archive.
    File 1 only. */
@@ -566,9 +581,30 @@ void load_missing_lobby_textures(void) {
     buf = gOptionsWorkMemory[0];
     for (i = 0; i < FILE_PICS; i++) {
         if (!rescache_lookup_current(0x4000 + i)) {
+#ifdef VERSION_F2_PAL
+            s32 read;
+
+            switch (i) {
+            case 0:             /* the pictures with words on them */
+            case 2:
+            case 4:
+            case 5:
+            case 8:
+            case 22:
+                read = gfx_decode_image_dispatch(localize_file_name(gLobbyPictureFiles[i]), (void *)buf, 0x10001, 0);
+                break;
+            default:
+                read = gfx_decode_image_dispatch(gLobbyPictureFiles[i], (void *)buf, 0x10001, 0);
+                break;
+            }
+            if (read) {
+                rescache_alloc_load_variantA(0x4000 + i, buf);
+            }
+#else
             if (gfx_decode_image_dispatch(gLobbyPictureFiles[i], (void *)buf, 0x10001, 0)) {
                 rescache_alloc_load_variantA(0x4000 + i, buf);
             }
+#endif
         }
     }
 }
@@ -737,11 +773,32 @@ void refresh_spk_spm_resource_tables(void) {
     D_0048AC10.speechPlayed = v;
 }
 #else
+#ifdef VERSION_F2_US
+/* Marks the messages' second part empty, or with 0 the room's speech. */
+void clear_messages_or_speech(s32 messages) {
+    u8 *p;
+
+    if (messages != 0) {
+        p = (u8 *)((s32)gOptions.unk6C + 0x10000);
+    } else {
+        p = gOptions.speech;
+    }
+    *(s32 *)p = 0;
+}
+#endif
+
 /* The file all characters share, after the four players'. */
+#ifdef VERSION_F2_PAL
+#define SPEECH_PTR u8 *
+#define SHARED_FILE(buf, size) (buf + 4 * (size))
+#else
+#define SPEECH_PTR u32
+#define SHARED_FILE(buf, size) ((u8 *)(buf + 4 * (size)))
+#endif
 void refresh_spk_spm_resource_tables(void) {
     char name[128];
     s32 i;
-    u32 buf;
+    SPEECH_PTR buf;
     Options *o = &gOptions;
     s32 v = lookup_scene_auxiliary_resource_index();
     u8 *kind;
@@ -760,7 +817,7 @@ void refresh_spk_spm_resource_tables(void) {
     if (v < 0) {
         return;
     }
-    for (buf = (u32)gOptions.speech + SPK_FILES, i = 0, path = name; i < (s32)D_0023BE14;
+    for (buf = (SPEECH_PTR)gOptions.speech + SPK_FILES, i = 0, path = name; i < (s32)D_0023BE14;
          i++, buf += SPK_FILE_SIZE) {
         if ((model = gPlayers[i].npcModel) != 0) {
             if (model == 0x5B) {
@@ -786,15 +843,15 @@ void refresh_spk_spm_resource_tables(void) {
             bind_actor_or_common_spk_subtables((u8 *)buf, 0, i);
         }
     }
-    buf = (u32)gOptions.speech + SPK_FILES;
+    buf = (SPEECH_PTR)gOptions.speech + SPK_FILES;
     if (gOptions.useArchives == 0) {
         sprintf(name, D_002387B0, o->scenario, o->scenario, v SPEECH_LANGUAGE);
     } else {
         sprintf(name, D_002387E0, o->scenario, v SPEECH_LANGUAGE);
     }
-    n = gfx_decode_image_dispatch(path, (u8 *)(buf + 4 * SPK_FILE_SIZE), 0x10001, 0);
+    n = gfx_decode_image_dispatch(path, SHARED_FILE(buf, SPK_FILE_SIZE), 0x10001, 0);
     if (n > 0 && n < 0xC000) {
-        bind_actor_or_common_spk_subtables((u8 *)(buf + 4 * SPK_FILE_SIZE), 0, 4);
+        bind_actor_or_common_spk_subtables(SHARED_FILE(buf, SPK_FILE_SIZE), 0, 4);
     }
     for (spm = (u32)gOptions.speech + SPM_FILES, j = 0; j < (s32)D_0023BE14; j++, spm += SPM_FILE_SIZE) {
         if ((model = gPlayers[j].npcModel) != 0) {
@@ -821,15 +878,15 @@ void refresh_spk_spm_resource_tables(void) {
             bind_actor_or_common_spk_subtables((u8 *)spm, 1, j);
         }
     }
-    buf = (u32)gOptions.speech + SPM_FILES;
+    buf = (SPEECH_PTR)((u32)gOptions.speech + SPM_FILES);
     if (gOptions.useArchives == 0) {
         sprintf(name, D_00238850, o->scenario, o->scenario, v SPEECH_LANGUAGE);
     } else {
         sprintf(name, D_00238880, o->scenario, v SPEECH_LANGUAGE);
     }
-    n = gfx_decode_image_dispatch(path, (u8 *)(buf + 4 * SPM_FILE_SIZE), 0x10001, 0);
+    n = gfx_decode_image_dispatch(path, SHARED_FILE(buf, SPM_FILE_SIZE), 0x10001, 0);
     if (n > 0 && n < 0x8000) {
-        bind_actor_or_common_spk_subtables((u8 *)(buf + 4 * SPM_FILE_SIZE), 1, 4);
+        bind_actor_or_common_spk_subtables(SHARED_FILE(buf, SPM_FILE_SIZE), 1, 4);
     }
     D_0048AC10.speechPlayed = v;
 }

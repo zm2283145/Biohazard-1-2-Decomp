@@ -9,6 +9,7 @@ match credit.
 import bisect
 import csv
 import functools
+import hashlib
 import struct
 import sys
 from pathlib import Path
@@ -132,9 +133,41 @@ def handwritten(address, code):
     return never_c("", listing)
 
 
+MIN_EXACT = 5     # words of a short routine that must be the same to the bit; an empty function has only 2
+COPY = "Sony's _copyRefImage, which is handwritten on the Japanese discs too, in a later version: parallel (MMI) " \
+       "instructions, a trapping addi as the loop count, and its constant quadword inside the text section"
+VU0 = "Sine and cosine on the vector unit, which the Japanese discs do not have. Every step is a VU0 macro instruction, " \
+      "vnop and nop fill the delay slots, a j goes to a label inside the routine, and pi / 2 is loaded the way the " \
+      "assembler expands li.s, through $at"
+# Handwritten routines of the main executable that the Japanese discs have in another version or not at all, by the
+# start of the SHA-256 of their code without the padding after it.
+ASSEMBLY = {
+    "246b4aa0b4bd4a7e": COPY,  # SLUS_207.65_v1.01 and v2.00 0x143f28
+    "66991d8c91962934": VU0,   # SLUS_207.65_v1.01 0x18f110
+    "029bc6724b731499": VU0,   # SLUS_207.65_v1.01 0x18f240
+    "4dde4fa7e8969abf": VU0,   # SLUS_207.65_v1.01 0x18f340
+    "30c40d9211a99cd6": VU0,   # SLUS_207.65_v2.00 0x18f340
+    "f3503bcb6b90aefb": VU0,   # SLUS_207.65_v2.00 0x18f470
+    "8e763ebdb6218026": VU0,   # SLUS_207.65_v2.00 0x18f570
+    "f00c65848f3d78f3": COPY,  # SLES_515.89 0x141d78
+    "519974eb9711cc5f": VU0,   # SLES_515.89 0x186a10
+    "84414bdd3fc7b674": VU0,   # SLES_515.89 0x186b40
+    "49f526d88e0dbdce": VU0,   # SLES_515.89 0x186c40
+    "2ea2929833e08087": COPY,  # SLUS_209.84 0x124408
+    "2410e850038532b1": VU0,   # SLUS_209.84 0x1d8000
+    "ef8a13924a61953c": VU0,   # SLUS_209.84 0x1d8130
+    "73a801848cf64209": VU0,   # SLUS_209.84 0x1d8230
+    "82f791e3248e7edb": COPY,  # SLES_533.19 0x1421a8
+    "d90a53ace341167a": VU0,   # SLES_533.19 0x185870
+    "b09f2b12876861fa": VU0,   # SLES_533.19 0x1859a0
+    "700c418c65c596b9": VU0,   # SLES_533.19 0x185aa0
+}
+
+
 @functools.cache
 def japanese_handwritten():
-    """The code of the main executable's handwritten routines on the Japanese discs, less what the linker fills in."""
+    """The code of the main executable's handwritten routines on the Japanese discs: less what the linker fills in,
+    and for the ones too short to tell apart that way, the exact bytes."""
     from outbreak_regions import loaded_sections
     from region_recur import MIN_WORDS, shapes
     out = set()
@@ -144,7 +177,10 @@ def japanese_handwritten():
             for row in csv.DictReader(f):
                 if row["module"] == "main" and row["status"] == "handwritten":
                     start = int(row["address"], 16) - base
-                    code = trimmed(shapes(text[start:start + int(row["size"])]))
+                    body = text[start:start + int(row["size"])]
+                    if len(exact := bytes(body).rstrip(b"\0")) >= 4 * MIN_EXACT:
+                        out.add(exact)
+                    code = trimmed(shapes(body))
                     if len(code) >= MIN_WORDS:
                         out.add(code)
     return out
@@ -176,7 +212,10 @@ def unmatched(module, base, text, data, matches):
     for a in found:
         size = edges[bisect.bisect_right(edges, a)] - a
         code = text[a - base:a - base + size]
-        hand = module == "main" and (handwritten(a, code) or trimmed(shapes(code)) in japanese_handwritten())
+        body = bytes(code).rstrip(b"\0")
+        hand = module == "main" and (
+            handwritten(a, code) or hashlib.sha256(body).hexdigest()[:16] in ASSEMBLY
+            or not japanese_handwritten().isdisjoint((body, trimmed(shapes(code)))))
         rows.append((a, size, "handwritten" if hand else "original"))
     return rows
 

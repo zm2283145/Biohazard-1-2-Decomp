@@ -6,6 +6,7 @@
 #include "common.h"
 #include "libc/string_3.h"
 #include "capcom/types_4.h"
+#include "netwk_ver.h"
 
 #define MESSAGE_TAG_COUNT 11        /* the tags in D_005EBE50 */
 #define MESSAGE_TAG_END 8           /* the tag that ends the text */
@@ -43,7 +44,7 @@ void Message_StripTags(char *src, char *dst) {
                 break;
             default:
                 strcat(dst, D_006AE3C0);
-                dst += strlen(D_006AE3C0);
+                dst += SHOWN_LENGTH(D_006AE3C0);
                 break;
             }
         } else {

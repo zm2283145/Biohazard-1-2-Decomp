@@ -122,6 +122,10 @@ extern u8 D_003065BB[];
    Sets the font up over the VRAM block D_003065E4 holds, 0 when there is none.
    Both games. */
 s32 set_up_font_over_vram(s32 a, s32 b) {
+#ifdef VERSION_F2_PAL
+    gOptions.unk2A = 1;
+    return b;
+#else
 #if defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
     if (gOptions.unk3 == 2) {
         gOptions.unk2A = 1;
@@ -133,6 +137,7 @@ s32 set_up_font_over_vram(s32 a, s32 b) {
         return 0;
     }
     return set_up_picture_font_list(a, (u8 *)b, 0x80, D_003065E4[0]);
+#endif
 }
 
 /* Sets the width of the characters, their height and the step to the next line to size, on the list that text goes
@@ -852,6 +857,11 @@ void func_001B2C80(void) {
 /* Selects font 6, then clears the queued text lines and registers their draw callback.
    Both games. */
 void select_font6_reset_text_workspace(void) {
+#ifdef VERSION_F1_PAL
+    if (gOptions.fontReady == 1) {
+        return;
+    }
+#endif
     load_font_and_start_text_list(6);
     start_message_queue();
 }
@@ -1574,6 +1584,9 @@ void draw_text_at_cursor(char *s) {
 #else
 void draw_text_at_cursor(char *s) {
     /* match: the declaration order decides which locals get which saved registers */
+#ifdef VERSION_F2_US
+    s32 x;
+#endif
     s32 x0;
     u8 *glyph;
     u8 c2;
@@ -1618,6 +1631,17 @@ void draw_text_at_cursor(char *s) {
             continue;
         }
 #endif
+#ifdef VERSION_F2_US
+        x = dl->x;
+        if (dl->mode == 6) {    /* font 6: round brackets stand 2 closer to the text between them */
+            if (c == '(') {
+                dl->x = x - 2;
+            }
+            if (c == ')') {
+                dl->x += 2;
+            }
+        }
+#endif
         if ((c >= 0x80 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFF)) {
             c2 = *s++;
             if (c2 == 0) {
@@ -1653,6 +1677,9 @@ void draw_text_at_cursor(char *s) {
             p = append_font_texture_glyph_packet(dl, p, glyph, half);
             dl->count++;
         }
+#ifdef VERSION_F2_US
+        dl->x = x;
+#endif
         dl->x += dl->size >> half;
     }
     dl->ptr = p;

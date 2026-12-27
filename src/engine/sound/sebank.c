@@ -1461,6 +1461,14 @@ void flSndAllStop(void) {
    each set's entries with their own counter. The programs' write pointer starts from an integer sum
    (`(u32)table + count * 4`): as a pointer sum the compiler adds the table's 0x10 last. */
 #pragma optimization_level 4
+/* The bank whose waves are being copied, and how many it has. PAL File 2 points at both. */
+#ifdef VERSION_F2_PAL
+#define WAVE_BANK (*in)
+#define WAVE_COUNT (*cnt)
+#else
+#define WAVE_BANK D_003089F0[i]
+#define WAVE_COUNT vcnt[i]
+#endif
 /* Combines the headers of several sound banks into the single header of the merged bank: the waves, samples, sample
    sets and programs of each bank after the ones before, renumbered; each chunk padded with 0xFF to 16 bytes. Returns
    the header's size, or -4 when two banks use one program number. Capcom's name is HdMerge (Monster Hunter's).
@@ -1480,6 +1488,10 @@ s32 merge_sound_bank_metadata(u32 n, u8 **src, u8 *dst) {
     s32 *vagiTbl;
     u8 *fill;
     u8 *vagiOut;
+#ifdef VERSION_F2_PAL
+    HDINFO *in;
+    u16 *cnt;
+#endif
     u32 body;
     u16 vagiBase;
     s32 *smplTbl;
@@ -1588,11 +1600,17 @@ s32 merge_sound_bank_metadata(u32 n, u8 **src, u8 *dst) {
     vagiOut = (u8 *)(vagiTbl + (D_003089D0.vagi->max + 1));
     body = 0;
     for (i = 0; i < n; i++) {
-        if ((s32)D_003089F0[i].vagi != -1) {
-            for (j = 0; j < vcnt[i]; j++) {
-                s32 o = D_003089F0[i].vagi->offset[j];
+#ifdef VERSION_F2_PAL
+        in = &D_003089F0[i];
+#endif
+        if ((s32)WAVE_BANK.vagi != -1) {
+#ifdef VERSION_F2_PAL
+            cnt = &vcnt[i];
+#endif
+            for (j = 0; j < WAVE_COUNT; j++) {
+                s32 o = WAVE_BANK.vagi->offset[j];
                 if (o != -1) {
-                    HDVAGI *v = (HDVAGI *)(o + (s32)D_003089F0[i].vagi);
+                    HDVAGI *v = (HDVAGI *)(o + (s32)WAVE_BANK.vagi);
                     *vagiTbl++ = vagiOut - (u8 *)D_003089D0.vagi;
                     ((HDVAGI *)vagiOut)->offset = v->offset;
                     ((HDVAGI *)vagiOut)->rate = v->rate;
@@ -1604,7 +1622,7 @@ s32 merge_sound_bank_metadata(u32 n, u8 **src, u8 *dst) {
                     *vagiTbl++ = o;
                 }
             }
-            body += D_003089F0[i].head->body_size;
+            body += WAVE_BANK.head->body_size;
         }
     }
     vagiPad = 0x10 - ((vagiOut - (u8 *)D_003089D0.vagi) & 0xF);
