@@ -2227,10 +2227,10 @@ address,size,name,source
 0x635b50,424,Enemy_PickNpcTarget,src/game/enemies/targeting/targeting_f1.c
 0x635d00,192,func_00604690,src/game/enemies/targeting/targeting_2.c
 0x635dc0,284,Enemy_UpdatePlayerInterest,src/game/enemies/targeting/targeting_3.c
-0x635ee0,1232,,
+0x635ee0,1228,Enemy_ScoreAllTargets,src/game/enemies/targeting/targeting_3.c
 0x6363b0,944,,
 0x636760,104,Enemy_ForgetTargets,src/game/enemies/targeting/targeting.c
-0x6367d0,848,,
+0x6367d0,848,func_00605140,src/game/enemies/targeting/targeting.c
 0x636b20,36,func_00605490,src/game/enemies/targeting/targeting.c
 0x636b50,136,Enemy_DecayInterest,src/game/enemies/targeting/targeting.c
 0x636be0,176,derive_positive_counter,src/game/enemies/targeting/targeting_2.c
@@ -2663,7 +2663,7 @@ address,size,name,source
 0x66abf0,128,,
 0x66ac70,92,reset_actor_progression_modifiers_for_configured_actor_count_candidate,src/game/player/player_15.c
 0x66acd0,540,Player_RoomStartOwn,src/game/player/player_12.c
-0x66aef0,592,,
+0x66aef0,584,Player_RoomStartOther,src/game/player/player_12.c
 0x66b140,428,Player_RoomStart,src/game/player/player_12.c
 0x66b2f0,420,Players_RoomStart,src/game/player/player_12.c
 0x66b4a0,848,,
@@ -2821,7 +2821,7 @@ address,size,name,source
 0x681c10,88,invalidate_local_registry_ownership,src/game/player/player_4.c
 0x681c70,76,route_registry_member_state_type_one_notice,src/game/player/player_25_f1.c
 0x681cc0,80,,
-0x681d10,176,,
+0x681d10,172,classify_actor_action_A2,src/game/player/player_31_f1.c
 0x681dc0,1536,,
 0x6823c0,132,bind_effect_resource_id_model_index,src/game/player/player_3.c
 0x682450,92,find_resource_id,src/game/player/player_4.c
@@ -4120,7 +4120,7 @@ address,size,name,source
 0x6d99b0,112,append_file_icon_sprite,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6d9a20,2292,Map_DrawFloor,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6da320,376,list_room_map_parts,src/menus/inventory_map_and_files/files_and_map.c
-0x6da4a0,2704,,
+0x6da4a0,2692,Map_DrawDoors,src/menus/inventory_map_and_files/map_doors_draw.c
 0x6daf30,24,find_npc_floor,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6daf50,112,find_next_map_view,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6dafc0,264,find_floor_of_room,src/menus/inventory_map_and_files/files_and_map.c
@@ -4186,7 +4186,7 @@ address,size,name,source
 0x6dfca0,160,remember_far_player_position,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6dfd40,312,load_storage_cells,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6dfe80,268,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
-0x6dff90,368,,
+0x6dff90,368,rebuild_menu_player_list,src/menus/inventory_map_and_files/files_and_map_11.c
 0x6e0100,80,,
 0x6e0150,1264,,
 0x6e0640,784,,
@@ -4197,7 +4197,7 @@ address,size,name,source
 0x6e0c90,1332,func_006AE420,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6e11d0,20,show_obtained_file,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6e11f0,268,close_status_menu,src/menus/inventory_map_and_files/files_and_map.c
-0x6e1300,1088,,
+0x6e1300,1088,place_inventory_cursor,src/menus/inventory_map_and_files/files_and_map_9_f1.c
 0x6e1740,168,func_006AEE70,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6e17f0,48,,
 0x6e1820,204,close_menu_if_not_usable,src/menus/inventory_map_and_files/files_and_map_5.c
@@ -4410,9 +4410,9 @@ address,size,name,source
 0x6f8500,444,tick_actor_6f18a0_primary_four,src/game/enemies/thanatos/thanatos_5.c
 0x6f86c0,1228,MotionEvents_006C5480,src/game/player/player_3.c
 0x6f8b90,728,Actor_PlaceAtModelZone,src/game/not_sorted_yet/place_actor_from_scene_record.c
-0x6f8e70,912,,
+0x6f8e70,912,Actor_PlaceFromScenarioRecord,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6f9200,448,Zone_PlaceActorAtSide,src/game/not_sorted_yet/not_sorted_yet_8.c
-0x6f93c0,208,,
+0x6f93c0,208,Actor_PlaceFromRoomData,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x6f9490,780,Task_SlideModelSlotKeyframes,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6f97a0,664,Task_TurnRoomModelAboutY,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x6f9a40,560,Task_LiftRoomModelByCurve,src/game/not_sorted_yet/not_sorted_yet_51.c

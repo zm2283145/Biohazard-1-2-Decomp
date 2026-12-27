@@ -1,19 +1,19 @@
 {
-  "inputs": "52a9684d7f2a3bdc90f96b31950254281c0353e92a185947f05296ee3f323cd5",
+  "inputs": "baf3118044f8622c2cf92b5ab970237adcedd588a241ad9dff6b945148e77243",
   "tools": {
     "us_gameplay.py": "01fa172679956907c3f12496c78c1d3e3024c98daa86e2ad2a99b7cd5c9ac26c",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
-    "region_progress.py": "dad7f80be06498d6a1c5555d0e688df56e2e9df851aeea40e3e23cd48bc1e09f"
+    "region_progress.py": "1311251601f7a3509f6c92d90f207a3167686553c36c4c8a36c86fc7fba8494d"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "9db0d3cecd958427f715a80c85a1b30bd37b4f454c6e83c2357301adb5c8b61b",
-    "objects": "92fe4dd800cda7c04018e753b1613be43ffabfb47d86a0aee982910043677806",
+    "audit": "1460f77069e94a2dd74004c7663aefcfd138091c7f4e5fabb369c463f0f7a659",
+    "objects": "385b35fa5a78fabf6710dca43b781508c52a986378620268a50f52e729109b18",
     "functions": "20baed67ca6b7ca44d0d01db7dfb54c38d83044ded0592bfcd41d461dd977cd2",
-    "report": "6587095b3ee8a3733b98b1df63d56eb3ea11f479c4e2d924f328c4a72f126abd",
+    "report": "e090f786c355fabbd54e64d3b762e12fb8937e29d10f4084b9538a2dde40f8a2",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -686,6 +686,11 @@
         "size": 28
       },
       {
+        "name": "Player_RoomStartOther",
+        "address": 7602576,
+        "size": 32
+      },
+      {
         "name": "Char_StartWalkMotion",
         "address": 7602608,
         "size": 24
@@ -749,6 +754,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7603344,
         "size": 28
+      },
+      {
+        "name": "classify_actor_action_A2",
+        "address": 7603376,
+        "size": 88
       },
       {
         "name": "Npc_DispatchCommandStep",
@@ -1006,6 +1016,11 @@
         "size": 28
       },
       {
+        "name": "Actor_PlaceFromScenarioRecord",
+        "address": 7613440,
+        "size": 32
+      },
+      {
         "name": "Job_SlideModelSlotPair",
         "address": 7613488,
         "size": 28
@@ -1046,10 +1061,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "9b24cf65942d1c7e88c839b6bea506c470d40acda3ab65dad55d694b02d1fd31",
-    "objects": "4ae86a7288530212c4adb7193719f1244934869c4ba5244990088aacce65d873",
+    "audit": "549dff7a2d4dcd58feac795c2ea4ec4473272273de858bb0da7d280109b07cf6",
+    "objects": "06a568994278b4d62c2cd06a64333385f3bb25fa4e465fdf394f36979187546e",
     "functions": "ad6151d6c129b8232172589e0a7c62436c91a4cd7c369a962e2e22a99d0e9ae8",
-    "report": "e0909aec3a01c267ee3095ef63071a8006128d34e6112318f469c94daf24b906",
+    "report": "f61464bf2378eee410ea3b0ebe2d5bf75239212f09fe476f07f25cbb0f599f8a",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1717,6 +1732,11 @@
         "size": 28
       },
       {
+        "name": "Player_RoomStartOther",
+        "address": 7603344,
+        "size": 32
+      },
+      {
         "name": "Char_StartWalkMotion",
         "address": 7603376,
         "size": 24
@@ -1780,6 +1800,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7604112,
         "size": 28
+      },
+      {
+        "name": "classify_actor_action_A2",
+        "address": 7604144,
+        "size": 88
       },
       {
         "name": "Npc_DispatchCommandStep",
@@ -2037,6 +2062,11 @@
         "size": 28
       },
       {
+        "name": "Actor_PlaceFromScenarioRecord",
+        "address": 7614208,
+        "size": 32
+      },
+      {
         "name": "Job_SlideModelSlotPair",
         "address": 7614256,
         "size": 28
@@ -2077,10 +2107,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "abd2dd0a74a7e6f398f61b1b7fa946db1cb55eb34b10f1d251be1611b5a02e21",
-    "objects": "022c90c6322e1ae4fb67f3fe34891fe5421ad8861175832021c3e2f227ee395f",
+    "audit": "f8766de4c5bb8de4505eb7ff359b0edd70eaf2b2226f2cc7ddff972d112e277f",
+    "objects": "1e3bda9f3bfd6da3b43d2375b0afb7cb8dfe2dfe44cd1471cf6d9486c3696b2a",
     "functions": "74b037278f72597c6d4ed0e3b6e94936c221ef3dcba6e78fa073f4b092b8a88b",
-    "report": "437b7a83c834c9185414a4123e952940eb7bfd4832fc1da58965e316e5bdd973",
+    "report": "894aabb7f38af91f8fd80bd0e0d0b9b565767084ad1c928588dc37bb6a5df988",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -2543,6 +2573,11 @@
         "size": 32
       },
       {
+        "name": "Enemy30_CheckSavedPose",
+        "address": 8002240,
+        "size": 32
+      },
+      {
         "name": "Enemy45_ComeThroughDoor",
         "address": 8002304,
         "size": 44
@@ -2901,6 +2936,11 @@
         "name": "Zombie_ChooseStepByDoorStatus",
         "address": 8007472,
         "size": 28
+      },
+      {
+        "name": "update_saved_target_band",
+        "address": 8007504,
+        "size": 88
       },
       {
         "name": "func_006A07D0",

@@ -922,7 +922,7 @@ s32 func_0069C4C0(void *e_arg, RelocTimers *r) {
         for (i = 0; i < D_0023BE14; i++, p++) {
             if (p->active != 0 && Char_IsOutOfGame(p, 0) == 0 && p->room == D_006FD0A0[j]) {
                 f |= 2;
-                if (FIELD(p, u32, 0xBA0) & 2) {
+                if (FIELD(p, u32, CHR(0xBA0)) & 2) {
                     f |= 4;
                 }
             }
@@ -1017,7 +1017,7 @@ typedef struct {
 typedef struct {
     u8 thing[0xC0];
     f32 vel[3];             /* 0xC0: how far it moved this frame */
-    u8 padCC[0xCD8 - 0xCC];
+    u8 padCC[ENM(0xCD8) - 0xCC];
     u8 slots[0x10];         /* 0xCD8 */
     u8 padCE8[0xD28 - 0xCE8];
     f32 ceiling;            /* 0xD28: the ceiling's height, from D_0047092C when it starts */

@@ -1,19 +1,19 @@
 {
-  "inputs": "52a9684d7f2a3bdc90f96b31950254281c0353e92a185947f05296ee3f323cd5",
+  "inputs": "baf3118044f8622c2cf92b5ab970237adcedd588a241ad9dff6b945148e77243",
   "tools": {
     "us_gameplay.py": "01fa172679956907c3f12496c78c1d3e3024c98daa86e2ad2a99b7cd5c9ac26c",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
-    "region_progress.py": "dad7f80be06498d6a1c5555d0e688df56e2e9df851aeea40e3e23cd48bc1e09f"
+    "region_progress.py": "1311251601f7a3509f6c92d90f207a3167686553c36c4c8a36c86fc7fba8494d"
   },
   "SLES_515.89": {
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "b2f1b5d42d2af27b15ace80eccb139d45bf83716df1e68f568ed46a34d9fa9e6",
-    "objects": "be684309409431898051862f92a34d9e96f927c30837fc49552a29b4a8dab8b0",
+    "audit": "f35c4e67f0ea347d34d4cde4ce8b4f5fcd9b1121ad58b603114fe7dc1cda4b07",
+    "objects": "24dcdd92bc589ddb6f814bb4233f2c854b8ad4b87d0d8ebe7d7dc76448347d71",
     "functions": "b86b16d0eb849d8d40f6cba983993e5f38cb9c2826070b9c270f8ed8429a53f5",
-    "report": "352f2d467b6f057ce066a7e794368c1f775138a2a1617281af95a1b5d4d3ed0a",
+    "report": "7b6b335805e50fd8a2989f71e08705c7064f76e31e339390e6f45c888cd021bf",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -651,6 +651,11 @@
         "size": 28
       },
       {
+        "name": "Player_RoomStartOther",
+        "address": 7299616,
+        "size": 32
+      },
+      {
         "name": "Char_StartWalkMotion",
         "address": 7299648,
         "size": 24
@@ -961,10 +966,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "36cb35bf97c78f25b8501f39f15b4d940503a0a0dfa0839277493b595b055cbb",
-    "objects": "1a9d294fc6f622a6ec62a9d03b87b1d070596e1f19a5a93c12b05f8d2849af57",
+    "audit": "3cec3494487b0e569fe084f816c9dff1fd29b216002f8feade9268567d0621f5",
+    "objects": "75e04fbce4d173ad1eed3db59f575c9749d6e983ff87a6ced92093e81d62d519",
     "functions": "53df2ba25e7ecbac702d1dd8beec009f563920d0afb0ef9634211ed40b1c6657",
-    "report": "62e41af33dff97e7230602b204a76e1fb874746c5bd27b3707e512a1e341887b",
+    "report": "d3376010b934c6a1543d0bcd8d9df11b19019757f9c37b0379b073c10e56086e",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
@@ -1467,6 +1472,11 @@
         "size": 32
       },
       {
+        "name": "Enemy30_CheckSavedPose",
+        "address": 8138976,
+        "size": 32
+      },
+      {
         "name": "Enemy45_ComeThroughDoor",
         "address": 8139040,
         "size": 44
@@ -1735,6 +1745,11 @@
         "name": "Zombie_ChooseStepByDoorStatus",
         "address": 8143136,
         "size": 28
+      },
+      {
+        "name": "update_saved_target_band",
+        "address": 8143168,
+        "size": 88
       },
       {
         "name": "func_006A07D0",

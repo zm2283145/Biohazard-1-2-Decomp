@@ -2335,7 +2335,7 @@ address,size,name,source
 0x67fb20,108,Enemy30_HideInFlaggedRooms,src/game/enemies/type_30/type_30_f2.c
 0x67fb90,100,GMutant_IsOneWaiting,src/game/enemies/g_mutant/g_mutant.c
 0x67fc00,136,GMutant_MoveWaitingOne,src/game/enemies/g_mutant/g_mutant.c
-0x67fc90,224,,
+0x67fc90,216,Enemy30_CheckSavedPose,src/game/enemies/common/saved_pose_checks.c
 0x67fd70,28,Enemy30_EnterStep8,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
 0x67fd90,496,Enemy45_Update,src/game/enemies/zombie/type_45_update_and_choice_f2.c
 0x67ff80,720,,
@@ -4184,7 +4184,7 @@ address,size,name,source
 0x724220,192,Zombie_IsNotInHitOrDownStep,src/game/enemies/zombie/zombie_11_f2.c
 0x7242e0,424,Enemy_Wither,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x724490,52,select_actor_action_one_variant_from_session_mode_zero_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
-0x7244d0,192,,
+0x7244d0,192,update_saved_target_band,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x724590,24,func_006883F0,src/game/enemies/zombie/zombie_11_f2.c
 0x7245b0,48,func_00688410,src/game/enemies/zombie/zombie_18_f2.c
 0x7245e0,308,Zombie_PickHeadTurn,src/game/enemies/enemy_type_updates_f2.c

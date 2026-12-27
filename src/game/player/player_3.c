@@ -1208,7 +1208,7 @@ typedef struct {
     s8 unk551;              /* 0x551 */
     s8 lookBone;            /* 0x552 */
     s8 castsShadow;         /* 0x553 */
-    u8 pad554[0xB98 - 0x554];
+    u8 pad554[ENM(0xB98) - 0x554];
     u8 set;                 /* 0xB98 */
     u8 padB99[0xB9E - 0xB99];
     u8 unkB9E;              /* 0xB9E */

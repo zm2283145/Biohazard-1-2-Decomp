@@ -1045,8 +1045,8 @@ address,size,name,source
 0x588c80,180,Leechman_TakeItemStep,src/game/enemies/leechman/leechman_steps_f1.c
 0x588d40,552,Leechman_WalkToPoint,src/game/enemies/leechman/leechman.c
 0x588f70,280,Leechman_LeaveRoomStep,src/game/enemies/leechman/leechman_leave_room_f1.c
-0x589090,608,,
-0x5892f0,768,,
+0x589090,600,Leechman_UseDoorAction29,src/game/enemies/leechman/leechman_4_f1.c
+0x5892f0,756,Leechman_StrikeDoor,src/game/enemies/leechman/leechman_4_f1.c
 0x5895f0,424,Leechman_GlideStep,src/game/enemies/leechman/leechman_find_target_f1.c
 0x5897a0,56,Leechman_Attack,src/game/enemies/leechman/leechman_steps_f1.c
 0x5897e0,452,Leechman_SwipeTarget,src/game/enemies/leechman/leechman.c
@@ -1222,7 +1222,7 @@ address,size,name,source
 0x597db0,1144,query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x598230,236,transform_terminated_model_joint_collision_points_into_world_xyz_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
 0x598320,248,transform_terminated_collision_points_by_actor_matrix50_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
-0x598420,144,,
+0x598420,144,reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
 0x5984b0,124,reset_and_transform_collision_points_for_eight_active_primary_actors_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x598530,68,func_005ABB40,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x598580,112,,
@@ -1909,7 +1909,7 @@ address,size,name,source
 0x5d48e0,956,func_005EA8B0,src/game/player/motion_step_sounds.c
 0x5d4ca0,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_3.c
 0x5d4f50,1008,,
-0x5d5340,896,,
+0x5d5340,884,initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate,src/game/player/player_3.c
 0x5d56c0,236,Licker_RunMovingAction,src/game/enemies/licker/licker.c
 0x5d57b0,316,Licker_IdleStep,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
 0x5d58f0,404,Licker_WalkRouteStep,src/game/enemies/licker/licker_walk_route.c
@@ -1977,7 +1977,7 @@ address,size,name,source
 0x5db1a0,320,Licker_BuildMatrixAndMove,src/game/enemies/licker/licker_steps_2.c
 0x5db2e0,936,Licker_StepOntoWallAhead,src/game/enemies/licker/licker_steps_2.c
 0x5db690,2028,Licker_FollowSurfaceEdge,src/game/enemies/licker/licker_steps_2.c
-0x5dbe80,704,,
+0x5dbe80,704,Licker_SteerOffSurface,src/game/enemies/licker/licker_goal_and_heading_f1.c
 0x5dc140,628,Licker_ProbeSurfaces,src/game/enemies/licker/probe_surfaces.c
 0x5dc3c0,268,Licker_SnapToSurface,src/game/enemies/licker/licker.c
 0x5dc4d0,624,Licker_PitchToSlope,src/game/enemies/licker/licker_choose_close_attack.c
@@ -2206,10 +2206,10 @@ address,size,name,source
 0x5ee710,432,,
 0x5ee8c0,192,func_00604690,src/game/enemies/targeting/targeting_2.c
 0x5ee980,284,Enemy_UpdatePlayerInterest,src/game/enemies/targeting/targeting_3.c
-0x5eeaa0,1232,,
+0x5eeaa0,1228,Enemy_ScoreAllTargets,src/game/enemies/targeting/targeting_3.c
 0x5eef70,944,,
 0x5ef320,104,Enemy_ForgetTargets,src/game/enemies/targeting/targeting.c
-0x5ef390,848,,
+0x5ef390,848,func_00605140,src/game/enemies/targeting/targeting.c
 0x5ef6e0,36,func_00605490,src/game/enemies/targeting/targeting.c
 0x5ef710,136,Enemy_DecayInterest,src/game/enemies/targeting/targeting.c
 0x5ef7a0,176,derive_positive_counter,src/game/enemies/targeting/targeting_2.c
@@ -2485,7 +2485,7 @@ address,size,name,source
 0x6138e0,888,Scissortail_TakeHit,src/game/enemies/scissortail/scissortail_11.c
 0x613c60,516,accumulate_aligned_root_translation,src/game/enemies/scissortail/scissortail_8.c
 0x613e70,244,Scissortail_BuildMatrixAndMove,src/game/enemies/scissortail/scissortail_4.c
-0x613f70,848,,
+0x613f70,840,Scissortail_StepOntoWall,src/game/enemies/scissortail/scissortail_11.c
 0x6142c0,2380,Scissortail_FollowSurfaceEdge,src/game/enemies/scissortail/scissortail_4.c
 0x614c10,768,Scissortail_TurnFromWallAhead,src/game/enemies/scissortail/scissortail_11.c
 0x614f10,640,,
@@ -2638,7 +2638,7 @@ address,size,name,source
 0x623540,128,,
 0x6235c0,92,reset_actor_progression_modifiers_for_configured_actor_count_candidate,src/game/player/player_15.c
 0x623620,540,Player_RoomStartOwn,src/game/player/player_12.c
-0x623840,592,,
+0x623840,584,Player_RoomStartOther,src/game/player/player_12.c
 0x623a90,428,Player_RoomStart,src/game/player/player_12.c
 0x623c40,420,Players_RoomStart,src/game/player/player_12.c
 0x623df0,848,,
@@ -4195,7 +4195,7 @@ address,size,name,source
 0x699bf0,528,Thanatos_TakeHit,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
 0x699e00,16,func_006C4DA0,src/game/enemies/thanatos/thanatos_5.c
 0x699e10,308,Thanatos_CountTargetApartFrames,src/game/enemies/thanatos/thanatos_count_apart_frames.c
-0x699f50,672,,
+0x699f50,660,Thanatos_ShouldLeaveForTarget,src/game/enemies/thanatos/thanatos_count_apart_frames.c
 0x69a1f0,152,test_actor_6f18a0_cached_target_range,src/game/enemies/thanatos/thanatos_6.c
 0x69a290,120,test_actor_6f18a0_target_class_is_one,src/game/enemies/thanatos/thanatos_5.c
 0x69a310,44,enter_actor_6f18a0_primary_four_or_seven,src/game/enemies/thanatos/thanatos.c
@@ -4320,7 +4320,7 @@ address,size,name,source
 0x6a6500,112,func_006D12F0,src/game/scripts/scripts_2.c
 0x6a6570,468,func_006D1360,src/game/scripts/scripts_24.c
 0x6a6750,840,Scr_MotionStepSpawningFloorEffects,src/game/scripts/scripts_24.c
-0x6a6aa0,1904,,
+0x6a6aa0,1892,Thanatos_ScriptedLeapAlongRoute,src/game/scripts/scripts_24.c
 0x6a7210,304,,
 0x6a7340,116,func_006D20F0,src/game/scripts/scripts_f1.c
 0x6a73c0,1124,Thanatos_ScriptedChaseWalkStep,src/game/scripts/scripts_24.c
