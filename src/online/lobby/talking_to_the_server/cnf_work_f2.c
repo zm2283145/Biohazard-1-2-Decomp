@@ -22,8 +22,10 @@
 #include "cnf_work_f2_externs.h"
 #include "cnf_work_f2_decls.h"
 #include "capcom/browser.h"
+#include "capcom/net_save.h"
+#include "netwk_ver.h"
 
-#define NET_CNF_FILE_SIZE 0x1BEC
+#define NET_CNF_FILE_SIZE NET_SAVE_SIZE
 
 void CnfWork_SetupCardJob(s32);
 s32 CnfWork_RunCardJob(void);
@@ -585,7 +587,7 @@ s32 CnfWork_Connect(void) {
 s32 func_005CA660(void) {
     u8 *file = CNFile;       /* match: the file's address is taken first */
 
-    if ((s8)CNFile[0xC81] == 2) {
+    if ((s8)CNFile[F2_WEST(0xC81, 0xE10)] == 2) {
         gNetCnfWork->unk12 = 1;
         gNetCnfWork->unkC = 0;
         gNetCnfWork->unkC = 0;
@@ -594,7 +596,7 @@ s32 func_005CA660(void) {
         gNetCnfWork->unkC = 1;
     }
     gNetCnfWork->unk10 = 1;
-    return (s8)file[0xC81];
+    return (s8)file[F2_WEST(0xC81, 0xE10)];
 }
 
 /* Mode 0x23: opens KDDI's start page (CRS-top.jsp, the address at f2_D_005FCFE0) in the web browser and waits for

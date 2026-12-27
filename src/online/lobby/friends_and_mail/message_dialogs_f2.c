@@ -355,7 +355,7 @@ void UserSearch_StepAsk(NetF2Work *w, NetF2Dialog *d) {
                 request_bank12_sound_by_event(4);
                 return;
             }
-            if (w->target[w->unk13F0].id[0] != 0) {
+            if (NETF2_TARGET_KEY(w->target[w->unk13F0])[0] != 0) {
                 break;
             }
             w->unk13F0++;
@@ -363,7 +363,7 @@ void UserSearch_StepAsk(NetF2Work *w, NetF2Dialog *d) {
         d->sub = 1;
         start_request_timeout();
         w->request = 0x1E;
-        LobbyReq_SearchUser(w->target[w->unk13F0].id, UserSearch_TakeAnswer);
+        LobbyReq_SearchUser(NETF2_TARGET_KEY(w->target[w->unk13F0]), UserSearch_TakeAnswer);
         break;
     case 1:
         if (w->unk1044 != 0) {
@@ -405,7 +405,7 @@ void LobbyChoice_TakeEntry(NetF2Work *w, NetF2Dialog *d) {
     w->cur.unk6 = w->entry[d->sel].unk6;
     w->cur.kind = w->entry[d->sel].kind;
     memcpy(w->cur.name, w->entry[d->sel].name, 0x81);
-    memcpy(w->edit.id, w->target[d->sel].id, 8);
+    memcpy(w->edit.id, w->target[d->sel].id, NETF2_ID_LEN);
     memcpy(w->edit.name, w->target[d->sel].name, 0x10);
     w->yesNoCursor = 1;
     w->questionUp = 0;

@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > menus > menu_screens_f2.c */
 /* NETWK.BIN, File 2: building the widgets of its menu screens from tables, and their captions. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 #include "netwk_list_scroll.h"
@@ -41,7 +42,7 @@ void func_005AF620(NetF2Work *w) {
     w->unk43D = -1;
     w->menuCursor = w->unk901;
     clear_overlay_callback_pool();
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < F2_WEST(10, 8); i++) {
         t = allocate_first_free_overlay_callback();
         if (t != NULL) {
             F2MenuDef *d = &D_005E8520[i];
@@ -87,7 +88,7 @@ void func_005AF780(NetF2Work *w) {
     w->unk43D = -1;
     w->menuCursor = w->unk901;
     clear_overlay_callback_pool();
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < F2_WEST(12, 10); i++) {
         t = allocate_first_free_overlay_callback();
         if (t != NULL) {
             F2MenuDef2 *d = &D_005E8610[i];
@@ -168,7 +169,7 @@ void func_005B00C0(NetF2Work *w) {
     w->unk43D = -1;
     w->menuCursor = w->unk901;
     clear_overlay_callback_pool();
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < F2_WEST(12, 10); i++) {
         t = allocate_first_free_overlay_callback();
         if (t != NULL) {
             F2MenuDef2 *d = &D_005E8760[i];

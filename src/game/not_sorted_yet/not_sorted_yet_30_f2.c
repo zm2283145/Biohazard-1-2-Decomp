@@ -397,7 +397,7 @@ void func_00595390(s16 a, u8 b, f32 d, s16 c) {
    File 2 only. */
 void CollisionProxy_LoadRoomRecords(u8 *list) {
     u32 count = *(u32 *)(list + 4);
-    u8 *table = *(u8 **)(*(u8 **)0x313814 + 0x8000);
+    u8 *table = *(u8 **)(*(u8 **)&D_003065F4 + 0x8000);
     u32 i;
 
     for (i = 0; i < count; i++) {
@@ -438,7 +438,7 @@ void CollisionProxy_LoadRoomRecords(u8 *list) {
             D_00470090[proxy->unk40 * 0x60 + 0x4F54] = *(s32 *)rec;
             create_inactive_type85_proxy(proxy);
             proxy->unk3C = 1;
-            if (*(u16 *)0x3137BA == 1 && *(u16 *)0x3137BC == 1) {
+            if (*(u16 *)&gOptionsScenario == 1 && *(u16 *)&gOptionsRoom == 1) {
                 proxy->unk3C = 0;
             }
             break;
@@ -476,7 +476,7 @@ void CollisionProxy_LoadRoomRecords(u8 *list) {
             proxy->unk3C = 0;
             break;
         case 10:
-            *(f32 *)0x47507C = proxy->unk24;
+            *(f32 *)&D_0047092C = proxy->unk24;
             proxy->unk3C = 0;
             break;
         }

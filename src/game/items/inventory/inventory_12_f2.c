@@ -9,6 +9,7 @@
 #include "item.h"
 #include "game.h"
 #include "gamedecl.h"
+extern u8 D_0048C026[];
 void ItemSlot_SetItem(void *slot, s32 item);
 void ItemSlot_UseUp(u8 i);
 ItemInfo *ItemSlot_TypeInfo(ItemSlot *a);
@@ -60,7 +61,7 @@ s32 func_00587DC0(ItemSlot *a, ItemSlot *b, s32 c) {
 s32 func_00586CC0(ItemSlot *a, DrawObjFull *who) {
     u32 flags = ItemSlot_TypeInfo(a)->flags;
 
-    if (*(u8 *)0x491366 & 1) {
+    if (*(u8 *)D_0048C026 & 1) {
         return 2;
     }
     if (flags & 0x2000000) {

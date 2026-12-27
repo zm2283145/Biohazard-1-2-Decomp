@@ -5,6 +5,7 @@
    its drawing in inventory_drawing_f2.c. */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "inventory_screens_f2.h"
 #include "actord.h"
 #include "actor_f2.h"
@@ -629,14 +630,14 @@ void open_found_file(s32 n) {
 
     D_24B22C->unk307E = 0;
     D_24B22C->unk307F = 0;
-    FIELD(D_24B22C, u8 *, 0x3100) = NULL;
+    FIELD(D_24B22C, u8 *, MENU_AT(0x3100)) = NULL;
     D_24B22C->unk3077 = 0xFF;
     if (D_0076A6B8[0] != 0 && (p = D_0023BFB4) != NULL) {
         base = (u8 *)p;
         p++;
         if (disabled_feature_query_zero(0x5B) == 0) {
             k = 0;
-            for (i = 0; i < FIELD(D_24B22C, s16, 0x3078); i++) {
+            for (i = 0; i < FIELD(D_24B22C, s16, MENU_AT(0x3078)); i++) {
                 if (FlagBank_Test(i) == 1) {
                     if (k == n) {
                         D_24B22C->unk3077 = i;
@@ -655,10 +656,10 @@ void open_found_file(s32 n) {
         len = p[0];
         flags = p[1];
         from = p[2];
-        FIELD(D_24B22C, u8 *, 0x3100) = (u8 *)(p + 3);
-        decode_message_text_range((u8 *)D_24B22C + 0x3080, base, from, p[3]);
+        FIELD(D_24B22C, u8 *, MENU_AT(0x3100)) = (u8 *)(p + 3);
+        decode_message_text_range((u8 *)D_24B22C + MENU_AT(0x3080), base, from, p[3]);
         D_24B22C->unk307E = flags & 0xFFFF;
-        FIELD(D_24B22C, u8, 0x3108) = (flags & 0xFFFF0000) >> 16;
-        FIELD(D_24B22C, u8 *, 0x3104) = base + len;
+        FIELD(D_24B22C, u8, MENU_AT(0x3108)) = (flags & 0xFFFF0000) >> 16;
+        FIELD(D_24B22C, u8 *, MENU_AT(0x3104)) = base + len;
     }
 }

@@ -152,7 +152,7 @@ void load_first_page_of_choices(void) {
     int n;
     int i;
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
     if (lpSKey->symbolMode == 0) {
         return;
     }

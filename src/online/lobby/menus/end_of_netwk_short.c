@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > menus > end_of_netwk_short.c */
 /* NETWK.BIN: short functions at the end of the overlay. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_browser.h"
@@ -135,7 +136,7 @@ void show_notice_then_return_to_menu(NetFrontWork *w) {
         }
         break;
     case 3:
-        if (--w->countdown < 0 || input_pressed(0x30) != 0) {
+        if (--w->countdown < 0 || input_pressed((PAD_OK | PAD_BACK)) != 0) {
             w->step3++;
         }
         break;
@@ -540,7 +541,7 @@ void RoomMembers_TakeAnswer(NET_RES(res)) {
 void MatchEntry_TakeJoinAnswer(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (res.val == 0) {
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
         u16 num; /* SLUS_207.65 keeps the room number in a local of its own */
 
         cnetGet_Room_LastRecvNumber(&num);

@@ -268,6 +268,12 @@ PAL layout build includes it. The gameplay C is also compiled with `-DVERSION_F1
 the two US discs. As for PAL, a whole source file takes that build only when it adds
 placements and keeps every earlier one.
 
+The US and PAL builds of File 2 have the same larger item cell. Their gameplay C is also
+compiled with `-DVERSION_F2_US` or `-DVERSION_F2_PAL`, and a whole source file takes that
+build under the same rule. PAL File 2 script handlers that read their arguments once each
+and in order step through the list (`SCR_NEXT` in `include/script_args.h`), where the other
+builds index it from the start.
+
 Many gameplay files view an enemy through their own padding. Where a pad runs across 0xB1C,
 its ends are written `VER(o, o)`, so the PAL enemy variant (`PAL_ENEMY_VER`) moves them as
 it moves the shared enemy fields. Every other build reads the same numbers as before. The
@@ -300,6 +306,12 @@ The File 2 US and PAL front-end records have the same 8 extra bytes and 0x70 mor
 applies the same gaps to the other views of that work area (the room list and rankings). PAL File 1 rebuilds define
 `VERSION_F1_PAL` the same way. Only the regional rebuild uses
 these defines, so the Japanese objects do not change.
+
+The File 2 US and PAL rebuilds also define `VERSION_F2_US` or `VERSION_F2_PAL`. Their lobby
+sends File 1's server command numbers (`LBS_CMD`), keys a member by a 16-byte id and a
+target by its name, and keeps the tail of the File 2 front-end work at other offsets
+(`NF2()` in `include/netwk_f2.h`; `F2_WEST`, `F2_REG` and `F2_US` in `include/netwk_ver.h`
+choose a value by disc).
 
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
 game state and scene flag records. The record base and a second member must each have one

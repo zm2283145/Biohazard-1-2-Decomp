@@ -138,7 +138,7 @@ void load_screen_data_packs(void) {
         u8 *t = D_0023BFD0;
         D_0049134C[0] = 0;
         D_0049134D[0] = 0;
-        *(u8 **)0x313874 = t;
+        *(u8 **)&D_00306654 = t;
     }
 }
 #endif

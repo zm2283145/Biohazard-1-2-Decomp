@@ -2,6 +2,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "ver.h"
 #include "gamedecl.h"
 #include "thing.h"
@@ -236,9 +237,9 @@ s32 script_op_condition_predicate_equals_one(u32 *args) {
    Both games. */
 s32 script_op_set_type_one_packed_parameter(u32 *args) {
     ZoneRec *a;
-    u32 id = args[0];
-    u32 hi = args[1];
-    u32 lo = args[2];
+    u32 id = SCR_NEXT(args, 0);
+    u32 hi = SCR_NEXT(args, 1);
+    u32 lo = SCR_NEXT(args, 2);
 
     if (gFreeZoneCount == 0x80) {
         return 0;
@@ -284,9 +285,9 @@ s32 script_op_set_type_zero_two_word6c(u32 *args) {
     s32 id;
     s32 sub;
 
-    id = args[0];
-    v = args[1];
-    sub = args[2];
+    id = SCR_NEXT(args, 0);
+    v = SCR_NEXT(args, 1);
+    sub = SCR_NEXT(args, 2);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }
@@ -395,9 +396,9 @@ s32 func_0065C8F0(u32 *args) {
    Both games. */
 s32 func_0065C9A0(u32 *args) {
     ZoneRec *a;
-    s32 id = args[0];
-    s32 v = args[1];
-    u8 b = args[2];
+    s32 id = SCR_NEXT(args, 0);
+    s32 v = SCR_NEXT(args, 1);
+    u8 b = SCR_NEXT(args, 2);
 
     if (gFreeZoneCount == 0x80) {
         return 0;
@@ -636,10 +637,10 @@ s32 script_op_create_callback_task_5d93f0(u32 *args) {
 
     task = create_callback_task(NULL, request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate);
     if (task != NULL) {
-        task->id = args[0];
-        task->x = (f32)args[1];
-        task->y = (f32)args[2];
-        task->z = (f32)args[3];
+        task->id = SCR_NEXT(args, 0);
+        task->x = (f32)SCR_NEXT(args, 1);
+        task->y = (f32)SCR_NEXT(args, 2);
+        task->z = (f32)SCR_NEXT(args, 3);
     }
     return 0;
 }
@@ -770,7 +771,7 @@ s32 script_op_store_global_word_49f784(u32 *args) {
    Both games. */
 s32 script_op_create_linked_task_type_five(u32 *args) {
     void *cb;
-    u8 id = args[0];
+    u8 id = SCR_NEXT(args, 0);
     LinkedTask *t;
 
     if ((cb = resolve_scenario_callback_pointer(id)) == NULL) {
@@ -785,8 +786,8 @@ s32 script_op_create_linked_task_type_five(u32 *args) {
     t->unk18 = 0;
     t->unk3 = id;
     t->unk28 = 0;
-    t->unk4 = args[1];
-    t->unk5 = args[2];
+    t->unk4 = SCR_NEXT(args, 1);
+    t->unk5 = SCR_NEXT(args, 2);
     t->callback = cb;
     return 0;
 }

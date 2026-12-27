@@ -6,9 +6,10 @@
 
 #include "common.h"
 #include "actor_steps_f2.h"
+extern u8 D_0048BF78[];
 
 /* The word at 0x4912B8 (symbol D_0048BF78). It is read at its address: using the symbol changes the original's code. */
-#define gPartnerZoneLock (*(s32 *)0x4912B8)
+#define gPartnerZoneLock (*(s32 *)D_0048BF78)
 
 /* One step of a character's action that looks for zone actions. When a zone action fires it sends state message 3 and
    returns 1. Otherwise, when unkBB4 is set (a guess: the character is a partner), it touches the zones and moves to

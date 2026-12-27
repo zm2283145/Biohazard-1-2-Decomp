@@ -12,6 +12,7 @@
 #include "enemy.h"
 #include "game.h"
 #include "vu0.h"
+extern u8 D_0048BF88[];
 
 /* A thing as the pool sees it: 0xDB0 bytes (0xD90 in File 1). */
 typedef struct {
@@ -49,7 +50,7 @@ void ScriptedEnemy_Update(ActorScript *a) {
     f32 moved[3];
     f32 step[3];
 
-    if (*(s8 *)0x4912C8 == 0) {
+    if (*(s8 *)D_0048BF88 == 0) {
         return;
     }
     switch (a->act[0]) {

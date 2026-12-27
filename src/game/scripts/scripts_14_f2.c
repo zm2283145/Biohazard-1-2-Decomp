@@ -3,6 +3,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "options.h"
 #include "game.h"
 #include "script.h"
@@ -131,9 +132,9 @@ s32 Scr_MessageF2(u32 *args) {
    is 0); returns 2 when it skips.
    File 2 only. */
 s32 func_0066FFF0(u32 *args) {
-    s32 row = args[0];
-    s32 bit = args[1];
-    s32 v = args[2];
+    s32 row = SCR_NEXT(args, 0);
+    s32 bit = SCR_NEXT(args, 1);
+    s32 v = SCR_NEXT(args, 2);
     u16 *w;
 
     gScript.ifDepth[(u8)gScript.cur]++;
@@ -322,9 +323,9 @@ s32 script_op_warp_partner_to_room(s32 *args) {
    File 2 only. */
 s32 script_op_set_partner_action(s32 *args) {
     DrawObjFull *o;
-    s32 who = args[0];
-    s32 reaction = args[1];
-    s16 heading = *(s16 *)&args[2];
+    s32 who = SCR_NEXT(args, 0);
+    s32 reaction = SCR_NEXT(args, 1);
+    s16 heading = *(s16 *)&SCR_NEXT(args, 2);
 
     o = &gPlayers[who];
 

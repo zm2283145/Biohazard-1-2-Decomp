@@ -10,7 +10,7 @@
 #include "chat_window_decls.h"
 
 /* The chat log, kept in the work memory (gScreenWorkMem). */
-#define CHAT_LOG ((NetChatLog *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100)))
+#define CHAT_LOG ((NetChatLog *)(gScreenWorkMem[0] + BY_GAME(0xD7640, F2_WEST(0xC2100, 0xC8000))))
 
 /* Reads the scroll-down keys of the chat and message lists: down on the pad or the down arrow key gives 1 and the page
    down key gives 5; it repeats after 20 frames and then every 4.
@@ -128,7 +128,7 @@ void clear_chat_log(void) {
    File 1 JP/US + File 2 only.
    Both games. */
 void ChatLog_SetLineColour(s32 i, u8 kind) {
-    u8 *work = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
+    u8 *work = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD7640, F2_WEST(0xC2100, 0xC8000)));
     s32 c;                          /* match: held unmasked, each use takes its byte */
 
     switch (kind) {

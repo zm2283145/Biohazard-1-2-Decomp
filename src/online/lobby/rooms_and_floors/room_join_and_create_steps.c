@@ -383,7 +383,7 @@ void RoomEntryScreen_Run(NetFrontWork *w) {
                 if (cur >= 2 && cur != 0xA) {
                     RoomSearch_UpdateRanges();
                 }
-            } else if (input_pressed(0x200) != 0) {
+            } else if (input_pressed(PAD_THIRD) != 0) {
                 w->step3++;
                 w->step4 = 0;
                 spawn_room_entry_widgets(3);
@@ -400,7 +400,7 @@ void RoomEntryScreen_Run(NetFrontWork *w) {
         }
         break;
     case 2:
-        if (input_pressed(0x200 | PAD_BACK) != 0) {
+        if (input_pressed(PAD_THIRD | PAD_BACK) != 0) {
             w->step3 = 1;
             w->step4 = 0;
             clear_overlay_callback_pool();
@@ -714,7 +714,7 @@ void dispatch_room_join_frontend_seven_phases(s8 *w) {
         func_005AE130();
         break;
     case 4:
-        w[BY_GAME(NFU(0x94C), 0x974)] = 4;
+        w[BY_GAME(NFU(0x94C), NF2(0x974))] = 4;
         show_lobby_message(0x89);
         break;
     case 5:
@@ -725,11 +725,11 @@ void dispatch_room_join_frontend_seven_phases(s8 *w) {
         break;
 #ifdef VERSION_F2
     case 7:
-        w[0x974] = 4;
+        w[NF2(0x974)] = 4;
         show_lobby_message(0xB8);
         break;
     case 8:
-        w[0x974] = 4;
+        w[NF2(0x974)] = 4;
         show_lobby_message(0xB9);
         break;
 #endif
@@ -858,13 +858,13 @@ void func_005AD980(NetFrontWork *w) {
             } else if (input_pressed(0x800) != 0 || input_pressed(0x400) != 0) {
                 w->step4 ^= 1;
                 spawn_room_entry_widgets(w->step4);
-            } else if (input_pressed(0x200) != 0) {
+            } else if (input_pressed(PAD_THIRD) != 0) {
                 w->step3++;
                 w->step4 = 0;
                 spawn_room_entry_widgets(3);
             } else if ((s8)w->unk8D0[9] == 0) {
                 if (cursor_nav_byte((s8 *)&w->unk4, (u8)(((NetListView *)w)->count - 1), 1) == 0) {
-                    if (input_pressed(0x200) != 0) {
+                    if (input_pressed(PAD_THIRD) != 0) {
                         w->step3++;
                         w->step4 = 0;
                         spawn_room_entry_widgets(3);
@@ -884,7 +884,7 @@ void func_005AD980(NetFrontWork *w) {
         if (guard_selected_room_status() != 0) {
             w->step2 = 4;
             w->step3 = 0;
-        } else if (input_pressed(0x200 | PAD_BACK) != 0) {
+        } else if (input_pressed(PAD_THIRD | PAD_BACK) != 0) {
             w->step3 = 0;
             w->step4 = 0;
         }
@@ -1273,7 +1273,7 @@ void check_room_mode_compat(NetFrontWork *w) {
             }
             break;
         case 2:
-            if (input_pressed(0x30) != 0) {
+            if (input_pressed((PAD_OK | PAD_BACK)) != 0) {
                 w->step = 1;
                 w->step2 = 0;
                 w->step3 = 0;
@@ -1406,7 +1406,7 @@ void confirm_resident_mode_switch(NetFrontWork *w, s32 kind) {
         break;
     case 6:
         w->countdown--;
-        if (input_pressed(0x30) != 0 || w->countdown < 0) {
+        if (input_pressed((PAD_OK | PAD_BACK)) != 0 || w->countdown < 0) {
             w->step = 1;
             w->step2 = 0;
             w->step3 = 0;
@@ -1480,7 +1480,7 @@ void schedule_leave_after_error(s8 *w) {
     switch (w[0x10]) {
     case 0:
         w[0x10]++;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), NF2(0x5E4)));
         *(s16 *)(w + 0x16) = 0x2E;
         break;
     case 1:
@@ -1517,7 +1517,7 @@ void acknowledge_room_error(NetFrontWork *w) {
         }
         break;
     case 1:
-        if (input_pressed(0x30) != 0) {
+        if (input_pressed((PAD_OK | PAD_BACK)) != 0) {
             switch (w->unk94C) {
             case 0:
                 w->step = 1;
@@ -1569,7 +1569,7 @@ void func_005AEDA0(s8 *w) {
     switch (w[0x10]) {
     case 0:
         w[0x10]++;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), NF2(0x5E4)));
         *(s16 *)(w + 0x16) = 0x2E;
         break;
     case 1:

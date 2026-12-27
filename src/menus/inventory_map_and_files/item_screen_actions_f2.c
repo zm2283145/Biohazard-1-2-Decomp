@@ -3,6 +3,7 @@
    waits for the server, the next player of the list, the item model preview, and two helpers (the files screen's spark
    and the position of a far player). */
 
+#include "menu_ver.h"
 #include "uiscreen.h"
 #include "common.h"
 #include "files_background.h"
@@ -309,7 +310,7 @@ void draw_item_screen_item_model(void) {
 
     if (ui->unk0[0] == 0) {
         if (gPlayers[gGamePlayerNo[0]].motionKind == 9) {
-            sel = (u8 *)ui + 0x1CA0;
+            sel = (u8 *)ui + 0x1CA0 + 48 * INVCELL_EXTRA;
         } else {
             sel = D_00720B84[0];
         }

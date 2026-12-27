@@ -21,6 +21,7 @@
 #include "rwork.h"
 #include "zonerec.h"
 #include "sce.h"
+extern u8 gRoomCamerasCurrent[];
 
 DrawObjFull *func_0063E0D0(u8 id);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
@@ -1281,7 +1282,7 @@ void func_00653F50(ActorF2 *a) {
             a->act[2] = 0;
             a->act[1] = 0;
         }
-    } else if (area == 0xA && gOptions.room == 0x20 && *(u8 *)0x3B31D5 == 3) {
+    } else if (area == 0xA && gOptions.room == 0x20 && *(u8 *)gRoomCamerasCurrent == 3) {
         a->visible = 0;
     }
 }

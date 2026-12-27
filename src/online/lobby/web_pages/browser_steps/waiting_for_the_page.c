@@ -10,6 +10,7 @@
    Browser_WaitForPage calls retry_page_load (loading_and_cache/asking_for_a_page.c). */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "libc/string_3.h"
 #include "capcom/browser.h"
 #include "capcom/html.h"
@@ -21,7 +22,7 @@
 
 /* The pad bits of NetBrowserWork.padPressed that these steps test. */
 #define LOAD_PAD_CANCEL 0x8000      /* seen: cancels a load (a button pressed) */
-#define LOAD_PAD_STOP 0x10
+#define LOAD_PAD_STOP PAD_BACK
 
 u16 *run_html_parser_slice(s32);
 int memcmp(const void *, const void *, u32);

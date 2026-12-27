@@ -249,7 +249,7 @@ void Char_AlignAction30ToGoal(ActorAlign *a) {
         Char_StartMotionRef(a, D_006D5970, 0.0f, 10.0f);
         *(Vec3Copy *)a->start = *(Vec3Copy *)a->pos;
         a->startYaw = a->yaw;
-        a->timer = (*(u8 *)0x3137AC != 0) ? 0xA : 0x14;
+        a->timer = (*(u8 *)&gOptionsHalfRate != 0) ? 0xA : 0x14;
         flCalcTransVelocity(0.0f, 20.0f, delta, *(void **)((u8 *)a->model + 0x824));
         flvecRotY(delta, D_00239CB0 * (f32)(s32)a->goalYaw / 65536.0f);
         ((VecXyz *)a->goal)->x += ((VecXyz *)delta)->x;
@@ -258,7 +258,7 @@ void Char_AlignAction30ToGoal(ActorAlign *a) {
         break;
     case 2:
         if (a->timer != 0) {
-            total = (*(u8 *)0x3137AC != 0) ? 0xA : 0x14;
+            total = (*(u8 *)&gOptionsHalfRate != 0) ? 0xA : 0x14;
             a->timer--;
             interpolate_position_smooth(a->pos, a->start, a->goal, total - (f32)a->timer, total);
             Angle_Ease(&a->yaw, &a->startYaw, (s16 *)&a->goalYaw, total - (f32)a->timer, total);
@@ -392,7 +392,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     a->unk1BC[2] = a->unk1AC[2];
     a->unk1BC[3] = a->unk1AC[3];
     a->unkCC8 = *D_00729450;
-    a->unkAB0 = *(s32 *)0x249E38;
+    a->unkAB0 = *(s32 *)&D_0023AE88;
     a->unk1D8 = D_006E2480[rec->unk4];
     a->unk1DC = a->unkAEC;
     a->unkBBC |= 2;
@@ -400,7 +400,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     a->unk518 = a->unkBB1 ? D_004B7BA0 : D_004B9AF0;
     a->unk522 = 1;
     a->unk51C = gCharacterMotionSets + a->unk4 * 0x1F48;
-    a->unk1E2 = *(u16 *)0x3137BC;
+    a->unk1E2 = *(u16 *)&gOptionsRoom;
     a->unkFF5 = 1;
     return a;
 }

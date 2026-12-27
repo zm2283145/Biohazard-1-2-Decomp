@@ -713,7 +713,7 @@ void func_00540CC0(NetFrontWork *w) {
         fade_screen_in(0, 0xA);
         break;
     case 6:
-        if (w->countdown++ >= 0x12C || (w->countdown >= 0x1E && input_pressed(0x30) != 0)) {
+        if (w->countdown++ >= 0x12C || (w->countdown >= 0x1E && input_pressed((PAD_OK | PAD_BACK)) != 0)) {
             w->step++;
             fade_screen_out(0, 0xA);
         }
@@ -756,7 +756,7 @@ int func_00541210();
 /* Runs the step byte 0x963 of o selects.
    Both games. */
 int LobbyPage_RunBrowserStep(u8 *o) {
-    switch (*(s8 *)(o + BY_GAME(NFU(0x963), 0x98B))) {
+    switch (*(s8 *)(o + BY_GAME(NFU(0x963), NF2(0x98B)))) {
     case 0:
         return func_00541050(o);
     case 1:
@@ -777,7 +777,7 @@ int LobbyPage_RunBrowserStep(u8 *o) {
 
 /* Both games. */
 s32 func_00541050(u8 *w) {
-    ((s8 *)w)[BY_GAME(0x963, 0x98B)]++;
+    ((s8 *)w)[BY_GAME(0x963, NF2(0x98B))]++;
     w[BY_GAME(0x456, 0x45A)] = 0;
     gBrowserLeaving = 0;
     w[BY_GAME(0x449, 0x44D)] = 1;
@@ -792,14 +792,14 @@ s32 func_00541080(u8 *w) {
 #ifdef VERSION_F2
     ((s8 *)w)[0x447] = 0;
 #endif
-    ((s8 *)w)[BY_GAME(NFU(0x963), 0x98B)]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), NF2(0x98B))]++;
     return 0;
 }
 
 /* Moves the screen on a step, starts a screen fade and opens the in-game browser.
    Both games. */
 s32 start_browser_from_front_end(u8 *w) {
-    ((s8 *)w)[BY_GAME(NFU(0x963), 0x98B)]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), NF2(0x98B))]++;
     gBrowserTopMode = 0;
     FlushCache(0);
     Browser_SetWorkArea(gOptionsWorkMemory[0] + 0x2FF000);
@@ -814,7 +814,7 @@ s32 wait_for_fade_then_advance(u8 *w) {
     if (is_fade_idle() == 0) {
         return 0;
     }
-    ((s8 *)w)[BY_GAME(NFU(0x963), 0x98B)]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), NF2(0x98B))]++;
     return 0;
 }
 
@@ -864,7 +864,7 @@ s32 func_00541180(NetFrontWork *w) {
 /* Moves the front end screen on one step.
    Both games. */
 s32 advance_screen_step(u8 *w) {
-    ((s8 *)w)[BY_GAME(0x963, 0x98B)]++;
+    ((s8 *)w)[BY_GAME(0x963, NF2(0x98B))]++;
     return 0;
 }
 
@@ -872,12 +872,12 @@ s32 advance_screen_step(u8 *w) {
 s32 func_00541210(u8 *w) {
     s32 r;
 
-    w[BY_GAME(NFU(0x963), 0x98B)] = 0;
+    w[BY_GAME(NFU(0x963), NF2(0x98B))] = 0;
     w[BY_GAME(0x456, 0x45A)] = 1;
     w[BY_GAME(0x449, 0x44D)] = 0;
     r = load_lobby_dictionary_into_workspace();
     if (r != 0) {
-        AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, 0x32100), r);
+        AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, F2_WEST(0x32100, 0x38000)), r);
     } else {
         AskRom_SetDictionary(0, 0);
     }
@@ -1718,7 +1718,7 @@ void func_00542800(u8 *w) {
 void NetFront_ResetBackground(u8 *w) {
     memset(w + BY_GAME(0x457, 0x45B), 0, 3);
     w[BY_GAME(0x451, 0x455)] = 0;
-    w[BY_GAME(NFU(0x961), 0x989)] = 0;
+    w[BY_GAME(NFU(0x961), NF2(0x989))] = 0;
     w[0x42B] = 0;
     cnLBS_Init_LobbyBgProcess();
     cnLBS_Init_LobbyBgBurstProcess();
@@ -1749,11 +1749,11 @@ s32 FrontEnd_HandleRequests(u8 *w) {
             start_game_start_screen();
             return 1;
         }
-        if ((s8)w[0x989] == 1) {
+        if ((s8)w[NF2(0x989)] == 1) {
             open_member_notice_screen(w, 0);
             return 1;
         }
-        if ((s8)w[0x989] == 2) {
+        if ((s8)w[NF2(0x989)] == 2) {
             open_member_notice_screen(w, 1);
             return 1;
         }
@@ -2045,7 +2045,7 @@ void func_00542E90(void) {
 }
 
 /* Both games. */
-s32 add_name_to_first_free_slot(char (*tbl)[0x30], const char *name) {
+s32 add_name_to_first_free_slot(char (*tbl)[NET_FRIEND_SIZE], const char *name) {
     s32 i;
 
     for (i = 0; i < 30; i++) {
@@ -2163,7 +2163,7 @@ void func_00542F40(NetFrontWork *w) {
 
 /* Both games. */
 s32 func_005431D0(u8 *w) {
-    NetSubMenu *m = (NetSubMenu *)(w + BY_GAME(NFU(0x8D0), 0x8F8));
+    NetSubMenu *m = (NetSubMenu *)(w + BY_GAME(NFU(0x8D0), NF2(0x8F8)));
 
     switch (m->state) {
     case 0:
@@ -2647,7 +2647,7 @@ down:
 /* 1 when the confirm button (pad 0x20) or the Enter key is pressed.
    Both games. */
 s32 input_confirm_pressed(void) {
-    if ((gNetPadRepeat[0] | gNetPadPressed[0]) & US_F1(0x10, 0x20) || gNetUsbKey[0] == 0x28) {
+    if ((gNetPadRepeat[0] | gNetPadPressed[0]) & US_F1(0x10, PAD_OK) || gNetUsbKey[0] == 0x28) {
         return 1;
     }
     return 0;
@@ -4451,7 +4451,7 @@ s32 load_lobby_dictionary_into_workspace(void) {
 
     sprintf(path, D_005ED800);
 #ifdef VERSION_F2
-    dst = gScreenWorkMem[0] + 0x32100;
+    dst = gScreenWorkMem[0] + F2_WEST(0x32100, 0x38000);
 #else
     dst = gScreenWorkMem[0] + 0x47640;
 #endif
@@ -4982,7 +4982,7 @@ void show_timed_message(s8 *w) {
     case 0:
         w[0xF]++;
         *(s16 *)(w + 0x16) = 0x12C;
-        create_modal_for_tagged_text(0, w + BY_GAME(JP_US(0x5C8, 0x5D0), 0x5E4));
+        create_modal_for_tagged_text(0, w + BY_GAME(JP_US(0x5C8, 0x5D0), NF2(0x5E4)));
         enable_special_black_overlay_pass();
         fade_screen_in(0, 0xA);
         break;
@@ -5075,7 +5075,7 @@ void choose_connection_mode(u8 *obj) {
    default one; -1 for any other step.
    Both games. */
 s32 dispatch_config_selection_modes(u8 *w) {
-    s8 *step = (s8 *)(w + BY_GAME(NFU(0x8D0), 0x8F8));
+    s8 *step = (s8 *)(w + BY_GAME(NFU(0x8D0), NF2(0x8F8)));
 
     switch (*step) {
     case 0:
@@ -5133,7 +5133,7 @@ s32 choose_config_and_route(void *w, s8 *s) {
             s[1]++;
             *(s32 *)(s + 0x18) = 2;
             request_bank12_sound_by_event(1);
-            strcpy(D_0062E124, (char *)((u8 *)&gLoginUsers + s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)));
+            strcpy(D_0062E124, (char *)((u8 *)&gLoginUsers + s[BY_GAME(6, 7)] * 0x14 + JP_US(F2_WEST(0x24, 0x44), 0x44)));
         }
         break;
     case 1:
@@ -5145,7 +5145,7 @@ s32 choose_config_and_route(void *w, s8 *s) {
         s8 *host = (s8 *)&gLoginUsers;
 
         if (D_0062DCF4[s[BY_GAME(6, 7)] * JP_US(8, 16)] == 0) {
-            if (host[s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)] == 0) {
+            if (host[s[BY_GAME(6, 7)] * 0x14 + JP_US(F2_WEST(0x24, 0x44), 0x44)] == 0) {
                 s[0] = 3;
                 s[1] = 0;
                 s[2] = 0;
@@ -5322,7 +5322,7 @@ void ServerMessage_BlockOnScreens(void) {
 
 /* The answer to a request: sets gServerNoticeFlag to 1 and reads the server's message.
    Both games. */
-void flag_server_notice_1(CNET_RES res) {
+void flag_server_notice_1(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6) {
         gServerNoticeFlag[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
@@ -5338,7 +5338,7 @@ void Chat_FetchMessage(CNET_RES res) {
 }
 
 /* Both games. */
-void capture_session_text_notice(CNET_RES res) {
+void capture_session_text_notice(CNET_RES_IN(res)) {
     u8 buf[0x20];
 
     memset(D_006397AC, 0, 0x31C);
@@ -5347,7 +5347,7 @@ void capture_session_text_notice(CNET_RES res) {
 }
 
 /* Both games. */
-void mark_mode5_notice_state2(CNET_RES res) {
+void mark_mode5_notice_state2(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6 && gNetFront[0] == 5) {
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         D_0062EB91[0] = 2;
@@ -5356,7 +5356,7 @@ void mark_mode5_notice_state2(CNET_RES res) {
 
 /* The answer to a request: sets gServerNoticeFlag to 2 and reads the server's message.
    Both games. */
-void flag_server_notice_2(CNET_RES res) {
+void flag_server_notice_2(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6) {
         gServerNoticeFlag[0] = 2;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
@@ -5414,7 +5414,7 @@ void empty_registered_session_callback(void) {
 }
 
 /* Both games. */
-void latch_mode3_event(CNET_RES res) {
+void latch_mode3_event(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6 && gNetFront[0] == 3 && D_0062E688[0] == 0) {
         D_0062E688[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
@@ -5422,7 +5422,7 @@ void latch_mode3_event(CNET_RES res) {
 }
 
 /* Both games. */
-void latch_mode_3_4_13_event(CNET_RES res) {
+void latch_mode_3_4_13_event(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6) {
         if ((u32)(gNetFront[0] - 3) <= 1 || gNetFront[0] == BY_GAME(0xD, 0xE)) {
             if (gServerMessageBlocked[0] == 0 && D_0062E689[0] == 0) {
@@ -6991,12 +6991,12 @@ typedef struct { u8 unk0[0x1C]; u32 repeatKeys; s8 repeatWait; } NetPadRepeat;
    (File 2: 2), those of them still held. sk_key_repeat(0, 0) stops the repeat.
    Both games. */
 u32 sk_key_repeat(u32 held, u32 trig) {
-    u32 r = trig & 0xF0CFF;
+    u32 r = trig & F2_WEST(0xF0CFF, 0xF0EDF);
 
     if (r != 0) {
         ((NetPadRepeat *)lpSKey)->repeatKeys = r;
         ((NetPadRepeat *)lpSKey)->repeatWait = 0xA;
-    } else if ((trig = held & 0xF0CFF) == 0) {
+    } else if ((trig = held & F2_WEST(0xF0CFF, 0xF0EDF)) == 0) {
         r = 0;
         ((NetPadRepeat *)lpSKey)->repeatKeys = 0;
     } else {
@@ -7143,7 +7143,7 @@ void open_popup_menu_on_button(s8 *w) {
     u8 *list = select_popup_menu_items();
     u8 *arrow;
 
-    if (w[BY_GAME(0x456, 0x45A)] != 0 && w[BY_GAME(NFU(0x962), 0x98A)] != 0 && SoftKeyboard_alive_check() == 0
+    if (w[BY_GAME(0x456, 0x45A)] != 0 && w[BY_GAME(NFU(0x962), NF2(0x98A))] != 0 && SoftKeyboard_alive_check() == 0
         && ((NetFrontWork *)w)->eatFrames == 0
         && input_pressed(0x8000) != 0 && w[0x42C] == 0 && list[0] != 0) {
         arrow = allocate_first_free_overlay_callback();
@@ -7393,7 +7393,7 @@ void update_modal_choice_cursor(s8 *w) {
 /* The fewest of the n players' three flags set against the entry that mode picks, at most 3.
    Both games. */
 s8 classify_member_field(u8 *w, u8 *limits, s8 n, s8 mode) {
-    u8 slot[0xD0];
+    u8 slot[US_F1(0xD4, 0xD0)];
     s8 least = 3;
     s32 i = 0;
     u16 *limit;
@@ -7401,12 +7401,12 @@ s8 classify_member_field(u8 *w, u8 *limits, s8 n, s8 mode) {
     s32 j;
 
     limit = (u16 *)(slot + 0x3C) + mode % 16;
-    for (; i < n; w += 0x3A8, i++) {
-        memset(slot, 0, 0xD0);
-        memcpy(slot, w + 0x29C, 0xD0);
+    for (; i < n; w += US_F1(0x3B0, 0x3A8), i++) {
+        memset(slot, 0, US_F1(0xD4, 0xD0));
+        memcpy(slot, w + US_F1(0x2A4, 0x29C), US_F1(0xD4, 0xD0));
         count = 0;
         for (j = 0; j < 3; j++) {
-            if (((s8 *)limits)[j + BY_GAME(0xD80, 0x258)] <= *limit) {
+            if (((s8 *)limits)[j + BY_GAME(0xD80, F2_WEST(0x258, 0x12E8))] <= *limit) {
                 count = j + 1;
             }
         }

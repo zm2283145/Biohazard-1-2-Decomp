@@ -41,7 +41,7 @@ void Lobby_LoadFontAndDictionary(void) {
     load_named_assets_pair();
     temp_v0 = load_lobby_dictionary_into_workspace();
     if (temp_v0 != 0) {
-        AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, 0x32100), temp_v0);
+        AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, F2_WEST(0x32100, 0x38000)), temp_v0);
         return;
     }
     AskRom_SetDictionary(0, 0);

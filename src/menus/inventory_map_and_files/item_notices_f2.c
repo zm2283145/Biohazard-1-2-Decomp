@@ -3,6 +3,7 @@
    an item cell's name and description, and close_status_menu closes the open item, file or map page. */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "inventory_screens_f2.h"
 #include "ver.h"
 #include "object.h"
@@ -313,7 +314,7 @@ void close_status_menu(void) {
     case 0:
         return;
     case 1:
-        if (D_24B22C[0x310D] != 0) {
+        if (D_24B22C[MENU_AT(0x310D)] != 0) {
             clear_actor_action_latches_and_send_compact_sequenced_event_candidate(&gPlayers[k], 2,
                                                                                   gPlayers[k].pickUpItem);
         }

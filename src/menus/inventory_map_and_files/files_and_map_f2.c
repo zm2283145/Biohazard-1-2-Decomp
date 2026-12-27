@@ -7,6 +7,7 @@
    each. From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
    contributors; LICENSES/borrowed-mh1.txt): src/main/fl/tarpad01.c. */
 
+#include "menu_ver.h"
 #include "common.h"
 #include "ver.h"
 #include "actor_f2.h"
@@ -22,6 +23,8 @@
 #include "job.h"
 #include "ctrl.h"
 #include "sprite2d.h"
+extern u8 D_0048C000[];
+extern u8 D_003065E6[];
 
 extern u8 D_00360000[];
 extern u8 D_00360001[];
@@ -76,7 +79,7 @@ void decode_ff_xor_message_string(u8 *src, u8 *dst);
 
 /* The menu's copy of the controls: the local player's buttons, the repeating buttons and the two sticks. */
 typedef struct {
-    u8 pad00[0x32C2];
+    u8 pad00[MENU_AT(0x32C2)];
     s16 buttons; /* 0x32C2 */
     s16 repeat; /* 0x32C4 */
     s16 rx; /* 0x32C6 */
@@ -178,7 +181,7 @@ void start_files_background(void) {
 
     gFilesBackground = (void *)base;
     memset(gFilesBackground, 0, 0x594);
-    init_files_background(0, (base + 0x5D3) / 64 * 64, 0x20, *(u16 *)0x313806 + 0x400, 0);
+    init_files_background(0, (base + 0x5D3) / 64 * 64, 0x20, *(u16 *)D_003065E6 + 0x400, 0);
 }
 
 /* Tells whether the current scene is none of 0, 6, 0xA, 0xF, 0x14, 0x1A and 0x28.
@@ -613,7 +616,7 @@ void empty_context_callback(void) {
 void mark_own_items_changed(DrawObjFull *o) {
     if (o == &gPlayers[gGamePlayerNo[0]]) {
         o->itemEvents |= 0x80;
-        *(u8 *)0x491340 = 1;
+        *(u8 *)D_0048C000 = 1;
     }
 }
 

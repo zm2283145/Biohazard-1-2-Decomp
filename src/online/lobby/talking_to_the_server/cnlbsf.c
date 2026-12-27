@@ -87,7 +87,7 @@ int cnLBS_Get_TopInformation(CNET_B1004 *d) {
    Both games. */
 // src: MH1 0x005AC9E0 (same shape as MH1's __cnet_SendReq_MatchOpponentStatus)
 void __cnet_SendReq_MatchOpponentStatus(int index) {
-    SetSendCommand(&send_work, BY_GAME(0xA6, 0xAA));
+    SetSendCommand(&send_work, LBS_CMD(0xA6, 0xAA));
     SetSendData8(&send_work, index);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);

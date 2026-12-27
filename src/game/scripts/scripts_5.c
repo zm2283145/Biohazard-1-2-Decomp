@@ -2,6 +2,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "script.h"
 #include "ver.h"
 #include "effect.h"
@@ -91,9 +92,9 @@ s32 script_op_enable_typed_linked_records(u32 *args) {
     s32 id2;
     Zone *z;
 
-    kind = args[0];
-    id = args[1];
-    id2 = args[2];
+    kind = SCR_NEXT(args, 0);
+    id = SCR_NEXT(args, 1);
+    id2 = SCR_NEXT(args, 2);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }
@@ -180,9 +181,9 @@ s32 script_op_disable_typed_linked_records(u32 *args) {
     s32 id2;
     Zone *z;
 
-    kind = args[0];
-    id = args[1];
-    id2 = args[2];
+    kind = SCR_NEXT(args, 0);
+    id = SCR_NEXT(args, 1);
+    id2 = SCR_NEXT(args, 2);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }
@@ -299,9 +300,9 @@ s32 script_op_set_zone_value(u32 *args) {
     s32 i;
     SglSwitch *e;
 
-    id = args[0];
-    v = args[1];
-    w = args[2];
+    id = SCR_NEXT(args, 0);
+    v = SCR_NEXT(args, 1);
+    w = SCR_NEXT(args, 2);
     if (gScriptOwner == 0) {
         if (gFreeZoneCount == 0x80) {
             return 0;

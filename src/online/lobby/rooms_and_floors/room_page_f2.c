@@ -305,7 +305,7 @@ void RoomSlots_DrawMark(NetWidget *w) {
 /* Widget callback: picks the label for the picked room's scenario or rule, and where it goes.
    File 2 only. */
 void RoomIcon_SetLabel(NetWidget *w) {
-    NetMiniData *s = (NetMiniData *)(gScreenWorkMem[0] + 0xC9180);
+    NetMiniData *s = (NetMiniData *)(gScreenWorkMem[0] + F2_REG(0xC9180, 0xCF280, 0xCF5C0));
     s16 msg;
 
     switch (w->step) {

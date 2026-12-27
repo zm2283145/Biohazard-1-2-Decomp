@@ -9,6 +9,14 @@
 #define BY_GAME(file1, file2) (file1)
 #endif
 
+/* A lobby server command number. Japan's File 2 renumbered the commands; the US and PAL builds of File 2
+   (NETFRONT_REGIONAL) send File 1's numbers. */
+#if defined(VERSION_F2) && !defined(NETFRONT_REGIONAL)
+#define LBS_CMD(file1, file2) (file2)
+#else
+#define LBS_CMD(file1, file2) (file1)
+#endif
+
 /* The regional builds (VERSION_F1_US, or NETFRONT_REGIONAL for File 2 US and PAL) have 8 bytes more between
  * 0x45C and 0x498, and 0x50 (File 1) or 0x70 (File 2) more between 0x982 and 0xFA6 (measured from the discs' code). */
 #if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
@@ -27,8 +35,51 @@
 #define NFU(o) (o)
 #endif
 
+/* A File 2 offset into the front work (NetF2Work, netwk_f2.h) as the US and PAL builds of File 2 have it
+   (NETFRONT_REGIONAL), for the files that reach the work through a byte pointer. Member ids are 0x10 bytes there, not
+   8, so each of the eight mails kept from 0x9CA (0x9D bytes each in Japan), the mail being edited after them and the
+   three message targets from 0xFEC (0x1D bytes each) is 8 bytes longer; an id sits one byte into each. There are
+   also 8 bytes more before 0x4AF and before 0xF6C. Measured from the discs' code at the offsets the lobby uses; the
+   two 8-byte gaps are placed at 0x49C and 0xF4F, the nearest known members below them. */
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+#define NF2_ROW(o, base, len) (((o) - (base)) / (len) * 8 + (((o) - (base)) % (len) >= 9 ? 8 : 0))
+#define NF2(o) ((o) < 0x49C ? (o) : (o) <= 0x9CA ? (o) + 8 \
+    : (o) < 0xF4F ? (o) + 8 + NF2_ROW(o, 0x9CA, 0x9D) \
+    : (o) < 0xF6C ? (o) + 0x50 : (o) < 0xFEC ? (o) + 0x58 \
+    : (o) < 0x1043 ? (o) + 0x58 + NF2_ROW(o, 0xFEC, 0x1D) : (o) < 0x13F4 ? (o) + 0x70 : (o))
+#else
+#define NF2(o) (o)
+#endif
+
+/* How a lobby callback that does not read its result takes it: by value in Japan, by address on the US and PAL
+   discs of File 2 (NETFRONT_REGIONAL), as their callers pass it. */
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+#define CNET_RES_IN(res) CNET_RES *res
+#else
+#define CNET_RES_IN(res) CNET_RES res
+#endif
+
+/* A File 2 constant that its US and PAL builds (NETFRONT_REGIONAL) both changed the same way. */
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+#define F2_WEST(jp, west) (west)
+#else
+#define F2_WEST(jp, west) (jp)
+#endif
+
+/* A File 2 constant that its US build (VERSION_F2_US) and its PAL build (VERSION_F2_PAL) changed differently. */
+#if defined(VERSION_F2_US)
+#define F2_REG(jp, us, pal) (us)
+#elif defined(VERSION_F2_PAL)
+#define F2_REG(jp, us, pal) (pal)
+#else
+#define F2_REG(jp, us, pal) (jp)
+#endif
+
+/* A File 2 constant that only its US build (VERSION_F2_US) is known to have changed. */
+#define F2_US(jp, us) F2_REG(jp, us, jp)
+
 /* A constant that differs in US File 1 (SLUS_207.65), written US value first. */
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
 #define US_F1(us, other) (us)
 #else
 #define US_F1(us, other) (other)

@@ -2,6 +2,7 @@
 /* FILE 2 ONLY | menus > inventory map and files > files_and_map_27_f2.c */
 /* The item window's page callback, in its own file: it addresses its bytes without gp. */
 #include "common.h"
+extern u8 gGame[];
 
 extern u8 gOpenMenuPage;
 extern s32 D_00723EB4;
@@ -47,7 +48,7 @@ void draw_menu_page(void) {
         draw_menu_page_five();
         break;
     default:
-        if (D_0048BF88[0] == 0 && *(s8 *)0x4912A0 == 2) {
+        if (D_0048BF88[0] == 0 && *(s8 *)gGame == 2) {
             Inventory_DrawVirusPercent();
         }
         break;

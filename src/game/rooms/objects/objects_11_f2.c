@@ -13,6 +13,8 @@
 #include "options.h"
 #include "ver.h"
 #include "script.h"
+extern u8 gOptionsWorkMemory[];
+extern u8 D_003065A7[];
 
 extern s8 D_0024B19C;
 extern s8 D_0024B1A0;
@@ -119,9 +121,9 @@ void RoomObj_LoadPlacementsF2(void) {
     StoSpotF2 *spot;
 
     func_00688840();
-    buf = *(s32 **)0x3137FC;
-    if (*(s8 *)0x3137B7 == 0) {
-        sprintf(name, D_00753B38, D_00753B50, *(u16 *)0x3137BA);
+    buf = *(s32 **)gOptionsWorkMemory;
+    if (*(s8 *)D_003065A7 == 0) {
+        sprintf(name, D_00753B38, D_00753B50, *(u16 *)&gOptionsScenario);
         if (gfx_decode_image_dispatch(name, buf, 1, 0) <= 0) {
             return;
         }

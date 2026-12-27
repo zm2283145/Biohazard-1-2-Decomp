@@ -1,6 +1,8 @@
 /* FILE 2 ONLY | online > lobby > accounts and records > name_entry_f2.c */
 /* NETWK.BIN, File 2: the lobby's name and password entry steps, driven by the pad and the keyboard. */
 #include "common.h"
+#include "menu_ver.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_f2.h"
@@ -32,7 +34,7 @@ s32 send_mail_to_targets(NetF2Work *w, NetF2Dialog *d);
    whose mail is dropped; says so when the name is already there or the list is full.
    File 2 only. */
 s32 Mailbox_StepBlockSender(NetF2Work *w, NetF2Dialog *d) {
-    s8 *u = (s8 *)w + 0x8F8;        /* [0xB]: this question's yes/no cursor, byte 0x903 of the work */
+    s8 *u = (s8 *)w + NF2(0x8F8);        /* [0xB]: this question's yes/no cursor, byte 0x903 of the work */
 
     switch (d->step) {
     case 0:
@@ -104,7 +106,7 @@ s32 Mailbox_StepBlockSender(NetF2Work *w, NetF2Dialog *d) {
         break;
     case 7:
         d->timer--;
-        if (d->timer < 0 || (d->timer < 0xB4 && input_pressed(0x30) != 0)) {
+        if (d->timer < 0 || (d->timer < 0xB4 && input_pressed((PAD_OK | PAD_BACK)) != 0)) {
             d->state = 2;
             d->step = 0;
             d->timer = 1;
@@ -211,14 +213,14 @@ s32 send_mail_to_targets(NetF2Work *w, NetF2Dialog *d) {
                 request_modal_close_by_id_or_all_marker(0x4C);
                 return 0;
             }
-            if (w->target[w->unk13F0].id[0] == 0) {
+            if (NETF2_TARGET_KEY(w->target[w->unk13F0])[0] == 0) {
                 w->unk13F0++;
                 continue;
             }
             d->sub = 2;
             start_request_timeout();
             w->request = 0x1D;
-            Mail_RequestSendF2(w->target[w->unk13F0].id, w->unkF6C, WriteMail_TakeSendAnswer);
+            Mail_RequestSendF2(NETF2_TARGET_KEY(w->target[w->unk13F0]), w->unkF6C, WriteMail_TakeSendAnswer);
             break;
         }
         break;
@@ -244,7 +246,7 @@ s32 send_mail_to_targets(NetF2Work *w, NetF2Dialog *d) {
         }
         break;
     case 5:
-        if (input_pressed(0x30) != 0) {
+        if (input_pressed(PAD_OK | PAD_BACK) != 0) {
             d->sub++;
             d->timer = 6;
             request_modal_close_by_id_or_all_marker(0x4C);

@@ -110,7 +110,7 @@ void task_slide_door_slot_along_z(CurveTask *t) {
         }
     case 1:
         cues = D_249F60[D_00472F10[t->slot]];
-        passes = (*(u8 *)0x3137AC == 0) ? 1 : 2;
+        passes = (*(u8 *)&gOptionsHalfRate == 0) ? 1 : 2;
         for (pass = 0; pass < passes; pass++) {
             CurveKey *key = D_249F50[owner->unkBB1 + t->track * 2] + t->keyIndex;
             CurveCue *cue;

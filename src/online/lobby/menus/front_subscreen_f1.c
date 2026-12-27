@@ -415,7 +415,7 @@ s32 func_005A9A20(NetFrontWork *w, u8 *sub) {
                     m->sub1 = 5;
                     m->timer = 6;
                     request_modal_close_by_id_or_all_marker(0x5D);
-                    if (add_name_to_first_free_slot((char (*)[0x30])D_8B5440, v->open.id) != 0) {
+                    if (add_name_to_first_free_slot((char (*)[NET_FRIEND_SIZE])D_8B5440, v->open.id) != 0) {
                         m->sub1 = 6;
                     }
                 } else {

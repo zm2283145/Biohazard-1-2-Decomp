@@ -31,55 +31,55 @@ u8 *PlazaTable_Get(s32 table) {
 /* Returns plaza i's kind (the entry's first byte).
    File 2 only. */
 u8 PlazaTable_GetKind(u16 i) {
-    return PlazaTable_Get(0)[i * 0x3C];
+    return PlazaTable_Get(0)[i * F2_WEST(0x3C, 0x24)];
 }
 
 /* Returns the first word of plaza i's allowed scenarios.
    File 2 only. */
 s32 PlazaTable_GetScenarioMask(u16 i) {
-    return *(s32 *)(PlazaTable_Get(0) + i * 0x3C + 0x14);
+    return *(s32 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 0x14);
 }
 
 /* Returns the second word of plaza i's allowed scenarios.
    File 2 only. */
 s32 PlazaTable_GetScenarioMask2(u16 i) {
-    return *(s32 *)(PlazaTable_Get(0) + i * 0x3C + 0x18);
+    return *(s32 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 0x18);
 }
 
 /* Returns plaza i's allowed characters, a bit mask.
    File 2 only. */
 u8 PlazaTable_GetCharacterMask(u16 i) {
-    return PlazaTable_Get(0)[i * 0x3C + 3];
+    return PlazaTable_Get(0)[i * F2_WEST(0x3C, 0x24) + 3];
 }
 
 /* Returns plaza i's allowed NPCs, 16 bytes of bits.
    File 2 only. */
 u8 *PlazaTable_GetNpcMask(u16 i) {
-    return PlazaTable_Get(0) + i * 0x3C + 4;
+    return PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 4;
 }
 
 /* Returns the value that says what bars entry to plaza i.
    File 2 only. */
 s8 PlazaTable_GetEntryBar(u16 i) {
-    return *(s8 *)(PlazaTable_Get(0) + i * 0x3C + 1);
+    return *(s8 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 1);
 }
 
 /* Returns the third byte of plaza i's entry; what it sets is not known.
    File 2 only. */
 s8 PlazaTable_GetByte2(u16 i) {
-    return *(s8 *)(PlazaTable_Get(0) + i * 0x3C + 2);
+    return *(s8 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 2);
 }
 
 /* Returns plaza i's name.
    File 2 only. */
 u8 *PlazaTable_GetName(u16 i) {
-    return PlazaTable_Get(0) + i * 0x3C + 0x1C;
+    return PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 0x1C;
 }
 
 /* Returns the fourth byte after the ten entries; what it sets is not known.
    File 2 only. */
 s32 PlazaTable_GetTrailingByte(void) {
-    return *(s8 *)((u8 *)(PlazaTable_Get(0)) + 0x25B);
+    return *(s8 *)((u8 *)(PlazaTable_Get(0)) + F2_WEST(0x25B, 0x12EB));
 }
 
 /* Returns 1 when the live plaza settings differ from the saved copy.

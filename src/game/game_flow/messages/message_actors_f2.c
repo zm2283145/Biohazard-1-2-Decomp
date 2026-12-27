@@ -17,6 +17,8 @@
 #include "message.h"
 #include "thing.h"
 #include "motionm.h"
+extern u8 D_00360001[];
+extern u8 D_0035FFFF[];
 
 extern char D_00751F90[];
 extern s8 D_00755BA0[];
@@ -107,7 +109,7 @@ void Msg_ApplyActorCommand(CueActor *o, CueCommand *c) {
         o->unkB64 = D_0036010C[c->w[0].h.hi].id;
         break;
     case 3:
-        sprintf(name, D_00751EE0, *(u16 *)0x3137BA, D_00360000[0], c->w[0].h.hi, (s8)(o->variant == 0 ? o->character + 1 : 0));
+        sprintf(name, D_00751EE0, *(u16 *)&gOptionsScenario, D_00360000[0], c->w[0].h.hi, (s8)(o->variant == 0 ? o->character + 1 : 0));
         start_named_AFS_member(1, name);
         Char_BindFaceMotionSlot(o, c->w[1].h.lo, D_00360000[0], c->w[0].h.hi);
         break;
@@ -141,8 +143,8 @@ void Msg_LoadAckFlags(void) {
     s32 n;
 
     if (is_session_offline() == 0) {
-        sprintf(buf, D_00751F90, (*(u8 *)0x361810), (*(u8 *)0x361811));
-        n = func_006B4BC0((*(u8 *)0x36180F), buf);
+        sprintf(buf, D_00751F90, (*(u8 *)&D_00360000), (*(u8 *)D_00360001));
+        n = func_006B4BC0((*(u8 *)D_0035FFFF), buf);
         if (n >= 0) {
             gGame.unk3D[1] = D_00755BA0[n];
         }

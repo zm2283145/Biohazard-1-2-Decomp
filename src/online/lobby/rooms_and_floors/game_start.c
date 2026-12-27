@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > rooms and floors > game_start.c */
 /* NETWK.BIN. */
 #include "capcom/types_4.h"
+#include "menu_ver.h"
 #include "netwk_front.h"
 #include "netwk_ver.h"
 #include "common.h"
@@ -501,7 +502,7 @@ void open_member_notice_text(NetFrontWork *w) {
     if (w->step4 == 0) {
         create_predefined_modal_text_callback(0x4A);
     } else {
-        create_modal_for_tagged_text(0x14, (u8 *)w + BY_GAME(NFU(0x5C8), 0x5E4));
+        create_modal_for_tagged_text(0x14, (u8 *)w + BY_GAME(NFU(0x5C8), NF2(0x5E4)));
     }
     w->countdown = 0xA;
     fade_screen_in(0, 0xA);
@@ -516,7 +517,7 @@ void wait_member_notice(NetFrontWork *w) {
         if (w->countdown < 0x4C) {
             return;
         }
-        if (input_pressed(0x30) == 0) {
+        if (input_pressed((PAD_OK | PAD_BACK)) == 0) {
             return;
         }
     }

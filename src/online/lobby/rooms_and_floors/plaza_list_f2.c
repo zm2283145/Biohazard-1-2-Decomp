@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > rooms and floors > plaza_list_f2.c */
 /* NETWK.BIN, File 2: the plaza list screen: its steps and widgets. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_widget.h"
@@ -52,7 +53,7 @@ void PlazaList_StepEnterChosen(NetF2Work *w) {
         gLobbyArea[0] = 0;
         gLobbyFloor[0] = 0;
         memset(gPlazaInfo, 0, sizeof(gPlazaInfo));
-        memset(gLobbyRecords, 0, 0x1464);
+        memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
         for (i = 9; i >= 0; i--) {
             gPlazaInfo[i].unkE = 0;
         }
@@ -101,7 +102,7 @@ void PlazaList_StepEnterChosen(NetF2Work *w) {
     case 7:
         if (w->countdown != 0) {
             w->countdown--;
-        } else if (input_pressed(0x30) != 0) {
+        } else if (input_pressed(PAD_OK | PAD_BACK) != 0) {
             request_bank12_sound_by_event(1);
             w->step = 0;
             w->step2 = 0;

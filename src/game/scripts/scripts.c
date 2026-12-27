@@ -6,6 +6,7 @@
    counts a level in unk78 and, when false, skips to the matching else/endif (Script_SkipFalseIf). */
 
 #include "common.h"
+#include "script_args.h"
 #include "ver.h"
 #include "options.h"
 #include "game.h"
@@ -905,11 +906,11 @@ s32 Scr_SetFlagWhenInZone(u32 *args) {
     Zone *z;
     DrawObjFull *p;
 
-    id = args[0];
-    scene = args[1];
-    flag = args[2];
-    bySlot = args[3];
-    who = args[4];
+    id = SCR_NEXT(args, 0);
+    scene = SCR_NEXT(args, 1);
+    flag = SCR_NEXT(args, 2);
+    bySlot = SCR_NEXT(args, 3);
+    who = SCR_NEXT(args, 4);
 
     if (gFreeZoneCount == 0x80) {
         return 0;
@@ -1108,9 +1109,9 @@ s32 Scr_IfPlayerTest(u32 *args) {
    Op 0x150: if character args[0] (4: ours) is (args[2] != 0) or isn't player args[1], and alive
    Both games. */
 s32 Scr_IfPlayerInRoom(u32 *args) {
-    s32 n = args[0];
-    u16 id = args[1];
-    s32 v = args[2];
+    s32 n = SCR_NEXT(args, 0);
+    u16 id = SCR_NEXT(args, 1);
+    s32 v = SCR_NEXT(args, 2);
 
     if (n == 4) {
         n = gGame.playerNo;
@@ -1245,9 +1246,9 @@ s32 Scr_IfDifficulty(u32 *args) {
    Both games; File 2 rooms keep 32 counters and the scenario block's table is at +0x30.
    Both games. */
 s32 script_op_set_room_timer(s32 *args) {
-    s32 a = args[0];
-    s32 b = args[1];
-    s32 v = args[2];
+    s32 a = SCR_NEXT(args, 0);
+    s32 b = SCR_NEXT(args, 1);
+    s32 v = SCR_NEXT(args, 2);
 
     if (v < 100) {
         gRoomCounters[a][b] = D_006E36D0[gGame.difficulty].v[v & 0xF];
@@ -1385,9 +1386,9 @@ extern u16 D_0048AFB4[][6];
    Op 0xB8: if flag word args[0]'s bit args[1] (column 0) is args[2]
    Both games. */
 s32 script_op_condition_strided_halfword(u32 *args) {
-    s32 row = args[0];
-    s32 bit = args[1];
-    s32 v = args[2];
+    s32 row = SCR_NEXT(args, 0);
+    s32 bit = SCR_NEXT(args, 1);
+    s32 v = SCR_NEXT(args, 2);
     u16 *w;
 
     gScript.ifDepth[CUR]++;
@@ -1419,10 +1420,10 @@ s32 script_op_condition_strided_halfword(u32 *args) {
    Op 0x45: entry args[2] (of 8) of a table: args[1] (| 0x8000 with args[0]) and args[3].
    Both games. */
 s32 Scr_SetOption(s32 *args) {
-    s32 f = args[0];
-    s32 a = args[1];
-    u32 i = args[2];
-    s32 w = args[3];
+    s32 f = SCR_NEXT(args, 0);
+    s32 a = SCR_NEXT(args, 1);
+    u32 i = SCR_NEXT(args, 2);
+    s32 w = SCR_NEXT(args, 3);
     u16 v;
 
     if (i >= 8) {
@@ -1528,10 +1529,10 @@ s32 script_op_add_resource_to_type7_actor(u32 *args) {
    Op 0x85.
    Both games. */
 s32 script_op_insert_object_halfword_pair(u32 *args) {
-    s32 room = args[0];
+    s32 room = SCR_NEXT(args, 0);
     s32 i;
-    u16 a = args[1];
-    u16 b = args[2];
+    u16 a = SCR_NEXT(args, 1);
+    u16 b = SCR_NEXT(args, 2);
 
     for (i = 0; i < 4; i++) {
         if (D_0048A010[room][i].a == 0xFFFF && D_0048A010[room][i].b == 0xFFFF) {
@@ -1682,9 +1683,9 @@ s32 script_op_change_global_byte(u32 *args) {
    Both games. */
 s32 func_0065C570(u32 *args) {
     Zone *z;
-    s32 id = args[0];
-    s32 a = args[1];
-    s32 b = args[2];
+    s32 id = SCR_NEXT(args, 0);
+    s32 a = SCR_NEXT(args, 1);
+    s32 b = SCR_NEXT(args, 2);
 
     if (gFreeZoneCount == 0x80) {
         return 0;
@@ -1914,9 +1915,9 @@ s32 Scr_SetExamine(u32 *args) {
     u16 v;
     s16 w;
 
-    id = args[0];
-    v = args[1];
-    w = args[2];
+    id = SCR_NEXT(args, 0);
+    v = SCR_NEXT(args, 1);
+    w = SCR_NEXT(args, 2);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }
@@ -1953,9 +1954,9 @@ s32 script_op_set_type_five_indexed_halfword(u32 *args) {
     u16 v;
     s32 slot;
 
-    id = args[0];
-    v = args[1];
-    slot = args[2];
+    id = SCR_NEXT(args, 0);
+    v = SCR_NEXT(args, 1);
+    slot = SCR_NEXT(args, 2);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }

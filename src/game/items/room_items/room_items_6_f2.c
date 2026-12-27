@@ -13,6 +13,8 @@
 #include "options.h"
 #include "job.h"
 #include "actor_f2.h"
+extern u8 gOptionsWorkMemory[];
+extern u8 D_003065A7[];
 
 extern char D_007514B0[];
 extern char D_007514D0[];
@@ -38,11 +40,11 @@ s32 func_00565B10(u16 room) {
     ItemSlot *e;
     char name[0x40];
 
-    table = *(u8 *)0x49135A * 4 + (random_number(2) & 3);
+    table = *(u8 *)&gGameDifficulty * 4 + (random_number(2) & 3);
     r = random_number(0) % 100;
-    buf = *(s32 **)0x3137FC;
+    buf = *(s32 **)gOptionsWorkMemory;
 
-    if (*(s8 *)0x3137B7 == 0) {
+    if (*(s8 *)D_003065A7 == 0) {
         sprintf(name, D_007514B0, D_007514D0, room, table);
         if (gfx_decode_image_dispatch(name, buf, 1, 0) == 0) {
             return 0;
@@ -71,7 +73,7 @@ s32 func_00565B10(u16 room) {
                         e->count = pick[2];
                         e->flags = 0x800;
                         if (e->itemId == 0xA0) {
-                            *(s16 *)e->unk26 = *(u8 *)0x3137AC != 0 ? 0x12C : 0x258;
+                            *(s16 *)e->unk26 = *(u8 *)&gOptionsHalfRate != 0 ? 0x12C : 0x258;
                         }
                     }
                 }
@@ -88,13 +90,13 @@ s32 func_00565B10(u16 room) {
 s32 func_00565CF0(u16 room) {
     char name[0x40];
     ItemSlot *e;
-    s32 lang = *(u8 *)0x49135A + 0x10;
+    s32 lang = *(u8 *)&gGameDifficulty + 0x10;
     s32 i;
     s32 n;
     u8 *spot;
-    s32 *buf = *(s32 **)0x3137FC;
+    s32 *buf = *(s32 **)gOptionsWorkMemory;
 
-    if (*(s8 *)0x3137B7 == 0) {
+    if (*(s8 *)D_003065A7 == 0) {
         sprintf(name, D_007514B0, D_007514D0, room, lang);
         if (gfx_decode_image_dispatch(name, buf, 1, 0) == 0) {
             return 0;
@@ -120,7 +122,7 @@ s32 func_00565CF0(u16 room) {
             e->count = spot[2];
             e->flags = 0x800;
             if (e->itemId == 0xA0) {
-                *(s16 *)e->unk26 = *(u8 *)0x3137AC != 0 ? 0x12C : 0x258;
+                *(s16 *)e->unk26 = *(u8 *)&gOptionsHalfRate != 0 ? 0x12C : 0x258;
             }
         }
     }

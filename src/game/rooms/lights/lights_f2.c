@@ -13,9 +13,10 @@
 #include "game.h"
 #include "thing.h"
 #include "job.h"
+extern u8 D_003062BE[];
 
-#define D_003134CE (*(s8 *)0x3134CE)
-#define D_003134CD (*(s8 *)0x3134CD)
+#define D_003134CE (*(s8 *)D_003062BE)
+#define D_003134CD (*(s8 *)&D_003062BD)
 extern s8 D_3134E4[];
 extern u8 D_3134E8[];
 extern u8 gRoomLights[];

@@ -365,7 +365,7 @@ void func_0062E1D0(ActorD *a) {
             }
         }
         if (random_number(1) % 100 < chance) {
-            owner = *(u8 *)0x4912BD;
+            owner = *(u8 *)&gGamePlayerNo;
             if (owner == get_first_room_owner(a->room)) {
                 Scissortail_SetAction(a, 1, 9);
                 switch (a->motion) {

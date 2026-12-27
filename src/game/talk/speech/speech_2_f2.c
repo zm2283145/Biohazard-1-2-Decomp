@@ -17,6 +17,7 @@
 #include "job.h"
 #include "thing.h"
 #include "vu0.h"
+extern u8 D_003065F4[];
 
 void remove_text_bank_messages(s32 kind, s32 entry);
 void adapt_text_bank_layout_parameters_then_apply_auxiliary_flags_candidate(
@@ -160,7 +161,7 @@ void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(C
                 finished++;
                 continue;
             }
-            key = (CurveKey *)(chan->keyOffset + (u32)(*(u8 **)0x313814 + 0x8000));
+            key = (CurveKey *)(chan->keyOffset + (u32)(*(u8 **)D_003065F4 + 0x8000));
             for (;;) {
                 if (key[1].frame == -1) {
                     break;

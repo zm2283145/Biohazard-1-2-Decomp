@@ -17,6 +17,7 @@
 #include "gamem.h"
 #include "enemy.h"
 #include "src/game/game_flow/game_setup/event_messages.h"
+extern u8 gMsgPlayerAcks[];
 
 
 #ifdef NON_MATCHING
@@ -79,7 +80,7 @@ void configure_scene_actor(ActorScene *actor, SceneSlot *slot, s8 kind) {
     actor->unkB50 = 0;
     actor->unkBC8 = 0;
     actor->unkBB0 = wanted;
-    actor->unk1E2 = *(u16 *)0x3137BC;
+    actor->unk1E2 = *(u16 *)&gOptionsRoom;
     memset(actor->unkB54, 0, 0x50);
     slot->unk0 = 0;
     slot->actor = actor;
@@ -103,7 +104,7 @@ void Msg_MarkPlayerAcknowledged(s32 player, u16 *rec) {
     s32 bit;
 
     if (is_session_offline() == 1) {
-        *(s8 *)0x4912DE = 1;
+        *(s8 *)gMsgPlayerAcks = 1;
         return;
     }
     sprintf(name, D_00751F90, rec[1], rec[2]);

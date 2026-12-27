@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: setting the online front end up and taking it down: its work, sound, palette and pictures, the
    connecting state, the way into the game start screen and the image heap. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "netwk_f2.h"
 #include "netwk_widget.h"
 #include "capcom/lbnet_proto.h"
@@ -171,14 +172,14 @@ void FrontEnd_LoadAssets(void) {
         Loading_DrawPictureThrice();
         assets = load_lobby_dictionary_into_workspace();
         if (assets != 0) {
-            AskRom_SetDictionary(D_00313814[0] + 0x32100, (void *)assets);
+            AskRom_SetDictionary(D_00313814[0] + F2_WEST(0x32100, 0x38000), (void *)assets);
         } else {
             AskRom_SetDictionary(0, 0);
         }
         w[0x41A] = 1;
         w[0x41B] = 0;
-        *(s32 *)(w + 0x550) = 0xE10;
-        Lobby_GetTimeLimit(w + 0x554);
+        *(s32 *)(w + NF2(0x550)) = 0xE10;
+        Lobby_GetTimeLimit(w + NF2(0x554));
         D_0024B38C = 0;
         break;
     }

@@ -59,7 +59,7 @@ void dispatch_auto_room_flow(u8 *o) {
         softkbd_try_open();
         r = run_chat_line();
         if (r == 0) {
-            o[0x98A] = 1;
+            o[NF2(0x98A)] = 1;
         }
         Room_RunWaiting(o, r);
         break;

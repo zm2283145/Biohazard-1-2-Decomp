@@ -11,6 +11,7 @@
 #include "item.h"
 #include "ver.h"
 #include "hit_shapes.h"
+extern u8 gRoomCamerasCurrent[];
 
 extern EnemySet gEnemySets[];
 extern u16 D_00728F40[][4];
@@ -60,7 +61,7 @@ u8 Zone_CheckLiftFloor(s32 which, ActorF2 *o);
 s32 Thing_GetTargetAngle(ActorF2 *t, ActorF2 *target);
 s32 is_locally_controlled_actor(ActorF2 *a);
 void Job_SendOwnKind4ToStep5F2(ActorF2 *a);
-#define gOptionsHalfRate (*(u8 *)0x3137AC)
+#define gOptionsHalfRate (*(u8 *)&gOptionsHalfRate)
 /* match: no prototype, the callers pass two or three of its arguments. */
 void serialize_actor_state_message_candidate();
 void refresh_actor_b9b_class_from_flags_and_percentage_candidate(ActorF2 *a);
@@ -82,7 +83,7 @@ s8 func_0065AC00(ActorF2 *a);
 extern u32 gEventFlags[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void initialize_each_bank_track_and_store_motion_selector_candidate(ActorF2 *a, s32 set, s32 motion, f32 start, f32 blend);
-#define gRoomCamerasCurrent (*(u8 *)0x3B31D5)
+#define gRoomCamerasCurrent (*(u8 *)gRoomCamerasCurrent)
 
 /* One function per variant (byte 5), copied to the stack before the call. */
 typedef struct {

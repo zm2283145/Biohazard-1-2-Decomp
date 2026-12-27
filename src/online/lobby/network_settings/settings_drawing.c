@@ -4,6 +4,7 @@
    lines, the dialogs and their buttons, the soft keyboard and the sprites; then putting the chosen settings into the
    start-up's work, and starting the disc's guide. */
 
+#include "menu_ver.h"
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_yn.h"
@@ -599,7 +600,7 @@ void yn_memcard_font_sub(void) {
         } else {
             yn_set_pal(0x80404040);
         }
-        yn_printf(0xCF, i * 0x38 + 0xC4, D_005EBD18[i + 1]);
+        yn_printf(JP_US(0xCF, 0xDB), i * 0x38 + 0xC4, D_005EBD18[i + 1]);
     }
     yn_set_pal(0x80808080);
 }

@@ -44,7 +44,12 @@ typedef struct {
     s32 unk18;
 } NetLobbySel;
 extern NetLobbySel gLobbySelection[];
+/* A friend row seen by its first key byte, which tells whether the row is used (the key is at NET_KEY_OFS). */
+#if NET_KEY_OFS
+typedef struct { u8 pad0[NET_KEY_OFS]; s8 used; u8 pad1[NET_FRIEND_SIZE - 1 - NET_KEY_OFS]; } ObSlot30;
+#else
 typedef struct { s8 used; u8 pad1[NET_FRIEND_SIZE - 1]; } ObSlot30;
+#endif
 #include "netwk_list_name.h"
 typedef struct { u8 unk0[0x18]; s32 unk18; u8 unk1C[0x14]; } ObUser30b;
 extern ObUser30b D_006A7330[];

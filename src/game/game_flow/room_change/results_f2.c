@@ -25,6 +25,8 @@
 
 #include "result_work.h"
 #include "src/game/game_flow/room_change/game_phases.h"
+extern u8 D_0048C007[];
+extern u8 D_0048C006[];
 extern ResultSceneWork *gResultWork;
 
 extern ScreenSprite D_0071B8A8[];
@@ -186,7 +188,7 @@ void SaveNotice_Draw(void) {
         flSetRenderState(4, tex);
         set_blend_mode(4, 5);
         Sprite2D_DrawTexRectScreen(D_0071C390);
-        if (get_session_mode_byte() == 1 && (*(s8 *)0x491346 == 0 || *(s8 *)0x491347 == 0)) {
+        if (get_session_mode_byte() == 1 && (*(s8 *)D_0048C006 == 0 || *(s8 *)D_0048C007 == 0)) {
             (void)*(volatile s8 *)0x86BD53; /* match: the original reads this byte and drops it */
         }
     }

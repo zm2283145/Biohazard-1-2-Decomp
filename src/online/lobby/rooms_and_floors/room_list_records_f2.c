@@ -106,7 +106,7 @@ void RoomRecord_ReadPasswordInfo(void) {
 
 /* Takes the server's answer on the screen inside a plaza: the first time, fetches the server's message.
    File 2 only. */
-void PlazaScreen_TakeNotice(CNET_RES res) {
+void PlazaScreen_TakeNotice(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6 && gNetFront[0] == 2 && f2_D_0062E24B[0] == 0) {
         f2_D_0062E24B[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);

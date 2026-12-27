@@ -140,14 +140,14 @@ extern u8 D_0062EB7E[];
    either of two flags is set.
    File 2 only. */
 void reset_joined_room_selection(s8 *w) {
-    if (w[0x975] != 0 || w[0x976] != 0) {
+    if (w[NF2(0x975)] != 0 || w[NF2(0x976)] != 0) {
         w[0xF] = 4;
         w[0x10] = 0;
     } else {
         w[0xF]++;
         w[0x10] = 0;
     }
-    w[0x563] = 0;
+    w[NF2(0x563)] = 0;
     clear_overlay_callback_pool();
     if ((s8)D_0062EB7E[0] != 0) {
         D_0062EB06[0] = 1;
@@ -157,9 +157,9 @@ void reset_joined_room_selection(s8 *w) {
         D_0062EB08[0] = 0;
     }
     D_0062EB07[0] = 0;
-    *(s32 *)(w + 0x97C) = 0x3C;
-    *(s32 *)(w + 0x980) = 0x14;
-    w[0x977] = 0;
+    *(s32 *)(w + NF2(0x97C)) = 0x3C;
+    *(s32 *)(w + NF2(0x980)) = 0x14;
+    w[NF2(0x977)] = 0;
 }
 #else
 /* Starts the joined room: clears the cursors and widgets and moves on to the next step, or straight to step 4 when
@@ -300,25 +300,25 @@ void func_005A3680(s32);
 void service_room_ready_menu(u8 *obj) {
     s8 *w = (s8 *)obj;
 
-    if (w[0x977] != 0) {
-        w[0x977] = 0;
+    if (w[NF2(0x977)] != 0) {
+        w[NF2(0x977)] = 0;
         Lobby_AskRoomTimeLeft(gLobbyFloor[0], func_005B3DB0);
     }
     softkbd_try_open();
     if (run_chat_line() == 0) {
-        w[0x98A] = 1;
+        w[NF2(0x98A)] = 1;
         if (input_pressed(PAD_OK) != 0) {
             w[0xF]++;
             w[0x10] = 0;
             request_bank12_sound_by_event(1);
             *(s16 *)(w + 0x16) = 8;
-            w[0x98A] = 0;
+            w[NF2(0x98A)] = 0;
         } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
-            w[0x8FF] = 1;
-            w[0x98A] = 0;
+            w[NF2(0x8FF)] = 1;
+            w[NF2(0x98A)] = 0;
         } else {
-            cursor_nav_byte(w + 0x8FF, 1, 3);
+            cursor_nav_byte(w + NF2(0x8FF), 1, 3);
         }
     }
     func_005A3680(2);
@@ -600,7 +600,7 @@ void func_005B2660(s8 *w) {
         break;
     case 2:
         w[0x10]++;
-        w[BY_GAME(NFU(0x8D6), 0x8FF)] = 0;
+        w[BY_GAME(NFU(0x8D6), NF2(0x8FF))] = 0;
         *(s16 *)(w + 0x16) = 0xA;
         break;
     case 3:
@@ -621,7 +621,7 @@ void func_005B2730(s8 *w) {
     case 0:
         w[0x10]++;
         *(s16 *)(w + 0x16) = 0x4C;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), NF2(0x5E4)));
         break;
     case 1:
         (*(s16 *)(w + 0x16))--;
@@ -788,7 +788,7 @@ void Lb_mix_init_member();
 /* Answer to the awaited request (number 0x21 in File 1, 0x22 in File 2): opens the next screen (File 2: the plaza
    list).
    File 2 only. */
-void complete_handoff_exit(CNET_RES res) {
+void complete_handoff_exit(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x22) {
         gNetFrontAwaitedRequest[0] = 0;
         PlazaList_Open(gNetFront, D_0086BDEC[0]);
@@ -971,7 +971,7 @@ s8 *pad_name_to_36(s8 *name) {
     s32 i;
 
     memset(D_006A72B0, 0, 0x40);
-    memset(D_006A72B0, 0x20, 0x24);
+    memset(D_006A72B0, 0x20, F2_REG(0x24, 0x19, 0x11));
     len = strlen((char *)name);
     for (i = 0; i < len; i++) {
         D_006A72B0[i] = name[i];
@@ -1004,7 +1004,7 @@ void draw_scrolling_name_list(void) {
     s32 i;
 
     ui_draw_set_size(0x12);
-    row = (NetNameRow *)(gScreenWorkMem[0] + BY_GAME(0xDC688, 0xC7148));
+    row = (NetNameRow *)(gScreenWorkMem[0] + BY_GAME(0xDC688, F2_REG(0xC7148, 0xCD258, 0xCD5AC)));
     row += D_0062EBAE[0];
     count = gMemberLineCount[0];
     if (count > 9) {
@@ -1046,9 +1046,9 @@ void restore_frontend_after_member_modes(s8 *w) {
         w[0xF] = 0;
         w[0x10] = 0;
         w[0x11] = 0;
-        w[0x8FF] = 0;
-        w[0x900] = w[0x44C];
-        w[0x901] = 0;
+        w[NF2(0x8FF)] = 0;
+        w[NF2(0x900)] = w[0x44C];
+        w[NF2(0x901)] = 0;
         clear_overlay_callback_pool();
     } else if (w[0] == 4) {
         w[0xE] = 0;
@@ -1056,7 +1056,7 @@ void restore_frontend_after_member_modes(s8 *w) {
         w[0x10] = 0;
         w[0x11] = 0;
     } else {
-        if (w[0x1043] != 0) {
+        if (w[NF2(0x1043)] != 0) {
             w[0xE] = 4;
         } else {
             w[0xE] = 0;

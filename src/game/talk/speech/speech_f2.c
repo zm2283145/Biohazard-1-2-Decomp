@@ -10,9 +10,10 @@
 #include "vu0.h"
 #include "object.h"
 #include "script.h"
+extern u8 D_0048AEA5[];
 
 /* Memory the File 2 symbol lists do not name, read by absolute address. */
-#define D_00490105 (*(u8 *)0x490105)
+#define D_00490105 (*(u8 *)D_0048AEA5)
 void func_00693D30(ActorF2 *a, s32 mode);
 s32 func_00692E90(ActorF2 *a);
 void serialize_actor_state_message_candidate(ActorF2 *a, s32 kind, s32 arg);
@@ -26,7 +27,7 @@ extern s32 *D_007604C8[];
 extern s32 *D_007604CC[];
 extern s32 *D_007604B8[];
 extern u8 D_007604F4[];
-#define D_00313828 (*(u8 **)0x313828)
+#define D_00313828 (*(u8 **)&D_00306608)
 TalkRef *func_00692990(s32 who, s32 i, s32 alt);
 
 /* File 2 only. */

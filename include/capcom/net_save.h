@@ -36,14 +36,14 @@ typedef struct YnProxy {
 
 /*
  * The online data kept in the NET file on the memory card: sub_main's
- * gNetSaveData (0x1BEC bytes; 0x1D7C in US File 1, whose friend rows are
+ * gNetSaveData (0x1BEC bytes; 0x1D7C in US File 1 and in US and PAL File 2, whose friend rows are
  * 0x38 bytes). The online set-up reads it from the card
  * and writes it back whole; the lobby keeps working copies of the friend
  * and blocked lists (Lobby_BackupWork, Lobby_RestoreWork), the web
  * browser the MMBB login, and the yn overlay the connection settings
  * and proxies.
  */
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
 #define NET_SAVE_FRIENDS 0xAF0
 #else
 #define NET_SAVE_FRIENDS 0x960

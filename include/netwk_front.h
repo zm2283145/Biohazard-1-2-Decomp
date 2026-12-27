@@ -232,7 +232,7 @@ typedef struct NetListedView {
     s8 choice;                      /* 0x8D6: the menu entry (RoomListMenu_Run) */
     s8 cur;                         /* 0x8D7: the room shown */
     s8 unk8D8;                      /* 0x8D8 */
-    u8 unk8D9[0x19DC - 0x8D9 + BY_GAME(0, 0x21F) + NETFRONT_US(BY_GAME(0x1F0, 0x70))]; /* own: SLUS_207.65 0x1BD4 */
+    u8 unk8D9[0x19DC - 0x8D9 + BY_GAME(0, 0x21F) + NETFRONT_US(BY_GAME(0x1F0, 0x210))]; /* own: SLUS_207.65 0x1BD4 */
     char own[0x10];                 /* 0x19DC: compared with the rooms' names to find ours (Room_FillOwnRecord) */
     u8 unk19EC[0x1AC0 - 0x19EC - US_F1(8, 0)]; /* US File 1: unk1AC0 at 0x1CB0, match at 0x1CF4 */
     s16 unk1AC0;                    /* 0x1AC0: copied to the front work's unkC (take_match_characters) */
@@ -270,7 +270,7 @@ typedef struct {
     s16 kind;                       /* 0xCA */
     s16 sub;                        /* 0xCC */
     s16 scenario;                   /* 0xCE */
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
     s16 unkD0;                      /* 0xD0: US File 1 only, cleared by func_005AE130 */
     s16 unkD2;                      /* 0xD2 */
 #endif
@@ -367,11 +367,11 @@ typedef struct NetResult {
     s8 val;
     u8 unk1[5];
     u16 unk6;           /* 0x6: some callbacks use it as scratch for a room number */
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
     s32 us8;
 #endif
 } NetResult;
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
 #define NET_RES_T NetResult *
 #define NET_RES(res) NetResult *res##_at
 #define NET_RES_TAKE(res) NetResult res = *res##_at;

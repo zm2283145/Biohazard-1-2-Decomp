@@ -190,7 +190,7 @@ void _cnet_RecvFromLbs_MatchStart(void) {
    Both games. */
 // src: MH1 0x005A3470
 int __cnet_SendReq_PersonalDataChange(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xAD, 0xB1)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xAD, 0xB1)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -390,7 +390,7 @@ void __cnetSub_Run_BgProcess(void) {
    Both games. */
 // src: MH1 0x005ACB00
 int __cnet_SendReq_MatchRejection(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xA8, 0xAC)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xA8, 0xAC)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -532,7 +532,7 @@ int __cnet_Recv_UserID(void) {
    Both games. */
 // src: MH1 0x005AB960
 void __cnet_SendSet_ChatMessage(int kind, int text, int len) {
-    SetSendCommand(&send_work, BY_GAME(0xDE, 0xE3));
+    SetSendCommand(&send_work, LBS_CMD(0xDE, 0xE3));
     SetSendStringData2(&send_work, text, len);
     SetSendData8(&send_work, kind);
     SetSendCommandLen(&send_work);
@@ -544,7 +544,7 @@ void __cnet_SendSet_ChatMessage(int kind, int text, int len) {
    Both games. */
 // src: MH1 0x005AC090
 int cnLBS_MatchStart(void) {
-    SetSendCommand(&send_work, BY_GAME(0x9C, 0xA0));
+    SetSendCommand(&send_work, LBS_CMD(0x9C, 0xA0));
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return 0;
@@ -645,7 +645,7 @@ void _cnet_RecvFromLbs_MatchGameServerAddr(void) {
    Both games. */
 // src: MH1 0x005AC8D0
 int __cnet_SendReq_MatchJoin(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x9E, 0xA2)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x9E, 0xA2)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -655,7 +655,7 @@ int __cnet_SendReq_MatchJoin(void) {
    Both games. */
 // src: MH1 0x005AC920
 void __cnet_SendReq_MatchPlSide(int side) {
-    SetSendCommand(&send_work, BY_GAME(0xA0, 0xA4));
+    SetSendCommand(&send_work, LBS_CMD(0xA0, 0xA4));
     SetSendData8(&send_work, side);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -665,7 +665,7 @@ void __cnet_SendReq_MatchPlSide(int side) {
    Both games. */
 // src: MH1 0x005AC980
 void __cnet_SendReq_MatchOpponentInfo(int index) {
-    SetSendCommand(&send_work, BY_GAME(0xA4, 0xA8));
+    SetSendCommand(&send_work, LBS_CMD(0xA4, 0xA8));
     SetSendData8(&send_work, index);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);

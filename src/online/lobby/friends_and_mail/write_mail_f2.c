@@ -139,12 +139,12 @@ s32 WriteMail_StepMenu(NetF2Work *w, NetF2Dialog *d) {
         } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             return 1;
-        } else if (input_pressed(0x200) != 0) {
+        } else if (input_pressed(PAD_THIRD) != 0) {
             switch (d->sel) {
             case 0:
             case 1:
             case 2:
-                if (w->target[d->sel].id[0] != 0) {
+                if (NETF2_TARGET_KEY(w->target[d->sel])[0] != 0) {
                     d->state = 5;
                     d->step = 0;
                     request_bank12_sound_by_event(1);
@@ -273,7 +273,7 @@ s32 MsgTarget_AnySet(NetF2Work *w) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if (w->target[i].id[0] != 0) {
+        if (NETF2_TARGET_KEY(w->target[i])[0] != 0) {
             found = 1;
         }
     }
@@ -284,7 +284,7 @@ s32 MsgTarget_AnySet(NetF2Work *w) {
    File 2 only. */
 void MsgTarget_Reset(void) {
     memset(f2_D_005FE6A0, 0, 0x18);
-    memset(D_006AE3E0, 0, 0x1D);
+    memset(D_006AE3E0, 0, sizeof(NetF2Target));
 }
 
 #pragma push
@@ -380,8 +380,8 @@ s32 MsgTarget_TakeFriend(NetF2Work *work, NetF2Dialog *dlg) {
         strncpy(work->target[0].id, work->edit.id, 8);
         strncpy(work->target[0].name, work->edit.name, 0x10);
     }
-    memset(&work->target[1], 0, 0x1D);
-    memset(&work->target[2], 0, 0x1D);
+    memset(&work->target[1], 0, sizeof(NetF2Target));
+    memset(&work->target[2], 0, sizeof(NetF2Target));
     return -1;
 }
 

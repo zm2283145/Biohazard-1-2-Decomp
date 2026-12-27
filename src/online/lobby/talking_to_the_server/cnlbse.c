@@ -124,7 +124,7 @@ int cnLBS_Read_TimingValue(int cb) {
    Both games. */
 // src: guess in Capcom's pattern; MH1 0x005A9F50 has the same shape (it sends 0x6890)
 int __cnet_SendReq_AnnexEntry(void) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0xD3, 0xD8)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0xD3, 0xD8)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return cmd;
@@ -243,7 +243,7 @@ void __cnet_bgProg_RoomSetRule(void) {
    Both games. */
 // src: MH1 0x005A8F20 (same shape as MH1's __cnet_SendReq_RuleControl; sends 0x6608 ATTRDESCRIPT (query))
 int LobbyPkt_TownMsgTo(int room, int rule, int choice) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x62, 0x66)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x62, 0x66)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendData8(&send_work, rule);
     SetSendData8(&send_work, choice);
@@ -257,7 +257,7 @@ int LobbyPkt_TownMsgTo(int room, int rule, int choice) {
    Both games. */
 // src: MH1 0x005A91F0 (same shape as MH1's __cnet_SendReq_RoomSetName)
 int __cnet_SendReq_RoomSetPassword(int password) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x68, 0x6C)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x68, 0x6C)) & 0xFFFF;
     SetSendStringData2(&send_work, password, strlen(password) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -268,7 +268,7 @@ int __cnet_SendReq_RoomSetPassword(int password) {
    Sends the choice for one rule of the new room (request 0x660B); returns the packet's sequence number.
    Both games. */
 int __cnet_SendReq_RoomSetRule(int rule, int choice) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0x6A, 0x6E));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0x6A, 0x6E));
 
     SetSendData8(&send_work, rule);
     SetSendData8(&send_work, choice);
@@ -282,7 +282,7 @@ int __cnet_SendReq_RoomSetRule(int rule, int choice) {
    Both games. */
 // src: guess in Capcom's pattern: sends 0x6209; MH1 has no such function (same shape as MH1 0x005A8F20)
 int __cnet_SendReq_AppointJump(int plaza, int lobby, int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x2D, 0x31)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x2D, 0x31)) & 0xFFFF;
     SetSendData16(&send_work, plaza);
     SetSendData16(&send_work, lobby);
     SetSendData16(&send_work, room);
@@ -296,7 +296,7 @@ int __cnet_SendReq_AppointJump(int plaza, int lobby, int room) {
    Both games. */
 // src: MH1 0x005A91F0 (same shape as MH1's __cnet_SendReq_RoomSetName)
 int __cnet_SendReq_RoomSetName(int name) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x66, 0x6A)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x66, 0x6A)) & 0xFFFF;
     SetSendStringData2(&send_work, name, strlen(name) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -308,7 +308,7 @@ int __cnet_SendReq_RoomSetName(int name) {
    Both games. */
 // src: MH1 0x005A8F20 (same shape as MH1's __cnet_SendReq_RuleControl; sends 0x660E ATTRATTRIB (query))
 int __cnet_SendReq_RuleControl(int room, int rule, int choice) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x64, 0x68)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x64, 0x68)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendData8(&send_work, rule);
     SetSendData8(&send_work, choice);
@@ -322,7 +322,7 @@ int __cnet_SendReq_RuleControl(int room, int rule, int choice) {
    Both games. */
 // src: guess in Capcom's pattern: sends 0x6882; MH1 has no such function (same shape as MH1 0x005A8F20)
 int __cnet_SendReq_DlData(int file, int offset, int length) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xCC, 0xD0)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xCC, 0xD0)) & 0xFFFF;
     SetSendData8(&send_work, file);
     SetSendData32(&send_work, offset);
     SetSendData32(&send_work, length);
@@ -342,13 +342,13 @@ int kind; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x31, 0x35)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x31, 0x35)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x45, 0x49)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x45, 0x49)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x76, 0x7A)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x76, 0x7A)) & 0xFFFF;
         break;
     }
     SetSendCommandLen(&send_work);
@@ -368,13 +368,13 @@ int id; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x33, 0x37)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x33, 0x37)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x47, 0x4B)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x47, 0x4B)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x78, 0x7C)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x78, 0x7C)) & 0xFFFF;
         break;
     }
     SetSendData16(&send_work, id);
@@ -395,13 +395,13 @@ int id; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x35, 0x39)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x35, 0x39)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x49, 0x4D)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x49, 0x4D)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x7B, 0x7F)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x7B, 0x7F)) & 0xFFFF;
         break;
     }
     SetSendData16(&send_work, id);
@@ -422,13 +422,13 @@ int id; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x38, 0x3C)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x38, 0x3C)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x4C, 0x50)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x4C, 0x50)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x7E, 0x82)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x7E, 0x82)) & 0xFFFF;
         break;
     }
     SetSendData16(&send_work, id);
@@ -448,13 +448,13 @@ int kind; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x3E, 0x42)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x3E, 0x42)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x43, 0x47)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x43, 0x47)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x70, 0x74)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x70, 0x74)) & 0xFFFF;
         break;
     }
     SetSendCommandLen(&send_work);
@@ -474,13 +474,13 @@ int id; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x3B, 0x3F)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x3B, 0x3F)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x4F, 0x53)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x4F, 0x53)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x8B, 0x8F)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x8B, 0x8F)) & 0xFFFF;
         break;
     }
     SetSendData16(&send_work, id);
@@ -501,13 +501,13 @@ int id; {
 
     switch (kind & 0xFFFF) {
     case 0:
-        seq = SetSendCommand(&send_work, BY_GAME(0x2F, 0x33)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x2F, 0x33)) & 0xFFFF;
         break;
     case 1:
-        seq = SetSendCommand(&send_work, BY_GAME(0x41, 0x45)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x41, 0x45)) & 0xFFFF;
         break;
     case 2:
-        seq = SetSendCommand(&send_work, BY_GAME(0x6E, 0x72)) & 0xFFFF;
+        seq = SetSendCommand(&send_work, LBS_CMD(0x6E, 0x72)) & 0xFFFF;
         break;
     }
     SetSendData16(&send_work, id);
@@ -528,7 +528,7 @@ void __cnet_Recv_ByteString(void *a, void *b) {
    Both games. */
 // src: MH1 0x005A8A90
 int __cnet_SendReq_RoomEntry(int room, int password) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x6E, 0x72)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x6E, 0x72)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendStringData2(&send_work, password, strlen(password) & 0xFFFF);
     SetSendCommandLen(&send_work);
@@ -572,7 +572,7 @@ void __cnet_Recv_PieceExplain(void *a, void *b) {
    Both games. */
 // src: MH1 0x005A9180
 int __cnet_SendReq_RoomCreate(int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x52, 0x56)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x52, 0x56)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);

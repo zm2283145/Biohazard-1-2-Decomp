@@ -2,6 +2,7 @@
 /* A kind 12 zone watches enemies with a given scene flag. */
 
 #include "common.h"
+#include "script_args.h"
 #include "enemy_zone.h"
 
 /* Op 0x167 raises the event or scene flag for enemies with scene flag args[3].
@@ -17,11 +18,11 @@ s32 Scr_SetFlagWhenEnemiesInZone(u32 *args) {
     Enemy *enemy;
     s32 found;
 
-    id = args[0];
-    scene = args[1];
-    flag = args[2];
-    sceneFlag = args[3];
-    all = args[4];
+    id = SCR_NEXT(args, 0);
+    scene = SCR_NEXT(args, 1);
+    flag = SCR_NEXT(args, 2);
+    sceneFlag = SCR_NEXT(args, 3);
+    all = SCR_NEXT(args, 4);
 
     if (gFreeZoneCount == 0x80) {
         return 0;

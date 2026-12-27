@@ -234,7 +234,7 @@ void draw_help_page(s32 n) {
     s16 x;
     s32 font;
 
-    if (n == 0 || n >= BY_GAME(0x99, 0x9A)) {
+    if (n == 0 || n >= BY_GAME(0x99, F2_WEST(0x9A, 0xAC))) {
         return;
     }
     at = D_005E5E90[n].x;
@@ -268,7 +268,7 @@ void draw_short_help_page(s32 n) {
     s16 x;
     s32 font;
 
-    if (n == 0 || n >= 0xE) {
+    if (n == 0 || n >= F2_WEST(0xE, 0x10)) {
         return;
     }
     at = D_005E69E0[n].x;

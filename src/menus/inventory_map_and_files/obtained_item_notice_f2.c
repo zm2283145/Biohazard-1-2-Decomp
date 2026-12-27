@@ -3,6 +3,7 @@
    condition reads. */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "inventory_screens_f2.h"
 #include "ver.h"
 #include "actor_f2.h"
@@ -36,7 +37,7 @@ s32 get_open_file_page(void) {
     if (D_24B22C != NULL && func_006AC490() != 0) {
         if (gOpenMenuPage[0] == 1) {
             if (D_00723F9E[0] == 2 && D_00720BE0[0] == 3) {
-                r = (D_24B22C[0x3077] << 16) | D_24B22C[0x307F];
+                r = (D_24B22C[MENU_AT(0x3077)] << 16) | D_24B22C[MENU_AT(0x307F)];
             }
         }
     }

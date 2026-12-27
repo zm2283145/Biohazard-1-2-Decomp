@@ -2,6 +2,7 @@
 /* GAME.BIN, File 2: opening the status menu, File 2's copy of func_006AE420 (files_and_map_13_f1.c). */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "object.h"
 #include "thing.h"
 #include "gamedecl.h"
@@ -159,9 +160,9 @@ void func_006AE420(s32 a, u8 player) {
         D_0023BFBC->unk3074[0] = 0;
         D_0023BFBC->unk3074[1] = 0;
         D_0023BFBC->unk3074[2] = 0;
-        FIELD(D_0023BFBC, s16, 0x307A) = count_found_files();
-        FIELD(D_0023BFBC, s16, 0x307C) = 0;
-        FIELD(D_0023BFBC, u8, 0x307F) = 0;
+        FIELD(D_0023BFBC, s16, MENU_AT(0x307A)) = count_found_files();
+        FIELD(D_0023BFBC, s16, MENU_AT(0x307C)) = 0;
+        FIELD(D_0023BFBC, u8, MENU_AT(0x307F)) = 0;
         if (func_006C66A0(file) == 0) {
             close_status_menu();
             return;

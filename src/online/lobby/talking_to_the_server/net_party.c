@@ -12,7 +12,7 @@ extern u8 D_006878A8[];             /* their records, CNET_USER_SIZE bytes each 
    Both games. */
 // src: MH2 0x0070AAD0
 void cnLBS_AnswerAdminMessage(void) {
-    SetSendCommand(&send_work, BY_GAME(0xEA, 0xF1));
+    SetSendCommand(&send_work, LBS_CMD(0xEA, 0xF1));
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
 }

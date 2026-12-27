@@ -666,7 +666,7 @@ int Lobby_AskRoomTimeLeft(int room, int cb) {
    Asks how much time the room has left (0x6409); returns the packet's sequence number.
    Both games. */
 int __cnet_SendReq_RoomRestTime(int id) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0x84, 0x88));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0x84, 0x88));
 
     SetSendData16(&send_work, id);
     SetSendCommandLen(&send_work);
@@ -971,7 +971,7 @@ int Mail_RequestSend(int user_id, int text, int cb) {
    Both games. */
 // src: MH1 0x005AC010
 int __cnet_SendReq_MatchEntry(int enter) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0x96, 0x9A)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0x96, 0x9A)) & 0xFFFF;
     SetSendData8(&send_work, enter);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1025,7 +1025,7 @@ int cnLBS_Read_RoomRuleAllocation(int room, int cb) {
    Both games. */
 // src: MH1 0x005A60E0
 int __cnet_SendReq_RoomMember(int room) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0x86, 0x8A)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0x86, 0x8A)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1729,7 +1729,7 @@ int Annex_RequestPlayerCount(int cb) {
    Both games. */
 // src: MH1 0x005A2EA0 (same shape as MH1's cnLBS_AnswerAdminMessage; sends 0x6915 GAMESESSION (query))
 void __cnet_SendReq_MatchBattleCode(void) {
-    SetSendCommand(&send_work, BY_GAME(0xA9, 0xAD));
+    SetSendCommand(&send_work, LBS_CMD(0xA9, 0xAD));
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
 }
@@ -1739,7 +1739,7 @@ void __cnet_SendReq_MatchBattleCode(void) {
    Both games. */
 // src: guess in Capcom's pattern; the same shape as MH1 0x005A3470
 int __cnet_SendReq_AnnexExit(void) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0xD5, 0xDA)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0xD5, 0xDA)) & 0xFFFF;
 
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1751,7 +1751,7 @@ int __cnet_SendReq_AnnexExit(void) {
    Both games. */
 // src: MH1 0x005A5170 (same shape as MH1's __cnet_SendReq_RoomJoinInfo)
 int __cnet_SendReq_RoomProperty(int room) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0x93, 0x97)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0x93, 0x97)) & 0xFFFF;
 
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
@@ -1853,7 +1853,7 @@ s32 Room_GetRestTime(u16 a, u16 *out) {
    Both games. */
 // src: MH1 0x005A2B50
 int __cnet_SendReq_SendMail(int user_id, int text) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xE6, 0xED)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xE6, 0xED)) & 0xFFFF;
     SetSendStringData2(&send_work, user_id, 6);
     SetSendStringData2(&send_work, text, strlen(text) & 0xFFFF);
     SetSendCommandLen(&send_work);
@@ -1866,7 +1866,7 @@ int __cnet_SendReq_SendMail(int user_id, int text) {
    Both games. */
 // src: MH1 0x005A2D50
 int __cnet_SendReq_SearchUser(int user_id) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xE0, 0xE5)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xE0, 0xE5)) & 0xFFFF;
     SetSendStringData2(&send_work, user_id, 6);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1901,7 +1901,7 @@ int cb; {
 void __cnet_SendSet_PersonalDataName(void) {
     CNET_PDATA *pd = &CnetSys_w.pdata;
 
-    SetSendCommand(&send_work, BY_GAME(0xAF, 0xB3));
+    SetSendCommand(&send_work, LBS_CMD(0xAF, 0xB3));
     SetSendEncodeStringData(&send_work, pd->name, strlen(pd->name) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1913,7 +1913,7 @@ void __cnet_SendSet_PersonalDataName(void) {
 void __cnet_SendSet_PersonalDataZip(void) {
     CNET_PDATA *pd = &CnetSys_w.pdata;
 
-    SetSendCommand(&send_work, BY_GAME(0xB0, 0xB4));
+    SetSendCommand(&send_work, LBS_CMD(0xB0, 0xB4));
     SetSendEncodeStringData(&send_work, pd->zip, strlen(pd->zip) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1926,7 +1926,7 @@ void __cnet_SendSet_PersonalDataZip(void) {
 void __cnet_SendSet_PersonalDataAddress(void) {
     CNET_PDATA *pd = &CnetSys_w.pdata;
 
-    SetSendCommand(&send_work, BY_GAME(0xB1, 0xB5));
+    SetSendCommand(&send_work, LBS_CMD(0xB1, 0xB5));
     SetSendEncodeStringData(&send_work, pd->address, strlen(pd->address) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1939,7 +1939,7 @@ void __cnet_SendSet_PersonalDataAddress(void) {
 void __cnet_SendSet_PersonalDataTelephone(void) {
     CNET_PDATA *pd = &CnetSys_w.pdata;
 
-    SetSendCommand(&send_work, BY_GAME(0xB2, 0xB6));
+    SetSendCommand(&send_work, LBS_CMD(0xB2, 0xB6));
     SetSendEncodeStringData(&send_work, pd->tel, strlen(pd->tel) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1949,7 +1949,7 @@ void __cnet_SendSet_PersonalDataTelephone(void) {
    Both games. */
 // src: MH1 0x005A3730
 void __cnet_SendSet_PersonalDataAge(void) {
-    SetSendCommand(&send_work, BY_GAME(0xB3, 0xB7));
+    SetSendCommand(&send_work, LBS_CMD(0xB3, 0xB7));
     SetSendData8(&send_work, CnetSys_w.pdata.age);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1962,7 +1962,7 @@ void __cnet_SendSet_PersonalDataAge(void) {
 void __cnet_SendSet_PersonalDataMailAddress(void) {
     CNET_PDATA *pd = &CnetSys_w.pdata;
 
-    SetSendCommand(&send_work, BY_GAME(0xB4, 0xB8));
+    SetSendCommand(&send_work, LBS_CMD(0xB4, 0xB8));
     SetSendEncodeStringData(&send_work, pd->mail, strlen(pd->mail) & 0xFFFF);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -1972,7 +1972,7 @@ void __cnet_SendSet_PersonalDataMailAddress(void) {
    Both games. */
 // src: MH1 0x005A37F0
 int __cnet_SendReq_PersonalDataRegisted(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xB5, 0xB9)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xB5, 0xB9)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -2257,7 +2257,7 @@ int cnLBS_Get_RoomLeaveUser(CNET_B5C *d) {
    Both games. */
 // src: MH1 0x005A5DC0
 int __cnet_SendReq_RoomPasswordPermission(int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x56, 0x5A)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x56, 0x5A)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -2375,7 +2375,7 @@ void _cnet_RecvFromLbs_AnswerRoomRestTime(void) {
 /* Sends a binary message to the user with the 6-byte id to (request 0x670D); returns the packet's sequence number.
    Both games. */
 int __cnet_SendSet_ChatBinaryTU(int to, int data, int size) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0xF0, 0xF7));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0xF0, 0xF7));
 
     SetSendStringData2(&send_work, to, 6);
     SetSendStringData2(&send_work, data, size);
@@ -2402,7 +2402,7 @@ void _cnet_RecvFromLbs_NoticeChatBinaryTU(void) {
    Both games. */
 // src: MH1 0x005A2EA0 (same shape as MH1's cnLBS_AnswerAdminMessage; sends 0x6916 GSINFO (query))
 void __cnet_SendReq_MatchMcsIpAddr(void) {
-    SetSendCommand(&send_work, BY_GAME(0xAB, 0xAF));
+    SetSendCommand(&send_work, LBS_CMD(0xAB, 0xAF));
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
 }
@@ -2412,7 +2412,7 @@ void __cnet_SendReq_MatchMcsIpAddr(void) {
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x6212 AGLPLAYERCNT (query))
 int __cnet_SendReq_AnnexJoinUser(void) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0xD7, 0xDC)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0xD7, 0xDC)) & 0xFFFF;
 
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -2424,7 +2424,7 @@ int __cnet_SendReq_AnnexJoinUser(void) {
    Both games. */
 // src: MH1 0x005A5170 (same shape as MH1's __cnet_SendReq_RoomJoinInfo)
 int __cnet_SendReq_SetRoomProperty(int property) {
-    int cmd = SetSendCommand(&send_work, BY_GAME(0x91, 0x95)) & 0xFFFF;
+    int cmd = SetSendCommand(&send_work, LBS_CMD(0x91, 0x95)) & 0xFFFF;
 
     SetSendData32(&send_work, property);
     SetSendCommandLen(&send_work);
@@ -2461,7 +2461,7 @@ void _cnet_RecvFromLbs_AnswerLobbyMatchEntry(void) {
    Both games. */
 // src: MH1 0x005A2EA0 (same shape as MH1's cnLBS_AnswerAdminMessage; sends 0x6914 GAMEDIFF (query))
 void __cnet_SendReq_MatchGameRule(void) {
-    SetSendCommand(&send_work, BY_GAME(0xA2, 0xA6));
+    SetSendCommand(&send_work, LBS_CMD(0xA2, 0xA6));
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
 }
@@ -2471,7 +2471,7 @@ void __cnet_SendReq_MatchGameRule(void) {
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x660C UNKN660C (query))
 int __cnet_SendReq_RoomSetFinish(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x6C, 0x70)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x6C, 0x70)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -2481,7 +2481,7 @@ int __cnet_SendReq_RoomSetFinish(void) {
    Both games. */
 // src: MH1 0x005A5170 (same shape as MH1's __cnet_SendReq_RoomJoinInfo)
 int __cnet_SendReq_RoomJoinInfo(int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x88, 0x8C)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x88, 0x8C)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -2501,7 +2501,7 @@ void __cnet_Recv_RoomMember(void) {
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x6213 AGLSTATS (query))
 int __cnet_SendReq_AnnexMember(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xDA, 0xDF)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xDA, 0xDF)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -2512,7 +2512,7 @@ int __cnet_SendReq_AnnexMember(void) {
    Both games. */
 // src: MH1 0x005A5170 (same shape as MH1's __cnet_SendReq_RoomJoinInfo)
 int __cnet_SendReq_RoomNamePermission(int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x54, 0x58)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x54, 0x58)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -2524,7 +2524,7 @@ int __cnet_SendReq_RoomNamePermission(int room) {
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x6125 PATCHFINISH (answer))
 int __cnet_Send_PatchFinish(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xBF, 0xC3)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xBF, 0xC3)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -2534,7 +2534,7 @@ int __cnet_Send_PatchFinish(void) {
    Both games. */
 // src: MH1 0x005A5170 (same shape as MH1's __cnet_SendReq_RoomJoinInfo)
 int __cnet_SendReq_RoomPasswordInfo(int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x81, 0x85)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x81, 0x85)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
@@ -2545,7 +2545,7 @@ int __cnet_SendReq_RoomPasswordInfo(int room) {
    Asks for the caption of a room's rule (request 0x6604); returns the packet's sequence number.
    Both games. */
 int __cnet_SendReq_RuleListHeadWord(int room, int rule) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0x5A, 0x5E));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0x5A, 0x5E));
 
     SetSendData16(&send_work, room);
     SetSendData8(&send_work, rule);
@@ -2558,7 +2558,7 @@ int __cnet_SendReq_RuleListHeadWord(int room, int rule) {
    Asks how many choices a room's rule has (request 0x6607); returns the packet's sequence number.
    Both games. */
 int __cnet_SendReq_RuleNumOfChoice(int room, int rule) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0x60, 0x64));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0x60, 0x64));
 
     SetSendData16(&send_work, room);
     SetSendData8(&send_work, rule);
@@ -2571,7 +2571,7 @@ int __cnet_SendReq_RuleNumOfChoice(int room, int rule) {
    Asks for the current choice of a room's rule (request 0x6606); returns the packet's sequence number.
    Both games. */
 int __cnet_SendReq_RuleListNow(int room, int rule) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0x5E, 0x62));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0x5E, 0x62));
 
     SetSendData16(&send_work, room);
     SetSendData8(&send_work, rule);
@@ -2583,7 +2583,7 @@ int __cnet_SendReq_RuleListNow(int room, int rule) {
 /* Asks whether one of a room's rules may be changed (0x6605); returns the packet's sequence number.
    Both games. */
 int LobbyPkt_Level1SetGroupInfo(int room, int rule) {
-    int seq = (u16)SetSendCommand(&send_work, BY_GAME(0x5C, 0x60));
+    int seq = (u16)SetSendCommand(&send_work, LBS_CMD(0x5C, 0x60));
 
     SetSendData16(&send_work, room);
     SetSendData8(&send_work, rule);
@@ -2597,7 +2597,7 @@ int LobbyPkt_Level1SetGroupInfo(int room, int rule) {
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x6881 UNKN6881 (query))
 int Lbs_RequestFileList(void) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0xCA, 0xCE)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0xCA, 0xCE)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);
     return seq;
@@ -2608,7 +2608,7 @@ int Lbs_RequestFileList(void) {
    Both games. */
 // src: MH1 0x005A5170 (same shape as MH1's __cnet_SendReq_RoomJoinInfo)
 int __cnet_SendReq_NumOfRule(int room) {
-    int seq = SetSendCommand(&send_work, BY_GAME(0x58, 0x5C)) & 0xFFFF;
+    int seq = SetSendCommand(&send_work, LBS_CMD(0x58, 0x5C)) & 0xFFFF;
     SetSendData16(&send_work, room);
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);

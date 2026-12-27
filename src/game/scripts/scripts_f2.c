@@ -2,6 +2,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "ver.h"
 #include "actor_f2.h"
 #include "object.h"
@@ -20,6 +21,9 @@
 #include "zone.h"
 #include "sce.h"
 #include "cri.h"
+extern u8 D_0048C026[];
+extern u8 gOptionsRoom[];
+extern u8 D_0023B318[];
 
 extern u8 D_0023AD18[];
 
@@ -42,12 +46,12 @@ extern s8 D_24AFCC;
 extern u8 gPlayers[];
 extern NpcRecord D_003614F0[];
 extern s32 gScriptIfDepth[];
-#define D_00313814 (*(u8 **)0x313814)
+#define D_00313814 (*(u8 **)&D_003065F4)
 extern u8 gGamePlayerNo[];
 extern u8 D_00491290[];
 extern u8 gRoomNpcIds[];
-#define D_00491291 (*(u8 *)0x491291)
-#define gGameDifficulty (*(u8 *)0x49135A)
+#define D_00491291 (*(u8 *)&D_0048BF51)
+#define gGameDifficulty (*(u8 *)&gGameDifficulty)
 s32 Char_IsOutOfGame(ActorF2 *a, s32 x);
 s32 Enemy_IsRunByThisMachine(Thing *t);
 
@@ -71,7 +75,7 @@ void RoomLightSet_LightOff(u8 n);
 
 ItemSlot *ItemPlace_SetGlint();
 ItemSlot *ItemPlace_SetNoGlint();
-#define D_00491366 (*(u8 *)0x491366)
+#define D_00491366 (*(u8 *)D_0048C026)
 
 /* A thing (File 2's is 0xDB0 bytes) with the two bytes func_00673870 looks for. */
 typedef struct {
@@ -434,7 +438,7 @@ s32 func_0066D090(s16 *op) {
 /* Script op: sets bit args[0] in the 12-byte row of D_0048AFB2 for the current area.
    File 2 only. */
 s32 func_0066DB80(s32 *args) {
-    SetAreaFlag((u16 *)(D_0048AFB2 + *(u16 *)0x3137BC * 12), args[0]);
+    SetAreaFlag((u16 *)(D_0048AFB2 + *(u16 *)gOptionsRoom * 12), args[0]);
     return 0;
 }
 
@@ -448,10 +452,10 @@ s32 script_op_restart_type_five_byte_parameter_candidate(u32 *args) {
     u16 w;
     u16 v;
 
-    id = args[0];
-    v = args[1];
-    b = args[2];
-    w = args[3];
+    id = SCR_NEXT(args, 0);
+    v = SCR_NEXT(args, 1);
+    b = SCR_NEXT(args, 2);
+    w = SCR_NEXT(args, 3);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }
@@ -714,15 +718,15 @@ s32 func_00671BD0(u32 *op) {
     s32 who;
     ActorF2 *player;
 
-    who = op[0];
+    who = SCR_NEXT(op, 0);
     if (who == 4) {
         who = gGamePlayerNo[0];
     }
     player = (ActorF2 *)(gPlayers + who * 0x1100);
-    player->standPos[0] = (f32)op[1];
-    player->standPos[1] = (f32)op[2];
-    player->standPos[2] = (f32)op[3];
-    player->standHeading = (s16)op[4];
+    player->standPos[0] = (f32)SCR_NEXT(op, 1);
+    player->standPos[1] = (f32)SCR_NEXT(op, 2);
+    player->standPos[2] = (f32)SCR_NEXT(op, 3);
+    player->standHeading = (s16)SCR_NEXT(op, 4);
     return 0;
 }
 
@@ -768,10 +772,10 @@ s32 func_006723F0(u32 *args) {
     s32 packed;
     s32 b;
 
-    id = args[0];
-    a = args[1];
-    packed = args[2];
-    c = args[3];
+    id = SCR_NEXT(args, 0);
+    a = SCR_NEXT(args, 1);
+    packed = SCR_NEXT(args, 2);
+    c = SCR_NEXT(args, 3);
     b = (packed & 0xFFFF) + ((((u32)packed & 0xFF000000) >> 24) & random_number(0));
     if (gFreeZoneCount == 0x80) {
         return 0;
@@ -809,11 +813,11 @@ s32 func_00660F70(u32 *args) {
     s32 c;
     u16 t;
 
-    id = args[0];
-    x = args[1];
-    t = args[2];
-    w = args[3];
-    h = args[4];
+    id = SCR_NEXT(args, 0);
+    x = SCR_NEXT(args, 1);
+    t = SCR_NEXT(args, 2);
+    w = SCR_NEXT(args, 3);
+    h = SCR_NEXT(args, 4);
     if (gFreeZoneCount == 0x80) {
         return 0;
     }
@@ -911,11 +915,11 @@ s32 func_00673770(s32 *op) {
     u32 i;
     NpcRecord *rec;
 
-    id = op[0];
-    kind = op[1];
-    type = op[2];
-    room = op[3];
-    want = op[4];
+    id = SCR_NEXT(op, 0);
+    kind = SCR_NEXT(op, 1);
+    type = SCR_NEXT(op, 2);
+    room = SCR_NEXT(op, 3);
+    want = SCR_NEXT(op, 4);
     gScriptIfDepth[D_00491291]++;
     rec = D_003614F0;
     for (i = 0; i < 64; rec++, i++) {
@@ -1126,7 +1130,7 @@ void func_006C4410(ActorF2 *a) {
     a->unkC4C = 0;
     Thanatos_PickCalmAction((Thing *)a);
     a->shadowDef = D_0074CAF0[0];
-    a->hitShape = *(s32 *)0x24A320;
+    a->hitShape = *(s32 *)D_0023B318;
     *(Vec4F *)a->unkC8C = *(Vec4F *)D_006F4D2C[0][0];
     *(Vec4F *)a->sphere = *(Vec4F *)a->unkC8C;
     *(Vec4F *)a->prevSphere = *(Vec4F *)a->sphere;

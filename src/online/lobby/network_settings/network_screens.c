@@ -8,6 +8,7 @@
    full-screen fades. The names and order follow Monster Hunter's net/netwk04.c to netwk06.c and net/ncmreq01.c,
    whose code is the same; Outbreak has one more screen part, so its part bits are one higher. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/net_save.h"
 #include "netwk_ver.h"
 #include "capcom/types_4.h"
@@ -38,7 +39,7 @@ s32 is_cancel_pressed(void);
 void Ncm_spr_kill_all_ex_BG(void);
 s32 Net_fade_execute(s16, s32, s16);
 int Net_fade_check(void);
-#define NETWORK_UP_ONCE BY_GAME(0xC7E, 0xC81)    /* its flag: the network has been brought up */
+#define NETWORK_UP_ONCE BY_GAME(0xC7E, F2_WEST(0xC81, 0xE10))    /* its flag: the network has been brought up */
 void Ncm_spr_BG_set(void);
 void Ncm_spr_TITLE_set(void);
 void Ncm_spr_MESS_SET(void);
@@ -2036,7 +2037,7 @@ u32 LoginPad_Held(s8 pad) {
    File 1 JP/US + File 2 only.
    Both games. */
 s32 net_shot_ok_ck(s32 unused) {
-    if (gPadInputPorts->pressed & 0x20) {
+    if (gPadInputPorts->pressed & PAD_OK) {
         play_confirm_sound();
         return 1;
     }
@@ -2452,7 +2453,7 @@ void Ncm_err_mssage_disp_req(u8 id) {
     case 11:
     case 12:
     case 13:
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
     case 14:
     case 15:
 #endif
@@ -2494,7 +2495,7 @@ void Ncm_menu_disp_req(u8 id) {
     case 10:
     case 11:
     case 12:
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
     case 15:
     case 16:
 #endif

@@ -175,7 +175,7 @@ void Dog_LieDownAndTwitchF2(Thing *t) {
             Dog_ChangeMotion(t, 0x20, 0.0f);
         }
         if (D_0071A074[t->set * 0x60] != 2) {
-            if (*(u8 *)0x4912BD == get_first_room_owner(FIELD(t, u16, 0x1E2))
+            if (*(u8 *)&gGamePlayerNo == get_first_room_owner(FIELD(t, u16, 0x1E2))
                 && gEnemySetTimer[t->set] == 0xFF) {
                 Dog_StartAction(t, 4, 2);
             }

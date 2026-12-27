@@ -4,6 +4,7 @@
    the opcode table D_00708490 says which instructions to skip for someone else. */
 
 #include "common.h"
+#include "script_args.h"
 #include "options.h"
 #include "game.h"
 #include "script.h"
@@ -620,9 +621,9 @@ static inline s32 BitTest(u32 *a, u32 n) {
    is args[2].
    Both games. */
 s32 script_op_1ab_deactivate_selected_single(u32 *args) {
-    s32 which = args[0];
-    u32 n = args[1];
-    s32 v = args[2];
+    s32 which = SCR_NEXT(args, 0);
+    u32 n = SCR_NEXT(args, 1);
+    s32 v = SCR_NEXT(args, 2);
     DrawObjFull *p = &gPlayers[gGame.playerNo];
     s32 hit = 0;
 
@@ -668,9 +669,9 @@ s32 func_006CDA90(u32 *args) {
     SglSwitch *e;
     s32 i;
 
-    id = args[0];
-    v = args[1];
-    id2 = args[2];
+    id = SCR_NEXT(args, 0);
+    v = SCR_NEXT(args, 1);
+    id2 = SCR_NEXT(args, 2);
 
     if (gScriptOwner == 0) {
         if (gFreeZoneCount == 0x80) {
@@ -795,9 +796,9 @@ s32 func_006CEB20(u32 *args) {
     SglSwitch *e;
     s32 i;
 
-    kind = args[0];
-    id = args[1];
-    id2 = args[2];
+    kind = SCR_NEXT(args, 0);
+    id = SCR_NEXT(args, 1);
+    id2 = SCR_NEXT(args, 2);
     if (gScriptOwner == 0) {
         if (gFreeZoneCount == 0x80) {
             return 0;
@@ -894,9 +895,9 @@ s32 func_006CEDB0(u32 *args) {
     SglSwitch *e;
     s32 i;
 
-    kind = args[0];
-    id = args[1];
-    id2 = args[2];
+    kind = SCR_NEXT(args, 0);
+    id = SCR_NEXT(args, 1);
+    id2 = SCR_NEXT(args, 2);
     if (gScriptOwner == 0) {
         if (gFreeZoneCount == 0x80) {
             return 0;

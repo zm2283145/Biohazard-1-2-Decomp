@@ -115,7 +115,7 @@ void func_006A5660(Npc *n) {
 /* For a few scenarios, starts the actor's command phase.
    File 2 only. */
 void admit_actor_6c_command_sequence(Npc *n) {
-    switch (*(u16 *)0x3137BA) {
+    switch (*(u16 *)&gOptionsScenario) {
     case 1:
         Npc_HoldCommandPhaseMove(n);
         break;

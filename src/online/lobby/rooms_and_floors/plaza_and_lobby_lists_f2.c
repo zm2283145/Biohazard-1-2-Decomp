@@ -2,6 +2,8 @@
 /* NETWK.BIN, File 2: the plaza and lobby lists: asking the server for them, reading its answers, moving between the
    lobby server's levels and entering them. */
 #include "capcom/lbnet_proto.h"
+#include "menu_ver.h"
+#include "netwk_ver.h"
 #include "netwk_front.h"
 #include "netwk_widget.h"
 #include "netwk_browser.h"
@@ -278,7 +280,7 @@ void PlazaMenu_StepChoose(NetF2Work *w) {
         if (rows > 6) {
             rows = 6;
         }
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             c = w->menuCursor;
             if (c > 0 && c < rows && (gLobbyRowScenarios[c] == 0xFF || gLobbyRowScenarios[c] == 0)) {
                 request_bank12_sound_by_event(5);
@@ -288,7 +290,7 @@ void PlazaMenu_StepChoose(NetF2Work *w) {
             w->step2 = 0;
             w->unk98A = 0;
             request_bank12_sound_by_event(1);
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             PlazaMenu_Return(w, 0);
         } else if (w->menuCursor >= 0 && w->menuCursor < rows) {
@@ -303,10 +305,10 @@ void PlazaMenu_StepChoose(NetF2Work *w) {
                 w->menuCursor++;
                 request_bank12_sound_by_event(0);
             }
-        } else if (w->menuCursor >= rows + 1 && w->menuCursor <= rows + 5) {
+        } else if (w->menuCursor >= rows + 1 && w->menuCursor <= rows + F2_WEST(5, 3)) {
             if (input_pressed(0x10001) != 0) {
-                if (w->menuCursor == rows + 5) {
-                    w->menuCursor = rows + 5;
+                if (w->menuCursor == rows + F2_WEST(5, 3)) {
+                    w->menuCursor = rows + F2_WEST(5, 3);
                 } else {
                     w->menuCursor++;
                     request_bank12_sound_by_event(0);
@@ -351,7 +353,7 @@ void Lobby_LeaveForChosen(NetF2Work *w, NetF2Dialog *d) {
    File 2 only. */
 void Lobby_EnterChosenClass(NetF2Work *w) {
     w->unk1044 = 0;
-    FIELD(w, s8, 0x9A1) = -1;
+    FIELD(w, s8, NF2(0x9A1)) = -1;
     if (w->cur.cls == 0) {
         reset_to_frontend_mode_11(w);
         return;

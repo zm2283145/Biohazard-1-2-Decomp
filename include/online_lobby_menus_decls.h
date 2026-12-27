@@ -3,6 +3,7 @@
 #define ONLINE_LOBBY_MENUS_DECLS_H
 
 #include "common.h"
+#include "netwk_ver.h"
 #include "netwk_list_scroll.h"
 #include "netwk_f2.h"
 #include "netwk_front.h"
@@ -34,7 +35,7 @@ void Screen_BuildWidgets(void *unused, s32 kind);
 void ServerMessageBox_Run(u8 *w);
 void TextLine_Draw(NetWidget *widget);
 void activate_lobby_avatar_slot(s32 slot, s32 id, u8 state);
-s32 add_name_to_first_free_slot(char (*tbl)[0x30], const char *name);
+s32 add_name_to_first_free_slot(char (*tbl)[NET_FRIEND_SIZE], const char *name);
 void apply_option_flags(void);
 void change_avatar_anim_default(u8 *o, s32 mot);
 s8 classify_member_field(u8 *w, u8 *limits, s8 n, s8 mode);

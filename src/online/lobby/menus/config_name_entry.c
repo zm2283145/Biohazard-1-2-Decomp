@@ -2,6 +2,7 @@
 /* NETWK.BIN: choosing a saved network configuration and editing its name with the
    soft keyboard. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "menu_ver.h"
 
 /* The widget that runs the name editor. */
@@ -25,7 +26,7 @@ typedef struct NameEditor {
 /* The saved configurations, as far as their names. */
 typedef struct ConfigList {
     u8 used;                    /* 0x00: nonzero once a configuration is saved */
-    u8 pad1[JP_US(0x24, 0x44) - 1];
+    u8 pad1[JP_US(F2_WEST(0x24, 0x44), 0x44) - 1];
     char names[1][0x14];        /* 0x24, US File 1 0x44 */
 } ConfigList;
 

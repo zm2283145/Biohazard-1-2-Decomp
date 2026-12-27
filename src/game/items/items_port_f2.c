@@ -179,8 +179,8 @@ s32 func_0061FFC0(ActorD *a, s32 id) {
         break;
     case 0xA0:
         if (is_locally_controlled_actor((Character *)a) == 1) {
-            *(u8 *)0x38AE15 = 1;
-            *(s32 *)0x38ADE4 += 1;
+            *(u8 *)&D_00389695 = 1;
+            *(s32 *)&D_00389664 += 1;
         }
     case 0x3201:
     case 0x2B02:

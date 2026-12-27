@@ -56,7 +56,7 @@ extern s8 D_0023BE14;
 extern u8 gPlayers[];
 extern NpcRecord D_003614F0[];
 extern u8 D_00491290[];
-#define D_00491291 (*(u8 *)0x491291)
+#define D_00491291 (*(u8 *)&D_0048BF51)
 extern u16 D_004776E0[][32];    /* counters of the rooms */
 extern u16 D_007253B0[][16];    /* counters by difficulty that all rooms use */
 s32 Char_IsOutOfGame(ActorF2 *a, s32 x);
@@ -76,7 +76,7 @@ ItemSlot *ItemPlace_Take(s16 place);
 
 ItemSlot *ItemPlace_SetGlint();
 ItemSlot *ItemPlace_SetNoGlint();
-#define D_0048C026 (*(u8 *)0x491366)
+#define D_0048C026 (*(u8 *)&D_0048C026)
 
 /* A thing (File 2's is 0xDB0 bytes) with the two bytes Scr_MoveEnemy looks for. */
 typedef struct {
@@ -546,7 +546,7 @@ s32 Scr_GiveItemToNpc(s16 *op) {
    Versions: Japanese. */
 #if 0
 s32 Script_SetRoomBit(s32 *args) {
-    SetAreaFlag((u16 *)(D_0048AFB2 + *(u16 *)0x3137BC * 12), args[0]);
+    SetAreaFlag((u16 *)(D_0048AFB2 + *(u16 *)&gOptionsRoom * 12), args[0]);
     return 0;
 }
 #endif
@@ -1453,7 +1453,7 @@ void func_006C4410(ActorF2 *a) {
     a->unkC4C = 0;
     Thanatos_PickCalmAction((Thing *)a);
     a->shadowDef = D_0074CAF0[0];
-    a->hitShape = *(s32 *)0x24A320;
+    a->hitShape = *(s32 *)&D_0023B318;
     *(Vec4F *)a->unkC8C = *(Vec4F *)D_007350EC[0][0];
     *(Vec4F *)a->sphere = *(Vec4F *)a->unkC8C;
     *(Vec4F *)a->prevSphere = *(Vec4F *)a->sphere;

@@ -5,25 +5,36 @@
    state block of its list dialogs. Members are named by their offset. Below 0x440 the layout is NetFrontWork's
    (netwk_front.h); above it File 2's differs from the members netwk_front.h names by File 1 offsets. */
 #include "common.h"
+#include "netwk_ver.h"
+
+/* A member id: 8 bytes in Japan, 0x10 on the US and PAL discs (NETFRONT_REGIONAL), as in US File 1. */
+#define NETF2_ID_LEN (8 + NETFRONT_US(8))
 
 /* who a message is for: filled from a friend list entry */
 typedef struct {
     u8 unk0;
-    char id[8];                     /* 0x1 */
+    char id[NETF2_ID_LEN];          /* 0x1 */
     char name[0x14];                /* 0x9 */
 } NetF2Target; /* 0x1D */
+
+/* What a target is found by: its id in Japan, its name on the US and PAL discs. */
+#ifdef NETFRONT_REGIONAL
+#define NETF2_TARGET_KEY(t) ((t).name)
+#else
+#define NETF2_TARGET_KEY(t) ((t).id)
+#endif
 
 /* a mail kept (0x9D bytes, as File 1's NetMailLine): one received, or the one being read or written */
 typedef struct {
     u8 unread;                      /* 0x00 */
-    char id[8];                     /* 0x01: the sender's id */
+    char id[NETF2_ID_LEN];          /* 0x01: the sender's id */
     char name[0x14];                /* 0x09: the sender's name */
     char text[0x80];                /* 0x1D: the body, four lines of 0x30 columns at most */
 } NetF2Line;
 
 /* a record of tmp_friend_data as File 2's lists read it */
 typedef struct {
-    char id[8];                     /* 0x0 */
+    char id[NETF2_ID_LEN];          /* 0x0 */
     char name[0x28];                /* 0x8 */
 } NetF2Friend; /* 0x30 */
 
@@ -77,7 +88,7 @@ typedef struct {
     s8 unk45B;                      /* 0x45B */
     u8 unk45C;
     s8 unk45D;                      /* 0x45D */
-    u8 unk45E[0x4AF - 0x45E];
+    u8 unk45E[0x4AF - 0x45E + NETFRONT_US(8)]; /* the US and PAL discs have 8 bytes more here */
     u8 unk4AF;                      /* 0x4AF */
     u8 unk4B0[2];
     s16 pick[0x20];                 /* 0x4B2: the scenarios to pick from, -1 for none */
@@ -114,7 +125,7 @@ typedef struct {
     u8 unk9C7[3];
     NetF2Line line[8];              /* 0x9CA */
     NetF2Line edit;                 /* 0xEB2 */
-    u8 unkF4F[0xF6C - 0xF4F];
+    u8 unkF4F[0xF6C - 0xF4F + NETFRONT_US(8)];
     char unkF6C[0xFEC - 0xF6C];     /* 0xF6C: Mail_RequestSendF2's text */
     NetF2Target target[3];          /* 0xFEC */
     u8 unk1043[0x1044 - 0x1043];
@@ -126,12 +137,19 @@ typedef struct {
     u8 unk10D2[0x1252 - 0x10D2];
     NetF2Level entry[3];            /* 0x1252 */
     u32 unk13F0;                    /* 0x13F0: the entry being handled */
+#ifdef NETFRONT_REGIONAL
+    u8 unk13F4w[4];                 /* the US and PAL discs have 4 bytes more here */
+#endif
     s16 unk13F4;                    /* 0x13F4: frames */
     u8 unk13F6;                     /* 0x13F6 */
     s8 unk13F7;                     /* 0x13F7: set while unk13F4 counts */
+#ifdef NETFRONT_REGIONAL
+    u8 unk146C[0x5196 - 0x146C];    /* the US and PAL discs have the members below at 0x5196 */
+#else
     u8 unk13F8[0x1C40 - 0x13F8];
     u8 mini[0xD0];                  /* 0x1C40: our short record for the room's members (a NetMiniData) */
     u8 unk1D10[0x76B0 - 0x1D10];
+#endif
     s8 unk76B0;                     /* 0x76B0 */
     s8 unk76B1;                     /* 0x76B1: a step */
     s8 unk76B2;                     /* 0x76B2: its sub-step */

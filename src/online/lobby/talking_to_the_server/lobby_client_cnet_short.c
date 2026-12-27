@@ -58,7 +58,7 @@ s32 cnLBS_Read_PersonalRecord(u8 n, u8 *numbers, void (*cb)()) {
    Asks for one entry of a part of the player's record (request 0x6145).
    Both games. */
 void __cnet_SendReq_PersonalRecord(s32 part, s32 entry) {
-    SetSendCommand(&send_work, BY_GAME(0x25, 0x29));
+    SetSendCommand(&send_work, LBS_CMD(0x25, 0x29));
     SetSendData8(&send_work, part);
     SetSendData8(&send_work, entry);
     SetSendCommandLen(&send_work);

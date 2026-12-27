@@ -4,6 +4,7 @@
    picks the load message, load_door_records_f2 indexes the doors, and the two setup functions lay out the image
    packets the screens upload. It also still holds two small item screen helpers that have not been moved:
    cycle_ui_subpage and draw_item_icon_entry. */
+#include "menu_ver.h"
 #include "common.h"
 #include "inventory_screens_f2.h"
 #include "options.h"
@@ -11,6 +12,7 @@
 #include "gamedecl.h"
 #include "game.h"
 #include "ver.h"
+extern u8 D_00306654[];
 
 /* The room's doors (the pack's door entry). */
 typedef struct {
@@ -70,13 +72,13 @@ typedef struct {
     u8 used; /* 0x00 */
     u8 pad01[0x4C];
     u8 alternate; /* 0x4D */
-    u8 pad4E[0x94 - 0x4E];
+    u8 pad4E[0x94 + INVCELL_EXTRA - 0x4E];
     u8 *icon; /* 0x94 */
 } IconEntry;
 
 /* The item screen's current and previous sub-page. */
 typedef struct {
-    u8 pad[0x33BE];
+    u8 pad[MENU_AT(0x33BE)];
     u8 cur;
     u8 prev;
     s8 unk33C0;
@@ -162,7 +164,7 @@ void load_screen_data_packs(void) {
         u8 *t = D_0023BFD0;
         D_0049134C[0] = 0;
         D_0049134D[0] = 0;
-        *(u8 **)0x313874 = t;
+        *(u8 **)D_00306654 = t;
     }
 }
 
@@ -440,7 +442,7 @@ u32 setup_file_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clut
     D_007671AC[0] = 0x4000;
     D_007671B0[0] = 7;
     D_007671B8[0] = ((D_00720B44[0] = D_0076A6E8[0]) + D_007671AC[0] * D_007671A8[0] + 0x3F) & ~0x3F;
-    if (*(u8 *)0x49134C == 2) {
+    if (*(u8 *)&D_0048C00C == 2) {
         for (alpha = buf->unkA8, alpha += 3, n = 0; n < (s32)(buf->unkA0 << 8); n++, alpha += 4) {
             a = *alpha;
             if (a != 0) {

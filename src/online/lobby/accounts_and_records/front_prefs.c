@@ -2,6 +2,8 @@
 /* NETWK.BIN: the personal data screen's steps as the preferences update runs them (func_00540CC0 in
    online_front_end_small.c is the same screen's other version); it ends by loading the lobby dictionary. */
 #include "common.h"
+#include "menu_ver.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_personal.h"
@@ -89,7 +91,7 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         fade_screen_in(0, 0xA);
         break;
     case 6:
-        if (w->countdown++ >= 0x12C || (w->countdown >= 0x1E && input_pressed(0x30) != 0)) {
+        if (w->countdown++ >= 0x12C || (w->countdown >= 0x1E && input_pressed(PAD_OK | PAD_BACK) != 0)) {
             w->step2++;
             fade_screen_out(0, 0xA);
         }
@@ -107,7 +109,7 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         func_0059A980();
         r = load_lobby_dictionary_into_workspace();
         if (r != 0) {
-            AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, 0x32100), r);
+            AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, F2_WEST(0x32100, 0x38000)), r);
         } else {
             AskRom_SetDictionary(0, 0);
         }

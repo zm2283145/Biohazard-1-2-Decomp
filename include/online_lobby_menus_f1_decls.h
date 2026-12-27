@@ -3,6 +3,7 @@
 #define ONLINE_LOBBY_MENUS_F1_DECLS_H
 
 #include "common.h"
+#include "netwk_ver.h"
 #include "netwk_front.h"
 #include "netwk_list_name.h"
 
@@ -32,7 +33,7 @@ typedef struct {
 extern u8 gNetUsbKey[], gNetUsbMods[];
 extern u8 D_8B5440[];
 extern s32 D_0062DCD0[], gNetPadPressed[], gNetPadRepeat[];
-s32 add_name_to_first_free_slot(char (*tbl)[0x30], const char *name);
+s32 add_name_to_first_free_slot(char (*tbl)[NET_FRIEND_SIZE], const char *name);
 void Screen_BuildKindWidgets(s8 kind);
 void alloc_message_browser_text_cb(s32 chan);
 void spawn_menu_widgets_from_table(s32, s32, void *, s32);

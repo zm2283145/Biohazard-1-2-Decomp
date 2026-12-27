@@ -4,13 +4,16 @@
 /* NETWK.BIN: the browser's work area (0x6A000 bytes; gBrowserWork points at it) and the nodes it keeps there.
  * Members are named by their offset unless the code that uses them shows what they are. */
 
-/* The buttons of NetBrowserWork.padPressed that the browser tests. */
+#include "menu_ver.h"
+
+/* The buttons of NetBrowserWork.padPressed that the browser tests. Confirm and cancel are the menus' buttons
+   (menu_ver.h), which the regional builds moved. */
 #define BROWSER_PAD_UP 0x1          /* the four directions, from the pad's d-pad or its stick */
 #define BROWSER_PAD_DOWN 0x2
 #define BROWSER_PAD_LEFT 0x4
 #define BROWSER_PAD_RIGHT 0x8
-#define BROWSER_PAD_CANCEL 0x10     /* backs out of a dialog, or stops a load */
-#define BROWSER_PAD_CONFIRM 0x20    /* chooses the item in front of the pointer */
+#define BROWSER_PAD_CANCEL PAD_BACK    /* backs out of a dialog, or stops a load */
+#define BROWSER_PAD_CONFIRM PAD_OK   /* chooses the item in front of the pointer */
 #define BROWSER_PAD_RELOAD 0x100    /* reloads a page with the RELOAD style (Dialog_PageStep; MH2's PAD_SQUARE) */
 #define BROWSER_PAD_FORWARD 0x200   /* goes forward in the history on a FORWARD-style page (MH2's PAD_TRIANGLE) */
 /* The four buttons that scroll the page by 20 (Page_ScrollInput; MH2's R2, L2, R1 and L1) */

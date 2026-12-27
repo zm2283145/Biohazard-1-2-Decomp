@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > rooms and floors > class_question_f2.c */
 /* NETWK.BIN, File 2: the class question before entering a floor. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_f2.h"
@@ -110,7 +111,7 @@ s32 FloorEntry_AskQuestion(NetF2Work *w, s32 kind) {
         break;
     case 6:
         w->countdown--;
-        if (input_pressed(0x30) != 0 || w->countdown < 0) {
+        if (input_pressed((PAD_OK | PAD_BACK)) != 0 || w->countdown < 0) {
             r = -1;
             request_modal_close_by_id_or_all_marker(0x4C);
             w->unk45A = 1;

@@ -98,7 +98,7 @@ s32 func_005CB690(CondRec *rec) {
     u32 localKind;
     u16 *localRoom;
 
-    localKind = *(u8 *)0x4912BD;
+    localKind = *(u8 *)&gGamePlayerNo;
     localRoom = &gPlayers[localKind].room;
 
     for (i = 0; i < 8; i++) {

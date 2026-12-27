@@ -18,6 +18,7 @@
 #include "job.h"
 #include "object.h"
 #include "thing.h"
+extern u8 D_0048C007[];
 
 /* Two step ids picked at random. */
 typedef struct Bytes2 {
@@ -1086,7 +1087,7 @@ void kill_player_actor(s32 restore) {
     } else {
         p = &gPlayers[gGamePlayerNo[0]];
     }
-    *(s8 *)0x491347 = 1;
+    *(s8 *)D_0048C007 = 1;
     clear_gameplay_ui_owner_gate_and_close_candidate();
     Log_EventRecordWithValues(0x26, 0, 0);
     if (restore == 1) {
@@ -1236,8 +1237,8 @@ void publish_terminal_state(ActorD *a) {
    File 2 only. */
 void func_0063E180(ActorD *a) {
     if (is_session_offline() != 0 && a->type == 0 && a->unkBB4 != 0) {
-        a->damage = (s32)((f32)a->damage * D_00728430[*(u8 *)0x49135A & 3]);
-        a->staggerDamage = (u32)((f32)(u32)a->staggerDamage * D_00728430[*(u8 *)0x49135A & 3]);
+        a->damage = (s32)((f32)a->damage * D_00728430[*(u8 *)&gGameDifficulty & 3]);
+        a->staggerDamage = (u32)((f32)(u32)a->staggerDamage * D_00728430[*(u8 *)&gGameDifficulty & 3]);
     }
 }
 

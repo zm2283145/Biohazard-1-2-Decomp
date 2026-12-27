@@ -1,5 +1,6 @@
 /* BOTH GAMES | online > lobby > rooms and floors > ported_room_join.c */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -89,11 +90,11 @@ void RoomJoin_EnterText(NetFrontWork *w) {
         break;
     case 6:
         if (cursor_nav_byte(&w->unk43C, 1, 3) == 0) {
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(PAD_OK) != 0) {
                 w->step3++;
                 request_bank12_sound_by_event(1);
                 w->countdown = 8;
-            } else if (input_pressed(0x10) != 0 && w->unk43C == 0) {
+            } else if (input_pressed(PAD_BACK) != 0 && w->unk43C == 0) {
                 request_bank12_sound_by_event(2);
                 w->unk43C = 1;
             }

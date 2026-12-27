@@ -113,7 +113,7 @@ void PlazaList_StepChoose(NetF2Work *w) {
     case 7:
         if (w->countdown != 0) {
             w->countdown--;
-        } else if (input_pressed(0x30) != 0) {
+        } else if (input_pressed((PAD_OK | PAD_BACK)) != 0) {
             request_bank12_sound_by_event(1);
             w->step2 = 2;
             request_modal_close_by_id_or_all_marker(0x4C);
@@ -212,7 +212,7 @@ s32 PlazaList_CheckEntry(NetF2Work *w, s32 n) {
             }
             break;
         case 2:
-            if (input_pressed(0x30) != 0) {
+            if (input_pressed((PAD_OK | PAD_BACK)) != 0) {
                 request_modal_close_by_id_or_all_marker(0x4C);
                 request_bank12_sound_by_event(1);
                 return -1;

@@ -5,8 +5,9 @@
 #include "object.h"
 #include "gamedecl.h"
 #include "enemy.h"
+extern u8 D_0048AEA2[];
 extern DrawObjFull *gEnemyList;
-#define D_00490102 (*(u8 *)0x490102)
+#define D_00490102 (*(u8 *)D_0048AEA2)
 s8 Camera_IsPointInRangeLongReach(f32 *pos, s8 range, s32 alive);
 
 /* Draws the room's enemies: runs the draw function of each active, visible one that is not off screen, and notes

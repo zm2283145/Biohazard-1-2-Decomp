@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: the menu shown inside a plaza: one row for each lobby to enter, then the received mail, friends,
    players, user search, shared menu and personal data pages (PlazaMenu_TakeChoice), and its widgets. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 #include "netwk_f2.h"
@@ -106,7 +107,7 @@ void PlazaMenu_Build(NetF2Work *w) {
     s32 i;
     NetWidget *t;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < F2_WEST(3, 2); i++) {
         t = allocate_first_free_overlay_callback();
         if (t == NULL) {
             return;
@@ -142,7 +143,7 @@ void PlazaMenu_Build(NetF2Work *w) {
     }
     t->inUse = 1;
     t->task = LobbyList_DrawCursor;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < F2_WEST(12, 10); i++) {
         t = allocate_first_free_overlay_callback();
         if (t == NULL) {
             return;

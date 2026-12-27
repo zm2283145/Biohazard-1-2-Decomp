@@ -316,7 +316,7 @@ void LobbyPatch_RunStep(s8 *w) {
     case 0:
         w[0xF]++;
         w[BY_GAME(0x456, 0x45A)] = 0;
-        cnLBS_Get_PatchInformation(w + BY_GAME(0xB898, 0x79D8));
+        cnLBS_Get_PatchInformation(w + BY_GAME(0xB898, F2_WEST(0x79D8, 0x54C0)));
         ms_net_patch_set_init();
         fade_screen_out(0, 0xA);
         break;

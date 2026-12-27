@@ -14,6 +14,8 @@
 #include "vu0.h"
 #include "ver.h"
 #include "effect_pool.h"
+extern u8 D_0048BF88[];
+extern u8 D_003AEF75[];
 
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
@@ -28,8 +30,8 @@ typedef struct {
 s32 Effect_Free(Obj250L *p);
 void Effect_ReleaseParts(Obj250L *e);
 s8 Eff_SampleChildTrack(Obj250L *e, void *part, s16 id, s16 flags);
-#define D_004912C8 (*(s8 *)0x4912C8)
-#define D_003B31F5 (*(u8 *)0x3B31F5)
+#define D_004912C8 (*(s8 *)D_0048BF88)
+#define D_003B31F5 (*(u8 *)D_003AEF75)
 extern s8 D_3134E4[];
 extern u8 D_3134E8[];
 void func_005ABAE0(void);
