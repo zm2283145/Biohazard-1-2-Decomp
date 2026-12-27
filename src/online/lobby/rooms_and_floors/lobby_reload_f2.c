@@ -6,15 +6,15 @@
 #include "options.h"
 
 typedef struct {
-    u8 unk0[F2_WEST(0x2E6C, 0x309C)];
-    char id[NETF2_ID_LEN];          /* 0x2E6C (US and PAL: 0x309C, 16 bytes) */
+    u8 unk0[F2_WEST(0x2E6C, 0x30AC)];
+    char id[8];                     /* 0x2E6C: the id; the US and PAL discs go by the name, at 0x30AC */
 } F2RoomAt;
 typedef struct {
     u8 unk0[0x44C];
     s8 unk44C;                      /* 0x44C: the room picked */
-    u8 unk44D[0x900 - 0x44D];
-    s8 unk900;                      /* 0x900: the room shown */
-    u8 unk901[0x3D0C - 0x901];
+    u8 unk44D[F2_WEST(0x900, 0x908) - 0x44D];
+    s8 unk900;                      /* 0x900: the room shown (US and PAL: 0x908) */
+    u8 unk901[F2_WEST(0x3D0C - 0x901, 0x3F6C - 0x909)];
     char own[8];                    /* 0x3D0C: our room's name */
 } F2ChoiceWork;
 

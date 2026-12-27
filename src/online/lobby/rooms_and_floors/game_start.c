@@ -457,12 +457,19 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         }
         break;
     case 3:
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        /* the US and PAL discs stay logged in */
+        if (--w->countdown < 0) {
+            w->step2 = 5;
+        }
+#else
         if (--w->countdown < 0) {
             w->step2++;
             start_request_timeout();
             w->awaitedRequest = BY_GAME(0x1A, 0x1B);
             cnLBS_LogoutLobbyServer(on_logout_answer);
         }
+#endif
         break;
     case 4:
         wait_request_or_leave();

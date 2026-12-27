@@ -167,6 +167,21 @@ void PlazaMenu_TakeChoice(NetF2Work *w) {
     } else {
         w->unk1046 = w->menuCursor;
         switch (w->menuCursor - n) {
+#if defined(NETFRONT_REGIONAL)
+        /* the US and PAL menu has no mailbox and no menu screen */
+        case 0:
+            FriendPage_Open(w);
+            break;
+        case 1:
+            PlayerList_Reset(w);
+            break;
+        case 2:
+            UserSearch_OpenFromMenu(w);
+            break;
+        case 3:
+            PersonalData_Open(w);
+            break;
+#else
         case 0:
             Mailbox_Open(w);
             break;
@@ -185,6 +200,7 @@ void PlazaMenu_TakeChoice(NetF2Work *w) {
         case 5:
             PersonalData_Open(w);
             break;
+#endif
         }
     }
 }

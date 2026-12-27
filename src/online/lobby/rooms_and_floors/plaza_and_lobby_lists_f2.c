@@ -413,11 +413,20 @@ void Room_StepEnterPickedLobby(NetF2Work *w) {
         gLobbyArea[0] = w->picks + 1;
         start_request_timeout();
         w->request = 5;
+#if defined(NETFRONT_REGIONAL)
+        /* the US and PAL discs set the step before the request */
+        w->step2++;
+        w->unk4AF = 0;
+        w->unk998 = 0x708;
+        w->unk1045 = 0;
+        cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), LobbyEnter_TakeAnswerF2);
+#else
         cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), LobbyEnter_TakeAnswerF2);
         w->step2++;
         w->unk4AF = 0;
         w->unk998 = 0x708;
         w->unk1045 = 0;
+#endif
         break;
     case 1:
         wait_request_or_leave();
