@@ -14,6 +14,10 @@
 #define WORK_MEMORY_SIZE 0x01600000
 #endif
 
+#ifdef VERSION_F2_PAL
+#define WORK_MEMORY_ADDRESS 0x00880000   /* fixed: the others take the memory from malloc */
+#endif
+
 typedef struct {
     s32 index;
     s32 argLen;
@@ -190,12 +194,18 @@ s32 system_work_init(void) {
     u32 mem;
 
     flMemset(&flPs2State, 0, sizeof(SysWork));
+#ifdef VERSION_F2_PAL
+    flPs2State.clearColor = 0xFF000000;
+    flPS2VramInit();
+    fmsInitialize(&flFMS, WORK_MEMORY_ADDRESS, WORK_MEMORY_SIZE, 0x40);
+#else
     flPS2VramInit();
     mem = ((u32)malloc(WORK_MEMORY_SIZE + 0x3F) + 0x3F) & ~0x3F;
     if (mem == 0) {
         return 0;
     }
     fmsInitialize(&flFMS, mem, WORK_MEMORY_SIZE, 0x40);
+#endif
     flPs2State.blockSize = 0xE00000;
     mem = flAllocMemoryS(flPs2State.blockSize);
     flPs2State.blockMem = mem;
@@ -276,7 +286,10 @@ s32 flInitialize(s32 width, s32 height) {
     flPs2State.nextSwapWait = 0;
     flPs2State.vcount = 0;
     flPS2VramFullClear();
-#ifdef VERSION_F1_PAL
+#ifdef VERSION_F2_PAL
+    D_0024AC1C = 2;
+#endif
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
     Gs_SetupDisplay(4, 4, 1, 1, 1);
 #else
     Gs_SetupDisplay(4, 4, 1, 0, 1);

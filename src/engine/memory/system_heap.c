@@ -80,12 +80,19 @@ u32 flPS2GetSystemBuffAdrs(s32 handle) {
     return mflRetrieve(handle);
 }
 
+#ifdef VERSION_F2_PAL
+extern s32 D_0024AC1C;       /* frames to wait before the next swap (dmaq.c, frame.c) */
+#endif
+
 /* flCompact: Capcom's low-level library, compact.
    Waits for the graphics DMA to finish, compacts the movable memory blocks, then fixes the render resources' DMA
    references.
    Both games. */
 // src: MH1-SYM 0x0016F870
 void flCompact(void) {
+#ifdef VERSION_F2_PAL
+    D_0024AC1C = 2;
+#endif
     flPS2DmaTerminate();
     mflCompact();
     flPS2ClayRetouchMaterialTag();

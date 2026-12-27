@@ -186,7 +186,8 @@ static u64 *append_sprite_geometry(u64 *p, s32 *s, void **uv) {
    Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
    File 2 only. */
 #ifdef VERSION_F2_PAL
-/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+/* write_dma_tag: write DMA copy tag.
+   The PAL build reads the list into locals through a stepping copy of its pointer. */
 static void write_dma_tag(u32 *p, u32 n) {
     u32 *q = p;
     u32 a0 = *q++;

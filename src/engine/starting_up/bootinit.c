@@ -790,11 +790,12 @@ void load_demo_shared_textures(void) {
 #else
     strcpy(name, "data\\rom\\scene\\pit_tex\\demo_com.tex");
 #endif
-    if (gfx_decode_image_dispatch(name, DEMO_WORK, 1, 0) != 0) {
-        lz_decompress_halfwords((u16 *)buf, (u16 *)out);
-        for (i = 0; i < SHARED_TEXTURES; i++) {
-            rescache_alloc_load_variantA(D_00218E70[i], out + D_00218E60[i]);
-        }
+    if (gfx_decode_image_dispatch(name, DEMO_WORK, 1, 0) == 0) {
+        return;
+    }
+    lz_decompress_halfwords((u16 *)buf, (u16 *)out);
+    for (i = 0; i < SHARED_TEXTURES; i++) {
+        rescache_alloc_load_variantA(D_00218E70[i], out + D_00218E60[i]);
     }
 #ifdef VERSION_F1_US
     buf = (u32)gOptionsWorkMemory[0];

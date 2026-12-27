@@ -607,6 +607,19 @@ void load_object_model_skeletons(Slot1468 *m, void *motion) {
 }
 #endif
 
+/* match: Japan's compiler keeps pointers to a tree's entries; PAL File 2's works them out from the tree's number. */
+#ifdef VERSION_F2_PAL
+#define BONE_COUNT bp->count[r]
+#define ROOT_START first[r]
+#define ROOT_ID bp->rootId[r]
+#define ROOT_END first[r + 1]
+#else
+#define BONE_COUNT (*boneCount)
+#define ROOT_START (*rootStart)
+#define ROOT_ID (*rootId)
+#define ROOT_END (*(u16 *)((u8 *)&first[1] + (r << 1)))
+#endif
+
 /* Builds, for each body part of a character, its root bone id and the list of bone ids it holds.
    Both games. */
 void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind) {
@@ -638,17 +651,19 @@ void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind) {
         m->motionHandle = flCreateInitMotionSetHandle(hdr);
         add_memory_handle_in_use(m->motionHandle);
         build_bone_run_maya(buf, m->motionHandle);
+#ifndef VERSION_F2_PAL
         boneCount = &bp->count[r];
         rootStart = &first[r];
         rootId = &bp->rootId[r];
-        *boneCount = 0;
+#endif
+        BONE_COUNT = 0;
         /* match: the upper bound is addressed from first[1] by a byte offset. */
-        for (k = *rootStart, b = buf; k < *(u16 *)((u8 *)&first[1] + (r << 1)); k++, b++) {
-            if (k == *rootStart) {
-                *rootId = b->layer;
+        for (k = ROOT_START, b = buf; k < ROOT_END; k++, b++) {
+            if (k == ROOT_START) {
+                ROOT_ID = b->layer;
             } else if (b->modelDataId >= 0) {
-                bp->bones[r][*boneCount] = b->modelDataId;
-                (*boneCount)++;
+                bp->bones[r][BONE_COUNT] = b->modelDataId;
+                BONE_COUNT++;
             }
         }
         flReleaseInitMotionSetHandle(m->motionHandle);
@@ -670,6 +685,15 @@ void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind) {
 #pragma push
 /* match: level 4 keeps r's index copy across the calls. */
 #pragma optimization_level 4
+/* match: PAL File 2 reuses the variables of the first search in the second loop; the others have their own. */
+#ifdef VERSION_F2_PAL
+#define NEXT_BONE b
+#define BONE_NO j
+#else
+#define NEXT_BONE c
+#define BONE_NO k
+#endif
+
 /* The room's door models: per skeleton root its first bone, scale number, position and matrices.
    Both games. */
 void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 *pose) {
@@ -682,7 +706,9 @@ void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 
     u16 k;
     u16 j;
     FlBone *b;
+#ifndef VERSION_F2_PAL
     FlBone *c;
+#endif
     u16 *start;
     u8 *count;
     f32 *pos;
@@ -690,11 +716,19 @@ void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 
 
     m->nblocks = plAHIGetModelNum(motion);
     D_00470090.nroots = plAHIGetTreeNum(motion);
+#ifdef VERSION_F2_PAL
+    for (r = 0; r < D_00470090.nroots; r++) {
+        first[r] = plAHIGetTreeRootModel(motion, r);
+        D_00470090.firstBone[r] = first[r] - r * 2;
+    }
+    first[r] = m->nblocks;
+#else
     for (k = 0; k < D_00470090.nroots; k++) {
         first[k] = plAHIGetTreeRootModel(motion, k);
         D_00470090.firstBone[k] = first[k] - k * 2;
     }
     first[k] = m->nblocks;
+#endif
     buf = (FlBone *)(gOptions.workMemory + 0x200000);
     flmatInit((f32 *)ident);
     worldOut = world;
@@ -704,27 +738,41 @@ void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 
         m->motionHandle = flCreateInitMotionSetHandle(hdr);
         add_memory_handle_in_use(m->motionHandle);
         build_bone_run_maya(buf, m->motionHandle);
-        for (c = buf + 1, j = first[r] + 1; j < *(u16 *)((u8 *)&first[1] + (r << 1)); j++, c++) {
-            if (c->modelDataId < 0) {
-                D_00470090.scale[r] = (u32)c->bind[0][0];
+        for (NEXT_BONE = buf + 1, j = first[r] + 1; j < ROOT_END; j++, NEXT_BONE++) {
+            if (NEXT_BONE->modelDataId < 0) {
+                D_00470090.scale[r] = (u32)NEXT_BONE->bind[0][0];
                 break;
             }
         }
         flCalcTransSI(buf, (f32 *)ident);
+#ifdef VERSION_F2_PAL
+        D_00470090.count[r] = 0;
+#else
         count = &D_00470090.count[r];
         *count = 0;
+#endif
         b = buf;
         start = &first[r];
+#ifndef VERSION_F2_PAL
         pos = (f32 *)D_00470090.pos[r];
-        for (k = first[r]; k < *(u16 *)((u8 *)&first[1] + (r << 1)); k++, b++) {
-            if (k == *start) {
+#endif
+        for (BONE_NO = first[r]; BONE_NO < ROOT_END; BONE_NO++, b++) {
+            if (BONE_NO == *start) {
+#ifdef VERSION_F2_PAL
+                flmatGetTrans((f32 *)D_00470090.pos[r], b);
+#else
                 flmatGetTrans(pos, b);
+#endif
             }
             if (b->modelDataId >= 0) {
                 worldOut[b->modelDataId] = *(Mat44 *)b->world;
                 /* @bug: the world matrix again, not b->pose: both outputs get the same 0x40 bytes */
                 poseOut[b->modelDataId] = *(Mat44 *)b->world;
+#ifdef VERSION_F2_PAL
+                D_00470090.count[r]++;
+#else
                 (*count)++;
+#endif
             }
         }
         flReleaseInitMotionSetHandle(m->motionHandle);
@@ -910,11 +958,21 @@ void load_model_picture_sets(u8 *data) {
         if (D_39B740.sets[i].n != 0) {
             /* match: the colours' address as a (u32) sum, as its neighbours in nbd_loading.c add offsets */
             col = (f32 *)((u32)data + *(s32 *)(rec + 4));
-            for (j = 0; j < D_39B740.sets[i].n; j++, col += 8) {
+            for (j = 0; j < D_39B740.sets[i].n; j++) {
                 D_39B740.mats[i][j] = take_material_slot();
                 m = &gMaterials[D_39B740.mats[i][j]];
                 *m = gMaterials[slot->ids[*(s32 *)(slot->buf
                         + D_39B740.sets[i].mat * 0x98 + j * 4 + 8)]];
+#ifdef VERSION_F2_PAL
+                m->col1[0] = *col++;
+                m->col1[1] = *col++;
+                m->col1[2] = *col++;
+                m->col1[3] = *col++;
+                m->col2[0] = *col++;
+                m->col2[1] = *col++;
+                m->col2[2] = *col++;
+                m->col2[3] = *col++;
+#else
                 m->col1[0] = col[0];
                 m->col1[1] = col[1];
                 m->col1[2] = col[2];
@@ -923,6 +981,8 @@ void load_model_picture_sets(u8 *data) {
                 m->col2[1] = col[5];
                 m->col2[2] = col[6];
                 m->col2[3] = col[7];
+                col += 8;
+#endif
             }
         }
     }

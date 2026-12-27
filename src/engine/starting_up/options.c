@@ -533,44 +533,56 @@ void stop_three_stream_channels(void) {
    Both games. */
 s32 init_audio_streams(void) {
     s32 i;
+    s32 k;
     s32 size;
     void **work;
+#ifdef VERSION_F2_PAL
+#define STREAM_CHANNELS gAdxStreams[k].nch
+#else
     s8 *nch;
+#define STREAM_CHANNELS (*nch)
+#endif
     void **handle;
 
     if (D_0023BB10 != 0) {
         stop_three_stream_channels();
         return -1;
     }
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 3; i++) {
+#else
     for (i = 2; i >= 0; i--) {
+#endif
         D_0029B050[i] = 0;
     }
     memset(gAdxStreams, 0, sizeof(gAdxStreams));
     push_front_arena_checkpoint(D_0023BB18);
-    for (i = 0; i < 3; i++) {
-        gAdxStreams[i].paused = 0;
-        if (i == 0) {
-            gAdxStreams[i].vol = gAdxStreams[i].target = gOptions.bgmVol * 127 / 100;
-            gAdxStreams[i].fvol = (f32)(gOptions.bgmVol * 127) / 100.0f;
+    for (k = 0; k < 3; k++) {
+        gAdxStreams[k].paused = 0;
+        if (k == 0) {
+            gAdxStreams[k].vol = gAdxStreams[k].target = gOptions.bgmVol * 127 / 100;
+            gAdxStreams[k].fvol = (f32)(gOptions.bgmVol * 127) / 100.0f;
         } else {
-            gAdxStreams[i].vol = gAdxStreams[i].target = gOptions.seVol * 127 / 100;
-            gAdxStreams[i].fvol = (f32)(gOptions.seVol * 127) / 100.0f;
+            gAdxStreams[k].vol = gAdxStreams[k].target = gOptions.seVol * 127 / 100;
+            gAdxStreams[k].fvol = (f32)(gOptions.seVol * 127) / 100.0f;
         }
-        gAdxStreams[i].speed = 0;
+        gAdxStreams[k].speed = 0;
         /* match: the channel count, work area and handle are read through pointers, as the original keeps them */
-        nch = &gAdxStreams[i].nch;
-        *nch = D_00239F50[i];
-        if (*nch == 2) {
-            size = ADXT_WORK_BYTES(*nch, 4, 48000);
+#ifndef VERSION_F2_PAL
+        nch = &gAdxStreams[k].nch;
+#endif
+        STREAM_CHANNELS = D_00239F50[k];
+        if (STREAM_CHANNELS == 2) {
+            size = ADXT_WORK_BYTES(STREAM_CHANNELS, 4, 48000);
         } else {
-            size = ADXT_WORK_BYTES(*nch, 3, 24000);
+            size = ADXT_WORK_BYTES(STREAM_CHANNELS, 3, 24000);
         }
-        work = &D_0029B0A8[i];
+        work = &D_0029B0A8[k];
         *work = (void *)alloc_front_arena_bytes(size);
-        handle = (void **)&gAdxt[i];
-        while ((*handle = ADXT_Create(*nch, *work, size)) == NULL) {
+        handle = (void **)&gAdxt[k];
+        while ((*handle = ADXT_Create(STREAM_CHANNELS, *work, size)) == NULL) {
         }
-        if (*nch == 2) {
+        if (STREAM_CHANNELS == 2) {
             ADXT_SetReloadSct(*handle, 25);
         }
         ADXT_SetAutoRcvr(*handle, 2);

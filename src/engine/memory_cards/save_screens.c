@@ -26,7 +26,44 @@
 #define restore_loaded_save unscramble_and_read_save_image
 #endif
 
+/* What a load says when the save is gone from the card: US File 1 v2.00 says that the load failed. */
+#ifdef VERSION_F1_US_200
+#define LOAD_LOST_SAVE_MSG CARD_MSG_LOAD_FAILED
+#define AUTOLOAD_LOST_SAVE_MSG CARD_MSG_LOAD_FAILED_3
+#else
+#define LOAD_LOST_SAVE_MSG CARD_MSG_NO_SAVE
+#define AUTOLOAD_LOST_SAVE_MSG CARD_MSG_NO_SAVE
+#endif
+
+#ifdef VERSION_F1_US
+extern u8 gSuspendedGameUnk1B[];    /* saved with the suspended game: a scenario's number, counted from 1 */
+s32 func_0037B8D0(s32 n);
+#endif
+
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+/* Where a card's save keeps a player's name, and the name's size. */
+#define SAVE_NAME 0xAF0
+#define SAVE_NAME_LENGTH 0x14
+#ifdef VERSION_F2_PAL
+#define CARD_TEXT_NO_SHADOW 0
+#else
+#define CARD_TEXT_NO_SHADOW 1
+#endif
+s32 check_save_name_settings(s32 save);
+s32 count_save_name_bytes(u8 *save);
+void set_text_no_shadow(s32 on);
+#endif
+
 #ifdef VERSION_F2
+
+/* Where the text starts on the screens that carry the update patch over. */
+#ifdef VERSION_F2_PAL
+#define PATCH_TEXT_X 0x3A
+#define PATCH_TEXT_Y 0x28
+#else
+#define PATCH_TEXT_X 0x50
+#define PATCH_TEXT_Y 0x8C
+#endif
 
 /* Clears the card work area in the load buffer, lays out its sub-buffers and places the screen's text.
    File 2 only. */
@@ -44,11 +81,25 @@ void func_001C2A50(s32 mode, s32 kind) {
     gSaveScreenWorkF2->mode = mode;
     gSaveScreenWorkF2->kind = kind;
     gSaveScreenWorkF2->writeBack = 0;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    switch (gSaveScreenWorkF2->mode) {
+    case 5:
+        McActInit(2);
+        break;
+    case 6:
+        McActInit(1);
+        break;
+    default:
+        McActInit(0);
+        break;
+    }
+#else
     if (gSaveScreenWorkF2->mode != 5) {
         McActInit(0);
     } else {
         McActInit(2);
     }
+#endif
     switch (gSaveScreenWorkF2->mode) {
     case 0:
         switch (gSaveScreenWorkF2->kind) {
@@ -127,12 +178,12 @@ void func_001C2A50(s32 mode, s32 kind) {
             break;
         case 1:
             gSaveScreenWorkF2->wide = 1;
-            gSaveScreenWorkF2->x = 0x50;
-            gSaveScreenWorkF2->y = 0x8C;
+            gSaveScreenWorkF2->x = PATCH_TEXT_X;
+            gSaveScreenWorkF2->y = PATCH_TEXT_Y;
             break;
         case 2:
-            gSaveScreenWorkF2->x = 0x50;
-            gSaveScreenWorkF2->y = 0x8C;
+            gSaveScreenWorkF2->x = PATCH_TEXT_X;
+            gSaveScreenWorkF2->y = PATCH_TEXT_Y;
             gCurrentUpdatePatch[0] = 0;
             gCurrentUpdatePatchWork[0] = 0;
             gCurrentUpdatePatchInfo[0] = 0;
@@ -149,6 +200,13 @@ void func_001C2A50(s32 mode, s32 kind) {
             break;
         }
         break;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    case 6:
+        gSaveScreenWorkF2->writeBack = 0;
+        gSaveScreenWorkF2->x = 0x50;
+        gSaveScreenWorkF2->y = 0x8C;
+        break;
+#endif
     }
 }
 
@@ -166,6 +224,10 @@ s32 save_screen_load_flags(SaveScreenWork *w);
 s32 card_confirm_msg37_twin(SaveScreenWork *w);
 s32 card_confirm_msg38_twin(SaveScreenWork *w);
 s32 card_confirm_msg47_with_list(SaveScreenWork *w);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+s32 save_screen_clear_name(SaveScreenWork *w);
+void clear_loaded_save(void);
+#endif
 void draw_card_screen_message(void);
 void draw_save_yes_no_choice(void);
 s32 func_001C2E20(void) {
@@ -251,16 +313,35 @@ s32 func_001C2E20(void) {
                 return 0;
             }
             break;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        case 6:
+            w->state = 15;
+            break;
+#endif
         }
         w->wait = 0;
         w->lastPoll = 0;
         w->port = 0;
         if (w->state != 14) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            switch (w->mode) {
+            case 5:
+                name = "MCICON1.BIN";
+                break;
+            case 6:
+                name = "CNICON.BIN";
+                break;
+            default:
+                name = "MCICON2.BIN";
+                break;
+            }
+#else
             if (w->mode == 5) {
                 name = "MCICON1.BIN";
             } else {
                 name = "MCICON2.BIN";
             }
+#endif
             read_card_icon_asset(w, w->buf3, name);
         }
         register_unique_render_callback_up(draw_card_screen_message);
@@ -359,6 +440,13 @@ s32 func_001C2E20(void) {
             goto end;
         }
         break;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    case 15:
+        if (save_screen_clear_name(w) == 0) {
+            goto end;
+        }
+        break;
+#endif
     case 14:
         if (card_confirm_msg47_with_list(w) == 0) {
             goto end;
@@ -373,6 +461,15 @@ end:
     return 0;
 }
 #else
+/* Where the screens' text starts. */
+#ifdef VERSION_F1_US
+#define SAVE_TEXT_X 0x50
+#define SAVE_TEXT_BOTTOM_Y 0x108
+#else
+#define SAVE_TEXT_X 0x68
+#define SAVE_TEXT_BOTTOM_Y 0x120
+#endif
+
 /* Clears the card work area in the load buffer and lays out its sub-buffers.
    File 1 only. */
 void func_001C0940(s32 mode, s32 kind) {
@@ -394,12 +491,12 @@ void func_001C0940(s32 mode, s32 kind) {
         switch (gSaveScreenWork->kind) {
         case 0:
             gSaveScreenWork->x = 0x30;
-            gSaveScreenWork->y = 0x120;
+            gSaveScreenWork->y = SAVE_TEXT_BOTTOM_Y;
             break;
         case 1:
         case 2:
             gSaveScreenWork->wide = 1;
-            gSaveScreenWork->x = 0x68;
+            gSaveScreenWork->x = SAVE_TEXT_X;
             gSaveScreenWork->y = 0x8C;
             break;
         case 3:
@@ -416,7 +513,7 @@ void func_001C0940(s32 mode, s32 kind) {
         case 1:
         case 2:
             gSaveScreenWork->wide = 1;
-            gSaveScreenWork->x = 0x68;
+            gSaveScreenWork->x = SAVE_TEXT_X;
             gSaveScreenWork->y = 0x8C;
             break;
         }
@@ -430,7 +527,7 @@ void func_001C0940(s32 mode, s32 kind) {
         case 1:
         case 2:
             gSaveScreenWork->wide = 1;
-            gSaveScreenWork->x = 0x68;
+            gSaveScreenWork->x = SAVE_TEXT_X;
             gSaveScreenWork->y = 0x8C;
             break;
         }
@@ -441,9 +538,14 @@ void func_001C0940(s32 mode, s32 kind) {
         case 3:
             break;
         case 1:
+#ifdef VERSION_F1_US
+            gSaveScreenWork->x = SAVE_TEXT_X;
+            gSaveScreenWork->y = 0x74;
+            break;
+#endif
         case 2:
         case 4:
-            gSaveScreenWork->x = 0x68;
+            gSaveScreenWork->x = SAVE_TEXT_X;
             gSaveScreenWork->y = 0x8C;
             break;
         }
@@ -457,7 +559,7 @@ void func_001C0940(s32 mode, s32 kind) {
         case 1:
         case 2:
             gSaveScreenWork->wide = 1;
-            gSaveScreenWork->x = 0x68;
+            gSaveScreenWork->x = SAVE_TEXT_X;
             gSaveScreenWork->y = 0x8C;
             break;
         }
@@ -1149,11 +1251,21 @@ s32 save_screen_check_memory_card(SaveScreenWork *w) {
                 w->cursor = 1;
                 break;
             case CARD_ERR_UNFORMATTED:
+#ifndef VERSION_F1_US_200
             case CARD_ERR_NO_SAVE:
+#endif
                 w->msg = 0;
                 w->step = 4;
                 w->wait = 1;
                 break;
+#ifdef VERSION_F1_US_200
+            case CARD_ERR_NO_SAVE:
+                w->msg = CARD_MSG_LOAD_FAILED_START_ANYWAY;
+                w->wait = 5;
+                w->yesNo = 1;
+                w->cursor = 1;
+                break;
+#endif
             case CARD_ERR_NO_ROOM:
                 w->msg = CARD_MSG_NO_ROOM_START_ANYWAY;
                 w->wait = 5;
@@ -1412,7 +1524,7 @@ s32 save_screen_loading(SaveScreenWork *w) {
                 w->msg = CARD_MSG_UNFORMATTED;
                 break;
             case CARD_ERR_NO_SAVE:
-                w->msg = CARD_MSG_NO_SAVE;
+                w->msg = LOAD_LOST_SAVE_MSG;
                 break;
             case CARD_ERR_NO_ROOM:
                 w->msg = CARD_MSG_NO_ROOM;
@@ -1470,7 +1582,9 @@ s32 save_screen_load_and_rewrite(SaveScreenWork *w) {
     case 0:
         w->step++;
         w->msg = CARD_MSG_CHECKING;
+#ifndef VERSION_F1_US
         gLoadedSuspendedGame[0] = 0;
+#endif
         McActSave0Set(w->port, w->buf1, 1);
         w->wait = 60;
     case 1:
@@ -1519,10 +1633,17 @@ s32 save_screen_load_and_rewrite(SaveScreenWork *w) {
         switch (r = McActResult()) {
         case 0:
             if (unscramble_and_read_save_image(w) == 0) {
+#ifdef VERSION_F1_US
+                if (gHasSuspendedGame[0] == 0) {
+#else
                 if (gLoadedSuspendedGame[0] == 0) {
+#endif
                     return 0;
                 }
                 w->msg = CARD_MSG_AUTOSAVING;
+#ifdef VERSION_F1_US
+                gSuspendedGameUnk1B[0] = 0;
+#endif
                 gHasSuspendedGame[0] = 0;
                 build_save_image(w);
                 McActSaveSet(w->port, w->buf1);
@@ -1556,7 +1677,7 @@ s32 save_screen_load_and_rewrite(SaveScreenWork *w) {
                 w->msg = CARD_MSG_UNFORMATTED;
                 break;
             case CARD_ERR_NO_SAVE:
-                w->msg = CARD_MSG_NO_SAVE;
+                w->msg = LOAD_LOST_SAVE_MSG;
                 break;
             case CARD_ERR_NO_ROOM:
                 w->msg = CARD_MSG_NO_ROOM;
@@ -1606,12 +1727,17 @@ s32 save_screen_load_and_rewrite(SaveScreenWork *w) {
    File 1 only. */
 s32 save_screen_load_from_select(SaveScreenWork *w) {
     s32 r;
+#ifdef VERSION_F1_US
+    s32 scenario;
+#endif
 
     switch (w->step) {
     case 0:
         w->step++;
         w->msg = CARD_MSG_CHECKING;
+#ifndef VERSION_F1_US
         gLoadedSuspendedGame[0] = 0;
+#endif
         McActSave0Set(w->port, w->buf1, 1);
         w->wait = 60;
     case 1:
@@ -1655,6 +1781,14 @@ s32 save_screen_load_from_select(SaveScreenWork *w) {
         case 0:
             if (unscramble_and_read_save_image(w) == 0) {
                 w->msg = CARD_MSG_AUTOLOADED;
+#ifdef VERSION_F1_US
+                scenario = func_0037B8D0(gSuspendedGameUnk1B[0] - 1);
+                if (scenario > 0) {
+                    gOptions.scenario = scenario;
+                } else {
+                    gOptions.scenario = 0;
+                }
+#endif
                 return 0;
             }
             gAutosaveOn[0] = 0;
@@ -1681,7 +1815,7 @@ s32 save_screen_load_from_select(SaveScreenWork *w) {
                 w->msg = CARD_MSG_UNFORMATTED;
                 break;
             case CARD_ERR_NO_SAVE:
-                w->msg = CARD_MSG_NO_SAVE;
+                w->msg = AUTOLOAD_LOST_SAVE_MSG;
                 break;
             case CARD_ERR_NO_ROOM:
                 w->msg = CARD_MSG_NO_ROOM;
@@ -1998,7 +2132,13 @@ s32 func_001C4810(SaveScreenWork *w) {
             w->writeBack = 0;
             break;
         case 0:
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            if (verify_save_block_84d0(w) < 0) {
+                clear_loaded_save();
+            }
+#else
             verify_save_block_84d0(w);
+#endif
             goto write_again;
         case MC_BUSY:
             break;
@@ -2043,7 +2183,9 @@ s32 save_screen_load_flags(SaveScreenWork *w) {
             break;
         case 0:
             if (verify_and_restore_flag_block(w) == 0) {
+#ifndef VERSION_F2_PAL
                 restore_flag_sets_from_save(w);
+#endif
                 w->msg = 0x42;
             } else {
                 w->msg = 0x2A;
@@ -2223,15 +2365,22 @@ s32 save_screen_rewrite(SaveScreenWork *w) {
 void draw_card_screen_message(void) {
     char num[16];
     char *text;
+#if !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL)
     char *glyphEnd;
+#endif
     s32 y;
     char out[80];
     s32 x;
+#ifndef VERSION_F2_PAL
     char *end;
+#endif
     char *q;
     s32 more;
     char **line;
     char *p;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    char *name;
+#endif
     SaveScreenWork *w = gSaveScreenWorkF2;
     char src[80];
     Options *opt = &gOptions;
@@ -2240,12 +2389,21 @@ void draw_card_screen_message(void) {
         return;
     }
     line = get_save_screen_text(w->msg);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    set_text_no_shadow(CARD_TEXT_NO_SHADOW);
+#endif
     set_font_square_size(0x14);
     set_active_font_packed_rgba(TEXT_WHITE);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    y = w->y;
+    x = w->x;
+    more = 0;
+#else
     y = w->y;
     more = 0;
     x = w->x;
     glyphEnd = num + 2;
+#endif
     while ((text = *line++) != NULL) {
         p = src;
         out[0] = 0;
@@ -2258,11 +2416,19 @@ void draw_card_screen_message(void) {
                 p = q + 2;
                 if (opt->unk3D == 0) {
                     strcpy(num, gCardFullWidthOne);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                    num[2] = 0;
+#else
                     *glyphEnd = 0;
+#endif
                 } else {
                     num[0] = '1';
+#ifdef VERSION_F2_PAL
+                    num[1] = 0;
+#else
                     end = num + 1;
                     *end = 0;
+#endif
                 }
                 strcat(out, num);
                 strcat(out, gCardColorWhite);
@@ -2273,8 +2439,12 @@ void draw_card_screen_message(void) {
                 p = q + 2;
                 if (opt->unk3D == 0) {
                     copy_three_digit_glyphs(num, w->saveClusters);
+#ifdef VERSION_F2_PAL
+                    num[6] = 0;
+#else
                     end = num + 6;
                     *end = 0;
+#endif
                 } else {
                     sprintf(num, gCardDecimalFmt, w->saveClusters);
                 }
@@ -2286,9 +2456,27 @@ void draw_card_screen_message(void) {
             } else if ((q = strstr(p, gTagTimeF2)) != NULL) {
                 *q = 0;
                 more = 2;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            } else {
+                /* the name in the save; its 20 bytes do not fit in num */
+                name = (char *)w->buf2;
+                if ((q = strstr(p, "%l")) == NULL) {
+                    break;
+                }
+                *q = 0;
+                strcat(out, p);
+                strcat(out, "<C3>");
+                p = q + 2;
+                memset(num, 0, 12);
+                memcpy(num, name + SAVE_NAME, SAVE_NAME_LENGTH);
+                strcat(out, num);
+                strcat(out, gCardColorWhite);
+            }
+#else
             } else {
                 break;
             }
+#endif
         }
         strcat(out, p);
         if (w->mode == 4) {
@@ -2313,6 +2501,9 @@ void draw_card_screen_message(void) {
             y += 0x16;
         }
     }
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    set_text_no_shadow(0);
+#endif
 }
 #endif
 
@@ -2379,13 +2570,15 @@ void draw_save_summary_panel(void) {
     }
     label += 2 - n;
     set_active_font_cursor_xy(x, y + 0x14);
-    draw_text_at_cursor(label[0]);
+    draw_text_at_cursor(*label);
     draw_text_at_cursor(comment[0]);
+    label++;
     set_active_font_cursor_xy(x, y + 0x28);
-    draw_text_at_cursor(label[1]);
+    draw_text_at_cursor(*label);
     draw_text_at_cursor(comment[1]);
+    label++;
     set_active_font_cursor_xy(x, y + 0x3C);
-    draw_text_at_cursor(label[2]);
+    draw_text_at_cursor(*label);
     draw_text_at_cursor(comment[2]);
     frames = s->frames;
     hours = frames / 108000;
@@ -2399,8 +2592,9 @@ void draw_save_summary_panel(void) {
         frames -= minutes * 1800;
         seconds = frames / 30;
     }
+    label++;
     set_active_font_cursor_xy(x, y + 0x50);
-    draw_text_at_cursor(label[3]);
+    draw_text_at_cursor(*label);
     sprintf(time, "%d:%02d:%02d", hours, minutes, seconds);
     draw_text_at_cursor(time);
 }
@@ -2584,7 +2778,15 @@ void draw_yes_no_choice(SaveScreenWork *w) {
     }
     m = get_card_message_group(CARD_MSG_MENU_LABELS);
     set_font_square_size(0x14);
+#ifdef VERSION_F1_US_200
+    if (((u8 *)&gOptions)[3] == 2) {    /* UTF-8 text is on: two plain spaces */
+        draw_text_at_cursor("  ");
+    } else {
+        draw_text_at_cursor("\x81\x40");
+    }
+#else
     draw_text_at_cursor("\x81\x40");    /* a full-width space */
+#endif
     if (w->cursor == 0) {
         set_active_font_packed_rgba(TEXT_RED);
     } else {
@@ -2600,6 +2802,179 @@ void draw_yes_no_choice(SaveScreenWork *w) {
     }
     draw_text_at_cursor(m[5]);
 }
+
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+/* Empties the save read from the card: its first part and the block at 0x8390. */
+void clear_loaded_save(void) {
+    u8 *save = (u8 *)gSaveScreenWorkF2->buf2;
+
+    memset(save + 0x10, 0, 0x7800);
+    memset(save + 0x8390, 0, 0x140);
+}
+
+/* Clears the name in the save on the card: reads the save, says so when it holds no name, asks, and writes the save
+   back without it.
+   US and PAL File 2 only. */
+s32 save_screen_clear_name(SaveScreenWork *w) {
+    s32 r;
+    u8 *save;
+
+    switch (w->step) {
+    case 0:
+        if (w->loaded == 0) {
+            w->step = SAVE_STEP_ERROR;
+            w->error = CARD_ERR_NOTHING_LOADED;
+            break;
+        }
+        w->step = 1;
+        w->msg = 8;
+        McActSave0Set(w->port, w->buf2, 1);
+    case 1:
+        switch (r = McActResult()) {
+        case MC_NO_SAVE:
+        case MC_UNFORMATTED:
+            w->msg = 0x31;
+            w->step = SAVE_STEP_ERROR;
+            w->error = 1;
+            break;
+        case MC_BROKEN:
+            w->msg = 9;
+            w->step = SAVE_STEP_ERROR;
+            w->error = 1;
+            break;
+        case MC_BAD_SAVE:
+            w->msg = 9;
+            w->step = SAVE_STEP_ERROR;
+            w->error = 1;
+            break;
+        case 0:
+            if (check_save_name_settings(w->buf2) == -1) {
+                w->msg = 0x4A;
+                w->step = SAVE_STEP_ERROR;
+                w->error = 1;
+            } else if (count_save_name_bytes((u8 *)w->buf2) == 0) {
+                w->msg = 0x4E;
+                w->step = SAVE_STEP_ERROR;
+                w->error = 1;
+            } else {
+                w->msg = 0x46;
+                w->step = 2;
+                w->yesNo = 1;
+                w->cursor = 1;
+                w->wait = 5;
+                McActCheckSet();
+                w->cardRemoved = 0;
+            }
+            break;
+        case MC_BUSY:
+            break;
+        default:
+        fail:
+            w->step = SAVE_STEP_ERROR;
+            w->error = r & 0xFF;
+            switch (w->error) {
+            case CARD_ERR_NO_CARD:
+                w->msg = 0x4B;
+                break;
+            case CARD_ERR_UNFORMATTED:
+            case CARD_ERR_NO_ROOM:
+            case CARD_ERR_NO_SAVE:
+                w->msg = 0x31;
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        if (McActConChk(0) == 0) {
+            w->yesNo = 0;
+            w->cardRemoved = 1;
+            w->msg = 0x4C;
+            w->step = SAVE_STEP_ERROR;
+            w->error = 1;
+        } else if (decide_button_pressed(w)) {
+            request_card_confirm_sound();
+            w->yesNo = 0;
+            if (w->cursor == 0) {
+                save = (u8 *)w->buf1;
+                memcpy(save, (u8 *)w->buf2, 0x1D7C);
+                memset(save + SAVE_NAME, 0, SAVE_NAME_LENGTH);
+                w->step = 3;
+                w->msg = 0x3C;
+                McActSaveSet(w->port, w->buf1);
+            } else {
+                w->msg = 0x4D;
+                w->step = SAVE_STEP_ERROR;
+                w->error = 1;
+            }
+        } else if (w->wait != 0) {
+            w->wait--;
+        } else if (((w->pressed & 8) && w->cursor == 0) || ((w->pressed & 4) && w->cursor == 1)) {
+            PlComebackCameraRequest();
+            w->cursor ^= 1;
+            w->wait = 5;
+        }
+        break;
+    case 3:
+        switch (r = McActResult()) {
+        case 0:
+            w->msg = 0x3D;
+            w->step = SAVE_STEP_ERROR;
+            w->error = 1;
+            break;
+        case MC_BROKEN:
+        case MC_UNFORMATTED:
+            w->msg = 0x3E;
+            w->step = SAVE_STEP_ERROR;
+            w->error = 1;
+            break;
+        case MC_BUSY:
+            break;
+        default:
+            goto fail;
+        }
+        w->lastPoll = ps2_v_counter;
+        break;
+    case SAVE_STEP_ERROR:
+        if (w->pressed & 0xFFF0) {
+            request_card_confirm_sound();
+            return 0;
+        }
+        break;
+    }
+    return 1;
+}
+
+/* Returns -1 when one of the 16 settings beside the save's name is out of range (0 to 2), otherwise 0. */
+s32 check_save_name_settings(s32 save) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        s32 n = ((s8 *)(save + i))[0xE0D];
+
+        if (n < 0 || n > 2) {
+            return -1;
+        }
+    }
+    return 0;
+}
+
+/* Counts the bytes in use in the save's name. */
+s32 count_save_name_bytes(u8 *save) {
+    s32 n;
+    s32 i;
+
+    save += SAVE_NAME;
+    n = 0;
+    for (i = 0; i < SAVE_NAME_LENGTH; i++) {
+        if (*save != 0) {
+            n++;
+        }
+        save++;
+    }
+    return n;
+}
+#endif
 
 /* Reads the save pack (gSaveIconPackName) into buf, waiting for it, and takes the save's files from it.
    Both games. */

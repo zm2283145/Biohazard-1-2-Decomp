@@ -508,11 +508,18 @@ s32 pack_sdr_se_command_with_optional_fields(u32 cmd, s32 a, s32 b, s32 c, s32 d
         return -1;
     }
     p = &sbuff[sbuff_idx[0]];
+#ifdef VERSION_F2_PAL
+    *p++ = op;
+    *p++ = cmd >> 16;
+    *p++ = cmd >> 8;
+    *p++ = cmd;
+#else
     p[0] = op;
     p[1] = cmd >> 16;
     p[2] = cmd >> 8;
     p[3] = cmd;
     p += 4;
+#endif
     if (hasA) {
         *p++ = a;
     }

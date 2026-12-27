@@ -143,26 +143,38 @@ void play_bank_sound_default(s32 id, s32 bank);
    would fit in the free space.
    Both games. */
 s32 count_hdd_partitions_by_size(void) {
-    IoDirent ent;
+#ifdef VERSION_F2_US
     s32 dir;
     s32 total;
-#ifdef VERSION_F2_US
     s32 r;
+    IoDirent ent;
     u32 limit;
-#else
-    u32 max;
-#endif
     u32 used;
     u32 *entSize;
     u32 count;
-#ifdef VERSION_F2_US
     s32 max;
-#endif
+    HddPartSize *p;
+    u32 sectors;
+    HddPartSize *q;
+    u32 i;
+    u32 size;
+    u32 k;
+    u32 last;
+    u32 n;
+#else
+    IoDirent ent;
+    s32 dir;
+    s32 total;
+    u32 max;
+    u32 used;
+    u32 *entSize;
+    u32 count;
     HddPartSize *p;
     u32 i;
     u32 size;
     u32 last;
     u32 n;
+#endif
 
     gHddSizesCounted = 0;
     memset(gHddPartSizes, 0, sizeof(gHddPartSizes));
@@ -227,13 +239,14 @@ s32 count_hdd_partitions_by_size(void) {
     } while (size >= HDD_SMALLEST_PARTITION);
 #ifdef VERSION_F2_US
     last = 0;   /* the largest size within the limit */
-    for (i = 0, limit = max / 32; i < count; i++) {
-        p = &gHddPartSizes[i];
-        if (p->sectors < limit) {
+    for (k = 0, limit = max / 32; k < count; k++) {
+        q = &gHddPartSizes[k];
+        sectors = q->sectors;
+        if (sectors < limit) {
             last++;
-        } else if (p->sectors > limit) {
-            gHddPartSizes[last].total += p->total * p->sectors / limit;
-            p->total = 0;
+        } else if (sectors > limit) {
+            gHddPartSizes[last].total += q->total * sectors / limit;
+            q->total = 0;
         }
     }
 #endif

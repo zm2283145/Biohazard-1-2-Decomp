@@ -49,9 +49,17 @@ typedef struct {
 typedef struct F2MenuEntry {
     s32 unk0;
     s32 unk4;
+#ifdef VERSION_F2_PAL
+    s16 unk8;
+    s16 unkA;
+    s16 unkC;
+    s16 unkE;
+} F2MenuEntry;
+#else
     s32 unk8;
     s32 unkC;
 } F2MenuEntry;
+#endif
 
 typedef struct F2MenuText {
     s32 unk0;
@@ -61,9 +69,17 @@ typedef struct F2MenuText {
     s32 unk10;
     s32 unk14;
     char unk18[0x100];
+#ifdef VERSION_F2_PAL
+    char unk118[0x100];
+    char thirdLine[0x100];     /* a third line */
+    s32 unk218;
+    s32 unk21C;
+    s32 unk220;
+#else
     char unk118[0x100];
     s32 unk218;
     s32 unk21C;
+#endif
 } F2MenuText;
 
 extern SoundTableEntry *D_564900[];
@@ -301,6 +317,34 @@ void draw_screen_effects_f2(void) {
     }
 }
 
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+void draw_text_no_shadow(char *text);
+
+/* The save screen's yes/no choice drawn without the text's shadow, for mode 4.
+   US and PAL File 2 only. */
+void draw_save_yes_no_choice_no_shadow(char **text, SaveScreenWork *w) {
+    if (gOptions.unk3 == 2) {
+        draw_text_no_shadow(D_00243830);
+    } else {
+        draw_text_no_shadow(D_00243838);
+    }
+    if (w->cursor == 0) {
+        set_active_font_packed_rgba(0x80000080);
+    } else {
+        set_active_font_packed_rgba(0x80808080);
+    }
+    draw_text_no_shadow(text[4]);
+    set_active_font_packed_rgba(0x80808080);
+    draw_text_no_shadow(text[6]);
+    if (w->cursor == 1) {
+        set_active_font_packed_rgba(0x80000080);
+    } else {
+        set_active_font_packed_rgba(0x80808080);
+    }
+    draw_text_no_shadow(text[5]);
+}
+#endif
+
 /* Draws the save screen's yes/no choice, the chosen one in red (File 1's draw_yes_no_choice), after the string
    D_00243830 or D_00243838.
    File 2 only. */
@@ -311,6 +355,12 @@ void draw_save_yes_no_choice(void) {
     if (w->yesNo != 0) {
         text = get_save_screen_text(1);
         set_font_square_size(0x14);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        if (w->mode == 4) {
+            draw_save_yes_no_choice_no_shadow(text, w);
+            return;
+        }
+#endif
         if (gOptions.unk3 == 2) {
             draw_text_at_cursor(D_00243830);
         } else {
@@ -343,28 +393,56 @@ void load_next_timed_text(F2MenuText *m) {
     m->unk14 = m->unkC->unk4;
     m->unk18[0] = 0;
     m->unk118[0] = 0;
+#ifdef VERSION_F2_PAL
+    m->thirdLine[0] = 0;
+#endif
     n = 0;
     if (m->unkC->unk8 != -1) {
         decode_ff_xor_message_string(m->unk8[m->unkC->unk8], m->unk18);
         n++;
     }
+#ifdef VERSION_F2_PAL
+    if (m->unkC->unkA != -1) {
+        decode_ff_xor_message_string(m->unk8[m->unkC->unkA], m->unk118);
+        n++;
+    }
+    if (m->unkC->unkC != -1) {
+        decode_ff_xor_message_string(m->unk8[m->unkC->unkC], m->thirdLine);
+        n++;
+    }
+#else
     if (m->unkC->unkC != -1) {
         decode_ff_xor_message_string(m->unk8[m->unkC->unkC], m->unk118);
         n++;
     }
+#endif
     m->unkC++;
     switch (n) {
     case 0:
+#ifdef VERSION_F2_PAL
+        m->unk220 = 0;
+#endif
         m->unk21C = 0;
         m->unk218 = 0;
         break;
     case 1:
         m->unk218 = 0x176;
         m->unk21C = 0;
+#ifdef VERSION_F2_PAL
+        m->unk220 = 0;
+#endif
         break;
     case 2:
         m->unk218 = 0x176;
         m->unk21C = m->unk218 + 0x18;
+#ifdef VERSION_F2_PAL
+        m->unk220 = 0;
+        break;
+    case 3:
+        m->unk218 = 0x16A;
+        m->unk21C = m->unk218 + 0x18;
+        m->unk220 = m->unk21C + 0x18;
+#endif
         break;
     }
 }
@@ -403,6 +481,11 @@ void func_001C2930(void) {
         if (m->unk118[0] != 0 && m->unk21C != 0) {
             create_text_message_unless_suppressed(1, 0, m->unk21C, 1, 0x18, m->unk118);
         }
+#ifdef VERSION_F2_PAL
+        if (m->thirdLine[0] != 0 && m->unk220 != 0) {
+            create_text_message_unless_suppressed(1, 0, m->unk220, 1, 0x18, m->thirdLine);
+        }
+#endif
         break;
     }
     if (m->unk0 != 0) {

@@ -469,12 +469,20 @@ extern char gSystemSave[][20];
 extern u8 D_002493F8[5];
 extern s32 *D_0021E9F0[];
 extern s32 D_0021EA20[];
+#ifdef VERSION_F2_PAL
+extern s32 *gTimedTextTimes[];   /* per language */
+extern s32 **gTimedTexts[];      /* per language */
+#endif
 typedef struct F2Menu {
     s32 unk0;
     s32 unk4;
     s32 *unk8;
     s32 *unkC;
+#ifdef VERSION_F2_PAL
+    char pad10[0x314];
+#else
     char pad10[0x210];
+#endif
 } F2Menu;
 extern F2Menu D_003160B0;
 void load_next_timed_text(F2Menu *m);
@@ -510,9 +518,15 @@ void store_update_patches_to_block(char *base) {
 /* Sets up the menu list entry for item n and loads it.
    File 2 only. */
 void start_timed_text(s32 n) {
+#ifdef VERSION_F2_PAL
+    memset(&D_003160B0, 0, sizeof(D_003160B0));
+    D_003160B0.unk8 = gTimedTextTimes[gOptions.language];
+    D_003160B0.unkC = gTimedTexts[gOptions.language][n];
+#else
     memset(&D_003160B0, 0, 0x220);
     D_003160B0.unk8 = D_0021EA20;
     D_003160B0.unkC = D_0021E9F0[n];
+#endif
     load_next_timed_text(&D_003160B0);
 }
 
@@ -630,10 +644,17 @@ void set_default_flag_bits(void) {
     u32 *e;
 
     for (i = 0; i < 5; i++) {
+#ifdef VERSION_F2_PAL
+        e = (u32 *)q[i];
+        for (j = 0; j < D_002493F8[i]; j++) {
+            set_bit_in_array(e + 0x13A8 / 4, j);
+        }
+#else
         e = (u32 *)(q[i] + 0x13A8);
         for (j = 0; j < D_002493F8[i]; j++) {
             set_bit_in_array(e, j);
         }
+#endif
     }
 }
 
@@ -654,10 +675,17 @@ void set_new_game_flags(void) {
 
     set_default_flag_bits();
     for (i = 0; i < 5; i++) {
+#ifdef VERSION_F2_PAL
+        e = (u32 *)q[i];
+        for (j = 0; j < D_002493F8[i]; j++) {
+            set_bit_in_array(e + 0x140C / 4, j);
+        }
+#else
         e = (u32 *)(q[i] + 0x140C);
         for (j = 0; j < D_002493F8[i]; j++) {
             set_bit_in_array(e, j);
         }
+#endif
     }
     g = (u8 *)q;
     for (i = 0; i < 8; i++) {
@@ -746,6 +774,21 @@ void load_update_patches_from_block(char *base) {
    File 2 only. */
 s32 verify_and_restore_save_block(char *obj) {
     char *p;
+#ifdef VERSION_F2_PAL
+    char *image;
+
+    if (Profile_DecodeInPlace(*(s32 *)(obj + 0xEC), 0x248A, *(s32 *)(obj + 0x20)) < 0) {
+        return -1;
+    }
+    /* the records start at 0x4A: they are copied to an aligned place and back */
+    image = *(char **)(obj + 0xEC);
+    p = *(char **)(obj + 0xE8);
+    memcpy(p, image + 0x4A, 0x2440);
+    fill_save_flag_sets(p);
+    memcpy(image + 0x4A, p, 0x2440);
+    memcpy(p, image, 0x248A);
+    encode_profile_container(p, 0x248A, *(s32 *)(obj + 0x20));
+#else
 
     if (Profile_DecodeInPlace(*(s32 *)(obj + 0xEC), 0x3FCC8, *(s32 *)(obj + 0x20)) < 0) {
         return -1;
@@ -754,6 +797,7 @@ s32 verify_and_restore_save_block(char *obj) {
     memcpy(p, *(char **)(obj + 0xEC), 0x3FCC8);
     fill_save_flag_sets(p + 0x108);
     encode_profile_container(p, 0x3FCC8, *(s32 *)(obj + 0x20));
+#endif
     return 0;
 }
 

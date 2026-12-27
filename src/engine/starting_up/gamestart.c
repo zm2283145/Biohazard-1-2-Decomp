@@ -205,11 +205,18 @@ void start_boot_systems(void) {
 /* Reads font file n (the top bit is dropped) into the work area, makes it the font and resets the text settings.
    Both games. */
 void load_font_file(u32 n) {
+#ifndef VERSION_F2_PAL
     u32 id = n & 0x7FFFFFFF;
+#endif
     u8 *buf = (u8 *)(gOptions.workMemory + 0xA0000);
 
+#ifdef VERSION_F2_PAL
+    if (gfx_decode_image_dispatch(D_00216C20[0], buf, 1, 0) > 0) {
+        set_up_main_list_in_own_memory(0, buf, 0x400, gOptions.fontTbp);
+#else
     if (gfx_decode_image_dispatch(D_00216C20[id], buf, 1, 0) > 0) {
         set_up_main_list_in_own_memory(id, buf, 0x400, gOptions.fontTbp);
+#endif
         begin_immediate_text_list();
         set_active_font_render_flag(0);
     }

@@ -323,15 +323,35 @@ typedef struct {
     u8 unkB4;
     u8 unkB5;
 #if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
-    u8 unkB6[0xCE - 0xB6];
-    u8 unkCE;           /* 0xDE: 1: count unkCF up each frame (File 1: 0xCE) */
+    u8 unkB6[0xC9 - 0xB6];
+    u8 unkC9;           /* 0xD9 */
+    u8 unkCA[0xCE - 0xCA];
+    u8 unkCE;           /* 0xDE: 1: 50 Hz, which counts unkCF up each frame (File 1: 0xCE) */
     u8 unkCF;           /* 0xDF: 0 to 4 */
-    u8 unkD0[0xEC - 0xD0];
+    u8 unkD0[2];
+    u8 setupState;      /* 0xE2: the PAL games' first screens (setup_screens_pal.c): the step */
+    u8 setupStep;       /* 0xE3: the step inside it */
+    s16 setupPage;      /* 0xE4 */
+    s16 setupLine;      /* 0xE6: the chosen line */
+    s16 setupTimer;     /* 0xE8 */
+    u8 unkDA[0xEC - 0xDA];
     u8 unkEC;           /* 0xFC: the ninth saved option */
+#ifdef VERSION_F2_PAL
+    s32 fontBlock;      /* 0x100: the second font's memory handle */
+    s32 unkF4;          /* 0x104: cleared with it */
+#endif
 #elif defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
     u8 unkB6[0xCE - 0xB6];
     u8 unkCE;           /* 1: count unkCF up each frame */
     u8 unkCF;           /* 0 to 4 */
+#ifdef VERSION_F1_PAL
+    u8 unkD0[2];
+    u8 setupState;      /* 0xD2: the PAL games' first screens (setup_screens_pal.c): the step */
+    u8 setupStep;       /* 0xD3: the step inside it */
+    s16 setupPage;      /* 0xD4 */
+    s16 setupLine;      /* 0xD6: the chosen line */
+    s16 setupTimer;     /* 0xD8 */
+#endif
 #endif
 } Options;
 
