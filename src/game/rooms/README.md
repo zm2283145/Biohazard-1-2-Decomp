@@ -543,14 +543,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `reset_runtime_route_point_records_and_count_candidate` | Clears the 32 route point records, marks each one's link as unset and resets the count |
 
-### [scenario_callbacks_f1.c](scenario_callbacks_f1.c)
-
-**File 1 only.**
-
-### [scenario_callbacks_f2.c](scenario_callbacks_f2.c)
-
-**File 2 only.**
-
 ### [scenario_flag_jobs_f2.c](scenario_flag_jobs_f2.c)
 
 **File 2 only.**

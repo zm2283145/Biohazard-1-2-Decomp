@@ -174,14 +174,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `EnemyMsg_ApplyStepAndTiltB` | Applies a message with an enemy's step, its place, how it leans and both of its interests |
 | `EnemyMsg_ApplyStepAndGoal` | Applies a message with an enemy's step, its timer, its place and the point it goes to, and what types 33, 41 and 43 add |
 
-### [enemy_handlers_f1.c](enemy_handlers_f1.c)
-
-**File 1 only.**
-
-### [enemy_handlers_f2.c](enemy_handlers_f2.c)
-
-**File 2 only.**
-
 ### [enemy_hit_and_pose_messages_f2.c](enemy_hit_and_pose_messages_f2.c)
 
 **File 2 only.**

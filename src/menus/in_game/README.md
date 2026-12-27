@@ -69,10 +69,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [item_name_tables_f2.c](item_name_tables_f2.c)
-
-**File 2 only.**
-
 ### [message_demo_streams.c](message_demo_streams.c)
 
 | Function | What it does |

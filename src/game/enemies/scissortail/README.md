@@ -25,8 +25,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [probes.c](probes.c)
-
 ### [reactions.c](reactions.c)
 
 | Function | What it does |
@@ -216,10 +214,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Scissortail_Update` | The scissortail's frame: runs once a frame for each scissortail in the room |
 | `Scissortail_TakeHit` | The scissortail takes a hit: the damage, what it lets go of, and the action it goes to by what it was doing |
-
-### [step_tables_f1.c](step_tables_f1.c)
-
-**File 1 only.**
 
 ### [step_tables_f2.c](step_tables_f2.c)
 

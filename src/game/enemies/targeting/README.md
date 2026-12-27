@@ -171,7 +171,3 @@ Drafts that do not match the game yet: `Enemy_FadeAwareness`.
 | Function | What it does |
 |---|---|
 | `Thing_Notices` | Tells whether thing t notices character o: o must be within farLimit and in t's view, and then either a close, flagged player or one the cached target check or ... |
-
-### [timer_choices.c](timer_choices.c)
-
-Made by `tools/signs.py`.

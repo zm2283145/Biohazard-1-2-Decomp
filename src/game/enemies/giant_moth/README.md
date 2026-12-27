@@ -60,9 +60,3 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Moth_DiveAttack` | Action 2, step 0 |
 | `Moth_DieInAir` | Action 3, step 6 |
 | `Moth_TakeHit` | Answers a hit, starts the hurt or death step (or knockback slots), and raises event flag 0x4F on death |
-
-### [step_tables_f1.c](step_tables_f1.c)
-
-**File 1 only.**
-
-Made by `tools/signs.py`.

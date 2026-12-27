@@ -1,5 +1,18 @@
 /* BOTH GAMES | online > lobby > menus > menu_page_lines.c */
 /* NETWK.BIN: the fixed text lines of the online menu pages. */
+/* File 2 has other data at these File 1 addresses. */
+#ifdef VERSION_F2
+#define D_005F6900 D_005F5790
+#define D_005F69D0 D_005F5860
+#define D_005F69F0 D_005F5880
+#define D_005F6DD0 D_005F5C50
+#define D_005F73F0 D_005F60B0
+#define D_005F74D0 D_005F6160
+#define D_005F74F0 D_005F6180
+#define D_005F7950 D_005F6580
+#define D_005F7960 D_005F6590
+#endif
+
 #include "common.h"
 
 /* One line's place and look. */

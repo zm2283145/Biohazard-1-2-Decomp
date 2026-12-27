@@ -13,10 +13,6 @@ See also:
 
 ## Files here
 
-### [chardata_path_tables_f2.c](chardata_path_tables_f2.c)
-
-**File 2 only.**
-
 ### [custom_actor_tables_f1.c](custom_actor_tables_f1.c)
 
 **File 1 only.**
@@ -24,22 +20,6 @@ See also:
 ### [enemy_type_tables_f1.c](enemy_type_tables_f1.c)
 
 **File 1 only.**
-
-### [enemy_type_tables_f2.c](enemy_type_tables_f2.c)
-
-**File 2 only.**
-
-### [held_curve_tables_f1.c](held_curve_tables_f1.c)
-
-**File 1 only.**
-
-### [npc_asset_tables_f1.c](npc_asset_tables_f1.c)
-
-**File 1 only.**
-
-### [npc_asset_tables_f2.c](npc_asset_tables_f2.c)
-
-**File 2 only.**
 
 ### [scores_stats_and_restore.c](scores_stats_and_restore.c)
 
@@ -75,32 +55,10 @@ See also:
 
 **File 1 only.**
 
-### [submain_const_tables_f2.c](submain_const_tables_f2.c)
-
-**File 2 only.**
-
-### [submain_extra_tables_f1.c](submain_extra_tables_f1.c)
-
-**File 1 only.**
-
-### [submain_extra_tables_f2.c](submain_extra_tables_f2.c)
-
-**File 2 only.**
-
 ### [submain_ptr_tables_f1.c](submain_ptr_tables_f1.c)
 
 **File 1 only.**
 
-### [submain_ptr_tables_f2.c](submain_ptr_tables_f2.c)
-
-**File 2 only.**
-
 ### [submain_table_data_f1.c](submain_table_data_f1.c)
 
 **File 1 only.**
-
-### [submain_table_data_f2.c](submain_table_data_f2.c)
-
-**File 2 only.**
-
-Made by `tools/signs.py`.

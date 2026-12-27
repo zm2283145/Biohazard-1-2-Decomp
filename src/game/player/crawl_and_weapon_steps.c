@@ -1,6 +1,10 @@
 /* BOTH GAMES | game > player > crawl_and_weapon_steps.c */
 /* Crawling under low obstacles, bounded probe walks, and raising held weapons in action 2. */
 
+#ifdef VERSION_F2
+#define D_006F16F0 D_007326E0 /* File 2's address of the table */
+#endif
+
 #include "common.h"
 #include "ver.h"
 #include "object.h"

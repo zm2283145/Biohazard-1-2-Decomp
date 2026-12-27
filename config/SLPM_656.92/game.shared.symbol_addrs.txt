@@ -6023,8 +6023,8 @@ Reaction1E_EnterStep39 = 0x00601940; // type:func
 Reaction1F_EnterStep7F = 0x00601990; // type:func
 // src: BEHAVIOUR Char_StartReaction runs table slot 0x20; it enters step 0x80 (numbers are hex)
 Reaction20_EnterStep80 = 0x006019E0; // type:func
-// src: BEHAVIOUR Char_StartReaction runs table slot 0x2A; it enters step 0x41 (numbers are hex)
 func_00601BB0 = 0x00601BB0; // type:func
+// src: BEHAVIOUR Char_StartReaction runs table slot 0x2A; it enters step 0x41 (numbers are hex)
 Reaction2A_EnterStep41 = 0x00601C10; // type:func
 // src: BEHAVIOUR sends state kind 1; not in the table, called from func_0061FFC0
 Actor_EnterStepB6 = 0x00601CC0; // type:func

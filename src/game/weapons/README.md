@@ -41,10 +41,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepShotFollowUp` | A shot with a follow-up: fires at the aim's height, puts the hand item away if it was our own, then plays the recovery (the first weapon adds one more motion ... |
 | `Char_StepMultiShot` | Up to three shots in a row, each counted; the motion's event byte (0x116) cuts it over to the last part |
 
-### [aiming_curve_tables_f2.c](aiming_curve_tables_f2.c)
-
-**File 2 only.**
-
 ### [char_step_burst_fire.c](char_step_burst_fire.c)
 
 | Function | What it does |

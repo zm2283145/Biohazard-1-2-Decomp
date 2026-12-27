@@ -8,10 +8,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 
 ## Files here
 
-### [card_message_groups_f1.c](card_message_groups_f1.c)
-
-**File 1 only.**
-
 ### [card_message_tables_f2.c](card_message_tables_f2.c)
 
 **File 2 only.**

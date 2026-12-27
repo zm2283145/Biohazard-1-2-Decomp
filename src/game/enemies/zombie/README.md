@@ -25,10 +25,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [chase_and_grab_data.c](chase_and_grab_data.c)
 
-### [script_patterns_f1.c](script_patterns_f1.c)
-
-**File 1 only.**
-
 ### [step_offsets_f1.c](step_offsets_f1.c)
 
 **File 1 only.**
@@ -36,18 +32,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [step_offsets_f2.c](step_offsets_f2.c)
 
 **File 2 only.**
-
-### [step_tables_f1.c](step_tables_f1.c)
-
-**File 1 only.**
-
-### [step_tables_f2.c](step_tables_f2.c)
-
-**File 2 only.**
-
-### [substeps_f1.c](substeps_f1.c)
-
-**File 1 only.**
 
 ### [substeps_f2.c](substeps_f2.c)
 
