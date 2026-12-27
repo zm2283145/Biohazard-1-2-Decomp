@@ -44,6 +44,10 @@ char D_005FC970[32] = "\203v\203\211\203C\203}\203\212\202c\202m\202r  %s";
 
 char D_005FC990[24] = "\203Z\203J\203\223\203_\203\212\202c\202m\202r  %s";
 
+#include "netwk_connection_text.h"
+
+char D_005FC5F8[] = NET_TEXT_NOT_AVAILABLE;
+
 /* Draws the two settings entries shown (greyed when not usable) and, once there are two or more, the device chosen.
    File 2 only. */
 void yn_connect_font_sub(void) {

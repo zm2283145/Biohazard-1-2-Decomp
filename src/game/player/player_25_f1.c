@@ -233,6 +233,19 @@ s8 D_006FD0A0[32] = {
     2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 22, 24, 25, 26, 27, 28, 30, 31, 32, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
+void GiantSpider_Attack();
+void GiantSpider_Down();
+void GiantSpider_Hurt();
+void GiantSpider_Init();
+void GiantSpider_Move();
+
+/* Actions. */
+void (*D_006FD0C0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_Init, (void (*)(Enemy *t))GiantSpider_Move,
+    (void (*)(Enemy *t))GiantSpider_Attack, (void (*)(Enemy *t))GiantSpider_Hurt,
+    (void (*)(Enemy *t))GiantSpider_Down,
+};
+
 /* Answers 1 when the character's animation slot suits the single-layer temporary track path, else 0.
    File 1 only. */
 s32 Motion_IsLayoutCompatible(Thing *t, s64 slot) {

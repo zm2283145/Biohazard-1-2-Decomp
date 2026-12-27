@@ -44,6 +44,17 @@ typedef struct {
     Vec3 goal;              /* 0xC44, File 2 0xC60 */
 } GoalView;
 
+#ifndef VERSION_F2
+void Thanatos_WaitStep();
+#endif
+
+#ifndef VERSION_F2
+/* Waiting. */
+void (*D_00707AF8[3])(Enemy *) = {
+    (void (*)(Enemy *))Thanatos_WaitStep, (void (*)(Enemy *))Thanatos_WaitStep, (void (*)(Enemy *))Thanatos_WaitStep,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Action 1, step 1: turns round with motion 7, then waits for a target (action 5).
    File 1 only. */

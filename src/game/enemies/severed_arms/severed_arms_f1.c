@@ -18,6 +18,19 @@ void activate_actor_animation_track_banks(Thing *t);
 void SeveredArms_SetMotion(Thing *t, s32 motion);
 s16 Enemy_RandomWaitFrames(void);
 
+void begin_actor_6edec0_interaction_wait();
+void finish_actor_6edec0_interaction();
+void tick_actor_6edec0_interaction_entry();
+void tick_actor_6edec0_interaction_repeat();
+void wait_actor_6edec0_link_state_b0(Enemy *t);
+
+/* Holding a victim. */
+void (*D_006FFFD0[6])(Enemy *) = {
+    (void (*)(Enemy *))begin_actor_6edec0_interaction_wait, (void (*)(Enemy *))wait_actor_6edec0_link_state_b0,
+    (void (*)(Enemy *))tick_actor_6edec0_interaction_entry, (void (*)(Enemy *))tick_actor_6edec0_interaction_repeat,
+    (void (*)(Enemy *))finish_actor_6edec0_interaction, (void (*)(Enemy *))finish_actor_6edec0_interaction,
+};
+
 /* Action 2, the grab: runs the function of its current sub-step, and gives up (action 3) when its target leaves motion
    0xB0, being held, during sub-steps 2 to 4.
    File 1 only. */

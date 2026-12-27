@@ -35,6 +35,80 @@ s16 Enemy_RandomWaitFrames(void);
 s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 void initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate(Thing *t);
 
+#ifndef VERSION_F2
+void TentacleTip_ClimbOutAndDrop();
+void TentacleTip_DropFromCeiling();
+void TentacleTip_FadeOut();
+void TentacleTip_FallDead();
+void TentacleTip_HeadForItem();
+void TentacleTip_LeapToItem();
+void TentacleTip_SeekItem();
+void TentacleTip_WaitForItem();
+void func_005B5380(Enemy *t);
+void tick_variant_f_turn();
+void tick_variant_f_turn_2();
+void tick_variant_f_turn_3();
+void tick_variant_f_turn_wait();
+void variant_f_hidden_wait(Enemy *t);
+void variant_f_hide();
+void variant_f_hide_until_room_class_gate();
+void variant_f_motion0_boundary_count();
+void variant_f_motion1_countdown();
+void variant_f_motion_b_terminal_effect();
+void variant_f_motion_terminal_effect();
+void variant_f_twenty_update_saved_transform_interpolation_candidate();
+#endif
+void TentacleTip_DropAndEnterRoom();
+void TentacleTip_RecoilAndDie();
+void TentacleTip_Respawn();
+void variant_f_hide_and_suppress_motion_terminal_action_candidate(Enemy *t);
+#ifdef VERSION_F2
+extern unsigned char TentacleTip_StepShrinkAway[];
+void TentacleTip_DieMotionA();
+void TentacleTip_DieMotionB();
+#endif
+
+#ifdef VERSION_F2
+/* Death. */
+void (*D_006D8130[4])(Enemy *t) = {
+    (void (*)(Enemy *t))TentacleTip_DieMotionA, (void (*)(Enemy *t))TentacleTip_DieMotionB,
+    (void (*)(Enemy *t))TentacleTip_RecoilAndDie, (void (*)(Enemy *t))TentacleTip_StepShrinkAway,
+};
+
+/* Hidden. */
+void (*D_006D8150[3])(Enemy *t) = {
+    (void (*)(Enemy *t))TentacleTip_Respawn, (void (*)(Enemy *t))TentacleTip_DropAndEnterRoom,
+    (void (*)(Enemy *t))variant_f_hide_and_suppress_motion_terminal_action_candidate,
+};
+#else
+/* Movement. */
+void (*D_006D8100[10])(Enemy *t) = {
+    (void (*)(Enemy *t))variant_f_motion0_boundary_count, (void (*)(Enemy *t))variant_f_motion1_countdown,
+    (void (*)(Enemy *t))tick_variant_f_turn_wait, (void (*)(Enemy *t))func_005B5380,
+    (void (*)(Enemy *t))tick_variant_f_turn, (void (*)(Enemy *t))tick_variant_f_turn_2,
+    (void (*)(Enemy *t))tick_variant_f_turn_3, (void (*)(Enemy *t))TentacleTip_SeekItem,
+    (void (*)(Enemy *t))TentacleTip_HeadForItem,
+    (void (*)(Enemy *t))variant_f_twenty_update_saved_transform_interpolation_candidate,
+};
+
+/* Death. */
+void (*D_006D8130[5])(Enemy *t) = {
+    (void (*)(Enemy *t))variant_f_motion_terminal_effect, (void (*)(Enemy *t))variant_f_motion_b_terminal_effect,
+    (void (*)(Enemy *t))TentacleTip_RecoilAndDie, (void (*)(Enemy *t))TentacleTip_FadeOut,
+    (void (*)(Enemy *t))TentacleTip_FallDead,
+};
+
+/* Hidden. */
+void (*D_006D8150[11])(Enemy *t) = {
+    (void (*)(Enemy *t))variant_f_hide_until_room_class_gate, (void (*)(Enemy *t))TentacleTip_ClimbOutAndDrop,
+    (void (*)(Enemy *t))variant_f_hide, (void (*)(Enemy *t))TentacleTip_DropFromCeiling,
+    (void (*)(Enemy *t))TentacleTip_WaitForItem, (void (*)(Enemy *t))TentacleTip_LeapToItem,
+    (void (*)(Enemy *t))variant_f_hidden_wait, (void (*)(Enemy *t))TentacleTip_DropAndEnterRoom,
+    (void (*)(Enemy *t))TentacleTip_Respawn, (void (*)(Enemy *t))TentacleTip_DropAndEnterRoom,
+    (void (*)(Enemy *t))variant_f_hide_and_suppress_motion_terminal_action_candidate,
+};
+#endif
+
 /* Action 1: keeps track of the players, looks for a target in steps 3 to 6, makes sure it is visible at full size
    when a step starts, runs the function of its current step and looks for a pickup to go for.
    File 1 only. */

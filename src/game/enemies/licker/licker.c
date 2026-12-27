@@ -115,6 +115,49 @@ void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 s32 advance_actor_animation_track_and_extract_motion_candidate(DrawObjFull *o, u16 layer, f32 speed);
 s8 advance_and_evaluate_actor_animation_channel_in_bank_candidate(DrawObjFull *o, u16 layer, f32 speed, s32 which);
 
+#ifndef VERSION_F2
+void Licker_BackAwayStep(Enemy *t);
+void Licker_ChangeSurfaceStep();
+void Licker_CrouchWaitStep();
+void Licker_IdleStep();
+void Licker_IdleThenChooseStep();
+void Licker_JumpDownStep();
+void Licker_LookAroundStep();
+void Licker_ReachForGoalStep();
+void Licker_RestWhileFlagStep();
+void Licker_SideStepOppositeStep();
+void Licker_SideStepTurnRepeatStep();
+void Licker_SideStepTurnStep();
+void Licker_TurnAwayStep();
+void Licker_TurnToFaceTargetStep();
+void Licker_TurnToSurface();
+void Licker_WalkOntoCeilingStep(Enemy *t);
+void Licker_WalkRouteStep();
+void Licker_WalkToGoalStep();
+void tick_actor_61c3e0_primary_one_motion7();
+void tick_actor_61c3e0_primary_one_secondary();
+void tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_restore_candidate();
+void tick_spin_in_place();
+#endif
+
+#ifndef VERSION_F2
+/* Movement. */
+void (*D_006DBBC0[22])(Enemy *t) = {
+    (void (*)(Enemy *t))Licker_IdleStep, (void (*)(Enemy *t))Licker_WalkRouteStep,
+    (void (*)(Enemy *t))Licker_LookAroundStep, (void (*)(Enemy *t))tick_spin_in_place,
+    (void (*)(Enemy *t))Licker_TurnToFaceTargetStep, (void (*)(Enemy *t))tick_actor_61c3e0_primary_one_secondary,
+    (void (*)(Enemy *t))tick_actor_61c3e0_primary_one_motion7, (void (*)(Enemy *t))Licker_SideStepTurnStep,
+    (void (*)(Enemy *t))Licker_IdleThenChooseStep, (void (*)(Enemy *t))Licker_SideStepOppositeStep,
+    (void (*)(Enemy *t))Licker_TurnAwayStep, (void (*)(Enemy *t))Licker_BackAwayStep,
+    (void (*)(Enemy *t))Licker_SideStepTurnRepeatStep, (void (*)(Enemy *t))Licker_CrouchWaitStep,
+    (void (*)(Enemy *t))Licker_JumpDownStep, (void (*)(Enemy *t))Licker_ChangeSurfaceStep,
+    (void (*)(Enemy *t))Licker_TurnToSurface, (void (*)(Enemy *t))Licker_WalkOntoCeilingStep,
+    (void (*)(Enemy *t))Licker_WalkToGoalStep, (void (*)(Enemy *t))Licker_RestWhileFlagStep,
+    (void (*)(Enemy *t))Licker_ReachForGoalStep,
+    (void (*)(Enemy *t))tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_restore_candidate,
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_move_and_heading_f2.c. */
 /* Action 1 (moving): looks for players and enemies (all round when it is on the ceiling), picks a target in steps 4
    to 14, shows the licker on a step's first frame and runs the step.

@@ -63,6 +63,52 @@ extern void (*jtbl_006E0520[])(Thing *t);
 extern s16 D_006DF5F0[];
 extern s16 D_006DF5F6[];
 
+#ifndef VERSION_F2
+void GMutant_DeathSequence();
+#endif
+void GMutant_AttackStrike();
+void GMutant_Die();
+void GMutant_MoveStep5();
+void GMutant_PlayMotion6Step(Enemy *t);
+void GMutant_PlayMotion7Step(Enemy *t);
+void GMutant_StandStep(Enemy *t);
+void GMutant_WalkStep(Enemy *t);
+void GMutant_WalkStepFlagSpeed(Enemy *t);
+#ifdef VERSION_F2
+void GMutant_DieBySide();
+#endif
+
+/* Movement. */
+void (*D_006E0500[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_StandStep, (void (*)(Enemy *))GMutant_WalkAlongRoute,
+    (void (*)(Enemy *))GMutant_WalkAlongRoute, (void (*)(Enemy *))GMutant_WalkStep,
+    (void (*)(Enemy *))GMutant_WalkStepFlagSpeed, (void (*)(Enemy *))GMutant_MoveStep5,
+    (void (*)(Enemy *))GMutant_PlayMotion7Step,
+};
+
+/* Attacking. */
+void (*jtbl_006E0520[3])(Enemy *t) = {
+    (void (*)(Enemy *t))GMutant_PlayMotion7Step, (void (*)(Enemy *t))GMutant_AttackStrike,
+    (void (*)(Enemy *t))GMutant_PlayMotion6Step,
+};
+
+#ifdef VERSION_F2
+/* Death. */
+void (*D_006E0550[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_DieBySide, (void (*)(Enemy *))GMutant_Die, (void (*)(Enemy *))GMutant_DieBySide,
+    (void (*)(Enemy *))GMutant_DieBySide, (void (*)(Enemy *))GMutant_DieBySide, (void (*)(Enemy *))GMutant_DieBySide,
+    (void (*)(Enemy *))GMutant_DieBySide,
+};
+#else
+/* Death. */
+void (*D_006E0550[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_DeathSequence, (void (*)(Enemy *))GMutant_Die,
+    (void (*)(Enemy *))GMutant_DeathSequence, (void (*)(Enemy *))GMutant_DeathSequence,
+    (void (*)(Enemy *))GMutant_DeathSequence, (void (*)(Enemy *))GMutant_DeathSequence,
+    (void (*)(Enemy *))GMutant_DeathSequence,
+};
+#endif
+
 /* Tells whether one of the 50 enemies is of type 0x1E and in action 5 (waiting).
    Both games. */
 s32 GMutant_IsOneWaiting(void) {

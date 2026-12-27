@@ -69,6 +69,25 @@ void *Enemy_FindAttacker(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(void *o);
 s32 Enemy_ApplyHitDamage(Thing *t, void *p, s16 lim);
 
+#ifndef VERSION_F2
+void Enemy_PlayLoopingMotion();
+void TentacleTip_Init();
+void dispatch_variant_f_persistent_hidden();
+void dispatch_variant_f_primary_one();
+void dispatch_variant_f_primary_two();
+void dispatch_variant_f_terminal_action_four();
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+void (*D_006D80E0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))TentacleTip_Init, (void (*)(Enemy *t))dispatch_variant_f_primary_one,
+    (void (*)(Enemy *t))dispatch_variant_f_primary_two, (void (*)(Enemy *t))Enemy_PlayLoopingMotion,
+    (void (*)(Enemy *t))dispatch_variant_f_terminal_action_four,
+    (void (*)(Enemy *t))dispatch_variant_f_persistent_hidden,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Stays in motion 0, visible, until its enemy set may start (byte 0x2E). Then, if it is ours to run and a pickup is
    near, it starts action 5, step 5 with the pickup's number in act[3] and tells the others.

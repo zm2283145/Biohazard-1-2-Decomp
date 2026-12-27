@@ -18,22 +18,6 @@ EnemyStep D_0071CE80[11] = {
     (EnemyStep)AlphaHunter_RunResetActionF2,
 };
 
-/* Movement. */
-EnemyStep D_0071CEB0[12] = {
-    AlphaHunter_IdleF2,
-    (EnemyStep)AlphaHunter_Roam,
-    (EnemyStep)AlphaHunter_StandAndAimF2,
-    AlphaHunter_ChaseTarget,
-    AlphaHunter_ApproachTarget,
-    AlphaHunter_RunAfterTargetF2,
-    func_005EAFE0,
-    func_005EB2D0,
-    AlphaHunter_BackAwayStep,
-    AlphaHunter_PlayMotion6ThenChoose,
-    AlphaHunter_WaitAndWatch,
-    (EnemyStep)AlphaHunter_GlideToSentPose,
-};
-
 /* Turning. */
 ActorDStep jtbl_0071CEE0[6] = {
     AlphaHunter_TurnAroundStep0F2,

@@ -158,6 +158,24 @@ s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void
 
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 
+void Thanatos_StepDoorBreakthrough();
+void Thanatos_StrikeStep();
+void Thanatos_TurnAndWatchTarget();
+void func_006C3940();
+void func_006D3F40();
+
+/* Attacks. */
+void (*D_0074C890[4])(Enemy *) = {
+    (void (*)(Enemy *))Thanatos_StrikeStep, (void (*)(Enemy *))Thanatos_StrikeStep,
+    (void (*)(Enemy *))Thanatos_TurnAndWatchTarget, (void (*)(Enemy *))Thanatos_StrikeStep,
+};
+
+/* Entering the room. */
+void (*jtbl_0074C8B8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Thanatos_StepDoorBreakthrough, (void (*)(Enemy *t))func_006C3940,
+    (void (*)(Enemy *t))func_006D3F40,
+};
+
 /* Copies a session value from one table to another for the current index.
    File 2 only. */
 s32 func_0066C270(void) {

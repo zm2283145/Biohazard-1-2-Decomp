@@ -293,6 +293,16 @@ void (*D_00715C60[4])(Enemy *t) = {
 
 char D_00751880[24] = "<p1><c5>%s<c7>%s";
 
+void Crow_AttackStep0();
+void Crow_AttackStep1();
+void Crow_PeckGrabbedPlayer();
+
+/* Attacking. */
+void (*D_0071A1C8[3])(Enemy *) = {
+    (void (*)(Enemy *))Crow_AttackStep0, (void (*)(Enemy *))Crow_AttackStep1,
+    (void (*)(Enemy *))Crow_PeckGrabbedPlayer,
+};
+
 /* Runs one frame of this enemy: finds the distance and angle to its target, runs the handler for its current
    action, marks it as down once its health is gone and sends what changed to the other players.
    File 2 only. */

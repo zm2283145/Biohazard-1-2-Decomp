@@ -219,7 +219,7 @@ void func_006762E0(void);
 void func_00677170(void);
 void func_00677180(void);
 void Zombie_ChaseNearHome(Thing *t);
-void func_00678B10(Thing *t);
+void Zombie_StepGoToRouteDoor(Thing *t);
 void f2_func_00678E60(Thing *t);
 void func_00678FE0(Thing *t);
 void func_00679230(ActorF2 *a);

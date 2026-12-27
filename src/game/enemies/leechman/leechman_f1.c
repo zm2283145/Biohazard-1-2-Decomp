@@ -98,6 +98,19 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
 
 Vec3 D_006D7030 = { 0.0f, 0.0f, 50.0f };
 
+void Leechman_Attack();
+void Leechman_Down();
+void Leechman_Hidden();
+void Leechman_Hurt();
+void Leechman_Init(Enemy *t);
+void Leechman_RunAction1();
+
+/* Actions. */
+void (*D_006D6F20[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Leechman_Init, (void (*)(Enemy *t))Leechman_RunAction1, (void (*)(Enemy *t))Leechman_Attack,
+    (void (*)(Enemy *t))Leechman_Hurt, (void (*)(Enemy *t))Leechman_Down, (void (*)(Enemy *t))Leechman_Hidden,
+};
+
 /* Action 1, step 3: walks along the room's route points until its wait ends, it finds a target or an item to go
    for, or it runs into what step 13 is for.
    File 1 only. */

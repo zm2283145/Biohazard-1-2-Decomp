@@ -15,7 +15,6 @@ typedef struct {
 extern u8 gFrameStep;           /* frames per game frame (1, or 2 at 30 fps) */
 extern s8 D_0023BF84[4];        /* per player, times t got close */
 extern s16 D_006F78D0[8];       /* frame counts to pick from */
-extern u8 D_006F79E0[];
 
 void configure_actor_animation_track_candidate(Thing *t, MotionSet *ms, s32 frame, u16 layer, f32 start, f32 blend);
 s32 test_current_session_mode_equals_one_candidate(Thing *t);
@@ -121,6 +120,41 @@ s16 D_006F7840[8][8] = {
 };
 
 s16 D_006F78D0[8] = { 2, 2, 3, 3, 4, 4, 5, 6 };
+
+#define NORMAL_EIGHT 100, 100, 100, 100, 100, 100, 100, 100
+
+#define NORMAL_SIXTEEN NORMAL_EIGHT, NORMAL_EIGHT
+
+u8 D_006F79E0[256] = {
+    /* 0x00 */ 100, 110, 100, 100, 100, 100, 100, 100, NORMAL_EIGHT,
+#ifdef VERSION_F2
+    /* 0x10 */ NORMAL_EIGHT, 100, 100, 100, 100, 100, 100, 132, 100,
+#else
+    /* 0x10 */ NORMAL_SIXTEEN,
+#endif
+    /* 0x20 */ NORMAL_SIXTEEN,
+#ifdef VERSION_F2
+    /* 0x30 */ 100, 100, 244, 100, 100, 100, 100, 100, NORMAL_EIGHT,
+#else
+    /* 0x30 */ NORMAL_SIXTEEN,
+#endif
+    /* 0x40 */ NORMAL_SIXTEEN,
+    /* 0x50 */ NORMAL_SIXTEEN,
+    /* 0x60 */ NORMAL_SIXTEEN,
+#ifdef VERSION_F2
+    /* 0x70 */ 100, 100, 100, 100, 100, 132, 100, 100, NORMAL_EIGHT,
+#else
+    /* 0x70 */ 100, 100, 100, 100, 100, 44, 100, 100, NORMAL_EIGHT,
+#endif
+    /* 0x80 */ NORMAL_SIXTEEN,
+    /* 0x90 */ NORMAL_SIXTEEN,
+    /* 0xA0 */ NORMAL_SIXTEEN,
+    /* 0xB0 */ NORMAL_SIXTEEN,
+    /* 0xC0 */ NORMAL_SIXTEEN,
+    /* 0xD0 */ NORMAL_SIXTEEN,
+    /* 0xE0 */ NORMAL_SIXTEEN,
+    /* 0xF0 */ NORMAL_SIXTEEN,
+};
 
 /* Runs Enemy_ScoreAllTargets, which works out how well t knows each player (unkBF8). Offline, a zombie (type 1) gets to know
    player unkC26 well (4000 or more) three times at most; after that it forgets the player each time.

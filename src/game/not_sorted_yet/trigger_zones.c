@@ -1015,9 +1015,9 @@ typedef struct {
 } ZoneReact;
 
 extern Vec3 D_006D6D80;
-extern f32 D_006D77A0[3];
+extern f32 D_006D77A0[];
 extern f32 D_006D77B8[3];
-extern f32 D_006D77D0[3];
+extern f32 D_006D77D0[];
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 
 /* Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts:
@@ -1167,3 +1167,62 @@ void Zone_StartReactionOnTouch(ZoneReact *z) {
     o->doorModel = z->model;
 }
 
+#ifndef VERSION_F2
+void Zone_StartDoorWalkFromKind1();
+void Zone_TurnOff();
+void collision_proxy_type_ten_empty_original();
+#endif
+void Zone_OnDoorTouched();
+void Zone_PlayCenterSound();
+void Zone_SetOrClearRoomBit();
+void Zone_SetRoomBitOnEntry();
+void Zone_StartInteractionForCharacter();
+void Zone_StepShutterHit();
+void collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate();
+void collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate();
+#ifdef VERSION_F2
+void CollisionProxy_ClearTouch();
+void CollisionProxy_DoNothingForType10();
+void func_00598990();
+void Zone_ShowMessageOnEntryF2();
+#endif
+
+#ifdef VERSION_F2
+void (*D_006D6D00[16])(Aot *a) = {
+    (void (*)(Aot *a))collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,
+    (void (*)(Aot *a))func_00598990, (void (*)(Aot *a))Zone_OnDoorTouched, (void (*)(Aot *a))Zone_SetFlagOnEntry,
+    (void (*)(Aot *a))collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,
+    (void (*)(Aot *a))Zone_ShowMessageOnEntryF2, (void (*)(Aot *a))Zone_StartReactionOnTouch,
+    (void (*)(Aot *a))Zone_StartInteractionForCharacter, (void (*)(Aot *a))Zone_SetRoomBitOnEntry,
+    (void (*)(Aot *a))Zone_PlayCenterSound, (void (*)(Aot *a))CollisionProxy_DoNothingForType10,
+    (void (*)(Aot *a))Zone_SetOrClearRoomBit, (void (*)(Aot *a))CollisionProxy_ClearTouch,
+    (void (*)(Aot *a))Zone_StepShutterHit, NULL, NULL,
+};
+#else
+void (*D_006D6D00[16])(Aot *a) = {
+    (void (*)(Aot *a))collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,
+    (void (*)(Aot *a))Zone_StartDoorWalkFromKind1, (void (*)(Aot *a))Zone_OnDoorTouched,
+    (void (*)(Aot *a))Zone_SetFlagOnEntry,
+    (void (*)(Aot *a))collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,
+    (void (*)(Aot *a))Zone_ShowMessageOnEntry, (void (*)(Aot *a))Zone_StartReactionOnTouch,
+    (void (*)(Aot *a))Zone_StartInteractionForCharacter, (void (*)(Aot *a))Zone_SetRoomBitOnEntry,
+    (void (*)(Aot *a))Zone_PlayCenterSound, (void (*)(Aot *a))collision_proxy_type_ten_empty_original,
+    (void (*)(Aot *a))Zone_SetOrClearRoomBit, (void (*)(Aot *a))Zone_TurnOff, (void (*)(Aot *a))Zone_StepShutterHit,
+    NULL, NULL,
+};
+#endif
+
+f32 D_006D77A0[6] = {
+    0.0f, 0.0f, -40.0f, 0.0f, 0.0f, 40.0f,
+};
+
+#ifdef VERSION_F2
+f32 D_006D77D0[8] = {
+    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 100.0f,
+    0.0f, 0.0f,
+};
+#else
+f32 D_006D77D0[8] = {
+    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 100.0f, 0.0f, 0.0f,
+};
+#endif

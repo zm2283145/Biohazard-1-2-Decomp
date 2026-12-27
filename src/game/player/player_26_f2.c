@@ -202,6 +202,29 @@ Vec3 D_00718738 = {
     0.0f, 200.0f, 0.0f,
 };
 
+extern unsigned char func_0062AF50[];
+extern unsigned char func_0062B160[];
+void Scissortail_StepSurfaceTurn();
+void Scissortail_WalkRoute();
+void func_0062A330();
+void func_0062A430();
+void func_0062A6D0();
+void func_0062AAB0();
+void func_0062AC70();
+void func_0062B5F0();
+void tick_motion_hold_reselect();
+void tick_motion_turn_10();
+void tick_variant_motion_hold();
+
+/* Movement. */
+void (*D_0071F680[13])(Enemy *) = {
+    (void (*)(Enemy *))func_0062A330, (void (*)(Enemy *))func_0062A430, (void (*)(Enemy *))Scissortail_WalkRoute,
+    (void (*)(Enemy *))func_0062A6D0, (void (*)(Enemy *))tick_motion_hold_reselect,
+    (void (*)(Enemy *))tick_variant_motion_hold, (void (*)(Enemy *))func_0062AAB0, (void (*)(Enemy *))func_0062AC70,
+    (void (*)(Enemy *))tick_motion_turn_10, (void (*)(Enemy *))func_0062AF50, (void (*)(Enemy *))func_0062B160,
+    (void (*)(Enemy *))Scissortail_StepSurfaceTurn, (void (*)(Enemy *))func_0062B5F0,
+};
+
 /* Starts action 2 of a character: substate 9 with the gun raised or lowered for our own character or an NPC whose
    gWeapons entry has flag 2, otherwise substate 1.
    File 2 only. */

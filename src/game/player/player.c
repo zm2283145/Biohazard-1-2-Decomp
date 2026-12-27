@@ -1334,6 +1334,45 @@ u8 D_006FB3E0[48][4] = {
 };
 #endif
 
+#ifndef VERSION_F2
+void Actor_RunActionFive();
+void actor_action_four_secondary_dispatch();
+void actor_action_three_secondary_dispatch();
+void func_0064A660();
+#endif
+void Char_ActAppear(Character *o);
+void Char_StepWeaponAction();
+void actor_action_six_secondary_initialize_and_tick();
+#ifdef VERSION_F2
+extern unsigned char Char_RunDeathAction[];
+void Actor_RunActionFiveF2();
+void func_0059CC00();
+void func_00652CA0();
+#endif
+
+#ifdef VERSION_F2
+void (*jtbl_006DECD0[14])(Character *o) = {
+    (void (*)(Character *o))Char_ActAppear, (void (*)(Character *o))Char_RunKindStep,
+    (void (*)(Character *o))Char_StepWeaponAction, (void (*)(Character *o))func_0059CC00,
+    (void (*)(Character *o))Char_RunDeathAction, (void (*)(Character *o))Actor_RunActionFiveF2,
+    (void (*)(Character *o))actor_action_six_secondary_initialize_and_tick, (void (*)(Character *o))func_00652CA0,
+    (void (*)(Character *o))func_00640860, (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860, (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860, (void (*)(Character *o))func_00640860,
+};
+#else
+/* Actions. */
+void (*jtbl_006DECD0[14])(Character *o) = {
+    (void (*)(Character *o))Char_ActAppear, (void (*)(Character *o))Char_RunKindStep,
+    (void (*)(Character *o))Char_StepWeaponAction, (void (*)(Character *o))actor_action_three_secondary_dispatch,
+    (void (*)(Character *o))actor_action_four_secondary_dispatch, (void (*)(Character *o))Actor_RunActionFive,
+    (void (*)(Character *o))actor_action_six_secondary_initialize_and_tick, (void (*)(Character *o))func_0064A660,
+    (void (*)(Character *o))actor_dispatch_noop, (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop, (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop, (void (*)(Character *o))actor_dispatch_noop,
+};
+#endif
+
 /* Where o's bone b is (its position when it has no skeleton).
    File 1 only. */
 void Char_GetBonePos(DrawObjFull *o, u8 b, f32 *out) {

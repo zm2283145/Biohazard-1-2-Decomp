@@ -102,6 +102,25 @@ Vec3 D_006DE7B0 = { 0.0f, 0.0f, 150.0f };
 
 Vec3 D_006DE7C0 = { 0.0f, 0.0f, 150.0f };
 
+#ifndef VERSION_F2
+void dispatch_actor_655d40_substates();
+void dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback();
+void dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path();
+void dispatch_surface_reentry_table7125a0_and_run_internal_motion29_attachment_sequence();
+void mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion();
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+void (*D_006DE5C0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Scissortail_Init, (void (*)(Enemy *t))dispatch_actor_655d40_substates,
+    (void (*)(Enemy *t))dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,
+    (void (*)(Enemy *t))mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion,
+    (void (*)(Enemy *t))dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path,
+    (void (*)(Enemy *t))dispatch_surface_reentry_table7125a0_and_run_internal_motion29_attachment_sequence,
+};
+#endif
+
 #ifdef VERSION_F1
 /* The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and keeps it above the floor. Outside scenario 6 a live one of variant 0 also has bones

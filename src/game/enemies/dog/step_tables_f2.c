@@ -3,16 +3,6 @@
 /* The first table selects an action. The following tables select a step within that action. */
 #include "dog_steps.h"
 
-/* Actions. */
-EnemyStep D_006DA8A0[6] = {
-    func_005DAD30,
-    Dog_RunMoveActionF2,
-    func_005DBEC0,
-    (EnemyStep)Dog_RunHurtActionF2,
-    (EnemyStep)Dog_RunDownActionF2,
-    (EnemyStep)Dog_RunHiddenActionF2,
-};
-
 /* Movement. */
 EnemyStep D_0071C590[9] = {
     Dog_SearchIdleStepF2,

@@ -90,7 +90,7 @@ extern char D_0070D998[];   /* "%sfile%03d.dat" */
 extern char D_0070D9D0[];   /* "%sfile%03de.dat" */
 extern FilesBackground *gFilesBackground;      /* the files screen's background */
 extern u32 D_006FF680[]; /* palettes 0-2 (16 words each), then for 3-12 a colour and the one for the other 15 */
-extern u8 D_006FF790[32]; /* palettes 13-15: alphas */
+extern u8 D_006FF790[]; /* palettes 13-15: alphas */
 extern FileBgPart D_006FF7C0[]; /* ended by w 0 */
 extern void *D_006FF8A4[];
 extern u32 D_006FF640[16]; /* the map's palette */
@@ -1553,3 +1553,11 @@ void draw_menu_backdrop(void) {
     set_blend_mode(4, 5);
 #endif
 }
+
+#ifndef VERSION_F2
+u8 D_006FF790[48] = {
+    0, 9, 0x0E, 0x13, 0x15, 0x19, 0x1C, 0x1E, 0x20, 0x23, 0x26, 0x2D, 0x31, 0x36, 0x3C, 0x3F, 0, 5, 0x0B, 0x13, 0x1A,
+    0x1F, 0x26, 0x2E, 0x37, 0x3D, 0x43, 0x4C, 0x58, 0x64, 0x70, 0x7C, 0, 9, 0x0E, 0x13, 0x15, 0x19, 0x1C, 0x1E, 0x20,
+    0x23, 0x26, 0x2D, 0x31, 0x36, 0x3C, 0x3F,
+};
+#endif

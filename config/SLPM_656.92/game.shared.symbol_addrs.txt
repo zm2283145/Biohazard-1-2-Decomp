@@ -513,6 +513,7 @@ GammaHunter_FlinchBySide = 0x00580C70; // type:func
 GammaHunter_FinishFall = 0x00580D50; // type:func
 // src: BEHAVIOUR flies the gamma hunter backward along a ballistic arc after a hit until landing
 GammaHunter_KnockbackFlyStep = 0x00580F10; // type:func
+func_005817F0 = 0x005817F0; // type:func
 // src: BEHAVIOUR dies with motion 0x30, lies there with 0x2F, and starts step 4 once its set's time is up
 GammaHunter_StepDieForward = 0x00581A00; // type:func
 // src: BEHAVIOUR goes to action 1, step 0 or 1 by chance
@@ -627,8 +628,8 @@ Job_RunAndCleanAll = 0x0058DDB0; // type:func
 dispatch_active_callback_bank_zero_and_session_mode_extra_banks_candidate = 0x0058DFA0; // type:func
 install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate = 0x0058E0A0; // type:func
 Job_Clear = 0x0058E1A0; // type:func
-// src: BEHAVIOUR finds the first active job of the kind that still runs the kind's own function and sets its step
 func_0058E6A0 = 0x0058E6A0; // type:func
+// src: BEHAVIOUR finds the first active job of the kind that still runs the kind's own function and sets its step
 Job_SetStepOfOwnJob = 0x0058E9C0; // type:func
 set_callback_cancel_phase = 0x0058EAB0; // type:func guess
 // src: BEHAVIOUR shows message for 60 frames before yes/no prompt and updates player flags
@@ -709,6 +710,7 @@ Zone_Alloc = 0x00597420; // type:func
 // src: BEHAVIOUR description: takes zone a out of the list into the free ones; 0 if those are full; ItemSlot_RemoveObj and RoomObj_MakeAreas call it to drop pick-up areas
 Zone_Free = 0x005974F0; // type:func
 dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate = 0x00597940; // type:func
+func_00598990 = 0x00598990; // type:func
 DoorZone_TouchPrompt = 0x00598F60; // type:func guess
 // src: BEHAVIOUR marks the zone's switch used; for the player of this machine sets its bit in the room's flags and a flag on the character
 Zone_MarkUsedAndFlagPlayer = 0x00599120; // type:func guess
@@ -739,6 +741,7 @@ create_active_type83_proxy = 0x0059C940; // type:func guess
 // src: BEHAVIOUR a kind 0x86 zone from a copy of the 32 bytes of corners and two heights
 Zone_CreateKind86 = 0x0059CA00; // type:func
 reproject_only_proxy_corners_one = 0x0059CAB0; // type:func guess
+func_0059CC00 = 0x0059CC00; // type:func
 f2_func_0059F8D0 = 0x0059F8D0; // type:func
 Char_StepSideDrop = 0x0059F8E0; // type:func guess
 // src: BEHAVIOUR the same body as Char_DieFromAttackA with another motion table
@@ -1051,9 +1054,13 @@ Char_GetItemRoom = 0x005C65B0; // type:func
 count_category_special_bank_capacity_for_active_resource_content_candidate = 0x005C6630; // type:func
 build_selected_resource_eight_byte = 0x005C6BB0; // type:func guess
 dispatch_selected_inventory_command = 0x005C6C30; // type:func guess
+func_005C6CD0 = 0x005C6CD0; // type:func
 start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate = 0x005C6CE0; // type:func
+func_005C7120 = 0x005C7120; // type:func
+func_005C79B0 = 0x005C79B0; // type:func
 func_005C35C0 = 0x005C7EE0; // type:func
 sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate = 0x005C7F30; // type:func
+func_005C8220 = 0x005C8220; // type:func
 func_005C3950 = 0x005C82E0; // type:func
 move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate = 0x005C82F0; // type:func
 clear_gameplay_ui_owner_gate_and_close_candidate = 0x005C8A10; // type:func
@@ -1662,6 +1669,7 @@ tick_motion_hold_reselect = 0x0062A800; // type:func guess
 tick_motion_turn_10 = 0x0062AE30; // type:func guess
 Scissortail_StepSurfaceTurn = 0x0062B330; // type:func guess
 dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback = 0x0062B790; // type:func
+func_0062B8A0 = 0x0062B8A0; // type:func
 // src: BEHAVIOUR type 36 wall-hit launch: flies along surfaceNormal in motion 0x22, transitions to 0x23 fall onto floorY
 Scissortail_LaunchOffWall = 0x0062C8B0; // type:func
 // src: BEHAVIOUR type 36 knockback: steps away from partner for 9 frames in motion 0x24, then falls to floorY
@@ -1810,6 +1818,7 @@ select_scripted_animation_tick_factor_one_or_half_from_b40 = 0x00652A00; // type
 select_scripted_blend_duration_factor_one_or_two_from_b40 = 0x00652A30; // type:func
 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion = 0x00652A60; // type:func
 func_0064A530 = 0x00652B70; // type:func
+func_00652CA0 = 0x00652CA0; // type:func
 func_0064A670 = 0x00652CB0; // type:func
 Char_LoadFaceMotion = 0x00652D30; // type:func
 // src: BEHAVIOUR claims a free face-motion slot and binds its target and five tracks
@@ -1828,6 +1837,8 @@ Enemy18_TiltToFloor = 0x0065ACF0; // type:func
 // src: BEHAVIOUR falls once its motion reaches the end of the jump, going on the way it moved, and stops at the floor
 Enemy_FallAndLand = 0x0065B2C0; // type:func
 f2_func_0065B4E0 = 0x0065B4E0; // type:func
+func_0065B580 = 0x0065B580; // type:func
+func_0065B640 = 0x0065B640; // type:func
 f2_func_0065B660 = 0x0065B660; // type:func
 send_or_apply_scenario_flag_owner_byte = 0x0065CB70; // type:func guess
 Net_SendFlagWord = 0x0065CC40; // type:func
@@ -1969,11 +1980,15 @@ Script_SkipInstructions = 0x0066BDD0; // type:func
 Script_IsIfInstruction = 0x0066BE10; // type:func
 Script_SkipFalseIf = 0x0066BE60; // type:func
 Script_SkipElse = 0x0066C060; // type:func
+func_0066C200 = 0x0066C200; // type:func
 Scr_LoopStart = 0x0066C210; // type:func
+func_0066C270 = 0x0066C270; // type:func
 Scr_Skip = 0x0066C2B0; // type:func
 Scr_Sleep = 0x0066C310; // type:func
+func_0066C340 = 0x0066C340; // type:func
 f2_func_0066C3E0 = 0x0066C3E0; // type:func
 Scr_IfEventFlag = 0x0066C450; // type:func
+func_0066C520 = 0x0066C520; // type:func
 Scr_FlagOp = 0x0066C560; // type:func
 Scr_SetFlag = 0x0066C620; // type:func
 Scr_CameraOn = 0x0066C780; // type:func
@@ -1982,18 +1997,33 @@ Scr_AllCamerasOn = 0x0066C7F0; // type:func
 script_op_sequence_parameter_adapter = 0x0066C840; // type:func guess
 Scr_ReleaseCamera = 0x0066C870; // type:func
 script_op_condition_sequence_state_four = 0x0066C8C0; // type:func guess
+func_0066C950 = 0x0066C950; // type:func
 Scr_IfCamera = 0x0066C9D0; // type:func
+func_0066CA50 = 0x0066CA50; // type:func
+func_0066CAD0 = 0x0066CAD0; // type:func
+func_0066CAF0 = 0x0066CAF0; // type:func
+func_0066CB10 = 0x0066CB10; // type:func
 Scr_AllLightsOn = 0x0066CB30; // type:func
+func_0066CB70 = 0x0066CB70; // type:func
+func_0066CB90 = 0x0066CB90; // type:func
+func_0066CBB0 = 0x0066CBB0; // type:func
+func_0066CBD0 = 0x0066CBD0; // type:func
 Scr_IfItemTaken = 0x0066CBF0; // type:func
 f2_func_0066CC60 = 0x0066CC60; // type:func
 Scr_IfItemCount = 0x0066CC80; // type:func
+func_0066CDF0 = 0x0066CDF0; // type:func
+func_0066CE20 = 0x0066CE20; // type:func
+func_0066D6F0 = 0x0066D6F0; // type:func
 Scr_SetOption = 0x0066D710; // type:func
 script_op_three_argument_message_adapter = 0x0066D770; // type:func guess
 script_op_condition_predicate_nonzero = 0x0066D7A0; // type:func
 script_op_condition_predicate_equals_one = 0x0066D830; // type:func
+func_0066D8C0 = 0x0066D8C0; // type:func
 func_0065C570 = 0x0066D9C0; // type:func
 script_op_set_type_one_packed_parameter = 0x0066DA50; // type:func
+func_0066DAC0 = 0x0066DAC0; // type:func
 script_op_condition_halfword_mask = 0x0066DAE0; // type:func
+func_0066DB80 = 0x0066DB80; // type:func
 script_op_set_type_zero_two_word6c = 0x0066DBD0; // type:func
 script_op_set_type_one_halfword86 = 0x0066DC70; // type:func
 func_0065C830 = 0x0066DCD0; // type:func
@@ -2004,23 +2034,36 @@ Scr_ResetExamine = 0x0066DF60; // type:func
 script_op_restart_type_five_byte_parameter_candidate = 0x0066DFE0; // type:func
 script_op_enable_type_three_four_odd = 0x0066E0A0; // type:func guess
 script_op_disable_type_three_four_odd = 0x0066E160; // type:func guess
+func_0066E210 = 0x0066E210; // type:func
 func_0065CD90 = 0x0066E230; // type:func
 func_0065CDF0 = 0x0066E290; // type:func
 func_0065CE50 = 0x0066E2F0; // type:func
 func_0065CED0 = 0x0066E370; // type:func
 Scr_SetDoorLock = 0x0066E3F0; // type:func
+func_0066E470 = 0x0066E470; // type:func
 f2_func_0066E500 = 0x0066E500; // type:func
 script_op_select_paired_control_action = 0x0066E690; // type:func
+func_0066E6D0 = 0x0066E6D0; // type:func
 script_op_store_global_byte_4b9d17 = 0x0066E710; // type:func
+func_0066E730 = 0x0066E730; // type:func
+func_0066E770 = 0x0066E770; // type:func
+func_0066E800 = 0x0066E800; // type:func
+func_0066E940 = 0x0066E940; // type:func
 script_op_raise_global_request_4bae30 = 0x0066E990; // type:func
+func_0066E9B0 = 0x0066E9B0; // type:func
 Scr_PlayMusic = 0x0066EB00; // type:func
 script_op_call_1ae190_zero = 0x0066EB30; // type:func
+func_0066EB50 = 0x0066EB50; // type:func
+func_0066EB80 = 0x0066EB80; // type:func
 func_0065D640 = 0x0066EBB0; // type:func
+func_0066EC20 = 0x0066EC20; // type:func
 script_op_create_callback_task_5d93f0 = 0x0066ECE0; // type:func
 script_op_set_record32_flag1 = 0x0066EDC0; // type:func
 script_op_clear_record32_flag1 = 0x0066EE30; // type:func
 script_op_object_create_default_adapter = 0x0066EEA0; // type:func guess
 Scr_PlaceNpc = 0x0066EEF0; // type:func
+func_0066EF40 = 0x0066EF40; // type:func
+func_0066EF90 = 0x0066EF90; // type:func
 script_op_object_release_and_notify = 0x0066F030; // type:func guess
 script_op_object_action_adapter_6844c0 = 0x0066F0C0; // type:func
 script_op_object_position_adapter = 0x0066F100; // type:func guess
@@ -2039,11 +2082,25 @@ script_op_clear_global_mask_bit_4b9d0c = 0x0066F9A0; // type:func
 script_op_set_global_mask_all = 0x0066F9D0; // type:func
 script_op_clear_global_mask_all = 0x0066F9F0; // type:func
 script_op_clear_extended_flag_bit = 0x0066FA40; // type:func
+func_0066FA80 = 0x0066FA80; // type:func
+func_0066FAA0 = 0x0066FAA0; // type:func
 script_op_set_scaled_parameters = 0x0066FAC0; // type:func guess
+func_0066FC30 = 0x0066FC30; // type:func
+func_0066FC50 = 0x0066FC50; // type:func
+func_0066FC90 = 0x0066FC90; // type:func
+func_0066FCD0 = 0x0066FCD0; // type:func
+func_0066FD10 = 0x0066FD10; // type:func
 script_op_adjust_actor_matrix = 0x0066FD50; // type:func guess
 Scr_SetActorState = 0x0066FE60; // type:func
+func_006700E0 = 0x006700E0; // type:func
+func_00670100 = 0x00670100; // type:func
+func_006701C0 = 0x006701C0; // type:func
 script_op_set_grid_object_pos = 0x00670280; // type:func guess
+func_00670380 = 0x00670380; // type:func
 f2_func_00670410 = 0x00670410; // type:func
+func_006704A0 = 0x006704A0; // type:func
+func_00670530 = 0x00670530; // type:func
+func_006705C0 = 0x006705C0; // type:func
 Scr_StartEvent = 0x00670650; // type:func
 Scr_SetupEvent = 0x00670770; // type:func
 script_op_condition_flag_bank_4b9a80 = 0x006708D0; // type:func
@@ -2051,29 +2108,45 @@ Scr_Else = 0x006709A0; // type:func
 Scr_IfFlagB = 0x006709F0; // type:func
 script_op_store_session_counter = 0x00670D00; // type:func
 script_op_condition_consume_session_counter = 0x00670D70; // type:func
+func_00670F30 = 0x00670F30; // type:func
 Scr_IfFlagAB = 0x00670FF0; // type:func
 script_op_condition_alternate_flag_transition_pair = 0x00671100; // type:func
 Scr_IfDifficulty = 0x00671210; // type:func
 script_op_condition_byte_index_flag_bank = 0x00671340; // type:func
+func_00671410 = 0x00671410; // type:func
 f2_func_00671430 = 0x00671430; // type:func
 script_op_set_linked_actor_halfword66 = 0x00671500; // type:func
 script_op_set_strided_halfword_bank = 0x00671590; // type:func guess
 script_op_clear_strided_halfword_bank = 0x006715D0; // type:func guess
 func_0065FF50 = 0x00671620; // type:func
+func_00671690 = 0x00671690; // type:func
+func_006716B0 = 0x006716B0; // type:func
+func_00671710 = 0x00671710; // type:func
 script_op_enable_records_matching_words = 0x00671770; // type:func guess
 script_op_duplicate_byte_adapter_63f370 = 0x006717E0; // type:func
+func_00671810 = 0x00671810; // type:func
 script_op_enable_typed_linked_records = 0x00671840; // type:func
+func_00671BD0 = 0x00671BD0; // type:func
 script_op_set_type_four_word68 = 0x00671CB0; // type:func
+func_00671D00 = 0x00671D00; // type:func
+func_00671D60 = 0x00671D60; // type:func
 script_op_set_global_byte_4bae89_bit1 = 0x00671DC0; // type:func
+func_00671DE0 = 0x00671DE0; // type:func
 Scr_SetVar = 0x00671E40; // type:func
 script_op_add_counter_four = 0x00671E80; // type:func
 script_op_subtract_counter_four = 0x00671EC0; // type:func
 script_op_condition_counter_four_unsigned_compare = 0x00671F00; // type:func
 Scr_ClearVars = 0x006720A0; // type:func
+func_006720D0 = 0x006720D0; // type:func
+func_00672100 = 0x00672100; // type:func
+func_00672150 = 0x00672150; // type:func
+func_00672180 = 0x00672180; // type:func
 Scr_TimerOn = 0x006721A0; // type:func
 Scr_TimerOff = 0x006721D0; // type:func
 script_op_change_global_byte = 0x00672200; // type:func guess
+func_00672240 = 0x00672240; // type:func
 script_op_set_type_five_indexed_halfword = 0x00672320; // type:func
+func_006723F0 = 0x006723F0; // type:func
 script_op_halfword_adapter_570120 = 0x006724F0; // type:func
 // src: BEHAVIOUR draws the eight-digit MM:SS:CC countdown timer for a script op
 ScriptOp_DrawTickTimer = 0x00672520; // type:func
@@ -2081,14 +2154,25 @@ emit_table_selected_timer_digit = 0x00672770; // type:func guess
 func_00660F70 = 0x00672850; // type:func
 script_op_restart_type_five_with_byte6e = 0x00672B00; // type:func
 script_op_store_banked_halfword_4ba420 = 0x00672BA0; // type:func
+func_00673770 = 0x00673770; // type:func
+func_00673870 = 0x00673870; // type:func
 script_op_arm_type35_records = 0x00673970; // type:func guess
+func_00673A60 = 0x00673A60; // type:func
 script_op_clear_flag = 0x00673AA0; // type:func guess
+func_00673B40 = 0x00673B40; // type:func
+func_00673B70 = 0x00673B70; // type:func
 Scr_SetFlagWhenEnemiesInZone = 0x00673BA0; // type:func guess
 script_op_update_matching_scene_record_transform = 0x00673D20; // type:func
 f2_func_00673DB0 = 0x00673DB0; // type:func
+func_00673EA0 = 0x00673EA0; // type:func
+func_00673ED0 = 0x00673ED0; // type:func
 script_op_resource_two_halfword_adapter = 0x00674160; // type:func guess
+func_00674190 = 0x00674190; // type:func
+func_006741B0 = 0x006741B0; // type:func
 f2_func_00674260 = 0x00674260; // type:func
 script_op_condition_session_mode_zero = 0x006742B0; // type:func guess
+func_00674360 = 0x00674360; // type:func
+func_00674380 = 0x00674380; // type:func
 // src: BEHAVIOUR function: Empties the table of crowd figures and its work areas. (C name func_006631B0; called by func_005BA390, hide_roster_and_teardown_room_resources_by_transition_flags_candidate; src/both_games/g
 Crowd_ClearFigures = 0x006743A0; // type:func
 // src: BEHAVIOUR ingame.c kind 0x11 swaying crowd prop group renderer
@@ -2110,6 +2194,8 @@ Zombie_WalkRouteLoop = 0x00675BE0; // type:func
 Zombie_Rush = 0x00676090; // type:func guess
 // src: BEHAVIOUR step 6 holds an idle pose briefly
 Zombie_Pause = 0x00676190; // type:func
+func_006762D0 = 0x006762D0; // type:func
+func_006762E0 = 0x006762E0; // type:func
 // src: BEHAVIOUR step 9 plays the reaching motion toward the target
 Zombie_ReachForTarget = 0x006762F0; // type:func
 // src: BEHAVIOUR turns to the target, or grabs (2,5) when it is close
@@ -2132,6 +2218,8 @@ Zombie_ChaseAround = 0x00676AB0; // type:func
 Zombie_ChaseRushStart = 0x00676ED0; // type:func guess
 // src: BEHAVIOUR step 0xE walks to a point
 Zombie_GoToPoint = 0x00676FE0; // type:func
+func_00677170 = 0x00677170; // type:func
+func_00677180 = 0x00677180; // type:func
 // src: BEHAVIOUR step 0x11 checks if the straight way is blocked and picks a nav point
 Zombie_GoAroundObstacle = 0x00677190; // type:func guess
 // src: BEHAVIOUR function: The zombie walks to its goal point and starts attacking a barricade or door if one is in the way. (C name func_006680F0; table 23AD70[17]; src/file1_only/game/enemies/zombie/zombie_4.c:274; 
@@ -2142,6 +2230,7 @@ Zombie_ApproachObstacle = 0x006773E0; // type:func guess
 Zombie_ApproachObstacleTurn = 0x006774D0; // type:func guess
 // src: BEHAVIOUR when motion 0x57 ends starts 0x58
 Zombie_ApproachObstacleNext = 0x00677550; // type:func guess
+func_006775C0 = 0x006775C0; // type:func
 // src: BEHAVIOUR turns to the target and routes on when close or the flag is lost
 Zombie_ChaseDirectLoop = 0x00677840; // type:func
 // src: BEHAVIOUR step 0x14 walks back to where it started
@@ -2183,8 +2272,10 @@ Zombie_WalkAfterTarget = 0x006789A0; // type:func
 // src: BEHAVIOUR idles, then goes to (2,6) once its flag is set
 Zombie_IdleThenHalfTurnGrab = 0x00678DD0; // type:func guess
 f2_func_00678E60 = 0x00678E60; // type:func
+func_00678FE0 = 0x00678FE0; // type:func
 // src: BEHAVIOUR counts its wait down then moves on
 Zombie_LieForAWhileCountdown = 0x006791C0; // type:func
+func_00679230 = 0x00679230; // type:func
 // src: BEHAVIOUR function: File 2: the zombie clings to its target until the target's answer says how the grab ends. (C name f2_func_0067A010; table 726AB0[3]; src/file2_only/game/enemies/zombie/zombie_3.c:458)
 Zombie_SecondGrabHold = 0x0067A010; // type:func
 // src: BEHAVIOUR emits a type 1 effect at a model node, 10 units forward, facing back
@@ -2223,6 +2314,9 @@ f2_func_0067C2D0 = 0x0067C2D0; // type:func
 Zombie_MarkSetAndRunStep = 0x0067C3F0; // type:func guess
 // src: BEHAVIOUR binds target, plays motion 0x21 or 0x22 by the side hit
 Zombie_PlayFallBySide = 0x0067C520; // type:func
+func_0067C5D0 = 0x0067C5D0; // type:func
+func_0067C710 = 0x0067C710; // type:func
+func_0067CD10 = 0x0067CD10; // type:func
 // src: BEHAVIOUR sets recovery flags, plays motion 0x25 then (4,8)
 Zombie_StartDownMotion = 0x0067CDB0; // type:func guess
 // src: BEHAVIOUR plays its lying motion for ten updates then routes on
@@ -2303,8 +2397,11 @@ Zombie_StandThenStart = 0x006821E0; // type:func
 // src: BEHAVIOUR function: The zombie's action at doors: runs the current door step. (C name func_00673C10; table 6E49E0[7]; src/both_games/game/enemies/zombie/zombie.c:885)
 Zombie_UseDoor = 0x00682AA0; // type:func
 f2_func_00682FC0 = 0x00682FC0; // type:func
+func_00683030 = 0x00683030; // type:func
+func_006830A0 = 0x006830A0; // type:func
 // src: BEHAVIOUR when its motion ends starts motion 0x58 and sets the sideways speed
 Zombie_StartSidestepWhenDone = 0x006830C0; // type:func guess
+func_00683140 = 0x00683140; // type:func
 // src: BEHAVIOUR when its motion ends goes to the next sub-step and idles
 Zombie_IdleWhenDone = 0x006832E0; // type:func
 // src: BEHAVIOUR rotates a 40-unit sideways offset by its facing and makes it its speed
@@ -2323,6 +2420,7 @@ Zombie_StartTimedMotion = 0x00683E80; // type:func guess
 Zombie_WaitInDoorway = 0x00683EE0; // type:func guess
 // src: BEHAVIOUR like Enemy_EndAction for another state: the old action is kept first
 Enemy_SaveStateAndEndAction = 0x00684C50; // type:func
+func_00684F40 = 0x00684F40; // type:func
 // src: BEHAVIOUR picks (1,0x19) or (1,0x1A) at random
 Zombie_ChooseLieOrSlowWalk = 0x00685000; // type:func
 // src: BEHAVIOUR not ours: waits at (1,0), (1,0x18) or (1,0x19); ours: runs its kind's handler
@@ -3014,6 +3112,7 @@ func_006C4300 = 0x006D4870; // type:func
 func_006C4410 = 0x006D4980; // type:func
 func_006C4B00 = 0x006D5090; // type:func
 func_006C4DA0 = 0x006D5360; // type:func
+func_006D5740 = 0x006D5740; // type:func
 enter_actor_6f18a0_primary_four_or_seven = 0x006D5860; // type:func guess
 // src: BEHAVIOUR places a character at door `door` of the room, with the action that fits the door; `how` 5 is walking on through it
 Char_PlaceAtDoor = 0x006D5F80; // type:func
@@ -4681,16 +4780,22 @@ ItemPlace_SetNoGlint = 0x00566C30; // type:func
 Player_RunPendingInteraction = 0x005BF580; // type:func
 Scr_NextRoutineAndYield = 0x0066C710; // type:func
 Scr_IfKindInGame = 0x00670E60; // type:func
+func_00672F50 = 0x00672F50; // type:func
 Scr_IfOurKind = 0x006730D0; // type:func
 Scr_IfPlayerInRoom = 0x00672BD0; // type:func
 dispatch_scenario_task_by_session_owner = 0x006E60F0; // type:func guess
+func_0066D4F0 = 0x0066D4F0; // type:func
+func_0066D590 = 0x0066D590; // type:func
 Scr_FlagWordSet = 0x0066D630; // type:func
 Scr_FlagWordClear = 0x0066D660; // type:func
 Scr_FlagWordSetTold = 0x0066D690; // type:func
 Scr_FlagWordClearTold = 0x0066D6C0; // type:func
 script_op_condition_strided_halfword = 0x0066FF20; // type:func guess
+func_0066FFF0 = 0x0066FFF0; // type:func
+func_006700C0 = 0x006700C0; // type:func
 Scr_SetEnemyGroupGone = 0x0066FA00; // type:func
 Scr_IfAllPlayersInRoom = 0x00672CF0; // type:func
+func_00672E50 = 0x00672E50; // type:func
 read_selected_active_spk_metadata = 0x00694B00; // type:func guess
 Talk_AnswerLast = 0x006941B0; // type:func
 // src: BEHAVIOUR goes on to another step of action 1 and tells the others (call sites: not_sorted_yet_30_f2.c,not_sorted_yet_39_f2.c) (review-17)
@@ -4946,6 +5051,7 @@ script_op_disarm_zones_1 = 0x006D84F0; // type:func guess
 script_op_arm_zones_0_2 = 0x006D85F0; // type:func guess
 script_op_disarm_zones_0_2 = 0x006D8720; // type:func guess
 update_saved_target_band = 0x00688330; // type:func guess
+func_006883F0 = 0x006883F0; // type:func
 start_switch_anim_c = 0x006915B0; // type:func guess
 start_switch_anim_1d = 0x00691760; // type:func guess
 // src: BEHAVIOUR arms a six second timer and sets speeds that bring it to its set's place in 16 steps
@@ -5027,12 +5133,14 @@ tick_variant_motion_hold = 0x0062A930; // type:func guess
 accumulate_aligned_root_translation = 0x0062EA90; // type:func guess
 probe_sideways_and_turn = 0x00630370; // type:func guess
 heading_to_target_aligned = 0x00630D70; // type:func guess
+func_00630ED0 = 0x00630ED0; // type:func
+func_00630FE0 = 0x00630FE0; // type:func
 interpolate_position_smooth = 0x00639B90; // type:func guess
 start_action_one_for_request = 0x0063CD50; // type:func guess
 publish_terminal_state = 0x0063DE40; // type:func guess
-// src: BEHAVIOUR sends gNetMsg to the other players when the enemy is ours to run (enemy_message_send_f1.c)
 func_006E75A0 = 0x006E75A0; // type:func
 func_006E7BD0 = 0x006E7BD0; // type:func
+// src: BEHAVIOUR sends gNetMsg to the other players when the enemy is ours to run (enemy_message_send_f1.c)
 Enemy_PublishNetMessage = 0x006E7C90; // type:func
 Char_PlayMotionSet0Events = 0x0056B640; // type:func
 Char_PlayMotionSet1Events = 0x00570430; // type:func
@@ -5056,6 +5164,8 @@ script_op_set_partner_action = 0x006D9460; // type:func guess
 script_op_give_slot_partner_item = 0x006D9C60; // type:func guess
 Scr_SetFlagByZone = 0x00670AC0; // type:func guess
 Scr_SetFlagWhenInZone = 0x006734C0; // type:func guess
+func_00673670 = 0x00673670; // type:func
+func_006736A0 = 0x006736A0; // type:func
 script_op_start_actor_callback = 0x006D7840; // type:func guess
 script_op_give_partner_item = 0x006D9D40; // type:func guess
 D_0023AE78 = 0x00249E30;
@@ -5074,6 +5184,10 @@ Char_StepUseItem = 0x0064EF20; // type:func guess
 D_006E5945 = 0x00726F95;
 D_006F17B8 = 0x00732858;
 D_006DF100 = 0x0071FFB0;
+D_00731A50 = 0x00731A50;
+D_00731A80 = 0x00731A80;
+D_00731AB0 = 0x00731AB0;
+D_00731AE0 = 0x00731AE0;
 D_00731B10 = 0x00731B10;
 D_00731B70 = 0x00731B70;
 D_00731BC0 = 0x00731BC0;
@@ -5102,7 +5216,7 @@ D_006F1630 = 0x00732620;
 D_006F1660 = 0x00732650;
 D_006F1690 = 0x00732680;
 D_006F16C0 = 0x007326B0;
-D_006F16F0 = 0x007326E0;
+D_007326E0 = 0x007326E0;
 D_006F1710 = 0x00732700;
 Char_StepShotEnd = 0x0064F6D0; // type:func guess
 Char_StepBurstFire = 0x00650860; // type:func guess
@@ -5239,6 +5353,7 @@ Enemy_HideByType = 0x0057D430; // type:func
 GammaHunter_Move = 0x0057EBA0; // type:func
 // src: BEHAVIOUR Action 4, step 0. Plays motion 0x14, then holds motion 0x11 (lying dead). In room 0x23 of scenario 2 the second sets the enemy's event flag.
 RegisLicker_CollapseStep = 0x00584F80; // type:func
+func_00581BA0 = 0x00581BA0; // type:func
 // src: BEHAVIOUR action 4 step 7: the File 2 twin of this name gets up with motion 0x34
 GammaHunter_GetUpLastStep = 0x00581CB0; // type:func
 // src: BEHAVIOUR function: File 2: sends the regis licker to an attack or back to moving, by one of its counters. (C name func_00585050; called by choose_related_actor_followup_from_counter_and_target_geometry_candida
@@ -5309,6 +5424,7 @@ Enemy45_ApplyPushes = 0x005E96C0; // type:func
 Enemy45_MoveThroughDoor = 0x005E9730; // type:func
 // src: BEHAVIOUR function: Tells whether a new hit is stronger than the hurt step type 45 is already in. (C name func_005E9A70; called by func_005E9250; src/file2_only/game/enemies/zombie/zombie.c:770)
 Enemy45_IsStrongerHit = 0x005E9A70; // type:func
+func_005E9B10 = 0x005E9B10; // type:func
 // src: BEHAVIOUR function: Starts type 45's step that slides it to a saved place. (C name func_005E9BF0; table 74E790[45]; src/file2_only/game/enemies/zombie/zombie.c:827)
 Enemy45_StartSlideToSavedPlace = 0x005E9BF0; // type:func
 // src: BEHAVIOUR File 2 own version, kept apart from the shared one
@@ -5427,6 +5543,7 @@ Zombie_ChaseAroundWalk = 0x00676D50; // type:func
 Zombie_ChaseAroundSlowDown = 0x00676F20; // type:func
 // src: BEHAVIOUR function: File 2: the zombie walks toward its goal point and picks its next action when it gets there. (C name func_00677100; table 249D60[7]; src/file2_only/game/enemies/zombie/zombie_7.c:107)
 Zombie_GoToPointWalk = 0x00677100; // type:func
+func_006776A0 = 0x006776A0; // type:func
 // src: BEHAVIOUR function: File 2: the zombie's near-home chase step: runs its current part. (C name func_006776F0; table 726560[19]; src/file2_only/game/enemies/zombie/zombie.c:940)
 Zombie_ChaseNearHome = 0x006776F0; // type:func
 // src: BEHAVIOUR function: File 2: the zombie's first kind of grab: runs its current part, or breaks off if the target breaks away. (C name func_00679440; table 726600[0]; src/file2_only/game/enemies/enemies.c:76)
@@ -5489,6 +5606,7 @@ Zombie_WaitThenAppear = 0x00680080; // type:func
 Zombie_OpenDoorWalkStart = 0x00682D90; // type:func
 // src: BEHAVIOUR function: File 2: starts the zombie standing before a door. (C name func_00682EE0; table 726C90[5]; src/file2_only/game/enemies/zombie/zombie_2.c:702)
 Zombie_DoorWaitStart = 0x00682EE0; // type:func
+func_00682F30 = 0x00682F30; // type:func
 // src: BEHAVIOUR function: File 2: looks at the door again and picks the zombie's next part of the door step. (C name func_00683340; table 726C90[13]; src/file2_only/game/enemies/zombie/zombie_6.c:133)
 Zombie_DoorRecheck = 0x00683340; // type:func
 // src: BEHAVIOUR action 7 step 1 sets flags 8 and runs its sub-steps
@@ -5918,6 +6036,8 @@ gEnemyTypeRouteValue = 0x0073E700;
 gEnemyActionHandlers = 0x00717900;
 // src: BEHAVIOUR same layout as func_00711910 (mark for the cursor, glyph from a digit value) for three entries; no caller seen
 update_three_digit_menu_glyphs = 0x006E6A20; // type:func
+func_007100D0 = 0x007100D0; // type:func
+func_00710190 = 0x00710190; // type:func
 // src: BEHAVIOUR struct CodeMenu: a cursor and four digits; writes the mark and glyph of each of four table entries
 update_code_menu_glyphs = 0x00711910; // type:func
 // src: BEHAVIOUR body sets visible = 1; identical to func_006B4F40; no caller seen
@@ -6034,10 +6154,13 @@ D_0070D868 = 0x00754FA8;
 D_0070D878 = 0x00754FB8;
 D_0070D888 = 0x00754FC8;
 play_visual33_exit_descriptors = 0x006081B0; // type:func
+func_0066CF40 = 0x0066CF40; // type:func
+func_0066D090 = 0x0066D090; // type:func
 script_op_select_actor_resource_by_id_candidate = 0x0066D180; // type:func
 D_006DC270 = 0x0071DDB0;
 GammaHunter_WalkRoute = 0x0057ED80; // type:func
 Scissortail_WalkRoute = 0x0062A500; // type:func
+func_0066F2A0 = 0x0066F2A0; // type:func
 Scr_RemapAbsentChars = 0x0066F2C0; // type:func
 TalkCond_ThingWithin800 = 0x005CBDE0; // type:func
 TalkCond_ThingWithin = 0x005CBF80; // type:func
@@ -6052,6 +6175,7 @@ Thanatos_WalkToDoorStep = 0x006D2F20; // type:func
 D_00707EA6 = 0x0074CC26;
 Enemy_Wither = 0x00688140; // type:func
 script_op_select_actor_type_resource_candidate = 0x0066D2C0; // type:func
+func_0066D420 = 0x0066D420; // type:func
 script_op_1a6_set_single_actor = 0x006D9680; // type:func
 set_single_actor_action_and_clear_substates = 0x007DA650; // type:func
 set_single_actor_goal_and_clear_nested_state_candidate = 0x007EA9E0; // type:func
@@ -6257,6 +6381,8 @@ D_0024B2F8 = 0x0024B2F8;
 D_0024A5D0 = 0x0024A5D0;
 // src: TWIN second copy of Thanatos_PickAttack, with its own tables
 Thanatos_PickAttackSecondCopy = 0x00708780; // type:func
+func_00708C60 = 0x00708C60; // type:func
+func_00708D80 = 0x00708D80; // type:func
 Crow_PeckGrabbedPlayer = 0x005B8180; // type:func
 TentacleTip_HandleHit = 0x005BC990; // type:func
 D_006DC4E0 = 0x0071E070;

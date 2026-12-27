@@ -124,6 +124,13 @@ Vec3 D_0074E0C0 = {
     4387.0f, 100.0f, 8254.0f,
 };
 
+extern unsigned char func_006D0A70[];
+
+/* Waiting. */
+void (*D_0074C878[3])(Enemy *) = {
+    (void (*)(Enemy *))func_006D0A70, (void (*)(Enemy *))func_006D0A70, (void (*)(Enemy *))func_006D0A70,
+};
+
 /* Script condition: skips the following block unless a coin toss with random stream args[0] comes up 1 (0 when args[1]
    is 0); returns 2 when it skips.
    File 2 only. */

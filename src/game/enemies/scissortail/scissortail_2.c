@@ -72,6 +72,106 @@ s32 Grid_ShortenSegment(const f32 *from,
 void Enemy_PlaySoundAtFrame(s32 frame, Thing *t, s32 sound, s32 range,
     f32 speed);
 
+#ifndef VERSION_F2
+void Scissortail_DropInOnTarget();
+void Scissortail_Flinch(Enemy *t);
+void Scissortail_GoToProbePoint();
+void Scissortail_KnockbackAndFall();
+void Scissortail_LaunchOffWall();
+void Scissortail_LeapAttack();
+void Scissortail_LeapInAndLand();
+void Scissortail_StepBackAndFall();
+void Scissortail_StepSurfaceTurn();
+void Scissortail_TurnAway();
+void Scissortail_WalkRoute();
+void chase_target_using_motion8_route_goal();
+void chase_target_using_motion9_route_goal();
+void fade_actor_out_with_sound();
+void func_00627B10(Enemy *t);
+void initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target();
+void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple();
+void play_reaction_motion20_until_completion_then_select_health_dependent_recovery();
+void play_reaction_then_enter_action_4();
+void relocate_actor_to_room_slot();
+void retreat_with_motion8_opposite_target();
+void retreat_with_motion9_opposite_target();
+void run_actor_motion7(Enemy *t);
+void tick_motion_08();
+void tick_motion_08_short();
+void tick_motion_25();
+void tick_motion_26();
+void tick_motion_27();
+void tick_motion_28();
+void tick_motion_2a();
+void tick_motion_2b();
+void tick_motion_2d();
+void tick_motion_2e();
+void tick_motion_2f();
+void tick_motion_hold_reselect();
+void tick_motion_turn_10();
+void tick_motion_variant_loop();
+void tick_timed_turn();
+void tick_variant_motion_hold();
+#endif
+void Scissortail_GrabTarget();
+void Scissortail_LeapDownAttack();
+void play_target_motion_then_respond(Enemy *t);
+#ifdef VERSION_F2
+void func_0062B8A0();
+#endif
+
+#ifdef VERSION_F2
+/* Attacks. */
+void (*jtbl_006DE630[4])(Enemy *t) = {
+    (void (*)(Enemy *t))play_target_motion_then_respond, (void (*)(Enemy *t))func_0062B8A0,
+    (void (*)(Enemy *t))Scissortail_LeapDownAttack, (void (*)(Enemy *t))Scissortail_GrabTarget,
+};
+#else
+/* Movement. */
+void (*D_006DE5E0[20])(Enemy *t) = {
+    (void (*)(Enemy *t))tick_motion_variant_loop, (void (*)(Enemy *t))run_actor_motion7,
+    (void (*)(Enemy *t))Scissortail_WalkRoute, (void (*)(Enemy *t))tick_timed_turn,
+    (void (*)(Enemy *t))tick_motion_hold_reselect, (void (*)(Enemy *t))tick_variant_motion_hold,
+    (void (*)(Enemy *t))chase_target_using_motion8_route_goal,
+    (void (*)(Enemy *t))chase_target_using_motion9_route_goal, (void (*)(Enemy *t))tick_motion_turn_10,
+    (void (*)(Enemy *t))Scissortail_TurnAway, (void (*)(Enemy *t))retreat_with_motion8_opposite_target,
+    (void (*)(Enemy *t))retreat_with_motion9_opposite_target, (void (*)(Enemy *t))tick_motion_variant_loop,
+    (void (*)(Enemy *t))tick_motion_2f, (void (*)(Enemy *t))tick_motion_2e,
+    (void (*)(Enemy *t))Scissortail_StepSurfaceTurn,
+    (void (*)(Enemy *t))initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target,
+    (void (*)(Enemy *t))Scissortail_GoToProbePoint, (void (*)(Enemy *t))Scissortail_GoToProbePoint,
+    (void (*)(Enemy *t))interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple,
+};
+
+/* Attacks. */
+void (*jtbl_006DE630[4])(Enemy *t) = {
+    (void (*)(Enemy *t))play_target_motion_then_respond, (void (*)(Enemy *t))Scissortail_LeapAttack,
+    (void (*)(Enemy *t))Scissortail_LeapDownAttack, (void (*)(Enemy *t))Scissortail_GrabTarget,
+};
+
+/* After a hit. */
+void (*jtbl_006DE640[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Scissortail_Flinch,
+    (void (*)(Enemy *t))play_reaction_motion20_until_completion_then_select_health_dependent_recovery,
+    (void (*)(Enemy *t))play_reaction_then_enter_action_4, (void (*)(Enemy *t))Scissortail_LaunchOffWall,
+    (void (*)(Enemy *t))Scissortail_KnockbackAndFall, (void (*)(Enemy *t))Scissortail_StepBackAndFall,
+};
+
+/* Recovery. */
+void (*jtbl_006DE660[5])(Enemy *t) = {
+    (void (*)(Enemy *t))tick_motion_25, (void (*)(Enemy *t))tick_motion_28, (void (*)(Enemy *t))tick_motion_26,
+    (void (*)(Enemy *t))tick_motion_27, (void (*)(Enemy *t))fade_actor_out_with_sound,
+};
+
+/* Returning to a surface. */
+void (*jtbl_006DE680[9])(Enemy *t) = {
+    (void (*)(Enemy *t))func_00627B10, (void (*)(Enemy *t))tick_motion_2a, (void (*)(Enemy *t))tick_motion_2b,
+    (void (*)(Enemy *t))tick_motion_2d, (void (*)(Enemy *t))Scissortail_DropInOnTarget,
+    (void (*)(Enemy *t))tick_motion_08, (void (*)(Enemy *t))relocate_actor_to_room_slot,
+    (void (*)(Enemy *t))Scissortail_LeapInAndLand, (void (*)(Enemy *t))tick_motion_08_short,
+};
+#endif
+
 /* Updates the actor's contact, looks for a target in phases 4 to 8, shows it on its first frame, and runs the
    handler for its current phase.
    File 1 only. */

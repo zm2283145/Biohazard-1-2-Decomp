@@ -5,11 +5,6 @@
 #include "actor_hit_sphere.h"
 #include "thing.h"
 
-ShadowDef D_006DAF40 = {
-    HIT_SHAPE_SPHERE, 60, { 25, NO_BONE }, { NO_BONE, NO_BONE },
-    { { 0.0f, 0.0f, -20.0f } },
-};
-
 ActorHitSphere D_006DAF80[] = {
     { { 0.0f, 0.0f, 0.0f }, 100.0f, 26 },
     { { 0.0f, 0.0f, 0.0f },  -1.0f,  0 },

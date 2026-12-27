@@ -9,9 +9,15 @@
 extern Vec4f D_006DBE20;
 #endif
 
+#ifndef VERSION_F2
+extern ShadowDef D_006DBDB0;
+#endif
+
+#ifdef VERSION_F2
 ShadowDef D_006DBDB0 = {
     HIT_SHAPE_SPHERE, 30, { 3, NO_BONE }, { NO_BONE, NO_BONE },
 };
+#endif
 
 ActorHitSphere D_006DBDF0[] = {
     { { 0.0f, 0.0f, 0.0f }, 20.0f, 3 },

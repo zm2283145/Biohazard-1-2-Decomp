@@ -54,6 +54,49 @@ extern Vec4f **D_006F4CE8[];
 void Enemy_ForgetTargets(Thing *t);
 void Neptune_StartIdleAction(Thing *t);
 
+void Neptune_Attack(Enemy *t);
+void Neptune_DieAndFloat();
+void Neptune_Flinch();
+void Neptune_Hurt(Enemy *t);
+void Neptune_Init();
+void Neptune_LeapStep(Enemy *t);
+void Neptune_LungeAndBite();
+void Neptune_Move(Enemy *t);
+void Neptune_RunChaseAction(Enemy *t);
+void Neptune_SwimRoute();
+void Neptune_WaitForPlayerStep();
+
+/* Actions when unk4 is set. */
+void (*D_006FC480[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Neptune_Init, (void (*)(Enemy *t))Neptune_Move, (void (*)(Enemy *t))Neptune_Attack,
+    (void (*)(Enemy *t))Neptune_Hurt, (void (*)(Enemy *t))Neptune_DieAndFloat,
+    (void (*)(Enemy *t))Neptune_RunChaseAction,
+};
+
+/* Actions when unk4 is clear. */
+void (*D_006FC4A0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Neptune_Init, (void (*)(Enemy *t))Neptune_Move, (void (*)(Enemy *t))Neptune_Attack,
+    (void (*)(Enemy *t))Neptune_Hurt, (void (*)(Enemy *t))Neptune_DieAndFloat,
+    (void (*)(Enemy *t))Neptune_RunChaseAction,
+};
+
+/* Movement. */
+void (*jtbl_006FC4C0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Neptune_WaitForPlayerStep, (void (*)(Enemy *t))Neptune_SwimRoute,
+    (void (*)(Enemy *t))Neptune_SwimRoute, (void (*)(Enemy *t))Neptune_SwimRoute,
+};
+
+/* Attacking. */
+void (*jtbl_006FC4D0[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Neptune_LeapStep, (void (*)(Enemy *t))Neptune_LungeAndBite,
+    (void (*)(Enemy *t))Neptune_LungeAndBite,
+};
+
+/* Hurt. */
+void (*jtbl_006FC4E0[3])(Enemy *) = {
+    (void (*)(Enemy *))Neptune_Flinch, (void (*)(Enemy *))Neptune_Flinch, (void (*)(Enemy *))Neptune_Flinch,
+};
+
 /* Runs the shark for one frame: clears its per-frame flags and speed, keeps its last position, picks its target,
    reacts to a hit, runs the handler for its action and counts down its two cooldowns.
    File 1 only. */

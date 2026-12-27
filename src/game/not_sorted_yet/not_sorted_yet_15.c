@@ -90,7 +90,7 @@ extern EnemySlot gEnemySets[0x100];
 extern u16 D_0048B7B0[2][0x80];
 
 /* Ten message strings (D_006D5F20's ids) copied out, at most 38 characters each. */
-extern u16 D_006D5F20[10];
+extern u16 D_006D5F20[];
 
 extern char *D_0070E280[10];
 /* SLES_515.89 and the US discs of File 1 keep 0x40 bytes for each prompt, where the others keep 0x28. */
@@ -267,3 +267,13 @@ void emit_grid_sized_rectangle_from_signed_coordinates_candidate(s16 x, s16 y, s
     b.color = color;
     Sprite2D_DrawRectScreen(&b);
 }
+
+#ifdef VERSION_F2
+u16 D_006D5F20[12] = {
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 34, 0,
+};
+#else
+u16 D_006D5F20[10] = {
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+};
+#endif

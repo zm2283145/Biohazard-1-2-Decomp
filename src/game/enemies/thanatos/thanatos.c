@@ -54,6 +54,19 @@ typedef struct {
 } TimerView;
 extern u8 gFrameStep;
 
+void Thanatos_Flinch(Enemy *t);
+void Thanatos_StaggerAndHold();
+void tick_actor_6f18a0_alternate_directional(Enemy *t);
+void tick_actor_6f18a0_primary_three_fixed();
+
+/* After a hit. */
+void (*jtbl_00707B20[6])(Enemy *) = {
+    (void (*)(Enemy *))Thanatos_Flinch, (void (*)(Enemy *))tick_actor_6f18a0_alternate_directional,
+    (void (*)(Enemy *))tick_actor_6f18a0_alternate_directional,
+    (void (*)(Enemy *))tick_actor_6f18a0_primary_three_fixed, (void (*)(Enemy *))Thanatos_StaggerAndHold,
+    (void (*)(Enemy *))Thanatos_Flinch,
+};
+
 /* Counts the frames the actor stays inside one 8 by 8 cell of the room grid: the count restarts at 0 when it is not
    tracked or when it steps into another cell, and the result is kept to 15 bits.
    Both games. */

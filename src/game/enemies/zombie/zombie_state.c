@@ -46,6 +46,74 @@ void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Th
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
 void Enemy_StartMotionOnTrack(Thing *t, s16 motion, s8 layer, f32 start, f32 blend);
 
+#ifndef VERSION_F2
+void Zombie_ChooseActionKind4();
+void Zombie_ChooseActionKind5();
+void Zombie_ChooseBaseAction();
+void Zombie_ChooseChaseStepByDistance();
+void Zombie_ChooseHomeAction();
+void Zombie_ChooseMarkStep();
+void Zombie_ChoosePatrolStepBySlope();
+void Zombie_ChooseStartStep();
+void Zombie_ChooseStepByMode();
+void Zombie_ChooseStepRandomly();
+void Zombie_ChooseWalkStepBySlope();
+void Zombie_EnterFollowRoute();
+void Zombie_EnterGoToTarget();
+#endif
+void Zombie_ChooseActionKind6();
+void Zombie_ChooseIdleStep();
+void Zombie_ChooseLieOrSlowWalk();
+void Zombie_ChooseStateByHomeDistance();
+#ifdef VERSION_F2
+void Zombie_ChooseFollowRoute();
+void Zombie_ChooseIdleOrPatrol();
+void Zombie_ChooseIdleOrWalk();
+void func_00684F40();
+#endif
+
+#ifdef VERSION_F2
+/* Enemy_SaveStateAndEndAction */
+void (*D_006E5740[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChooseIdleOrPatrol, (void (*)(Enemy *t))Zombie_ChooseIdleOrPatrol,
+    (void (*)(Enemy *t))Zombie_ChooseIdleOrPatrol, (void (*)(Enemy *t))Zombie_ChooseFollowRoute,
+    (void (*)(Enemy *t))Zombie_ChooseIdleOrWalk, (void (*)(Enemy *t))Zombie_ChooseIdleOrPatrol,
+    (void (*)(Enemy *t))Zombie_ChooseActionKind6, (void (*)(Enemy *t))Zombie_ChooseStateByHomeDistance,
+    (void (*)(Enemy *t))func_00684F40, (void (*)(Enemy *t))Zombie_ChooseLieOrSlowWalk,
+    (void (*)(Enemy *t))Zombie_ChooseIdleStep,
+};
+#else
+/* Enemy_SaveStateAndEndAction */
+void (*D_006E5740[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChooseWalkStepBySlope, (void (*)(Enemy *t))Zombie_ChooseStepByMode,
+    (void (*)(Enemy *t))Zombie_ChooseMarkStep, (void (*)(Enemy *t))Zombie_EnterFollowRoute,
+    (void (*)(Enemy *t))Zombie_ChooseStepRandomly, (void (*)(Enemy *t))Zombie_ChooseIdleStep,
+    (void (*)(Enemy *t))Zombie_ChooseActionKind6, (void (*)(Enemy *t))Zombie_ChooseStateByHomeDistance,
+    (void (*)(Enemy *t))Zombie_ChoosePatrolStepBySlope, (void (*)(Enemy *t))Zombie_ChooseLieOrSlowWalk,
+    (void (*)(Enemy *t))Zombie_ChooseStartStep,
+};
+
+/* Zombie_StartWander */
+void (*D_006E5770[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChooseBaseAction, (void (*)(Enemy *t))Zombie_ChooseStepByMode,
+    (void (*)(Enemy *t))Zombie_ChooseMarkStep, (void (*)(Enemy *t))Zombie_EnterFollowRoute,
+    (void (*)(Enemy *t))Zombie_EnterGoToTarget, (void (*)(Enemy *t))Zombie_ChooseActionKind5,
+    (void (*)(Enemy *t))Zombie_ChooseActionKind6, (void (*)(Enemy *t))Zombie_ChooseHomeAction,
+    (void (*)(Enemy *t))Zombie_ChooseBaseAction, (void (*)(Enemy *t))Zombie_ChooseChaseStepByDistance,
+    (void (*)(Enemy *t))Zombie_ChooseBaseAction,
+};
+
+/* Enemy_EndAction */
+void (*D_006E57A0[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChooseBaseAction, (void (*)(Enemy *t))Zombie_ChooseStepByMode,
+    (void (*)(Enemy *t))Zombie_ChooseMarkStep, (void (*)(Enemy *t))Zombie_EnterFollowRoute,
+    (void (*)(Enemy *t))Zombie_ChooseActionKind4, (void (*)(Enemy *t))Zombie_ChooseActionKind5,
+    (void (*)(Enemy *t))Zombie_ChooseActionKind6, (void (*)(Enemy *t))Zombie_ChooseHomeAction,
+    (void (*)(Enemy *t))Zombie_ChooseBaseAction, (void (*)(Enemy *t))Zombie_ChooseChaseStepByDistance,
+    (void (*)(Enemy *t))Zombie_ChooseBaseAction,
+};
+#endif
+
 /* Enters action `act`, step `step`: keeps the old action as the previous one, clears its sub-steps and tells the
    other players.
    Both games. */

@@ -92,6 +92,102 @@ void (*jtbl_0071CCC8[3])(ActorD *a) = {
     (void (*)(ActorD *a))Enemy45_HurtSecondSlot,
 };
 
+extern unsigned char func_005E57A0[];
+extern unsigned char func_005E5A30[];
+extern unsigned char func_005E6450[];
+extern unsigned char func_005E6D50[];
+extern unsigned char func_005E7090[];
+extern unsigned char func_005E78B0[];
+extern unsigned char func_005E8020[];
+extern unsigned char func_005E8310[];
+void Enemy45_AttackFirst();
+void Enemy45_AttackSecond();
+void Enemy45_ComeOutOfDoor(ActorD *a);
+void Enemy45_DoorRecheck();
+void Enemy45_DoorWaitStart();
+void Enemy45_HurryAfterTarget(ActorD *a);
+void Enemy45_Idle(ActorD *a);
+void Enemy45_LeaveByDoor();
+void Enemy45_OpenDoorStart();
+void Enemy45_ReturnWalking();
+void Enemy45_StandAndWatch(ActorD *a);
+void Enemy45_StayDownHidden(ActorF2 *a);
+void Enemy45_StepComeBack();
+void Enemy45_TurnToDoor();
+void Enemy45_WalkAfterTarget(ActorD *a);
+void Enemy45_WalkAfterTargetBriefly(ActorD *a);
+void Enemy45_WalkRoute(ActorD *a);
+void Enemy45_WalkToDoor(ActorD *a);
+void Enemy45_WalkToDoorStart();
+void Zombie_HoldSetOffset();
+void Zombie_HopToSetPlaceLoop();
+void Zombie_HopToSetPlaceStart();
+void advance_substep_and_start_tracks(ActorD *a);
+void dispatch_step_5E77B0(ActorD *a);
+void enter_route_node_state_from_slot(ActorD *a);
+void func_005E6180();
+void func_005E6280();
+void func_005E68C0();
+void func_005E6C50();
+void func_005E7CA0();
+void func_005E7D40();
+void func_005E7DB0();
+void func_005E7E20();
+void func_005E8CB0();
+void glide_actor_to_stored_point(ActorD *a);
+void turn_to_target_then_play_motion(ActorD *a);
+
+/* Movement. */
+void (*D_0071CC80[9])(Enemy *t) = {
+    (void (*)(Enemy *t))Enemy45_Idle, (void (*)(Enemy *t))Enemy45_WalkRoute,
+    (void (*)(Enemy *t))Enemy45_StandAndWatch, (void (*)(Enemy *t))Enemy45_WalkAfterTarget,
+    (void (*)(Enemy *t))Enemy45_HurryAfterTarget, (void (*)(Enemy *t))func_005E57A0,
+    (void (*)(Enemy *t))func_005E5A30, (void (*)(Enemy *t))Enemy45_WalkAfterTargetBriefly,
+    (void (*)(Enemy *t))glide_actor_to_stored_point,
+};
+
+/* Attacking. */
+void (*jtbl_0071CCB0[6])(ActorD *a) = {
+    (void (*)(ActorD *a))turn_to_target_then_play_motion, (void (*)(ActorD *a))Enemy45_AttackFirst,
+    (void (*)(ActorD *a))func_005E6180, (void (*)(ActorD *a))func_005E6280, (void (*)(ActorD *a))Enemy45_AttackSecond,
+    (void (*)(ActorD *a))func_005E6450,
+};
+
+/* Down. */
+void (*jtbl_0071CCE0[6])(ActorD *a) = {
+    (void (*)(ActorD *a))func_005E68C0, (void (*)(ActorD *a))func_005E6C50, (void (*)(ActorD *a))func_005E6D50,
+    (void (*)(ActorD *a))func_005E7090, (void (*)(ActorD *a))Enemy45_StepComeBack,
+    (void (*)(ActorD *a))Enemy45_StayDownHidden,
+};
+
+/* Entering a room. */
+void (*jtbl_0071CD10[4])(ActorD *a) = {
+    (void (*)(ActorD *a))dispatch_step_5E77B0, (void (*)(ActorD *a))func_005E8020, (void (*)(ActorD *a))func_005E8310,
+    (void (*)(ActorD *a))Enemy45_ComeOutOfDoor,
+};
+
+/* Returning to the room. */
+void (*jtbl_0071CD20[3])(ActorD *a) = {
+    (void (*)(ActorD *a))enter_route_node_state_from_slot, (void (*)(ActorD *a))Enemy45_ReturnWalking,
+    (void (*)(ActorD *a))func_005E8CB0,
+};
+
+/* Door sequence on entry. */
+void (*jtbl_0071CE20[13])(ActorD *a) = {
+    (void (*)(ActorD *a))advance_substep_and_start_tracks, (void (*)(ActorD *a))Enemy45_TurnToDoor,
+    (void (*)(ActorD *a))func_005E78B0, (void (*)(ActorD *a))Enemy45_OpenDoorStart,
+    (void (*)(ActorD *a))Enemy45_LeaveByDoor, (void (*)(ActorD *a))Enemy45_DoorWaitStart,
+    (void (*)(ActorD *a))func_005E7CA0, (void (*)(ActorD *a))func_005E7D40, (void (*)(ActorD *a))func_005E7DB0,
+    (void (*)(ActorD *a))func_005E7E20, (void (*)(ActorD *a))Enemy45_DoorRecheck,
+    (void (*)(ActorD *a))Enemy45_WalkToDoorStart, (void (*)(ActorD *a))Enemy45_WalkToDoor,
+};
+
+/* func_0067B130 */
+void (*jtbl_00726B58[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_HopToSetPlaceStart, (void (*)(Enemy *t))Zombie_HopToSetPlaceLoop,
+    (void (*)(Enemy *t))Zombie_HoldSetOffset,
+};
+
 /* Action 1, moving: keeps track of the players and runs the function of its current step.
    File 2 only. */
 void Enemy45_Move(Thing *t) {

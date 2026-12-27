@@ -33,6 +33,48 @@ s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thi
 s32 Thing_PickTarget(Thing *t, s32 range);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void GiantBee_AppearOnWallNowStep(Enemy *t);
+void GiantBee_AppearOnWallStep(Enemy *t);
+void GiantBee_ChangeSurfaceStep();
+void GiantBee_ChaseTarget();
+void GiantBee_Descend();
+void GiantBee_DescendAndWatchStep(Enemy *t);
+void GiantBee_EmergeOntoWallStep();
+void GiantBee_FlyToPointHeightStep();
+void GiantBee_GlideStopAndGo();
+void GiantBee_HoverNearPointStep();
+void GiantBee_IdleStep();
+void GiantBee_StandStep();
+void GiantBee_StayHidden(Enemy *t);
+void GiantBee_SwoopAndBob();
+void GiantBee_TakeOffFromWallStep();
+void GiantBee_TakeOffStep();
+void GiantBee_TurnInPlaceStep();
+void GiantBee_WaitToAppearStep();
+void GiantBee_WaitUnhittableStep();
+void GiantBee_WalkAboutStep();
+void GiantBee_WanderInAir();
+
+/* Moving. */
+void (*D_006FC130[17])(Enemy *) = {
+    (void (*)(Enemy *))GiantBee_IdleStep, (void (*)(Enemy *))GiantBee_WalkAboutStep,
+    (void (*)(Enemy *))GiantBee_TakeOffStep, (void (*)(Enemy *))GiantBee_TakeOffFromWallStep,
+    (void (*)(Enemy *))GiantBee_ChaseTarget, (void (*)(Enemy *))GiantBee_Descend,
+    (void (*)(Enemy *))GiantBee_EmergeOntoWallStep, (void (*)(Enemy *))GiantBee_ChangeSurfaceStep,
+    (void (*)(Enemy *))GiantBee_TurnInPlaceStep, (void (*)(Enemy *))GiantBee_WaitUnhittableStep,
+    (void (*)(Enemy *))GiantBee_StandStep, (void (*)(Enemy *))GiantBee_WanderInAir,
+    (void (*)(Enemy *))GiantBee_DescendAndWatchStep, (void (*)(Enemy *))GiantBee_FlyToPointHeightStep,
+    (void (*)(Enemy *))GiantBee_HoverNearPointStep, (void (*)(Enemy *))GiantBee_SwoopAndBob,
+    (void (*)(Enemy *))GiantBee_GlideStopAndGo,
+};
+
+/* Hidden. */
+void (*D_006FC1C0[5])(Enemy *) = {
+    (void (*)(Enemy *))GiantBee_StayHidden, (void (*)(Enemy *))GiantBee_StayHidden,
+    (void (*)(Enemy *))GiantBee_WaitToAppearStep, (void (*)(Enemy *))GiantBee_AppearOnWallNowStep,
+    (void (*)(Enemy *))GiantBee_AppearOnWallStep,
+};
+
 /* Action 1, moving about: updates how interested the bee is in each player, then runs the step it is in.
    File 1 only. */
 void GiantBee_Move(Thing *t) {

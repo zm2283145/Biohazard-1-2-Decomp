@@ -95,6 +95,57 @@ void (*jtbl_006D7FE8[3])(Enemy *t) = {
 };
 #endif
 
+#ifndef VERSION_F2
+void Crow_CircleStep(Enemy *t);
+void Crow_ClimbAwayStep(Enemy *t);
+void Crow_DescendAndLand();
+void Crow_DiveAndLand();
+void Crow_DropAndTakeOff();
+void Crow_DropToFloorAfterHit();
+void Crow_GlideToSentPose(Enemy *t);
+void Crow_HideStep(Enemy *o);
+void Crow_HurtAndTakeOffStep(Enemy *t);
+void Crow_IdlePeckOrLook();
+void Crow_MoveStep0(Enemy *t);
+void Crow_MoveStep1(Enemy *t);
+void Crow_MoveStep2(Enemy *t);
+void Crow_MoveStep3();
+void Crow_MoveStep4();
+void Crow_MoveStep6(Enemy *t);
+void Crow_RecoilAndFlyOff();
+void Crow_RoamFlyStep();
+void Crow_TakeOffAfterHitStep(Enemy *t);
+void Crow_TakeOffStep(Enemy *t);
+void Crow_WaitReleaseTakeOff();
+void tick_variant_e_stand_sequence();
+#endif
+
+#ifndef VERSION_F2
+/* Moving and attacking. */
+void (*D_006D7FB0[14])(Enemy *t) = {
+    (void (*)(Enemy *t))Crow_MoveStep0, (void (*)(Enemy *t))Crow_MoveStep1, (void (*)(Enemy *t))Crow_MoveStep2,
+    (void (*)(Enemy *t))Crow_MoveStep3, (void (*)(Enemy *t))Crow_MoveStep4, (void (*)(Enemy *t))Crow_IdlePeckOrLook,
+    (void (*)(Enemy *t))Crow_MoveStep6, (void (*)(Enemy *t))Crow_TakeOffStep, (void (*)(Enemy *t))Crow_ChaseFlyStep,
+    (void (*)(Enemy *t))Crow_DescendAndLand, (void (*)(Enemy *t))Crow_ClimbAwayStep,
+    (void (*)(Enemy *t))Crow_DropAndTakeOff, (void (*)(Enemy *t))Crow_RoamFlyStep,
+    (void (*)(Enemy *t))Crow_GlideToSentPose,
+};
+
+/* After a hit. */
+void (*jtbl_006D8000[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Crow_TakeOffAfterHitStep, (void (*)(Enemy *t))Crow_HurtAndTakeOffStep,
+    (void (*)(Enemy *t))Crow_HurtAndTakeOffStep, (void (*)(Enemy *t))Crow_RecoilAndFlyOff,
+    (void (*)(Enemy *t))Crow_DiveAndLand, (void (*)(Enemy *t))Crow_DiveAndLand,
+    (void (*)(Enemy *t))tick_variant_e_stand_sequence, (void (*)(Enemy *t))Crow_DropToFloorAfterHit,
+};
+
+/* Waiting. */
+void (*jtbl_006D8020[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Crow_CircleStep, (void (*)(Enemy *t))Crow_CircleStep,
+    (void (*)(Enemy *t))Crow_WaitReleaseTakeOff, (void (*)(Enemy *t))Crow_HideStep,
+};
+#endif
+
 /* Action 0 of the crow: sets up its matrix, collision and hit spheres and timers. One whose set is already dead is
    put on the floor below it (or far below when there is none) in action 4; one with a waiting step starts action 5
    at it; the others stand on the floor (action 1, step 0) when they are on it, or else fly (step 8).

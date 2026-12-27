@@ -898,6 +898,94 @@ u32 D_00358110[28] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u8 D_0035E620[48] = "data\\rom\\motion\\enemy\\ep00_tbl.bin";
+
+u8 D_0035E650[48] = "data\\rom\\motion\\enemy\\ep01_tbl.bin";
+
+u8 D_0035E680[48] = "data\\rom\\motion\\enemy\\ep02_tbl.bin";
+
+u8 D_0035E6B0[48] = "data\\rom\\motion\\enemy\\ep05_tbl.bin";
+
+u8 D_0035E6E0[48] = "data\\rom\\motion\\enemy\\ep06_tbl.bin";
+
+u8 D_0035E710[48] = "data\\rom\\motion\\enemy\\ep12_tbl.bin";
+
+u8 D_0035E740[48] = "data\\rom\\motion\\enemy\\ep13_tbl.bin";
+
+u8 D_0035E770[48] = "data\\rom\\motion\\enemy\\ep16_tbl.bin";
+
+u8 D_0035E7A0[48] = "data\\rom\\motion\\enemy\\ep20_tbl.bin";
+
+u8 D_0035E7D0[48] = "data\\rom\\motion\\enemy\\ep22_tbl.bin";
+
+u8 D_0035E800[48] = "data\\rom\\motion\\enemy\\ep23_tbl.bin";
+
+u8 D_0035E830[48] = "data\\rom\\motion\\enemy\\ep26_tbl.bin";
+
+u8 D_0035E860[48] = "data\\rom\\motion\\enemy\\ep27_tbl.bin";
+
+u8 D_0035E890[48] = "data\\rom\\motion\\enemy\\ep29_tbl.bin";
+
+u8 D_0035E8C0[48] = "data\\rom\\motion\\enemy\\ep32_tbl.bin";
+
+u8 D_0035E8F0[48] = "data\\rom\\motion\\enemy\\ep33_tbl.bin";
+
+u8 D_0035E920[48] = "data\\rom\\motion\\enemy\\ep35_tbl.bin";
+
+u8 D_0035E950[48] = "data\\rom\\motion\\enemy\\ep36_tbl.bin";
+
+u8 D_0035E980[48] = "data\\rom\\motion\\enemy\\ep41_tbl.bin";
+
+u8 D_0035E9B0[48] = "data\\rom\\motion\\enemy\\ep43_tbl.bin";
+
+u8 D_0035E9E0[48] = "data\\rom\\motion\\enemy\\ep44_tbl.bin";
+
+u8 D_0035EA10[48] = "data\\rom\\motion\\enemy\\ep45_tbl.bin";
+
+u8 D_0035EA40[48] = "data\\rom\\motion\\enemy\\ep49_tbl.bin";
+
+u8 D_0035EA70[48] = "data\\rom\\motion\\enemy\\ep59_tbl.bin";
+
+u8 D_0035EAA0[48] = "data\\rom\\motion\\enemy\\ep63_tbl.bin";
+
+u8 D_0035EAD0[96] =
+    "data\\rom\\motion\\enemy\\ep64_tbl.bin\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "data\\rom\\scene\\efc\\stage\\little\\";
+#endif
+
+#define SHADOW(id) "data\\rom\\model\\shadow\\shadow_" id ".sdt"
+
+char *D_003581D0[8] = {
+    SHADOW("0000"), SHADOW("0001"), SHADOW("0002"), SHADOW("0003"),
+    SHADOW("0004"), SHADOW("0005"), SHADOW("0006"), SHADOW("0007"),
+};
+
+char *D_003581F0[8] = {
+    SHADOW("0100"), SHADOW("0101"), SHADOW("0102"), SHADOW("0103"),
+    SHADOW("0104"), SHADOW("0105"), SHADOW("0106"), SHADOW("0107"),
+};
+
+/* The two sets of eight start at 0 and 32. Other indices use shadow_0200. */
+char *D_00358210[64] = {
+    SHADOW("0200"), SHADOW("0201"), SHADOW("0202"), SHADOW("0203"),
+    SHADOW("0204"), SHADOW("0205"), SHADOW("0206"), SHADOW("0207"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0201"), SHADOW("0202"), SHADOW("0203"),
+    SHADOW("0204"), SHADOW("0205"), SHADOW("0206"), SHADOW("0207"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+    SHADOW("0200"), SHADOW("0200"), SHADOW("0200"), SHADOW("0200"),
+};
+
 /* Moves pos by dist along angle (0x10000 per turn) around y, from the direction D_00358BB8.
    Both games. */
 void move_pos_by_angle(f32 *pos, s32 angle, f32 dist) {

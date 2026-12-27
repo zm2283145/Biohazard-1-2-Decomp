@@ -58,6 +58,20 @@ void (*D_007186C0[8])(Enemy *) = {
     NULL,
 };
 
+extern unsigned char func_005DAD30[];
+extern unsigned char func_005DBEC0[];
+void Dog_RunDownActionF2();
+void Dog_RunHiddenActionF2();
+void Dog_RunHurtActionF2();
+void Dog_RunMoveActionF2(Enemy *t);
+
+/* Actions. */
+void (*D_006DA8A0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))func_005DAD30, (void (*)(Enemy *t))Dog_RunMoveActionF2, (void (*)(Enemy *t))func_005DBEC0,
+    (void (*)(Enemy *t))Dog_RunHurtActionF2, (void (*)(Enemy *t))Dog_RunDownActionF2,
+    (void (*)(Enemy *t))Dog_RunHiddenActionF2,
+};
+
 /* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
    the other players when its action changed.
    File 2 only. */

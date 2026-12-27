@@ -108,6 +108,17 @@ ItemInfo *ItemSlot_GetInfo(u8 item);
 
 extern u8 D_0048AFB2[];
 
+void Thanatos_ReturnHomeStep();
+void Thanatos_RouteAheadStep();
+void func_006CF660();
+void func_006CFCC0();
+
+/* Roaming. */
+void (*jtbl_0074C860[5])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006CF660, (void (*)(Enemy *t))func_006CFCC0, (void (*)(Enemy *t))Thanatos_RouteAheadStep,
+    (void (*)(Enemy *t))Thanatos_RouteAheadStep, (void (*)(Enemy *t))Thanatos_ReturnHomeStep,
+};
+
 /* Sets a bit in a 16-bit word of flags.
    File 2 only. */
 static inline void SetAreaFlag(u16 *flags, u32 bit) {

@@ -88,6 +88,43 @@ u8 D_006FB900[4][8] = {
     {4, 4, 4, 4, 4, 4, 4, 0},
 };
 
+void QueenLeech_AlertStep(Enemy *t);
+void QueenLeech_EnterAttackStep(Enemy *t);
+void QueenLeech_Flinch();
+void QueenLeech_GlideToSavedSpotStep();
+void QueenLeech_Init(Enemy *t);
+void QueenLeech_PlayDeath(Enemy *t);
+void QueenLeech_RunAttackAction(Enemy *t);
+void QueenLeech_RunHurtAction(Enemy *t);
+void QueenLeech_RunMovingAction(Enemy *t);
+void QueenLeech_StaggerStep();
+void QueenLeech_WaitIdleStep(Enemy *t);
+void QueenLeech_WatchPlayersInvulnerable();
+void QueenLeech_WatchPlayersStep(Enemy *t);
+void QueenLeech_WatchTargetStep(Enemy *t);
+
+/* Actions. */
+void (*D_006FB870[6])(Enemy *t) = {
+    (void (*)(Enemy *t))QueenLeech_Init, (void (*)(Enemy *t))QueenLeech_RunMovingAction,
+    (void (*)(Enemy *t))QueenLeech_RunAttackAction, (void (*)(Enemy *t))QueenLeech_RunHurtAction,
+    (void (*)(Enemy *t))QueenLeech_PlayDeath, (void (*)(Enemy *t))QueenLeech_GlideToSavedSpotStep,
+};
+
+/* Movement. */
+void (*jtbl_006FB890[7])(Enemy *t) = {
+    (void (*)(Enemy *t))QueenLeech_WaitIdleStep, (void (*)(Enemy *t))QueenLeech_WaitIdleStep,
+    (void (*)(Enemy *t))QueenLeech_AlertStep, (void (*)(Enemy *t))QueenLeech_WatchTargetStep,
+    (void (*)(Enemy *t))QueenLeech_WatchPlayersStep, (void (*)(Enemy *t))QueenLeech_EnterAttackStep,
+    (void (*)(Enemy *t))QueenLeech_WatchPlayersInvulnerable,
+};
+
+/* After a hit. */
+void (*jtbl_006FB8C0[7])(Enemy *) = {
+    (void (*)(Enemy *))QueenLeech_Flinch, (void (*)(Enemy *))QueenLeech_Flinch,
+    (void (*)(Enemy *))QueenLeech_StaggerStep, (void (*)(Enemy *))QueenLeech_Flinch,
+    (void (*)(Enemy *))QueenLeech_Flinch, (void (*)(Enemy *))QueenLeech_Flinch, (void (*)(Enemy *))QueenLeech_Flinch,
+};
+
 /* Runs the queen leech for one frame: its current action, the delay before its next sound and the swaying of its
    eight pairs of joints.
    Both games. */

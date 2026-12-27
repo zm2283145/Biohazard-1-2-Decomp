@@ -147,6 +147,37 @@ u8 D_0073C928[] = {
     0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1,
 };
 
+extern unsigned char func_00699BD0[];
+extern unsigned char func_0069B1C0[];
+extern unsigned char func_0069B530[];
+extern unsigned char func_0069CDF0[];
+extern unsigned char func_0069D0D0[];
+extern unsigned char func_0069D500[];
+void Caterpillar_AttackDouble(ActorF2 *a);
+void Caterpillar_AttackSingle(ActorF2 *a);
+void Caterpillar_ChaseTarget();
+void Caterpillar_ClimbAway(ActorF2 *a);
+void Caterpillar_CrawlFarAlongRoute();
+void Caterpillar_LungeAttack(ActorF2 *a);
+void Caterpillar_WaitThenRaise();
+void func_006994C0();
+
+/* Movement. */
+void (*jtbl_0073C600[9])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006994C0, (void (*)(Enemy *t))func_00699BD0, (void (*)(Enemy *t))Caterpillar_ChaseTarget,
+    (void (*)(Enemy *t))Caterpillar_ClimbAway, (void (*)(Enemy *t))Caterpillar_ClimbAway,
+    (void (*)(Enemy *t))func_0069B1C0, (void (*)(Enemy *t))func_0069B530,
+    (void (*)(Enemy *t))Caterpillar_WaitThenRaise, (void (*)(Enemy *t))Caterpillar_CrawlFarAlongRoute,
+};
+
+/* Attacks. */
+void (*jtbl_0073C630[9])(Enemy *t) = {
+    (void (*)(Enemy *t))Caterpillar_AttackSingle, (void (*)(Enemy *t))Caterpillar_AttackSingle,
+    (void (*)(Enemy *t))func_0069D0D0, (void (*)(Enemy *t))func_0069D500, (void (*)(Enemy *t))Caterpillar_LungeAttack,
+    (void (*)(Enemy *t))Caterpillar_AttackDouble, (void (*)(Enemy *t))Caterpillar_AttackDouble,
+    (void (*)(Enemy *t))func_0069CDF0, (void (*)(Enemy *t))func_0069CDF0,
+};
+
 /* match: an identity inline, so that the divisor is read first, as in the original.
    File 2 only. */
 static inline s16 S16Val(s16 v) {

@@ -26,6 +26,20 @@ KnockDef D_006DAD40[2] = {
     {-6000, -3750, 6},
 };
 
+void Enemy30_Attack();
+void Enemy30_ComeBack();
+void Enemy30_Die();
+void dispatch_actor_60bd20_primary_one_target();
+void dispatch_actor_60bd20_primary_three();
+void initialize_actor_60bd20();
+
+/* Actions. */
+void (*D_006DACB0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))initialize_actor_60bd20, (void (*)(Enemy *t))dispatch_actor_60bd20_primary_one_target,
+    (void (*)(Enemy *t))Enemy30_Attack, (void (*)(Enemy *t))dispatch_actor_60bd20_primary_three,
+    (void (*)(Enemy *t))Enemy30_Die, (void (*)(Enemy *t))Enemy30_ComeBack,
+};
+
 /* The enemy's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its
    current action, moves it and tells the others what it did.
    File 1 only. */

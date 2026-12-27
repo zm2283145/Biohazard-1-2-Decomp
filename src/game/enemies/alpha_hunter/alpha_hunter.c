@@ -50,6 +50,74 @@ s16 Enemy_GetRandomLongWait();
 s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
 extern void (*jtbl_006DAF00[])(Thing *t);
 
+#ifndef VERSION_F2
+void AlphaHunter_AppearAfterDelay();
+void AlphaHunter_AppearAtStoredPlace();
+void AlphaHunter_EntranceStep2();
+void AlphaHunter_FadeOutAndRelocate();
+void AlphaHunter_FallAfterHit(Enemy *t);
+void AlphaHunter_FallAfterStrongHit(Enemy *t);
+void AlphaHunter_Flinch(Enemy *t);
+void AlphaHunter_GetUpPosture1();
+void AlphaHunter_GetUpPosture2();
+void AlphaHunter_Hide(Enemy *t);
+void AlphaHunter_HopFromHit();
+void AlphaHunter_HopFromHitThenKnockDown();
+void AlphaHunter_KnockedDown();
+void AlphaHunter_LieDownPosture1(Enemy *t);
+void AlphaHunter_LieDownPosture2(Enemy *t);
+void AlphaHunter_RecoilThenRecoverOrDie();
+void AlphaHunter_RecoverFromHit();
+void AlphaHunter_ResumeChase();
+void AlphaHunter_RiseAndDropIn();
+void AlphaHunter_StaggerFromHit();
+void AlphaHunter_TurnAndPounce();
+void AlphaHunter_TurnAroundStep0(Enemy *t);
+void AlphaHunter_TurnAroundStep1();
+void AlphaHunter_TurnAroundStep2();
+void AlphaHunter_TurnAroundStep3();
+void AlphaHunter_TurnAroundStep5();
+void AlphaHunter_WaitForEventFlag();
+#endif
+
+#ifndef VERSION_F2
+/* Turning. */
+void (*jtbl_006DAE90[6])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_TurnAroundStep0, (void (*)(Enemy *t))AlphaHunter_TurnAroundStep1,
+    (void (*)(Enemy *t))AlphaHunter_TurnAroundStep2, (void (*)(Enemy *t))AlphaHunter_TurnAroundStep3,
+    (void (*)(Enemy *t))AlphaHunter_TurnAndPounce, (void (*)(Enemy *t))AlphaHunter_TurnAroundStep5,
+};
+
+/* After a hit. */
+void (*jtbl_006DAEB0[10])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_Flinch, (void (*)(Enemy *t))AlphaHunter_StaggerFromHit,
+    (void (*)(Enemy *t))AlphaHunter_RecoverFromHit, (void (*)(Enemy *t))AlphaHunter_HopFromHit,
+    (void (*)(Enemy *t))AlphaHunter_FallAfterHit, (void (*)(Enemy *t))AlphaHunter_KnockedDown,
+    (void (*)(Enemy *t))AlphaHunter_FallAfterStrongHit, (void (*)(Enemy *t))AlphaHunter_HopFromHitThenKnockDown,
+    (void (*)(Enemy *t))AlphaHunter_RecoilThenRecoverOrDie, (void (*)(Enemy *t))AlphaHunter_ResumeChase,
+};
+
+/* Down. */
+void (*jtbl_006DAEE0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_LieDownPosture2, (void (*)(Enemy *t))AlphaHunter_GetUpPosture2,
+    (void (*)(Enemy *t))AlphaHunter_LieDownPosture1, (void (*)(Enemy *t))AlphaHunter_GetUpPosture1,
+    (void (*)(Enemy *t))AlphaHunter_FadeOutAndRelocate,
+};
+
+/* Hidden. */
+void (*jtbl_006DAF00[5])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_Hide, (void (*)(Enemy *t))AlphaHunter_Hide,
+    (void (*)(Enemy *t))AlphaHunter_AppearAfterDelay, (void (*)(Enemy *t))AlphaHunter_WaitForEventFlag,
+    (void (*)(Enemy *t))AlphaHunter_RiseAndDropIn,
+};
+
+/* Entering the room. */
+void (*jtbl_006DAF30[4])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_StepDoor, (void (*)(Enemy *t))AlphaHunter_AppearAtStoredPlace,
+    (void (*)(Enemy *t))AlphaHunter_EntranceStep2, (void (*)(Enemy *t))AlphaHunter_StepLinkedDoor,
+};
+#endif
+
 /* Idles until its wait ends; when a target comes into range it waits a random reaction time and then goes for it if it
    is still there.
    Both games. */

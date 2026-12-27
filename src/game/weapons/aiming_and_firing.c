@@ -608,6 +608,20 @@ void *D_006F1710[4][2] = {
     { (void *)D_006F1690, (void *)D_006F16C0 },
 };
 
+#ifdef VERSION_F2
+extern AimAxisTrackF2 D_00731A50[];
+extern AimAxisTrackF2 D_00731A80[];
+extern AimAxisTrackF2 D_00731AB0[];
+extern AimAxisTrackF2 D_00731AE0[];
+#endif
+
+#ifdef VERSION_F2
+AimAxisTrackF2 *D_007326E0[8] = {
+    D_00731A50, D_00731A80, D_00731A50, D_00731A80,
+    D_00731AB0, D_00731AE0, D_00731AB0, D_00731AE0,
+};
+#endif
+
 /* Lowers the weapon: back to the free upper body and its idle motion, blended over `blend` frames.
    Both games. */
 static inline void lower_weapon(DrawObjFull *o, s16 idle, f32 blend) {

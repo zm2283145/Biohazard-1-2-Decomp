@@ -113,6 +113,39 @@ typedef struct {
 } ActorRows;
 u8 *read_low_order_integer_bits(s32 *value, u8 *p, s8 bit, s32 width, s8 *outBit);
 
+extern unsigned char func_00617530[];
+extern unsigned char func_00618BA0[];
+extern unsigned char func_00619C50[];
+extern unsigned char func_0061A2F0[];
+extern unsigned char func_0061B760[];
+extern unsigned char func_0061BC80[];
+extern unsigned char func_0061C440[];
+extern unsigned char func_0061E030[];
+extern unsigned char func_0061F8B0[];
+void Char_HeldAndDragged();
+void Char_HeldAndTakenAway();
+void Char_HeldAtBoneF2();
+void Char_HeldByDog();
+void Char_HeldByLeechman();
+void Char_HeldByZombie();
+void Char_HeldInJaws();
+void Char_HeldInLeapingJaws();
+void Char_ReturnToStanding(Character *t);
+
+/* Action 5, paired motions. */
+void (*D_0071EA20[23])(ActorD *) = {
+    (void (*)(ActorD *))func_00617530, (void (*)(ActorD *))Char_HeldByZombie, (void (*)(ActorD *))func_00618BA0,
+    (void (*)(ActorD *))Char_ReturnToStanding, (void (*)(ActorD *))Char_HeldAtBoneF2,
+    (void (*)(ActorD *))func_0061E030, (void (*)(ActorD *))func_0061A2F0, (void (*)(ActorD *))func_00619C50,
+    (void (*)(ActorD *))Char_HeldByDog, (void (*)(ActorD *))Char_ReturnToStanding,
+    (void (*)(ActorD *))Char_ReturnToStanding, (void (*)(ActorD *))Char_HeldByLeechman,
+    (void (*)(ActorD *))Char_ReturnToStanding, (void (*)(ActorD *))Char_HeldAndDragged,
+    (void (*)(ActorD *))func_0061B760, (void (*)(ActorD *))func_0061BC80, (void (*)(ActorD *))Char_ReturnToStanding,
+    (void (*)(ActorD *))func_0061F8B0, (void (*)(ActorD *))func_0061C440, (void (*)(ActorD *))Char_HeldInJaws,
+    (void (*)(ActorD *))Char_HeldInLeapingJaws, (void (*)(ActorD *))Char_ReturnToStanding,
+    (void (*)(ActorD *))Char_HeldAndTakenAway,
+};
+
 /* File 2's copy of Enemy_FollowPendingTarget.
    File 2 only. */
 s32 Enemy_FollowPendingTargetF2(ActorD *a) {

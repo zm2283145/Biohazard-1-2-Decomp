@@ -80,6 +80,12 @@ f32 read_category_resource_float_at_bba_index(DrawObjFull *o);
 
 Vec4f D_006DBE20 = { { 0.0f, 0.0f, 10.0f, 30.0f } };
 
+#include "hit_shapes.h"
+
+ShadowDef D_006DBDB0 = {
+    HIT_SHAPE_SPHERE, 30, { 3, NO_BONE }, { NO_BONE, NO_BONE },
+};
+
 /* Sets up a 0x60BD20-group actor: its rotation matrix, shadow, collision and look state and the scale of its category,
    then action 1 when its saved state is set, else hidden in action 5.
    File 1 only. */

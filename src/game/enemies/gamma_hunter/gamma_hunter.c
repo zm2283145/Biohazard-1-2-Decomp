@@ -34,6 +34,69 @@
 
 extern u8 gFrameStep;
 
+#ifndef VERSION_F2
+void GammaHunter_CollapseStep();
+void GammaHunter_DieInWaterStep();
+void GammaHunter_DieStep();
+void GammaHunter_LieDownAgainStep();
+void GammaHunter_LieDownLastStep();
+#endif
+void GammaHunter_BehindAttackStep(Enemy *t);
+void GammaHunter_FinishFall();
+void GammaHunter_Flinch(Enemy *t);
+void GammaHunter_FlinchBySide(Enemy *t);
+void GammaHunter_GetUpLastStep();
+void GammaHunter_GetUpStep();
+void GammaHunter_GetUpTurnedStep();
+void GammaHunter_GrabAttackOtherStep();
+void GammaHunter_GrabAttackStep();
+void GammaHunter_GrabSwallowFront();
+void GammaHunter_GrabSwallowJump();
+void GammaHunter_KnockbackFlyStep();
+void GammaHunter_LieDownStep(Enemy *t);
+void GammaHunter_LungeFromWaterStep();
+void GammaHunter_StepSwallowPull();
+void GammaHunter_SwipeStep(Enemy *t);
+#ifdef VERSION_F2
+extern unsigned char GammaHunter_StepFallAndLie[];
+extern unsigned char GammaHunter_StepDieBackward[];
+void GammaHunter_StepDieForward();
+void func_005817F0();
+void func_00581BA0();
+#endif
+
+/* Attacks. */
+void (*jtbl_006D6280[8])(Enemy *t) = {
+    (void (*)(Enemy *t))GammaHunter_BehindAttackStep, (void (*)(Enemy *t))GammaHunter_LungeFromWaterStep,
+    (void (*)(Enemy *t))GammaHunter_StepSwallowPull, (void (*)(Enemy *t))GammaHunter_GrabAttackStep,
+    (void (*)(Enemy *t))GammaHunter_GrabSwallowFront, (void (*)(Enemy *t))GammaHunter_GrabAttackOtherStep,
+    (void (*)(Enemy *t))GammaHunter_GrabSwallowJump, (void (*)(Enemy *t))GammaHunter_SwipeStep,
+};
+
+/* After a hit. */
+void (*jtbl_006D62A0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))GammaHunter_Flinch, (void (*)(Enemy *t))GammaHunter_FlinchBySide,
+    (void (*)(Enemy *t))GammaHunter_FinishFall, (void (*)(Enemy *t))GammaHunter_KnockbackFlyStep,
+};
+
+#ifdef VERSION_F2
+/* Down. */
+void (*jtbl_006D62B0[9])(Enemy *t) = {
+    (void (*)(Enemy *t))GammaHunter_LieDownStep, (void (*)(Enemy *t))GammaHunter_GetUpTurnedStep,
+    (void (*)(Enemy *t))GammaHunter_StepFallAndLie, (void (*)(Enemy *t))func_005817F0, (void (*)(Enemy *t))GammaHunter_GetUpStep,
+    (void (*)(Enemy *t))GammaHunter_StepDieForward, (void (*)(Enemy *t))func_00581BA0,
+    (void (*)(Enemy *t))GammaHunter_GetUpLastStep, (void (*)(Enemy *t))GammaHunter_StepDieBackward,
+};
+#else
+void (*jtbl_006D62B0[9])(Enemy *t) = {
+    (void (*)(Enemy *t))GammaHunter_LieDownStep, (void (*)(Enemy *t))GammaHunter_GetUpTurnedStep,
+    (void (*)(Enemy *t))GammaHunter_CollapseStep, (void (*)(Enemy *t))GammaHunter_LieDownAgainStep,
+    (void (*)(Enemy *t))GammaHunter_GetUpStep, (void (*)(Enemy *t))GammaHunter_DieStep,
+    (void (*)(Enemy *t))GammaHunter_LieDownLastStep, (void (*)(Enemy *t))GammaHunter_GetUpLastStep,
+    (void (*)(Enemy *t))GammaHunter_DieInWaterStep,
+};
+#endif
+
 /* Action 1, step 3: idles (with the treading-water motion when it is in water) and, when the motion ends, chooses
    its next action toward its target.
    Both games. */

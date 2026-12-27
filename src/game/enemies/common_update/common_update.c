@@ -333,6 +333,462 @@ u16 D_007374B0[4][8] = {
 };
 #endif
 
+#define TEN(fn) fn, fn, fn, fn, fn, fn, fn, fn, fn, fn
+
+#ifndef VERSION_F2
+s32 Enemy_ZeroHandlerB(Enemy *t);
+void Caterpillar_BeginGlide();
+void Char_StartAction1Step37();
+void Char_StartAction7ByDoorId();
+void Char_StartStep8();
+void Char_StartStepF();
+void Char_StartStepFByTable();
+void Enemy_EmptyHandlerA(Enemy *t);
+void Enemy_EmptyHandlerB(Enemy *t);
+void Enemy_EmptyHandlerC(Enemy *t, s32 flag);
+void GammaHunter_EnterStep8();
+void GiantSpider_StartAction1Step8();
+void Licker_EnterStep15();
+void TentacleTip_EnterStep9();
+void Zombie_ReactToHit();
+void Zombie_StartAction3IfFlagZero();
+void set_actor_primary_one_secondary13_and_clear_nested_phases();
+#endif
+void Crow_EnterStepD();
+void GMutant_StartGlide();
+void QueenLeech_StartGlide();
+void enter_actor_6f18a0_primary_four_or_seven();
+#ifdef VERSION_F2
+void Caterpillar_StartGlide();
+void Dog_EnterStep8();
+void Enemy16_EnterStep7();
+void Enemy30_EnterStep8();
+void Enemy32_EnterStep12();
+void Enemy45_StartSlideToSavedPlace();
+void Enemy_EmptyHandlerD();
+void GammaHunter_EnterStep7();
+void GiantSpider_EnterStep8();
+void Licker_EnterStepF();
+void TentacleTip_EnterStep7();
+void func_00630FE0();
+void func_0065B640();
+void func_006883F0();
+void func_00708D80();
+void func_00710190();
+#endif
+
+#ifdef VERSION_F2
+/* Starts the move to a saved pose. */
+EnemyAction gEnemySlideStarts[100] = {
+    /*  0 */ (EnemyAction)Licker_EnterStepF,
+    /*  1 */ (EnemyAction)func_006883F0,
+    /*  2 */ (EnemyAction)Dog_EnterStep8,
+    /*  3 */ Enemy_EmptyHandlerD,
+    /*  4 */ Enemy_EmptyHandlerD,
+    /*  5 */ (EnemyAction)Crow_EnterStepD,
+    /*  6 */ Enemy_EmptyHandlerD,
+    /*  7 */ (EnemyAction)GiantSpider_EnterStep8,
+    /*  8 */ Enemy_EmptyHandlerD,
+    /*  9 */ Enemy_EmptyHandlerD,
+    /* 10 */ Enemy_EmptyHandlerD,
+    /* 11 */ Enemy_EmptyHandlerD,
+    /* 12 */ Enemy_EmptyHandlerD,
+    /* 13 */ Enemy_EmptyHandlerD,
+    /* 14 */ Enemy_EmptyHandlerD,
+    /* 15 */ Enemy_EmptyHandlerD,
+    /* 16 */ (EnemyAction)Enemy16_EnterStep7,
+    /* 17 */ Enemy_EmptyHandlerD,
+    /* 18 */ (EnemyAction)func_0065B640,
+    /* 19 */ (EnemyAction)QueenLeech_StartGlide,
+    /* 20 */ Enemy_EmptyHandlerD,
+    /* 21 */ Enemy_EmptyHandlerD,
+    /* 22 */ Enemy_EmptyHandlerD,
+    /* 23 */ (EnemyAction)GammaHunter_EnterStep7,
+    /* 24 */ Enemy_EmptyHandlerD,
+    /* 25 */ Enemy_EmptyHandlerD,
+    /* 26 */ Enemy_EmptyHandlerD,
+    /* 27 */ Enemy_EmptyHandlerD,
+    /* 28 */ Enemy_EmptyHandlerD,
+    /* 29 */ GMutant_StartGlide,
+    /* 30 */ (EnemyAction)Enemy30_EnterStep8,
+    /* 31 */ Enemy_EmptyHandlerD,
+    /* 32 */ (EnemyAction)Enemy32_EnterStep12,
+    /* 33 */ (EnemyAction)Caterpillar_StartGlide,
+    /* 34 */ Enemy_EmptyHandlerD,
+    /* 35 */ Enemy_EmptyHandlerD,
+    /* 36 */ (EnemyAction)func_00630FE0,
+    /* 37 */ Enemy_EmptyHandlerD,
+    /* 38 */ Enemy_EmptyHandlerD,
+    /* 39 */ Enemy_EmptyHandlerD,
+    /* 40 */ Enemy_EmptyHandlerD,
+    /* 41 */ (EnemyAction)func_00708D80,
+    /* 42 */ Enemy_EmptyHandlerD,
+    /* 43 */ enter_actor_6f18a0_primary_four_or_seven,
+    /* 44 */ (EnemyAction)func_00710190,
+    /* 45 */ (EnemyAction)Enemy45_StartSlideToSavedPlace,
+    /* 46 */ Enemy_EmptyHandlerD,
+    /* 47 */ Enemy_EmptyHandlerD,
+    /* 48 */ Enemy_EmptyHandlerD,
+    /* 49 */ Enemy_EmptyHandlerD,
+    /* 50 */ Enemy_EmptyHandlerD,
+    /* 51 */ Enemy_EmptyHandlerD,
+    /* 52 */ Enemy_EmptyHandlerD,
+    /* 53 */ Enemy_EmptyHandlerD,
+    /* 54 */ Enemy_EmptyHandlerD,
+    /* 55 */ (EnemyAction)TentacleTip_EnterStep7,
+    /* 56 */ Enemy_EmptyHandlerD,
+    /* 57 */ Enemy_EmptyHandlerD,
+    /* 58 */ Enemy_EmptyHandlerD,
+    /* 59 */ Enemy_EmptyHandlerD,
+    /* 60 */ Enemy_EmptyHandlerD,
+    /* 61 */ Enemy_EmptyHandlerD,
+    /* 62 */ Enemy_EmptyHandlerD,
+    /* 63 */ Enemy_EmptyHandlerD,
+    /* 64 */ (EnemyAction)func_0065B640,
+    /* 65 */ (EnemyAction)Dog_EnterStep8,
+    /* 66 */ Enemy_EmptyHandlerD,
+    /* 67 */ Enemy_EmptyHandlerD,
+    /* 68 */ Enemy_EmptyHandlerD,
+    /* 69 */ Enemy_EmptyHandlerD,
+    TEN(Enemy_EmptyHandlerD),
+    TEN(Enemy_EmptyHandlerD),
+    TEN(Enemy_EmptyHandlerD),
+};
+#else
+/* Starts the move to a saved pose. */
+EnemyAction gEnemySlideStarts[100] = {
+    /*  0 */ (EnemyAction)Licker_EnterStep15,
+    /*  1 */ Char_StartAction1Step37,
+    /*  2 */ (EnemyAction)Char_StartStepFByTable,
+    /*  3 */ Enemy_EmptyHandlerA,
+    /*  4 */ Enemy_EmptyHandlerA,
+    /*  5 */ (EnemyAction)Crow_EnterStepD,
+    /*  6 */ Enemy_EmptyHandlerA,
+    /*  7 */ GiantSpider_StartAction1Step8,
+    /*  8 */ Enemy_EmptyHandlerA,
+    /*  9 */ Enemy_EmptyHandlerA,
+    /* 10 */ (EnemyAction)Caterpillar_BeginGlide,
+    /* 11 */ Enemy_EmptyHandlerA,
+    /* 12 */ Enemy_EmptyHandlerA,
+    /* 13 */ Enemy_EmptyHandlerA,
+    /* 14 */ Enemy_EmptyHandlerA,
+    /* 15 */ Enemy_EmptyHandlerA,
+    /* 16 */ Enemy_EmptyHandlerA,
+    /* 17 */ Enemy_EmptyHandlerA,
+    /* 18 */ Enemy_EmptyHandlerA,
+    /* 19 */ QueenLeech_StartGlide,
+    /* 20 */ Enemy_EmptyHandlerA,
+    /* 21 */ Enemy_EmptyHandlerA,
+    /* 22 */ Enemy_EmptyHandlerA,
+    /* 23 */ (EnemyAction)GammaHunter_EnterStep8,
+    /* 24 */ Enemy_EmptyHandlerA,
+    /* 25 */ Enemy_EmptyHandlerA,
+    /* 26 */ Enemy_EmptyHandlerA,
+    /* 27 */ (EnemyAction)Char_StartStepF,
+    /* 28 */ Enemy_EmptyHandlerA,
+    /* 29 */ GMutant_StartGlide,
+    /* 30 */ (EnemyAction)Char_StartStep8,
+    /* 31 */ Enemy_EmptyHandlerA,
+    /* 32 */ Enemy_EmptyHandlerA,
+    /* 33 */ Enemy_EmptyHandlerA,
+    /* 34 */ Enemy_EmptyHandlerA,
+    /* 35 */ Enemy_EmptyHandlerA,
+    /* 36 */ (EnemyAction)set_actor_primary_one_secondary13_and_clear_nested_phases,
+    /* 37 */ Enemy_EmptyHandlerA,
+    /* 38 */ Enemy_EmptyHandlerA,
+    /* 39 */ Enemy_EmptyHandlerA,
+    /* 40 */ Enemy_EmptyHandlerA,
+    /* 41 */ Enemy_EmptyHandlerA,
+    /* 42 */ Enemy_EmptyHandlerA,
+    /* 43 */ enter_actor_6f18a0_primary_four_or_seven,
+    /* 44 */ Enemy_EmptyHandlerA,
+    /* 45 */ Enemy_EmptyHandlerA,
+    /* 46 */ Enemy_EmptyHandlerA,
+    /* 47 */ Enemy_EmptyHandlerA,
+    /* 48 */ Enemy_EmptyHandlerA,
+    /* 49 */ Enemy_EmptyHandlerA,
+    /* 50 */ Enemy_EmptyHandlerA,
+    /* 51 */ Enemy_EmptyHandlerA,
+    /* 52 */ Enemy_EmptyHandlerA,
+    /* 53 */ Enemy_EmptyHandlerA,
+    /* 54 */ Enemy_EmptyHandlerA,
+    /* 55 */ (EnemyAction)TentacleTip_EnterStep9,
+    /* 56 */ Enemy_EmptyHandlerA,
+    /* 57 */ Enemy_EmptyHandlerA,
+    /* 58 */ Enemy_EmptyHandlerA,
+    /* 59 */ Enemy_EmptyHandlerA,
+    TEN(Enemy_EmptyHandlerA),
+    TEN(Enemy_EmptyHandlerA),
+    TEN(Enemy_EmptyHandlerA),
+    TEN(Enemy_EmptyHandlerA),
+};
+
+/* Starts the zombie door action. */
+EnemyAction gEnemyDoorActions[100] = {
+    /*  0 */ Enemy_EmptyHandlerB,
+    /*  1 */ Char_StartAction7ByDoorId,
+    /*  2 */ Enemy_EmptyHandlerB,
+    /*  3 */ Enemy_EmptyHandlerB,
+    /*  4 */ Enemy_EmptyHandlerB,
+    /*  5 */ Enemy_EmptyHandlerB,
+    /*  6 */ Enemy_EmptyHandlerB,
+    /*  7 */ Enemy_EmptyHandlerB,
+    /*  8 */ Enemy_EmptyHandlerB,
+    /*  9 */ Enemy_EmptyHandlerB,
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+    TEN(Enemy_EmptyHandlerB),
+};
+
+/* Reacts to a zombie hit. */
+EnemyTest gEnemyHitReactions[100] = {
+    /*  0 */ Enemy_ZeroHandlerB,
+    /*  1 */ (EnemyTest)Zombie_ReactToHit,
+    /*  2 */ Enemy_ZeroHandlerB,
+    /*  3 */ Enemy_ZeroHandlerB,
+    /*  4 */ Enemy_ZeroHandlerB,
+    /*  5 */ Enemy_ZeroHandlerB,
+    /*  6 */ Enemy_ZeroHandlerB,
+    /*  7 */ Enemy_ZeroHandlerB,
+    /*  8 */ Enemy_ZeroHandlerB,
+    /*  9 */ Enemy_ZeroHandlerB,
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+    TEN(Enemy_ZeroHandlerB),
+};
+
+/* Tests the received flag before starting zombie action 3. */
+EnemyFlagAction gEnemyFlagActions[100] = {
+    /*  0 */ Enemy_EmptyHandlerC,
+    /*  1 */ Zombie_StartAction3IfFlagZero,
+    /*  2 */ Enemy_EmptyHandlerC,
+    /*  3 */ Enemy_EmptyHandlerC,
+    /*  4 */ Enemy_EmptyHandlerC,
+    /*  5 */ Enemy_EmptyHandlerC,
+    /*  6 */ Enemy_EmptyHandlerC,
+    /*  7 */ Enemy_EmptyHandlerC,
+    /*  8 */ Enemy_EmptyHandlerC,
+    /*  9 */ Enemy_EmptyHandlerC,
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+    TEN(Enemy_EmptyHandlerC),
+};
+#endif
+
+#ifndef VERSION_F2
+s32 Enemy_ZeroHandlerA(Enemy *t);
+
+s32 admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate();
+
+s32 admit_cached_steering_target_inside_five_hundred_and_update_distance_band();
+
+s32 admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag();
+
+s32 admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate();
+
+s32 prepare_pose_interpolation_delta();
+
+s32 test_actor_6f18a0_cached_target_range();
+#endif
+s32 Crow_CheckSavedPose();
+s32 GMutant_CanGlideToSentPose();
+s32 GammaHunter_CheckSavedPose();
+s32 GiantSpider_CheckSavedPose();
+s32 Licker_CheckSavedPose();
+s32 QueenLeech_CanGlideToSavedPlace();
+s32 TentacleTip_CheckSavedPose();
+s32 update_saved_target_band();
+#ifdef VERSION_F2
+s32 Caterpillar_MeasureSavedPoseDistance();
+
+s32 Dog_CheckSavedPose();
+
+s32 Enemy16_CheckSavedPose();
+
+s32 Enemy30_CheckSavedPose();
+
+s32 Enemy32_CheckSavedPose();
+
+s32 Enemy_ZeroHandlerC();
+
+s32 func_005E9B10();
+
+s32 func_00630ED0();
+
+s32 func_0065B580();
+
+s32 func_006D5740();
+
+s32 func_00708C60();
+
+s32 func_007100D0();
+#endif
+
+#ifdef VERSION_F2
+/* Checks whether an enemy can move to a saved pose. */
+EnemyTest gEnemyPoseChecks[100] = {
+    /*  0 */ (EnemyTest)Licker_CheckSavedPose,
+    /*  1 */ (EnemyTest)update_saved_target_band,
+    /*  2 */ (EnemyTest)Dog_CheckSavedPose,
+    /*  3 */ Enemy_ZeroHandlerC,
+    /*  4 */ Enemy_ZeroHandlerC,
+    /*  5 */ (EnemyTest)Crow_CheckSavedPose,
+    /*  6 */ Enemy_ZeroHandlerC,
+    /*  7 */ GiantSpider_CheckSavedPose,
+    /*  8 */ Enemy_ZeroHandlerC,
+    /*  9 */ Enemy_ZeroHandlerC,
+    /* 10 */ Enemy_ZeroHandlerC,
+    /* 11 */ Enemy_ZeroHandlerC,
+    /* 12 */ Enemy_ZeroHandlerC,
+    /* 13 */ Enemy_ZeroHandlerC,
+    /* 14 */ Enemy_ZeroHandlerC,
+    /* 15 */ Enemy_ZeroHandlerC,
+    /* 16 */ (EnemyTest)Enemy16_CheckSavedPose,
+    /* 17 */ Enemy_ZeroHandlerC,
+    /* 18 */ func_0065B580,
+    /* 19 */ QueenLeech_CanGlideToSavedPlace,
+    /* 20 */ Enemy_ZeroHandlerC,
+    /* 21 */ Enemy_ZeroHandlerC,
+    /* 22 */ Enemy_ZeroHandlerC,
+    /* 23 */ (EnemyTest)GammaHunter_CheckSavedPose,
+    /* 24 */ Enemy_ZeroHandlerC,
+    /* 25 */ Enemy_ZeroHandlerC,
+    /* 26 */ Enemy_ZeroHandlerC,
+    /* 27 */ Enemy_ZeroHandlerC,
+    /* 28 */ Enemy_ZeroHandlerC,
+    /* 29 */ (EnemyTest)GMutant_CanGlideToSentPose,
+    /* 30 */ (EnemyTest)Enemy30_CheckSavedPose,
+    /* 31 */ Enemy_ZeroHandlerC,
+    /* 32 */ (EnemyTest)Enemy32_CheckSavedPose,
+    /* 33 */ (EnemyTest)Caterpillar_MeasureSavedPoseDistance,
+    /* 34 */ Enemy_ZeroHandlerC,
+    /* 35 */ Enemy_ZeroHandlerC,
+    /* 36 */ (EnemyTest)func_00630ED0,
+    /* 37 */ Enemy_ZeroHandlerC,
+    /* 38 */ Enemy_ZeroHandlerC,
+    /* 39 */ Enemy_ZeroHandlerC,
+    /* 40 */ Enemy_ZeroHandlerC,
+    /* 41 */ (EnemyTest)func_00708C60,
+    /* 42 */ Enemy_ZeroHandlerC,
+    /* 43 */ (EnemyTest)func_006D5740,
+    /* 44 */ func_007100D0,
+    /* 45 */ (EnemyTest)func_005E9B10,
+    /* 46 */ Enemy_ZeroHandlerC,
+    /* 47 */ Enemy_ZeroHandlerC,
+    /* 48 */ Enemy_ZeroHandlerC,
+    /* 49 */ Enemy_ZeroHandlerC,
+    /* 50 */ Enemy_ZeroHandlerC,
+    /* 51 */ Enemy_ZeroHandlerC,
+    /* 52 */ Enemy_ZeroHandlerC,
+    /* 53 */ Enemy_ZeroHandlerC,
+    /* 54 */ Enemy_ZeroHandlerC,
+    /* 55 */ TentacleTip_CheckSavedPose,
+    /* 56 */ Enemy_ZeroHandlerC,
+    /* 57 */ Enemy_ZeroHandlerC,
+    /* 58 */ Enemy_ZeroHandlerC,
+    /* 59 */ Enemy_ZeroHandlerC,
+    /* 60 */ Enemy_ZeroHandlerC,
+    /* 61 */ Enemy_ZeroHandlerC,
+    /* 62 */ Enemy_ZeroHandlerC,
+    /* 63 */ Enemy_ZeroHandlerC,
+    /* 64 */ func_0065B580,
+    /* 65 */ (EnemyTest)Dog_CheckSavedPose,
+    /* 66 */ Enemy_ZeroHandlerC,
+    /* 67 */ Enemy_ZeroHandlerC,
+    /* 68 */ Enemy_ZeroHandlerC,
+    /* 69 */ Enemy_ZeroHandlerC,
+    TEN(Enemy_ZeroHandlerC),
+    TEN(Enemy_ZeroHandlerC),
+    TEN(Enemy_ZeroHandlerC),
+};
+#else
+/* Checks whether an enemy can move to a saved pose. */
+EnemyTest gEnemyPoseChecks[100] = {
+    /*  0 */ (EnemyTest)Licker_CheckSavedPose,
+    /*  1 */ (EnemyTest)update_saved_target_band,
+    /*  2 */ (EnemyTest)admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate,
+    /*  3 */ Enemy_ZeroHandlerA,
+    /*  4 */ Enemy_ZeroHandlerA,
+    /*  5 */ (EnemyTest)Crow_CheckSavedPose,
+    /*  6 */ Enemy_ZeroHandlerA,
+    /*  7 */ GiantSpider_CheckSavedPose,
+    /*  8 */ Enemy_ZeroHandlerA,
+    /*  9 */ Enemy_ZeroHandlerA,
+    /* 10 */ (EnemyTest)prepare_pose_interpolation_delta,
+    /* 11 */ Enemy_ZeroHandlerA,
+    /* 12 */ Enemy_ZeroHandlerA,
+    /* 13 */ Enemy_ZeroHandlerA,
+    /* 14 */ Enemy_ZeroHandlerA,
+    /* 15 */ Enemy_ZeroHandlerA,
+    /* 16 */ Enemy_ZeroHandlerA,
+    /* 17 */ Enemy_ZeroHandlerA,
+    /* 18 */ Enemy_ZeroHandlerA,
+    /* 19 */ QueenLeech_CanGlideToSavedPlace,
+    /* 20 */ Enemy_ZeroHandlerA,
+    /* 21 */ Enemy_ZeroHandlerA,
+    /* 22 */ Enemy_ZeroHandlerA,
+    /* 23 */ (EnemyTest)GammaHunter_CheckSavedPose,
+    /* 24 */ Enemy_ZeroHandlerA,
+    /* 25 */ Enemy_ZeroHandlerA,
+    /* 26 */ Enemy_ZeroHandlerA,
+    /* 27 */ (EnemyTest)admit_cached_steering_target_inside_five_hundred_and_update_distance_band,
+    /* 28 */ Enemy_ZeroHandlerA,
+    /* 29 */ GMutant_CanGlideToSentPose,
+    /* 30 */ (EnemyTest)admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate,
+    /* 31 */ Enemy_ZeroHandlerA,
+    /* 32 */ Enemy_ZeroHandlerA,
+    /* 33 */ Enemy_ZeroHandlerA,
+    /* 34 */ Enemy_ZeroHandlerA,
+    /* 35 */ Enemy_ZeroHandlerA,
+    /* 36 */ (EnemyTest)admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag,
+    /* 37 */ Enemy_ZeroHandlerA,
+    /* 38 */ Enemy_ZeroHandlerA,
+    /* 39 */ Enemy_ZeroHandlerA,
+    /* 40 */ Enemy_ZeroHandlerA,
+    /* 41 */ Enemy_ZeroHandlerA,
+    /* 42 */ Enemy_ZeroHandlerA,
+    /* 43 */ test_actor_6f18a0_cached_target_range,
+    /* 44 */ Enemy_ZeroHandlerA,
+    /* 45 */ Enemy_ZeroHandlerA,
+    /* 46 */ Enemy_ZeroHandlerA,
+    /* 47 */ Enemy_ZeroHandlerA,
+    /* 48 */ Enemy_ZeroHandlerA,
+    /* 49 */ Enemy_ZeroHandlerA,
+    /* 50 */ Enemy_ZeroHandlerA,
+    /* 51 */ Enemy_ZeroHandlerA,
+    /* 52 */ Enemy_ZeroHandlerA,
+    /* 53 */ Enemy_ZeroHandlerA,
+    /* 54 */ Enemy_ZeroHandlerA,
+    /* 55 */ (EnemyTest)TentacleTip_CheckSavedPose,
+    /* 56 */ Enemy_ZeroHandlerA,
+    /* 57 */ Enemy_ZeroHandlerA,
+    /* 58 */ Enemy_ZeroHandlerA,
+    /* 59 */ Enemy_ZeroHandlerA,
+    TEN(Enemy_ZeroHandlerA),
+    TEN(Enemy_ZeroHandlerA),
+    TEN(Enemy_ZeroHandlerA),
+    TEN(Enemy_ZeroHandlerA),
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/enemies/common_update/enemy_switch_target_f2.c. */
 /* With a chance of the given number in 32, an enemy that this machine runs turns on whoever hit it: if that is a
    player or NPC in its room, in the game and not poisoned, it becomes the target, the set's follow flag goes up and

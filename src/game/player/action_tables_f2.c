@@ -8,23 +8,6 @@ void Char_StepHoldMotionUntilTold(DrawObjFull *o);
 void Char_StepLeaveLadder(DrawObjFull *o);
 void Char_StepThrownDown(DrawObjFull *o);
 
-CharStep jtbl_006DECD0[14] = {
-    Char_ActAppear,
-    Char_RunKindStep,
-    Char_StepWeaponAction,
-    func_0059CC00,
-    func_0059D250,
-    (CharStep)Actor_RunActionFiveF2,
-    actor_action_six_secondary_initialize_and_tick,
-    (CharStep)func_00652CA0,
-    (CharStep)func_00640860,
-    (CharStep)func_00640860,
-    (CharStep)func_00640860,
-    (CharStep)func_00640860,
-    (CharStep)func_00640860,
-    (CharStep)func_00640860,
-};
-
 /* Action 1, character movement and scripted motions. */
 CharStep jtbl_006DED10[226] = {
     /* 0x00 to 0x0F */
@@ -268,31 +251,4 @@ CharStep jtbl_006DED10[226] = {
     /* 0xE0 to 0xE1 */
     delay_resource_release,
     Char_UseHandItemAtDoorSpot,
-};
-
-/* Action 5, paired motions. */
-ActorDStep D_0071EA20[23] = {
-    func_00617530,
-    Char_HeldByZombie,
-    func_00618BA0,
-    (ActorDStep)Char_ReturnToStanding,
-    Char_HeldAtBoneF2,
-    func_0061E030,
-    func_0061A2F0,
-    func_00619C50,
-    Char_HeldByDog,
-    (ActorDStep)Char_ReturnToStanding,
-    (ActorDStep)Char_ReturnToStanding,
-    Char_HeldByLeechman,
-    (ActorDStep)Char_ReturnToStanding,
-    Char_HeldAndDragged,
-    func_0061B760,
-    func_0061BC80,
-    (ActorDStep)Char_ReturnToStanding,
-    func_0061F8B0,
-    func_0061C440,
-    Char_HeldInJaws,
-    Char_HeldInLeapingJaws,
-    (ActorDStep)Char_ReturnToStanding,
-    Char_HeldAndTakenAway,
 };

@@ -62,6 +62,17 @@ Vec3 D_006FD210 = { 0.0f, 1.0f, 0.0f };
 
 Vec3 D_006FD220 = { 0.0f, -1.0f, 0.0f };
 
+void GiantSpider_BiteStep();
+void GiantSpider_LeapAtTargetStep(Enemy *t);
+void GiantSpider_SpitSlowStep(Enemy *t);
+void GiantSpider_SpitStep(Enemy *t);
+
+/* Attacking. */
+void (*jtbl_006FD110[4])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_SpitStep, (void (*)(Enemy *t))GiantSpider_LeapAtTargetStep,
+    (void (*)(Enemy *t))GiantSpider_SpitSlowStep, (void (*)(Enemy *t))GiantSpider_BiteStep,
+};
+
 /* Plays its idle motion and counts down its wait; when a target appears or the wait ends it picks its next action.
    Both games. */
 void GiantSpider_IdleStep(Thing *t) {

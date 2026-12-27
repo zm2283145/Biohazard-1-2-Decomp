@@ -282,7 +282,7 @@ void Char_StepPairedGrab26(DrawObjFull *o);
 
 /* Actions. */
 void func_0059CC00(DrawObjFull *o);
-void func_0059D250(DrawObjFull *o);
+void Char_RunDeathAction(DrawObjFull *o);
 void Actor_RunActionFiveF2(ActorD *a);
 void actor_action_six_secondary_initialize_and_tick(DrawObjFull *o);
 void func_00652CA0(void);

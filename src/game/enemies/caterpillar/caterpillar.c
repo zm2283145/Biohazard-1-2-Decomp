@@ -115,6 +115,21 @@ CaterpillarChoice D_006D7500[16] = {
 };
 #endif
 
+#ifndef VERSION_F2
+void Caterpillar_CrawlAlongRoute();
+void Caterpillar_IdleStep(Enemy *t);
+void Caterpillar_PlayMotionChain(Enemy *t);
+void Caterpillar_WaitCrawlAndRest();
+#endif
+
+#ifndef VERSION_F2
+/* Movement. */
+void (*D_006D7490[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Caterpillar_IdleStep, (void (*)(Enemy *t))Caterpillar_PlayMotionChain,
+    (void (*)(Enemy *t))Caterpillar_CrawlAlongRoute, (void (*)(Enemy *t))Caterpillar_WaitCrawlAndRest,
+};
+#endif
+
 /* Returns v. match: Caterpillar_ApplyLocalDisplacement uses it for the order it loads its operands in.
    File 1 only. */
 static inline f32 IdF32(f32 v) {

@@ -78,6 +78,30 @@ void Effect_SpawnFloorBurst(Thing *t, f32 *pos, s32 mode);
 void request_spatial_actor_sound_bank12(Thing *t, s32 a, s32 b);
 void GMutant_SendAction(Thing *t);
 
+void GMutant_Attack();
+void GMutant_Dead();
+void GMutant_FollowTarget();
+void GMutant_GlideToSentPose();
+void GMutant_Hurt();
+void GMutant_Init();
+void GMutant_Move();
+
+#ifdef VERSION_F2
+/* Actions. */
+void (*D_00721240[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_Init, (void (*)(Enemy *))GMutant_Move, (void (*)(Enemy *))GMutant_Attack,
+    (void (*)(Enemy *))GMutant_Hurt, (void (*)(Enemy *))GMutant_Dead, (void (*)(Enemy *))GMutant_FollowTarget,
+    (void (*)(Enemy *))GMutant_GlideToSentPose,
+};
+#else
+/* Actions. */
+void (*D_006E04E0[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_Init, (void (*)(Enemy *))GMutant_Move, (void (*)(Enemy *))GMutant_Attack,
+    (void (*)(Enemy *))GMutant_Hurt, (void (*)(Enemy *))GMutant_Dead, (void (*)(Enemy *))GMutant_FollowTarget,
+    (void (*)(Enemy *))GMutant_GlideToSentPose,
+};
+#endif
+
 /* Runs the G-Mutant for a frame: refreshes its target distance and player interest, runs its current action and frame
    cues, swells its joints, spawns a waiting G-Larva on its timer, plays queued sounds, and sends its action online.
    Both games. */

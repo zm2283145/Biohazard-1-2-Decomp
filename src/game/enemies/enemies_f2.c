@@ -23,6 +23,22 @@ extern void (*D_00726A60[])(Thing *);
 
 extern u8 D_00760632[];
 
+void Zombie_FirstGrabConnect();
+void Zombie_FirstGrabPullIn();
+void Zombie_GrabHold();
+void Zombie_StartGrabPull();
+void func_00679730();
+void func_00679920();
+void func_00679B60();
+void func_00679C40();
+
+/* Enemy_RunStepWhileTargetInMotionB0 */
+void (*D_00726A60[8])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_StartGrabPull, (void (*)(Enemy *))Zombie_FirstGrabConnect,
+    (void (*)(Enemy *))Zombie_FirstGrabPullIn, (void (*)(Enemy *))func_00679730, (void (*)(Enemy *))func_00679920,
+    (void (*)(Enemy *))Zombie_GrabHold, (void (*)(Enemy *))func_00679B60, (void (*)(Enemy *))func_00679C40,
+};
+
 /* Runs the step of its own that an enemy of kind 0, 6, 7 or 0x24 has.
    File 2 only. */
 void Enemy_ApplyTiltAndMoveByType(Thing *t) {

@@ -123,6 +123,88 @@ Vec3 D_006E5480 = { 0.0f, 0.0f, -14.0f };
 
 Vec3 D_006E54E0 = { 0.0f, 0.0f, -14.0f };
 
+void Zombie_Drop();
+void Zombie_GrabA(Enemy *t);
+void Zombie_GrabABite(Enemy *t);
+void Zombie_GrabAFollowTarget(Enemy *t);
+void Zombie_GrabAHoldClose();
+void Zombie_GrabAHoldFar();
+void Zombie_GrabASnapToTarget();
+void Zombie_GrabAStart();
+void Zombie_GrabAStartBites(Enemy *t);
+void Zombie_GrabAWaitForHold();
+void Zombie_GrabB(Enemy *t);
+void Zombie_GrabBBite(Enemy *t);
+void Zombie_GrabBFollowTarget(Enemy *t);
+void Zombie_GrabBHoldClose();
+void Zombie_GrabBHoldFar();
+void Zombie_GrabBSnapToTarget();
+void Zombie_GrabBStart(Enemy *t);
+void Zombie_GrabBStartBites(Enemy *t);
+void Zombie_GrabBWaitForHold();
+void Zombie_GrabC(Enemy *t);
+void Zombie_GrabCFinish(Enemy *t);
+void Zombie_GrabCStart(Enemy *t);
+void Zombie_GrabCStartBites(Enemy *t);
+void Zombie_GrabCWaitForHold();
+void Zombie_HalfTurnGrab();
+void Zombie_HoldAtPlace();
+void Zombie_HopToSetPlace();
+void Zombie_Lunge();
+void Zombie_PlacedGrab(Enemy *t);
+void Zombie_PlacedGrabEnd(Enemy *t);
+void Zombie_PlacedGrabHold();
+void Zombie_PlacedGrabStart(Enemy *t);
+void Zombie_PlacedGrabWait();
+void Zombie_ReachGrab();
+void Zombie_StepBackAndDie();
+void Zombie_Swipe();
+void Zombie_TurnAttack();
+void Zombie_TurnGrab();
+void Zombie_TurnSwipe();
+void Zombie_WaitWhileHolding();
+
+/* Zombie_RunGrab */
+void (*D_006E4AB0[13])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_GrabA, (void (*)(Enemy *t))Zombie_GrabB, (void (*)(Enemy *t))Zombie_GrabC,
+    (void (*)(Enemy *t))Zombie_TurnGrab, (void (*)(Enemy *t))Zombie_Lunge, (void (*)(Enemy *t))Zombie_ReachGrab,
+    (void (*)(Enemy *t))Zombie_HalfTurnGrab, (void (*)(Enemy *t))Zombie_HopToSetPlace,
+    (void (*)(Enemy *t))Zombie_PlacedGrab, (void (*)(Enemy *t))Zombie_TurnAttack, (void (*)(Enemy *t))Zombie_Drop,
+    (void (*)(Enemy *t))Zombie_Swipe, (void (*)(Enemy *t))Zombie_TurnSwipe,
+};
+
+/* Zombie_GrabA */
+void (*D_006E5440[8])(Enemy *t, Character *p) = {
+    (void (*)(Enemy *t, Character *p))Zombie_GrabAStart, (void (*)(Enemy *t, Character *p))Zombie_GrabAWaitForHold,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabASnapToTarget,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabAHoldClose, (void (*)(Enemy *t, Character *p))Zombie_GrabAStartBites,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabAHoldFar, (void (*)(Enemy *t, Character *p))Zombie_GrabABite,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabAFollowTarget,
+};
+
+/* Zombie_GrabB */
+void (*D_006E54A0[8])(Enemy *t, Character *p) = {
+    (void (*)(Enemy *t, Character *p))Zombie_GrabBStart, (void (*)(Enemy *t, Character *p))Zombie_GrabBWaitForHold,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabBSnapToTarget,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabBHoldClose, (void (*)(Enemy *t, Character *p))Zombie_GrabBStartBites,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabBHoldFar, (void (*)(Enemy *t, Character *p))Zombie_GrabBBite,
+    (void (*)(Enemy *t, Character *p))Zombie_GrabBFollowTarget,
+};
+
+/* Zombie_GrabC */
+void (*D_006E54F0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_GrabCStart, (void (*)(Enemy *t))Zombie_GrabCWaitForHold,
+    (void (*)(Enemy *t))Zombie_GrabCStartBites, (void (*)(Enemy *t))Zombie_WaitWhileHolding,
+    (void (*)(Enemy *t))Zombie_GrabCFinish, (void (*)(Enemy *t))Zombie_GrabCFinish,
+};
+
+/* Zombie_PlacedGrab */
+void (*D_006E5580[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_PlacedGrabStart, (void (*)(Enemy *t))Zombie_PlacedGrabWait,
+    (void (*)(Enemy *t))Zombie_PlacedGrabHold, (void (*)(Enemy *t))Zombie_HoldAtPlace,
+    (void (*)(Enemy *t))Zombie_PlacedGrabEnd, (void (*)(Enemy *t))Zombie_StepBackAndDie,
+};
+
 /* match: reads the divisor first, as the original does
    File 1 only. */
 static inline s16 S16Val(s16 v) {

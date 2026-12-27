@@ -28,6 +28,20 @@ char f2_D_00229E70[16] = "NOLINK";
 char D_00223270[16] = "NOLINK";
 #endif
 
+extern unsigned char D_00223268[];
+
+#ifdef VERSION_F2
+void * const dat_0048B260[8] = {
+    (void *const)f2_D_00229E70, (void *const)D_00223268, (void *const)D_00223260, (void *const)D_00223258,
+    (void *const)0x49497350, (void *const)0x6d62696c, (void *const)0x20203263, (void *const)0x30323033,
+};
+#else
+void * const dat_0048B260[8] = {
+    (void *const)D_00223270, (void *const)D_00223268, (void *const)D_00223260, (void *const)D_00223258,
+    (void *const)0x49497350, (void *const)0x6d62696c, (void *const)0x20203263, (void *const)0x31313832,
+};
+#endif
+
 // src: SYPHON src/lib/libdbc/libdbc_26B960.c scePad2CheckDma
 int scePad2CheckDma(int port)  {
     R26B960* r = scePad2GetSide(port);
@@ -75,7 +89,7 @@ int scePad2SetButtonOrder(unsigned char *bits, DbcBit *o)  {
 
 void Libc_Strcpy__as_strcpy(char* d, char* s) __asm__("strcpy");
 
-extern void * const dat_0048B260[4];
+extern void * const dat_0048B260[];
 
 extern char D_00223278[];
 

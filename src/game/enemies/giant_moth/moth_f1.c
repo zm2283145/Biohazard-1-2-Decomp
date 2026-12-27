@@ -155,6 +155,41 @@ QuadSet D_006D8C60 = { {
     },
 } };
 
+#include "hit_shapes.h"
+
+void Moth_DieInAir();
+void Moth_DieOnWall(Enemy *t);
+void Moth_FlyAndPerch();
+void Moth_GlideToSentPose(Enemy *t);
+void Moth_HurtInAir(Enemy *t);
+void Moth_HurtInAir2(Enemy *t);
+void Moth_HurtInAir3(Enemy *t);
+void Moth_HurtOnWall(Enemy *t);
+void Moth_Idle(Enemy *t);
+void Moth_KnockedOffWall(Enemy *t);
+void Moth_KnockedOffWallFast(Enemy *t);
+void Moth_LeaveWall(Enemy *t);
+void Moth_SwoopAcrossPit();
+
+/* Movement. */
+void (*D_006D8B80[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Moth_Idle, (void (*)(Enemy *t))Moth_LeaveWall, (void (*)(Enemy *t))Moth_FlyAndPerch,
+    (void (*)(Enemy *t))Moth_SwoopAcrossPit, (void (*)(Enemy *t))Moth_GlideToSentPose,
+};
+
+/* After a hit. */
+void (*jtbl_006D8C20[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Moth_HurtOnWall, (void (*)(Enemy *t))Moth_KnockedOffWall,
+    (void (*)(Enemy *t))Moth_KnockedOffWallFast, (void (*)(Enemy *t))Moth_HurtInAir,
+    (void (*)(Enemy *t))Moth_HurtInAir2, (void (*)(Enemy *t))Moth_HurtInAir3, (void (*)(Enemy *t))Moth_DieInAir,
+    (void (*)(Enemy *t))Moth_DieOnWall,
+};
+
+ShadowDef D_006DAF40 = {
+    HIT_SHAPE_SPHERE, 60, { 25, NO_BONE }, { NO_BONE, NO_BONE },
+    { { 0.0f, 0.0f, -20.0f } },
+};
+
 /* match: gives its argument back, so that it is loaded first (Moth_GlideToSentPose).
    File 1 only. */
 static inline s32 IdS32(s32 v) {

@@ -89,7 +89,6 @@ extern unsigned int D_00220A98[];
 extern unsigned int D_00222280[];
 extern unsigned int D_00222978[];
 extern unsigned int D_002229B0[];
-extern char D_00223258[];
 extern char D_00231A08[];
 extern char D_00231B18[];
 extern char D_00231B68[];
@@ -118,7 +117,6 @@ extern char D_002389C8[];
 extern char D_00239B90[];
 extern unsigned int D_00239F10[];
 extern unsigned int gSdrCommandSema[];
-extern unsigned int D_00239F68[];
 extern unsigned int D_00239F70[];
 extern unsigned int D_00239F78[];
 extern unsigned int gTextDrawList[];
@@ -134,7 +132,6 @@ extern unsigned int D_0023B168[];
 extern char D_0023B5E8[];
 extern unsigned int INET_ATERMCS_LOCATION[];
 extern unsigned int cvfs_build[];
-extern unsigned int dat_0048B260[];
 extern unsigned int dtx_proc_init_flag[];
 extern unsigned int dvci_build[];
 extern unsigned int encrypt_str[];
@@ -185,9 +182,6 @@ extern unsigned char D_0021E440[];
 extern unsigned char D_0021E6A0[];
 extern unsigned char D_0021EA70[];
 extern unsigned char D_0021F130[];
-extern unsigned char D_00223260[];
-extern unsigned char D_00223268[];
-extern unsigned char D_00223270[];
 extern unsigned char D_00228400[];
 extern unsigned char D_00231CD0[];
 extern unsigned char D_00231CF0[];
@@ -524,11 +518,6 @@ unsigned int mwsfd_if[18] = {
     (unsigned int)mwSfdGetStat, (unsigned int)mwSfdGetTime, (unsigned int)mwSfdPause,
     (unsigned int)mwSfdSetOutVol, (unsigned int)mwSfdGetOutVol, (unsigned int)mwSfdSetOutPan,
     (unsigned int)mwSfdGetOutPan, (unsigned int)mwSfdStartSj, (unsigned int)mwSfdStartMem, 0x00000000U,
-};
-
-unsigned int dat_0048B260[8] = {
-    (unsigned int)D_00223270, (unsigned int)D_00223268, (unsigned int)D_00223260, (unsigned int)D_00223258,
-    0x49497350U, 0x6D62696CU, 0x20203263U, 0x31313832U,
 };
 
 unsigned int D_002122A0[6] = {
@@ -957,10 +946,6 @@ unsigned int gSdrCommandSema[2] = {
 
 unsigned int filter_mode_265[2] = {
     0x00010000U, 0x00000000U,
-};
-
-unsigned int D_00239F68[2] = {
-    0x10080808U, 0x06401010U,
 };
 
 unsigned int D_00239F70[2] = {

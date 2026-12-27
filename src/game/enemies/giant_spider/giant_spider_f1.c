@@ -67,6 +67,47 @@ typedef struct {
     f32 floorY;              /* 0xD2C: the floor under it */
 } SpiderWall;
 
+void GiantSpider_ChaseStep();
+void GiantSpider_DieOtherSideStep(Enemy *t);
+void GiantSpider_DieStep(Enemy *t);
+void GiantSpider_Drop();
+void GiantSpider_DropToFloor();
+void GiantSpider_FallDownStep(Enemy *t);
+void GiantSpider_Flinch(Enemy *t);
+void GiantSpider_GetUpOtherSideStep(Enemy *t);
+void GiantSpider_GetUpStep(Enemy *t);
+void GiantSpider_IdleStep();
+void GiantSpider_JumpOffSurfaceStep();
+void GiantSpider_SlideBackStep();
+void GiantSpider_StaggerStep();
+void GiantSpider_StandStep();
+void GiantSpider_TurnInPlaceStep();
+void GiantSpider_TurnOntoSurface();
+void GiantSpider_TurnToTargetStep();
+void GiantSpider_WalkAboutStep(Enemy *t);
+
+/* Moving on a surface. */
+void (*D_006FD0E0[9])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_IdleStep, (void (*)(Enemy *t))GiantSpider_WalkAboutStep,
+    (void (*)(Enemy *t))GiantSpider_TurnInPlaceStep, (void (*)(Enemy *t))GiantSpider_StandStep,
+    (void (*)(Enemy *t))GiantSpider_ChaseStep, (void (*)(Enemy *t))GiantSpider_TurnToTargetStep,
+    (void (*)(Enemy *t))GiantSpider_DropToFloor, (void (*)(Enemy *t))GiantSpider_TurnOntoSurface,
+    (void (*)(Enemy *t))GiantSpider_SlideBackStep,
+};
+
+/* Hurt. */
+void (*jtbl_006FD120[3])(Enemy *) = {
+    (void (*)(Enemy *))GiantSpider_Flinch, (void (*)(Enemy *))GiantSpider_JumpOffSurfaceStep,
+    (void (*)(Enemy *))GiantSpider_Drop,
+};
+
+/* Falling and getting up. */
+void (* const jtbl_006FD130[6])(Enemy *t) = {
+    (void (*const)(Enemy *t))GiantSpider_FallDownStep, (void (*const)(Enemy *t))GiantSpider_GetUpStep,
+    (void (*const)(Enemy *t))GiantSpider_DieStep, (void (*const)(Enemy *t))GiantSpider_StaggerStep,
+    (void (*const)(Enemy *t))GiantSpider_GetUpOtherSideStep, (void (*const)(Enemy *t))GiantSpider_DieOtherSideStep,
+};
+
 /* Action 0: sets the spider up: its matrix, shapes and flags; the ceiling height (500 in scenario 0, -1900 in room
    0x25 of scenario 0x29, also kept in D_0047092C); on a wall or ceiling (posture) it finds the wall and turns to it, or
    goes to the floor when there is none. A dead set or a spent timer leaves it down (action 4 step 5); else it starts

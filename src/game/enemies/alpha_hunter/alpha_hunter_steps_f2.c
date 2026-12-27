@@ -82,6 +82,29 @@ s32 conditionally_encode_actor_action_and_flush_changed_record_candidate(void *t
 /* AlphaHunter_AppearStep uses the low three bits of the set's start delay. */
 s16 D_0071CFD0[8] = { 30, 32, 32, 33, 34, 36, 36, 37 };
 
+extern unsigned char func_005EAFE0[];
+extern unsigned char func_005EB2D0[];
+void AlphaHunter_ApproachTarget();
+void AlphaHunter_BackAwayStep();
+void AlphaHunter_ChaseTarget();
+void AlphaHunter_GlideToSentPose();
+void AlphaHunter_IdleF2(Enemy *t);
+void AlphaHunter_PlayMotion6ThenChoose();
+void AlphaHunter_Roam();
+void AlphaHunter_RunAfterTargetF2(Enemy *t);
+void AlphaHunter_StandAndAimF2();
+void AlphaHunter_WaitAndWatch();
+
+/* Movement. */
+void (*D_0071CEB0[12])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_IdleF2, (void (*)(Enemy *t))AlphaHunter_Roam,
+    (void (*)(Enemy *t))AlphaHunter_StandAndAimF2, (void (*)(Enemy *t))AlphaHunter_ChaseTarget,
+    (void (*)(Enemy *t))AlphaHunter_ApproachTarget, (void (*)(Enemy *t))AlphaHunter_RunAfterTargetF2,
+    (void (*)(Enemy *t))func_005EAFE0, (void (*)(Enemy *t))func_005EB2D0,
+    (void (*)(Enemy *t))AlphaHunter_BackAwayStep, (void (*)(Enemy *t))AlphaHunter_PlayMotion6ThenChoose,
+    (void (*)(Enemy *t))AlphaHunter_WaitAndWatch, (void (*)(Enemy *t))AlphaHunter_GlideToSentPose,
+};
+
 /* Action 1: looks for its target and runs the step.
    File 2 only. */
 void AlphaHunter_RunMoveActionF2(Thing *t) {

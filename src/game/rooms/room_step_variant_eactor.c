@@ -17,6 +17,23 @@
 #include "talkcond.h"
 #include "room_variant_step.h"
 
+#ifndef VERSION_F2
+void Crow_Attack();
+void Crow_Down();
+void Crow_Init();
+void Crow_RunHurtAction();
+void Crow_RunMoveAction();
+void Crow_Waiting();
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+void (*D_006D7F90[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Crow_Init, (void (*)(Enemy *t))Crow_RunMoveAction, (void (*)(Enemy *t))Crow_Attack,
+    (void (*)(Enemy *t))Crow_RunHurtAction, (void (*)(Enemy *t))Crow_Down, (void (*)(Enemy *t))Crow_Waiting,
+};
+#endif
+
 /* Sends the item record's type to the actor command that handles it: 0x193 to the b6 snapshot, 0x3201 to the b8 one; returns 1 for those two.
    match: the two commands are declared with the item index as a second argument, which the original's caller leaves in a1. */
 

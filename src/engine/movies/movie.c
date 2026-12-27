@@ -154,6 +154,18 @@ char D_0035BC00[32] = "PS2title1_eng.sfd";
 char D_0035BC20[24] = "PS2title2_eng.sfd";
 #endif
 
+#ifdef VERSION_F2
+u32 D_00358EA0[20] = {
+    0, 0, 0, 0, 0, 4, 8, 0, 255, 8, 8, 255, 8, 16, 255, 8, 24, 255, 0, 0,
+};
+#else
+u32 D_00358EA0[18] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000004U, 0x00000008U, 0x00000000U,
+    0x000000FFU, 0x00000008U, 0x00000008U, 0x000000FFU, 0x00000008U, 0x00000010U, 0x000000FFU, 0x00000008U,
+    0x00000018U, 0x000000FFU,
+};
+#endif
+
 /* Empties the 20 movie slots: each unused and numbered by its place.
    Both games. */
 void func_003479A0(void) {
@@ -1024,7 +1036,7 @@ void Movie_StopAndSilence(void) {
 }
 
 /* A texture for a w x h movie picture: its description (the fields each have their own symbol). */
-extern u32 D_00358EA0[4];
+extern u32 D_00358EA0[];
 extern s32 D_00358EA4[];      /* width */
 extern s32 D_00358EA8[];      /* height */
 extern s32 D_00358EAC[];      /* bytes a line */

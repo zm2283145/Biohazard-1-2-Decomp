@@ -22,6 +22,24 @@
 extern u8 gFrameStep;
 s32 Thing_TakeCandidateTarget(Thing *t);
 
+void GammaHunter_ChaseTarget();
+void GammaHunter_GlideToSavedSpot();
+void GammaHunter_IdleCycle();
+void GammaHunter_IdleStep();
+void GammaHunter_LeapStep();
+void GammaHunter_SideStepTurnStep();
+void GammaHunter_TurnInPlaceStep();
+void GammaHunter_WalkRoute();
+
+/* Movement. */
+void (*D_006D6250[9])(Enemy *t) = {
+    (void (*)(Enemy *t))GammaHunter_IdleCycle, (void (*)(Enemy *t))GammaHunter_WalkRoute,
+    (void (*)(Enemy *t))GammaHunter_TurnInPlaceStep, (void (*)(Enemy *t))GammaHunter_IdleStep,
+    (void (*)(Enemy *t))GammaHunter_ChaseTarget, (void (*)(Enemy *t))GammaHunter_SideStepTurnStep,
+    (void (*)(Enemy *t))GammaHunter_LeapStep, (void (*)(Enemy *t))GammaHunter_LeapStep,
+    (void (*)(Enemy *t))GammaHunter_GlideToSavedSpot,
+};
+
 /* Action 1, moving about: updates how interested the gamma hunter is in each player, then runs the step it is in.
    File 1 only. */
 void GammaHunter_Move(Thing *t) {

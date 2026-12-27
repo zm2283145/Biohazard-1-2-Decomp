@@ -34,6 +34,30 @@ u8 D_006DAE10[16] = {
 };
 #endif
 
+#ifndef VERSION_F2
+void AlphaHunter_Init(Enemy *t);
+void AlphaHunter_RunDownAction();
+void AlphaHunter_RunEntranceAction();
+void AlphaHunter_RunHiddenAction();
+void AlphaHunter_RunHurtAction();
+void AlphaHunter_RunMoveAction();
+void AlphaHunter_RunResetAction();
+void AlphaHunter_RunTurnAction();
+void AlphaHunter_UnusedAction();
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+void (*D_006DAE20[11])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_Init, (void (*)(Enemy *t))AlphaHunter_RunMoveAction,
+    (void (*)(Enemy *t))AlphaHunter_RunTurnAction, (void (*)(Enemy *t))AlphaHunter_RunHurtAction,
+    (void (*)(Enemy *t))AlphaHunter_RunDownAction, (void (*)(Enemy *t))AlphaHunter_RunHiddenAction,
+    (void (*)(Enemy *t))AlphaHunter_UnusedAction, (void (*)(Enemy *t))AlphaHunter_RunEntranceAction,
+    (void (*)(Enemy *t))AlphaHunter_UnusedAction, (void (*)(Enemy *t))AlphaHunter_UnusedAction,
+    (void (*)(Enemy *t))AlphaHunter_RunResetAction,
+};
+#endif
+
 #ifdef VERSION_F1
 /* match: a u8 second argument, so the 4 and 2 passed to it load as 64-bit constants as in the original. */
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 sub);

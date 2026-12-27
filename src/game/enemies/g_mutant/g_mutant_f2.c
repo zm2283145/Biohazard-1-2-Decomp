@@ -57,6 +57,21 @@ void (*D_006E0570[3])(Enemy *t) = {
     (void (*)(Enemy *t))GMutant_FollowStep2,
 };
 
+void GMutant_Flinch();
+void GMutant_HeavyHitSequence();
+void GMutant_HurtHard();
+void GMutant_PlayMotion6Step();
+void GMutant_Stagger(Enemy *t);
+void GMutant_StaggerSequence();
+
+/* After a hit. */
+void (*jtbl_00721290[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_Flinch, (void (*)(Enemy *))GMutant_HurtHard,
+    (void (*)(Enemy *))GMutant_HeavyHitSequence, (void (*)(Enemy *))GMutant_StaggerSequence,
+    (void (*)(Enemy *))GMutant_Stagger, (void (*)(Enemy *))GMutant_PlayMotion6Step,
+    (void (*)(Enemy *))GMutant_HeavyHitSequence,
+};
+
 /* Returns its argument; it exists only so the position loads before the velocity, as in the original.
    File 2 only. */
 /* match: identity helper plus a named local make y and z load the position before the velocity (the original adds in

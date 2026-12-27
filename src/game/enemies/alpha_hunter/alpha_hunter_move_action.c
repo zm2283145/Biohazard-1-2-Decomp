@@ -27,6 +27,35 @@ s32 Grid_ShortenSegment(
 void AlphaHunter_ChangeMotion(Thing *t, s32 motion);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
+#ifndef VERSION_F2
+void AlphaHunter_ApproachTarget();
+void AlphaHunter_BackAwayStep();
+void AlphaHunter_BackHop();
+void AlphaHunter_ChaseTarget();
+void AlphaHunter_GlideToSentPose();
+void AlphaHunter_HopForward();
+void AlphaHunter_Idle();
+void AlphaHunter_PlayMotion6ThenChoose();
+void AlphaHunter_Roam();
+void AlphaHunter_RunAfterTarget();
+void AlphaHunter_StandAndAim(Enemy *t);
+void AlphaHunter_TurnInPlaceStep();
+void AlphaHunter_WaitAndWatch();
+#endif
+
+#ifndef VERSION_F2
+/* Movement. */
+void (*D_006DAE50[13])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_Idle, (void (*)(Enemy *t))AlphaHunter_Roam,
+    (void (*)(Enemy *t))AlphaHunter_StandAndAim, (void (*)(Enemy *t))AlphaHunter_ChaseTarget,
+    (void (*)(Enemy *t))AlphaHunter_ApproachTarget, (void (*)(Enemy *t))AlphaHunter_RunAfterTarget,
+    (void (*)(Enemy *t))AlphaHunter_HopForward, (void (*)(Enemy *t))AlphaHunter_BackHop,
+    (void (*)(Enemy *t))AlphaHunter_BackAwayStep, (void (*)(Enemy *t))AlphaHunter_PlayMotion6ThenChoose,
+    (void (*)(Enemy *t))AlphaHunter_WaitAndWatch, (void (*)(Enemy *t))AlphaHunter_GlideToSentPose,
+    (void (*)(Enemy *t))AlphaHunter_TurnInPlaceStep,
+};
+#endif
+
 /* Action 1: looks for its target and runs the step.
    File 1 only. */
 void AlphaHunter_RunMoveAction(Thing *t) {

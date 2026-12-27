@@ -61,6 +61,26 @@ void (*jtbl_006FE3C0[4])(Enemy *t) = {
 /* Effect positions relative to the actor at destruction and on hits. */
 Vec3 D_006FE4A8 = {0.0f, -35.0f, 0.0f};
 
+void Enemy58_DestroyStep(Enemy *t);
+void Enemy58_Init();
+void dispatch_actor_6d75d0_recovery(Enemy *t);
+void dispatch_actor_6d75d0_response(Enemy *t);
+void tick_actor_6d75d0_active_variant(Enemy *t);
+void tick_variant_one_response();
+void tick_variant_two_response();
+
+/* Actions. */
+void (*D_006FE370[4])(Enemy *) = {
+    (void (*)(Enemy *))Enemy58_Init, (void (*)(Enemy *))tick_actor_6d75d0_active_variant,
+    (void (*)(Enemy *))dispatch_actor_6d75d0_response, (void (*)(Enemy *))dispatch_actor_6d75d0_recovery,
+};
+
+/* Destruction. */
+void (*jtbl_006FE3B0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Enemy58_DestroyStep, (void (*)(Enemy *t))tick_variant_one_response,
+    (void (*)(Enemy *t))tick_variant_two_response, (void (*)(Enemy *t))actor_6d75d0_variant_callback_original,
+};
+
 /* Its frame: runs the function of its current action and queues it for this frame's later work, unless it has no
    shadow or no health left.
    File 1 only. */

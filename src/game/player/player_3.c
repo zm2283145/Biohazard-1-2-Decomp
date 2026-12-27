@@ -2767,3 +2767,21 @@ void MotionEvents_006C5480(Thing *t, f32 speed) {
     }
 }
 #endif
+
+#ifndef VERSION_F2
+void Licker_RunAttackAction();
+void Licker_RunDownAction();
+void Licker_RunHiddenAction();
+void Licker_RunHurtAction();
+void Licker_RunMovingAction();
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+void (*D_006DBBA0[6])(void *t) = {
+    (void (*)(void *t))initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate,
+    (void (*)(void *t))Licker_RunMovingAction, (void (*)(void *t))Licker_RunAttackAction,
+    (void (*)(void *t))Licker_RunHurtAction, (void (*)(void *t))Licker_RunDownAction,
+    (void (*)(void *t))Licker_RunHiddenAction,
+};
+#endif

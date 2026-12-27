@@ -2101,6 +2101,50 @@ char *D_005EBD50[8] = {
 char D_005FE120[] = "cdrom0:\\SLPM_654.28;1";
 #endif
 
+#include "netwk_connection_text.h"
+
+char D_005FB7F0[] = NET_TEXT_SELECT_DEVICE;
+
+char D_005FC4D0[] = NET_TEXT_SAVED;
+
+char D_005FC4F0[] = NET_TEXT_SAVE_FAILED;
+
+char D_005FC510[] = NET_TEXT_DELETED;
+
+char D_005FC530[] = NET_TEXT_DELETE_FAILED;
+
+#ifdef VERSION_F2
+char gSettingsDetailsText[] = NET_TEXT_DETAILS;
+
+char gAolReadOnlyText[] = NET_TEXT_AOL_READ_ONLY;
+#else
+char D_005FC600[] = NET_TEXT_DETAILS;
+
+char D_005FC7E0[] = NET_TEXT_AOL_READ_ONLY;
+#endif
+
+char D_005FCF90[] = NET_TEXT_REGISTERED;
+
+#ifdef VERSION_F2
+char D_005FBC50[] = NET_TEXT_SELECT_SETTINGS;
+#else
+char D_005FD340[] = NET_TEXT_SELECT_SETTINGS;
+#endif
+
+char D_005FD620[] = NET_TEXT_MASKED_TEXT;
+
+char D_005FD700[] = NET_TEXT_ENTER_ADDRESS;
+
+char D_005FD720[] = NET_TEXT_ENTER_MASK;
+
+char D_005FD740[] = NET_TEXT_ENTER_ROUTER;
+
+char D_005FD7D0[] = NET_TEXT_ENTER_DNS;
+
+char D_005FD990[] = NET_TEXT_ENTER_PROXY;
+
+char D_005FD9D0[] = NET_TEXT_ENTER_PORT;
+
 /* Prints the names of the buttons the screen shows.
    File 1 JP/US + File 2 only.
    Both games. */
@@ -3334,3 +3378,14 @@ void yn_scecom_reboot(void) {
 #ifdef VERSION_F2
 char D_005FDD78[] = "%s/%s";
 #endif
+
+#include "netwk_connection_text.h"
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifndef VERSION_F2
+char D_005FDD38[] = NET_TEXT_NOT_AVAILABLE;
+#endif
+
+char D_005FDD48[] = NET_TEXT_NUMBERED_ITEM;

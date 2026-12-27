@@ -40,6 +40,15 @@ typedef struct {
 } ProbeView;
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 
+void GMutant_ChaseAlongRoute();
+void GMutant_FollowStep2();
+
+/* Following the target. */
+void (*D_006E0570[3])(Enemy *t) = {
+    (void (*)(Enemy *t))GMutant_ChaseAlongRoute, (void (*)(Enemy *t))GMutant_ChaseAlongRoute,
+    (void (*)(Enemy *t))GMutant_FollowStep2,
+};
+
 /* Action 3, step 4: is held back by a hit: plays one of eight motions, taken in turn from the table for the side it
    was hit on, until the wait is over, then motion 0x15 or 0x16, and picks the next action.
    File 1 only. */

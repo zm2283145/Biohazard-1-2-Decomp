@@ -110,6 +110,83 @@ extern IdList2 D_0023AE40;
 
 s32 choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate(Thing *t, u16 *list);
 
+#ifndef VERSION_F2
+void Zombie_ChooseDoorStep();
+void Zombie_HoldDoorAndStepToSpot();
+void Zombie_OpenDoorAfterWait();
+void Zombie_PlayHitMotion();
+void Zombie_ReactByHitSide();
+void Zombie_RecoverFromHit();
+void Zombie_StandUp();
+void Zombie_WaitAtDoor();
+void Zombie_WaitAtDoorByStatus();
+#endif
+void Zombie_Flinch(Enemy *t);
+void Zombie_GoThroughDoorStart(Enemy *t);
+void Zombie_IdleWhenDone(Enemy *t);
+void Zombie_LeaveByDoor();
+void Zombie_LieForTenUpdates();
+void Zombie_PlayFallBySide(Enemy *t);
+void Zombie_StartDownMotion(Enemy *t);
+void Zombie_StartDownMotionLate(Enemy *t);
+void Zombie_StartSidestepWhenDone(Enemy *t);
+void Zombie_WalkToDoorSpot();
+#ifdef VERSION_F2
+extern unsigned char Zombie_FallBySide[];
+extern unsigned char Zombie_SubstepTryDoor[];
+void Zombie_DoorRecheck();
+void Zombie_DoorWaitStart();
+void Zombie_OpenDoorWalkStart();
+void Zombie_ThrownOff();
+void f2_func_00682FC0();
+void func_0067C5D0();
+void func_0067C710();
+void func_0067CD10();
+void func_00682F30();
+void func_00683030();
+void func_006830A0();
+void func_00683140();
+#endif
+
+#ifdef VERSION_F2
+/* Zombie_MarkSetAndRunStep */
+void (*jtbl_006E4AF0[10])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_Flinch, (void (*)(Enemy *))Zombie_PlayFallBySide, (void (*)(Enemy *))func_0067C5D0,
+    (void (*)(Enemy *))func_0067C710, (void (*)(Enemy *))Zombie_FallBySide, (void (*)(Enemy *))Zombie_ThrownOff,
+    (void (*)(Enemy *))func_0067CD10, (void (*)(Enemy *))Zombie_StartDownMotion,
+    (void (*)(Enemy *))Zombie_LieForTenUpdates, (void (*)(Enemy *))Zombie_StartDownMotionLate,
+};
+
+/* Zombie_GoThroughDoor */
+void (*jtbl_006E5690[14])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_GoThroughDoorStart, (void (*)(Enemy *t))Zombie_WalkToDoorSpot,
+    (void (*)(Enemy *t))Zombie_SubstepTryDoor, (void (*)(Enemy *t))Zombie_OpenDoorWalkStart,
+    (void (*)(Enemy *t))Zombie_LeaveByDoor, (void (*)(Enemy *t))Zombie_DoorWaitStart,
+    (void (*)(Enemy *t))func_00682F30, (void (*)(Enemy *t))f2_func_00682FC0, (void (*)(Enemy *t))func_00683030,
+    (void (*)(Enemy *t))func_006830A0, (void (*)(Enemy *t))Zombie_StartSidestepWhenDone,
+    (void (*)(Enemy *t))func_00683140, (void (*)(Enemy *t))Zombie_IdleWhenDone,
+    (void (*)(Enemy *t))Zombie_DoorRecheck,
+};
+#else
+/* Zombie_MarkSetAndRunStep */
+void (*jtbl_006E4AF0[9])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_Flinch, (void (*)(Enemy *))Zombie_PlayFallBySide,
+    (void (*)(Enemy *))Zombie_RecoverFromHit, (void (*)(Enemy *))Zombie_ReactByHitSide,
+    (void (*)(Enemy *))Zombie_StandUp, (void (*)(Enemy *))Zombie_PlayHitMotion,
+    (void (*)(Enemy *))Zombie_StartDownMotion, (void (*)(Enemy *))Zombie_LieForTenUpdates,
+    (void (*)(Enemy *))Zombie_StartDownMotionLate,
+};
+
+/* Zombie_GoThroughDoor */
+void (*jtbl_006E5690[10])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_GoThroughDoorStart, (void (*)(Enemy *t))Zombie_WalkToDoorSpot,
+    (void (*)(Enemy *t))Zombie_ChooseDoorStep, (void (*)(Enemy *t))Zombie_LeaveByDoor,
+    (void (*)(Enemy *t))Zombie_WaitAtDoor, (void (*)(Enemy *t))Zombie_OpenDoorAfterWait,
+    (void (*)(Enemy *t))Zombie_StartSidestepWhenDone, (void (*)(Enemy *t))Zombie_HoldDoorAndStepToSpot,
+    (void (*)(Enemy *t))Zombie_IdleWhenDone, (void (*)(Enemy *t))Zombie_WaitAtDoorByStatus,
+};
+#endif
+
 /* Action 1, step 6, sub-step 0: starts a motion (picking it again unless its last step was 6) and a one-second wait.
    Both games. */
 void Zombie_PauseStart(Thing *t) {

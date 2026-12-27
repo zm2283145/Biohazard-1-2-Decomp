@@ -49,6 +49,17 @@ unsigned char D_006FE470[40] = {
     0x80, 0xBF, 0, 0, 0, 0,
 };
 
+void Enemy_HideAndZeroHealth();
+void initialize_actor_6d75d0_variant_one();
+void initialize_actor_6d75d0_variant_two_flag();
+void initialize_actor_6d75d0_variant_zero();
+
+/* Initialization by variant. */
+void (*D_006FE380[4])(Enemy *t) = {
+    (void (*)(Enemy *t))initialize_actor_6d75d0_variant_zero, (void (*)(Enemy *t))initialize_actor_6d75d0_variant_one,
+    (void (*)(Enemy *t))initialize_actor_6d75d0_variant_two_flag, (void (*)(Enemy *t))Enemy_HideAndZeroHealth,
+};
+
 /* Action 0, setting up: its matrix, flags and timers, then its variant's own part, its shadow and collision sphere by
    two bytes of its set; it starts destroyed (action 3) without health and whole (action 1) with it.
    File 1 only. */

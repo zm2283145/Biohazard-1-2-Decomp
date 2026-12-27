@@ -43,6 +43,20 @@ void func_003404F0(f32 *out, f32 *a, f32 *b);
 void Enemy_RunKnockbacks();
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 
+void Dog_Attack();
+void Dog_RunDownAction();
+void Dog_RunHiddenAction();
+void Dog_RunHurtAction();
+void Dog_RunMoveAction();
+void Dog_Setup();
+
+/* Actions. */
+void (*D_006DA8A0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_Setup, (void (*)(Enemy *t))Dog_RunMoveAction, (void (*)(Enemy *t))Dog_Attack,
+    (void (*)(Enemy *t))Dog_RunHurtAction, (void (*)(Enemy *t))Dog_RunDownAction,
+    (void (*)(Enemy *t))Dog_RunHiddenAction,
+};
+
 /* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
    the other players when its action changed.
    File 1 only. */

@@ -39,6 +39,49 @@ void RegisLicker_AimTongueSlash(Thing *t);
 u8 RegisLicker_TickBlendedMotion(Thing *t, f32 speed);
 extern void (*jtbl_23A850)(Thing *t);
 
+#ifndef VERSION_F2
+void related_actor_motion_e();
+void related_actor_motion_f();
+#endif
+void RegisLicker_Flinch(Enemy *t);
+void RegisLicker_IdleStep(Enemy *t);
+void RegisLicker_PitchedAttackStep(Enemy *t);
+void RegisLicker_PullHeldVictim();
+void RegisLicker_TongueSnare();
+void RegisLicker_TripleSlash();
+void RegisLicker_TurnToFaceTargetStep();
+void RegisLicker_WaitInvulnerableStep(Enemy *t);
+#ifdef VERSION_F2
+void RegisLicker_FlinchSecondStep();
+void RegisLicker_FlinchThirdStep();
+#endif
+
+/* Idle. */
+void (*jtbl_006D64A8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))RegisLicker_IdleStep, (void (*)(Enemy *t))RegisLicker_TurnToFaceTargetStep,
+    (void (*)(Enemy *t))RegisLicker_WaitInvulnerableStep,
+};
+
+/* Attacks. */
+void (*jtbl_006D64C0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))RegisLicker_PitchedAttackStep, (void (*)(Enemy *t))RegisLicker_TongueSnare,
+    (void (*)(Enemy *t))RegisLicker_PullHeldVictim, (void (*)(Enemy *t))RegisLicker_TripleSlash,
+};
+
+#ifdef VERSION_F2
+/* Hurt. */
+void (*jtbl_006D64D0[3])(Enemy *t) = {
+    (void (*)(Enemy *t))RegisLicker_Flinch, (void (*)(Enemy *t))RegisLicker_FlinchSecondStep,
+    (void (*)(Enemy *t))RegisLicker_FlinchThirdStep,
+};
+#else
+/* Hurt. */
+void (*jtbl_006D64D0[3])(Enemy *t) = {
+    (void (*)(Enemy *t))RegisLicker_Flinch, (void (*)(Enemy *t))related_actor_motion_e,
+    (void (*)(Enemy *t))related_actor_motion_f,
+};
+#endif
+
 /* Action 1 (idle): runs the step in act[1]: 0 idle, 1 turn to face the target, 2 wait unhittable.
    Both games. */
 void RegisLicker_RunIdleAction(Thing *t) {

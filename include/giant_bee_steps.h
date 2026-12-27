@@ -121,7 +121,7 @@ void GiantBee_Init(Thing *t);
 void GiantBee_WanderInAir(Thing *t);
 
 /* After a hit. */
-void func_006A9040(Thing *t);
+void GiantBee_DieInAir(Thing *t);
 #endif
 
 /* Down. */

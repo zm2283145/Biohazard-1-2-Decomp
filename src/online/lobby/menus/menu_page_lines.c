@@ -353,6 +353,44 @@ u8 D_005F7938[5] = {
     0x8E, 0x9F, 0x82, 0xD6, 0,
 };
 
+#include "netwk_connection_text.h"
+
+char D_005F6890[] = NET_TEXT_BEFORE_SERVICE;
+
+char D_005F68C0[] = NET_TEXT_AFTER_SERVICE;
+
+char D_005F6900[] = NET_TEXT_SERVICE_ENDED;
+
+char D_005F6990[] = NET_TEXT_SERVICE_ERROR;
+
+char D_005F69B0[] = NET_TEXT_SERVER_ERROR;
+
+char D_005F69D0[] = NET_TEXT_DOWNLOAD_ERROR;
+
+char D_005F69F0[] = NET_TEXT_DEVICE_ERROR;
+
+char D_005F6A10[] = NET_TEXT_CONNECTION_ERROR;
+
+char D_005F6A30[] = NET_TEXT_ID_ERROR;
+
+char D_005F6A50[] = NET_TEXT_CANCELED;
+
+char D_005F6DD0[] = NET_TEXT_CONTINUE;
+
+char D_005F73F0[] = NET_TEXT_SAVE_PROMPT;
+
+char D_005F74D0[] = NET_TEXT_TRADEMARK_NAMES;
+
+char D_005F74F0[] = NET_TEXT_TRADEMARK_NOTICE;
+
+#ifndef VERSION_F2
+char D_005F7740[] = NET_TEXT_CANCEL_LOAD;
+#endif
+
+char D_005F7950[] = NET_TEXT_ERASE;
+
+char D_005F7960[] = NET_TEXT_KEEP;
+
 /* Draws a page's lines. On page 1 the lines of options the player does not have are greyed.
    match: the line's text is read at its byte offset in the page's list (`off = i * 4`, worked out with the row),
    which is how the original has i * 4 ready before page 1's tests and the list's address only after them; with

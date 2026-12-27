@@ -25,6 +25,23 @@ void GMutant_MoveByMotionStep(Thing *t);
 void *memset(void *p, int c, int n);
 s8 tick_actor_animation_tracks_candidate(void *t, f32 speed);
 
+void Caterpillar_DieAndShrink();
+void Caterpillar_FlinchBack();
+void Caterpillar_GlideToSentPose(Enemy *t);
+void Caterpillar_Init();
+void Caterpillar_RunCrawlAction();
+void Caterpillar_RunMoveAction();
+void Caterpillar_SpitShot();
+void Caterpillar_WaitAndDropIn();
+
+/* Actions. */
+void (*D_006D7470[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Caterpillar_Init, (void (*)(Enemy *t))Caterpillar_RunMoveAction,
+    (void (*)(Enemy *t))Caterpillar_SpitShot, (void (*)(Enemy *t))Caterpillar_FlinchBack,
+    (void (*)(Enemy *t))Caterpillar_DieAndShrink, (void (*)(Enemy *t))Caterpillar_RunCrawlAction,
+    (void (*)(Enemy *t))Caterpillar_WaitAndDropIn, (void (*)(Enemy *t))Caterpillar_GlideToSentPose,
+};
+
 /* Runs the caterpillar for a frame: remembers where it was, measures the distance to its target, answers a hit, runs
    its action and moves it, and tells the other players what it started.
    File 1 only. */

@@ -360,6 +360,57 @@ u8 D_006DC3D0[16] = {
 };
 #endif
 
+#ifndef VERSION_F2
+void Eff_PlaySoundCrossHeight();
+void Task_PlaySoundAtFollowedPart();
+void below_freezing_play_ambient_sound();
+void below_freezing_play_fixed_sound();
+void below_freezing_play_flag_sounds();
+void below_freezing_play_kind16_sound();
+void below_freezing_play_low_param_sound();
+void below_freezing_play_yaw_limit_sound();
+void below_freezing_reserve_side_sound();
+void below_freezing_wait_for_event_sound();
+void emit_random_sound_below_height();
+void hive_play_ambient_sound();
+void hive_play_height_sound();
+void repeat_npc_sound();
+void tick_position_sounds();
+void update_periodic_sound_effect();
+void update_z_crossing_sound_effect();
+#endif
+
+#ifndef VERSION_F2
+/* Hellfire */
+void *D_006D4F20[8] = {
+    (void *)update_periodic_sound_effect, (void *)update_z_crossing_sound_effect, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
+/* Outbreak */
+void *D_006DA3A0[8] = {
+    (void *)repeat_npc_sound, (void *)emit_random_sound_below_height, (void *)tick_position_sounds, NULL, NULL, NULL,
+    NULL, NULL,
+};
+
+/* Below Freezing Point */
+void *D_006FD720[10] = {
+    (void *)below_freezing_play_yaw_limit_sound, (void *)below_freezing_play_ambient_sound,
+    (void *)below_freezing_play_kind16_sound, (void *)below_freezing_play_low_param_sound,
+    (void *)below_freezing_play_flag_sounds, (void *)below_freezing_play_fixed_sound,
+    (void *)below_freezing_reserve_side_sound, (void *)below_freezing_wait_for_event_sound, NULL, NULL,
+};
+
+/* The Hive */
+void *D_006FD7C0[8] = {
+    (void *)hive_play_height_sound, (void *)hive_play_ambient_sound, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
+/* Decisions, Decisions */
+void *D_00707F30[8] = {
+    (void *)Eff_PlaySoundCrossHeight, (void *)Task_PlaySoundAtFollowedPart, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+#endif
+
 /* Appends the packet that draws one sprite of the map texture and returns where the next one goes.
    Both games. */
 #ifdef NON_MATCHING /* register allocation: the sprite's corner and texture corner are computed into other registers */
