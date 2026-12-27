@@ -720,8 +720,14 @@ void __cnet_bgProg_ReadRoomRule(void) {
     }
 }
 
+int UsLobby_GetPlace(u8 kind);
+
 /* The ids of the games, by room number, which counts from 1. */
 #define US_GAME_IDS ((UsWorldId *)((u8 *)&CnetSys_w + US_AT(0x363D8)))
+
+#ifdef VERSION_F2
+extern UsWorldId gUsGameIdsFrom1[];             /* 0x680DEC: US_GAME_IDS from room 1, as File 2's code names it */
+#endif
 
 typedef struct UsCreated {
     s32 unk0;
@@ -733,12 +739,22 @@ typedef struct UsCreated {
 void UsLobby_OnGameCreated(UsResult *result, UsCreated *made) {
     US_ANSWERED();
     if (result->status == 0) {
+#ifdef VERSION_F2
+        int n;
+
+        CnetSys_w.burst[6].res = 1;
+        gUsInGame = 1;
+        n = (u16)UsLobby_GetPlace(2) - 1;
+        gUsGameIdsFrom1[n].id = made->id;
+        strcpy(CnetSys_w.room[n].name, (char *)&CnetSys_w + 0x16CA);
+#else
         int n = US(u8, 0x3BDC);
 
         CnetSys_w.burst[6].res = 1;
         gUsInGame = 1;
         US_GAME_IDS[n].id = made->id;
         strcpy(CnetSys_w.room[n - 1].name, &US(char, 0x1636));
+#endif
     } else if (result->status == 0x27) {
         CnetSys_w.burst[6].res = 2;
     }
@@ -966,7 +982,7 @@ int UsFront_5A2870(u16 lobby) {
 }
 
 /* The game's settings, after the ten lobbies. */
-void *UsInfo_Game(void) {
+static void *UsInfo_Game(void) {
     return (u8 *)gUsGameInfo + 0x12FC;
 }
 
@@ -2682,6 +2698,534 @@ int UsLobby_StartFind(char *name, void (*cb)()) {
 }
 
 /* The library's answer to burst job 16's request for the world the player is in. */
+#ifdef VERSION_F2
+/* One choice of a rule: its name, and the value it has in the settings a game is made with. */
+typedef struct UsRuleChoice {
+    char name[0x1E];
+    u8 value[2];
+} UsRuleChoice;
+
+/* One of a game's rules as File 2 lists it: its name, where its value goes in the settings a game is made with and
+   how long the value is, and its choices. */
+typedef struct UsRuleValues {
+    char name[0x1D];
+    u8 at;              /* 0x1D */
+    u8 length;          /* 0x1E */
+    s8 count;           /* 0x1F */
+    UsRuleChoice choices[8];
+} UsRuleValues;
+
+/* Which choice of a rule a list of settings takes: the fixed one, or the next of the choices handed in. */
+typedef struct UsRulePick {
+    s8 rule;
+    s8 choice;
+    s8 asked;           /* not 0: the player chooses, and the choice is the next byte of the list handed in */
+    s8 perm;
+} UsRulePick;
+
+/* Fills the room rule entries for the rules of a list that the player chooses; returns how many there are. */
+u8 UsGame_ReadRules(CNET_RULEENT *e, int unused, u8 count, UsRulePick *pick, UsRuleValues *rules) {
+    int i;
+    int j;
+    u8 made = 0;
+
+    for (i = 0; i < count; i++) {
+        if (pick->asked != 0) {
+            UsRuleValues *rule = &rules[pick->rule];
+            u16 n = rule->count;
+
+            e->numof = n;
+            strcpy(e->head, rule->name);
+            e->perm = pick->perm;
+            e->now = pick->choice;
+            for (j = 0; j < n; j++) {
+                strcpy(e->names + j * 0x41, rule->choices[j].name);
+            }
+            e++;
+            made++;
+        }
+        pick++;
+    }
+    return made;
+}
+
+/* Writes the values of count rules into a game's settings; returns how many of the choices handed in it used. */
+u8 UsGame_WriteRuleValues(u8 *out, u8 *in, u8 count, UsRulePick *pick, UsRuleValues *rules) {
+    u8 next = 0;
+    int i;
+    int j;
+
+    for (i = 0; i < count; i++) {
+        UsRuleValues *rule;
+        u8 choice;
+
+        if (pick->asked == 0) {
+            choice = (u8)pick->choice;
+        } else {
+            choice = in[next++];
+        }
+        rule = &rules[pick->rule];
+        for (j = 0; j < rule->length; j++) {
+            out[rule->at + j] = rule->choices[choice].value[j];
+        }
+        pick++;
+    }
+    return next;
+}
+
+/* Fills the room rule entries for a lobby slot's two packed rules, each when the player chooses it. The first one's
+   byte holds the lowest and highest choice the lobby allows and the choice now, two bits each; the second one's the
+   highest choice and the choice now, three bits each. Returns how many entries it filled. */
+u8 UsGame_ReadPackedRules(CNET_RULEENT *e, int unused, int count, UsRulePick *pick, UsRuleValues *rules) {
+    int j;
+    u8 made = 0;
+    UsRuleValues *rule;
+    u16 n;
+
+    if (pick->asked != 0) {
+        int low = (pick->choice >> 2) & 3;
+
+        n = ((pick->choice >> 4) & 3) - low + 1;
+        e->numof = n;
+        e->now = (pick->choice & 3) - low;
+        rule = &rules[pick->rule];
+        strcpy(e->head, rule->name);
+        e->perm = pick->perm;
+        for (j = 0; j < n; j++) {
+            strcpy(e->names + j * 0x41, rule->choices[j + low].name);
+        }
+        made++;
+        e++;
+        pick++;
+    }
+    if (pick->asked != 0) {
+        n = ((pick->choice >> 3) & 7) + 1;
+        e->numof = n;
+        e->now = pick->choice & 7;
+        rule = &rules[pick->rule];
+        strcpy(e->head, rule->name);
+        e->perm = pick->perm;
+        for (j = 0; j < n; j++) {
+            strcpy(e->names + j * 0x41, rule->choices[j].name);
+        }
+        made++;
+    }
+    return made;
+}
+
+/* The choices made for a game's rules, as the player who made the game carries them. */
+typedef struct UsChosen {
+    u16 count;
+    u8 unk2[7];
+    u8 now[7];          /* 0x09 */
+} UsChosen;
+
+/* A player's data in the library's list of a game's players. */
+typedef struct UsPlayerState {
+    u8 unk0[0xDC];
+    u8 hasChosen;       /* 0xDC not 0: this player carries the game's choices */
+    u8 unkDD[3];
+    UsChosen chosen;    /* 0xE0 */
+} UsPlayerState;
+
+extern UsChosen gUsChosen;                      /* 0x682530 */
+extern u8 gUsMemberCount;
+
+/* The library's answer to the room rule job's question, a part of the list of the game's players: keeps the choices
+   made for the game's rules from the player who carries them. */
+void UsLobby_OnRuleRoomPlayers(UsResult *result, UsPlayerList *list) {
+    UsPlayerState data;
+    UsPlayer *player;
+    u8 *from;
+    int count;
+    int i;
+    u8 *has;
+    UsChosen *chosen;
+
+    US_ANSWERED();
+    if (result->status == 0) {
+        count = list->count;
+        player = list->players;
+        from = (u8 *)player;
+        for (i = 0, from += 0x18, has = &data.hasChosen, chosen = &data.chosen; i < count; i++) {
+            memcpy(&data, from, 0xF0);
+            if (*has != 0) {
+                gUsChosen = *chosen;
+            }
+            player = (UsPlayer *)(player->data + player->size);
+            gUsMemberCount++;
+            from = (u8 *)player;
+            from += 0x18;
+        }
+        if (result->more != 1 || result->left == 0) {
+            CnetSys_w.burst[5].res = 1;
+        }
+    } else if (result->status == 0x27) {
+        CnetSys_w.burst[5].res = 2;
+    }
+}
+
+int Snap_RequestGamePlayers(int connection, int game, void (*cb)());
+char *UsInfo_Lobby14D(u16 lobby);
+void UsGame_ReadSettings2(int mode, int value);
+extern u8 gUsMemberCount;
+
+/* File 2's burst job 5: reads a room's settings. In a game they come from the lobby the player is in, and the room
+   takes the lobby's game name; otherwise the job first asks for the room's players, whose answer carries the choices
+   made (UsLobby_OnRuleRoomPlayers), and then reads the settings with them. */
+void UsLobby_RoomRuleJob(void) {
+    CNET_BURST *b = &CnetSys_w.burst[5];
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->res = 0;
+            if (gUsInGame != 0) {
+                b->x21 = 2;
+                UsGame_ReadSettings2(0, 0);
+                if (CnetSys_w.ruletbl.name_perm == 0) {
+                    memcpy(CnetSys_w.room[b->x14 - 1].name, UsInfo_Lobby14D((u16)UsLobby_GetPlace(0) - 1), 15);
+                }
+            } else {
+                b->x21++;
+                gUsMemberCount = 0;
+                Snap_RequestGamePlayers(US(s32, 0x35500), US_GAME_IDS[b->x14].id, UsLobby_OnRuleRoomPlayers);
+            }
+            break;
+        case 1:
+            if (b->res == 1) {
+                b->x21++;
+                b->res = 0;
+                UsGame_ReadSettings2(1, CnetSys_w.room[b->x14 - 1].prop);
+            } else if (b->res == 2) {
+                b->x21 = 16;
+            }
+            break;
+        case 2:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 16:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+extern u16 gUsPlayerLimits2[];                  /* 0x6270A0: the most players, by choice */
+extern s32 gUsTimeLimits2[];                    /* 0x6270B0: the time limit in frames, by choice */
+extern s32 gUsPlazaFlags[];                     /* 0x6270CC: a game's flags for the plaza it is made in */
+extern s32 gUsPingFlags[];                      /* 0x6270F0: a game's flags for the best of the player's pings */
+extern u32 gUsPingLimit;                        /* 0x682610 */
+extern u16 gUsRoomPlayers;                      /* 0x64C7E0 */
+extern u8 gUsMatchSize;                         /* 0x682605 */
+extern u8 gUsOutTail[0x10];
+extern s32 gUsNet38;
+extern s32 gUsGameTime;
+extern s32 gUsGameTimeStart;
+extern u8 gUsMatchMin;
+extern u8 gUsMatchMinOn;
+extern u8 gUsOutMessage[0xF0];
+char *UsInfo_Lobby15D(u16 lobby);
+void UsLobby_OnJob6Done(UsResult *result);
+void UsLobby_OnGameCreated(UsResult *result, UsCreated *made);
+int Snap_CreateGame(int connection, char *name, char *password, u16 players, int unk, int value, void (*cb)());
+int Snap_SetUserData(int connection, void *data, void (*cb)());
+
+/* The room being made, in File 2's work area: its name, its password and the choice made for each rule. */
+typedef struct UsRoomView {
+    u8 unk0[0x16CA];
+    char name[0x21];    /* 0x16CA */
+    char password[9];   /* 0x16EB */
+    u8 choices[0x20];   /* 0x16F4 */
+} UsRoomView;
+extern UsRoomView gUsRoomView;                  /* 0x64C8B0, the address of CnetSys_w */
+#define US_ROOM gUsRoomView
+
+/* File 2's burst job 6: makes the game for the room being set up, and reports the result. The number of players and
+   the time limit come from the lobby slot's two packed rules (the player's choice where the slot lets the player
+   choose), or from the slot as it is in the other kind of lobby. The choices made go out with the player's own data
+   first, then the game is made. */
+void UsLobby_MakeGameJob(void) {
+    CNET_BURST *b = &CnetSys_w.burst[6];
+    CNET_RES res;
+    u16 limits[4];
+    int flags;
+    u8 low;
+    u8 high;
+    u8 count;
+    u8 *src;
+    u8 *slot;
+    u8 choice;
+    int i;
+    u32 limit;
+    u8 best;
+    s32 time;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->res = 0;
+            src = US_ROOM.choices;
+            memset(gUsOutTail, 0, 0x10);
+            slot = (u8 *)UsInfo_LobbySlot((u16)UsLobby_GetPlace(0) - 1, (u16)UsFront_5B3220());
+            count = CnetSys_w.ruletbl.unk_0x2;
+            memset(limits, 0, sizeof(limits));
+            low = ((s8)slot[0] >> 2) & 3;
+            high = ((s8)slot[0] >> 4) & 3;
+            if (UsFront_5B3220() == 0) {
+                u8 n = high - low + 1;
+
+                for (i = 0; i < n; i++) {
+                    limits[i] = gUsPlayerLimits2[i + low];
+                }
+                if (((s8)slot[0] >> 7) & 1) {
+                    choice = *src++;
+                } else {
+                    choice = (s8)slot[0] & 3;
+                }
+                gUsRoomPlayers = limits[choice];
+            } else {
+                gUsMatchMin = low + 1;
+                gUsMatchSize = high + 1;
+                gUsRoomPlayers = gUsPlayerLimits2[high];
+                choice = high;
+            }
+            gUsMatchMinOn = 0;
+            flags = choice & 3;
+            if (UsFront_5B3220() == 0) {
+                if (((s8)slot[1] >> 7) & 1) {
+                    choice = *src;
+                } else {
+                    choice = (s8)slot[1] & 7;
+                }
+                time = gUsTimeLimits2[choice];
+                gUsGameTime = time;
+                gUsGameTimeStart = time;
+            } else {
+                choice = (s8)slot[1] & 0x3F;
+                gUsMatchMinOn = choice;
+                time = choice * 300;
+                gUsGameTime = time;
+                gUsGameTimeStart = time;
+            }
+            flags |= (choice & 7) << 2;
+            if ((s8)count < 0) {
+                count = 0;
+            }
+            for (i = 0; i < count; i++) {
+                ((u8 *)&CnetSys_w)[i + 0x35C79] = ((u8 *)&CnetSys_w)[i + 0x16F4];
+            }
+            *(u16 *)gUsOutTail = CnetSys_w.ruletbl.unk_0x2;
+            if (UsFront_5B3220() == 0) {
+                if (CnetSys_w.ruletbl.pw_perm == 0) {
+                    slot = (u8 *)UsInfo_Lobby15D((u16)UsLobby_GetPlace(0) - 1);
+                    memset(US_ROOM.password, 0, 9);
+                    memcpy(US_ROOM.password, slot, 8);
+                }
+                if (US_ROOM.password[0] != 0) {
+                    flags |= 0x80;
+                }
+            }
+            flags <<= 8;
+            flags |= gUsPlazaFlags[(u16)UsLobby_GetPlace(1)];
+            best = 0;
+            limit = gUsPingLimit;
+            for (i = 1; i < 4; i++) {
+                u32 ping = *(u32 *)((u8 *)&CnetSys_w + i * 4 + 0x35D60);
+
+                if (ping < limit) {
+                    limit = ping;
+                    best = i;
+                }
+            }
+            flags |= gUsPingFlags[best];
+            flags |= gUsNet38;
+            gUsNet38 = flags;
+            memcpy(gUsOutMessage + 0xE0, gUsOutTail, 0x10);
+            gUsOutMessage[0xDC] = 1;
+            Snap_SetUserData(US(s32, 0x35500), gUsOutMessage, UsLobby_OnJob6Done);
+            break;
+        case 1:
+            if (b->res == 1) {
+                b->x21++;
+                b->res = 0;
+                Snap_CreateGame(US(s32, 0x35500), US_ROOM.name, US_ROOM.password,
+                                gUsRoomPlayers, 1, gUsNet38 << 1, UsLobby_OnGameCreated);
+            } else if (b->res == 2) {
+                res.val = -1;
+                b->state = 0;
+                b->x21 = 0;
+                b->cb(&res, &res);
+            }
+            break;
+        case 2:
+            if (b->res == 1) {
+                gUsGameState = 1;
+                res.val = 0;
+                b->state = 0;
+                b->x21 = 0;
+                b->cb(&res, &res);
+                CnetSys_w.rcat = 0x10;
+                CnetSys_w.last_id = UsLobby_GetPlace(2);
+                _cnet_Return_CallBack(0x18);
+            } else if (b->res == 2) {
+                res.val = -1;
+                b->state = 0;
+                b->x21 = 0;
+                b->cb(&res, &res);
+            }
+            break;
+        }
+    }
+}
+
+/* A request whose answer goes to a callback of its own: the library's number for it and the callback. */
+typedef struct UsWaiter {
+    s32 seq;
+    void (*cb)(UsResult *result, void *data);
+} UsWaiter;
+
+/* The two lists of ten are in the work area (0x35CE0 and 0x35C90); the code reads them through it and takes the
+   callback through the lists' own names. */
+#define US_WAITER_SEQ(w, at) (*(s32 *)((w) + (at)))
+#define US_WAITER_CB(w, at) (*(void **)((w) + (at) + 4))
+extern UsWaiter gUsWaitersA[10];                /* 0x682590 */
+extern UsWaiter gUsWaitersB[10];                /* 0x682540 */
+
+/* The library's answer to one of the first ten waiting requests: hands it to the request's callback, once. */
+void UsLobby_OnWaiterA(UsResult *result, void *data) {
+    int i;
+
+    US_ANSWERED();
+    for (i = 0; i < 10; i++) {
+        u8 *w = (u8 *)&CnetSys_w + i * 8;
+
+        if (US_WAITER_SEQ(w, 0x35CE0) == result->number && US_WAITER_CB(w, 0x35CE0) != 0) {
+            void (*cb)(UsResult *, void *) = gUsWaitersA[i].cb;
+
+            gUsWaitersA[i].cb = 0;
+            cb(result, data);
+            return;
+        }
+    }
+}
+
+/* The same for the second ten. */
+void UsLobby_OnWaiterB(UsResult *result, void *data) {
+    int i;
+
+    US_ANSWERED();
+    for (i = 0; i < 10; i++) {
+        u8 *w = (u8 *)&CnetSys_w + i * 8;
+
+        if (US_WAITER_SEQ(w, 0x35C90) == result->number && US_WAITER_CB(w, 0x35C90) != 0) {
+            void (*cb)(UsResult *, void *) = gUsWaitersB[i].cb;
+
+            gUsWaitersB[i].cb = 0;
+            cb(result, data);
+            return;
+        }
+    }
+}
+
+extern UsRuleValues gUsRules[];                 /* 0x625BD0: the rules every game has */
+int UsFront_5B3220(void);
+
+extern UsRuleValues gUsPackedRules[];           /* 0x626E60: the two rules a lobby slot packs into a byte each */
+int UsInfo_LobbyFlag0(u16 lobby);
+int UsInfo_LobbyFlag1(u16 lobby);
+
+/* File 2: fills the room rule table the Japanese server would send, from the slot of the lobby the player is in:
+   its two packed rules, its own list and the list that goes by the lobby info's rules, each rule only when the
+   player chooses it. With mode 0 the name and password permissions come from the lobby; with mode 1 the choices
+   made for the game the player is in are put in place. */
+void UsGame_ReadSettings2(int mode, int value) {
+    UsRulePick packed[2];
+    u8 *slot;
+    u16 lobby;
+    u8 n;
+    int total;
+    CNET_RULEENT *e;
+    int i;
+
+    memset(&CnetSys_w.ruletbl, 0, 0x294A3);
+    lobby = (u16)UsLobby_GetPlace(0) - 1;
+    slot = (u8 *)UsInfo_LobbySlot(lobby, (u16)UsFront_5B3220());
+    memset(packed, 0, sizeof(packed));
+    packed[0].rule = 0;
+    packed[0].choice = (s8)slot[0] & 0x3F;
+    packed[0].asked = ((s8)slot[0] >> 7) & 1;
+    packed[0].perm = ((s8)slot[0] >> 6) & 1;
+    packed[1].rule = 1;
+    packed[1].choice = (s8)slot[1] & 0x3F;
+    packed[1].asked = ((s8)slot[1] >> 7) & 1;
+    packed[1].perm = ((s8)slot[1] >> 6) & 1;
+    n = UsGame_ReadPackedRules(CnetSys_w.ruletbl.e, 0, 2, packed, gUsPackedRules);
+    total = n + (u8)UsGame_ReadRules(&CnetSys_w.ruletbl.e[n], 1, slot[2], (UsRulePick *)(slot + 3), gUsRules);
+    n = UsGame_ReadRules(&CnetSys_w.ruletbl.e[total], 2, slot[0x2B], (UsRulePick *)(slot + 0x2C), UsInfo_Game());
+    CnetSys_w.ruletbl.unk_0x2 = n + total;
+    switch (mode & 0xFF) {
+    case 0:
+        CnetSys_w.ruletbl.name_perm = UsInfo_LobbyFlag0((u16)UsLobby_GetPlace(0) - 1);
+        CnetSys_w.ruletbl.pw_perm = UsInfo_LobbyFlag1((u16)UsLobby_GetPlace(0) - 1);
+        break;
+    case 1:
+        memset((u8 *)&CnetSys_w + 0x16CA, 0, 0x4A);
+        e = CnetSys_w.ruletbl.e;
+        for (i = 0; i < gUsChosen.count; i++) {
+            u8 *w = (u8 *)&CnetSys_w + i;
+            u8 now = w[0x35C89];
+
+            w[0x16F4] = now;
+            e->now = now;
+            e++;
+        }
+        break;
+    }
+}
+
+/* Writes the settings of the game the player is making. The choices the player made are in the work area; a lobby
+   slot whose first or second flag is set does without the first of them. The slot's own picks go by the rules every
+   game has, and its second list by the rules the lobby info came with. */
+void UsGame_WriteSettings(u8 *out) {
+    u16 lobby = (u16)UsLobby_GetPlace(0) - 1;
+    u8 *slot = (u8 *)UsInfo_LobbySlot(lobby, (u16)UsFront_5B3220());
+    u8 in[0x20];
+    u8 *src;
+    u8 n;
+    u8 used;
+    int i;
+
+    memset(in, 0, sizeof(in));
+    n = *((u8 *)&CnetSys_w + 0x7946);
+    src = (u8 *)&CnetSys_w + 0x16F4;
+    if (((s8)slot[0] >> 7) & 1) {
+        n--;
+        src++;
+    }
+    if (((s8)slot[1] >> 7) & 1) {
+        n--;
+        src++;
+    }
+    if ((s8)n < 0) {
+        n = 0;
+    }
+    for (i = 0; i < n; i++) {
+        in[i] = src[i];
+    }
+    used = UsGame_WriteRuleValues(out, in, slot[2], (UsRulePick *)(slot + 3), gUsRules);
+    UsGame_WriteRuleValues(out, &in[used], slot[0x2B], (UsRulePick *)(slot + 0x2C), UsInfo_Game());
+}
+#endif
+
 #ifdef VERSION_F2
 /* File 2: the same as UsLobby_StartFind, for a search that also says whether the player found is in a game that
    has started. */
