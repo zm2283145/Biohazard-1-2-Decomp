@@ -281,7 +281,8 @@ def externalize_literals(path):
     return out
 
 
-def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False, us_layout=False):
+def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False, us_layout=False,
+                     file2_region=None):
     if pal_sources and game != "f2":
         raise ValueError("the PAL source overrides are specific to File 2")
     if pal_actors and game != "f1":
@@ -303,6 +304,10 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
         output = output.with_name(game + "_ver")
     if us_layout:
         output = output.with_name(game + "_us")
+    if file2_region:
+        if game != "f2":
+            raise ValueError("the regional File 2 layout is specific to File 2")
+        output = ROOT / "build" / file2_region.lower() / "f2_layout"
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
@@ -319,12 +324,14 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             flags += " -DVERSION_F2_PAL"
         elif us_layout:
             flags += " -DVERSION_F1_US"
+        elif file2_region:
+            flags += " -DVERSION_F2_" + file2_region
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, exe, flags, [f"-DVERSION_{game.upper()}"],
                                 raw, source, dict(os.environ, MWCIncludes="."))
-        if result.returncode and (pal_enemy_ver or us_layout):
+        if result.returncode and (pal_enemy_ver or us_layout or file2_region):
             continue  # VER() of something that is not a number: no such variant
         if result.returncode:
             raise SystemExit(source + "\n" + result.stdout + result.stderr)
@@ -1694,7 +1701,7 @@ def pal_layouts(early, late):
     return (added | moved) - conflicts
 
 
-def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=()):
+def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=(), same_game=None):
     # SLES_515.89 uses the later layout in parts of GAME.BIN (e.g. Enemy.sceneFlag at 0xBC1).
     # Try only the very same C functions already verified in File 1. Never mix objects within
     # a file. Recheck all placements together before corroborating relocations and linking.
@@ -1703,7 +1710,7 @@ def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=()):
         shared = [f for f in variants if (f.source, f.name) in eligible]
         if not shared:
             continue
-        game = shared[0].game if shared[0].game == "f1" else None
+        game = shared[0].game if shared[0].game == "f1" else same_game
         rebuilt = {f.source for f in shared}
         mixed = [f for f in functions if f.source not in rebuilt] + shared
         chosen = pal_layouts(find_placements(functions, overlay, base, size, game),
@@ -1783,7 +1790,11 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
     if version == "SLES_515.89":
         functions = file1_pal(functions, later, actors, overlay, base, size, enemy_ver)
     elif us_layout:
-        functions = file1_pal(functions, (), us_layout, overlay, base, size)
+        # The same whole-file choice for a US File 1 disc (VERSION_F1_US) and for the US and PAL discs of File 2
+        # (VERSION_F2_US, VERSION_F2_PAL): a file is rebuilt with the disc's own layout only where that adds
+        # placements and moves none.
+        functions = file1_pal(functions, (), us_layout, overlay, base, size,
+                              same_game="f2" if spec["game"] == "f2" else None)
     placements = find_placements(functions, overlay, base, size, spec["game"])
     placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
     us_main = loaded_sections(version)["main"]
@@ -1857,13 +1868,16 @@ def main():
             enemy_ver = list(compile_gameplay("f1", manifest, pal_actors=True, pal_enemy_ver=True))
             verify(version, functions, inputs, compiled["f2"], actors, enemy_ver)
         elif version == "SLES_533.19":
-            verify(version, file2_pal(functions, manifest), inputs)
+            layout = list(compile_gameplay("f2", manifest, file2_region="PAL"))
+            verify(version, file2_pal(functions, manifest), inputs, us_layout=layout)
         elif VERSIONS[version]["game"] == "f1":
             if "f1_us" not in compiled:
                 compiled["f1_us"] = list(compile_gameplay("f1", manifest, us_layout=True))
             verify(version, functions, inputs, us_layout=compiled["f1_us"])
         else:
-            verify(version, functions, inputs)
+            if "f2_us" not in compiled:
+                compiled["f2_us"] = list(compile_gameplay("f2", manifest, file2_region="US"))
+            verify(version, functions, inputs, us_layout=compiled["f2_us"])
 
 
 if __name__ == "__main__":
