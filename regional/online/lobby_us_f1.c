@@ -64,8 +64,8 @@ int UsNet_RequestGameList(int connection, int world, void *done);   /* the main 
 void UsLobby_OnGameList();                      /* 0x588DF0 */
 
 /* Notes which place is being entered at one level. */
-void UsLobby_SetEntering(u8 level, u8 place) {
-    switch (level) {
+static void UsLobby_SetEntering(int level, int place) {
+    switch (level & 0xFF) {
     case 0:
         US(u8, 0x3BD0) = place;
         break;
@@ -74,6 +74,24 @@ void UsLobby_SetEntering(u8 level, u8 place) {
         break;
     case 2:
         US(u8, 0x3BD2) = place;
+        break;
+    }
+}
+
+/* The place being entered at one level is now the one the player is in. The Japanese source has this function too
+   (src/online/lobby/talking_to_the_server/cnlbs.c), and the report counts it there. It is repeated here because the
+   functions of this file that call it were compiled knowing which registers it leaves alone, which the compiler
+   only knows of a function private to the file. */
+static void __cnet_SetEntryFloorInfo(int kind) {
+    switch (kind & 0xFF) {
+    case 0:
+        US(u8, 0x3BDA) = US(u8, 0x3BD0);
+        break;
+    case 1:
+        US(u8, 0x3BDB) = US(u8, 0x3BD1);
+        break;
+    case 2:
+        US(u8, 0x3BDC) = US(u8, 0x3BD2);
         break;
     }
 }
@@ -543,6 +561,139 @@ void UsLobby_LeaveEverything(void) {
             break;
         }
     }
+}
+
+/* Gives the number of rooms in the list. */
+int UsLobby_GetRoomCount(u16 *count) {
+    *count = US(u16, 0x3BCE);
+    return 0;
+}
+
+/* Gives the last number received. */
+int UsLobby_GetLastNumber(u16 *number) {
+    *number = US(u16, 0x12E6);
+    return 0;
+}
+
+/* Gives the number of players in the annex. */
+int UsAnnex_GetPlayerCount(int unused, u16 *count) {
+    *count = US(u16, 0x2EBCC);
+    return 0;
+}
+
+/* Gives the number of members listed for the annex. */
+int UsAnnex_GetMemberCount(u16 *count) {
+    *count = US(u16, 0x2EBCA);
+    return 0;
+}
+
+/* Asks for the number of players in the annex. The US service has no such request: the answer is ready at once.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int Annex_RequestPlayerCount(int cb) {
+    US(u8, 0x12A0) = 0;
+    UsLobby_ReportResult(cb);
+    return 0;
+}
+
+typedef struct UsDate {
+    s16 part[3];
+} UsDate;
+
+/* Copies the three numbers kept at 0x2C78. */
+void UsLobby_GetDate(UsDate *out) {
+    *out = US(UsDate, 0x2C78);
+}
+
+/* Moves burst job 16 on to step 2. */
+void UsLobby_AdvanceJob16(void) {
+    CnetSys_w.burst[16].x21 = 2;
+}
+
+/* The library's answer to burst job 7. */
+void UsLobby_OnJob7(UsResult *result) {
+    if (result->status == 0) {
+        CnetSys_w.burst[7].res = 1;
+    } else if (result->status == 0x27) {
+        CnetSys_w.burst[7].res = 2;
+    }
+}
+
+extern u8 gUsGameState;                         /* 0x679351 */
+
+/* The game the player is in starts: tells the lobby's event handler. */
+int UsLobby_GameStarts(void) {
+    gUsGameState = 3;
+    _cnetEvent_JumpCallBack(1, 0);
+    return 0;
+}
+
+/* The answer to burst job 15's request. */
+void UsLobby_OnJob15(CNET_RES *answer) {
+    CNET_RES res = *answer;
+
+    if (res.val == 0) {
+        CnetSys_w.burst[15].res = 1;
+    } else {
+        CnetSys_w.burst[15].res = 2;
+    }
+}
+
+/* What the library keeps about the game the player is in; the main executable holds the pointer. */
+typedef struct UsGameInfo {
+    u8 unk0[0x12];
+    s16 unk12;
+    s8 busy;
+    s8 unk15;
+    char name[0xF];
+    char unk25[1];
+} UsGameInfo;
+
+extern UsGameInfo *gUsGameInfo;                 /* 0x35E2FC */
+
+int UsGame_SettingsBusy(void) {
+    return gUsGameInfo->busy;
+}
+
+char *UsGame_SettingsName(void) {
+    return gUsGameInfo->name;
+}
+
+int UsGame_Settings15(void) {
+    return gUsGameInfo->unk15;
+}
+
+char *UsGame_Settings25(void) {
+    return gUsGameInfo->unk25;
+}
+
+s16 UsGame_Settings12(void) {
+    return gUsGameInfo->unk12;
+}
+
+/* Makes room id. The US service makes the game later, when its settings are sent (burst job 6), so this only notes
+   the room and reports success at once.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/net_levels_enter.c. */
+int cnLBS_RoomCreate(int id, void (*done)()) {
+    CNET_RES res;
+
+    UsLobby_SetEntering(2, id);
+    __cnet_SetEntryFloorInfo(2);
+    gUsInGame = 1;
+    res.val = 0;
+    done(&res, &res);
+    return 0;
+}
+
+/* Asks for a room's two counts of users entered for the match. The US service has none: both become 0 and the
+   answer is ready at once.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbse.c. */
+int cnLBS_Read_MatchEntryJoinUser(int room, int cb) {
+    CnetSys_w.room[(u16)room - 1].ma = 0;
+    CnetSys_w.room[(u16)room - 1].mb = 0;
+    CnetSys_w.last_id = room;
+    US(u8, 0x12A0) = 0;
+    UsLobby_ReportResult(cb);
+    return 0;
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The

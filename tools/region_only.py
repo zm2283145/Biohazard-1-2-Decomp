@@ -259,6 +259,13 @@ def verify(version):
                 # A data section the object has but the list does not place links far away, so the code that loads
                 # from it cannot match: no need to look for those here.
                 needs = [s for s in refs.get(section, ()) if s in placed and s != section]
+                if size is None and names.get(module, {}).get(row["name"]) == row["address"]:
+                    # A verified link already has this function here under this name, and counts it. The regional
+                    # source may hold it too, so that its file is whole and compiles as the original did; the copy
+                    # must still give the disc's bytes, and it earns nothing.
+                    if why:
+                        failed.append((row["name"], why))
+                    continue
                 if size is None:
                     why = why or "its address is not the start of a function without a match"
                 elif len(code) > size or any(text[row["address"] - base + len(code):row["address"] - base + size]):
