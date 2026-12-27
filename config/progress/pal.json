@@ -1,5 +1,5 @@
 {
-  "inputs": "ca686a2a0fb0f25f0fe30c9125a6b30be5ee5eeb481cc77bea390e233a5f493c",
+  "inputs": "2b435231bfdb63960fbf0a4085ec60acf68b0644c0681c28805c4c6c89d966b2",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,11 +11,11 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "4685ded84d44d330c3080b6dad19cc1af7fdb2116aa040b961cbecd2254bff14",
-    "objects": "7ddbb3b27cec3eb3f12d87bfd6670ab21f2ce80704325254a516cd38f8ac8796",
-    "functions": "bb2859eb888945b198fdc9733f72c8081dda4f549d083e8bfeb0a772e940b231",
-    "regional": "a9ec6c7b573d2092f5b49312dc4845c28ec1078415fda2ed9ea8bc66d0081b38",
-    "report": "812f4a002acbcfefee6b0f370b73a599833448d91ca83eb99eaf7d7efa40c6be",
+    "audit": "dd416ba89fc798259075d988b51ba34d50aff4119b40cbac822afd3024831946",
+    "objects": "a6726f316fcc21b8def4aad8afb2050e09a05b44902cf413c54499a290777e78",
+    "functions": "45f48a8fcfbbadac8a45e210cba0064dc73ffbf5b6b30ad915849bc9e9fd7a97",
+    "regional": "f83191737d9fb892dbed10d8bee3aad0162f95201605d551dbe61393749d051f",
+    "report": "1c9c275a75c4394c698334b7f2115c2e3c674c79d7d694e69db2568d0f0d54d1",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -118,6 +118,16 @@
         "size": 28
       },
       {
+        "name": "Job_RunLightPuzzleB",
+        "address": 7292160,
+        "size": 56
+      },
+      {
+        "name": "Job_RunDialLock",
+        "address": 7292224,
+        "size": 40
+      },
+      {
         "name": "select_interaction_response_code_from_actor_policy_and_contact_candidate",
         "address": 7292304,
         "size": 40
@@ -176,6 +186,16 @@
         "name": "Job_OfferItem135Use",
         "address": 7292784,
         "size": 32
+      },
+      {
+        "name": "Job_ClaimSpotAndRunPoseAction",
+        "address": 7292816,
+        "size": 40
+      },
+      {
+        "name": "Job_ClaimSpotAndQueueReaction3",
+        "address": 7292864,
+        "size": 28
       },
       {
         "name": "Npc_StepWay",
@@ -703,6 +723,11 @@
         "size": 24
       },
       {
+        "name": "Char_StepPickUp",
+        "address": 7299744,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7299776,
         "size": 24
@@ -968,6 +993,11 @@
         "size": 28
       },
       {
+        "name": "Actor_PlaceFromScenarioRecord",
+        "address": 7308400,
+        "size": 32
+      },
+      {
         "name": "Job_SlideModelSlotPair",
         "address": 7308448,
         "size": 28
@@ -976,6 +1006,11 @@
         "name": "Job_RunSevenStopLiftMenu",
         "address": 7308496,
         "size": 36
+      },
+      {
+        "name": "Job_RunLightPuzzle",
+        "address": 7308544,
+        "size": 56
       },
       {
         "name": "Task_RunCodeEntryWithHint",
@@ -988,6 +1023,11 @@
         "size": 44
       },
       {
+        "name": "tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate",
+        "address": 7308688,
+        "size": 60
+      },
+      {
         "name": "Job_PickOneOfTwoModels",
         "address": 7308752,
         "size": 44
@@ -998,8 +1038,18 @@
         "size": 32
       },
       {
+        "name": "Job_PutFlagsByItemCountAndPair",
+        "address": 7308832,
+        "size": 32
+      },
+      {
         "name": "append_sprite_blend_state",
         "address": 7308928,
+        "size": 24
+      },
+      {
+        "name": "gameplay_ui_update_dispatch",
+        "address": 7309056,
         "size": 24
       },
       {
@@ -1011,10 +1061,14 @@
         "name": "ItemMenu_RunBox",
         "address": 7309360,
         "size": 44
+      },
+      {
+        "name": "update_options_screen",
+        "address": 7309680,
+        "size": 48
       }
     ],
     "lone": [
-      "Actor_PlaceFromRoomData",
       "AlphaHunter_Init",
       "AlphaHunter_Update",
       "CharModel_ReleaseSlotAssets",
@@ -1024,11 +1078,10 @@
       "Char_HeldInLeapingJaws",
       "Char_LinkFace",
       "Char_LoadFaceMotion",
-      "Char_RunItemActionStep",
-      "Char_StepAimAtTarget",
       "Char_StepSideRoll",
       "Char_StepTiltTurn",
       "Char_TakeHitByKind",
+      "Char_TakePendingHit",
       "Char_UpdateFace",
       "Char_UpdateHeadLook",
       "Coll_AddObjectTriangle",
@@ -1040,23 +1093,22 @@
       "Effect_SelectVariant",
       "Enemy58_Init",
       "Enemy_GetAngleToPlayerOrOverride",
-      "Enemy_PickBestPlayer",
       "Enemy_ScoreTargetInView",
       "ErrorPicture_Draw",
-      "GMutant_ChooseNext",
-      "GMutant_Update",
       "GamePhase_BeforeOnlineWait",
-      "GamePhase_WaitForExitRequest",
+      "GamePhase_Start",
       "GameTask_Run",
       "Game_ClearAllSubsystems",
-      "Game_UpdateFrame",
       "GiantBee_Init",
       "GiantBee_WanderInAir",
       "Hit_SweepLine",
       "ItemMenu_RunBox",
       "ItemSlot_GetInfo",
       "Item_Combine",
+      "Job_AskThreeChoicesThenReply",
+      "Job_GiveEventToPlayer",
       "Job_PlayModelCurvesOnCountdowns",
+      "Job_PutFlagsByItemCountAndPair",
       "Job_RandomizeEightFlags",
       "Job_RunLiftMenu",
       "Job_RunSevenStopLiftMenu",
@@ -1065,17 +1117,18 @@
       "Menu_LoadPlayerItems",
       "Moth_Update",
       "MsgPlay_GetModelNode",
-      "Msg_BeginNext",
       "Msg_LoadEventFile",
       "Msg_Play",
       "Msg_ReadEventFile",
-      "Msg_ReleaseForNext",
+      "Msg_ReleaseSceneResources",
       "Neptune_TakeHit",
       "Net_RecvFlagMsg",
       "Player_Step",
+      "Players_Update",
       "Pose_LaunchArc",
       "Room_StepVariantEActor",
       "ScenarioIntro_StartMusic",
+      "Scenario_LoadAllResources",
       "Scenario_LoadData",
       "Scr_StartEvent",
       "SeveredArms_Init",
@@ -1101,13 +1154,12 @@
       "construct_actor_attached_type32_effect_unless_definition_excludes_candidate",
       "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
       "copy_special_item_description",
-      "count_found_files",
       "cycle_ui_subpage",
       "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
       "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
-      "dispatch_room8_four_demo_phases",
       "dispatch_thirty_seven_motion_audio_schedules_and_periodic_event11_candidate",
       "draw_item_file_pages",
+      "draw_item_screen_item_model",
       "draw_menu_page",
       "draw_menu_page_five",
       "find_floor_of_room",
@@ -1128,20 +1180,18 @@
       "func_006CCEE0",
       "func_006D11C0",
       "func_006D1FC0",
+      "gameplay_ui_update_dispatch",
       "get_item_cell_text",
       "init_in_game_menu",
       "initialize_or_restore_actor_slot_models",
-      "initialize_scene_texture_frame_workers",
       "instantiate_enabled_auxiliary_actor_descriptors_for_room_policy",
       "instantiate_scene_global_color_program",
-      "instantiate_scene_render_program_work",
       "interpret_context_filtered_room_script",
       "is_item_page_ready",
       "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
       "lookup_halfword_from_one_two_matching",
       "lookup_route_point_progress_byte",
       "mark_room_seen",
-      "place_inventory_cursor",
       "queue_ground_projected_effect",
       "queue_menu_background",
       "rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate",
@@ -1155,29 +1205,27 @@
       "script_op_set_grid_object_pos",
       "script_op_warp_partner_to_room",
       "search_room_route",
-      "service_compact_record_delayed_route",
       "set_inactive_auxiliary_descriptor_room_position_and_heading",
       "set_remapped_model_slot_style_word",
-      "show_virus_meter",
       "solve_two_link_model_constraint",
+      "swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
       "tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate",
       "tick_variant_f_turn_wait",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
-      "update_aligned_actor",
-      "update_item_page"
+      "update_aligned_actor"
     ]
   },
   "SLES_533.19": {
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "f244d7f9c31f1ce78e7b7c50fc8c846cece715d8cb355769d855c45c628f566e",
-    "objects": "ce1b222570ac4c17e05e7bdbc16f8ab4690d6b7ba487b3a5b915db4cdf285c60",
-    "functions": "6f272f2dca5b3e4c6a834db89638ad83627a65c98dcf5869a839ee285dba7869",
-    "regional": "2eed2e46abc03e0f4a4f3ea01ee98eab463b25e76eb8502bab472b759c64c9f4",
-    "report": "e6618affd438d6f929e601520ec056454b4dba8f02f67124acc139ab6423d2f2",
+    "audit": "1d93c427748cc1c8fa88d9da27eb61202379c3fc9cc818be762e28501a801d97",
+    "objects": "8cb26c0ddf5544a01dd63a5f523f0d6a740291991117220113c296abbc69075b",
+    "functions": "62e411c9bc7836b2dd28eeac6ca25ae4ea691b96088c49d8e1a314b4850c011d",
+    "regional": "aa790df9d2ca2a48a18a6251d760e78ce958479d127604a066728420bf432f2c",
+    "report": "5bd0aa35d4219ca03284b16f8393fb28404a6cd438cfe4e723f7a65c95a45e20",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
@@ -2330,7 +2378,6 @@
       "ItemSlot_GetInfo",
       "ItemSlot_MakeObj",
       "Item_ReloadRoom",
-      "Items_RunTimers",
       "Job_RunSignLock",
       "Job_RunThreeDigitLock",
       "Job_SetLampPattern",
@@ -2389,9 +2436,7 @@
       "dispatch_step_5D7DE0",
       "draw_item_file_pages",
       "draw_menu_page",
-      "draw_visible_auxiliary_actor_callbacks",
       "draw_yes_no_question",
-      "execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate",
       "find_or_claim_first_free_spk_history",
       "find_room_message_block",
       "func_00547530",
@@ -2462,7 +2507,6 @@
       "start_files_background",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
-      "test_selected_control_lock_byte_or_player_BA0_mask80000_candidate",
       "tick_actor_saved_transform_restore_sequence_candidate",
       "update_file_pages_menu",
       "update_nearest_npc_choice",
