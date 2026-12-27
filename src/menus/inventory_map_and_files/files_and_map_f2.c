@@ -52,7 +52,6 @@ void init_files_background(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern DrawObjFull gPlayers[];
 extern u8 gOpenMenuPage[];
 extern u8 *gMapDefinition;
-extern s32 D_00740AD0[];
 s32 start_object_stream();
 
 u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h);
@@ -103,6 +102,36 @@ void draw_menu_border(void);
 void draw_menu_backdrop(void);
 extern RoomObjRec gRoomObjects[];
 void func_00688950(RoomObjRec *r);
+
+void Enemy58_RunBrokenAction();
+void func_006B4D50();
+void func_006B4F70();
+void func_006B4FE0();
+void func_006B50A0();
+void func_006B5120();
+void func_006B5390(void);
+
+void (*D_0073F160[4])(Enemy *) = {
+    (void (*)(Enemy *))func_006B4D50,
+    (void (*)(Enemy *))func_006B4F70,
+    (void (*)(Enemy *))func_006B5120,
+    (void (*)(Enemy *))Enemy58_RunBrokenAction,
+};
+
+void (*D_0073F190[8])(Enemy *) = {
+    (void (*)(Enemy *))func_006B5390,
+    (void (*)(Enemy *))func_006B5390,
+    (void (*)(Enemy *))func_006B4FE0,
+    (void (*)(Enemy *))func_006B50A0,
+    (void (*)(Enemy *))func_006B5390,
+    NULL,
+    NULL,
+    NULL,
+};
+
+s32 D_00740AD0[8] = {
+    42, 43, 42, 41, 42, 41, 44, 42,
+};
 
 /* Starts the stream channel for the scene named by the current scenario and scene key, when it has a sound file.
    File 2 only. */

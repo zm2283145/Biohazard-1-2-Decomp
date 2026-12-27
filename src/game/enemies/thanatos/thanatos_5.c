@@ -83,6 +83,29 @@ s32 Enemy_IsRunByThisMachine(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
+#ifndef VERSION_F2
+void func_006D0150();
+void func_006D0360();
+void func_006D1150();
+void func_006D12F0();
+void func_006D20F0();
+void func_006D3320();
+void func_006D3510();
+void tick_actor_6f18a0_primary_four(Enemy *t);
+#endif
+
+/* Rotate the local Z step, replace its Y component, then set the two
+   movement parameters at 0xD0 and 0xD4. */
+f32 D_00707B70[4] = { 22.0f, 32.0f, -2.0f, 0.25f };
+
+#ifndef VERSION_F2
+void (*D_00709210[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006D0150, (void (*)(Enemy *t))func_006D0360, (void (*)(Enemy *t))func_006D12F0,
+    (void (*)(Enemy *t))func_006D3320, (void (*)(Enemy *t))func_006D3510, (void (*)(Enemy *t))func_006D1150,
+    (void (*)(Enemy *t))func_006D20F0, (void (*)(Enemy *t))tick_actor_6f18a0_primary_four,
+};
+#endif
+
 /* match: the divisor is read first.
    File 1 only. */
 static inline s16 S16Val(s16 v) {

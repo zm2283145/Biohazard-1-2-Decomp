@@ -7,6 +7,16 @@
 #include "common.h"
 #include "zone_start_walk_through_f2.h"
 
+Vec3 D_00719660[2] = {
+    {0.0f, 0.0f, -50.0f},
+    {0.0f, 0.0f, -50.0f},
+};
+
+Vec3 D_00719680[2] = {
+    {0.0f, 0.0f, -50.0f},
+    {0.0f, 0.0f, -50.0f},
+};
+
 /* Lets the one who stepped in walk on through the way out: the door, the place to go to and the heading.
    File 2 only. */
 void Zone_StartWalkThrough(WalkZone *z) {

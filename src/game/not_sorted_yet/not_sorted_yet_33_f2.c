@@ -38,7 +38,6 @@ Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 fla
 
 void flmatGetTrans(void *trans, const void *lpmat);
 
-extern Vec3 D_006D54F8;
 void update_camera_adjusted_effect(Obj250L *e);
 
 void Vec3_Sub();
@@ -58,13 +57,29 @@ typedef struct {
 } SavedPlace;
 
 extern u16 gOptionsRoom[];
-extern u8 D_0074ED10[];
-extern u8 D_0074FF10[];
 
 void func_005AAE20(u8 *a);
 s32 Task_Free(void *p);
 extern void (*jtbl_007502E0[])(Thing *t);
 void Actor_QueueReaction(Thing *t, s32 code);
+
+u8 D_00717390[16] = {
+    0x10, 0, 0, 0, 0xFC, 2, 0xFC, 2, 0x10, 0, 0, 0, 0xFD, 2, 0xFD, 2,
+};
+
+Vec3 D_006D54F8 = {
+    0.0f,
+    -10.0f,
+    20.0f,
+};
+
+u8 D_0074ED10[32] = {
+    0, 25, 94, 0, 0, 0, 160, 194, 0, 26, 94, 0, 0, 0, 180, 194, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_0074FF10[32] = {
+    0, 1, 94, 0, 0, 0, 135, 195, 0, 6, 94, 0, 0, 0, 135, 195, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Step 0xD7 of action 1: plays one scripted motion of the character (motion class 0x25), frozen in place without a
    shadow, and keeps the animation going.

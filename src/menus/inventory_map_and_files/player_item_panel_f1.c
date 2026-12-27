@@ -25,9 +25,6 @@ typedef struct {
 
 extern DrawObjFull gPlayers[];
 extern u8 gGamePlayerNo[];
-extern UiSprite D_006FEB60[];
-extern s16 D_006FEB30[][2];
-extern u32 D_006FEB40[];
 extern AtlasEntry D_006FE570[];
 extern u8 D_00720B80[];
 extern u8 D_00720B81[];
@@ -37,16 +34,78 @@ extern u8 D_00720B98[];
 extern u8 D_00720BA2[];
 extern u8 D_00720BA3[];
 extern u8 D_00720BD5[];
-extern UiSprite D_006FEBC0[];
-extern UiSprite D_006FEC00[];
-extern UiSprite D_006FECA0[];
-extern UiSprite D_006FECE0[];
-extern s16 D_006FEBB0[][2];
 extern UiSprite D_006FEC70;
 extern UiSprite D_006FEC7C;
 
 void draw_ui_sprites(UiSprite *s, s32 n, u32 color);
 void draw_player_item_grid(s32 player, s32 slot);
+
+s16 D_006FEB30[4][2] = {
+    { 504, 53 },
+    { 24, 53 },
+    { 144, 53 },
+    { 264, 53 },
+};
+
+u32 D_006FEB40[8] = {
+    0x3000C000U, 0x30C0C000U, 0x30C06000U, 0x30C00000U, 0x30C000C0U, 0x30C06060U, 0x30606060U, 0x00000000U,
+};
+
+UiSprite D_006FEB60[6] = {
+    { 0, 1, 0, 6, 4, 98, 24 },
+    { 8, 0, 0, 0, 0, 112, 40 },
+    { 25, 0, 0, 8, 4, 48, 16 },
+    { 117, 0, 0, 85, 16, 16, 16 },
+    { 70, 0, 0, 8, 19, 28, 12 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+
+s16 D_006FEBB0[4][2] = {
+    { 504, 88 },
+    { 24, 88 },
+    { 144, 88 },
+    { 264, 88 },
+};
+
+UiSprite D_006FEBC0[5] = {
+    { 4, 0, 0, 0, 0, 56, 56 },
+    { 4, 0, 1, 56, 0, 56, 56 },
+    { 6, 0, 0, 0, 48, 56, 64 },
+    { 6, 0, 1, 56, 48, 56, 64 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+
+UiSprite D_006FEC00[9] = {
+    { 4, 0, 0, 0, 0, 56, 56 },
+    { 4, 0, 1, 56, 0, 56, 56 },
+    { 5, 0, 0, 0, 50, 56, 56 },
+    { 5, 0, 1, 56, 50, 56, 56 },
+    { 5, 0, 0, 0, 100, 56, 56 },
+    { 5, 0, 1, 56, 100, 56, 56 },
+    { 6, 0, 0, 0, 148, 56, 64 },
+    { 6, 0, 1, 56, 148, 56, 64 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+
+UiSprite D_006FECA0[5] = {
+    { 0, 0, 0, 0, 0, 64, 64 },
+    { 0, 0, 1, 48, 0, 64, 64 },
+    { 7, 0, 0, 0, 48, 64, 64 },
+    { 7, 0, 1, 48, 48, 64, 64 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+
+UiSprite D_006FECE0[9] = {
+    { 0, 0, 0, 0, 0, 64, 64 },
+    { 0, 0, 1, 48, 0, 64, 64 },
+    { 1, 0, 0, 0, 50, 64, 64 },
+    { 1, 0, 1, 48, 50, 64, 64 },
+    { 1, 0, 0, 0, 100, 64, 64 },
+    { 1, 0, 1, 48, 100, 64, 64 },
+    { 7, 0, 0, 0, 148, 64, 64 },
+    { 7, 0, 1, 48, 148, 64, 64 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
 
 /* Draws one character's status card, item slot frames, cursor highlights, item icons and special slot on the item screen.
    File 1 only. */

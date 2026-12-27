@@ -14,7 +14,6 @@
 
 /* Where bone slot off of t's model is (its world translation). */
 #define BONE(t, off) ((f32 *)(FIELD((t)->model, u8 *, off) + 0x30))
-extern u16 D_006D7330[][0x50];
 extern Thing *D_0023BE58;
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the motion has ended */
 s32 Thing_PickTarget(Thing *t, s32 a);
@@ -38,6 +37,19 @@ void Enemy_PlaySoundAtPointAtFrame(s32 frame, Thing *t, f32 *pos, s32 sound, s32
 #else
 #define DISTANCE_LEFT unkC40
 #endif
+
+u16 D_006D7330[2][0x50] = {
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2,
+        2, 3, 3, 3, 3, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    },
+    {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2,
+        2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+        3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 0, 0, 0, 0, 0, 0, 0,
+    },
+};
 
 /* Counts t's distance left down by its speed (unk4E4); at 0 the speed is cleared and act[2] becomes
    step.

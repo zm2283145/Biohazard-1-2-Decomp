@@ -294,3 +294,12 @@ void deactivate_first_position_record(s32 id) {
         }
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char D_0070DBB8[] = "\201b\201@\223\257\216\236\215\217";
+
+char D_0070DBC8[] = "\201b%s";
+#endif

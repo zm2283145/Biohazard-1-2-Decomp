@@ -7,6 +7,12 @@
 #include "enums/actor_type.h"
 #include "contact_effects_and_flicker_f2.h"
 
+Vec3 D_00719D20 = {
+    0.0f,
+    0.0f,
+    100.0f,
+};
+
 /* Sets how big an effect is, and how it is drawn in room 7 of scenario 40.
    File 2 only. */
 static inline void Effect_SetBlastSize(BlastEffect *e, f32 size) {

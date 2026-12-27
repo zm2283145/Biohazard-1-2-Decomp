@@ -35,13 +35,9 @@ s8 tick_actor_animation_tracks_candidate(ActorD *a, f32 speed);
 extern f32 D_00239DDC;
 extern u8 D_0023AC58;
 extern u8 D_006DC128[];
-extern u8 D_006DC170[];
 extern u8 D_006DC188[];
-extern u8 D_006DC190[];
 extern u8 D_006DC198[];
-extern u8 D_006DC1A0[];
 extern u8 D_006DC1C8[];
-extern u8 D_006DC3C0[];
 
 void Char_ClearStart(ActorD *a);
 s16 Char_GetTurnSpeed(ActorD *a);
@@ -60,6 +56,24 @@ typedef struct PoolEntry {
 } PoolEntry;
 extern PoolEntry gEnemyPool[];
 void func_007101B0(PoolEntry *e, u8 id, s32 a, u8 b);
+
+u8 D_006DC170[32] = {
+    0x10, 0, 0, 0, 0xE2, 2, 0xE2, 2, 0x10, 0, 0, 0, 0xE3, 2, 0xE3, 2,
+    0x10, 0, 0, 0, 0xE0, 2, 0xE0, 2, 0x10, 0, 0, 0, 0xDE, 2, 0xDE, 2,
+};
+
+u8 D_006DC190[16] = {
+    0x10, 0, 0, 0, 0xDF, 2, 0xDF, 2, 0x10, 0, 0, 0, 0xDD, 2, 0xDD, 2,
+};
+
+u8 D_006DC1A0[48] = {
+    0x10, 0, 0, 0, 0xE1, 2, 0xE1, 2, 0x10, 0, 0, 0, 0xDD, 2, 0xDD, 2, 0x10, 0, 0, 0, 0xE1, 2, 0xE1, 2,
+    0x10, 0, 0, 0, 0x4D, 2, 0x4D, 2, 0x10, 0, 0, 0, 0x49, 2, 0x49, 2, 0x10, 0, 0, 0, 0xE3, 2, 0xE3, 2,
+};
+
+u8 D_006DC3C0[16] = {
+    0x10, 0, 0, 0, 0xF6, 0, 0xF6, 0, 0x10, 0, 0, 0, 0xF4, 0, 0xF4, 0,
+};
 
 /* Returns 0.
    File 2 only. */

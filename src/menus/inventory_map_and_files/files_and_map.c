@@ -118,10 +118,8 @@ extern u8 D_007209B0[0xE8]; /* the text window's state (func_006ABD70 shows a te
 extern Entry358F00 D_00358F00[]; /* ends with id 999 */
 extern char D_007204E0[];
 extern char D_0070DDD0[]; /* a format with one %s */
-extern char D_0070DDE8[];
 extern u8 D_00723F9F[];
 extern u8 *D_00720B84[];
-extern s16 D_006FFC30[][5];
 extern u8 D_007205E0[];
 
 void reload_map_if_loaded(void);
@@ -199,7 +197,6 @@ typedef struct {
     s16 y;
 } Pos16;
 
-extern Pos16 D_006FEDA0[];
 
 void draw_ui_sprites(Sprite2 *s, s32 n, u32 color);
 void set_files_background_draw_list(void);
@@ -207,6 +204,89 @@ void copy_up_to_sixteen_map_view_identifier(u8 *out);
 f32 read_selected_map_view_float_scale(s32 n);
 u8 *append_map_psm4_texture_upload_reference(MapState *st, u8 *p);
 void close_status_menu(void);
+
+Pos16 D_006FEDA0[8] = {
+    { 516, 96 },
+    { 564, 96 },
+    { 516, 148 },
+    { 564, 148 },
+    { 564, 208 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+};
+
+#ifndef VERSION_F2
+u32 D_006FF640[16] = {
+    0x00000000u, 0x06030303u, 0x80763F00u, 0x80000000u, 0x80000000u, 0x80000000u,
+    0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u,
+    0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u,
+};
+
+u32 D_006FF680[68] = {
+    0x80020202u, 0x80060505u, 0x800B0505u, 0x800E0808u, 0x80110B0Cu, 0x80191010u,
+    0x80201616u, 0x80261A1Bu, 0x802C1E1Fu, 0x80312425u, 0x80362829u, 0x80392C2Du,
+    0x803F3131u, 0x80473939u, 0x80524344u, 0x805B4D4Eu, 0x80000000u, 0x80000000u,
+    0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u,
+    0x80000000u, 0x80000000u, 0x80000000u, 0x80000000u, 0x00FFFFFFu, 0x05FFFFFFu,
+    0x7FFFFFFFu, 0x80FFFFFFu, 0x6D2D201Au, 0x663A2C24u, 0x5856483Eu, 0x0D55493Eu,
+    0x3D564A3Fu, 0x5064574Du, 0x2F6D6156u, 0x0D74695Eu, 0x49746860u, 0x3C847971u,
+    0x018B7F75u, 0x19898076u, 0x3A948984u, 0x039B8F87u, 0x01A69B95u, 0x30A69C97u,
+    0x00000000u, 0x80000000u, 0x80000000u, 0x80100404u, 0x00000000u, 0x40200F0Fu,
+    0x18000000u, 0x80000000u, 0x80000000u, 0x80000000u, 0x00000000u, 0x80FFFFFFu,
+    0x00000000u, 0x400000FFu, 0x80000000u, 0x00000000u, 0x80FFFFFFu, 0x80FFFFFFu,
+    0x00000000u, 0x00000000u,
+};
+#endif
+
+s16 D_006FFC30[8][5] = {
+    { 400, -1, -1, -1, -1 },
+    { 401, -1, -1, -1, -1 },
+    { 403, -1, -1, -1, -1 },
+    { 405, -1, -1, -1, -1 },
+    { 406, 407, 408, 410, 409 },
+    { 411, 414, 415, 416, 417 },
+    { 412, -2, -2, -2, -2 },
+    { 413, -2, -2, -2, -2 },
+};
+
+#ifndef VERSION_F2
+s32 D_006FFC90[4][2] = {
+    { 0, 0 },
+    { 256, 16 },
+    { 16, 32 },
+    { 0, 0 },
+};
+#endif
+
+f32 D_006FFCB0[12] = {
+    10.0f, 40.0f, 60.0f, 70.0f, 75.0f, 80.0f,
+    85.0f, 90.0f, 91.0f, 92.0f, 93.0f, 94.0f,
+};
+
+#ifndef VERSION_F2
+char D_0070D970[64] =
+    "data\\rom\\scene\\item_msg\\cp_back.img\0\0\0\0\0"
+    "%sfile%03d.dat";
+
+char D_0070D9B0[32] = {
+    "\144\141\164\141\134\162\157\155\134\163\143\145\156\145\134\151\164\145\155\137"
+    "\155\163\147\134"
+};
+
+char D_0070D9D0[16] = "%sfile%03de.dat";
+
+char D_0070DB70[96] = {
+    100, 97, 116, 97, 92, 114, 111, 109, 92, 115, 99, 101, 110, 101, 92, 108, 111, 97, 100, 95, 109, 115, 103, 92,
+    100, 108, 109, 115, 103, 37, 48, 51, 100, 46, 100, 97, 116, 0, 0, 0, 100, 108, 109, 115, 103, 37, 48, 51, 100, 46,
+    100, 97, 116, 0, 0, 0, 115, 97, 109, 101, 32, 116, 105, 109, 101, 0, 0, 0, 0, 0, 0, 0, -127, 98, -127, 64, -109,
+    -81, -114, -98, -115, -113, 0, 0, 0, 0, 0, 0, -127, 98, 37, 115, 0, 0, 0, 0,
+};
+#endif
+
+char D_0070DDD0[24] = "\045\163\202\360\216\147\227\160\202\265\202\334\202\265\202\275";
+
+char D_0070DDE8[] = "\216g\227p\202\265\202\334\202\265\202\275";
 
 /* An empty hook the original calls when a text window ends (clear_text_window and the message subtitle code call it).
    Both games. */

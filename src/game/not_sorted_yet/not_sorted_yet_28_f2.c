@@ -188,7 +188,6 @@ typedef struct {
 
 extern u16 D_00491166[];       /* the facts collected */
 extern u8 D_00490109[];        /* how many */
-extern char D_00751880[];
 
 void set_callback_cancel_phase(u8 *task, s32 a, s32 b);
 void initialize_confirmation_selection_and_register_draw_callback_candidate(Job *task, s32 a);
@@ -282,6 +281,17 @@ extern void (*jtbl_0074EE20[])(Thing *t);
 extern void (*jtbl_00750F80[])(Thing *t);
 s32 Char_IsOutOfGame(DrawObjFull *t, s32 a);
 s32 test_actor_category_two_substate_forty_one_candidate(DrawObjFull *t);
+
+void Enemy_WaitLookingForTarget();
+void func_00548800();
+void func_00548B10();
+
+void (*D_00715C60[4])(Enemy *t) = {
+    (void (*)(Enemy *t))func_00548800, (void (*)(Enemy *t))Enemy_WaitLookingForTarget,
+    (void (*)(Enemy *t))func_00548B10, NULL,
+};
+
+char D_00751880[24] = "<p1><c5>%s<c7>%s";
 
 /* Runs one frame of this enemy: finds the distance and angle to its target, runs the handler for its current
    action, marks it as down once its health is gone and sends what changed to the other players.

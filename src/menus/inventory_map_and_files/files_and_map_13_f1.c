@@ -57,9 +57,6 @@ extern u8 *D_0023BFC0;
 extern u8 D_0070D9B0[];
 extern u8 D_0070DAB8[];
 extern u8 D_0070DAC8[];
-extern u8 D_0070DAE0[];
-extern u8 D_0070DAF0[];
-extern u8 D_0070DB30[];
 extern u8 D_0070DB58[];
 extern u8 *D_00306610[];
 extern u8 D_003065CD[];
@@ -73,7 +70,6 @@ void String_CopyInverted(s8 *src, s8 *dst);
 s32 request_actor_voice_stream(void *who, s32 a, s32 b);
 void draw_menu_backdrop(void);
 void draw_menu_border(void);
-extern s32 D_006FFCE0[];
 void collect_unowned_flagged_item_positions(void);
 extern u8 gOpenMenuPage[];
 
@@ -100,6 +96,26 @@ extern s8 D_00723F98[];
 u8 *ItemSlot_GetInfo(u8 id, void *base);
 
 extern u8 D_0048C026[];
+
+s32 D_006FFCE0[8] = {
+    425, 425, 324, 430, 408, 513, 514, 513,
+};
+
+u8 D_0070DAE0[16] = {
+    0x25, 0x73, 0x69, 0x74, 0x6D, 0x73, 0x67, 0x25, 0x30, 0x33, 0x64, 0x2E, 0x64, 0x61, 0x74, 0,
+};
+
+u8 D_0070DAF0[24] = {
+    0x25, 0x73, 0x69, 0x74, 0x6D, 0x73, 0x67, 0x25, 0x30, 0x33, 0x64, 0x65,
+    0x2E, 0x64, 0x61, 0x74, 0,    0,    0,    0,    0,    0,    0,    0,
+};
+
+u8 D_0070DB30[64] = {
+    0x64, 0x61, 0x74, 0x61, 0x5C, 0x72, 0x6F, 0x6D, 0x5C, 0x73, 0x63, 0x65, 0x6E, 0x65, 0x5C, 0x69,
+    0x74, 0x65, 0x6D, 0x5F, 0x6D, 0x73, 0x67, 0x5C, 0x73, 0x70, 0x69, 0x74, 0x65, 0x6D, 0x2E, 0x64,
+    0x61, 0x74, 0,    0,    0,    0,    0,    0,    0x25, 0x73, 0x73, 0x70, 0x69, 0x74, 0x65, 0x6D,
+    0x2E, 0x64, 0x61, 0x74, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+};
 
 /* Tells whether the map is loaded and has seen the given room.
    File 1 only. */

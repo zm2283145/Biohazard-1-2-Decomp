@@ -7,6 +7,23 @@
 #include "enums/act_caterpillar.h"
 #include "caterpillar_start_and_update_f2.h"
 
+PartPush D_0073C680[34] = {
+    {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},   {1500, 937, 6}, {1500, 937, 6}, {2000, 2000, 5},  {1500, 937, 6},
+    {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},   {1500, 937, 6}, {1500, 937, 6}, {-2000, -937, 6}, {1500, 937, 6},
+    {1500, 937, 6}, {1500, 937, 6}, {-2000, -937, 6}, {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},   {1500, 937, 6},
+    {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},   {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},   {1500, 937, 6},
+    {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},   {1500, 937, 6}, {1500, 937, 6}, {1500, 937, 6},
+};
+
+/* Room entry copies the pair into params[0] and params[1].
+   The first byte is also the next node. Rooms 28 and above use 0xFF for both. */
+RoomNodes D_0073C750[28] = {
+    {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF},
+    {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF},
+    {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {0xFF, 0xFF}, {2, 9},       {0xFF, 0xFF},
+    {0xFF, 0xFF}, {0xFF, 0xFF}, {0, 8},       {0x0F, 0x0A}, {0, 0x0A},    {8, 3},       {3, 8},
+};
+
 /* Sets the caterpillar up: its first target, its nav nodes for the room, and the action it starts with. One without
    health left lies there dead.
    Runs through a table of functions; no code calls it by name.

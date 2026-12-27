@@ -13,6 +13,11 @@
 extern Thing gEnemyPool[50];
 extern u16 D_006E7810[];    /* per character: how far off its heading an enemy can be */
 
+/* Char_FindAimTarget allows up to half a turn for each character. */
+u16 D_006E7810[8] = {
+    0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000,
+};
+
 /* match: sums the entry offset and table base in the original's operand order. */
 static inline s32 AddOff(s32 a, s32 b) {
     return a + b;

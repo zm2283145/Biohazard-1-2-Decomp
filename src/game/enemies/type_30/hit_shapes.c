@@ -5,6 +5,10 @@
 #include "actor_hit_sphere.h"
 #include "thing.h"
 
+#ifndef VERSION_F2
+extern Vec4f D_006DBE20;
+#endif
+
 ShadowDef D_006DBDB0 = {
     HIT_SHAPE_SPHERE, 30, { 3, NO_BONE }, { NO_BONE, NO_BONE },
 };
@@ -14,4 +18,6 @@ ActorHitSphere D_006DBDF0[] = {
     { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },
 };
 
+#ifdef VERSION_F2
 Vec4f D_006DBE20 = { { 0.0f, 0.0f, 10.0f, 30.0f } };
+#endif

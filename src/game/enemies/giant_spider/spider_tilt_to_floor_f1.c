@@ -20,6 +20,10 @@ extern void (*const jtbl_006FD130[6])(Thing *t); /* the steps of action 4 */
 
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
+Vec3 D_006FD1F0 = {0.0f, 20.0f, 85.0f};
+
+Vec3 D_006FD200 = {0.0f, 20.0f, -85.0f};
+
 /* Probes floor height at two points along the spider's heading while on the floor and sets its pitch from the slope.
    File 1 only. */
 void Spider_TiltToFloor(Thing *t) {

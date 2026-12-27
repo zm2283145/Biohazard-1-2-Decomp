@@ -110,7 +110,6 @@ typedef struct {
     u8 pad00[0x60];
     s32 w[6]; /* 0x60 */
 } EffectJob;
-extern Vec3 D_0074FD70[];
 s16 *func_005521C0(s32 a, f32 *m, Vec3 *pos, s32 id);
 void func_00709C60(ActorF2 *a, s32 x, f32 blend);
 void func_00709E40(ActorF2 *a, f32 blend);
@@ -127,6 +126,86 @@ void func_00703A00(ActorF2 *t);
 extern void (*D_00750150[])(ActorF2 *);
 s32 func_00704D90(ActorF2 *a, s32 x, f32 y);
 void func_007086A0(ActorF2 *a);
+
+void func_00654A80();
+void func_00654B50();
+void func_00654D70();
+void func_00654FD0();
+void func_00655070();
+void func_00655440();
+void func_006555E0();
+void func_00655A30();
+void func_00655D20();
+void func_00655F50();
+void func_00656080();
+void func_006561C0();
+void func_006562A0();
+void func_00704F40();
+void func_007056D0();
+void func_00705BD0();
+
+void (*f2_D_00720130[16])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))func_00654A80, (void (*)(ActorF2 *a))func_00654B50, (void (*)(ActorF2 *a))func_00654D70,
+    (void (*)(ActorF2 *a))func_00654FD0, (void (*)(ActorF2 *a))func_00655070, (void (*)(ActorF2 *a))func_00655440,
+    (void (*)(ActorF2 *a))func_00655440, (void (*)(ActorF2 *a))func_006555E0, (void (*)(ActorF2 *a))func_00655A30,
+    (void (*)(ActorF2 *a))func_00655D20, (void (*)(ActorF2 *a))func_00655F50, (void (*)(ActorF2 *a))func_00656080,
+    (void (*)(ActorF2 *a))func_00656080, (void (*)(ActorF2 *a))func_006561C0, (void (*)(ActorF2 *a))func_006562A0,
+    NULL,
+};
+
+Vec3 D_0074FD70[4] = {
+    { 2445.0f, -600.0f, 7950.0f },
+    { 2445.0f, -600.0f, 8050.0f },
+    { 2445.0f, -600.0f, 8150.0f },
+    { 2445.0f, -600.0f, 8250.0f },
+};
+
+u8 D_00750050[16][4] = {
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+};
+
+void (*D_00750150[4])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_00704F40, (void (*)(ActorF2 *))func_00704F40, (void (*)(ActorF2 *))func_00704F40, NULL,
+};
+
+void (*D_00750160[4])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))func_007056D0, (void (*)(ActorF2 *a))func_00705BD0, (void (*)(ActorF2 *a))func_00705BD0,
+    NULL,
+};
+
+u8 D_00750240[16][4] = {
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+    { 6, 0, 0, 0 },
+};
 
 /* Runs the handler for the actor's current step; on the first tick it first sets the actor's alpha (0xCE7) to full and
    its 0x115 flag.

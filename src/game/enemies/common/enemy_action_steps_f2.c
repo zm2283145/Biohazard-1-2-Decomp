@@ -16,6 +16,19 @@
 #include "gamedecl.h"
 #include "vu0.h"
 
+void func_006580D0();
+void func_006582F0();
+void func_00658550();
+void func_006586C0();
+void func_00658700();
+
+void (*D_007201D0[12])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))func_006580D0, (void (*)(ActorF2 *a))func_006582F0, (void (*)(ActorF2 *a))func_00658550,
+    (void (*)(ActorF2 *a))func_006586C0, (void (*)(ActorF2 *a))func_00658700, NULL, (void (*)(ActorF2 *a))0x5dc07d0,
+    (void (*)(ActorF2 *a))0xf8300006, (void (*)(ActorF2 *a))0x6fa24, NULL, (void (*)(ActorF2 *a))0x44f3c000,
+    (void (*)(ActorF2 *a))0x45098000,
+};
+
 /* Sends an enemy of variant 0 after the nearest item lying on the floor: to action 1 step 7 when the item is more than
    200 units away, step 8 when more than 50, step 9 when closer. Returns 1 when it found an item. Enemies of any other
    variant, and enemies whose unk4 is 1, do not look.

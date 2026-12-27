@@ -6,6 +6,24 @@
 #include "common.h"
 #include "enemy_type_32_update_f2.h"
 
+void dispatch_step_5D7DE0();
+void func_005D4860();
+void func_005D4E30();
+void func_005D6D30();
+void func_005D79A0();
+void func_005D7BF0();
+
+void (*D_0071C3E0[8])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_005D4860,
+    (void (*)(ActorF2 *))func_005D4E30,
+    (void (*)(ActorF2 *))func_005D6D30,
+    (void (*)(ActorF2 *))func_005D79A0,
+    (void (*)(ActorF2 *))func_005D7BF0,
+    (void (*)(ActorF2 *))dispatch_step_5D7DE0,
+    NULL,
+    NULL,
+};
+
 /* Runs one frame: a hit it takes, the action, its movement, the event flags that go with the room, and what the others
    are told.
    Runs as entry 21 of the table that Placement_CreateRoomEnemies reads.

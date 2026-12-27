@@ -44,8 +44,6 @@ extern u8 D_0049134E[];
 extern s32 gOptionsWorkMemory[];
 extern u16 gOptionsScenario[];
 s32 sprintf(char *dst, const char *fmt, ...);
-extern char D_00755000[];
-extern char D_00755030[];
 extern u8 *D_0076A6E0[];
 extern u8 *D_0076A6F0[];
 extern u8 *D_0076A6F4[];
@@ -89,6 +87,10 @@ extern u8 D_00723FA0[];
 void append_consecutive_item_icon_uploads(s32 id, s32 b, s32 n, s32 x, s32 y, s32 mode);
 void reset_ui_state_for_previous_subpage(void);
 void request_bank_zero_sound_event_two(void);
+
+char D_00755000[48] = "data/rom/scene/item_msg/pit_comn.dat";
+
+char D_00755030[40] = "data/rom/scene/item_msg/pit_s%03d.dat";
 
 /* Reads pit_comn.dat and the scenario's pit_s%03d.dat (packs of the item messages, documents, doors, map and load
    messages) into one buffer, indexes their entries (at most 15; the scenario's follow the common ones) in D_0076A6E0

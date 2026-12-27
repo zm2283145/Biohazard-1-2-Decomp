@@ -45,7 +45,6 @@ typedef struct {
 extern s8 gRoomObjectsActive;
 extern s8 gRoomObjectsPlaced;
 extern s8 D_0024B19C;
-extern ItemUpdateTable D_00726E30;
 void RoomObj_MakeThing(RoomObjRec *r);
 void Grid_AddCollision(RoomObjRec *r);
 void func_006899A0(void);
@@ -57,6 +56,12 @@ void *memcpy(void *dst, const void *src, u32 n);
 extern u32 D_24AFCC;
 extern DrawObjFull gPlayers[];
 s32 func_0068BDF0(RoomObjRec *r, s32 who);
+
+void func_00689F20();
+
+ItemUpdateTable D_00726E30 = {
+    {(void *)func_00689F20, (void *)func_00689F20, (void *)func_00689F20, (void *)func_00689F20},
+};
 
 /* Claims the first free record of the room object table (slot 0 is never used) for the given room; returns it, or NULL
    when 15 are already in use.

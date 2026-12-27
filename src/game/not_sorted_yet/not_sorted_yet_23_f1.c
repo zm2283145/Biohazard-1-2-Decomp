@@ -20,6 +20,11 @@ typedef struct {
     s32 args[5];        /* 0x60 */
 } CodeJob;
 
+u8 D_006D6570[12][4] = {
+    {0, 6, 3, 4},    {4, 5, 0, 9},    {9, 7, 4, 1},    {0x0A, 3, 7, 5},          {0x13, 1, 2, 6}, {0x0C, 5, 8, 2},
+    {0x0B, 4, 8, 2}, {0x0D, 5, 8, 0}, {0x0A, 1, 9, 4}, {0x11, 0x18, 0x19, 0x0E}, {0, 0, 0, 0},    {0, 0, 0, 0},
+};
+
 /* Is event flag n set? (The word is read into a local first: that is the original's operand order.)
    File 1 only. */
 static inline u32 FlagTest(u32 *flags, u32 n) {

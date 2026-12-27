@@ -335,3 +335,59 @@ void Zone_StartInteractionForCharacter(ProxyCmd *c) {
 end:;
 }
 #endif
+
+#ifndef VERSION_F2
+void Job_ClaimSpotAndQueueReaction3();
+void tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate();
+#endif
+void Job_StepPromptWait();
+void admit_flag68_timer_callback();
+#ifdef VERSION_F2
+void func_0058E6A0();
+#endif
+
+#ifdef VERSION_F2
+void (*gZoneKind3Jobs[3])(Job *j) = {
+    (void (*)(Job *j))func_0058E6A0, (void (*)(Job *j))Job_StepPromptWait,
+    (void (*)(Job *j))admit_flag68_timer_callback,
+};
+
+Vec3 gZoneFacingForward = { 0.0f, 0.0f, 1.0f };
+
+Vec3 gZoneKind2Offsets[2] = {
+    { 0.0f, 0.0f, -72.5f },
+    { 0.0f, 0.0f, -72.5f },
+};
+
+Vec3 gZoneKind26Offsets[4] = {
+    { -70.0f, 0.0f, 50.0f },
+    { -70.0f, 0.0f, 50.0f },
+    { 70.0f, 0.0f, 50.0f },
+    { 70.0f, 0.0f, 50.0f },
+};
+
+Vec3 gZoneKind31Offset = { -60.0f, 0.0f, 25.0f };
+
+Vec3 gZoneKind34Offset = { 0.0f, 0.0f, 60.0f };
+#else
+void (*D_006D67B0[4])(Job *j) = {
+    (void (*)(Job *j))Job_ClaimSpotAndQueueReaction3, (void (*)(Job *j))Job_StepPromptWait,
+    (void (*)(Job *j))admit_flag68_timer_callback,
+    (void (*)(Job *j))tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate,
+};
+
+Vec3 D_006D6D90 = {
+    0.0f, 0.0f, 1.0f,
+};
+
+Vec3 D_006D7880[4] = {
+    { -70.0f, 0.0f, 50.0f },
+    { -70.0f, 0.0f, 50.0f },
+    { 70.0f, 0.0f, 50.0f },
+    { 70.0f, 0.0f, 50.0f },
+};
+
+Vec3 D_006D78B0 = {
+    -60.0f, 0.0f, 25.0f,
+};
+#endif

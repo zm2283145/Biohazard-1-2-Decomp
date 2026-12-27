@@ -7,6 +7,11 @@
 #include "common.h"
 #include "npc_walk_to_room_spot_f2.h"
 
+u8 D_0074ED30[32] = {
+    0, 0xB0, 0xF4, 0x45, 0, 0x80, 0xBB, 0x44, 0, 0xE0, 0x5D, 0x45, 0, 0x0C, 0x5A, 0x46,
+    0, 0,    0xC8, 0x43, 0, 0x80, 0x59, 0x45, 0, 0,    0,    0,    0, 0,    0,    0,
+};
+
 /* Walks to the spot of the room, one for room 0x41 and one for the others, for as long as a scripted action does not
 
 extern union {

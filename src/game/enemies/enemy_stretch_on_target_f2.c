@@ -6,6 +6,10 @@
 #include "common.h"
 #include "enemy_stretch_on_target_f2.h"
 
+TintRow D_00750330 = {
+    {0.7f, 0.6f, 0.5f, 1.0f},
+};
+
 /* Grows thin, waits with splashes over its target, and comes back to its own size.
    Runs as entry 2 of the table that Enemy_RunFrameUnhittable reads.
    Name: worked out from what it does.

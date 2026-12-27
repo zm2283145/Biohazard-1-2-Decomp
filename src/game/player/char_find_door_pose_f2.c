@@ -8,6 +8,25 @@
 #include "char_find_door_pose_f2.h"
 #include "enums/actor_type.h"
 
+Vec3 D_007195B0[4] = {
+    {50.0f, 0.0f, 108.0f},
+    {-50.0f, 0.0f, 118.0f},
+    {50.0f, 0.0f, -118.0f},
+    {-50.0f, 0.0f, -118.0f},
+};
+
+u32 D_007195E0[12] = {
+    0x42780000U, 0x00000000U, 0x42700000U, 0xC22ACCCDU, 0x00000000U, 0x42BA0000U,
+    0x4252CCCDU, 0x00000000U, 0xC2BA0000U, 0xC22ACCCDU, 0x00000000U, 0xC2BA0000U,
+};
+
+Vec3 D_00719610[4] = {
+    {72.7f, 0.0f, 93.0f},
+    {-42.7f, 0.0f, 93.0f},
+    {42.7f, 0.0f, -93.0f},
+    {-42.7f, 0.0f, -93.0f},
+};
+
 /* The zone of a door by its number, and by the side for one with two.
    File 2 only. */
 static inline PoseDoor *FindDoor(u8 id, u8 sub) {

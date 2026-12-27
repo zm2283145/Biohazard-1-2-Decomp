@@ -81,7 +81,6 @@ void emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(
 extern f32 kTwoPi;
 
 extern Vec3 D_006E5428;
-extern Vec3 D_006E5490;
 
 void func_003404F0(Vec3 *out, Vec3 *a, Vec3 *b);
 void Vec3_Sub();
@@ -93,16 +92,12 @@ extern Vec3 D_006E5598;
 
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 motion);
 
-extern Vec3 D_006E5470;
-extern Vec3 D_006E54D0;
 
 typedef struct {
     u8 pad[0xC];
     s16 count;
 } CountView;
 
-extern Vec3 D_006E5460;
-extern Vec3 D_006E54C0;
 
 s32 Thing_GetTargetAngle(Thing *t, DrawObjFull *other);
 extern Vec3 D_006E5568;
@@ -152,9 +147,26 @@ void Enemy_ResetColour(Thing *t);
 void Enemy_SaveStateAndEndAction(Thing *t);
 extern u16 gOptionsScenario[];
 extern EnemySet gEnemySets[];
-extern s8 D_006E57D0[];
-extern s8 D_006E57E0[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
+
+Vec3 D_006E5460 = { 0.0f, 0.0f, -35.0f };
+
+Vec3 D_006E5470 = { 0.0f, 0.0f, -14.0f };
+
+/* Grab B */
+Vec3 D_006E5490 = { 0.0f, 0.0f, -85.0f };
+
+Vec3 D_006E54C0 = { 0.0f, 0.0f, -35.0f };
+
+Vec3 D_006E54D0 = { 0.0f, 0.0f, -14.0f };
+
+s8 D_006E57D0[16] = {
+    -1, 0, -1, -1, -1, 1, -1, -1, -1, -1, -1, 2, -1, -1, -1, -1,
+};
+
+s8 D_006E57E0[12] = {
+    64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+};
 
 /* Chases its target while its first motion plays; leaves the chase when the target is near and ahead, when it has
    no target or when it comes to a slope; otherwise starts the next motion when its motion ends.

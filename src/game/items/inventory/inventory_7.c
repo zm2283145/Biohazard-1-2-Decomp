@@ -15,6 +15,11 @@ extern s16 D_006D6540[];       /* {item id it accepts, item id it becomes} pairs
 #define RECIPE_KIT 0x199
 #define COMBINE_CONVERT 0x11
 
+s16 D_006D6540[24] = {
+    450, 29, 106, 113, 111, 113, 118, 115, 455, 117, 102, 113, 102, 113, 111, 106, 103, 115, 28, 29, 103,
+    117, 0, 0,
+};
+
 /* While the owner carries a kit with uses left, items `a` can turn item `b` into another one: returns 0x11 with the new
    id in `result`, or 0.
    Both games. */

@@ -68,8 +68,6 @@ typedef struct {
     s8 unk2A;       /* 0x2A */
 } RoomObjView;
 
-extern char D_00753B38[];
-extern char D_00753B50[];
 char D_00753B68[] = "r%03d.sto";
 void func_00688840(void);
 RoomObjView *func_00688890(u8 room, u8 unk2);
@@ -96,6 +94,10 @@ void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void func_00688950(RoomObjF2 *r);
 extern s32 D_24AFCC;
 extern DrawObjFull gPlayers[];
+
+char D_00753B38[] = "%s/r%03d.sto";
+
+char D_00753B50[24] = "data/rom/scene/obj_set";
 
 /* Clears the room object records, the room's grid data (gRoomGrid) and the five counters that go with them.
    File 2 only. */

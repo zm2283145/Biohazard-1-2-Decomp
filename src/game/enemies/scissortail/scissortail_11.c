@@ -96,6 +96,12 @@ s32 Grid_ShortenSegment(const f32 *from,
                                                                                            f32 *hit, f32 *normal, s32 mask,
                                                                                            s32 b, s32 *kind);
 
+#ifndef VERSION_F2
+Vec3 D_006DE7B0 = { 0.0f, 0.0f, 150.0f };
+#endif
+
+Vec3 D_006DE7C0 = { 0.0f, 0.0f, 150.0f };
+
 #ifdef VERSION_F1
 /* The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and keeps it above the floor. Outside scenario 6 a live one of variant 0 also has bones
@@ -1030,4 +1036,64 @@ void func_0062CF10(DrawObjFull *o, u8 slot) {
         Weapon_SelectMotionSet(o, 0);
     }
 }
+#endif
+
+#ifndef VERSION_F2
+f32 D_006DE6C0[12] = {
+    7500.0f, 0.0f, 13964.0f, 8100.0f, 0.0f, 14064.0f, 9700.0f, 0.0f, 13964.0f, 10300.0f, 0.0f, 14064.0f,
+};
+
+u32 D_006DE7F0[16] = {
+    0x00320000U, 0xFFFFFF02U, 0x00000000U, 0x41200000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006DE830[16] = {
+    0x00280000U, 0xFFFFFF02U, 0x00000000U, 0x41200000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006DE870[14] = {
+    0x00500000U, 0xFFFFFF02U, 0x00000000U, 0x41200000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+void *D_006DE8A8[2] = {
+    D_006DE7F0, D_006DE830,
+};
+
+void *D_006DE8B0[1] = {
+    D_006DE870,
+};
+
+u32 D_006DE8C0[20] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x41F00000U, 0x00000019U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x42200000U, 0x00000003U, 0x00000000U, 0x00000000U, 0xC1200000U, 0x42200000U, 0x00000024U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0xBF800000U, 0x00000000U,
+};
+
+u32 D_006DE910[20] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42480000U, 0x00000019U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x42700000U, 0x00000003U, 0x00000000U, 0x00000000U, 0xC1200000U, 0x42700000U, 0x00000024U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0xBF800000U, 0x00000000U,
+};
+
+void *D_006DE960[2] = {
+    D_006DE8C0, D_006DE8C0,
+};
+
+f32 D_006E6D30[13][8] = {
+    [2] = { -35.0f, -40.0f, -30.0f, -30.0f, -55.0f, -40.0f, -30.0f, -40.0f },
+    [3] = { -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f },
+#ifdef VERSION_F2
+    [7] = { -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f },
+#endif
+    [8] = { -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f },
+#ifdef VERSION_F2
+    [10] = { -36.0f, -36.0f, -36.0f, -36.0f, -36.0f, -38.0f, -38.0f, -38.0f },
+#else
+    [9] = { -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f, -30.0f },
+#endif
+    [11] = { 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f },
+};
 #endif

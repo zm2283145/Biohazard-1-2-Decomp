@@ -31,8 +31,6 @@ typedef struct {
     Point2 p[4];
 } UnitQuad;
 
-extern UnitQuad D_006E5860;
-
 void RoomObj_GetPos(f32 *out, QuadObject *o);
 void func_00340310(s32 a, s32 yaw, s32 c, f32 *m);
 
@@ -84,6 +82,11 @@ extern u8 gNpcPool[10][NPC_SIZE];
 extern u8 gEnemyPool[50][ENEMY_SIZE];
 s32 RoomObj_GetCell(s32 *xy, f32 *pos);
 void *memcpy(void *dst, const void *src, u32 n);
+
+UnitQuad D_006E5860 = {
+    {{-0.5f, -0.5f}, {-0.5f, 0.5f}, {0.5f, 0.5f}, {0.5f, -0.5f}},
+};
+
 /* Each frame, starts the combined room grid from the room's own cells and adds the cells every player, NPC and thing
    stands on. */
 #ifdef NON_MATCHING /* same 258 instructions, 25 words differ: the loop indexes and footprint pointers land in other

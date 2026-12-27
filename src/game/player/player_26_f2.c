@@ -41,8 +41,6 @@ typedef struct {
 
 s32 configure_actor_animation_track_candidate(Thing *t, void *ms, s32 frame, u16 layer);
 
-extern Vec3 D_00718728;
-extern Vec3 D_00718738;
 void spawn_surface_effect89(f32 *pos);
 
 extern u32 gWeapons[][0x11];
@@ -179,6 +177,30 @@ extern Npc *D_00386BA0[10];
 extern s32 D_0023BE00;
 extern s32 gNpcList;
 extern s32 D_0023BDF8;
+
+s32 func_00561C30();
+s32 func_005620F0();
+void f2_func_00561F90();
+void func_00561A30();
+void func_00561D50();
+void func_00561E90();
+void func_00562040();
+void func_00562250();
+void func_005622F0();
+
+void (*D_00717C20[20])(Enemy *t) = {
+    (void (*)(Enemy *t))func_00561A30, (void (*)(Enemy *t))func_00561C30, (void (*)(Enemy *t))func_00561D50,
+    (void (*)(Enemy *t))func_00561E90, (void (*)(Enemy *t))func_005620F0, NULL, (void (*)(Enemy *t))0x561ee0,
+    (void (*)(Enemy *t))f2_func_00561F90, (void (*)(Enemy *t))func_00562040, NULL, (void (*)(Enemy *t))0x562110,
+    (void (*)(Enemy *t))func_00562250, (void (*)(Enemy *t))func_005622F0, NULL, (void (*)(Enemy *t))0xea61770,
+    (void (*)(Enemy *t))0xe8900006, (void (*)(Enemy *t))0x6f15a, NULL, NULL, NULL,
+};
+
+Vec3 D_00718728 = { 0.0f, 0.0f, 100.0f };
+
+Vec3 D_00718738 = {
+    0.0f, 200.0f, 0.0f,
+};
 
 /* Starts action 2 of a character: substate 9 with the gun raised or lowered for our own character or an NPC whose
    gWeapons entry has flag 2, otherwise substate 1.

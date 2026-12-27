@@ -32,6 +32,10 @@ typedef struct {
 s32 Coll_SegmentCrossTriangle(CollTri *t, const f32 *from, const f32 *to, f32 *hit, u8 *flag);
 s32 Coll_FindNearestTriHit(CollTri **list, const f32 *from, const f32 *to, f32 *hitOut, f32 *nrmOut, u8 *kindOut);
 
+StepVec3 D_006D79C0 = {
+    7.0f, -7.0f, 0.0f,
+};
+
 /* Steps a keyframed RGB color fade into D_00470924 across 4-short entries in D_0023A908[bank].
    Both games. */
 void Task_StepColorFade(void *task) {

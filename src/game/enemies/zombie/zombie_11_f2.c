@@ -71,7 +71,6 @@ typedef struct {
     u8 pad0[0xC60];
     Vec3 nav;
 } NavView;
-extern s16 D_006E5330[];
 extern s8 D_006E5230[];
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
@@ -103,6 +102,20 @@ void Enemy_ClearAndSendEvent(Thing *t, s32 a);
 void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 frame);
 
 extern EnemySet gEnemySets[];
+
+void f2_func_0067C2D0(Enemy *t);
+void func_0067C1C0(Enemy *t);
+void func_0067C260(Enemy *t);
+void func_0067C340();
+void func_0067C3A0();
+
+/* Heading offsets when the zombie has a clear path to its target. */
+s16 D_006E5330[8] = { 0, 0, 0, 0, 0x1000, 0x1000, -0x1000, -0x1000 };
+
+void (*jtbl_00726BE0[5])(Enemy *) = {
+    (void (*)(Enemy *))func_0067C1C0, (void (*)(Enemy *))func_0067C260, (void (*)(Enemy *))f2_func_0067C2D0,
+    (void (*)(Enemy *))func_0067C340, (void (*)(Enemy *))func_0067C3A0,
+};
 
 /* File 2 only. */
 static inline s32 IdS32(s32 v) {

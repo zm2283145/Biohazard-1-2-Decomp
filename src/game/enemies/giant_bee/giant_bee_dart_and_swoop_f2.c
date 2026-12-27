@@ -16,7 +16,6 @@ typedef struct {
 } GiantBee;
 
 extern f32 kTwoPi; /* 2 pi */
-extern Vec3 D_006FC240;
 
 void activate_actor_animation_track_banks(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, u8 id, s32 a);
@@ -30,6 +29,8 @@ s32 Enemy_HasTouchedCharacter(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 s32 GiantBee_FindWallAhead(Thing *t, Vec3 *normalOut,
                                                                                Vec3 *pointOut, s32 yawOffset, f32 len);
+
+Vec3 D_006FC240 = { 0.0f, -25.0f, 25.0f };
 
 /* Action 2. Darts at its target: rises and turns to the target for 15 frames, darts along its heading for up to 10
    frames or until it meets something, then turns round and flies on.

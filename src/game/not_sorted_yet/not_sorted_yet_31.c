@@ -44,6 +44,53 @@ void request_spatial_actor_sound_bank12(s32 owner, s32 sound, s32 a);
 void flmatInit();
 void flvecRotY(void *lpvec, f32 y);
 
+#ifdef VERSION_F2
+s8 D_006D56A0[12][4] = {
+    { 6, -1, 3, 1 },
+    { 11, -1, 26, 1 },
+    { 12, -1, 27, 1 },
+    { 13, -1, 28, 1 },
+    { 14, -1, 38, 1 },
+    { 16, -1, 39, 1 },
+    { 17, -1, 80, 1 },
+    { 18, -1, 82, 1 },
+    { 19, -1, 95, 1 },
+    { 21, -1, -80, 1 },
+    { 22, -1, 36, 1 },
+    { 0, 0, 0, 0 },
+};
+#else
+Vec3 D_006D5490 = {
+    0.0f, 7.5f, -7.5f,
+};
+
+s8 D_006D56A0[19][5] = {
+    { 0, -1, 3, 1, 0 },
+    { -1, -1, -1, 1, 0 },
+    { -1, -1, -1, 1, 0 },
+    { -1, -1, -1, 1, 0 },
+    { 4, -1, 13, 1, 0 },
+    { 5, -1, 26, 1, 0 },
+    { 6, -1, 27, 1, 0 },
+    { 7, -1, 28, 1, 0 },
+    { 8, -1, 38, 1, 0 },
+    { 10, -1, 39, 1, 0 },
+    { 10, -1, 39, 1, 0 },
+    { 11, -1, 80, 1, 0 },
+    { 12, -1, 82, 1, 0 },
+    { 13, -1, 95, 1, 0 },
+    { 0, 0, 100, -1, 2 },
+    { 2, 0, 101, -1, 3 },
+    { 2, 0, 13, -1, 4 },
+    { 2, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0 },
+};
+
+char D_0070BBD0[16] = "NUMBER %d";
+
+char D_0070BBE0[32] = "POS = %f, %f, %f";
+#endif
+
 #ifdef VERSION_F1
 /* Per-frame task of a falling pose effect: the first step starts the fall (speed -2, the floor height under it);
    the second moves it forward by 1.5 times its facing and drops it by the fall speed, and when it reaches the floor

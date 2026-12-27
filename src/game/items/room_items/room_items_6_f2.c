@@ -16,13 +16,16 @@
 extern u8 gOptionsWorkMemory[];
 extern u8 D_003065A7[];
 
-extern char D_007514B0[];
-extern char D_007514D0[];
-extern char D_007514F0[];
 s32 sprintf(char *buf, const char *fmt, ...);
 ItemSlot *ItemSlot_New(s8 a, u16 place, u16 id);
 
 void func_0058A830(u8 index);
+
+char D_007514B0[32] = "%s/item%03d%02d.tbl";
+
+char D_007514D0[32] = "data/rom/scene/item_set";
+
+char D_007514F0[32] = "item%03d%02d.tbl";
 
 /* Loads the room's random placement file for a random variant and, for each group of three {id, count, weight}, rolls
    once and creates the one entry its weight range covers.

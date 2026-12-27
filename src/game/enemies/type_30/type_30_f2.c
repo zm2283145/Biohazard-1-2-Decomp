@@ -17,6 +17,11 @@
 #include "effect.h"
 #include "actor_f2.h"
 
+KnockDef D_0071CB80[2] = {
+    {6000, 3750, 6},
+    {-6000, -3750, 6},
+};
+
 /* Is event flag n set? (The word is read into a local first: that is the original's operand order.)
    File 2 only. */
 static inline s32 FlagTest(u32 *flags, s32 n) {

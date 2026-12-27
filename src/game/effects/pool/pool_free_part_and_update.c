@@ -8,6 +8,8 @@
 void cScriptBase_sm_printf(const char *fmt, ...);
 extern char D_0070B570[];   /* the warning */
 
+char D_0070B570[32] = "Illegal Matrix Work!!";
+
 /* Frees an effect part and counts the free ones; prints a warning when there are more than 256.
    Both games. */
 void Effect_FreePart(s8 *part) {

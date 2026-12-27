@@ -104,6 +104,504 @@ void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, 
 u8 Char_GetItemPlace(DrawObjFull *o, s32 slot);    /* match: s32, so the slot loads into the argument register */
 s16 Char_GetHeldWeaponKind(DrawObjFull *o);
 
+#ifndef VERSION_F2
+typedef struct {
+    u32 w0;
+    u32 w1;
+} AimAxisKeyF1;
+
+typedef struct {
+    AimAxisKeyF1 *keys;
+    s32 count;
+} AimAxisTrackF1;
+#endif
+
+#ifdef VERSION_F2
+extern unsigned char D_006F1630[];
+extern unsigned char D_006F1660[];
+extern unsigned char D_006F1690[];
+extern unsigned char D_006F16C0[];
+#endif
+
+u8 D_006DC420[16] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1, 0x20, 0, 0, 0, 0x2D, 1, 0x2D, 1,
+};
+
+#ifndef VERSION_F2
+u8 D_006DC4C0[16] = {
+    0x20, 0, 0, 0, 0x2F, 1, 0x2F, 1, 0x20, 0, 0, 0, 0x2E, 1, 0x2E, 1,
+};
+
+AimAxisKeyF1 D_006F0B20[12] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBCD57796u, 0x00000004u },
+    { 0x3D3487FDu, 0x00000007u },
+    { 0x3D32DD37u, 0x0000000Au },
+    { 0xBB874C90u, 0x00000010u },
+    { 0xBEE274C1u, 0x00000014u },
+    { 0xBF1A9C56u, 0x0000001Au },
+    { 0xBF0EA183u, 0x00000023u },
+    { 0xBF0F9B99u, 0x00000027u },
+    { 0xBEE6DA45u, 0x0000002Fu },
+    { 0xBEDC9774u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F0B80[10] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF4B739Fu, 0x00000004u },
+    { 0xBEFECA47u, 0x00000008u },
+    { 0xBEC291FBu, 0x0000000Bu },
+    { 0xBDE56B44u, 0x00000014u },
+    { 0xBE17E804u, 0x00000018u },
+    { 0xBE5D0FA6u, 0x0000001Eu },
+    { 0x3E1934ADu, 0x00000029u },
+    { 0x3E34CE81u, 0x0000002Du },
+    { 0x3E0F9054u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F0BD0[14] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBE05CAF3u, 0x00000004u },
+    { 0xBE9BD1ABu, 0x00000007u },
+    { 0xBE7359FFu, 0x0000000Au },
+    { 0xBE318655u, 0x0000000Eu },
+    { 0xBDB2BD3Cu, 0x00000011u },
+    { 0xBDE1D10Bu, 0x00000014u },
+    { 0xBEA6A748u, 0x00000019u },
+    { 0xBEF80DA2u, 0x0000001Eu },
+    { 0xBF015348u, 0x00000023u },
+    { 0xBEA980F5u, 0x0000002Au },
+    { 0xBE1147AEu, 0x0000002Fu },
+    { 0xBDCDD378u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F0C40[14] = {
+    { 0xC0B0AF42u, 0x00000000u },
+    { 0xC0A8114Du, 0x00000004u },
+    { 0xC09FB513u, 0x00000007u },
+    { 0xC08EDE2Fu, 0x0000000Au },
+    { 0xC08ADC72u, 0x0000000Du },
+    { 0xC08F6B42u, 0x00000010u },
+    { 0xC057E0F8u, 0x00000014u },
+    { 0x40A0519Cu, 0x00000019u },
+    { 0x4075F356u, 0x0000001Cu },
+    { 0x3F36AA8Fu, 0x0000001Fu },
+    { 0xC04623DDu, 0x00000024u },
+    { 0xC0BA9334u, 0x00000028u },
+    { 0xC01E68CFu, 0x0000002Du },
+    { 0xBEFF2EF1u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F0CB0[16] = {
+    { 0xC0DA9C02u, 0x00000000u },
+    { 0xC0DF4AFFu, 0x00000003u },
+    { 0xC0E953EBu, 0x00000006u },
+    { 0xC1053910u, 0x0000000Au },
+    { 0xC0CC0AF6u, 0x00000010u },
+    { 0x406D0EC3u, 0x00000013u },
+    { 0x40ADF2FEu, 0x00000017u },
+    { 0xC082528Fu, 0x0000001Bu },
+    { 0xC122CB68u, 0x0000001Eu },
+    { 0xC12546BDu, 0x00000022u },
+    { 0xC104F62Fu, 0x00000025u },
+    { 0xC0B09C04u, 0x00000028u },
+    { 0xC068E786u, 0x0000002Du },
+    { 0xC05C8AE7u, 0x00000031u },
+    { 0xC058092Du, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F0D30[16] = {
+    { 0x40B82CC9u, 0x00000000u },
+    { 0x40A3818Eu, 0x00000004u },
+    { 0x408AA1E0u, 0x00000007u },
+    { 0x405D6506u, 0x0000000Au },
+    { 0x4047676Fu, 0x0000000Du },
+    { 0x40BB2164u, 0x00000010u },
+    { 0x411088BEu, 0x00000013u },
+    { 0x3FEBF46Fu, 0x00000016u },
+    { 0xC0C04CCDu, 0x00000019u },
+    { 0xC0C25A92u, 0x0000001Cu },
+    { 0xC03FF8CBu, 0x00000020u },
+    { 0x3EDDF41Bu, 0x00000023u },
+    { 0x404D7C39u, 0x00000027u },
+    { 0x40ADB342u, 0x0000002Au },
+    { 0x40D192BAu, 0x0000002Du },
+    { 0x40E6CBFDu, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F0DB0[12] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBD21B2A2u, 0x00000004u },
+    { 0x3E69C1F8u, 0x00000008u },
+    { 0x3EDBCCD1u, 0x0000000Fu },
+    { 0x3F2946C3u, 0x00000012u },
+    { 0x3F174D6Au, 0x00000015u },
+    { 0x3E2778DDu, 0x00000018u },
+    { 0xBF238AB1u, 0x0000001Cu },
+    { 0xBF827022u, 0x0000001Fu },
+    { 0xBEE23AB0u, 0x00000025u },
+    { 0xBE644806u, 0x00000028u },
+    { 0xBEDC9774u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F0E10[14] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF62BB13u, 0x00000004u },
+    { 0xBF3301C9u, 0x00000009u },
+    { 0xBF053C04u, 0x0000000Cu },
+    { 0xBED252F0u, 0x0000000Fu },
+    { 0xBDFD52C1u, 0x00000013u },
+    { 0xBD8DBCEDu, 0x00000016u },
+    { 0x3DAE9DD8u, 0x0000001Cu },
+    { 0x3BD0D499u, 0x00000022u },
+    { 0x3DC3CF2Du, 0x00000028u },
+    { 0x3D96DD27u, 0x0000002Cu },
+    { 0x3DFADD16u, 0x0000002Fu },
+    { 0x3E0F9054u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F0E80[14] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBEC95B57u, 0x00000009u },
+    { 0xBECF503Cu, 0x0000000Cu },
+    { 0xBE48E758u, 0x00000012u },
+    { 0xBC5F86E4u, 0x00000015u },
+    { 0x3D4C2D6Bu, 0x0000001Cu },
+    { 0x3D50214Bu, 0x0000001Fu },
+    { 0xBD94245Fu, 0x00000022u },
+    { 0xBDF381D8u, 0x00000025u },
+    { 0xBDC963DCu, 0x00000028u },
+    { 0xBDB1CF35u, 0x0000002Bu },
+    { 0xBDD4B1EEu, 0x0000002Eu },
+    { 0xBDCDD378u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F0EF0[16] = {
+    { 0xC0B0AF42u, 0x00000000u },
+    { 0xC0A15A40u, 0x00000004u },
+    { 0xC0B29052u, 0x00000007u },
+    { 0xC0ACC166u, 0x0000000Au },
+    { 0xC0C8D597u, 0x0000000Du },
+    { 0xC0B1639Fu, 0x00000010u },
+    { 0xC067A2A1u, 0x00000013u },
+    { 0x3E898A22u, 0x00000016u },
+    { 0x403F177Au, 0x00000019u },
+    { 0x3EE311A5u, 0x0000001Cu },
+    { 0xC081339Au, 0x0000001Fu },
+    { 0xC0D0C67Cu, 0x00000025u },
+    { 0xC0C62E5Au, 0x0000002Bu },
+    { 0xC09CECA2u, 0x0000002Eu },
+    { 0xBF13FCEBu, 0x00000031u },
+    { 0xBEFF2EF1u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F0F70[12] = {
+    { 0xC0DA9C02u, 0x00000000u },
+    { 0xC107EB52u, 0x0000000Au },
+    { 0xC1164B34u, 0x0000000Du },
+    { 0xC0F602DCu, 0x00000013u },
+    { 0x409FC82Cu, 0x00000017u },
+    { 0x40359AE1u, 0x0000001Au },
+    { 0xC10A83CBu, 0x0000001Du },
+    { 0xC10A7A64u, 0x00000020u },
+    { 0xC0FF4C71u, 0x00000026u },
+    { 0xC100F3DDu, 0x00000029u },
+    { 0xC10F0E03u, 0x0000002Cu },
+    { 0xC058090Fu, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F0FD0[16] = {
+    { 0x40B82CC9u, 0x00000000u },
+    { 0x4095F128u, 0x00000004u },
+    { 0x3FA1E804u, 0x0000000Au },
+    { 0x3F9A1512u, 0x0000000Du },
+    { 0x4038B4AFu, 0x00000010u },
+    { 0x41087D8Du, 0x00000013u },
+    { 0x41034594u, 0x00000016u },
+    { 0xC08B07F0u, 0x00000019u },
+    { 0xC0A76054u, 0x0000001Cu },
+    { 0x4017E5EBu, 0x0000001Fu },
+    { 0x3F943244u, 0x00000025u },
+    { 0x3F6A92F7u, 0x00000028u },
+    { 0x3FB4A47Fu, 0x0000002Bu },
+    { 0x4050AA8Fu, 0x0000002Eu },
+    { 0x40D795D7u, 0x00000031u },
+    { 0x40E6CBF9u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F1050[12] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBCD57796u, 0x00000004u },
+    { 0x3D3487FDu, 0x00000007u },
+    { 0x3D32DD37u, 0x0000000Au },
+    { 0xBB874C90u, 0x00000010u },
+    { 0xBEE274C1u, 0x00000014u },
+    { 0xBF1D2B5Eu, 0x00000019u },
+    { 0xBF127792u, 0x0000001Fu },
+    { 0xBEA12620u, 0x00000028u },
+    { 0xBDA35BD5u, 0x0000002Eu },
+    { 0xBC1EA9A4u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F10B0[10] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF4B739Fu, 0x00000004u },
+    { 0xBEFECA47u, 0x00000008u },
+    { 0xBEC291FBu, 0x0000000Bu },
+    { 0xBDE56B44u, 0x00000014u },
+    { 0xBE54A2FDu, 0x0000001Eu },
+    { 0x3C595DD5u, 0x00000024u },
+    { 0x3E0A83B2u, 0x00000029u },
+    { 0x3CD54541u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F1100[14] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBE05CAF3u, 0x00000004u },
+    { 0xBE9BD1ABu, 0x00000007u },
+    { 0xBE7359FFu, 0x0000000Au },
+    { 0xBE318655u, 0x0000000Eu },
+    { 0xBDB2BD3Cu, 0x00000011u },
+    { 0xBDE1D10Bu, 0x00000014u },
+    { 0xBEA71C76u, 0x00000019u },
+    { 0xBEF2C53Bu, 0x0000001Eu },
+    { 0xBEE54FDFu, 0x00000023u },
+    { 0xBE83F551u, 0x00000029u },
+    { 0xBDBC42A6u, 0x0000002Eu },
+    { 0xBD59FA12u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F1170[14] = {
+    { 0xC0B0B07Bu, 0x00000000u },
+    { 0xC0A0133Eu, 0x00000007u },
+    { 0xC08F9509u, 0x0000000Au },
+    { 0xC08C1112u, 0x0000000Du },
+    { 0xC0913EDBu, 0x00000010u },
+    { 0xC05D03EAu, 0x00000014u },
+    { 0x409D6ACFu, 0x00000019u },
+    { 0x4073637Cu, 0x0000001Cu },
+    { 0x3F3FBB95u, 0x0000001Fu },
+    { 0xC02894D9u, 0x00000024u },
+    { 0xC0C94305u, 0x00000028u },
+    { 0xC101030Eu, 0x0000002Du },
+    { 0xC10A30D6u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F11E0[14] = {
+    { 0xC0DA9C04u, 0x00000000u },
+    { 0xC0DF9DC7u, 0x00000003u },
+    { 0xC0EA72F1u, 0x00000006u },
+    { 0xC1068008u, 0x0000000Au },
+    { 0xC0D0719Du, 0x00000010u },
+    { 0x406471C9u, 0x00000013u },
+    { 0x40AA5F40u, 0x00000017u },
+    { 0xC088CB21u, 0x0000001Bu },
+    { 0xC122CB5Eu, 0x0000001Eu },
+    { 0xC125670Eu, 0x00000022u },
+    { 0xC0DDD178u, 0x00000028u },
+    { 0xC0C65DA2u, 0x0000002Eu },
+    { 0xC050FE3Bu, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF1 D_006F1250[16] = {
+    { 0x40B82B4Eu, 0x00000000u },
+    { 0x40A37B70u, 0x00000004u },
+    { 0x408A7D95u, 0x00000007u },
+    { 0x405CEF31u, 0x0000000Au },
+    { 0x4046739Bu, 0x0000000Du },
+    { 0x40BB26C8u, 0x00000010u },
+    { 0x4111836Du, 0x00000013u },
+    { 0x3FF1C897u, 0x00000016u },
+    { 0xC0BF0132u, 0x00000019u },
+    { 0xC0BF156Au, 0x0000001Cu },
+    { 0xBF018117u, 0x00000023u },
+    { 0x3F49FC5Du, 0x00000026u },
+    { 0x401E067Du, 0x00000029u },
+    { 0x40843B58u, 0x0000002Du },
+    { 0x40E8C52Au, 0x00000031u },
+    { 0x40F215CAu, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F12D0[18] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBDA9CBABu, 0x00000003u },
+    { 0x3D15B899u, 0x00000006u },
+    { 0x3D2C5E2Du, 0x00000009u },
+    { 0x3DA7DFE3u, 0x0000000Cu },
+    { 0x3D920F2Cu, 0x0000000Fu },
+    { 0xBE806FEFu, 0x00000012u },
+    { 0xBEF4013Fu, 0x00000015u },
+    { 0xBEE54DC6u, 0x00000018u },
+    { 0xBEE2FC48u, 0x0000001Bu },
+    { 0xBEDFEB4Au, 0x0000001Eu },
+    { 0xBED605EEu, 0x00000021u },
+    { 0xBEC43090u, 0x00000024u },
+    { 0xBEA9374Cu, 0x00000027u },
+    { 0xBE9032BAu, 0x0000002Au },
+    { 0xBE862BF1u, 0x0000002Du },
+    { 0xBEAA6F82u, 0x00000030u },
+    { 0xBEDC9774u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F1360[18] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF590F30u, 0x00000003u },
+    { 0xBF257311u, 0x00000006u },
+    { 0xBEE60EB6u, 0x00000009u },
+    { 0xBEB4B4D0u, 0x0000000Cu },
+    { 0xBE870F7Cu, 0x0000000Fu },
+    { 0xBE240D0Bu, 0x00000012u },
+    { 0xBDEB35F4u, 0x00000015u },
+    { 0xBE04E2F3u, 0x00000018u },
+    { 0xBD859429u, 0x0000001Bu },
+    { 0x3D620792u, 0x0000001Eu },
+    { 0x3E26EE31u, 0x00000021u },
+    { 0x3EA3A062u, 0x00000024u },
+    { 0x3EEDE3FCu, 0x00000027u },
+    { 0x3EFF3F31u, 0x0000002Au },
+    { 0x3EE65CF6u, 0x0000002Du },
+    { 0x3E6A4EBEu, 0x00000031u },
+    { 0x3E0F9054u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F13F0[18] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBC99BB28u, 0x00000003u },
+    { 0xBE8ECFA7u, 0x00000006u },
+    { 0xBE8B57E6u, 0x00000009u },
+    { 0xBE4AE792u, 0x0000000Cu },
+    { 0xBE1FBEFDu, 0x0000000Fu },
+    { 0xBDDA53B9u, 0x00000012u },
+    { 0xBD99A848u, 0x00000015u },
+    { 0x3D64766Cu, 0x00000018u },
+    { 0xBB673605u, 0x0000001Bu },
+    { 0xBE0C7FBBu, 0x0000001Eu },
+    { 0xBE5D701Eu, 0x00000021u },
+    { 0xBE896CC6u, 0x00000024u },
+    { 0xBE800885u, 0x00000027u },
+    { 0xBE2605ABu, 0x0000002Au },
+    { 0xBDAD2ED8u, 0x0000002Du },
+    { 0xBD99EE03u, 0x00000030u },
+    { 0xBDCDD378u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F1480[18] = {
+    { 0xC0B0AF4Bu, 0x00000000u },
+    { 0xC0A054F1u, 0x00000003u },
+    { 0xC0A5D0BEu, 0x00000006u },
+    { 0xC094B769u, 0x00000009u },
+    { 0xC08B0106u, 0x0000000Cu },
+    { 0xC0A49DAEu, 0x0000000Fu },
+    { 0xC091FCD9u, 0x00000012u },
+    { 0xBF8F16CAu, 0x00000015u },
+    { 0x3FE60B13u, 0x00000018u },
+    { 0x4092C422u, 0x0000001Bu },
+    { 0x3FABB363u, 0x0000001Eu },
+    { 0xC01DE2C5u, 0x00000021u },
+    { 0xC0A540FDu, 0x00000024u },
+    { 0xC08E8CD6u, 0x00000027u },
+    { 0xC036C9B0u, 0x0000002Au },
+    { 0x3F433BA7u, 0x0000002Du },
+    { 0x40303316u, 0x00000030u },
+    { 0xBEFF2EF1u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F1510[18] = {
+    { 0xC0DA9C04u, 0x00000000u },
+    { 0xC0E4EB7Fu, 0x00000003u },
+    { 0xC0E981B2u, 0x00000006u },
+    { 0xC1016E1Au, 0x00000009u },
+    { 0xC1114784u, 0x0000000Cu },
+    { 0xC0FE0805u, 0x0000000Fu },
+    { 0x3ED94728u, 0x00000012u },
+    { 0x40D827C1u, 0x00000015u },
+    { 0x40AD0CE1u, 0x00000018u },
+    { 0xC03DD341u, 0x0000001Bu },
+    { 0xC11CF543u, 0x0000001Eu },
+    { 0xC12ECD40u, 0x00000021u },
+    { 0xC11D0832u, 0x00000024u },
+    { 0xC110EE79u, 0x00000027u },
+    { 0xC0EC72CDu, 0x0000002Au },
+    { 0xC0AA8215u, 0x0000002Du },
+    { 0xC06AC0A5u, 0x00000030u },
+    { 0xC0580918u, 0x00000032u },
+};
+
+AimAxisKeyF1 D_006F15A0[18] = {
+    { 0x40B82CBFu, 0x00000000u },
+    { 0x40AED5E3u, 0x00000003u },
+    { 0x4094EC57u, 0x00000006u },
+    { 0x4068E3B4u, 0x00000009u },
+    { 0x404925BBu, 0x0000000Cu },
+    { 0x40894198u, 0x0000000Fu },
+    { 0x411046B3u, 0x00000012u },
+    { 0x40A72B17u, 0x00000015u },
+    { 0xC0606B5Du, 0x00000018u },
+    { 0xC10BD88Au, 0x0000001Bu },
+    { 0xC0517DA6u, 0x0000001Eu },
+    { 0xC019FA98u, 0x00000021u },
+    { 0xBF951A8Fu, 0x00000024u },
+    { 0x3FA9DA94u, 0x00000027u },
+    { 0x4058F04Eu, 0x0000002Au },
+    { 0x40B8BD49u, 0x0000002Du },
+    { 0x40E5E938u, 0x00000030u },
+    { 0x40E6CBFDu, 0x00000032u },
+};
+
+AimAxisTrackF1 D_006F1630[6] = {
+    { D_006F0C40, 14 },
+    { D_006F0CB0, 15 },
+    { D_006F0D30, 16 },
+    { D_006F0B20, 11 },
+    { D_006F0B80, 10 },
+    { D_006F0BD0, 13 },
+};
+
+AimAxisTrackF1 D_006F1660[6] = {
+    { D_006F1170, 13 },
+    { D_006F11E0, 13 },
+    { D_006F1250, 16 },
+    { D_006F1050, 11 },
+    { D_006F10B0, 9 },
+    { D_006F1100, 13 },
+};
+
+AimAxisTrackF1 D_006F1690[6] = {
+    { D_006F0EF0, 16 },
+    { D_006F0F70, 12 },
+    { D_006F0FD0, 16 },
+    { D_006F0DB0, 12 },
+    { D_006F0E10, 13 },
+    { D_006F0E80, 13 },
+};
+
+AimAxisTrackF1 D_006F16C0[6] = {
+    { D_006F1480, 18 },
+    { D_006F1510, 18 },
+    { D_006F15A0, 18 },
+    { D_006F12D0, 18 },
+    { D_006F1360, 18 },
+    { D_006F13F0, 18 },
+};
+#endif
+
+void *D_006F1710[4][2] = {
+    { (void *)D_006F1630, (void *)D_006F1660 },
+    { (void *)D_006F1630, (void *)D_006F1660 },
+    { (void *)D_006F1690, (void *)D_006F16C0 },
+    { (void *)D_006F1690, (void *)D_006F16C0 },
+};
+
 /* Lowers the weapon: back to the free upper body and its idle motion, blended over `blend` frames.
    Both games. */
 static inline void lower_weapon(DrawObjFull *o, s16 idle, f32 blend) {
@@ -1480,3 +1978,451 @@ void Char_StepMultiShot(DrawObjFull *o) {
         break;
     }
 }
+
+#ifdef VERSION_F2
+typedef struct {
+    u32 w0;
+    u32 w1;
+} AimAxisKeyF2;
+#endif
+
+u8 D_006DC468[8] = {
+    0x20, 0, 0, 0, 0x31, 1, 0x31, 1,
+};
+
+#ifdef VERSION_F2
+u8 D_006DC470[32] = {
+    0x20, 0, 0, 0, 0x32, 1, 0x32, 1, 0x20, 0, 0, 0, 0x34, 1, 0x34, 1, 0x20, 0, 0, 0, 0x33, 1, 0x33, 1, 0x20,
+    0, 0, 0, 0x35, 1, 0x35, 1,
+};
+
+AimAxisKeyF2 D_00731B10[12] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBCD57796u, 0x00000004u },
+    { 0x3D3487FDu, 0x00000007u },
+    { 0x3D32DD37u, 0x0000000Au },
+    { 0xBB874C90u, 0x00000010u },
+    { 0xBEE274C1u, 0x00000014u },
+    { 0xBF1A9C56u, 0x0000001Au },
+    { 0xBF0EA183u, 0x00000023u },
+    { 0xBF0F9B99u, 0x00000027u },
+    { 0xBEE6DA45u, 0x0000002Fu },
+    { 0xBEDC9774u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00731B70[10] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF4B739Fu, 0x00000004u },
+    { 0xBEFECA47u, 0x00000008u },
+    { 0xBEC291FBu, 0x0000000Bu },
+    { 0xBDE56B44u, 0x00000014u },
+    { 0xBE17E804u, 0x00000018u },
+    { 0xBE5D0FA6u, 0x0000001Eu },
+    { 0x3E1934ADu, 0x00000029u },
+    { 0x3E34CE81u, 0x0000002Du },
+    { 0x3E0F9054u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00731BC0[14] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBE05CAF3u, 0x00000004u },
+    { 0xBE9BD1ABu, 0x00000007u },
+    { 0xBE7359FFu, 0x0000000Au },
+    { 0xBE318655u, 0x0000000Eu },
+    { 0xBDB2BD3Cu, 0x00000011u },
+    { 0xBDE1D10Bu, 0x00000014u },
+    { 0xBEA6A748u, 0x00000019u },
+    { 0xBEF80DA2u, 0x0000001Eu },
+    { 0xBF015348u, 0x00000023u },
+    { 0xBEA980F5u, 0x0000002Au },
+    { 0xBE1147AEu, 0x0000002Fu },
+    { 0xBDCDD378u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00731C30[14] = {
+    { 0xC0B0AF42u, 0x00000000u },
+    { 0xC0A8114Du, 0x00000004u },
+    { 0xC09FB513u, 0x00000007u },
+    { 0xC08EDE2Fu, 0x0000000Au },
+    { 0xC08ADC72u, 0x0000000Du },
+    { 0xC08F6B42u, 0x00000010u },
+    { 0xC057E0F8u, 0x00000014u },
+    { 0x40A0519Cu, 0x00000019u },
+    { 0x4075F356u, 0x0000001Cu },
+    { 0x3F36AA8Fu, 0x0000001Fu },
+    { 0xC04623DDu, 0x00000024u },
+    { 0xC0BA9334u, 0x00000028u },
+    { 0xC01E68CFu, 0x0000002Du },
+    { 0xBEFF2EF1u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00731CA0[16] = {
+    { 0xC0DA9C02u, 0x00000000u },
+    { 0xC0DF4AFFu, 0x00000003u },
+    { 0xC0E953EBu, 0x00000006u },
+    { 0xC1053910u, 0x0000000Au },
+    { 0xC0CC0AF6u, 0x00000010u },
+    { 0x406D0EC3u, 0x00000013u },
+    { 0x40ADF2FEu, 0x00000017u },
+    { 0xC082528Fu, 0x0000001Bu },
+    { 0xC122CB68u, 0x0000001Eu },
+    { 0xC12546BDu, 0x00000022u },
+    { 0xC104F62Fu, 0x00000025u },
+    { 0xC0B09C04u, 0x00000028u },
+    { 0xC068E786u, 0x0000002Du },
+    { 0xC05C8AE7u, 0x00000031u },
+    { 0xC058092Du, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00731D20[16] = {
+    { 0x40B82CC9u, 0x00000000u },
+    { 0x40A3818Eu, 0x00000004u },
+    { 0x408AA1E0u, 0x00000007u },
+    { 0x405D6506u, 0x0000000Au },
+    { 0x4047676Fu, 0x0000000Du },
+    { 0x40BB2164u, 0x00000010u },
+    { 0x411088BEu, 0x00000013u },
+    { 0x3FEBF46Fu, 0x00000016u },
+    { 0xC0C04CCDu, 0x00000019u },
+    { 0xC0C25A92u, 0x0000001Cu },
+    { 0xC03FF8CBu, 0x00000020u },
+    { 0x3EDDF41Bu, 0x00000023u },
+    { 0x404D7C39u, 0x00000027u },
+    { 0x40ADB342u, 0x0000002Au },
+    { 0x40D192BAu, 0x0000002Du },
+    { 0x40E6CBFDu, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00731DA0[12] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBD21B2A2u, 0x00000004u },
+    { 0x3E69C1F8u, 0x00000008u },
+    { 0x3EDBCCD1u, 0x0000000Fu },
+    { 0x3F2946C3u, 0x00000012u },
+    { 0x3F174D6Au, 0x00000015u },
+    { 0x3E2778DDu, 0x00000018u },
+    { 0xBF238AB1u, 0x0000001Cu },
+    { 0xBF827022u, 0x0000001Fu },
+    { 0xBEE23AB0u, 0x00000025u },
+    { 0xBE644806u, 0x00000028u },
+    { 0xBEDC9774u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00731E00[14] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF62BB13u, 0x00000004u },
+    { 0xBF3301C9u, 0x00000009u },
+    { 0xBF053C04u, 0x0000000Cu },
+    { 0xBED252F0u, 0x0000000Fu },
+    { 0xBDFD52C1u, 0x00000013u },
+    { 0xBD8DBCEDu, 0x00000016u },
+    { 0x3DAE9DD8u, 0x0000001Cu },
+    { 0x3BD0D499u, 0x00000022u },
+    { 0x3DC3CF2Du, 0x00000028u },
+    { 0x3D96DD27u, 0x0000002Cu },
+    { 0x3DFADD16u, 0x0000002Fu },
+    { 0x3E0F9054u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00731E70[14] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBEC95B57u, 0x00000009u },
+    { 0xBECF503Cu, 0x0000000Cu },
+    { 0xBE48E758u, 0x00000012u },
+    { 0xBC5F86E4u, 0x00000015u },
+    { 0x3D4C2D6Bu, 0x0000001Cu },
+    { 0x3D50214Bu, 0x0000001Fu },
+    { 0xBD94245Fu, 0x00000022u },
+    { 0xBDF381D8u, 0x00000025u },
+    { 0xBDC963DCu, 0x00000028u },
+    { 0xBDB1CF35u, 0x0000002Bu },
+    { 0xBDD4B1EEu, 0x0000002Eu },
+    { 0xBDCDD378u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00731EE0[16] = {
+    { 0xC0B0AF42u, 0x00000000u },
+    { 0xC0A15A40u, 0x00000004u },
+    { 0xC0B29052u, 0x00000007u },
+    { 0xC0ACC166u, 0x0000000Au },
+    { 0xC0C8D597u, 0x0000000Du },
+    { 0xC0B1639Fu, 0x00000010u },
+    { 0xC067A2A1u, 0x00000013u },
+    { 0x3E898A22u, 0x00000016u },
+    { 0x403F177Au, 0x00000019u },
+    { 0x3EE311A5u, 0x0000001Cu },
+    { 0xC081339Au, 0x0000001Fu },
+    { 0xC0D0C67Cu, 0x00000025u },
+    { 0xC0C62E5Au, 0x0000002Bu },
+    { 0xC09CECA2u, 0x0000002Eu },
+    { 0xBF13FCEBu, 0x00000031u },
+    { 0xBEFF2EF1u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00731F60[12] = {
+    { 0xC0DA9C02u, 0x00000000u },
+    { 0xC107EB52u, 0x0000000Au },
+    { 0xC1164B34u, 0x0000000Du },
+    { 0xC0F602DCu, 0x00000013u },
+    { 0x409FC82Cu, 0x00000017u },
+    { 0x40359AE1u, 0x0000001Au },
+    { 0xC10A83CBu, 0x0000001Du },
+    { 0xC10A7A64u, 0x00000020u },
+    { 0xC0FF4C71u, 0x00000026u },
+    { 0xC100F3DDu, 0x00000029u },
+    { 0xC10F0E03u, 0x0000002Cu },
+    { 0xC058090Fu, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00731FC0[16] = {
+    { 0x40B82CC9u, 0x00000000u },
+    { 0x4095F128u, 0x00000004u },
+    { 0x3FA1E804u, 0x0000000Au },
+    { 0x3F9A1512u, 0x0000000Du },
+    { 0x4038B4AFu, 0x00000010u },
+    { 0x41087D8Du, 0x00000013u },
+    { 0x41034594u, 0x00000016u },
+    { 0xC08B07F0u, 0x00000019u },
+    { 0xC0A76054u, 0x0000001Cu },
+    { 0x4017E5EBu, 0x0000001Fu },
+    { 0x3F943244u, 0x00000025u },
+    { 0x3F6A92F7u, 0x00000028u },
+    { 0x3FB4A47Fu, 0x0000002Bu },
+    { 0x4050AA8Fu, 0x0000002Eu },
+    { 0x40D795D7u, 0x00000031u },
+    { 0x40E6CBF9u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00732040[12] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBCD57796u, 0x00000004u },
+    { 0x3D3487FDu, 0x00000007u },
+    { 0x3D32DD37u, 0x0000000Au },
+    { 0xBB874C90u, 0x00000010u },
+    { 0xBEE274C1u, 0x00000014u },
+    { 0xBF1D2B5Eu, 0x00000019u },
+    { 0xBF127792u, 0x0000001Fu },
+    { 0xBEA12620u, 0x00000028u },
+    { 0xBDA35BD5u, 0x0000002Eu },
+    { 0xBC1EA9A4u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_007320A0[10] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF4B739Fu, 0x00000004u },
+    { 0xBEFECA47u, 0x00000008u },
+    { 0xBEC291FBu, 0x0000000Bu },
+    { 0xBDE56B44u, 0x00000014u },
+    { 0xBE54A2FDu, 0x0000001Eu },
+    { 0x3C595DD5u, 0x00000024u },
+    { 0x3E0A83B2u, 0x00000029u },
+    { 0x3CD54541u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_007320F0[14] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBE05CAF3u, 0x00000004u },
+    { 0xBE9BD1ABu, 0x00000007u },
+    { 0xBE7359FFu, 0x0000000Au },
+    { 0xBE318655u, 0x0000000Eu },
+    { 0xBDB2BD3Cu, 0x00000011u },
+    { 0xBDE1D10Bu, 0x00000014u },
+    { 0xBEA71C76u, 0x00000019u },
+    { 0xBEF2C53Bu, 0x0000001Eu },
+    { 0xBEE54FDFu, 0x00000023u },
+    { 0xBE83F551u, 0x00000029u },
+    { 0xBDBC42A6u, 0x0000002Eu },
+    { 0xBD59FA12u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00732160[14] = {
+    { 0xC0B0B07Bu, 0x00000000u },
+    { 0xC0A0133Eu, 0x00000007u },
+    { 0xC08F9509u, 0x0000000Au },
+    { 0xC08C1112u, 0x0000000Du },
+    { 0xC0913EDBu, 0x00000010u },
+    { 0xC05D03EAu, 0x00000014u },
+    { 0x409D6ACFu, 0x00000019u },
+    { 0x4073637Cu, 0x0000001Cu },
+    { 0x3F3FBB95u, 0x0000001Fu },
+    { 0xC02894D9u, 0x00000024u },
+    { 0xC0C94305u, 0x00000028u },
+    { 0xC101030Eu, 0x0000002Du },
+    { 0xC10A30D6u, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_007321D0[14] = {
+    { 0xC0DA9C04u, 0x00000000u },
+    { 0xC0DF9DC7u, 0x00000003u },
+    { 0xC0EA72F1u, 0x00000006u },
+    { 0xC1068008u, 0x0000000Au },
+    { 0xC0D0719Du, 0x00000010u },
+    { 0x406471C9u, 0x00000013u },
+    { 0x40AA5F40u, 0x00000017u },
+    { 0xC088CB21u, 0x0000001Bu },
+    { 0xC122CB5Eu, 0x0000001Eu },
+    { 0xC125670Eu, 0x00000022u },
+    { 0xC0DDD178u, 0x00000028u },
+    { 0xC0C65DA2u, 0x0000002Eu },
+    { 0xC050FE3Bu, 0x00000032u },
+    { 0x00000000u, 0x00000000u },
+};
+
+AimAxisKeyF2 D_00732240[16] = {
+    { 0x40B82B4Eu, 0x00000000u },
+    { 0x40A37B70u, 0x00000004u },
+    { 0x408A7D95u, 0x00000007u },
+    { 0x405CEF31u, 0x0000000Au },
+    { 0x4046739Bu, 0x0000000Du },
+    { 0x40BB26C8u, 0x00000010u },
+    { 0x4111836Du, 0x00000013u },
+    { 0x3FF1C897u, 0x00000016u },
+    { 0xC0BF0132u, 0x00000019u },
+    { 0xC0BF156Au, 0x0000001Cu },
+    { 0xBF018117u, 0x00000023u },
+    { 0x3F49FC5Du, 0x00000026u },
+    { 0x401E067Du, 0x00000029u },
+    { 0x40843B58u, 0x0000002Du },
+    { 0x40E8C52Au, 0x00000031u },
+    { 0x40F215CAu, 0x00000032u },
+};
+
+AimAxisKeyF2 D_007322C0[18] = {
+    { 0xBE61C9B4u, 0x00000000u },
+    { 0xBDA9CBABu, 0x00000003u },
+    { 0x3D15B899u, 0x00000006u },
+    { 0x3D2C5E2Du, 0x00000009u },
+    { 0x3DA7DFE3u, 0x0000000Cu },
+    { 0x3D920F2Cu, 0x0000000Fu },
+    { 0xBE806FEFu, 0x00000012u },
+    { 0xBEF4013Fu, 0x00000015u },
+    { 0xBEE54DC6u, 0x00000018u },
+    { 0xBEE2FC48u, 0x0000001Bu },
+    { 0xBEDFEB4Au, 0x0000001Eu },
+    { 0xBED605EEu, 0x00000021u },
+    { 0xBEC43090u, 0x00000024u },
+    { 0xBEA9374Cu, 0x00000027u },
+    { 0xBE9032BAu, 0x0000002Au },
+    { 0xBE862BF1u, 0x0000002Du },
+    { 0xBEAA6F82u, 0x00000030u },
+    { 0xBEDC9774u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00732350[18] = {
+    { 0xBF688334u, 0x00000000u },
+    { 0xBF590F30u, 0x00000003u },
+    { 0xBF257311u, 0x00000006u },
+    { 0xBEE60EB6u, 0x00000009u },
+    { 0xBEB4B4D0u, 0x0000000Cu },
+    { 0xBE870F7Cu, 0x0000000Fu },
+    { 0xBE240D0Bu, 0x00000012u },
+    { 0xBDEB35F4u, 0x00000015u },
+    { 0xBE04E2F3u, 0x00000018u },
+    { 0xBD859429u, 0x0000001Bu },
+    { 0x3D620792u, 0x0000001Eu },
+    { 0x3E26EE31u, 0x00000021u },
+    { 0x3EA3A062u, 0x00000024u },
+    { 0x3EEDE3FCu, 0x00000027u },
+    { 0x3EFF3F31u, 0x0000002Au },
+    { 0x3EE65CF6u, 0x0000002Du },
+    { 0x3E6A4EBEu, 0x00000031u },
+    { 0x3E0F9054u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_007323E0[18] = {
+    { 0x3E57913Fu, 0x00000000u },
+    { 0xBC99BB28u, 0x00000003u },
+    { 0xBE8ECFA7u, 0x00000006u },
+    { 0xBE8B57E6u, 0x00000009u },
+    { 0xBE4AE792u, 0x0000000Cu },
+    { 0xBE1FBEFDu, 0x0000000Fu },
+    { 0xBDDA53B9u, 0x00000012u },
+    { 0xBD99A848u, 0x00000015u },
+    { 0x3D64766Cu, 0x00000018u },
+    { 0xBB673605u, 0x0000001Bu },
+    { 0xBE0C7FBBu, 0x0000001Eu },
+    { 0xBE5D701Eu, 0x00000021u },
+    { 0xBE896CC6u, 0x00000024u },
+    { 0xBE800885u, 0x00000027u },
+    { 0xBE2605ABu, 0x0000002Au },
+    { 0xBDAD2ED8u, 0x0000002Du },
+    { 0xBD99EE03u, 0x00000030u },
+    { 0xBDCDD378u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00732470[18] = {
+    { 0xC0B0AF4Bu, 0x00000000u },
+    { 0xC0A054F1u, 0x00000003u },
+    { 0xC0A5D0BEu, 0x00000006u },
+    { 0xC094B769u, 0x00000009u },
+    { 0xC08B0106u, 0x0000000Cu },
+    { 0xC0A49DAEu, 0x0000000Fu },
+    { 0xC091FCD9u, 0x00000012u },
+    { 0xBF8F16CAu, 0x00000015u },
+    { 0x3FE60B13u, 0x00000018u },
+    { 0x4092C422u, 0x0000001Bu },
+    { 0x3FABB363u, 0x0000001Eu },
+    { 0xC01DE2C5u, 0x00000021u },
+    { 0xC0A540FDu, 0x00000024u },
+    { 0xC08E8CD6u, 0x00000027u },
+    { 0xC036C9B0u, 0x0000002Au },
+    { 0x3F433BA7u, 0x0000002Du },
+    { 0x40303316u, 0x00000030u },
+    { 0xBEFF2EF1u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00732500[18] = {
+    { 0xC0DA9C04u, 0x00000000u },
+    { 0xC0E4EB7Fu, 0x00000003u },
+    { 0xC0E981B2u, 0x00000006u },
+    { 0xC1016E1Au, 0x00000009u },
+    { 0xC1114784u, 0x0000000Cu },
+    { 0xC0FE0805u, 0x0000000Fu },
+    { 0x3ED94728u, 0x00000012u },
+    { 0x40D827C1u, 0x00000015u },
+    { 0x40AD0CE1u, 0x00000018u },
+    { 0xC03DD341u, 0x0000001Bu },
+    { 0xC11CF543u, 0x0000001Eu },
+    { 0xC12ECD40u, 0x00000021u },
+    { 0xC11D0832u, 0x00000024u },
+    { 0xC110EE79u, 0x00000027u },
+    { 0xC0EC72CDu, 0x0000002Au },
+    { 0xC0AA8215u, 0x0000002Du },
+    { 0xC06AC0A5u, 0x00000030u },
+    { 0xC0580918u, 0x00000032u },
+};
+
+AimAxisKeyF2 D_00732590[18] = {
+    { 0x40B82CBFu, 0x00000000u },
+    { 0x40AED5E3u, 0x00000003u },
+    { 0x4094EC57u, 0x00000006u },
+    { 0x4068E3B4u, 0x00000009u },
+    { 0x404925BBu, 0x0000000Cu },
+    { 0x40894198u, 0x0000000Fu },
+    { 0x411046B3u, 0x00000012u },
+    { 0x40A72B17u, 0x00000015u },
+    { 0xC0606B5Du, 0x00000018u },
+    { 0xC10BD88Au, 0x0000001Bu },
+    { 0xC0517DA6u, 0x0000001Eu },
+    { 0xC019FA98u, 0x00000021u },
+    { 0xBF951A8Fu, 0x00000024u },
+    { 0x3FA9DA94u, 0x00000027u },
+    { 0x4058F04Eu, 0x0000002Au },
+    { 0x40B8BD49u, 0x0000002Du },
+    { 0x40E5E938u, 0x00000030u },
+    { 0x40E6CBFDu, 0x00000032u },
+};
+#else
+u8 D_006DC470[16] = {
+    0x20, 0, 0, 0, 0x32, 1, 0x32, 1, 0x20, 0, 0, 0, 0x33, 1, 0x33, 1,
+};
+#endif

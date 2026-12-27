@@ -15,6 +15,38 @@ extern CardinalPts D_006DBCF0;
 extern CardinalPts D_006DBD20;
 #endif
 
+#ifdef VERSION_F2
+/* The far and near ends of Licker_ProbeSurfaces's four lines. */
+CardinalPts D_0071D960 = { {
+    { 1000.0f, 0.0f, 0.0f },
+    { -1000.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1000.0f },
+    { 0.0f, 0.0f, -1000.0f },
+} };
+
+CardinalPts D_0071D990 = { {
+    { -100.0f, 0.0f, 0.0f },
+    { 100.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, -100.0f },
+    { 0.0f, 0.0f, 100.0f },
+} };
+#else
+/* The far and near ends of Licker_ProbeSurfaces's four lines. */
+CardinalPts D_006DBCF0 = { {
+    { 1000.0f, 0.0f, 0.0f },
+    { -1000.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1000.0f },
+    { 0.0f, 0.0f, -1000.0f },
+} };
+
+CardinalPts D_006DBD20 = { {
+    { -100.0f, 0.0f, 0.0f },
+    { 100.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, -100.0f },
+    { 0.0f, 0.0f, 100.0f },
+} };
+#endif
+
 /* Looks for a wall to hold on to: casts four lines out from the licker, one on each side along x and z, keeps the
    nearest wall hit, writes its normal and point when asked, and returns how far the licker must turn to face it. The
    scissortail's wall probe is the same code.

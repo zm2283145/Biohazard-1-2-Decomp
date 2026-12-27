@@ -157,15 +157,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [hit_shapes.c](hit_shapes.c)
 
-### [joint_scale.c](joint_scale.c)
-
-### [knockbacks.c](knockbacks.c)
-
 ### [motion_data.c](motion_data.c)
-
-### [motion_data_f1.c](motion_data_f1.c)
-
-**File 1 only.**
 
 ### [motion_data_f2.c](motion_data_f2.c)
 

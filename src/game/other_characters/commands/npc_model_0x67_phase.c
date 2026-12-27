@@ -16,6 +16,10 @@ extern RouteSpot D_006FD8E0;    /* the fixed scenario position it walks to */
 void Npc_WalkTo(Npc *n, f32 *to);
 f32 Char_GetDistance(Npc *n, f32 *p);
 
+RouteSpot D_006FD8E0 = {
+    {8482.0f, 310.0f, 7535.0f},
+};
+
 /* Clears the NPC's scripted-action bytes 0, 2 and 3 and goes on to the next phase of its room script (n->phase).
    match: static above Npc67_WalkToSpot so the caller keeps its values out of v0 and fills the distance branch slot.
    Both games. */

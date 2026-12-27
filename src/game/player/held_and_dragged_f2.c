@@ -11,6 +11,13 @@
 #include "enums/actor_type.h"
 #include "held_and_dragged_f2_names.h"
 
+MotRef D_0071E940[4] = {
+    {{0x60, 0, 1, 1}},
+    {{0x60, 0, 2, 2}},
+    {{0x60, 0, 51, 51}},
+    {{0x60, 0, 52, 52}},
+};
+
 /* The character is pulled to a spot in front of the enemy and turned round to face it, hurt there again and again,
    and when the enemy finishes with it either gets up or dies where it is.
    Runs every frame while the character is in action 5, step 13 (entry 13 of File 2's paired-motion table

@@ -31,6 +31,14 @@ typedef struct {
 
 void Effect_Free(Obj250L *p);
 
+#ifndef VERSION_F2
+Vec3 D_006DE5B0 = {
+    0.0f,
+    0.0f,
+    1.0f,
+};
+#endif
+
 /* Samples every type-11 channel of a piece's track list at the effect's frame as 1 - value / 16 into scale.
    Both games. */
 void Eff_SamplePieceChannels(Obj250L *e, PieceScalePart *st) {

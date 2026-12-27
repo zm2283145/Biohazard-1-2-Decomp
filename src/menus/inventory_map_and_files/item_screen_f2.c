@@ -87,7 +87,6 @@ extern u8 D_007671F2[];
 extern u8 D_00767210[];
 extern u8 D_00767211[];
 extern u8 *D_0073F330[];
-extern UiPoint D_0073FB60[];
 extern UiRect D_0073FB80;
 extern UiRect D_0073FB8C;
 
@@ -156,6 +155,17 @@ extern s8 D_00723FA2[];
 extern u8 *D_24B230;
 u8 *find_room_message_block(u8 id);
 void decode_ff_xor_message_string(u8 *src, s8 *dst);
+
+UiPoint D_0073FB60[8] = {
+    { 396, 96 },
+    { 396, 120 },
+    { 396, 144 },
+    { 396, 168 },
+    { 396, 192 },
+    { 396, 216 },
+    { 0, 0 },
+    { 0, 0 },
+};
 
 /* Makes the actor visible. Identical to set_actor_visible_b; no C code calls either (they sit in a table).
    File 2 only. */

@@ -8,6 +8,21 @@
 #include "fall_and_collapse_steps_f2.h"
 #include "enums/actor_type.h"
 
+MotRef D_00718FF0[6] = {
+    {{144, 0, 1, 1}}, {{144, 0, 3, 3}}, {{144, 0, 2, 2}}, {{144, 0, 51, 51}}, {{144, 0, 53, 53}}, {{144, 0, 52, 52}},
+};
+
+Vec3 D_00719130 = {
+    -72.0f,
+    -200.0f,
+    0.0f,
+};
+
+MotRef D_0071DD50[2] = {
+    {{16, 0, 930, 930}},
+    {{0, 0, 0, 0}},
+};
+
 /* Falls: into water, to the floor or into a pit, and gets up, swims or is gone there.
    Runs when func_0059CC00 calls it.
    Name: worked out from what it does.

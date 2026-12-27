@@ -41,6 +41,12 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
 void request_bank1_sound_no_owner(f32 *pos, s32 id);
 void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjFull *o, s32 a);
 
+#ifndef VERSION_F2
+u8 D_006DC4A0[16] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1, 0x20, 0, 0, 0, 0x2D, 1, 0x2D, 1,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Plays the motion D_006DC4A0 names and goes on to step 0x10 when it ends; entered at sub-step 5, it goes on to step
    0xF at frame 40.

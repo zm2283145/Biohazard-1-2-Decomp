@@ -31,6 +31,8 @@ typedef struct {
     Mat44 *unk890;
 } GoalModel;
 
+Vec3 D_006DBDA0 = { 0.0f, 0.0f, 1.0f };
+
 /* match: the identity wrapper keeps the compiler's operand order of the vertical and depth position adds.
    File 1 only. */
 static inline f32 IdF32(f32 v) {

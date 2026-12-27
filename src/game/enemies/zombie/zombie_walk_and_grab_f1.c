@@ -59,12 +59,9 @@ extern List2 D_0023AE5C;
 extern EnemySet gEnemySets[];
 extern Row60S D_0071A06E[];     /* 0x3E of each enemy set */
 extern s16 D_006E56E0[];
-extern s16 D_006E5330[];
 extern s8 D_006E5230[];
 extern u8 gFrameStep;
 extern f32 gEnemySpeeds[][3];
-extern Vec3 D_006E5480;
-extern Vec3 D_006E54E0;
 extern f32 kTwoPi;
 extern u8 gEnemySetTimer[];
 extern f32 gEnemySpeedsColumn2[][3];
@@ -118,6 +115,13 @@ u16 random_number(s32 n);
 void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 frame);
 void Zombie_SetWait();
 void Enemy_SetEventCode(Thing *t, s32 a);
+
+/* Heading offsets when the zombie has a clear path to its target. */
+s16 D_006E5330[8] = { 0, 0, 0, 0, 0x1000, 0x1000, -0x1000, -0x1000 };
+
+Vec3 D_006E5480 = { 0.0f, 0.0f, -14.0f };
+
+Vec3 D_006E54E0 = { 0.0f, 0.0f, -14.0f };
 
 /* match: reads the divisor first, as the original does
    File 1 only. */

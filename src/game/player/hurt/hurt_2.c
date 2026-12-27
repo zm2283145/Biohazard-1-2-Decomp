@@ -37,6 +37,25 @@ s32 func_00346C50(const f32 *a, const f32 *b);
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 
+#ifndef VERSION_F2
+u8 D_006D6E00[48] = {
+    192, 0, 0, 0, 28, 0, 28, 0, 192, 0, 0, 0, 1,  0, 1,  0, 192, 0, 0, 0, 2,  0, 2,  0,
+    192, 0, 0, 0, 78, 0, 78, 0, 192, 0, 0, 0, 51, 0, 51, 0, 192, 0, 0, 0, 52, 0, 52, 0,
+};
+
+u8 D_006D6E30[16] = {
+    144, 0, 0, 0, 3, 0, 3, 0, 144, 0, 0, 0, 53, 0, 53, 0,
+};
+
+u8 D_006D6E40[32] = {
+    144, 0, 0, 0, 1, 0, 1, 0, 144, 0, 0, 0, 2, 0, 2, 0, 144, 0, 0, 0, 51, 0, 51, 0, 144, 0, 0, 0, 52, 0, 52, 0,
+};
+
+u8 D_006D6EB0[32] = {
+    144, 0, 0, 0, 1, 0, 1, 0, 144, 0, 0, 0, 2, 0, 2, 0, 144, 0, 0, 0, 51, 0, 51, 0, 144, 0, 0, 0, 52, 0, 52, 0,
+};
+#endif
+
 /* Sets up an actor whose health is gone, then ticks its animation with its root movement cleared.
    Both games. */
 void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate(DrawObjFull *o) {

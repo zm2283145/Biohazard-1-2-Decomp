@@ -97,6 +97,34 @@ s32 is_session_offline(void);
 void FlagWord_Clear(s32 row, s32 bit, s32 col);
 void FlagWord_Set(s32 row, s32 bit, s32 col);
 
+#ifndef VERSION_F2
+MotRec D_006DF0A0[2] = {
+    { 8246, 0.0f, 8.0f },
+    { 65535, 0.0f, 0.0f },
+};
+
+MotRec D_006DF0C0[5] = {
+    { 12351, 0.0f, 8.0f },
+    { 12364, 0.0f, 8.0f },
+    { 12362, 0.0f, 8.0f },
+    { 12352, 0.0f, 8.0f },
+    { 65535, 0.0f, 0.0f },
+};
+
+u16 D_006E77B0[6][4] = {
+    { 0x2050, 0x2050, 0x2050, 0x1028 },
+    { 0x2050, 0x2050, 0x2050, 0x1028 },
+    { 0x102A, 0x102A, 0x2050, 0x1029 },
+    { 0x102B, 0x102B, 0x102C, 0x2050 },
+    { 0x102B, 0x102B, 0x102C, 0x2050 },
+    { 0x2050, 0x2050, 0x2050, 0x2050 },
+};
+
+s16 D_006E77E0[8] = {
+    8244, 8245, 8246, 8247, 8248, 8246, 0, 0,
+};
+#endif
+
 /* File 1 only. */
 void actor_action_one_state0f_motion205d(DrawObjFull *o) {
     o->moveFlags |= 0xF;

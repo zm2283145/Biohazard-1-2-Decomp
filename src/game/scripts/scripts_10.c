@@ -22,6 +22,14 @@ void func_006DDD20(Thing *t);
 s32 tick_actor_animation_tracks_candidate(void *t, f32 speed);
 #endif
 
+#ifndef VERSION_F2
+u8 D_007092A0[3][5] = {
+    {0, 0, 0, 0, 0},
+    {1, 0, 0, 0, 0},
+    {0, 1, 1, 1, 1},
+};
+#endif
+
 /* func_006C4300 for another kind: func_006D3800, the banks from D_007092A0[set], then
    func_006D3880 and activate_actor_animation_track_banks. File 2 calls func_006DDD20 first instead, and when
    the motion asked for (by D_00709504) already plays, only ticks it.

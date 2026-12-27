@@ -9,6 +9,10 @@
 #include "aim_and_strike_checks_f2.h"
 #include "ctrl_bits.h"
 
+f32 D_00717600[8] = {
+    30.0f, 20.0f, 0.0f, 0.0f, 0.0f, 30.0f, 0.0f, 0.0f,
+};
+
 /* Starts a step of an action.
    File 2 only. */
 static inline void start_step(DrawObjFull *o, s32 action, s32 step) {

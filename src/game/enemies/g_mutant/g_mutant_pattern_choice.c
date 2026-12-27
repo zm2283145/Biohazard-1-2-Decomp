@@ -27,6 +27,52 @@ void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_c
                                                                                          u32 blend, f32 start);
 void effect_family_noop(Thing *t, s32 a, s32 b, s32 c, s32 d);
 
+GMutantRecoilPreset D_006E0580[34] = {
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { -2000, -937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { -2000, -937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+    { 1500, 937, 6 },
+};
+
+#ifndef VERSION_F2
+/* Motion bank of each layer, by variation. */
+u8 D_006E0690[3][5] = {
+    { 0, 0, 0, 0, 0 },
+    { 1, 0, 0, 0, 0 },
+    { 0, 1, 1, 1, 1 },
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/enemies/g_mutant/g_mutant_set_motion_f2.c. */
 /* Starts a motion with the motion banks of one variation on its layers.
    File 1 only. */

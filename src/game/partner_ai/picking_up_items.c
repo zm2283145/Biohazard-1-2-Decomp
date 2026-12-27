@@ -29,6 +29,90 @@ extern u16 D_00389690[];        /* items given */
 s32 acquire_char6_extra_item(DrawObjFull *obj, u8 item, u8 at);
 void ItemSlot_Release(u8 item, u8 who);
 
+s8 select_mask4_index_by_priority();
+s8 select_single_mask_218_index_by_priority();
+s8 select_single_mask_one_index_by_priority();
+s8 select_single_nonempty_mask_c02_index();
+#ifdef VERSION_F2
+s8 pick_lowest_priority_item();
+
+s8 pick_lowest_priority_room_item();
+#endif
+
+#ifdef VERSION_F2
+u8 D_00839D20[9][5] = {
+    { 2, 3, 4, 2, 5 },
+    { 2, 4, 3, 5, 2 },
+    { 2, 3, 5, 4, 3 },
+    { 7, 3, 2, 4, 5 },
+    { 2, 2, 6, 4, 5 },
+    { 2, 3, 4, 2, 5 },
+    { 3, 4, 2, 4, 5 },
+    { 5, 3, 2, 4, 3 },
+    { 0, 0, 0, 0, 0 },
+};
+
+PartnerHeal D_0083A1B0[8] = {
+    { 70, 35, 3 },
+    { 60, 35, 1 },
+    { 25, 75, 0 },
+    { 50, 50, 1 },
+    { 90, 25, 2 },
+    { 25, 55, 2 },
+    { 90, 50, 3 },
+    { 60, 50, 0 },
+};
+
+s32 (*D_0083A1D0[8])(Character *obj, u8 *drop, s32 n) = {
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_index_by_compat_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_single_mask_one_index_by_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_mask4_index_by_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_single_nonempty_mask_c02_index,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))pick_lowest_priority_item,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_single_mask_218_index_by_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))pick_lowest_priority_room_item, NULL,
+};
+#else
+u8 D_00839D20[9][5] = {
+    { 1, 3, 4, 0, 0 },
+    { 1, 4, 3, 0, 0 },
+    { 2, 3, 2, 3, 3 },
+    { 3, 2, 3, 0, 0 },
+    { 2, 2, 4, 0, 0 },
+    { 2, 3, 4, 0, 0 },
+    { 3, 2, 4, 3, 4 },
+    { 3, 3, 0, 0, 0 },
+    { 0, 0, 0, 0, 0 },
+};
+
+PartnerHeal D_0083A1B0[8] = {
+    { 70, 35, 3 },
+    { 60, 35, 1 },
+    { 0, 75, 0 },
+    { 50, 50, 5 },
+    { 90, 25, 6 },
+    { 25, 55, 2 },
+    { 90, 50, 7 },
+    { 60, 50, 4 },
+};
+
+s32 (*D_0083A1D0[8])(Character *obj, u8 *drop, s32 n) = {
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_index_by_compat_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_single_mask_one_index_by_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_mask4_index_by_priority,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_single_nonempty_mask_c02_index,
+    (s32 (*)(Character *obj, u8 *drop, s32 n))select_single_mask_218_index_by_priority, NULL, NULL, NULL,
+};
+
+s16 D_0083A1F0[8] = {
+    200, 200, 500, 300, 200, 400, 400, 300,
+};
+#endif
+
+ItemIds6 D_0083A200 = {
+    { 308, 307, 306, 301, 313, 314 },
+};
+
 /* Whether the partner can take item: 1 it has room (Char_GetItemRoom, two for 0x20000 items),
    3 character 6 in her extra slots, 4 it combines (3) with one it has (in *at), 2 by using up an
    item of its own; 0 not. */

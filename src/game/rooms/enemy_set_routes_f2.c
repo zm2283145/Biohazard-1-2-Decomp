@@ -17,6 +17,13 @@
 #include "thing.h"
 #include "ver.h"
 
+s16 gEnemyTypeRouteValue[64] = {
+    60, 300, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60, 200, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60, 60, 60, 60, 2000, 60, 9000, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+};
+
 /* Puts an enemy set in `room`. Only in an online session (submode 1 or 2) and for a set that is not scripted: it takes
    a route point for the move from its old room (or keeps its own position), sends the set's number, the room, `kind`
    (a code the caller passes; its meaning is not known) and the position to the other players in a message of type

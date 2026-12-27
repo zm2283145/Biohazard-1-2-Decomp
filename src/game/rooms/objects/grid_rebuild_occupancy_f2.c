@@ -19,6 +19,20 @@
         } \
     }
 
+GridFootprint D_00726EC0 = {
+    {
+        {48.5f, -48.5f},
+        {48.5f, 0.0f},
+        {48.5f, 48.5f},
+        {0.0f, 48.5f},
+        {-48.5f, 48.5f},
+        {-48.5f, 0.0f},
+        {-48.5f, -48.5f},
+        {0.0f, -48.5f},
+        {0.0f, 0.0f},
+    },
+};
+
 /* Marks afresh the cells of the grid that players, NPCs and enemies stand on, by floor.
    Runs when Grid_IsSideFree calls it.
    Name: worked out from what it does.

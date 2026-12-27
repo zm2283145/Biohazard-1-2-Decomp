@@ -6,6 +6,10 @@
 #include "common.h"
 #include "follow_attach_node_f2.h"
 
+PairBones gTentaclePairBones = {
+    { 8, 5, 9, 6 },
+};
+
 /* Keeps the tip at the place where it holds on to its target, and turns it the way the body bends there. Returns 0 when
    it holds nobody.
    Runs when TentacleTip_ClingAndBite calls it.

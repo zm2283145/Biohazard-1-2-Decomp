@@ -13,7 +13,6 @@
 
 s32 lookup_resource_compatibility_type_and_extra_halfword_candidate(ItemSlot *it, s32 id, s16 *out);
 u8 select_actor_inventory_slot_by_type_and_positive_quantity_candidate(DrawObjFull *o, u8 mode, u16 id);
-extern Vec3 D_006D54A0;
 extern u8 gOptionsHalfRate[];
 typedef struct {
     u8 unk0[0x14];
@@ -38,6 +37,48 @@ typedef struct {
     u8 unk0[4];
     SweepPoint *pt;     /* 0x04 */
 } SweepRef;
+
+Vec3 D_006D54A0 = {
+    0.0f, 7.5f, -7.5f,
+};
+
+#ifndef VERSION_F2
+Vec3 D_006D6680 = {
+    1363.0f, -1725.0f, 1667.0f,
+};
+
+u8 D_006D6690[16][4] = {
+    { 0, 1, 2, 3 },
+    { 1, 2, 3, 0 },
+    { 2, 3, 0, 1 },
+    { 3, 0, 1, 2 },
+    { 3, 0, 2, 1 },
+    { 2, 3, 1, 0 },
+    { 1, 2, 0, 3 },
+    { 0, 1, 3, 2 },
+    { 1, 3, 2, 0 },
+    { 2, 0, 3, 1 },
+    { 3, 1, 0, 2 },
+    { 0, 2, 1, 3 },
+    { 2, 1, 3, 0 },
+    { 0, 3, 1, 2 },
+    { 1, 0, 2, 3 },
+    { 3, 2, 0, 1 },
+};
+#endif
+
+u16 D_006F1730[32] = {
+    837, 845, 504, 0, 838, 846, 505, 0, 844, 0, 0, 0,
+    841, 849, 0, 0, 839, 847, 506, 0, 840, 848, 507, 0,
+    842, 0, 0, 0, 841, 849, 0, 0,
+};
+
+u16 D_006F1770[32] = {
+    4141, 4142, 4143, 0, 4144, 4145, 4146, 0, 4147, 0, 0, 0,
+    4157, 4158, 0, 0, 4149, 4150, 4151, 0, 4152, 4153, 4154, 0,
+    4155, 0, 0, 0, 4157, 4158, 0, 0,
+};
+
 /* File 1 only. */
 static inline s32 IdS32(s32 v) { return v; }
 /* Both games. */

@@ -7,6 +7,12 @@
 #include "common.h"
 #include "npc_wait_for_flag_f2.h"
 
+Vec3 D_00740CC0 = {
+    9213.0f,
+    0.0f,
+    3950.0f,
+};
+
 /* Starts a way to go, from its first step.
    File 2 only. */
 static inline void set_way(NpcWalker *o, s32 way) {

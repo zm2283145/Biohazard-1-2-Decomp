@@ -8,6 +8,77 @@
 #include "enums/floor_kind.h"
 #include "enemy_type_updates_f2.h"
 
+void Enemy12_Start();
+void Enemy35_Start();
+void Enemy48_Start();
+void Enemy_PlayLoopingMotion();
+void Enemy_RunStepFlagged();
+void Enemy_RunStepUnhittable();
+void Enemy_UpdateTouchSounds();
+void func_00569950();
+void func_00569C70();
+void func_00579820();
+void func_00579BE0();
+void func_00579FA0();
+void func_0070BA50();
+void func_0070BB10();
+void func_0070BCC0();
+void func_0070BD50();
+void func_0070BF10();
+void func_0070C080();
+void func_0070C2B0();
+void func_0070C3B0();
+void func_0070C5C0();
+
+void (*D_00717D40[5])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Enemy12_Start,           (void (*)(ActorF2 *))func_00569950,
+    (void (*)(ActorF2 *))func_00569C70,           (void (*)(ActorF2 *))Enemy_PlayLoopingMotion,
+    (void (*)(ActorF2 *))Enemy_PlayLoopingMotion,
+};
+
+void (*D_00717E50[5])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Enemy35_Start, (void (*)(ActorF2 *))func_00579820,
+    (void (*)(ActorF2 *))func_00579BE0, (void (*)(ActorF2 *))Enemy_PlayLoopingMotion,
+    (void (*)(ActorF2 *))func_00579FA0,
+};
+
+const Seats D_007200F0 = {
+    {{0, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 1}},
+};
+
+const Seats D_00720100 = {
+    {{2, 3, 4, 5}, {0, 1, 4, 5}, {0, 1, 2, 3}},
+};
+
+/* The movement step through motion frame 74. The timer indexes the
+   local Z offset before the actor's yaw is applied. */
+f32 D_00726D10[8] = {2.0f, 2.4f, 2.9f, 3.1f, 2.3f, 2.7f, 3.2f, 2.6f};
+
+void (*D_0074E920[5])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Enemy48_Start,           (void (*)(ActorF2 *))Enemy_UpdateTouchSounds,
+    (void (*)(ActorF2 *))Enemy_PlayLoopingMotion, (void (*)(ActorF2 *))Enemy_RunStepFlagged,
+    (void (*)(ActorF2 *))Enemy_RunStepUnhittable,
+};
+
+s32 D_00750390[20] = {
+    0x460000, -256, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x3F800000, 0x3F99999A, 0x3F666666, 0, 0, 0,
+};
+
+void (*D_007507F0[12])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_0070BA50,
+    (void (*)(ActorF2 *))func_0070BB10,
+    (void (*)(ActorF2 *))func_0070BCC0,
+    (void (*)(ActorF2 *))func_0070BD50,
+    (void (*)(ActorF2 *))func_0070BF10,
+    (void (*)(ActorF2 *))func_0070C080,
+    (void (*)(ActorF2 *))func_0070C2B0,
+    (void (*)(ActorF2 *))func_0070C3B0,
+    (void (*)(ActorF2 *))func_0070C5C0,
+    NULL,
+    NULL,
+    NULL,
+};
+
 /* Adds b to a vector.
    match: x adds in place and the others from a; the same form for all three loads y and z in another order.
    File 2 only. */

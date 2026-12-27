@@ -104,7 +104,6 @@ s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
 void func_006F76F0(Thing *t);
 
 extern EnemySet gEnemySets[];
-extern s8 D_0074ECE0[][3];
 
 void func_006F70D0(Thing *t);
 
@@ -118,6 +117,14 @@ s32 func_00703A60();
 void func_007036D0(void *arg0);
 void func_00703740(u8 *arg0);
 void func_007039B0(void *arg0);
+
+s8 D_0074ECE0[5][3] = {
+    { 0, 5, 3 },
+    { 0, 2, 3 },
+    { 0, 6, 4 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
 
 /* Starts motion 1, then sends the actor to action 1, substate 9 when the animation ends.
    File 2 only. */

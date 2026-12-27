@@ -19,7 +19,10 @@ extern u32 gEventFlags[];
 void advance_demo_room_script_phase(Thing *t);
 void route_encoded_interaction_id_to_kind0_or_kind1_actor_placement(u8 a, Thing *t);
 s32 enqueue_sound_bank_load();
-extern u8 D_0070C180[];
+
+u8 D_0070C180[16] = {
+    0x73, 0x32, 0x38, 0x5F, 0x64, 0x65, 0x6D, 0x6F, 0x31, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Keeps the actor hidden until a global flag is set, then places it at its saved position, queues a request and
    moves the demo script on.

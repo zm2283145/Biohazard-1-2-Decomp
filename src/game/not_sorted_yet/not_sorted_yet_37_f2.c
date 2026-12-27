@@ -95,6 +95,17 @@ typedef struct Pos3 {
     f32 v[3];
 } Pos3;
 
+void Enemy_Hide();
+void Enemy_HideAtStart();
+void func_0070A140();
+void func_0070A2C0();
+void func_0070A9D0();
+
+void (*D_00750340[8])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_0070A140, (void (*)(ActorF2 *))Enemy_HideAtStart, (void (*)(ActorF2 *))func_0070A2C0,
+    (void (*)(ActorF2 *))func_0070A9D0, (void (*)(ActorF2 *))Enemy_Hide, NULL, NULL, NULL,
+};
+
 /* A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the
    fall speed, and when it reaches the floor lands, frees its work area and plays the owner's landing sound.
    File 2 only. */

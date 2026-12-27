@@ -452,6 +452,37 @@ char *func_006AB9D0(u16 id);
 char *get_results_chapter_line(s32 chapter, s32 line);
 s32 sprintf(char *s, const char *fmt, ...);
 
+#ifndef VERSION_F2
+SglSprite D_0083AC30[2] = {
+    { 101, 0, 0, 399, 69, 170, 22 },
+    { 101, 0, 0, 63, 285, 66, 16 },
+};
+
+SglSprite D_0083AEA0[2] = {
+    { 20, 0, 0, 566, 96, 32, 24 },
+    { 21, 0, 0, 566, 232, 32, 24 },
+};
+
+SglPos D_0083AEC0[16] = {
+    { 408, 71 },
+    { 66, 103 },
+    { 66, 135 },
+    { 66, 167 },
+    { 66, 199 },
+    { 66, 231 },
+    { 72, 309 },
+    { 72, 327 },
+    { 72, 346 },
+    { 72, 364 },
+    { 320, 309 },
+    { 320, 327 },
+    { 320, 346 },
+    { 320, 364 },
+    { 0, 0 },
+    { 0, 0 },
+};
+#endif
+
 /* Loads the screen's six pictures (result.tex).
    File 1 only. */
 void load_result_texture_six_views(void) {

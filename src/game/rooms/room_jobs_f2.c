@@ -11,6 +11,42 @@
 #include "vu0.h"
 #include "room_jobs_f2.h"
 
+void InteractionJob_BeginAtStep1();
+void InteractionJob_ClaimItemSlot();
+void InteractionJob_ResumeOrCancel();
+void InteractionJob_WaitForClaim();
+void Job_PlaceCharacterAtStandPoint();
+void func_00590010();
+
+s32 (*D_007188F0[8])(Job *job, Character *o) = {
+    (s32 (*)(Job *job, Character *o))InteractionJob_BeginAtStep1,
+    (s32 (*)(Job *job, Character *o))InteractionJob_ClaimItemSlot,
+    (s32 (*)(Job *job, Character *o))Job_PlaceCharacterAtStandPoint,
+    (s32 (*)(Job *job, Character *o))func_00590010,
+    (s32 (*)(Job *job, Character *o))InteractionJob_WaitForClaim,
+    (s32 (*)(Job *job, Character *o))InteractionJob_ResumeOrCancel,
+    NULL,
+    NULL,
+};
+
+const ThreeSpots D_00750E60 = {
+    {{2790.0f, -2600.0f, 1480.0f}, {2840.0f, -2600.0f, 1680.0f}, {2870.0f, -2725.0f, 1953.0f}},
+};
+
+StandSpot D_00750FB0[2] = {
+    {29, 48, -32768, {10100.0f, 1100.0f, 10720.0f}, 200.0f},
+    {29, 49, 0, {10100.0f, 1100.0f, 10500.0f}, 200.0f},
+};
+
+s32 D_00751010[12] = {
+    0, 1, 2, 3, 4, 5, 9, 6, 7, 8, 0, 0,
+};
+
+u32 D_00751040[12] = {
+    0x00000000U, 0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U, 0x00000005U,
+    0x00000006U, 0x00000007U, 0x00000008U, 0x00000009U, 0x00000000U, 0x00000000U,
+};
+
 /* Starts the task that runs func_0070AE60, with the picture the job names, then ends the job and lets our player go on
    (reaction 0).
    File 2 only. */

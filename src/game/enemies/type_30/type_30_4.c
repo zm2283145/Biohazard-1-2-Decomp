@@ -10,7 +10,6 @@
 extern f32 D_00239DFC;
 extern u8 gFrameStep;
 extern f32 kTwoPi;
-extern Vec3 D_006DAD60;
 
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 void pick_random_step(Thing *t);
@@ -21,6 +20,8 @@ void activate_actor_animation_track_banks(Thing *t);
 void choose_actor_60bd20_target_approach_or_contact_state_candidate(Thing *t);
 void update_swinging_turn(Thing *t, s16 yaw, s32 limit);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
+
+Vec3 D_006DAD60 = {17.0f, 0.0f, 0.0f};
 
 /* Runs at its target in swinging turns; picks the next state when the timer ends or the target is within 150.
    Both games. */

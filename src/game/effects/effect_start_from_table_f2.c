@@ -7,6 +7,15 @@
 #include "common.h"
 #include "effect_start_from_table_f2.h"
 
+EffectTableRow D_00720B70[29] = {
+    {0, 0, 0, 16},     {1, 0, 0, 16},     {4, 0xFF, 0, 4},   {232, 0xFF, 0, 4},   {235, 2, 0, 0},
+    {236, 0x0C, 0, 4}, {237, 0xFF, 0, 4}, {238, 0xFF, 0, 0}, {239, 0xFF, 0, 0},   {251, 0xFF, 0, 0},
+    {240, 0xFF, 0, 5}, {241, 0xFF, 0, 0}, {242, 0xFF, 0, 0}, {243, 0, 0, 0x2000}, {244, 0xFF, 0, 0},
+    {245, 0xFF, 0, 0}, {246, 0xFF, 0, 0}, {247, 0xFF, 0, 0}, {248, 0xFB, 0, 0},   {249, 0xFF, 0, 0x1000},
+    {250, 0xFF, 0, 0}, {36, 0, 0, 0},     {37, 0, 0, 0},     {38, 0, 0, 0},       {146, 2, 0, 0},
+    {233, 0x0C, 0, 0}, {234, 0xFF, 0, 0}, {-1, 0, 0, 0},     {0, 0, 0, 0},
+};
+
 /* Makes the effect of a row: its parts with their models and motions, or, for a row with a delay, a task that starts
    it later.
    File 2 only. */

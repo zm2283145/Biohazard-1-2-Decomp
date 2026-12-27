@@ -52,7 +52,6 @@ void AlphaHunter_ChangeMotionNoBlendF2();
 void Enemy_SetFullColour();
 
 extern EnemySet gEnemySets[];
-extern s16 D_0071CFD0[];
 
 /* Two turns the hunter's work block holds: three angles and the model node they turn. */
 typedef struct AngleBlock {
@@ -79,6 +78,9 @@ s32 Grid_ShortenSegment(
 s32 flGetHierarchySI(const f32 *pos, s8 group);
 void Nav_GetNodePos(u8 *route, u8 node);
 s32 conditionally_encode_actor_action_and_flush_changed_record_candidate(void *t, s8 a);
+
+/* AlphaHunter_AppearStep uses the low three bits of the set's start delay. */
+s16 D_0071CFD0[8] = { 30, 32, 32, 33, 34, 36, 36, 37 };
 
 /* Action 1: looks for its target and runs the step.
    File 2 only. */

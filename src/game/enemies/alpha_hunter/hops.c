@@ -28,6 +28,12 @@ typedef struct {
     s16 v[4];
 } HunterRot4;
 
+#ifndef VERSION_F2
+u8 D_006DAE10[16] = {
+    0x70, 0x17, 0xA6, 0x0E, 6, 0, 0x90, 0xE8, 0x5A, 0xF1, 6, 0, 0, 0, 0, 0,
+};
+#endif
+
 #ifdef VERSION_F1
 /* match: a u8 second argument, so the 4 and 2 passed to it load as 64-bit constants as in the original. */
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 sub);

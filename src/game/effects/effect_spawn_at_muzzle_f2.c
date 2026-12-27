@@ -7,6 +7,12 @@
 #include "common.h"
 #include "effect_spawn_at_muzzle_f2.h"
 
+Vec3 D_00719A28 = {0.0f, 0.0f, -106.362f};
+
+ThreeTints D_00719A40 = {
+    {{{0.6f, 0.7f, 1.0f}}, {{1.0f, 0.7f, 0.7f}}, {{0.8f, 1.0f, 0.7f}}},
+};
+
 /* Makes the effect of a weapon at its muzzle, by `kind`: smoke, fire, a held spray or a tinted flash.
    File 2 only. */
 void Effect_SpawnAtMuzzle(ActorF2 *o, Mat44 *m, Vec3 *at, u32 kind) {

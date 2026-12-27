@@ -33,6 +33,14 @@ u8 Nav_NeighbourToward(u8 *out, f32 *pos, s8 from, s32 limit, s8 group, s16 ang)
 void *Enemy_FindAttacker(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+/* The separate patterns for following the player. */
+u8 D_006E0730[4][6] = {
+    {0, 2, 0, 2, 1, 0xFF},
+    {0, 2, 0, 2, 1, 0xFF},
+    {0, 2, 0, 2, 1, 0xFF},
+    {0, 2, 0, 2, 1, 0xFF},
+};
+
 /* Returns its argument; it exists only so the compiler reads the divisor first, as the original does.
    File 1 only. */
 /* match: reads the divisor first, as the original does */

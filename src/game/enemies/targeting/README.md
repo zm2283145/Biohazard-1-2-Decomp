@@ -8,8 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [distance_score.c](distance_score.c)
-
 ### [enemy_pack_interest_f2.c](enemy_pack_interest_f2.c)
 
 **File 2 only.**
@@ -53,10 +51,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [hit_effects.c](hit_effects.c)
 
-### [hit_points_f1.c](hit_points_f1.c)
-
-**File 1 only.**
-
 ### [player_choice_f1.c](player_choice_f1.c)
 
 **File 1 only.**
@@ -74,12 +68,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_PickBestPlayer` | Picks a player as the target, by the order the enemy wants them in; at once when one is near who does not have status flag 0x800 |
 | `Enemy_LoadTargetPriorities` | Loads the order in which the enemy wants the players, from the row of its set; from row 0 when we play alone |
 | `Enemy_TurnTowardPosF2` | How far an enemy is to turn this frame towards a place: at once when it is out of view or a wall is in the way, else every `frames` frames |
-
-### [random_waits.c](random_waits.c)
-
-### [target_priorities_f1.c](target_priorities_f1.c)
-
-**File 1 only.**
 
 ### [target_priorities_f2.c](target_priorities_f2.c)
 

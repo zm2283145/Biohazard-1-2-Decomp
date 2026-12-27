@@ -41,6 +41,23 @@ s32 Thing_PickTarget(Thing *t, s32 a);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void func_0058B7E0();
+void func_0058B9D0();
+void func_0058C570();
+void func_0058CFA0();
+void func_0058D130();
+
+void (*D_007186C0[8])(Enemy *) = {
+    (void (*)(Enemy *))func_0058B7E0,
+    (void (*)(Enemy *))func_0058B9D0,
+    (void (*)(Enemy *))func_0058C570,
+    (void (*)(Enemy *))func_0058CFA0,
+    (void (*)(Enemy *))func_0058D130,
+    NULL,
+    NULL,
+    NULL,
+};
+
 /* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
    the other players when its action changed.
    File 2 only. */

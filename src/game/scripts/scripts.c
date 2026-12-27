@@ -203,8 +203,6 @@ extern u8 gRoomNpcIds[];
 extern s8 D_0048AF30[];
 extern Scene294 D_0048AEA4;
 extern u8 D_006E3860[][4];      /* by difficulty: which of four choices, by a random 0-3 */
-extern s16 D_006E35F0[];
-extern PicRects D_006E3610;
 extern s8 D_003967B0[][4];
 extern PlacedView gRoomObjects[32];
 
@@ -252,6 +250,91 @@ void func_001B2C70(void);
 void func_001B2C80(void);
 s32 request_stream_or_prior_transition(s32 n, s32 bgm, s32 c);
 s32 Sprite2D_DrawTexRectScreen();
+
+#ifndef VERSION_F2
+void Char_RunHandlerForType();
+void Job_ClaimSpotAndRunPoseAction();
+void Job_EndRegistered();
+void clear_flag60_for_record_owner();
+void dispatch_guest_callback_category();
+void dispatch_scenario_task_by_session_owner();
+void dispatch_work_class_callback_through();
+void tick_optional_notification_prompt_flag64();
+void tick_prompt_with_flag64_completion();
+void tick_request_five_prompt_flag64();
+#endif
+void set_flag60_for_record_owner();
+#ifdef VERSION_F2
+void Job_EndAtOnceC();
+void func_0058FD90();
+#endif
+
+#ifdef VERSION_F2
+void (*D_006D67D0[12])(Job *j) = {
+    (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC,
+    (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))set_flag60_for_record_owner,
+    (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC,
+    (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))func_0058FD90, (void (*)(Job *j))Job_EndAtOnceC,
+};
+#else
+void (*D_006D66F0[44])(Job *j) = {
+    NULL, (void (*)(Job *j))dispatch_scenario_task_by_session_owner,
+    (void (*)(Job *j))dispatch_scenario_task_by_session_owner, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(Job *j))dispatch_work_class_callback_through, NULL, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(Job *j))dispatch_guest_callback_category, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(Job *j))Char_RunHandlerForType, NULL, NULL,
+};
+
+void (*D_006D67A0[4])(Job *j) = {
+    (void (*)(Job *j))tick_optional_notification_prompt_flag64, (void (*)(Job *j))tick_request_five_prompt_flag64,
+    (void (*)(Job *j))tick_prompt_with_flag64_completion, (void (*)(Job *j))Job_ClaimSpotAndRunPoseAction,
+};
+
+void (*D_006D67D0[12])(Job *j) = {
+    (void (*)(Job *j))clear_flag60_for_record_owner, (void (*)(Job *j))clear_flag60_for_record_owner,
+    (void (*)(Job *j))set_flag60_for_record_owner, (void (*)(Job *j))Job_EndRegistered,
+    (void (*)(Job *j))Job_EndRegistered, (void (*)(Job *j))set_flag60_for_record_owner,
+    (void (*)(Job *j))Job_EndRegistered, (void (*)(Job *j))Job_EndRegistered, (void (*)(Job *j))Job_EndRegistered,
+    (void (*)(Job *j))Job_EndRegistered, NULL, NULL,
+};
+
+u32 D_006E3510[8] = {
+    0x00000000u, 0x00000062u, 0x00000000u, 0x00000002u, 0x000000FFu, 0x00000000u,
+    0x00000000u, 0x00000000u,
+};
+#endif
+
+s16 D_006E35F0[16] = {
+    512, 524, 532, 544, 556, 564, 576, 588, 532, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+PicRects D_006E3610 = {
+    {
+        { 0, 0, 12, 20 },
+        { 12, 0, 12, 20 },
+        { 24, 0, 12, 20 },
+        { 36, 0, 12, 20 },
+        { 48, 0, 12, 20 },
+        { 0, 20, 12, 20 },
+        { 12, 20, 12, 20 },
+        { 24, 20, 12, 20 },
+        { 36, 20, 12, 20 },
+        { 48, 20, 12, 20 },
+        { 0, 40, 8, 20 },
+        { 8, 40, 56, 20 },
+    },
+};
+
+#ifndef VERSION_F2
+u8 D_006E3860[4][4] = {
+    { 0, 0, 1, 1 },
+    { 0, 0, 1, 1 },
+    { 2, 2, 3, 3 },
+    { 2, 2, 3, 3 },
+};
+#endif
 
 /* Scr_Nop: room script command nop.
    0x00, and the unused opcodes

@@ -260,3 +260,7 @@ void func_005B7E40(Thing *t) {
     }
     initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate(t);
 }
+
+Tbl8 D_007198F0 = {
+    { 42, 43, 42, 41, 42, 41, 44, 42 },
+};

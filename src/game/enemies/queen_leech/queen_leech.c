@@ -64,6 +64,30 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 extern s16 D_0023AFF0[4];
 u8 QueenLeech_PickAttackByDistance(Thing *t, f32 dist);
 
+void QueenLeech_AttackStep(Enemy *t);
+void QueenLeech_AttackWithWindupStep(Enemy *t);
+void QueenLeech_SpitStep(Enemy *t);
+
+/* Attacks. */
+void (*jtbl_006FB8B0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))QueenLeech_AttackWithWindupStep, (void (*)(Enemy *t))QueenLeech_AttackStep,
+    (void (*)(Enemy *t))QueenLeech_SpitStep, (void (*)(Enemy *t))QueenLeech_AttackStep,
+};
+
+EffectOffset D_006FB8E0[8] = {
+    { 30, -170}, {-25, -150}, { 40, -130}, {-28, -160},
+    {-42, -180}, { 37, -175}, {-30, -190}, { 28, -245},
+};
+
+/* QueenLeech_ChooseStep selects a pair of rows by motion, then uses the
+   second row of that pair when a player is within reach. */
+u8 D_006FB900[4][8] = {
+    {0, 0, 0, 0, 4, 4, 4, 4},
+    {3, 3, 3, 3, 3, 3, 3, 3},
+    {4, 4, 4, 4, 4, 4, 4, 4},
+    {4, 4, 4, 4, 4, 4, 4, 0},
+};
+
 /* Runs the queen leech for one frame: its current action, the delay before its next sound and the swaying of its
    eight pairs of joints.
    Both games. */

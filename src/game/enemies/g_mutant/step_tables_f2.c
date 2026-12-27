@@ -53,10 +53,3 @@ EnemyStep jtbl_006E0520[3] = {
     GMutant_AttackStrike,
     GMutant_PlayMotion6Step,
 };
-
-/* Following the target. */
-EnemyStep D_006E0570[3] = {
-    GMutant_ChaseAlongRoute,
-    GMutant_ChaseAlongRoute,
-    GMutant_FollowStep2,
-};

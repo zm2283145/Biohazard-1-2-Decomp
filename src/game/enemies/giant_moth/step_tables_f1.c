@@ -2,15 +2,6 @@
 /* The first table selects an action. The following tables select a step within that action. */
 #include "giant_moth_steps.h"
 
-/* Actions. */
-EnemyStep D_006D8B60[5] = {
-    Moth_Init,
-    Moth_Move,
-    Moth_Attack,
-    Moth_Hurt,
-    Moth_Gone,
-};
-
 /* Movement. */
 EnemyStep D_006D8B80[5] = {
     Moth_Idle,

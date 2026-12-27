@@ -38,6 +38,33 @@ extern void (*D_0023B390[2])(Thing *t);
 extern void (*D_0023B398[2])(Thing *t);
 void Enemy60_StartAction(Thing *t, s32 a, s32 b);
 
+#ifndef VERSION_F2
+void Enemy60_RunStep();
+void Enemy60_UnusedActionFour();
+void Enemy60_UnusedActionThree();
+#endif
+void Enemy60_Move(Enemy *t);
+void func_006CCBC0(Enemy *t);
+void init_admitted_actor_state(Enemy *t);
+#ifdef VERSION_F2
+void func_006D6AD0();
+void func_006D6CB0();
+void func_006D6CC0();
+#endif
+
+#ifdef VERSION_F2
+void (*D_00708460[6])(Enemy *) = {
+    (void (*)(Enemy *))init_admitted_actor_state, (void (*)(Enemy *))Enemy60_Move, (void (*)(Enemy *))func_006D6AD0,
+    (void (*)(Enemy *))func_006D6CB0, (void (*)(Enemy *))func_006D6CC0, (void (*)(Enemy *))func_006CCBC0,
+};
+#else
+void (*D_00708460[6])(Enemy *) = {
+    (void (*)(Enemy *))init_admitted_actor_state, (void (*)(Enemy *))Enemy60_Move, (void (*)(Enemy *))Enemy60_RunStep,
+    (void (*)(Enemy *))Enemy60_UnusedActionThree, (void (*)(Enemy *))Enemy60_UnusedActionFour,
+    (void (*)(Enemy *))func_006CCBC0,
+};
+#endif
+
 /* Saves the actor's previous pose, updates its target relation and runs the handler for its action.
    Both games. */
 void tick_actor_6ffca0_saved_pose_primary(Thing *t) {

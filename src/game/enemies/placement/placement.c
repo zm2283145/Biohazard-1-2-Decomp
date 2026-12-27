@@ -43,12 +43,8 @@ extern EnemyMotions D_0048FDB0[];
 
 extern u8 D_006FB4E0[][8][5]; /* by unkBA4 and the set's unk42: the four numbers for unkBB6 */
 extern u8 D_006FB508[][5]; /* its rows for unkBA4 1 */
-extern s32 gEnemySightAngles[];
-extern s32 gEnemySecondaryAngles[];
-extern f32 gEnemySightRanges[];
 extern s16 gEnemyTurnSpeeds[][8];
 extern s16 gEnemyRouteTurnSpeeds[][8];
-extern u8 D_006F7AE0[];
 extern u8 gNpcPool[][NPC_SIZE]; /* the enemies */
 extern u8 gPlayers[][CHARACTER_SIZE]; /* the players */
 extern s8 gFrameStep;
@@ -79,6 +75,58 @@ void send_type49_record_event_with_ff_payload_candidate(EnemySet *e);
 void Char_UpdateMatrix(Thing *t);
 void Character_TurnSphereCentre(DrawObjFull *o);
 void Enemy_MarkBeatenSets(void);
+
+s32 gEnemySightAngles[7] = { 16380, 21840, 24570, 27300, 29120, 32768, 40950 };
+
+s32 gEnemySecondaryAngles[7] = { 5460, 8190, 10920, 16380, 29120, 32768, 40950 };
+
+f32 gEnemySightRanges[21] = {
+    0.0f, 100.0f, 200.0f, 300.0f, 400.0f, 500.0f, 600.0f, 700.0f, 800.0f, 900.0f,
+    1000.0f, 1100.0f, 1200.0f, 1300.0f, 1400.0f, 1500.0f, 1600.0f, 1700.0f, 1800.0f, 1900.0f,
+    99999904.0f,
+};
+
+u8 D_006F7AE0[64] = {
+    0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+#ifndef VERSION_F2
+/* Indexed by target choice and enemy set row. For choice 1, a leading 4
+   switches to choice 2 and the four priorities follow that marker. */
+u8 D_006FB4E0[3][8][5] = {
+    {
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+    },
+    {
+        { 0, 1, 2, 3, 4 },
+        { 3, 2, 1, 0, 4 },
+        { 1, 3, 0, 2, 4 },
+        { 2, 1, 3, 0, 4 },
+        { 4, 0, 1, 2, 3 },
+        { 4, 3, 2, 1, 0 },
+        { 4, 1, 3, 0, 2 },
+        { 4, 2, 1, 3, 0 },
+    },
+    {
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+    },
+};
+#endif
 
 /* NOT USED BY FILE 2: its own is in game/enemies/placement/placement_alloc_f2.c. */
 /* Takes a free enemy from the pool, clears it and links it first in the list (last with back). Returns NULL when
@@ -642,3 +690,9 @@ void EnemySet_ApplyToEnemy(Thing *t, EnemySet *rec) {
         }
     }
 }
+
+#ifndef VERSION_F2
+u32 D_006D6150[2] = {
+    0x8400002, 2560,
+};
+#endif

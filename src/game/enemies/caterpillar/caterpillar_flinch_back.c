@@ -29,6 +29,17 @@ extern void (*jtbl_23A8C8)(Thing *t);
 
 s32 Enemy_IsRunByThisMachine(Thing *t);
 
+#ifndef VERSION_F2
+/* The two death motions and the hit side for each row. */
+CatDeathRow D_006D7540[5] = {
+    { 12, 13, 0 },
+    { 10, 11, 1 },
+    { 6, 7, 2 },
+    { 8, 9, 3 },
+    { 12, 13, 4 },
+};
+#endif
+
 /* Action 6: hangs hidden until its set triggers, waits out timer0, drops to the floor and plays landing motion 15.
    File 1 only. */
 void Caterpillar_WaitAndDropIn(Thing *t) {

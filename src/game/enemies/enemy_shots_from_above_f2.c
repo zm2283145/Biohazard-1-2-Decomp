@@ -7,6 +7,12 @@
 #include "common.h"
 #include "enemy_shots_from_above_f2.h"
 
+Vec3 D_00715CC0 = {
+    -10.08f,
+    -2.25f,
+    -10.5f,
+};
+
 /* On the machine that runs the room, picks three nav points to fire at and, one time in three, a player who is in the
 
 extern union {

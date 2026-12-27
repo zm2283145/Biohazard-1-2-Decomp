@@ -7,6 +7,12 @@
 #include "common.h"
 #include "room_lock_and_prompt_jobs_f2.h"
 
+Vec3 D_0074FD40 = {
+    3374.0f,
+    110.0f,
+    7897.0f,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_IsSet(u32 n) {

@@ -123,6 +123,32 @@ void load_item_message_files(s32 n);
 void func_1DABC0(DrawObjFull *o);
 #endif
 
+#ifndef VERSION_F2
+u32 D_006D85E0[4] = {
+    0x00000123U, 0x00000123U, 0x00000123U, 0x00000123U,
+};
+
+u32 D_006D85F0[4] = {
+    0x00000101U, 0x00000101U, 0x00000101U, 0x00000101U,
+};
+
+u32 D_006D8600[4] = {
+    0x00001B02U, 0x00001B02U, 0x00001B02U, 0x00001B02U,
+};
+
+u32 D_006D8610[4] = {
+    0x0000081CU, 0x0000081CU, 0x0000081CU, 0x0000081CU,
+};
+
+u32 D_006D8620[4] = {
+    0x00001529U, 0x00001529U, 0x00001529U, 0x00001529U,
+};
+
+u8 *D_006D8630[8] = {
+    (u8 *)D_006D85F0, (u8 *)D_006D85E0, (u8 *)D_006D8610, (u8 *)D_006D8600, (u8 *)D_006D8620, NULL, NULL, NULL,
+};
+#endif
+
 /* Empties the game's data tables, clears every subsystem (actors, items, effects, scripts, routes, crowd, sound) and
    sets the three music numbers to -1.
    Both games. */

@@ -214,6 +214,50 @@ typedef struct {
 } SavedRec;
 extern SavedRec D_003614F0[];
 
+extern u8 func_00712A00[];
+void Job_DoNothing();
+void func_006FD380();
+void func_006FD400();
+void func_006FD540();
+void func_006FD630();
+void func_00714800();
+void func_00714B80();
+void func_00714C40();
+void func_00714DE0();
+void func_00714FC0();
+
+u8 D_006D5970[16] = {
+    0x10, 0, 0, 0, 0x86, 3, 0x86, 3, 0x10, 0, 0, 0, 0x82, 3, 0x82, 3,
+};
+
+void (*D_0074FDA0[4])(Job *j) = {
+    (void (*)(Job *j))func_006FD380, (void (*)(Job *j))func_006FD400, (void (*)(Job *j))func_006FD540,
+    (void (*)(Job *j))func_006FD630,
+};
+
+void (*D_0074FDB0[4])(Job *j) = {
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+};
+
+void (*D_00750B30[16])(Job *j) = {
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))func_00712A00,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, NULL, NULL,
+};
+
+void (*D_00751090[8])(Job *j) = {
+    (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))func_00714800, (void (*)(Job *j))func_00714B80,
+    (void (*)(Job *j))func_00714C40, (void (*)(Job *j))func_00714DE0, (void (*)(Job *j))func_00714FC0, NULL, NULL,
+};
+
+void (*D_007510B0[8])(Job *j) = {
+    (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))Job_DoNothing,
+    (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))Job_DoNothing, NULL, NULL,
+};
+
 /* Action 0x30 of an actor: walks it to a saved goal position and yaw (the goal moved on by the first motion's travel)
    over 10 or 20 frames, then plays out the motion and returns it to the idle action. A motion change in between ends it
    at once.

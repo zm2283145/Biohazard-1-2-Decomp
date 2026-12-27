@@ -6,6 +6,13 @@
 #include "common.h"
 #include "enemy_type_44_hold_and_hurt_f2.h"
 
+void func_0070D540();
+void func_0070D670();
+
+void (*D_00750830[4])(ActorF2 *) = {
+    (void (*)(ActorF2 *))0x70d2d0, (void (*)(ActorF2 *))func_0070D540, (void (*)(ActorF2 *))func_0070D670, NULL,
+};
+
 /* Holds its target until that one gets free, is let go, or the time is up.
    Runs as entry 2 of the table that Enemy44_RunUntouchableAction reads.
    Name: worked out from what it does.

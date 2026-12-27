@@ -115,10 +115,174 @@ u16 D_00838CC0[8] = { 5400, 2700, 600, 3600, 1800, 1200, 9000, 3600 };        /*
 extern u8 D_0023B900[4];        /* by unk106C */
 f32 flConvertStoR(u32 a);
 
+#ifndef VERSION_F2
+s32 run_owned_item_reference_goal();
+
+s32 run_reference_state_goal();
+void single_actor_idle_action_noop();
+#endif
+s32 func_00823FF0();
+s32 run_char_reference_item_goal();
+s32 run_flag8_reference_nav_goal();
+s32 run_reference_item_goal();
+s32 run_reference_offset_follow_goal();
+s32 run_room_wander_follow_goal();
+s32 run_single_actor_goal_eight_action_five();
+s32 run_single_actor_goal_nine_action_six();
+s32 run_single_actor_goal_seven_action_four();
+s32 run_single_actor_timed_local_wander_goal();
+s32 run_state3b_reaction_goal();
+s32 single_actor_goal_six_reset_adapter(Character *obj);
+s32 single_actor_goal_zero_returns_zero(void);
+void advance_off_room_waypoint_timer();
+void dispatch_single_waypoint_action();
+void goal5_target_policy_adapter();
+void maintain_reference_interaction();
+void request_reference_facing_669270();
+void request_reference_facing_669340();
+void reset_single_actor_action_to_zero();
+void run_action3_behavior_dispatch();
+void run_single_actor_request_669040();
+void run_single_actor_request_6690e0();
+void run_single_actor_request_669340();
+void run_single_off_room_request_824120();
+void run_single_off_room_request_825940();
+void run_single_off_room_request_825c40();
+void run_single_reference_request_6694c0();
+void run_single_waypoint_action_ten();
+void run_single_waypoint_action_thirteen();
+void run_single_waypoint_actions_six_seven();
+void run_waypoint_actions_11_12();
+void run_waypoint_actions_1_2_8_9();
+void run_waypoint_condition_action_5();
+void run_waypoint_region_actions_3_4();
+void steer_single_waypoint_default_action();
+void turn_actor_toward_reference_actor();
+#ifdef VERSION_F2
+s32 run_partner_beside_lead_step();
+
+s32 run_partner_bring_item_step();
+
+s32 run_partner_step_0b();
+void func_007DA6E0();
+void func_007DB970();
+#endif
+
+#ifdef VERSION_F2
+s32 (*D_00839240[40])(Character *obj) = {
+    (s32 (*)(Character *obj))single_actor_goal_zero_returns_zero,
+    (s32 (*)(Character *obj))run_single_actor_timed_local_wander_goal, (s32 (*)(Character *obj))func_00823FF0,
+    (s32 (*)(Character *obj))run_reference_offset_follow_goal, (s32 (*)(Character *obj))run_room_wander_follow_goal,
+    (s32 (*)(Character *obj))goal5_target_policy_adapter,
+    (s32 (*)(Character *obj))single_actor_goal_six_reset_adapter,
+    (s32 (*)(Character *obj))run_single_actor_goal_seven_action_four,
+    (s32 (*)(Character *obj))run_single_actor_goal_eight_action_five,
+    (s32 (*)(Character *obj))run_single_actor_goal_nine_action_six,
+    (s32 (*)(Character *obj))run_partner_beside_lead_step, (s32 (*)(Character *obj))run_reference_item_goal,
+    (s32 (*)(Character *obj))run_partner_bring_item_step, (s32 (*)(Character *obj))run_flag8_reference_nav_goal,
+    (s32 (*)(Character *obj))run_state3b_reaction_goal, (s32 (*)(Character *obj))run_char_reference_item_goal,
+    (s32 (*)(Character *obj))run_partner_step_0b, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
+void (*D_00839460[12])(Character *obj) = {
+    (void (*)(Character *obj))func_007DA6E0, (void (*)(Character *obj))turn_actor_toward_reference_actor,
+    (void (*)(Character *obj))dispatch_single_waypoint_action,
+    (void (*)(Character *obj))run_action3_behavior_dispatch,
+    (void (*)(Character *obj))run_single_actor_request_669340,
+    (void (*)(Character *obj))run_single_actor_request_669040,
+    (void (*)(Character *obj))run_single_actor_request_6690e0,
+    (void (*)(Character *obj))maintain_reference_interaction,
+    (void (*)(Character *obj))request_reference_facing_669340,
+    (void (*)(Character *obj))request_reference_facing_669270,
+    (void (*)(Character *obj))run_single_reference_request_6694c0, (void (*)(Character *obj))func_007DB970,
+};
+
+void (*D_008394D0[12])(Character *obj) = {
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))advance_off_room_waypoint_timer,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))run_single_off_room_request_824120,
+    (void (*)(Character *obj))run_single_off_room_request_825940,
+    (void (*)(Character *obj))run_single_off_room_request_825c40,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+};
+#else
+s32 (*D_00839240[16])(Character *obj) = {
+    (s32 (*)(Character *obj))single_actor_goal_zero_returns_zero,
+    (s32 (*)(Character *obj))run_single_actor_timed_local_wander_goal, (s32 (*)(Character *obj))func_00823FF0,
+    (s32 (*)(Character *obj))run_reference_offset_follow_goal, (s32 (*)(Character *obj))run_room_wander_follow_goal,
+    (s32 (*)(Character *obj))goal5_target_policy_adapter,
+    (s32 (*)(Character *obj))single_actor_goal_six_reset_adapter,
+    (s32 (*)(Character *obj))run_single_actor_goal_seven_action_four,
+    (s32 (*)(Character *obj))run_single_actor_goal_eight_action_five,
+    (s32 (*)(Character *obj))run_single_actor_goal_nine_action_six, (s32 (*)(Character *obj))run_reference_state_goal,
+    (s32 (*)(Character *obj))run_reference_item_goal, (s32 (*)(Character *obj))run_owned_item_reference_goal,
+    (s32 (*)(Character *obj))run_flag8_reference_nav_goal, (s32 (*)(Character *obj))run_state3b_reaction_goal,
+    (s32 (*)(Character *obj))run_char_reference_item_goal,
+};
+
+void (*D_00839460[12])(Character *obj) = {
+    (void (*)(Character *obj))single_actor_idle_action_noop,
+    (void (*)(Character *obj))turn_actor_toward_reference_actor,
+    (void (*)(Character *obj))dispatch_single_waypoint_action,
+    (void (*)(Character *obj))run_action3_behavior_dispatch,
+    (void (*)(Character *obj))run_single_actor_request_669340,
+    (void (*)(Character *obj))run_single_actor_request_669040,
+    (void (*)(Character *obj))run_single_actor_request_6690e0,
+    (void (*)(Character *obj))maintain_reference_interaction,
+    (void (*)(Character *obj))request_reference_facing_669340,
+    (void (*)(Character *obj))request_reference_facing_669270,
+    (void (*)(Character *obj))run_single_reference_request_6694c0, NULL,
+};
+#endif
+
+u32 D_00839490[16] = {
+    (u32)steer_single_waypoint_default_action, (u32)run_waypoint_actions_1_2_8_9,
+    (u32)run_waypoint_actions_1_2_8_9, (u32)run_waypoint_region_actions_3_4,
+    (u32)run_waypoint_region_actions_3_4, (u32)run_waypoint_condition_action_5,
+    (u32)run_single_waypoint_actions_six_seven, (u32)run_single_waypoint_actions_six_seven,
+    (u32)run_waypoint_actions_1_2_8_9, (u32)run_waypoint_actions_1_2_8_9,
+    (u32)run_single_waypoint_action_ten, (u32)run_waypoint_actions_11_12, (u32)run_waypoint_actions_11_12,
+    (u32)run_single_waypoint_action_thirteen, 0x00000000U, 0x00000000U,
+};
+
+#ifdef VERSION_F2
+s8 D_007F1EB0[5][3] = {
+    { 0, 30, 70 },
+    { 10, 80, 100 },
+    { 0, 30, 70 },
+    { 0, 0, 60 },
+    { 0, 0, 0 },
+};
+#else
+void (*D_008394D0[12])(Character *obj) = {
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))advance_off_room_waypoint_timer,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))run_single_off_room_request_824120,
+    (void (*)(Character *obj))run_single_off_room_request_825940,
+    (void (*)(Character *obj))run_single_off_room_request_825c40,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero,
+    (void (*)(Character *obj))reset_single_actor_action_to_zero, NULL,
+};
+#endif
+
 #ifdef VERSION_F2
 extern s8 D_007F1EB0[][3];
+
 u8 choose_partner_item_to_load(DrawObjFull *o);
+
 s32 func_007EE0E0(DrawObjFull *o, u8 *p);
+
 void func_006370E0(DrawObjFull *o, s32 a, s32 b);
 
 typedef enum {

@@ -823,3 +823,21 @@ void create_orange_light_task(Enemy *t, Vec3 *pos) {
         task->owner = t;
     }
 }
+
+#ifdef VERSION_F2
+OrangeLightDef D_0072DA00 = {
+    { 1.0f, 0.5f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+    0.05f,
+    150.0f,
+};
+#else
+OrangeLightDef D_006EC170 = {
+    { 1.0f, 0.5f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+    0.05f,
+    150.0f,
+};
+#endif

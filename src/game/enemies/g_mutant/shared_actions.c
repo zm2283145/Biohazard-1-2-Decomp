@@ -3,6 +3,14 @@
 
 #include "g_mutant_actions.h"
 
+#ifndef VERSION_F2
+u16 D_006E0650[14] = {
+    17, 10, 19, 10, 21, 10, 0x7FFF,
+    18, 10, 20, 10, 22, 10, 0x7FFF,
+};
+#endif
+
+u16 D_006E0670[7] = { 23, 10, 24, 10, 25, 10, 0x7FFF };
 
 /* Walks along its route nodes, advancing to the next node within 40 units and turning toward
    its current waypoint until the pattern timer expires.

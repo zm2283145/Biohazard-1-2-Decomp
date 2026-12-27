@@ -52,7 +52,6 @@ typedef struct {
     u8 unkC;
 } CardMsgWork;
 
-extern SubtitleAdd D_00568950[];
 SpriteBox D_00568AE0[15] = {
     { 68, 312, 32, 32, 0xFFFFFFFFU, 64, 192, 32, 32 },
     { 540, 312, 32, 32, 0xFFFFFFFFU, 96, 192, 32, 32 },
@@ -84,6 +83,10 @@ void draw_queued_messages(void);
 void create_text_message_unless_suppressed(s32 a, s32 b, u8 *c, s32 d, s32 e, u8 *f);
 char **func_001C1D40(void);
 void MovieSubtitles_RunFrame(void);
+
+SubtitleAdd D_00568950[1] = {
+    { 23, 0, -1 },
+};
 
 /* Loads the picture file of the chosen scenario into the buffer; 0 when it fails.
    File 2 only. */

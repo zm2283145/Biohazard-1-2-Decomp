@@ -20,6 +20,10 @@ void GammaHunter_PlayMotion(Thing *t, s32 motion, f32 start);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s32 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
+Vec3 D_006D6300 = { 0.0f, 100.0f, 78.0f };
+
+Vec3 D_006D6310 = { 0.0f, 0.0f, -75.0f };
+
 #ifdef VERSION_F1
 /* Action 1, step 2: turns on the spot to one side, with the motion for that side and way of moving, until its wait ends
    (then it idles) or it finds a target.

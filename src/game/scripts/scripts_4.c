@@ -36,7 +36,6 @@ extern ScriptOp D_006E3870[];
 extern s32 D_006E3640[];
 
 /* Threads 1-3 and 5 start on the built-in idle scripts. */
-extern u32 D_006E34F0[];
 
 void initialize_128_room_shared_counter_rows(void);
 void Script_LoadSceneTables(u32 *script);
@@ -48,6 +47,26 @@ void clear_active_byte_in_sixteen_interaction_records(void);
 
 void clear_auxiliary_work_bits(void);
 void *memcpy(void *d, const void *s, u32 n);
+
+u32 D_006E34F0[8] = {
+    0x00000012u, 0x01000020u, 0x00000000u, 0x00000021u, 0x00000025u, 0x00000001u, 0x0000000Au, 0x00000000u,
+};
+
+#ifdef VERSION_F2
+s32 D_006E3640[40] = {
+    230, 8,  227, 52, 233, 234, 236, 237, 239, 20,  275, 336, 337, 338, 339, 341, 342, 346, 194, 195,
+    238, 54, 376, 71, 72,  73,  77,  183, 184, 344, 384, 345, 23,  426, 428, 5,   291, -1,  0,   0,
+};
+
+s32 D_007251A0[8] = {
+    0x83D60, 0x4F1A0, 0x1A5E0, 54000, 27000, 18000, 9000, 0,
+};
+#else
+s32 D_006E3640[36] = {
+    230, 8,  227, 52, 233, 234, 236, 237, 20,  275, 336, 337, 338, 339, 341, 342, 194, 195,
+    238, 54, 71,  72, 73,  77,  183, 184, 344, 384, 345, 23,  426, 428, -1,  0,   0,   0,
+};
+#endif
 
 /* Starts the room script: resets the threads' waits and queues, turns the header's offsets (and
    those of the tables 0x10-0x17) into pointers, and points threads 0 and 4 at their routines. */

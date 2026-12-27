@@ -37,13 +37,8 @@ typedef struct {
 extern UiSprite D_006FEAD0[];
 extern s32 D_0076A6B8[];
 extern DrawObjFull gPlayers[];
-extern UiSprite D_0073FE70[];
-extern UiSprite D_0073FF80[];
 extern UiSprite D_0073FF8C[];
-extern UiSprite D_0073FFC0[];
 extern UiSprite D_0073FBFC[];
-extern s16 D_0073FF70[];
-extern s16 D_0073FFF0[];
 extern s16 D_24A212;
 extern s16 D_24A214;
 extern u16 D_00491166[];
@@ -96,6 +91,54 @@ void draw_menu_border(void);
 u8 *copy_file_title_text(s32 id);
 u8 *copy_file_description_text(s32 id);
 void func_006C5F60(void);
+
+UiSprite D_0073FE70[12] = {
+    { 126, 0, 0, 120, 80, 24, 24 },
+    { 126, 0, 1, 496, 80, 24, 24 },
+    { 127, 0, 0, 120, 296, 24, 24 },
+    { 127, 0, 1, 496, 296, 24, 24 },
+    { 128, 0, 0, 144, 83, 352, 234 },
+    { 128, 0, 0, 125, 104, 19, 192 },
+    { 128, 0, 0, 496, 104, 19, 192 },
+    { 121, 0, 0, 120, 80, 24, 24 },
+    { 121, 0, 1, 496, 80, 24, 24 },
+    { 122, 0, 0, 120, 296, 24, 24 },
+    { 122, 0, 1, 496, 296, 24, 24 },
+    { 124, 0, 0, 144, 80, 352, 8 },
+};
+
+u32 D_0073FF00[24] = {
+    0x0000007BU, 0x00680078U, 0x00400008U, 0x0000007BU, 0x00A80078U, 0x00400008U, 0x0000007BU, 0x00E80078U,
+    0x00400008U, 0x0100007BU, 0x00680200U, 0x00400008U, 0x0100007BU, 0x00A80200U, 0x00400008U, 0x0100007BU,
+    0x00E80200U, 0x00400008U, 0x0000007DU, 0x01380090U, 0x00080160U, 0x0000FFFFU, 0x00000000U, 0x00000000U,
+};
+
+u32 D_0073FF60[4] = {
+    0x023101FFU, 0x0051001FU, 0x00C90097U, 0x0141010FU,
+};
+
+s16 D_0073FF70[8] = {
+    128, 152, 176, 200, 224, 248, 0, 0,
+};
+
+UiSprite D_0073FF80[5] = {
+    { 52, 0, 0, 144, 96, 16, 16 },
+    { 53, 0, 0, 144, 288, 16, 16 },
+    { 54, 0, 0, 96, 184, 16, 16 },
+    { 54, 0, 1, 528, 184, 16, 16 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+
+UiSprite D_0073FFC0[4] = {
+    { 114, 0, 0, 132, 124, 16, 32 },
+    { 115, 0, 0, 148, 124, 344, 32 },
+    { 116, 0, 0, 492, 124, 16, 32 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+
+s16 D_0073FFF0[8] = {
+    124, 148, 172, 196, 220, 244, 0, 0,
+};
 
 /* Draws the file reader page: the frame, then the open file's icon and text (page 3), or else up to six file titles
    taken from the scenario's document pack (the text bank D_0023BFB4) with the selection bars on the chosen row and

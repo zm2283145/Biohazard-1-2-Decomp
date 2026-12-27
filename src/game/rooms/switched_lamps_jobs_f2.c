@@ -6,6 +6,51 @@
 #include "common.h"
 #include "switched_lamps_jobs_f2.h"
 
+SixLampModels D_0074EF30 = {
+    {4, 5, 3, 7, 8, 6},
+};
+
+TwoSwitchPlaces D_0074EF40 = {
+    {{3500.0f, 131.0f, 10713.0f}, {1649.0f, 101.0f, 10431.0f}},
+};
+
+SixLampPlaces D_0074EF60 = {
+    {
+        {3500.0f, 180.0f, 10720.0f},
+        {3500.0f, 30.0f, 10720.0f},
+        {3500.0f, 130.0f, 10720.0f},
+        {1650.0f, 170.0f, 10435.0f},
+        {1650.0f, 15.0f, 10435.0f},
+        {1650.0f, 100.0f, 10435.0f},
+    },
+};
+
+u32 D_0074FE20[12] = {
+    0x00000000U, 0x00000000U, 0xC0400000U, 0x00000001U, 0x40400000U, 0x00000004U,
+    0x00000000U, 0x00000006U, 0x00000000U, 0xFFFFFFFFU, 0x00000000U, 0x00000000U,
+};
+
+u32 D_0074FE50[12] = {
+    0x00000000U, 0x00000000U, 0x3D0EFAA4U, 0x00000002U, 0xBD0EFAA4U, 0x00000005U,
+    0x00000000U, 0x00000007U, 0x00000000U, 0xFFFFFFFFU, 0x00000000U, 0x00000000U,
+};
+
+u32 D_0074FE80[12] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000002U, 0xC0600000U, 0x00000004U,
+    0x3FD48D76U, 0x00000006U, 0x00000000U, 0x00000007U, 0x00000000U, 0xFFFFFFFFU,
+};
+
+SwayKey *D_0074FEB0[4] = {
+    (SwayKey *)D_0074FE20,
+    (SwayKey *)D_0074FE50,
+    (SwayKey *)D_0074FE80,
+    NULL,
+};
+
+TwoPlaces D_0074FEC0 = {
+    {{3500.0f, 131.0f, 10713.0f}, {1649.0f, 101.0f, 10431.0f}},
+};
+
 /* Moves or turns a model of the room by its keys each time its job is switched on, with a sound.
    Runs as entry 1 of the table that resolve_scenario_callback_pointer reads.
    Name: worked out from what it does.

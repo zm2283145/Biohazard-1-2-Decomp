@@ -6,6 +6,16 @@
 #include "common.h"
 #include "talk_start_and_choose_f2.h"
 
+u8 D_00730710[32] = {
+    0, 0, 0, 0, 0x0A, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+const char D_00753BA8[] = "\201i";
+
+const char D_00753BB0[32] = {
+    60, 99, 55, 62, 0, 0, 0, 0, -127, 99, 0, 0, 0, 0, 0, 0, -126, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* Returns its argument unchanged.
    File 2 only. */
 static inline s32 Identity_S32(s32 v) {

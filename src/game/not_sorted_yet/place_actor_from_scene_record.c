@@ -108,6 +108,51 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 void install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(u8 slot, u8 kind, void (*fn)(Job *j), u8 player);
 
 #define POSE_MATRIX(i) ((f32 *)(D_00470090 + ((i) << 6) + 0xB20))
+
+#ifndef VERSION_F2
+Vec3 D_006D5D90 = {
+    9300.0f, 630.0f, 13075.0f,
+};
+
+Vec3 D_006D5DA0 = {
+    10093.0f, 1179.0f, 10591.0f,
+};
+
+u8 D_006D5F00[32] = {
+    0, 0xA4, 0x0D, 0x46, 0, 0, 0x61, 0x44, 0, 0x34, 0x41, 0x46, 0, 0x48, 0x19, 0x46, 0, 0, 0x61, 0x44, 0, 0x78, 0x4F,
+    0x46, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_00708220[4][4] = {
+    { 4, 1, 6, 1 },
+    { 4, 0, 3, 2 },
+    { 4, 9, 2, 7 },
+    { 4, 2, 8, 4 },
+};
+
+Vec3 D_00708320[9] = {
+    { 4995.0f, 600.0f, 9544.0f },
+    { 4904.0f, 567.0f, 9544.0f },
+    { 4949.0f, 497.0f, 9544.0f },
+    { 2249.0f, -3416.0f, 4700.0f },
+    { 2249.0f, -3465.0f, 4536.0f },
+    { 2249.0f, -3436.0f, 4321.0f },
+    { 2249.0f, -3471.0f, 4207.0f },
+    { 7306.0f, 154.0f, 9464.0f },
+    { 8700.0f, 137.0f, 9493.0f },
+};
+
+s16 D_00708390[16] = {
+    -32768, -32768, -32768, 16384, 16384, 16384, 16384, -32768, -32768, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+s32 D_007083B0[12] = {
+    3, 4, 3, 3, 4, 3, 4, 3,
+    3, -1, 0, 0,
+};
+#endif
+
 #ifdef NON_MATCHING /* draft, same behaviour: the flag blocks and compare chain match with -O3,p, which pads case
    labels the original does not pad; the unpadded 3.0.1b103 gets the labels but copies `forward` another way */
 /* match: a macro, not a function: the original writes the flag block out in each case */

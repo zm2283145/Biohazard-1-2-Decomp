@@ -2,6 +2,11 @@
 /* Chase motion numbers. Each row has eight choices, with the numbers changing between games. */
 #include "zombie_home.h"
 
+#ifndef VERSION_F2
+extern s8 D_006E5230[];
+#endif
+
+#ifdef VERSION_F2
 s8 D_006E5230[8 * 8] = {
 #ifdef VERSION_F2
     3, 3, 3, 4, 3, 3, 3, 5,
@@ -23,9 +28,7 @@ s8 D_006E5230[8 * 8] = {
     102, 102, 102, 102, 102, 102, 102, 102,
 #endif
 };
-
-/* Heading offsets when the zombie has a clear path to its target. */
-s16 D_006E5330[8] = { 0, 0, 0, 0, 0x1000, 0x1000, -0x1000, -0x1000 };
+#endif
 
 /* Zombie_ReturnHomeStart takes the first three fields as its goal.
    The last field is the radius used for the distance check in the horizontal plane. */
@@ -43,6 +46,3 @@ ZombieHomeCircle D_006E5380[8] = {
 /* Local offsets rotated by the zombie's heading for a grab at its starting point. */
 Vec3 D_006E5548 = { 0.0f, 0.0f, 30.0f };
 Vec3 D_006E5568 = { 0.0f, 0.0f, 42.0f };
-
-/* Zombie_SetSideSpeedFromFacing rotates this vector to get the sideways movement. */
-Vec3 D_006E56B8 = { 0.0f, 0.0f, 40.0f };

@@ -69,7 +69,7 @@ SglPos D_0083AC00[12] = {
     { 464, 138 }, { 464, 162 }, { 464, 186 }, { 464, 210 }, { 474, 234 }, { 424, 235 },
     { 464, 234 }, { 464, 258 }, { 348, 332 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
 };             /* the values' places */
-extern char D_0083B6B8[];
+extern const char D_0083B6B8[];
 extern char D_0083B6C0[];
 char D_0083B6D0[] = "RANK %c  %02d:%02d:%02d";
 char D_0083B6E8[] = "%1d       ";
@@ -474,3 +474,33 @@ s32 run_results_screen(void) {
     return 0;
 }
 #pragma pop
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u32 D_0083A830[4] = {
+    0x80FFFFFFU, 0x80FFCAB3U, 0x8000FF1EU, 0x80444444U,
+};
+
+SglSprite D_0083AB40[12] = {
+    { 99, 0, 0, 128, 72, 384, 48 },
+    { 100, 0, 0, 212, 72, 216, 48 },
+    { 7, 0, 0, 48, 400, 191, 16 },
+    { 8, 0, 0, 256, 400, 70, 16 },
+    { 11, 0, 0, 516, 24, 16, 24 },
+    { 14, 0, 0, 516, 24, 32, 24 },
+    { 0, 0, 0, 0, 0, 86, 0 },
+    { 482, -69, 0, 44, 16, 86, 0 },
+    { 482, -45, 0, 44, 16, 86, 0 },
+    { 520, 80, 1, 44, 16, 0, 0 },
+    { 0, 1, 0, 0, 0, 640, 448 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+};
+
+const char D_0083B6B8[] = "";
+
+char D_0083B6C0[16] = "\045\144\201\223";
+
+char D_0083B6F8[] = "/";
+
+char D_0083B710[] = "%d";

@@ -10,6 +10,20 @@
 #include "char_push_checks_and_sync_f2.h"
 #include "ctrl_bits.h"
 
+const char D_00752B48[] = "BOX MASTER";
+
+const char D_00752B60[64] = "%08x : Box00C: nboCheckObjOshi PLID %02d TYPE %02d %s \n";
+
+const char D_00752BA0[64] = "%08x : Box00C: nbSendPlayerOther 04 PLID %02d %s\n";
+
+const char D_00752C00[64] = "%08x : Box01C: nboCheckObjOshi PLID %02d TYPE %02d %s \n";
+
+const char D_00752C80[64] = "%08x : Box04C: nboCheckObjOshi PLID %02d TYPE %02d %s \n";
+
+const char D_00752CE0[64] = "%08x : Box06C: nboCheckObjOshi PLID %02d TYPE %02d %s \n";
+
+const char D_00753370[48] = "Route Ga Okashii Rashii Desuyo!!";
+
 /* Stands the character up again: action 1, step 0, with its standing motion.
 
 extern union {

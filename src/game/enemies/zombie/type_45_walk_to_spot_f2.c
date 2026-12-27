@@ -7,6 +7,17 @@
 #include "common.h"
 #include "type_45_walk_to_spot_f2.h"
 
+DoorSpot D_0071CD80[40] = {
+    {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0},    {0, 0x10}, {0, 0},    {0, 0}, {0, 0x10},
+    {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0x10}, {0, 0},    {0, 0x10}, {0, 0}, {0, 0},
+    {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0},    {1, 0},    {0, 0},    {0, 0}, {0, 0},
+    {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0},    {0, 0},    {0, 0},    {0, 0}, {0, 0},
+};
+
+DoorSpotPose D_0071CDD0[1] = {
+    {{7980.0f, 1600.0f, 5395.0f}, 16384},
+};
+
 /* Walks to the door or the spot of its room, round what is in the way, and starts the step that belongs to it.
    File 2 only. */
 void Enemy45_StepWalkToSpot(ActorF2 *o) {

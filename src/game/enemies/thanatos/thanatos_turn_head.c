@@ -30,12 +30,14 @@ typedef struct {
 } ThanatosHeadView;
 
 extern s16 gSharedLoopCounter;
-extern u16 D_00707B48[];
-extern u16 D_00707B58[];
 extern ThanatosMotionRow D_00707E90[];
 extern ThanatosMotionRow D_00709500[];
 void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 void apply_three_signed_angles_to_selected_model_node_matrix40(Thing *t, s32 bone, s16 *ang);
+
+u16 D_00707B48[] = {1, 17, 18, 7, 0xFFFF};
+
+u16 D_00707B58[] = {1, 3, 25, 23, 10, 17, 0xFFFF};
 
 /* Turns the Thanatos's head (bone 0x12) toward its target's head, 0x200 a frame on each axis. It looks ahead when it has
    no target, wants it less than 250, is in action 0 or 3, or plays one of the motions of the list mode picks

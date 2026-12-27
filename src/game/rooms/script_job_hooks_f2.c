@@ -22,6 +22,10 @@
 #define CHOICE_CURSOR_HEIGHT 1
 #define CHOICE_CURSOR_COLOR 0xC0C00000
 
+s8 D_00717E38[6][2] = {
+    {2, 3}, {3, 2}, {3, 3}, {2, 4}, {2, 2}, {2, 2},
+};
+
 /* Draws the cursor rectangle of a two-way choice (yes or no) once, on the left or the right choice; its width comes
    from a table indexed by the byte D_003065CD[0] (what that byte is is not known).
    File 2 only. */

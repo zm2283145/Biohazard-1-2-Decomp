@@ -6,6 +6,11 @@
 #include "common.h"
 #include "char_swept_push_and_door_steps_f2.h"
 
+MotRef D_00718ED0[2] = {
+    {{144, 0, 1, 1}},
+    {{144, 0, 51, 51}},
+};
+
 /* Stands the character up again: action 1, step 0, with its standing motion.
    File 2 only. */
 static inline void stand_again(DrawObjFull *o, f32 blend) {

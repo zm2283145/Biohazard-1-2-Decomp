@@ -25,7 +25,6 @@ extern s8 D_00755BA0[];
 s32 func_006B4BC0(u8 a, char *s);
 extern f32 gCharacterScales[][3];
 extern f32 D_00724148[][5];
-extern char D_00751EE0[];
 extern u8 D_00360000[];
 
 /* The ids of gMsgWork's message sets, one every 0x8C bytes. */
@@ -35,6 +34,8 @@ typedef struct SetId {
 } SetId;
 /* match: the jump table is found by the addresses the C does not name, so this one is named. */
 extern SetId D_0036010C[];
+
+char D_00751EE0[32] = "VO%03d%02d%02d_%01d.adx";
 
 /* Applies one cutscene command to an actor: 0 places and turns it, 1 sets its animation and size, 2 its aim, 3 binds a
    face motion by file name, 4 whether it casts a shadow, 5 and 6 two more timed values.

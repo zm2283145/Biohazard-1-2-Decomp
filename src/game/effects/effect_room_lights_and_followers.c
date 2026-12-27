@@ -140,6 +140,41 @@ extern f32 D_00239D44;
 void Effect_StepKeyedChannel(LightFx *p, LightDef *d, s32 ch, s32 n, s32 k);
 f32 Key_Interpolate(LightKey *keys, s32 frame, s32 n);
 
+#ifndef VERSION_F2
+void Effect_InitSpark();
+void Effect_PlaceOnOwnerJoint();
+void Effect_ReleaseCopyB();
+void Effect_ReleaseCopyC();
+void Effect_UpdateDriftingFragment();
+void Effect_UpdateSimple(Obj250L *e);
+#endif
+
+#ifndef VERSION_F2
+void (*jtbl_006D5BE8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Effect_InitSpark,
+    (void (*)(Enemy *t))Effect_UpdateDriftingFragment,
+    (void (*)(Enemy *t))Effect_ReleaseCopyB,
+};
+
+s8 D_006D8190[40] = {
+    0,  0, 0, 0, 0,  0,  0, 0,  0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+    20, 0, 0, 0, 10, 30, 0, 30, 40, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+void (*jtbl_006D81B8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Effect_PlaceOnOwnerJoint,
+    (void (*)(Enemy *t))Effect_UpdateParts,
+    (void (*)(Enemy *t))Effect_ReleaseCopyC,
+};
+
+s32 D_006D81E0[16] = {
+    51, (s32)Effect_UpdateSimple, 52, (s32)Effect_UpdateSimple,
+    54, (s32)Effect_UpdateSimple, 55, (s32)Effect_UpdateSimple,
+    56, (s32)Effect_UpdateSimple, 57, (s32)Effect_UpdateSimple,
+    46, (s32)Effect_UpdateSimple, 0,  0,
+};
+#endif
+
 /* A key's value. match: the inline makes Key_Interpolate read the later key's value before the earlier one's.
    Both games. */
 static inline s16 key_value(LightKey *k) {

@@ -96,6 +96,10 @@ typedef struct Pos3 {
     f32 v[3];
 } Pos3;
 
+char D_0070BBD0[] = "NUMBER %d";
+
+char D_0070BBE0[32] = "POS = %f, %f, %f";
+
 /* A falling pose: a body part or an item that tumbles forward and falls to the floor. It is shot kind 6 (Shot_Update
    runs it every frame). On its first frame it shows it, starts it falling at 2 game units a frame, notes the floor
    below, plays a sound and starts its bone effects. Then each frame it moves forward 1.5 game units along its facing

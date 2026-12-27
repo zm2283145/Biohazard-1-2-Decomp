@@ -6,6 +6,22 @@
 #include "common.h"
 #include "enemy_type_41_attack_and_chase_f2.h"
 
+s16 D_0074FFE0[8] = {
+    6370, 5460, 5460, 5460, 5460, 0, 0, 0,
+};
+
+s16 D_0074FFF0[8] = {
+    364, 728, 910, 910, 182, 0, 0, 0,
+};
+
+s16 D_007501D0[8] = {
+    6370, 5460, 5460, 7280, 7280, 0, 0, 0,
+};
+
+s16 D_007501E0[8] = {
+    364, 546, 364, 728, 728, 0, 0, 0,
+};
+
 /* Runs one frame: its target and how far it is, a hit it takes, the action, its movement and its head, and what the
    others are told.
    Runs when Enemy41_UpdateB calls it.

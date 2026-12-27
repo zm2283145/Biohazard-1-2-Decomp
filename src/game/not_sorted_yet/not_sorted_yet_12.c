@@ -122,7 +122,6 @@ extern s8 D_006D56E9[][5];
 extern s8 D_006D56EA[][5];
 extern s16 gFreeShotCount;
 extern u8 D_00341EB0[];
-extern s32 D_006D5690[];
 extern f32 D_00239D1C;
 extern u8 Effect_DrawQueuedPart[];
 
@@ -149,6 +148,38 @@ Shot *Shot_Alloc(s32 last);
 void Shot_Update(Shot *s);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(DrawObjFull *o, s16 motion, f32 start,
                                                                               f32 blend);
+
+f32 D_006D5520[4] = {
+    2.2f, 0.0f, -2.0f, 1.2f,
+};
+
+f32 D_006D5530[4] = {
+    -2.8f, 0.8f, -2.0f, 1.4f,
+};
+
+f32 D_006D5540[4] = {
+    25.0f, 26.0f, 21.0f, 27.0f,
+};
+
+f32 D_006D5550[4] = {
+    25.0f, 29.0f, 21.0f, 32.0f,
+};
+
+f32 D_006D5560[12] = {
+    -10.0f, -4.0f, -6.0f, -8.0f, -7.0f, -2.0f, -1.0f, -2.0f, -1.5f, -3.0f, -1.2f, -0.9f,
+};
+
+f32 D_006D5590[12] = {
+    -4.2f, -3.2f, -3.8f, -2.9f, -3.5f, -4.2f, -2.5f, -3.8f, -2.2f, -3.5f, 0.0f, 0.0f,
+};
+
+f32 D_006D55C0[12] = {
+    -0.54f, -0.48f, -0.74f, -0.94f, -0.36f, -1.0f, -0.04f, -0.08f, -0.11f, -0.24f, -0.06f, -0.3f,
+};
+
+s32 D_006D5690[4] = {
+    -5, -60, -25, 0,
+};
 
 /* Finds the first live zone of kind 0x83 and the given sub-kind and, if the point is outside its outline, notes who
    set it off and runs its function; the search stops there either way.

@@ -83,6 +83,70 @@ s32 Sprite2D_DrawTexRectScreen();
 void register_unique_render_callback_up(void (*fn)(Job *j));
 void unregister_render_callback(void (*fn)(Job *j));
 
+#ifdef VERSION_F2
+extern u8 func_006E63C0[];
+
+extern u8 func_006E7BD0[];
+#else
+extern u8 InteractionJob_Run[];
+
+extern u8 PoseJob_Run[];
+#endif
+
+#ifdef VERSION_F2
+void (*D_006D5D30[60])(Job *j) = {
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))func_006E63C0,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))func_006E7BD0,
+    (void (*)(Job *j))Job_Clear, NULL, (void (*)(Job *j))0x43fa0000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x44b86000, (void (*)(Job *j))0x44228000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x44b86000, (void (*)(Job *j))0x44480000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x44b86000, NULL, NULL, NULL, (void (*)(Job *j))0x454bf000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x450b9000, (void (*)(Job *j))0x454bf000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x451d8000, (void (*)(Job *j))0x454bf000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x45305000, NULL, (void (*)(Job *j))0x43dd0000, (void (*)(Job *j))0x42a00000,
+    (void (*)(Job *j))0x45230000, NULL, (void (*)(Job *j))0x45bd1000, (void (*)(Job *j))0xc4610000,
+    (void (*)(Job *j))0x45548000, NULL, (void (*)(Job *j))0x458de000, NULL, (void (*)(Job *j))0x45a28000, NULL,
+    (void (*)(Job *j))0x45bc4800, (void (*)(Job *j))0xc47a0000, (void (*)(Job *j))0x4552f000, NULL, NULL, NULL,
+};
+#else
+void (*D_006D5D30[24])(Job *j) = {
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))InteractionJob_Run, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))PoseJob_Run, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+};
+
+s16 D_006D6800[16] = {
+    512, 524, 536, 544, 556, 568, 576, 588, 532, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+PicRects D_006D6820 = {
+    {
+        { 0, 0, 12, 20 },
+        { 12, 0, 12, 20 },
+        { 24, 0, 12, 20 },
+        { 36, 0, 12, 20 },
+        { 48, 0, 12, 20 },
+        { 0, 20, 12, 20 },
+        { 12, 20, 12, 20 },
+        { 24, 20, 12, 20 },
+        { 36, 20, 12, 20 },
+        { 48, 20, 12, 20 },
+        { 0, 40, 8, 20 },
+        { 8, 40, 56, 20 },
+    },
+};
+#endif
+
 /* Room 1's job kind 7: clears our player's flag args[1], set again while Kevin (0xB98 1) is in
    action 0x16 with object 0x1D (of type 1).
    File 1 only. */

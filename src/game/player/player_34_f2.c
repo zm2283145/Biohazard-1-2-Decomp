@@ -14,7 +14,6 @@
 extern u8 gRoomCamerasCurrent[];
 
 extern EnemySet gEnemySets[];
-extern u16 D_00728F40[][4];
 extern u8 D_0071E018[];
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
 void Actor_ChangeMotion(ActorF2 *a, s32 motion, f32 start);
@@ -53,7 +52,6 @@ typedef struct {
 extern ActorF2 *gEnemyList;
 extern f32 kTwoPi;
 extern Vec3 D_00726A48;
-extern u8 D_007200A0[];
 void request_spatial_actor_sound_bank12(ActorF2 *a, s32 bank, s32 id);
 void Zombie_SetMotionBlend();
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
@@ -122,6 +120,66 @@ s32 func_00702300(ActorF2 *a);
 void func_00702220(ActorF2 *a);
 void func_00708360(ActorF2 *a, s32 motion, u8 set, f32 start, f32 blend);
 void Enemy_EnterActionStep();
+
+void Enemy18_StepClingToTarget();
+void Enemy18_StepGetUp();
+void Enemy_StepDropToFloor();
+void f2_func_00657550();
+void func_00654FD0();
+void func_00656530();
+void func_00656BF0();
+void func_00656E00();
+void func_00656EC0();
+void func_00657120();
+void func_006571B0();
+void func_00657410();
+void func_006574B0();
+void func_006575E0();
+void func_006577B0();
+void func_00657A80(ActorF2 *a);
+void func_00657BE0();
+void func_00657D70(ActorF2 *a);
+void func_006FF110();
+
+u8 D_007200A0[64] = {
+    0, 0, 100, 0, 2, 255, 255, 255, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+void (*D_00720170[8])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))func_00656530, (void (*)(ActorF2 *a))Enemy18_StepClingToTarget,
+    (void (*)(ActorF2 *a))func_00654FD0, (void (*)(ActorF2 *a))func_00656BF0,
+    (void (*)(ActorF2 *a))Enemy_StepDropToFloor, (void (*)(ActorF2 *a))func_00656E00,
+    (void (*)(ActorF2 *a))func_00656EC0, NULL,
+};
+
+void (*D_00720190[8])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))func_00657120, (void (*)(ActorF2 *a))func_006571B0, (void (*)(ActorF2 *a))func_00657410,
+    (void (*)(ActorF2 *a))func_006574B0, (void (*)(ActorF2 *a))f2_func_00657550, (void (*)(ActorF2 *a))func_006571B0,
+    (void (*)(ActorF2 *a))func_006575E0, NULL,
+};
+
+void (*D_007201B0[8])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))func_006577B0, (void (*)(ActorF2 *a))Enemy18_StepGetUp, (void (*)(ActorF2 *a))func_00657A80,
+    (void (*)(ActorF2 *a))func_00657BE0, (void (*)(ActorF2 *a))func_00657D70, NULL, NULL, NULL,
+};
+
+u16 D_00728F40[6][4] = {
+    { 0x2050, 0x2050, 0x2050, 0x2050 },
+    { 0x2050, 0x2050, 0x2050, 0x2050 },
+    { 0x102A, 0x102A, 0x2050, 0x2050 },
+    { 0x102B, 0x102B, 0x102C, 0x2050 },
+    { 0x102B, 0x102B, 0x102C, 0x2050 },
+    { 0x2050, 0x2050, 0x2050, 0x2050 },
+};
+
+void (*D_0074FF70[4])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_006FF110, (void (*)(ActorF2 *))func_006FF110, (void (*)(ActorF2 *))func_006FF110, NULL,
+};
 
 /* match: an identity inline, so that the divisor is read first, as in the original.
    File 2 only. */

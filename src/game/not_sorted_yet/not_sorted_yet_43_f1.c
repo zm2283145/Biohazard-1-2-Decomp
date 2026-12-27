@@ -20,12 +20,16 @@ typedef struct {
 
 extern DrawObjFull gPlayers[];
 #include "game.h"
-extern PosePoint D_006D6660[];
 extern u16 gOptionsRoom[];
 
 void Actor_QueueReaction(DrawObjFull *o, s32 code);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void Job_Clear(Job *job);
+
+PosePoint D_006D6660[2] = {
+    {{430.0f, -1800.0f, 1700.0f}, -32768, {0, 0}},
+    {{3350.0f, -1200.0f, 3950.0f}, -8192, {0, 0}},
+};
 
 /* Event job: stands this machine's player at a table point (the job's third argument) with reaction 22, waits (half
    as long in room 19), then sets the event flag named by the second argument and ends.

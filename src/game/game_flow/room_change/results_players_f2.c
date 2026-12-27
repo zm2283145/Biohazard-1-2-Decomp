@@ -167,6 +167,9 @@ extern f32 kTwoPi;
         }                                                                       \
     }
 
+ScreenSprite D_006D98A8[1] = {
+    { 0, 1, 0, 0, 0, 640, 448 },
+};
 
 /* Runs an online game's results screen, a step a call: 0 sets the work up (time, events, players) and starts the
    music and the drawing; 1 runs the pages (players, stats, events) by the pad, marks players for the address book,
@@ -658,3 +661,105 @@ void ResultScreen_DrawPlayersDifficulty(void) {
     }
     flSetRenderState(0x6C, 1);
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u32 gResultTextColor[1] = {
+    0x80ffffff,
+};
+
+u32 gResultHeadingColor[1] = {
+    0x80ffcab3,
+};
+
+u32 gResultRecordColor[2] = {
+    0x8000ff1e, 0x80444444,
+};
+
+ScreenSprite gPlayersPageMarkOn[10] = {
+    { 18, 0, 0, 429, 30, 70, 16 },
+    { 19, 0, 0, 429, 30, 70, 16 },
+    { 10, 0, 0, 48, 400, 123, 16 },
+    { 8, 0, 0, 184, 400, 70, 16 },
+    { 86, 0, 0, 482, 130, 40, 16 },
+    { 86, 0, 0, 482, 154, 40, 16 },
+    { 86, 0, 0, 520, 209, 40, 16 },
+    { 86, 0, 0, 482, 148, 40, 16 },
+    { 86, 0, 0, 482, 172, 40, 16 },
+    { 86, 0, 0, 520, 232, 40, 16 },
+};
+
+ScreenSprite D_006D98F0[8] = {
+    { 118, 0, 0, 71, 268, 106, 16 },
+    { 101, 0, 0, 71, 292, 498, 16 },
+    { 101, 0, 0, 71, 317, 498, 16 },
+    { 101, 0, 0, 71, 340, 498, 16 },
+    { 101, 0, 0, 71, 364, 498, 16 },
+    { 102, 0, 0, 71, 317, 498, 16 },
+    { 102, 0, 0, 71, 340, 498, 16 },
+    { 102, 0, 0, 71, 364, 498, 16 },
+};
+
+ScreenSprite gPlayersListBoxes[19] = {
+    { 33, 0, 0, 64, 264, 120, 24 },
+    { 27, 0, 0, 64, 288, 16, 24 },
+    { 28, 0, 0, 560, 288, 16, 24 },
+    { 25, 0, 0, 80, 288, 480, 24 },
+    { 27, 0, 0, 64, 312, 16, 24 },
+    { 28, 0, 0, 560, 312, 16, 24 },
+    { 25, 0, 0, 80, 312, 480, 24 },
+    { 27, 0, 0, 64, 336, 16, 24 },
+    { 28, 0, 0, 560, 336, 16, 24 },
+    { 25, 0, 0, 80, 336, 480, 24 },
+    { 27, 0, 0, 64, 360, 16, 24 },
+    { 28, 0, 0, 560, 360, 16, 24 },
+    { 25, 0, 0, 80, 360, 480, 24 },
+    { 69, 0, 0, 90, 268, 61, 16 },
+    { 76, 0, 0, 80, 292, 76, 16 },
+    { 71, 0, 0, 176, 292, 20, 16 },
+    { 65, 0, 0, 328, 292, 19, 16 },
+    { 67, 0, 0, 400, 292, 36, 16 },
+    { 68, 0, 0, 464, 292, 45, 16 },
+};
+
+ScreenSprite gPlayersPageButton[2] = {
+    { 109, 0, 0, 432, 396, 160, 32 },
+    { 16, 0, 0, 455, 400, 112, 24 },
+};
+
+TextPos gPlayersListTextPos[18] = {
+    { 80, 316 },
+    { 176, 316 },
+    { 328, 316 },
+    { 400, 316 },
+    { 480, 316 },
+    { 512, 317 },
+    { 80, 340 },
+    { 176, 340 },
+    { 328, 340 },
+    { 400, 340 },
+    { 480, 340 },
+    { 512, 341 },
+    { 80, 364 },
+    { 176, 364 },
+    { 328, 364 },
+    { 400, 364 },
+    { 480, 364 },
+    { 512, 365 },
+};
+
+TextPos D_0071BBF0[4] = {
+    { 80, 98 },
+    { 80, 122 },
+    { 80, 146 },
+    { 80, 170 },
+};
+
+char gPlayersPagePercentWideFmt[] = "%d\201\223";
+
+char gPlayersPagePercentFmt[] = "%d%%";
+
+char gPlayersListRoomFmt[] = "%s%d";
+
+char gPlayersModePagePointsFmt[] = "%d%s";

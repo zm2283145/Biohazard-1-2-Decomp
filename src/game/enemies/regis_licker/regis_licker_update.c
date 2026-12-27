@@ -35,6 +35,11 @@ void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks();
 void RegisLicker_SetAction(Thing *t, s32 act, s32 step);
 
+KnockDef D_006D64E0[2] = {
+    {6000, 3750, 6},
+    {-6000, -3750, 6},
+};
+
 #ifdef VERSION_F1
 /* match: the AND through a helper loads the table word and the bit in the original's order.
    File 1 only. */

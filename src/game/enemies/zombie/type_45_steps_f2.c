@@ -44,13 +44,6 @@ ActorDStep jtbl_0071CCB0[6] = {
     func_005E6450,
 };
 
-/* After a hit. */
-ActorDStep jtbl_0071CCC8[3] = {
-    bind_target_and_play_motion,
-    (ActorDStep)Enemy45_Hurt,
-    (ActorDStep)Enemy45_HurtSecondSlot,
-};
-
 /* Down. */
 ActorDStep jtbl_0071CCE0[6] = {
     func_005E68C0,

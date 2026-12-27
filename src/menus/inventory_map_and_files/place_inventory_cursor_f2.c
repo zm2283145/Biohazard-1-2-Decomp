@@ -19,6 +19,13 @@
 /* From one cell to the next, across and down, in dots. */
 #define CELL_STEP 0x34
 
+s16 D_00740A90[4][2] = {
+    {500, 60},
+    {268, 60},
+    {150, 60},
+    {32, 60},
+};
+
 /* Counts the players before a player in this room: the place of its list on the screen (0 for this machine's own).
 
    Games: Both games.

@@ -23,14 +23,6 @@ EnemyStep jtbl_006FB890[7] = {
     (EnemyStep)QueenLeech_WatchPlayersInvulnerable,
 };
 
-/* Attacks. */
-EnemyStep jtbl_006FB8B0[4] = {
-    QueenLeech_AttackWithWindupStep,
-    QueenLeech_AttackStep,
-    QueenLeech_SpitStep,
-    QueenLeech_AttackStep,
-};
-
 /* After a hit. */
 EnemyStep jtbl_006FB8C0[7] = {
     QueenLeech_Flinch,

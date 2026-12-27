@@ -14,7 +14,6 @@
 #include "thing.h"
 
 extern s8 D_006E7858[];
-extern s8 D_006E7860[];
 extern s8 D_006E7888[];
 extern s8 D_006E7890[];
 extern s8 D_006E7898[];
@@ -26,6 +25,28 @@ s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFu
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void Char_SaveStart(DrawObjFull *o);
 void Char_RunAction(DrawObjFull *o);
+
+s8 D_006E7860[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+#ifndef VERSION_F2
+s8 D_006E7890[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_006E78C0[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_006E78D0[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_006E78E0[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+#endif
 
 /* Returns 0.
    File 1 only. */

@@ -27,6 +27,16 @@ extern u8 D_006DC490[];
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, u8 layer, f32 frame, f32 speed);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
+#ifndef VERSION_F2
+u8 D_006DC4E0[16] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1, 0x20, 0, 0, 0, 0x2D, 1, 0x2D, 1,
+};
+
+u8 D_006DC4F0[16] = {
+    0x20, 0, 0, 0, 0x2E, 1, 0x2E, 1, 8, 0, 6, 0, 9, 0, 7, 0,
+};
+#endif
+
 /* Tilts the character to the ground over the length of a motion, holds the pose, then tilts it back up.
    Both games; File 2 moved one status bit and sets unk31[1] only in steps 0 to 2.
    Both games. */
@@ -281,3 +291,28 @@ void steer_by_state_75_76(DrawObjFull *o) {
 }
 #endif
 s16 Char_GetTurnSpeed(DrawObjFull *o);
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+u8 D_006DC480[8] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1,
+};
+
+u8 D_006DC490[16] = {
+    0x20, 0, 0, 0x28, 0x2D, 0x21, 0x2D, 0x81, 0x20, 0, 0, 0, 0x2E, 1, 0x2E, 1,
+};
+
+u8 D_006DC488[8] = {
+    0x10, 0, 0, 0, 0x9B, 0, 0x9B, 0,
+};
+#else
+u8 D_006DC480[16] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1, 0x10, 0, 0, 0, 0x9B, 0, 0x9B, 0,
+};
+
+u8 D_006DC490[16] = {
+    32, 0, 0, 40, 45, 33, 45, 129, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+#endif

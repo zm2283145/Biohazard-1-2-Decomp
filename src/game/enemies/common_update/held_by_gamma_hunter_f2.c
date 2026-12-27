@@ -21,6 +21,14 @@
 
 #endif
 
+/* Each step transforms one of two joint offsets into world space. */
+Vec3 D_006DD8C8 = { -1.7f, 13.0f, 1.5f };
+
+Vec3 D_006DD8D8 = { -1.7f, 13.0f, 1.5f };
+
+Vec3 D_006DD8E8 = { -1.7f, 13.0f, 1.5f };
+
+Vec3 D_006DD8F8 = { -1.7f, 13.0f, 1.5f };
 
 /* Puts the character in the jaws (bone 19), at an offset in their space.
    File 2 only. */

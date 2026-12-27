@@ -7,6 +7,8 @@
 #include "enums/scenario.h"
 #include "game_phase_scenario_intro_f2.h"
 
+const char D_00752720[32] = "demo\\s400000a.adx";
+
 /* Loads the scenario, plays its intro and the messages of its start until they end or everyone skips them, then goes to
    phase 1.
    match: a goto here, as the original jumps the same way.

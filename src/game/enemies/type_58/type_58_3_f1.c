@@ -14,8 +14,9 @@ void EvFlag_PutAsOurs(s32 id, s32 on);
 
 extern u8 D_006E0751[];
 extern u8 gOptionsHalfRate[16];
-extern Vec3 D_006FE4C8;
 extern u32 gEventFlags[];
+
+Vec3 D_006FE4C8 = {0.0f, 100.0f, -150.0f};
 
 /* Variant two of the 0x6D75D0 actor: on entry spawns its death effect and light, arms the timer of its contact
    descriptor and sets the event flag; then counts down and returns to state 3.

@@ -387,16 +387,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `by_side` | Picks a number by whether the zombie holds the character from the front or from behind |
 | `Char_HeldByZombie` | Action 5, step 1: a zombie has hold of the character |
 
-### [knockdown_f1.c](knockdown_f1.c)
-
-**File 1 only.**
-
-### [knockdown_f2.c](knockdown_f2.c)
-
-**File 2 only.**
-
-### [paired_offsets.c](paired_offsets.c)
-
 ### [paired_offsets_f2.c](paired_offsets_f2.c)
 
 **File 2 only.**

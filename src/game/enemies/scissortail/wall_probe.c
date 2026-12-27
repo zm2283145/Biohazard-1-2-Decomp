@@ -3,6 +3,20 @@
 
 #include "scissortail.h"
 
+CardinalPts D_006DE730 = { {
+    { 1000.0f, 0.0f, 0.0f },
+    { -1000.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1000.0f },
+    { 0.0f, 0.0f, -1000.0f },
+} };
+
+CardinalPts D_006DE760 = { {
+    { -100.0f, 0.0f, 0.0f },
+    { 100.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, -100.0f },
+    { 0.0f, 0.0f, 100.0f },
+} };
+
 /* Probes four cardinal segments around the scissortail, writes the nearest wall normal and hit point when requested,
    and returns the signed heading delta toward that hit point.
    Both games. */

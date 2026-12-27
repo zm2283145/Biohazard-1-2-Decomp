@@ -2,12 +2,6 @@
 /* Debug labels for offline play and the format strings on the results screen. */
 #include "common.h"
 
-#ifdef VERSION_F2
-char gResultsNumberSpaceFmt[] = "%d ";
-char gResultsNamePercentFullWidthFmt[] = "%s    %3d\x81\x93";
-char gResultsNamePercentFmt[] = "%s    %3d%%";
-#else
+#ifndef VERSION_F2
 char D_0083B5E8[] = "RESULTPOINT";
-char D_0083B6F8[] = "/";
-char D_0083B710[] = "%d";
 #endif

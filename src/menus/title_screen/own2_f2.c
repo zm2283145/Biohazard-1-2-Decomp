@@ -25,6 +25,12 @@ typedef struct {
 
 extern PageWork *D_0023BE40;    /* the demo screen's work (lists_f2.c) */
 
+u32 D_00568900[20] = {
+    0x70000004U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00008001U, 0x64000000U, 0x00535310U, 0x00000000U,
+    0x00000156U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
 /* Draws the scrolling menu background (shared by the options, install, shop and records screens): the picture
    loaded under key 9 at the two scroll offsets, which each frame's step moves on and wraps at 512.
    File 2 only. */

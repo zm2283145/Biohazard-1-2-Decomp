@@ -8,6 +8,8 @@
 #include "enums/actor_type.h"
 #include "enemy_hits_grabs_and_waits_f2.h"
 
+Vec3 D_006DE790 = {0.0f, 50.0f, 60.0f};
+
 /* Sets how the enemy's set stands, here and for the others.
    File 2 only. */
 static inline void EnemySet_SetStepAndTell(ActorF2 *o, u8 n) {

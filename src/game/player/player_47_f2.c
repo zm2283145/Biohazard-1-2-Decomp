@@ -20,9 +20,6 @@ void Char_StartMotion(DrawObjFull *o, s32 motion, f32 start, f32 blend);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
-extern MotRec D_006DF0A0[];
-extern MotRec D_006DF0C0[];
-
 /* The motion being played, kept at 0xBA4.
    match: read through an integer address; plain member reads compile to 3 instructions fewer. */
 #define REC(o) (*(MotRec **)((s32)(o) + 0xBA4))
@@ -42,6 +39,15 @@ extern MotRec D_006DF0C0[];
 void func_00703A60(void);
 
 extern u32 D_0048AC10[];
+
+MotRec D_006DF0A0[2] = {
+    {8246, 0.0f, 8.0f},
+    {65535, 0.0f, 0.0f},
+};
+
+MotRec D_006DF0C0[5] = {
+    {12351, 0.0f, 8.0f}, {12362, 0.0f, 8.0f}, {12360, 0.0f, 8.0f}, {12352, 0.0f, 8.0f}, {65535, 0.0f, 0.0f},
+};
 
 /* Plays the list of motions of action 1 step 0x21 or 0x22, turning a remote player by the stored step meanwhile, then
    returns the character to idle.

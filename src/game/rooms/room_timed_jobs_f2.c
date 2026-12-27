@@ -7,6 +7,12 @@
 #include "common.h"
 #include "room_timed_jobs_f2.h"
 
+const Vec3 D_0074FD50 = {
+    3391.0f,
+    75.0f,
+    7891.0f,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline u32 EvFlag_Test(s32 n) {

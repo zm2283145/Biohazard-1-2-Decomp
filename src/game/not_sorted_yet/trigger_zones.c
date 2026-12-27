@@ -214,6 +214,76 @@ void set_missing_session_flag(s32 a, s32 b);
 void request_bank1_sound_no_owner(void *p, s32 a);
 Aot *Zone_Alloc(s32 a);
 
+#ifndef VERSION_F2
+void Job_ForceRoomCameraUntilReleased();
+void collision_proxy_request_class_zero_actor();
+void publish_actor_resource_contact_candidate_and_height_band_candidate();
+void update_item_text_task();
+#endif
+void Char_TurnToGridExitSide();
+void Count_PushContact();
+void DoorZone_TouchPrompt();
+void Zone_MarkTouchingCharacter();
+void Zone_MarkUsedAndFlagPlayer();
+#ifdef VERSION_F2
+void CollisionProxy_StartJobOnTouch();
+void func_00567390();
+#endif
+
+#ifdef VERSION_F2
+void (*D_006D6D40[8])(Aot *a) = {
+    (void (*)(Aot *a))func_00567390, (void (*)(Aot *a))Count_PushContact,
+    (void (*)(Aot *a))Zone_MarkTouchingCharacter, (void (*)(Aot *a))Char_TurnToGridExitSide,
+    (void (*)(Aot *a))DoorZone_TouchPrompt, (void (*)(Aot *a))Zone_MarkUsedAndFlagPlayer,
+    (void (*)(Aot *a))CollisionProxy_StartJobOnTouch, NULL,
+};
+
+u8 D_006D6D70[16] = {
+    7, 8, 20, 23, 27, 28, 7, 45, 7, 50, 0, 0,
+    0, 0, 0, 0,
+};
+#else
+void (*D_006D67C0[4])(Job *j) = {
+    (void (*)(Job *j))update_item_text_task, (void (*)(Job *j))Job_ForceRoomCameraUntilReleased, NULL, NULL,
+};
+
+f32 D_006D6CF0[4] = {
+    20.0f, 80.0f, 180.0f, 300.0f,
+};
+
+void (*D_006D6D40[8])(Aot *a) = {
+    (void (*)(Aot *a))publish_actor_resource_contact_candidate_and_height_band_candidate,
+    (void (*)(Aot *a))Count_PushContact, (void (*)(Aot *a))Zone_MarkTouchingCharacter,
+    (void (*)(Aot *a))Char_TurnToGridExitSide, (void (*)(Aot *a))DoorZone_TouchPrompt,
+    (void (*)(Aot *a))Zone_MarkUsedAndFlagPlayer, (void (*)(Aot *a))collision_proxy_request_class_zero_actor, NULL,
+};
+
+u8 D_006D6D60[16] = {
+    2, 2, 2, 1, 1, 5, 2, 2, 4, 4, 2, 4,
+    1, 2, 0, 0,
+};
+
+u8 D_006D6D70[16] = {
+    7, 8, 20, 23, 27, 28, 7, 45, 7, 0, 0, 0,
+    0, 0, 0, 0,
+};
+#endif
+
+Vec3 D_006D6D80 = {
+    0.0f, 0.0f, 1.0f,
+};
+
+f32 D_006D77B8[3] = {
+    0.0f, 0.0f, -50.0f,
+};
+
+#ifdef VERSION_F2
+u8 D_00718E30[16] = {
+    2, 2, 2, 1, 1, 5, 2, 2, 4, 4, 2, 4,
+    1, 2, 0, 0,
+};
+#endif
+
 /* Takes a zone out of the active list and puts it back among the free ones; returns 0 if those are full.
    Both games. */
 s32 Zone_Free(Aot *a) {

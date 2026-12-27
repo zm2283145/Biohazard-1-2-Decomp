@@ -6,6 +6,19 @@
 #include "common.h"
 #include "enemy_steps_and_timers_f2.h"
 
+BiteSizes D_00717D70 = {
+    {1.0f, 1.0f, 1.3f, 1.3f, 1.0f, 1.0f, 1.4f, 1.0f},
+};
+
+Vec3 D_00717D90 = {
+    0.0f,
+    -1.0f,
+    0.0f,
+};
+
+/* These steps scale their forward offsets before rotating them by the heading. */
+Vec3 D_0071F728 = {0.0f, 0.0f, 60.0f};
+
 /* Reaches for its target's head between two frames of its motion: step 0 works out the way, the others turn its spine
    to it and slide there.
    Runs when Enemy12_StepHoldAndBite, func_00569B70 and func_00569C90 call it.

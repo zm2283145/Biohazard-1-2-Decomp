@@ -159,7 +159,6 @@ MenuFont gCollectionFonts[74] = {
     { 0, 336, 136, 32, 17 },
 };
 extern MenuText2 D_005658CE[];
-extern char *D_00568480[];
 #ifdef VERSION_F2_PAL
 #include "options.h"
 extern Options gOptions;
@@ -168,7 +167,6 @@ extern char **gShopTextByLanguage[];
 #else
 #define SHOP_TEXT(first, n) (first)
 #endif
-extern Sprite2D D_00568AB0;
 Sprite2D D_00568AC4 __attribute__((aligned(4))) = {
     16, 408, 140, 24, 0xFFFFFFFF, 0, 56, 128, 80,
 };
@@ -290,6 +288,32 @@ void func_00553420(void);
 void func_00554870(void);
 void func_00557110(void);
 void func_00557DC0(void);
+
+extern u8 D_0056B9C8[];
+extern u8 D_0056BA28[];
+
+char D_0056B9E0[32] = "\203|\203C\203\223\203g\202\252\225s\221\253\202\265\202\304\202\242\202\334"
+    "\202\267";
+
+char D_0056BA00[32] = "\203^\203C\203g\203\213\211\346\226\312\202\311\226\337\202\350\202\334\202\267"
+    "\202\251\201H";
+
+u32 D_0056BA20[4] = {
+    0xA282CD82U, 0x00000000U, 0xA282A282U, 0x0000A682U,
+};
+
+char D_0056BA30[16] = "(\223\374\216\350\215\317)";
+
+char D_0056BA40[16] = "\223\374\216\350\202\265\202\334\202\267\202\251\201H";
+
+char D_0056BA50[16] = ": \215\304\220\266";
+
+char *D_00568480[8] = {
+    (char *)D_0056B9C8, (char *)D_0056B9E0, (char *)D_0056BA00, (char *)D_0056BA20, (char *)D_0056BA28,
+    (char *)D_0056BA30, (char *)D_0056BA40, (char *)D_0056BA50,
+};
+
+Sprite2D D_00568AB0 = { 480, 24, 140, 56, 0xFFFFFFFFU, 0, 0, 128, 56 };
 
 /* Loads font 6, removes two draw callbacks, ends the profile fade and runs the exit step.
    File 2 only. */

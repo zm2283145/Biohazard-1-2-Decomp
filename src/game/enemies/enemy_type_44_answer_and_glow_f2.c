@@ -6,6 +6,18 @@
 #include "common.h"
 #include "enemy_type_44_answer_and_glow_f2.h"
 
+Vec3 D_00750860 = {
+    0.0f,
+    0.0f,
+    -700.0f,
+};
+
+Vec3 D_00750870 = {
+    -30.0f,
+    8.0f,
+    -54.3f,
+};
+
 /* Turns to the nearest player it can go for and starts the step that fits how far it has to turn. Returns 1 when it
    does.
    Runs when Enemy44_ChooseStep and func_0070D990 call it.

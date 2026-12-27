@@ -28,10 +28,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-### [demo_sound_tables_f2.c](demo_sound_tables_f2.c)
-
-**File 2 only.**
-
 ### [menu_pictures_f2.c](menu_pictures_f2.c)
 
 **File 2 only.**

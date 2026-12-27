@@ -81,6 +81,29 @@ s32 func_00569010(DrawObjFull *o);
 s32 func_00569450(DrawObjFull *o);
 #endif
 
+#ifndef VERSION_F2
+s8 D_006E7840[32] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30,  30,  30,  30,  30,  30,  30,  30,
+    30, 30, 30, 30, 30, 30, 30, 30, 102, 102, 102, 102, 102, 102, 102, 102,
+};
+
+s8 D_006E7870[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_006E7880[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_006E78A0[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_006E78B0[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+#endif
+
 /* Runs grab steps 1 and 2 of action 5: loads the character's struggle count from D_006E7840 row 1 or 2, answers hits
    and button-mash exhaustion across sub-steps 2..6 and 0x1E..0x22, clears health in sub-step 0x34, and returns to
    action 1 idle from the recovery sub-steps once motion flags 0x80 and 0x40 are both set.

@@ -13,12 +13,18 @@
 #include "g_mutant.h"
 
 extern s16 D_00720774[][3];
-extern u8 D_007213E0[][5];
 extern s16 gLoopIndex;
 void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(Thing *t, s16 motion,
     s32 blend, f32 start);
 void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
+
+/* Motion bank of each layer, by variation. */
+u8 D_007213E0[3][5] = {
+    { 0, 0, 0, 0, 0 },
+    { 1, 0, 0, 0, 0 },
+    { 0, 1, 1, 1, 1 },
+};
 
 /* Starts a motion with the motion banks of one variation on its layers, or only plays it on if it is playing already.
    File 2 only. */

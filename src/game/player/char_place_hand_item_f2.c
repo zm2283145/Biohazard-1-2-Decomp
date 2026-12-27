@@ -7,6 +7,22 @@
 #include "common.h"
 #include "char_place_hand_item_f2.h"
 
+HeldSpecial D_007283A0[3] = {
+    {{{0.0f, 20.0f, 0.0f}, {0.0f, 20.0f, 0.0f}}, {{0, 0, 0, 0}, {0, 0, 0, 0}}, 0x15, {0, 0, 0}},
+    {
+        {{-0.748f, -7.396f, -18.974f}, {2.617f, -7.569f, -22.431f}},
+        {{0xEBE6, 0x293A, 0x964F, 0}, {0xECB3, 0x2F17, 0x9D96, 0}},
+        0x0F,
+        {0, 0, 0},
+    },
+    {
+        {{-4.147f, -6.357f, -19.793f}, {-0.153f, -10.66f, -25.535f}},
+        {{0x57B2, 0x5771, 2296, 0}, {0xEF1E, 0x2E74, 0xA0A7, 0}},
+        0x0F,
+        {0, 0, 0},
+    },
+};
+
 /* Places the item in the hand: at the hand's bone, with the turn and offset of the weapon and the character's size.
    File 2 only. */
 void Char_PlaceHandItem(HandChar *o, u8 item, s32 which) {

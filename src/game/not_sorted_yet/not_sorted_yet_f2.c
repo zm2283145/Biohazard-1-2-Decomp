@@ -35,11 +35,9 @@ extern ObjC4 *D_00386410[0x80];
 extern Thing *D_003937A0[0x40];
 extern s32 D_0023BD8C;
 extern s32 gZoneList;
-extern f32 D_006D6CF0[];
 
 Obj250L *Effect_SpawnSurfaceEffect(Thing *t, s32 kind, f32 *pos);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
-extern s32 D_0071A350[];
 void Effect_UpdateSimple(Obj250L *e);
 Obj250L *Effect_Spawn();
 void Effect_SetDefaultTint(Obj250L *p);
@@ -149,6 +147,25 @@ void func_0059D490(void *o, u8 model);
 s32 Char_TakeMotionChange(DrawObjFull *o);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
+
+void Enemy_RaiseEventFlagWhenTimeUp();
+void Enemy_StepOrDieByHealth(Enemy *t);
+void Enemy_TickWaitAsRoomOwner();
+void func_00550EC0();
+
+void (*D_007173F0[4])(Enemy *) = {
+    (void (*)(Enemy *))func_00550EC0, (void (*)(Enemy *))Enemy_StepOrDieByHealth,
+    (void (*)(Enemy *))Enemy_TickWaitAsRoomOwner, (void (*)(Enemy *))Enemy_RaiseEventFlagWhenTimeUp,
+};
+
+f32 D_006D6CF0[8] = {
+    20.0f, 80.0f, 180.0f, 300.0f, 400.0f, 0.0f,
+    0.0f, 0.0f,
+};
+
+s32 D_0071A350[8] = {
+    51, 52, 54, 55, 56, 57, 46, 0,
+};
 
 /* Sets up a route for step 0: the usual way for variant 0, another way for variant 1. Returns its result, 0 for any
    other step or variant. One of two identical copies.

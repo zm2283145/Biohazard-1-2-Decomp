@@ -38,7 +38,6 @@ s32 Grid_ShortenSegment(
 s32 Thing_PickTarget(Thing *t, s32 a);
 
 extern f32 D_00239CB0;
-extern Vec3 D_006DBDA0;
 extern void (*D_0071D880[])(Thing *);
 void activate_actor_animation_track_banks(Thing *t);
 void Licker_ChooseNextAction(Thing *t);
@@ -52,6 +51,8 @@ s16 S16_ClampAbs(s16 v, s16 limit);
 void Licker_LeaveRestingPoseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
+
+Vec3 D_006DBDA0 = { 0.0f, 0.0f, 1.0f };
 
 /* match: the identity wrapper keeps the compiler's operand order of the vertical and depth position adds.
    File 2 only. */

@@ -11,11 +11,9 @@ typedef struct {
 } Rot4;
 
 extern void (*D_006FE380[])(Thing *t);
-extern void *D_006FE498[];
 extern void *D_0023B1A0[2];
 extern u8 D_006E0751[];
 extern u8 gOptionsHalfRate[16];
-extern Vec3 D_006FE4B8;
 extern u32 gEventFlags[];
 extern u8 D_00470930[];
 
@@ -27,6 +25,14 @@ void construct_dual_pool_white_transient_light_from_point_surface_query_candidat
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, u8 sound, s32 a);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 u8 resolve_resource_byte_id_table32(u8 model);
+
+extern unsigned char D_006FE410[];
+extern unsigned char D_006FE440[];
+extern unsigned char D_006FE470[];
+
+void *D_006FE498[] = {D_006FE410, D_006FE440, D_006FE470};
+
+Vec3 D_006FE4B8 = {200.0f, 50.0f, -50.0f};
 
 /* Action 0, setting up: its matrix, flags and timers, then its variant's own part, its shadow and collision sphere by
    two bytes of its set; it starts destroyed (action 3) without health and whole (action 1) with it.

@@ -78,6 +78,19 @@ void *memcpy(void *dst, const void *src, u32 n);
         }                                                                                                           \
     } while (0)
 
+FootprintOffsets D_006E5880 = {
+    {
+        {49.5f, -49.5f},
+        {49.5f, 0.0f},
+        {49.5f, 49.5f},
+        {0.0f, 49.5f},
+        {-49.5f, 49.5f},
+        {-49.5f, 0.0f},
+        {-49.5f, -49.5f},
+        {0.0f, -49.5f},
+    },
+};
+
 /* Marks the grid object with the given id as placed and, when it belongs to the current room and has no thing yet,
    makes its thing; then rebuilds the collision.
    File 1 only. */

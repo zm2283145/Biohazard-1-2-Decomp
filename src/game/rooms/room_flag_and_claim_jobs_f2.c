@@ -7,6 +7,10 @@
 #include "common.h"
 #include "room_flag_and_claim_jobs_f2.h"
 
+s32 D_00751070[8] = {
+    0, 17, 18, 19, 20, 21, 22, 23,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_Test(u32 n) {

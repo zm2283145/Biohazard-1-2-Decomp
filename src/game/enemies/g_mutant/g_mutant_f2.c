@@ -49,6 +49,14 @@ void *Enemy_FindAttacker(Thing *t);
 s32 Thing_IsPlayerHidden(Thing *t, s8 kind);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void GMutant_FollowStep2(Enemy *t);
+
+/* Following the target. */
+void (*D_006E0570[3])(Enemy *t) = {
+    (void (*)(Enemy *t))GMutant_ChaseAlongRoute, (void (*)(Enemy *t))GMutant_ChaseAlongRoute,
+    (void (*)(Enemy *t))GMutant_FollowStep2,
+};
+
 /* Returns its argument; it exists only so the position loads before the velocity, as in the original.
    File 2 only. */
 /* match: identity helper plus a named local make y and z load the position before the velocity (the original adds in

@@ -15,9 +15,7 @@ extern u8 gEnemySetsDead[];         /* (GAME.BIN) per character, 0x60 bytes of f
 
 s32 D_00839AF0[4] = { 50, 30, 0, -30 };
 s32 D_00839B00[4] = { 10, 0, -10, -20 };
-extern s32 D_00839B10[];
 extern s32 D_00839B14[];
-extern u32 D_00839B20[][4];
 extern u32 D_00839B24[][4];
 extern u32 D_00839B28[][4];
 s32 Enemy_IsInterestedInPlayerTarget();
@@ -31,6 +29,82 @@ s32 func_007E3A20(DrawObjFull *o);
 #else
 void mark_policy_target_changed(DrawObjFull *obj);
 #endif
+
+void policy_cat2_bucket0_thunk(Character *obj);
+void policy_cat2_bucket2_thunk(Character *obj);
+void policy_cat3_bucket1_thunk(Character *obj);
+void policy_cat3_bucket2_thunk(Character *obj);
+void policy_cat4_bucket0_thunk(Character *obj);
+void policy_cat4_bucket1_thunk(Character *obj);
+void policy_cat4_bucket2_thunk(Character *obj);
+void run_policy_cat0_bucket0(Character *obj);
+void run_policy_cat0_bucket1(Character *obj);
+void run_policy_cat0_bucket2(Character *obj);
+void run_policy_cat1_bucket0(Character *obj);
+void run_policy_cat1_bucket1(Character *obj);
+void run_policy_cat1_random(Character *obj);
+void run_policy_cat2_bucket1(Character *obj);
+void run_policy_cat3_bucket0(Character *obj);
+void run_policy_cat5_bucket0(Character *obj);
+void run_policy_cat5_bucket1(Character *obj);
+void run_policy_cat5_bucket2(Character *obj);
+void run_policy_cat6_bucket0(Character *obj);
+void run_policy_cat6_bucket1(Character *obj);
+void run_policy_cat6_bucket2(Character *obj);
+void run_policy_fallback_bucket3(Character *obj);
+
+#ifdef VERSION_F2
+u8 D_00839AB0[80] = {
+    2, 1, 2, 1, 1, 0, 0, 1, 1, 4, 0, 1,
+    1, 1, 1, 1, 1, 1, 1, 6, 6, 1, 2, 2,
+    1, 1, 4, 3, 1, 5, 0, 1, 1, 1, 1, 1,
+    2, 1, 1, 1, 1, 5, 5, 5, 1, 1, 1, 1,
+    1, 0, 1, 1, 1, 1, 1, 0, 6, 1, 1, 1,
+    1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
+#else
+u8 D_00839AB0[64] = {
+    2, 1, 2, 1, 1, 0, 0, 1, 1, 4, 0, 1,
+    1, 1, 1, 1, 1, 1, 1, 6, 6, 1, 2, 2,
+    1, 1, 4, 3, 1, 5, 0, 1, 1, 1, 1, 1,
+    2, 1, 1, 1, 5, 5, 5, 5, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 0, 6, 1, 1, 1,
+    1, 1, 0, 0,
+};
+#endif
+
+s32 D_00839B10[4] = {
+    -50, -10, 0, 0,
+};
+
+u32 D_00839B20[8][4] = {
+    { 200, 61, 31, 0 },
+    { 200, 81, 41, 0 },
+    { 200, 91, 61, 0 },
+    { 200, 81, 31, 0 },
+    { 200, 71, 41, 0 },
+    { 200, 81, 31, 0 },
+    { 200, 91, 61, 0 },
+    { 200, 81, 41, 0 },
+};
+
+void (*D_00839BA0[28])(Character *obj) = {
+    (void (*)(Character *obj))run_policy_cat0_bucket0, (void (*)(Character *obj))run_policy_cat0_bucket1,
+    (void (*)(Character *obj))run_policy_cat0_bucket2, (void (*)(Character *obj))run_policy_fallback_bucket3,
+    (void (*)(Character *obj))run_policy_cat1_bucket0, (void (*)(Character *obj))run_policy_cat1_bucket1,
+    (void (*)(Character *obj))run_policy_cat1_random, (void (*)(Character *obj))run_policy_fallback_bucket3,
+    (void (*)(Character *obj))policy_cat2_bucket0_thunk, (void (*)(Character *obj))run_policy_cat2_bucket1,
+    (void (*)(Character *obj))policy_cat2_bucket2_thunk, (void (*)(Character *obj))run_policy_fallback_bucket3,
+    (void (*)(Character *obj))run_policy_cat3_bucket0, (void (*)(Character *obj))policy_cat3_bucket1_thunk,
+    (void (*)(Character *obj))policy_cat3_bucket2_thunk, (void (*)(Character *obj))run_policy_fallback_bucket3,
+    (void (*)(Character *obj))policy_cat4_bucket0_thunk, (void (*)(Character *obj))policy_cat4_bucket1_thunk,
+    (void (*)(Character *obj))policy_cat4_bucket2_thunk, (void (*)(Character *obj))run_policy_fallback_bucket3,
+    (void (*)(Character *obj))run_policy_cat5_bucket0, (void (*)(Character *obj))run_policy_cat5_bucket1,
+    (void (*)(Character *obj))run_policy_cat5_bucket2, (void (*)(Character *obj))run_policy_fallback_bucket3,
+    (void (*)(Character *obj))run_policy_cat6_bucket0, (void (*)(Character *obj))run_policy_cat6_bucket1,
+    (void (*)(Character *obj))run_policy_cat6_bucket2, (void (*)(Character *obj))run_policy_fallback_bucket3,
+};
 
 /* While the leader is in action 5, sometimes (by the character's odds) start step 5 with a 100-frame timer.
    File 1 only. */

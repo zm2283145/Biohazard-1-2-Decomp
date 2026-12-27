@@ -125,6 +125,17 @@ void Licker_LeaveRestingPoseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
 
+#ifndef VERSION_F2
+u8 D_006DBCB0[36] = {
+    0, 0x70, 0x27, 0x46, 0, 0x80, 0, 0x44, 0, 0xD4, 4, 0x46, 0, 0x28, 0x26, 0x46, 0, 0x80, 0, 0x44, 0, 0x48, 0x11,
+    0x46, 0, 0xC0, 0x15, 0x46, 0, 0x80, 0, 0x44, 0, 0x48, 0x11, 0x46,
+};
+
+Vec3 D_006DBD80 = { 0.0f, 1.0f, 0.0f };
+
+Vec3 D_006DBD90 = { 0.0f, -1.0f, 0.0f };
+#endif
+
 /* match: passing the table word through a parameter keeps the compiler's operand order of the bit test.
    File 1 only. */
 static inline s32 BitSet(u32 word, s32 bit) {

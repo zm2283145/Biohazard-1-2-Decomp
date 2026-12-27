@@ -1369,3 +1369,33 @@ void collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_can
     o->doorModel = z->model;
 }
 #endif
+
+#ifndef VERSION_F2
+Vec3 D_006D7600[4] = {
+    { 64.7f, 0.0f, 60.0f },
+    { -70.7f, 0.0f, 55.0f },
+    { 70.7f, 0.0f, -55.0f },
+    { -64.7f, 0.0f, -60.0f },
+};
+
+Vec3 D_006D7630[4] = {
+    { 50.7f, 0.0f, 60.0f },
+    { -50.7f, 0.0f, 60.0f },
+    { 50.7f, 0.0f, -60.0f },
+    { -50.7f, 0.0f, -60.0f },
+};
+
+Vec3 D_006D7660[4] = {
+    { 42.7f, 0.0f, 93.0f },
+    { -42.7f, 0.0f, 93.0f },
+    { 42.7f, 0.0f, -93.0f },
+    { -42.7f, 0.0f, -93.0f },
+};
+
+Vec3 D_006D7690[4] = {
+    { 42.7f, 0.0f, 93.0f },
+    { -42.7f, 0.0f, 93.0f },
+    { 42.7f, 0.0f, -93.0f },
+    { -42.7f, 0.0f, -93.0f },
+};
+#endif

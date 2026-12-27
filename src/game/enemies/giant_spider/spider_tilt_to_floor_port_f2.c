@@ -5,6 +5,10 @@
 
 #include "spider_tilt_to_floor_decls.h"
 
+Vec3 D_006FD1F0 = {0.0f, 0.0f, 60.0f};
+
+Vec3 D_006FD200 = {0.0f, 0.0f, -60.0f};
+
 /* Tilts the spider to the slope of the floor under it, while it stands on the floor and is held by it (or attacks). It
    reads the floor height 60 game units in front of it and 60 behind (D_006FD1F0, D_006FD200, turned to its heading). It
    stays level when either reading misses the floor (kind 0xFF), or when the front reading is less than 5 or more than

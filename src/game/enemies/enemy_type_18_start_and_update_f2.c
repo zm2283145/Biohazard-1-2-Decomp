@@ -7,6 +7,17 @@
 #include "enums/scenario.h"
 #include "enemy_type_18_start_and_update_f2.h"
 
+void Enemy_RunAction();
+void func_006544C0();
+void func_00654900();
+void func_00656420();
+void func_00656FE0();
+void func_00657680();
+
+void (*D_00720110[8])() = {
+    func_006544C0, func_00654900, func_00656420, func_00656FE0, func_00657680, Enemy_RunAction, NULL, NULL,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_IsSet(s32 n) {

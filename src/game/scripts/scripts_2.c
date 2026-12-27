@@ -177,6 +177,30 @@ s32 Enemy_PlayVariedSoundAtFrame(s32 frame, Thing *t, s32 sound, s32 vary,
     f32 speed);
 s32 crossing_gated_collision_flag_and_descriptor_update_candidate(s32 frame, Thing *t, s8 mode, s32 sound, f32 speed);
 
+#ifndef VERSION_F2
+void func_006D0C00();
+#endif
+void Scr_MotionStepSpawningFloorEffects();
+void Thanatos_ScriptedJumpAtTarget();
+void Thanatos_ScriptedLeapAlongRoute();
+void Thanatos_ScriptedPatrolWalkStep();
+void Thanatos_ScriptedRouteAheadStep();
+void func_006D1360();
+#ifdef VERSION_F2
+void func_006D0C00();
+#endif
+
+void (*D_00709230[4])(Enemy *) = {
+    (void (*)(Enemy *))Thanatos_ScriptedPatrolWalkStep, (void (*)(Enemy *))func_006D0C00,
+    (void (*)(Enemy *))func_006D0A80, (void (*)(Enemy *))Thanatos_ScriptedRouteAheadStep,
+};
+
+void (*D_00709250[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006D1360, (void (*)(Enemy *t))func_006D1360,
+    (void (*)(Enemy *t))Scr_MotionStepSpawningFloorEffects, (void (*)(Enemy *t))Thanatos_ScriptedJumpAtTarget,
+    (void (*)(Enemy *t))Thanatos_ScriptedLeapAlongRoute, NULL, NULL, NULL,
+};
+
 /* script_op_three_argument_message_adapter: room script command, three argument message adapter.
    Script command: requests or releases a timed claim slot for the local session owner.
    Both games. */

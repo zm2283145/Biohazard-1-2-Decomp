@@ -19,6 +19,25 @@ s32 Polygon_ContainsPointInt(s32 (*pts)[2], const s32 *p, s32 n);
 
 #pragma push
 #pragma optimization_level 4
+
+f32 D_00839280[15][8] = {
+    { 3.0f, 2.4f, 2.8f, 2.6f, 2.9f, 2.8f, 2.5f, 2.8f },
+    { 2.9f, 2.9f, 2.9f, 2.9f, 2.9f, 2.9f, 2.9f, 2.9f },
+    { 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 1.0f, 1.0f, 1.0f },
+    { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.1f, 2.1f, 2.1f },
+    { 1.5f, 1.5f, 1.5f, 1.5f, 1.5f, 1.3f, 1.3f, 1.3f },
+    { 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 1.0f, 1.0f, 1.0f },
+    { 9.5f, 8.0f, 8.5f, 8.4f, 9.0f, 9.4f, 8.1f, 8.8f },
+    { 1.8f, 1.8f, 1.8f, 1.8f, 1.8f, 1.8f, 1.8f, 1.8f },
+    { 1.4f, 1.4f, 1.4f, 1.4f, 1.4f, 1.4f, 1.4f, 1.4f },
+    { 1.5f, 1.5f, 1.5f, 1.5f, 1.5f, 1.5f, 1.5f, 1.5f },
+    { 3.7f, 3.7f, 3.7f, 3.7f, 3.7f, 3.3f, 3.3f, 3.3f },
+    { 0.9f, 0.9f, 0.9f, 0.9f, 0.9f, 0.9f, 0.9f, 0.9f },
+    { 0.8f, 0.8f, 0.8f, 0.8f, 0.8f, 0.9f, 0.9f, 0.9f },
+    { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 1.9f, 1.9f, 1.9f },
+    { 2.2f, 2.2f, 2.2f, 2.2f, 2.2f, 1.2f, 1.2f, 1.2f },
+};
+
 /* Of room's places anyone may use within the watched enemy's danger distance `which` of obj, the
    nearest to pos that nothing hides from it (-1: none).
    Both games. */

@@ -7,6 +7,28 @@
 #include "common.h"
 #include "enemy_starts_and_first_steps_f2.h"
 
+void Enemy_HideAndZeroHealth();
+void set_actor_visible_a();
+void set_actor_visible_b();
+
+void (*D_0073F170[8])() = {
+    Enemy_HideAndZeroHealth,
+    Enemy_HideAndZeroHealth,
+    set_actor_visible_a,
+    set_actor_visible_b,
+    Enemy_HideAndZeroHealth,
+    NULL,
+    NULL,
+    NULL,
+};
+
+StartLook D_0073F2D0[4] = {
+    {5, 0x60, 0, 0},
+    {0, 0x61, 1, 0},
+    {0, 0x62, 2, 1},
+    {0, 0x99, 2, 1},
+};
+
 /* Starts an enemy of type 12: 400 units over the floor, with the hit shape of its type, every fifth one waiting.
    Runs as entry 0 of the table that Enemy12_Update reads.
    Name: worked out from what it does.

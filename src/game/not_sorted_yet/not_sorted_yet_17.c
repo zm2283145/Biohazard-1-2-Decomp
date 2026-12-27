@@ -69,7 +69,6 @@ extern EffWeapon gWeapons[];
 extern SetSlotByte D_0071A031[];        /* an enemy set slot's thing */
 extern ThingByte D_004001F1[];          /* a thing's bone others aim at (0x551) */
 extern Thing gEnemyPool[50];
-extern EffectKindF D_006D5660[];
 void Effect_SpawnUnderOwnerPeriodically(Obj250L *p);
 void update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate(Obj250L *p);
 void func_005B99B0(Obj250L *p);
@@ -89,6 +88,28 @@ void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
 void Effect_FindDefinition(s32 unused, void **out, s32 n);
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+
+#ifndef VERSION_F2
+volatile u8 D_006D55F0[10][3] = {
+    { 0x72, 0x69, 0x12 },
+    { 0x9C, 0x65, 0x12 },
+    { 0x9F, 0x64, 0x12 },
+    { 0x9D, 0, 0x12 },
+    { 0x9E, 0, 0x12 },
+    { 0x9B, 0, 0x12 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
+#endif
+
+EffectKindF D_006D5660[4] = {
+    { 112, { 0, 0 }, 0x1A993 },
+    { 110, { 0, 0 }, 0x1A193 },
+    { 111, { 0, 0 }, 0x1A993 },
+    { 112, { 0, 0 }, 0x1A993 },
+};
 
 /* (A poisoned player) its effect.
    Both games. */

@@ -121,6 +121,30 @@ typedef struct {
 
 extern Pos5 D_006FB800;
 
+#ifndef VERSION_F2
+Pos5 D_006FB800 = {
+    {
+        { 10190.0f, 0.0f, 14150.0f },
+        { 10560.0f, 0.0f, 13930.0f },
+        { 10710.0f, 0.0f, 13980.0f },
+        { 10990.0f, 0.0f, 14042.0f },
+        { 11310.0f, 0.0f, 14090.0f },
+    },
+};
+
+Vec3 D_006FB840 = {
+    11498.0f, 95.0f, 11264.0f,
+};
+
+Vec3 D_006FB850 = {
+    11498.0f, 95.0f, 11264.0f,
+};
+
+Vec3 D_006FB860 = {
+    11550.0f, 268.0f, 11105.0f,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Combines two held items: a recipe that applies at once is done on the spot, anything else starts the combine action
    on the actor. Returns 1 when nothing further is waiting, 0 when the action started.

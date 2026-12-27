@@ -7,6 +7,20 @@
 #include "common.h"
 #include "enemy_with_joined_parts_f2.h"
 
+void func_0070B660();
+void func_0070B920();
+void func_0070C740();
+void func_0070D200();
+void func_0070D230();
+
+void (*D_007507D0[8])() = {
+    func_0070B660, func_0070B920, func_0070C740, func_0070D200, func_0070D230, NULL, NULL, NULL,
+};
+
+u8 D_00750840[16] = {
+    0xDC, 5, 0xB8, 0x0B, 6, 0, 0xDC, 5, 0xB8, 0x0B, 6, 0, 0, 0, 0, 0,
+};
+
 /* Updates an enemy of type 44 for one frame: hits, the step of its action, movement, knockbacks and the message of the
    frame.
    Runs as entry 29 of the table that Placement_CreateRoomEnemies reads.

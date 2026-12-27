@@ -69,7 +69,6 @@ extern s16 D_0024B2A4;
 extern u8 D_0024B29C;
 extern s16 D_0023B3D0[4];
 extern u8 gFrameStep;
-extern u8 D_0074DB10[][4];
 
 s32 func_006D4380(Thing *t);
 s8 func_006DE4B0(Thing *t);
@@ -93,9 +92,37 @@ typedef struct {
     u8 pad00[0x60];
     s32 w[6]; /* 0x60 */
 } EffectJob;
-extern Vec3 D_0074E0C0;
 void Job_Clear(void *j);
 void f2_func_005521B0(s32 a, f32 *m, Vec3 *pos, s32 id);
+
+void func_006DB550();
+
+void (*D_0074DA90[4])(Enemy *) = {
+    (void (*)(Enemy *))func_006DB550, (void (*)(Enemy *))func_006DB550, (void (*)(Enemy *))func_006DB550, NULL,
+};
+
+u8 D_0074DB10[16][4] = {
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 3, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 1, 0, 0 },
+};
+
+Vec3 D_0074E0C0 = {
+    4387.0f, 100.0f, 8254.0f,
+};
 
 /* Script condition: skips the following block unless a coin toss with random stream args[0] comes up 1 (0 when args[1]
    is 0); returns 2 when it skips.

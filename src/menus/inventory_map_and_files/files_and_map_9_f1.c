@@ -31,6 +31,10 @@ extern u16 gOptionsScenario[];
 extern DrawObjFull gPlayers[];
 s32 test_any_room_owner_by_session_mode(s32 player);
 
+s16 D_006FFC80[8] = {
+    500, 60, 268, 60, 150, 60, 32, 60,
+};
+
 /* Works out where the item menu's cursor sits on screen for list entry `entry` of player `player` and stores it, with
    the entry's double-width flag, in one of the menu's two cursor records (`second` picks which); `which` picks the
    list the entry belongs to. The player's list starts lower the more other players in the room come before it.

@@ -19,9 +19,6 @@ extern u32 gCtrl[];        /* buttons pressed this frame (unsized: not $gp-relat
 extern u8 D_00825400[][3];      /* (online) the players: character, ... */
 extern char *D_006DA350[];      /* Outbreak's music by our character: without Mark */
 extern char *D_006DA370[];      /* ... with Mark */
-extern char D_0070AEA0[];
-extern char D_0070AEC0[];
-extern char D_0070AEE0[];
 void start_owned_e3_mix_adx_on_channel_zero(s32 a);
 s32 query_stream_channel_start_ready(s32 a);
 void Movie_PlayOpening(void);
@@ -37,6 +34,52 @@ void Movie_PlayMessageMovies(void);
 void Msg_RunFrame(void);
 void route_registry_member_state_type_one_notice(s32 a);
 void Scenario_SetFromBootInfo(GameState *g);
+
+char D_0070ACC0[32] = "demo/s010101a.adx";
+
+char D_0070ACE0[32] = "demo/s010100b.adx";
+
+char D_0070AD00[32] = "demo/s010101c.adx";
+
+char D_0070AD20[32] = "demo/s010101d.adx";
+
+char D_0070AD40[32] = "demo/s010101e.adx";
+
+char D_0070AD60[32] = "demo/s010101f.adx";
+
+char D_0070AD80[32] = "demo/s010101g.adx";
+
+char D_0070ADA0[32] = "demo/s010101h.adx";
+
+char *D_006DA350[8] = {
+    (char *)D_0070ACC0, (char *)D_0070ACE0, (char *)D_0070AD00, (char *)D_0070AD20, (char *)D_0070AD40,
+    (char *)D_0070AD60, (char *)D_0070AD80, (char *)D_0070ADA0,
+};
+
+char D_0070ADC0[32] = "demo/s010100a.adx";
+
+char D_0070ADE0[32] = "demo/s010100c.adx";
+
+char D_0070AE00[32] = "demo/s010100d.adx";
+
+char D_0070AE20[32] = "demo/s010100e.adx";
+
+char D_0070AE40[32] = "demo/s010100f.adx";
+
+char D_0070AE60[32] = "demo/s010100g.adx";
+
+char D_0070AE80[32] = "demo/s010100h.adx";
+
+char *D_006DA370[12] = {
+    (char *)D_0070ADC0, (char *)D_0070ACE0, (char *)D_0070ADE0, (char *)D_0070AE00, (char *)D_0070AE20,
+    (char *)D_0070AE40, (char *)D_0070AE60, (char *)D_0070AE80, NULL, (char *)0x42700000, NULL, (char *)0x42480000,
+};
+
+char D_0070AEA0[32] = "demo/s280001a.adx";
+
+char D_0070AEC0[32] = "demo/s350100a.adx";
+
+char D_0070AEE0[32] = "demo/s410000a.adx";
 
 /* Phase 14, how a scenario begins: sets the scenario up, plays Outbreak's opening movie unless session mode 1 is on
    (a button press skips it), runs the room's start script and the opening messages with their music, then fades and

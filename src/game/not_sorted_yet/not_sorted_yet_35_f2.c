@@ -11,7 +11,6 @@
 #include "effect.h"
 #include "vu0.h"
 
-extern u8 D_007173A0[];
 extern u8 D_0071A05A[];
 
 s32 Char_TakeMotionChange(DrawObjFull *o);
@@ -166,6 +165,10 @@ extern u8 gOptionsHalfRate[];
 typedef struct {
     f32 m[16];
 } Pose16;
+
+u8 D_007173A0[16] = {
+    0x10, 0, 0, 0, 0xFE, 2, 0xFE, 2, 0x10, 0, 0, 0, 0xFF, 2, 0xFF, 2,
+};
 
 /* match: the sum as a call keeps the matrix height as the first operand.
    File 2 only. */

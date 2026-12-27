@@ -34,9 +34,17 @@ typedef struct {
     f32 offset[3];          /* 0x70 */
 } ModelRoot;
 
-extern Vec3 D_006D6F00;
 extern u8 D_006DC208[];
-extern u8 D_006DC210[];
+
+Vec3 D_006D6F00 = {
+    -72.0f,
+    -200.0f,
+    0.0f,
+};
+
+u8 D_006DC210[16] = {
+    16, 0, 0, 0, 162, 3, 162, 3, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Runs a character's drop onto a surface: it looks at the floor under it to choose a fall, a landing or a sinking
    motion, plays it, and ends with the character knocked down.

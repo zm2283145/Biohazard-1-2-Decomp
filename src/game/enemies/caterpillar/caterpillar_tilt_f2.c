@@ -178,3 +178,19 @@ void Caterpillar_TiltToFloor(Thing *t, s32 back, s16 most, f32 ahead, f32 behind
 }
 
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* Local Z offsets rotated by Thing_RotateVector when checking the floor. */
+f32 D_0073C938[1] = {
+    100.0f,
+};
+
+f32 D_0073C93C[1] = {
+    100.0f,
+};
+
+f32 D_0073C940[1] = {
+    100.0f,
+};

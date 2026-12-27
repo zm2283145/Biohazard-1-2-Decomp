@@ -108,6 +108,29 @@ void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
 void lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(DrawObjFull *o, s32 m, s32 x);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 
+u8 D_006D5A20[16] = {
+    0, 0, 0, 0, 40, 0, 20, 0, 60, 0, 35, 0,
+    100, 0, 55, 0,
+};
+
+u8 D_006D5A30[32] = {
+    0, 0, 0, 0, 50, 0, 34, 0, 100, 0, 68, 0,
+    50, 0, 132, 0, 0, 0, 181, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+f32 D_006E6C30[8] = {
+    60.0f, 50.0f, 50.0f, 40.0f, 40.0f, 40.0f,
+    30.0f, 30.0f,
+};
+
+#ifndef VERSION_F2
+f32 D_006E6C50[8] = {
+    50.0f, 50.0f, 40.0f, 50.0f, 30.0f, 20.0f,
+    20.0f, 50.0f,
+};
+#endif
+
 /* Advances o's motion layer by speed (twice as fast at 30 fps) and poses the model; layer 0
    also moves the root (0x4E4) by the motion's root travel. Returns advance_animation_track_frame_and_boundary_flags's result. */
 /* x itself. Reading a value through it makes MW load that operand first (the original's order).

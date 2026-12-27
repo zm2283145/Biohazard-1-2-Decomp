@@ -208,11 +208,33 @@ void flSetRenderState(s32 state, u32 value);
 extern void (*D_00708290[])(Thing *);
 extern void (*D_00708230[])(Thing *);
 extern s16 D_0023B378[4];
-extern Vec3 D_00708420[];
 s32 is_session_offline(void);
 void spawn_yaw_effect5c_then_selector5_directional_burst_candidate(Vec3 *pos, s32 yaw);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
 void Job_Clear(Job *j);
+
+extern u8 Job_WalkPlayerOutOfRoom[];
+void Job_SlideModelSlotPair(Job *j);
+
+void (*D_00708290[24])(Enemy *) = {
+    (void (*)(Enemy *))Job_SlideModelSlotPair, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear, (void (*)(Enemy *))Job_Clear,
+    (void (*)(Enemy *))Job_WalkPlayerOutOfRoom, NULL, NULL,
+};
+
+Vec3 D_00708420[4] = {
+    { 8426.0f, 530.0f, 8112.0f },
+    { 8425.0f, 530.0f, 8051.0f },
+    { 6960.0f, 130.0f, 9051.0f },
+    { 6945.0f, 130.0f, 9104.0f },
+};
+
+char D_0070E0C0[16] = "<p1>";
 
 /* Starts motion id on a character, loads the first frames of motion id2's two motion tracks from its motion set and
    blends the two motions by the weight w.
@@ -1403,3 +1425,54 @@ void Task_MoveItemAlongKeyCurves(SwingItemTask *task) {
         break;
     }
 }
+
+extern u8 Job_BlinkModelPairs[];
+extern u8 Job_ClearViaTableEntry[];
+extern u8 Job_MoveRoomLift[];
+extern u8 Job_PickOneOfTwoModels[];
+extern u8 Job_PlaySoundWhenFlagSet[];
+extern u8 Job_RunLightPuzzle[];
+extern u8 Job_RunThreePieces[];
+extern u8 Job_SpawnEffectTripleList[];
+extern u8 Job_SpawnShotEffectAndLight[];
+extern u8 Job_StepPairVerticalCurve[];
+extern u8 Job_TurnRoomModelsAndBack[];
+extern u8 Task_RunCodeEntryWithHint[];
+extern u8 Zone_StartKind1ForPlayer[];
+extern u8 signal_category_nine_variant[];
+extern u8 spawn_job_effects[];
+extern u8 tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate[];
+
+Vec3 D_006D79B0 = {
+    7.0f, 149.0f, 40.0f,
+};
+
+f32 D_006D79F0[4][3] = {
+    { 73.0f, 170.0f, 133.0f },
+    { -73.0f, 170.0f, 133.0f },
+    { 73.0f, 170.0f, -133.0f },
+    { -73.0f, 170.0f, -133.0f },
+};
+
+AnchorLight D_006D7A20 = {
+    { 0.35f, 0.35f, 0.35f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+    0.005f,
+    250.0f,
+};
+
+void (*D_00708230[24])(Enemy *) = {
+    (void (*)(Enemy *))Job_SlideModelSlotPair, (void (*)(Enemy *))Job_RunSevenStopLiftMenu,
+    (void (*)(Enemy *))Job_ClearViaTableEntry, (void (*)(Enemy *))Job_BlinkModelPairs,
+    (void (*)(Enemy *))Job_RunLightPuzzle, (void (*)(Enemy *))Job_MoveRoomLift,
+    (void (*)(Enemy *))Zone_StartKind1ForPlayer, (void (*)(Enemy *))Job_SpawnEffectTripleList,
+    (void (*)(Enemy *))Task_RunCodeEntryWithHint, (void (*)(Enemy *))signal_category_nine_variant,
+    (void (*)(Enemy *))Job_RunThreePieces, (void (*)(Enemy *))Job_StepPairVerticalCurve,
+    (void (*)(Enemy *))tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,
+    (void (*)(Enemy *))Job_PickOneOfTwoModels, (void (*)(Enemy *))Job_SpawnShotEffectAndLight,
+    (void (*)(Enemy *))Job_TurnRoomModelsAndBack, (void (*)(Enemy *))Job_PutFlagsByItemCountAndPair,
+    (void (*)(Enemy *))Job_WatchRoomCounterAlarm, (void (*)(Enemy *))Job_SpawnEffectListThenSound,
+    (void (*)(Enemy *))spawn_job_effects, (void (*)(Enemy *))Job_PlaySoundWhenFlagSet, (void (*)(Enemy *))Job_Clear,
+    NULL, NULL,
+};

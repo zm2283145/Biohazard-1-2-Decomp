@@ -11,6 +11,12 @@
 extern u8 gFrameStep;           /* frames per game frame (1, or 2 at 30 fps) */
 extern s8 D_006D8030[][3];      /* four rounds of three resting steps */
 
+#ifndef VERSION_F2
+s8 D_006D8030[5][3] = {
+    {0, 5, 3}, {0, 2, 3}, {0, 6, 4}, {0, 0, 0}, {0, 0, 0},
+};
+#endif
+
 /* Changes motion only when the crow is playing a different one. Action 1 blends for five frames per game
    frame, with the sign reversed in step 11. Actions 0 and 5 start without a blend.
    Both games. */

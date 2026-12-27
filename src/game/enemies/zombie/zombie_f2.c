@@ -83,6 +83,15 @@ void Enemy_EnterState(Thing *t, s32 act,
 void Thing_RotateVector(Thing *t, f32 *in, f32 *out, s32 flip);
 void emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(f32 *pos, s16 *angles);
 
+void Enemy45_HurtSecondSlot(Enemy *t);
+void bind_target_and_play_motion(ActorD *a);
+
+/* After a hit. */
+void (*jtbl_0071CCC8[3])(ActorD *a) = {
+    (void (*)(ActorD *a))bind_target_and_play_motion, (void (*)(ActorD *a))Enemy45_Hurt,
+    (void (*)(ActorD *a))Enemy45_HurtSecondSlot,
+};
+
 /* Action 1, moving: keeps track of the players and runs the function of its current step.
    File 2 only. */
 void Enemy45_Move(Thing *t) {

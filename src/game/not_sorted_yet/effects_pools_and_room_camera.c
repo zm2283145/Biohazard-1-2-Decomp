@@ -196,6 +196,94 @@ s32 Enemy_HasNoHealthAndSetFlagged(Thing *t);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 motion);
 void Enemy_SetEventCode(Thing *t, s32 n);
 
+#ifndef VERSION_F2
+void Job_InitFourTargetPoses();
+void PoseJob_ResumeOrCancel();
+void PoseJob_Start(Job *j, Character *o);
+void advance_positive_x_return_and_snap();
+void begin_negative_x_acceleration_after_signed_timer_expiry_candidate();
+void begin_positive_x_return_after_pause();
+void enable_sliding_contact_flag();
+void finish_pose_request_clear_two_session_flags_and_recycle_candidate();
+void initialize_sliding_wait_phase();
+void slide_door_to_stop();
+#endif
+void Effect_UpdateModelWork();
+void JointEffect_UpdateParts(Character *o);
+void init_model_bound_effect();
+void release_room_gated_effect_resources();
+#ifdef VERSION_F2
+void func_005719B0();
+void func_006FC0C0();
+void func_006FC0F0();
+void func_006FC230();
+#endif
+
+void (*D_006D5680[4])(Character *o) = {
+    (void (*)(Character *o))init_model_bound_effect, (void (*)(Character *o))Effect_UpdateModelWork,
+    (void (*)(Character *o))JointEffect_UpdateParts, (void (*)(Character *o))release_room_gated_effect_resources,
+};
+
+#ifdef VERSION_F2
+void (*D_006D5E70[4])(Job *j, Character *p) = {
+    (void (*)(Job *j, Character *p))func_006FC0C0, (void (*)(Job *j, Character *p))func_006FC0F0,
+    (void (*)(Job *j, Character *p))func_005719B0, (void (*)(Job *j, Character *p))func_006FC230,
+};
+
+f32 D_006D7A60[8][3] = {
+    { 50.0f, 30.0f, 187.0f },
+    { -50.0f, 30.0f, 187.0f },
+    { 50.0f, 30.0f, -187.0f },
+    { -50.0f, 30.0f, -187.0f },
+    { 50.0f, 50.0f, 187.0f },
+    { -50.0f, 50.0f, 187.0f },
+    { 50.0f, 50.0f, -187.0f },
+    { -50.0f, 50.0f, -187.0f },
+};
+#else
+void (*D_006D5E70[4])(Job *j, Character *p) = {
+    (void (*)(Job *j, Character *p))PoseJob_Start, (void (*)(Job *j, Character *p))Job_InitFourTargetPoses,
+    (void (*)(Job *j, Character *p))finish_pose_request_clear_two_session_flags_and_recycle_candidate,
+    (void (*)(Job *j, Character *p))PoseJob_ResumeOrCancel,
+};
+
+Phase6 D_006D5FF0 = {
+    {
+        (void (*)(Enemy *t))initialize_sliding_wait_phase,
+        (void (*)(Enemy *t))begin_negative_x_acceleration_after_signed_timer_expiry_candidate,
+        (void (*)(Enemy *t))enable_sliding_contact_flag, (void (*)(Enemy *t))slide_door_to_stop,
+        (void (*)(Enemy *t))begin_positive_x_return_after_pause,
+        (void (*)(Enemy *t))advance_positive_x_return_and_snap,
+    },
+};
+
+f32 D_006D7A60[4][3] = {
+    { 50.0f, 85.0f, 150.0f },
+    { -50.0f, 85.0f, 150.0f },
+    { 50.0f, 85.0f, -150.0f },
+    { -50.0f, 85.0f, -150.0f },
+};
+#endif
+
+f32 D_006D7A90[4][3] = {
+    { 50.0f, 0.0f, 0.0f },
+    { -50.0f, 0.0f, 0.0f },
+    { 50.0f, 0.0f, 0.0f },
+    { -50.0f, 0.0f, 0.0f },
+};
+
+#ifdef VERSION_F2
+f32 D_006D7AC0[3] = {
+    0.0f, 20.0f, 0.0f,
+};
+#else
+f32 D_006D7AC0[3] = {
+    0.0f, 10.0f, 0.0f,
+};
+#endif
+
+f32 D_006D7AD8[3] = { 0.0f, VER(60.0f, 20.0f), VER(-78.0f, -90.0f) };
+
 /* Makes the effects of room 23 (kind 0) or room 20 (kind 1) of scenario 1.
    Both games. */
 void func_005479C0(s32 mode) {

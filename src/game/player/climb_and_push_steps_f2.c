@@ -6,6 +6,17 @@
 #include "common.h"
 #include "climb_and_push_steps_f2.h"
 
+MotRef D_0071DF40[2] = {
+    {{16, 0, 247, 247}},
+    {{16, 0, 248, 248}},
+};
+
+const char D_00752EB0[] = "%08x : Box04A: nboStartOshi    PLID %02d %s\n";
+
+const char D_00752EE0[] = "%08x : Box04A: nboEndOshi      PLID %02d %s\n";
+
+const char D_00752F10[] = "%08x : Box04A: nboStartMove    PLID %02d %s\n";
+
 /* Steps 0x13 and 0x47: walks to its spot at an object and climbs over the low or the high one.
    Runs as entries 19 and 71 of the table that Char_RunKindStep reads.
    Name: worked out from what it does.
@@ -710,3 +721,27 @@ void Char_StepHoldMotionUntilTold(DrawObjFull *o) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+MotRef D_0071DF10[1] = {
+    {{0x10, 0x8a00, -32222, 8738}},
+};
+
+MotRef D_0071DF18[1] = {
+    {{0x10, 0x0, 567, 567}},
+};
+
+MotRef D_0071DF20[1] = {
+    {{0x10, 0x9a00, -28125, 547}},
+};
+
+MotRef D_0071DF28[1] = {
+    {{0x10, 0x0, 566, 566}},
+};
+
+MotRef D_0071DF30[2] = {
+    {{16, 0, 763, 763}},
+    {{0, 0, 0, 0}},
+};

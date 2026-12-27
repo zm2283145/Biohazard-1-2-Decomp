@@ -7,6 +7,8 @@
 #include "enums/floor_kind.h"
 #include "enemy_updates_and_steps_f2.h"
 
+Vec3 D_0071CE68 = { 0.0f, 0.0f, 20.0f };
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_IsSet(s32 n) {

@@ -56,6 +56,10 @@ s16 Char_GetHeldWeaponKind(DrawObjFull *o);
 void ItemSlot_ShowInHand(u8 i);
 s32 apply_active_resource_pair_recipe_types_three_four_candidate(u8 a, u8 b);
 
+ItemIds10 D_0083A270 = {
+    { 308, 309, 305, 315, 304, 307, 303, 306, 300, 310 },
+};
+
 /* The item slot (in the character's four, 0xC84) holding item id; character 6 asks
    Char_FindItemSlot. 0: none.
    Both games. */

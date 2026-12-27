@@ -21,6 +21,11 @@ void Enemy30_SetStepTimers(Thing *t);
 s32 func_005DD8A0(Thing *t);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 
+KnockDef D_006DAD40[2] = {
+    {6000, 3750, 6},
+    {-6000, -3750, 6},
+};
+
 /* The enemy's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its
    current action, moves it and tells the others what it did.
    File 1 only. */

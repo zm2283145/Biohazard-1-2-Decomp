@@ -108,6 +108,10 @@ void func_00710D60(s32 frame, void *t, s32 a, s32 idx, f32 speed);
 void func_00710C10(s32 frame, void *o, s32 idx, f32 speed);
 void func_00710C80(s32 frame, CharActor *o, s32 kind, s32 second, f32 speed);
 
+ThingVec4 D_00750AE0 = {
+    { 0.7f, 0.6f, 0.5f, 1.0f },
+};
+
 /* Applies the hit this character took this frame: a fall into a pit kills it, a bleeding character loses reserve
    health, otherwise it takes the damage and reacts with action 3 (action 5 for strong hits). File 2 adds the virus
    gauge change and the extra effect bits.

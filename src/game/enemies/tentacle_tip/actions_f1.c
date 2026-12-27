@@ -6,6 +6,21 @@
 #define TT_MIN_FALL 0.001f
 #define TT_FLOOR_LIFT 14.8f
 
+TentacleAttachNode gTentacleAttachNodes[10] = {
+    { 11, { -15.0f,   0.0f,  20.0f } },
+    { 11, {  15.0f,   0.0f,  20.0f } },
+    { 10, {   0.0f,   0.0f,  25.0f } },
+    { 11, { -15.0f,   0.0f, -20.0f } },
+    { 11, {  15.0f,   0.0f, -20.0f } },
+    { 10, {   0.0f,   0.0f, -25.0f } },
+    {  7, {  -5.0f, -10.0f, -20.0f } },
+    {  4, {   5.0f, -10.0f, -20.0f } },
+    {  8, {   0.0f,   0.0f, -20.0f } },
+    {  5, {   0.0f,   0.0f, -20.0f } },
+};
+
+TentaclePairBones gTentaclePairBones = { { 8, 5, 9, 6 } };
+
 /* Crawls in motion 2 toward the nearest room item, updating its target item if a closer one appears, and enters step 8
    once within 20 units (or falls back to target selection if no item remains).
    File 1 only. */

@@ -7,6 +7,10 @@
 #include "common.h"
 #include "effect_update_thrown_casing_f2.h"
 
+f32 D_00717BC0[8] = {
+    -0.1f, -0.2f, -0.3f, 0.0f, 0.0f, 0.1f, 0.2f, 0.3f,
+};
+
 /* Lets a casing fly out of a weapon, turn, and bounce off walls and the floor, with a sound each time.
    File 2 only. */
 void Effect_UpdateThrownCasing(ThrownCasing *e) {

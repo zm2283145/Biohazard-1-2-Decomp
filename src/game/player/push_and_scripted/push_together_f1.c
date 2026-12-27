@@ -7,6 +7,10 @@
 #include "grabbed.h"
 #include "push_together_f1.h"
 
+u32 D_006DC380[4] = {
+    0x00000010U, 0x021A021AU, 0x00000010U, 0x021B021BU,
+};
+
 /* How many others push the same object with this character.
    File 1 only. */
 static inline u8 count_helpers(DrawObjFull *o) {

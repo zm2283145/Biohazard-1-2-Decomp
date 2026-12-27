@@ -17,37 +17,6 @@ typedef struct {
     u8 unk7;
 } NetOp;
 
-void AlphaHunter_AppearAtStoredPlace();
-void AlphaHunter_ComeThroughDoor();
-void AlphaHunter_ComeThroughDoorB();
-void AlphaHunter_EntranceStep2F2();
-void Crow_StartCopyF2();
-void Dog_BiteHeldTarget();
-void Dog_LeapAndFallStepF2();
-void Dog_StepLeap();
-void Dog_StepTurnAndLunge();
-void Effect_FreePartsAndSlotDF2();
-void Effect_InitSpinningParticle();
-void Effect_PlaceOnOwnerJoint();
-void Effect_Release();
-void Effect_ReturnToPool();
-void Effect_UpdateDriftingFragment();
-void Effect_UpdateParts();
-void Effect_UpdateScatteredFragment();
-void Enemy12_Start();
-void Enemy35_Start();
-void Enemy35_StepDie();
-void Enemy35_StepLieDown();
-void Enemy48_Start();
-void Enemy48_StepFlyRoute();
-void Enemy48_StepFlyToSpot();
-void Enemy48_StepSpinAndDrift();
-void Enemy60_Move();
-void Enemy_PlayLoopingMotion();
-void Enemy_RunStepFlagged();
-void Enemy_RunStepUnhittable();
-void Enemy_UpdateTouchSounds();
-void Job_StepPromptWait();
 void Scr_AllCamerasOn();
 void Scr_AllLightsOn();
 void Scr_CameraOff();
@@ -97,23 +66,12 @@ void Scr_TimerOff();
 void Scr_TimerOn();
 void ScriptOp_DrawTickTimer();
 void Script_CallForPlayers();
-void admit_flag68_timer_callback();
 void f2_func_0066C3E0();
 void f2_func_0066CC60();
 void f2_func_0066E500();
 void f2_func_00670410();
 void f2_func_00673DB0();
 void f2_func_00674260();
-void f2_func_0067C2D0();
-void func_00563740();
-void func_00569950();
-void func_00569C70();
-void func_00579820();
-void func_00579BE0();
-void func_00579FA0();
-void func_0057A140();
-void func_0058E6A0();
-void func_0058F690();
 void func_0065C570();
 void func_0065D640();
 void func_00660F70();
@@ -199,11 +157,6 @@ void func_00674190();
 void func_006741B0();
 void func_00674360();
 void func_00674380();
-void func_0067C1C0();
-void func_0067C260();
-void func_0067C340();
-void func_0067C3A0();
-void func_006CCBC0();
 void func_006CDA90();
 void func_006CDC00();
 void func_006CDD80();
@@ -211,25 +164,12 @@ void func_006CDFF0();
 void func_006CE2C0();
 void func_006CEB20();
 void func_006CEDB0();
-void func_006D6AD0();
-void func_006D6CB0();
-void func_006D6CC0();
 void func_006D8C10();
 void func_006D9610();
 void func_006D9760();
 void func_006D97F0();
 void func_006D9870();
 void func_006D9C00();
-void func_006F2010();
-void func_006F20D0();
-void func_006F21D0();
-void func_006F3020();
-void func_006F4D00();
-void func_006F5A10();
-void func_006F6510();
-void func_006F6830();
-void func_006F6BE0();
-void init_admitted_actor_state();
 void script_op_1a0_select_single_resource();
 void script_op_1a4_set_active_single_actor();
 void script_op_1a6_set_single_actor();
@@ -321,102 +261,13 @@ void script_op_three_argument_message_adapter();
 void script_op_update_matching_scene_record_transform();
 void script_op_warp_partner_to_room();
 
-extern char D_00715CD0[];
-extern char D_00716460[];
-extern char D_00716BF0[];
-extern char D_0071A800[];
-extern char D_0071A880[];
-extern char D_0071A8A0[];
-extern char D_0071A8C0[];
-extern char D_0071A8E0[];
-extern char D_0071A900[];
-extern char D_0071A920[];
-extern char D_0071A940[];
-extern char D_0071A960[];
-extern char D_0071A980[];
-extern char D_0071AA10[];
-
-/* Used by Task_SwellActorByKeys. */
-void *D_00717378[3] = {
-    D_00715CD0, D_00716460, D_00716BF0,
-};
-
-/* Used by func_0055F560. */
-void (*jtbl_006D5BD8[3])() = {
-    Effect_InitSpinningParticle, Effect_UpdateScatteredFragment, Effect_ReturnToPool,
-};
-
-/* Used by func_00563720. */
-void (*jtbl_00717CE8[3])() = {
-    func_00563740, Effect_UpdateDriftingFragment, Effect_Release,
-};
-
-/* Used by Enemy12_Update. */
-void (*D_00717D40[5])() = {
-    Enemy12_Start, func_00569950, func_00569C70, Enemy_PlayLoopingMotion, Enemy_PlayLoopingMotion,
-};
-
-/* Used by draw_choice_cursor. */
-s8 D_00717E38[12] = {
-    2, 3, 3, 2, 3, 3, 2, 4, 2, 2, 2, 2,
-};
-
-/* Used by Enemy35_Update. */
-void (*D_00717E50[5])() = {
-    Enemy35_Start, func_00579820, func_00579BE0, Enemy_PlayLoopingMotion, func_00579FA0,
-};
-
-/* Used by func_00579FA0. */
-void (*D_00717E68[3])() = {
-    Enemy35_StepLieDown, func_0057A140, Enemy35_StepDie,
-};
-
 s16 D_00718640[24] = {
     500, 0, 0, 1000, 1700, 2000, 500, 1000, 2200, 9000, 800, 0, 0, 0, 0, 2000, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-/* Used by func_0058DBF0. */
-Vec3 D_00718728 = { 0.0f, 0.0f, 100.0f };
-
-/* Used by Zone_StartInteractionForCharacter. */
-void (*gZoneKind3Jobs[3])() = {
-    func_0058E6A0, Job_StepPromptWait, admit_flag68_timer_callback,
-};
-
-/* Used by Zone_ShowMessageOnEntryF2. */
-void (*D_0071881C[1])() = {
-    func_0058F690,
-};
-
-/* Used by Zone_StartInteractionForCharacter. */
-Vec3 gZoneFacingForward = { 0.0f, 0.0f, 1.0f };
-
-/* Used by Char_StepBlownAway. */
-Vec3 gBlownDirection = { 0.0f, 0.0f, 1.0f };
-
-/* Used by Zone_FindEnemyTargetPose, Zone_OnDoorTouched, collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate and others. */
-Vec3 D_00719550[4] = {
-    { 42.7f, 0.0f, 93.0f },
-    { -42.7f, 0.0f, 93.0f },
-    { 42.7f, 0.0f, -93.0f },
-    { -42.7f, 0.0f, -93.0f },
-};
-
-/* Used by Zone_StartReactionOnTouch. */
-Vec3 D_006D77B8 = { 0.0f, 0.0f, -50.0f };
-
 f32 D_007196E8[2] = {
     0.0f, 50.0f,
 };
-
-/* Used by Zone_StartInteractionForCharacter. */
-Vec3 gZoneKind2Offsets[2] = {
-    { 0.0f, 0.0f, -72.5f },
-    { 0.0f, 0.0f, -72.5f },
-};
-
-/* Used by func_0058E6A0. */
-Vec3 D_00719748 = { 0.0f, 0.0f, -100.0f };
 
 /* Used by Job_RunClimb, Zone_StartInteractionForCharacter. */
 Vec3 gZoneKind14Offset[2] = {
@@ -430,27 +281,10 @@ Vec3 gZoneKind13Offset[2] = {
     { 0.0f, 0.0f, -50.0f },
 };
 
-/* Used by Zone_StartInteractionForCharacter. */
-Vec3 gZoneKind26Offsets[4] = {
-    { -70.0f, 0.0f, 50.0f },
-    { -70.0f, 0.0f, 50.0f },
-    { 70.0f, 0.0f, 50.0f },
-    { 70.0f, 0.0f, 50.0f },
-};
-
-/* Used by Zone_StartInteractionForCharacter. */
-Vec3 gZoneKind31Offset = { -60.0f, 0.0f, 25.0f };
-
-/* Used by Zone_StartInteractionForCharacter. */
-Vec3 gZoneKind34Offset = { 0.0f, 0.0f, 60.0f };
-
 s16 D_007197F0[34] = {
     0, 0, 0, 0, 3, 160, 160, 160, 5, 0, 0, 0, 3, 160, 160, 160, 5, 0, 0, 0, 60, 60, 60, 60, 15, 60, 60, 60, 5,
     255, 255, 255, -1, 0,
 };
-
-/* Used by Item_FollowBoneBasis. */
-Vec3 D_006D7918 = { -11.3f, -2.0f, 1.9f };
 
 BoneKey D_00719850[16] = {
     { 0.0f, 0 },
@@ -471,49 +305,9 @@ BoneKey D_00719850[16] = {
     { 0.0f, -1 },
 };
 
-/* Used by func_005AF2E0. */
-Vec3 D_00719A28 = { 0.0f, 0.0f, -106.362f };
-
-/* Used by func_005BD7D0. */
-void (*jtbl_0071A330[3])() = {
-    Effect_PlaceOnOwnerJoint, Effect_UpdateParts, Effect_FreePartsAndSlotDF2,
-};
-
 /* Used by func_005B99B0. */
 u8 D_0023A940[12] = {
     0, 6, 6, 8, 14, 11, 25, 11, 36, 8, 0, 0,
-};
-
-void *D_0071A870[4] = {
-    D_0071A800, D_0071A800, D_0071A800, D_0071A800,
-};
-
-void *D_0071A9A0[9] = {
-    D_0071A880, D_0071A8A0, D_0071A8C0, D_0071A8E0, D_0071A900, D_0071A920, D_0071A940, D_0071A960, D_0071A980,
-};
-
-void *D_0071AA80[4] = {
-    D_0071AA10, D_0071AA10, D_0071AA10, D_0071AA10,
-};
-
-/* Used by ResultScreen_DrawEventList, ResultScreen_DrawPlayersDifficulty, ResultScreen_DrawStatsPage. */
-u32 gResultTextColor[1] = {
-    0x80ffffff,
-};
-
-/* Used by ResultScreen_DrawFrame, ResultScreen_DrawPlayersDifficulty. */
-u32 gResultHeadingColor[1] = {
-    0x80ffcab3,
-};
-
-/* Used by ResultScreen_DrawPlayersDifficulty. */
-u32 gResultRecordColor[2] = {
-    0x8000ff1e, 0x80444444,
-};
-
-/* Used by Dog_RunAttackActionF2. */
-void (*jtbl_0071C5C0[4])() = {
-    Dog_LeapAndFallStepF2, Dog_StepTurnAndLunge, Dog_BiteHeldTarget, Dog_StepLeap,
 };
 
 f32 D_0071C720 = -1.0f;
@@ -523,35 +317,8 @@ s32 D_0071CC40[4] = {
     8, 5, 9, 6,
 };
 
-/* Used by AlphaHunter_StepJumpIn. */
-Vec3 D_0071CE68 = { 0.0f, 0.0f, 20.0f };
-
-/* Used by AlphaHunter_RunEntryAction. */
-void (*D_0071CFC0[4])() = {
-    AlphaHunter_ComeThroughDoorB, AlphaHunter_AppearAtStoredPlace, AlphaHunter_EntranceStep2F2,
-    AlphaHunter_ComeThroughDoor,
-};
-
-/* Used by Char_ShoulderPartner. */
-Vec3 gShoulderOffset = { -33.21f, 0.0f, 10.11f };
-
 f32 D_0071E140[4] = {
     0.0f, 0.0f, 0.0f, 30.0f,
-};
-
-/* Used by Enemy_ScoreTargetInView. */
-s16 D_006DC770[6] = {
-    0, 0, 10, 0, 1000, 3000,
-};
-
-/* Used by Char_HeldByZombie. */
-s8 gZombieBiteOrder[24] = {
-    6, 0, 1, 0, 1, 0, 1, -1, 6, 0, 1, 0, 1, 0, 1, -1, 6, 0, 1, 0, 1, 0, 1, -1,
-};
-
-/* Used by f2_func_0067C1A0. */
-void (*jtbl_00726BE0[5])() = {
-    func_0067C1C0, func_0067C260, f2_func_0067C2D0, func_0067C340, func_0067C3A0,
 };
 
 s16 D_00726D70[8] = {
@@ -562,23 +329,10 @@ f32 D_00735160[10] = {
     145.0f, 30.0f, -8.0f, 0.3f, 0.0f, -8.0f, 0.3f, 0.0f, -8.0f, 0.3f,
 };
 
-/* Used by Enemy_SetUpFromSet. */
-u8 D_006F7AE0[64] = {
-    0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-};
-
 /* Used by Enemy_FollowPendingTargetF2, Enemy_SwitchTargetToAttacker. */
 u8 D_00737A90[64] = {
     0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-};
-
-/* Used by Enemy_PickBestPlayer. */
-u16 D_0073C2D0[96] = {
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300, 100,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
 /* Used by GiantBee_HoverNearPointStep, GiantBee_TurnTowardTarget. */
@@ -586,25 +340,8 @@ f32 D_006FC1E8[3] = {
     4504.0f, -3200.0f, 3526.0f,
 };
 
-u8 D_0073E3F8[11] = {
-    80, 78, 80, 81, 82, 81, 80, 83, 84, 85, 255,
-};
-
-u8 D_0073E408[15] = {
-    80, 81, 82, 81, 83, 84, 85, 86, 91, 89, 88, 87, 88, 89, 255,
-};
-
-u8 D_0073E418[9] = {
-    80, 81, 82, 81, 80, 83, 84, 85, 255,
-};
-
 f32 D_0074C900[1] = {
     325.0f,
-};
-
-/* Used by tick_actor_6ffca0_saved_pose_primary. */
-void (*D_00708460[6])() = {
-    init_admitted_actor_state, Enemy60_Move, func_006D6AD0, func_006D6CB0, func_006D6CC0, func_006CCBC0,
 };
 
 /* Used by func_006CCD20, func_006CCDA0, func_006CCDE0 and others. */
@@ -1048,73 +785,11 @@ NetOp D_00708490[432] = {
     { func_0066C200, 0, 0, 0, 0 },
 };
 
-/* Used by Enemy48_Update. */
-void (*D_0074E920[5])() = {
-    Enemy48_Start, Enemy_UpdateTouchSounds, Enemy_PlayLoopingMotion, Enemy_RunStepFlagged,
-    Enemy_RunStepUnhittable,
-};
-
-/* Used by Enemy_UpdateTouchSounds. */
-void (*D_0074E938[3])() = {
-    Enemy48_StepSpinAndDrift, Enemy48_StepFlyToSpot, Enemy48_StepFlyRoute,
-};
-
-/* Used by Enemy48_Start, Enemy48_StepFlyToSpot, func_006F1C10. */
-Vec3 D_0074E948 = { 8204.0f, 0.0f, 4074.0f };
-
 /* Used by Enemy48_StepFlyRoute, Enemy48_StepFlyToSpot, Enemy48_StepSpinAndDrift. */
 Vec3 D_0074E958 = { 0.0f, 0.0f, 30.0f };
-
-/* Used by Enemy_RunFrameFlagged. */
-void (*jtbl_0074E9E0[5])() = {
-    func_006F2010, func_006F20D0, Enemy_PlayLoopingMotion, Enemy_PlayLoopingMotion, func_006F21D0,
-};
-
-/* Used by Enemy49_Update. */
-void (*D_0074EC20[11])() = {
-    Crow_StartCopyF2, func_006F3020, func_006F4D00, func_006F5A10, func_006F6510, func_006F6830,
-    Enemy_PlayLoopingMotion, Enemy_PlayLoopingMotion, Enemy_PlayLoopingMotion, Enemy_PlayLoopingMotion,
-    func_006F6BE0,
-};
-
-/* Used by ResultScreen_DrawPlayersDifficulty. */
-char gPlayersPagePercentWideFmt[] = "%d\201\223";
-
-/* Used by ResultScreen_DrawPlayersDifficulty. */
-char gPlayersPagePercentFmt[] = "%d%%";
-
-/* Used by ResultScreen_DrawPlayersDifficulty. */
-char gPlayersListRoomFmt[] = "%s%d";
-
-/* Used by ResultScreen_DrawPlayersDifficulty. */
-char gPlayersModePagePointsFmt[] = "%d%s";
-
-/* Used by ResultScreen_DrawStatsPage. */
-char D_0070AB88[] = "%3d";
-
-/* Used by Char_CheckPushAnswer, Char_CheckPushTogether, Char_CheckPushWhileHolding and others. */
-char D_00752B48[] = "BOX MASTER";
 
 /* Used by Char_CheckPushAnswer, Char_CheckPushTogether, Char_CheckPushWhileHolding and others. */
 char D_00752B58[] = " ";
 
-/* Used by RoomObj_LoadPlacementsF2. */
-char D_00753B38[] = "%s/r%03d.sto";
-
-/* Used by Talk_StartSpeech. */
-char D_00753BA8[] = "\201i";
-
-/* Used by set_window_text_jp. */
-char D_0070DBB8[] = "\201b\201@\223\257\216\236\215\217";
-
-/* Used by set_window_text_jp. */
-char D_0070DBC8[] = "\201b%s";
-
 /* Used by show_item_notice_lines, show_local_player_obtained_item_text. */
 char D_00755088[] = "<I>";
-
-/* Used by format_selected_item_text. */
-char D_0070DDE8[] = "\216g\227p\202\265\202\334\202\265\202\275";
-
-/* Used by FileReader_DrawTextPageF2. */
-char D_00755248[] = "\201u%s\201v";

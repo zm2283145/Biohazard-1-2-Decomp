@@ -74,6 +74,70 @@ extern void (*D_00750FA0[])(Job *j, DrawObjFull *p);
 extern DrawObjFull gPlayers[];
 extern u8 D_0048C019[];
 
+extern u8 Job_Clear[];
+void Job_HoldCameraFlag29();
+void Job_ResetAndAskOtherToWait();
+void Job_ShowTwoCamerasAndPrompt();
+void finish_pose_request_clear_two_session_flags_and_recycle_candidate();
+void func_00559740();
+void func_005598F0();
+void func_00559A70();
+void func_00559F30();
+void func_0055A110();
+void func_0055A470();
+void func_0055AA30();
+void func_0055AD20();
+void func_0055AF60();
+void func_0055B000();
+void func_00714230();
+void hold_flag_job_while_character_flagged();
+void set_room_offset_from_camera();
+
+void (*D_00717830[16])(Job *j) = {
+    (void (*)(Job *j))set_room_offset_from_camera,
+    (void (*)(Job *j))func_00559740,
+    (void (*)(Job *j))func_005598F0,
+    (void (*)(Job *j))func_00559A70,
+    (void (*)(Job *j))Job_ShowTwoCamerasAndPrompt,
+    (void (*)(Job *j))Job_HoldCameraFlag29,
+    (void (*)(Job *j))func_00559F30,
+    (void (*)(Job *j))func_0055A110,
+    (void (*)(Job *j))func_0055A470,
+    (void (*)(Job *j))func_0055AA30,
+    (void (*)(Job *j))func_0055AD20,
+    (void (*)(Job *j))func_0055AF60,
+    (void (*)(Job *j))func_0055B000,
+    NULL,
+    NULL,
+    NULL,
+};
+
+void (*D_00717870[16])(Job *j) = {
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear,
+    NULL,
+    NULL,
+    NULL,
+};
+
+void (*D_00750FA0[4])(Job *j, Character *p) = {
+    (void (*)(Job *j, Character *p))Job_ResetAndAskOtherToWait,
+    (void (*)(Job *j, Character *p))func_00714230,
+    (void (*)(Job *j, Character *p))finish_pose_request_clear_two_session_flags_and_recycle_candidate,
+    (void (*)(Job *j, Character *p))hold_flag_job_while_character_flagged,
+};
+
 /* Runs the job's handler for its kind; offline (is_session_offline) the partners' jobs have a table of their own.
    File 2 only. */
 void func_00559620(Job *j) {

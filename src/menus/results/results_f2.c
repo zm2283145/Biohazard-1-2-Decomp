@@ -15,7 +15,6 @@
 extern SglPos D_007EEE40[];             /* text places: the item share, five items, six facts, ... */
 extern SglSprite D_0083ABB8[];
 extern SglSprite D_007EE830[];
-extern SglSprite D_007EEBB0[];
 extern SglSprite D_007EEBC8[];
 SglSprite D_007EEC10[44] = {
     { 23, 0, 0, 392, 64, 16, 32 },
@@ -73,7 +72,6 @@ extern u8 D_003137DD[];
 extern u8 D_00490109[];                 /* facts collected */
 extern u16 D_0048AC10[];
 extern char gResultsNamePercentFullWidthFmt[]; /* "%s    %3d％": full-width percent sign */
-extern char gResultsNamePercentFmt[];
 extern char gResultsSpaceStr[];
 
 typedef struct {
@@ -100,6 +98,39 @@ u8 func_00350C40(void);
 char *get_results_chapter_line(s32 chapter, s32 line);
 s32 sprintf(char *s, const char *fmt, ...);
 s32 Sprite2D_DrawRectGame();
+
+SglSprite D_007EEBB0[2] = {
+    { 101, 0, 0, 399, 69, 170, 22 },
+    { 101, 0, 0, 63, 285, 66, 16 },
+};
+
+SglSprite D_007EEE20[2] = {
+    { 20, 0, 0, 566, 96, 32, 24 },
+    { 21, 0, 0, 566, 232, 32, 24 },
+};
+
+SglPos D_007EEE40[16] = {
+    { 408, 71 },
+    { 66, 103 },
+    { 66, 135 },
+    { 66, 167 },
+    { 66, 199 },
+    { 66, 231 },
+    { 72, 309 },
+    { 72, 327 },
+    { 72, 346 },
+    { 72, 364 },
+    { 320, 309 },
+    { 320, 327 },
+    { 320, 346 },
+    { 320, 364 },
+    { 0, 0 },
+    { 0, 0 },
+};
+
+char gResultsNamePercentFullWidthFmt[] = "%s    %3d\x81\x93";
+
+char gResultsNamePercentFmt[] = "%s    %3d%%";
 
 /* Draws the results screen: as File 1's draw_single_item_list_page, with the share's line by language, boxes under the
    facts for chapters 6-11 and the chapter's two captions.
@@ -438,7 +469,7 @@ extern u32 D_007EE7F0[];
 extern u32 D_007EE7F4[];
 extern u32 D_007EE7F8[];
 extern u32 D_007EE7FC[];
-extern char D_007F26D8[];
+extern const char D_007F26D8[];
 extern char gResultsPercentFullWidthFmt[];     /* "%d％": the percent sign is the full-width Japanese one */
 extern char gResultsPercentFmt[];
 extern char gResultsTimeFmt[];
@@ -671,3 +702,89 @@ void draw_single_stats_page_f2(void) {
     }
     flSetRenderState(0x6C, 1);
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u32 D_007EE7F0[4] = {
+    0x80FFFFFFU, 0x80FFCAB3U, 0x8000FF1EU, 0x80444444U,
+};
+
+SglSprite D_007EE830[22] = {
+    { 57, 0, 0, 32, 46, 32, 32 },
+    { 58, 0, 0, 32, 369, 32, 32 },
+    { 59, 0, 0, 576, 46, 32, 32 },
+    { 60, 0, 0, 576, 369, 32, 32 },
+    { 61, 0, 0, 64, 46, 512, 32 },
+    { 62, 0, 0, 64, 369, 512, 32 },
+    { 63, 0, 0, 32, 78, 576, 291 },
+    { 49, 0, 0, 32, 46, 32, 32 },
+    { 50, 0, 0, 32, 369, 32, 32 },
+    { 51, 0, 0, 576, 46, 32, 32 },
+    { 52, 0, 0, 576, 369, 32, 32 },
+    { 53, 0, 0, 32, 78, 32, 97 },
+    { 53, 0, 0, 32, 175, 32, 97 },
+    { 53, 0, 0, 32, 272, 32, 97 },
+    { 53, 0, 1, 576, 78, 32, 97 },
+    { 53, 0, 1, 576, 175, 32, 97 },
+    { 53, 0, 1, 576, 272, 32, 97 },
+    { 55, 0, 0, 64, 46, 512, 32 },
+    { 56, 0, 0, 64, 369, 512, 32 },
+    { 106, 0, 0, 24, 21, 80, 32 },
+    { 107, 0, 0, 536, 21, 80, 32 },
+    { 108, 0, 0, 104, 21, 432, 32 },
+};
+
+SglSprite D_007EE940[32] = {
+    { 101, 0, 0, 71, 140, 403, 16 },
+    { 101, 0, 0, 71, 164, 403, 16 },
+    { 101, 0, 0, 71, 188, 403, 16 },
+    { 101, 0, 0, 71, 212, 403, 16 },
+    { 101, 0, 0, 71, 236, 403, 16 },
+    { 101, 0, 0, 71, 260, 403, 16 },
+    { 101, 0, 0, 71, 284, 403, 16 },
+    { 101, 0, 0, 191, 332, 377, 24 },
+    { 27, 0, 0, 64, 136, 16, 24 },
+    { 29, 0, 0, 80, 136, 384, 24 },
+    { 28, 0, 0, 464, 136, 16, 24 },
+    { 27, 0, 0, 64, 160, 16, 24 },
+    { 29, 0, 0, 80, 160, 384, 24 },
+    { 28, 0, 0, 464, 160, 16, 24 },
+    { 27, 0, 0, 64, 184, 16, 24 },
+    { 29, 0, 0, 80, 184, 384, 24 },
+    { 28, 0, 0, 464, 184, 16, 24 },
+    { 27, 0, 0, 64, 208, 16, 24 },
+    { 29, 0, 0, 80, 208, 384, 24 },
+    { 28, 0, 0, 464, 208, 16, 24 },
+    { 27, 0, 0, 64, 232, 16, 24 },
+    { 29, 0, 0, 80, 232, 384, 24 },
+    { 28, 0, 0, 464, 232, 16, 24 },
+    { 27, 0, 0, 64, 256, 16, 24 },
+    { 29, 0, 0, 80, 256, 384, 24 },
+    { 28, 0, 0, 464, 256, 16, 24 },
+    { 27, 0, 0, 64, 280, 16, 24 },
+    { 29, 0, 0, 80, 280, 384, 24 },
+    { 28, 0, 0, 464, 280, 16, 24 },
+    { 23, 0, 0, 184, 328, 16, 32 },
+    { 25, 0, 0, 200, 328, 360, 32 },
+    { 24, 0, 0, 560, 328, 16, 32 },
+};
+
+SglSprite D_007EEAC0[12] = {
+    { 99, 0, 0, 128, 72, 384, 48 },
+    { 100, 0, 0, 212, 72, 216, 48 },
+    { 7, 0, 0, 48, 400, 191, 16 },
+    { 8, 0, 0, 256, 400, 70, 16 },
+    { 11, 0, 0, 516, 24, 16, 24 },
+    { 14, 0, 0, 516, 24, 32, 24 },
+    { 0, 0, 0, 0, 0, 86, 0 },
+    { 482, -69, 0, 44, 16, 86, 0 },
+    { 482, -45, 0, 44, 16, 86, 0 },
+    { 520, 80, 1, 44, 16, 0, 0 },
+    { 0, 1, 0, 0, 0, 640, 448 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+};
+
+const char D_007F26D8[] = "";
+
+char gResultsNumberSpaceFmt[] = "%d ";

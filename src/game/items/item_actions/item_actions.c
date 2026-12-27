@@ -18,7 +18,6 @@
 extern char D_0070E550[];
 extern u8 gRoomItemId[];
 char *get_item_use_rejection_text_unchecked(s32 i);
-extern u8 D_006D8AB0[][8];
 extern u8 (*D_006D8B30[])(DrawObjFull *o, u8 *p);
 
 s32 is_session_submode_1_or_2(void);
@@ -49,6 +48,15 @@ void ItemSlot_RemoveObj(s32 i);
 s32 regroup_active_auxiliary_resource_list_and_return_count_candidate(s8 index);
 s8 remove_resource_id_and_regroup_auxiliary_list_candidate(s8 index, s8 id);
 u8 Char_GetItemPlace(DrawObjFull *o, u8 slot);
+
+u8 D_006D8AB0[16][8] = {
+    { 0, 0, 0, 0, 0, 0, 0, 0 }, { 2, 4, 6, 0, 0, 0, 0, 0 }, { 1, 3, 4, 6, 0, 0, 0, 0 },
+    { 1, 4, 6, 0, 0, 0, 0, 0 }, { 4, 6, 0, 0, 0, 0, 0, 0 }, { 2, 4, 6, 0, 0, 0, 0, 0 },
+    { 1, 3, 0, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0, 0, 0 }, { 2, 0, 0, 0, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0 }, { 2, 4, 0, 0, 0, 0, 0, 0 },
+    { 2, 4, 1, 6, 0, 0, 0, 0 }, { 7, 4, 6, 0, 0, 0, 0, 0 }, { 4, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0, 0 },
+};
 
 /* Copies the message that tells why an item cannot be used into a shared buffer (a different one for item 0x3201)
    and returns it.

@@ -58,6 +58,43 @@ void *memset(void *p, int c, int n);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 s32 Coll_IsLineBlocked(const f32 *a, const f32 *b, s32 c, s32 d);
 
+#ifdef VERSION_F2
+void Crow_DiveAndLand();
+
+void Crow_HideStepF2();
+
+void Crow_HurtAndTakeOffStepF2();
+
+void Crow_RecoilAndFlyOff();
+
+void Crow_WaitReleaseTakeOff();
+
+void func_005B8C80();
+
+void tick_variant_e_stand_sequence();
+#else
+void Crow_PeckGrabbedPlayer();
+#endif
+
+#ifdef VERSION_F2
+void (*D_0071A1E0[8])(Enemy *t) = {
+    (void (*)(Enemy *t))0x5b8520, (void (*)(Enemy *t))Crow_HurtAndTakeOffStepF2,
+    (void (*)(Enemy *t))Crow_HurtAndTakeOffStepF2, (void (*)(Enemy *t))Crow_RecoilAndFlyOff,
+    (void (*)(Enemy *t))Crow_DiveAndLand, (void (*)(Enemy *t))Crow_DiveAndLand,
+    (void (*)(Enemy *t))tick_variant_e_stand_sequence, (void (*)(Enemy *t))func_005B8C80,
+};
+
+void (*D_0071A200[4])(Enemy *t) = {
+    (void (*)(Enemy *t))0x5b9310, (void (*)(Enemy *t))0x5b9310, (void (*)(Enemy *t))Crow_WaitReleaseTakeOff,
+    (void (*)(Enemy *t))Crow_HideStepF2,
+};
+#else
+void (*jtbl_006D7FE8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Crow_DivePeckStep, (void (*)(Enemy *t))Crow_DiveLatchStep,
+    (void (*)(Enemy *t))Crow_PeckGrabbedPlayer,
+};
+#endif
+
 /* Action 0 of the crow: sets up its matrix, collision and hit spheres and timers. One whose set is already dead is
    put on the floor below it (or far below when there is none) in action 4; one with a waiting step starts action 5
    at it; the others stand on the floor (action 1, step 0) when they are on it, or else fly (step 8).

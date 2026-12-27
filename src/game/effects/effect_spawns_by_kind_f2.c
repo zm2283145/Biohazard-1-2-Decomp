@@ -6,6 +6,28 @@
 #include "common.h"
 #include "effect_spawns_by_kind_f2.h"
 
+Vec3 D_00717AD0[13] = {
+    {4.849f, 0.0f, 5.84f},    {4.359f, 0.0f, 5.299f},   {17.6f, 2.79f, 7.31f},     {2.159f, 1.332f, 5.846f},
+    {4.587f, 0.363f, 6.224f}, {0.978f, 0.848f, 5.478f}, {-0.145f, 0.848f, 5.962f}, {-5.38f, 1.28f, 8.3f},
+    {2.4f, 1.199f, 5.3f},     {-7.4f, 1.7f, 2.5f},      {-11.2f, 0.0f, 3.6f},      {2.159f, 1.332f, 5.846f},
+    {4.849f, 0.0f, 5.84f},
+};
+
+u8 D_00717B70[80] = {
+    0,    1,    6,    0x0B, 0xFF, 0x0C, 4,    0xFF, 0,    0xFF, 7,    2,    9,    0x0A, 8,    0xFF,
+    0xFF, 0xFF, 8,    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 5,    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+};
+
+Vec3 D_0072DB00[4] = {
+    {0.3f, 0.3f, 0.3f},
+    {0.3f, 0.2f, 0.2f},
+    {0.2f, 0.3f, 0.2f},
+    {0.2f, 0.2f, 0.3f},
+};
+
 /* Starts the effect of number n for its owner, at its place from a bone; effects 10 and 14 are left out online under
 
 extern union {

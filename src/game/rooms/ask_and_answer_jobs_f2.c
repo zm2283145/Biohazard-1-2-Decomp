@@ -7,6 +7,10 @@
 #include "enums/character.h"
 #include "ask_and_answer_jobs_f2.h"
 
+FourItems D_0074EF00 = {
+    { 11510, 11513, 11514, 11515 },
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_IsSet(u32 n) {

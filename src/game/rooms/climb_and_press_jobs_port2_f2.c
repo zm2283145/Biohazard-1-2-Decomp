@@ -15,6 +15,9 @@
    Games: File 2 only.
    Versions: Japanese. */
 void Job_RunClimb(Job *j);
+
+Vec3 D_00719748 = {0.0f, 0.0f, -100.0f};
+
 #if 0
 void Job_RunClimb(Job *j) {
     ClimbJob *w = (ClimbJob *)j;

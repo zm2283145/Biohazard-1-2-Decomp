@@ -53,12 +53,14 @@ extern void (*jtbl_006FD110[])(Thing *t);
 
 s16 Enemy_RandomWaitFrames();
 void GiantSpider_RollTurnSide(Thing *t);
-extern Vec3 D_006FD210;
-extern Vec3 D_006FD220;
 s16 func_00346C50(f32 *a, f32 *b);
 void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *q);
 void PointToPoint(f32 *out, f32 *a, f32 *b);
 void flQuatMul(f32 *a, f32 *b, f32 *out);
+
+Vec3 D_006FD210 = { 0.0f, 1.0f, 0.0f };
+
+Vec3 D_006FD220 = { 0.0f, -1.0f, 0.0f };
 
 /* Plays its idle motion and counts down its wait; when a target appears or the wait ends it picks its next action.
    Both games. */

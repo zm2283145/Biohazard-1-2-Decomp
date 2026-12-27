@@ -38,6 +38,50 @@ void Char_ApplyMotionRef(DrawObjFull *o, void *ref, f32 a, f32 b);
 void func_005A5000(DrawObjFull *o, void *ref, s32 a, f32 b, f32 c);
 #endif
 
+#ifdef VERSION_F2
+Vec3 D_00719BA0[16] = {
+    { 1.0f, -0.5f, 15.0f },
+    { 2.0f, -0.3f, 14.0f },
+    { -2.0f, -0.3f, 14.0f },
+    { -1.0f, -0.5f, 15.0f },
+    { 2.5f, 0.0f, 9.0f },
+    { -2.5f, 0.0f, 9.0f },
+    { 4.0f, 0.0f, 6.0f },
+    { -4.0f, 0.0f, 6.0f },
+    { 3.0f, 0.0f, 12.0f },
+    { 2.0f, 0.0f, 10.0f },
+    { 3.0f, 0.0f, 12.0f },
+    { 2.0f, 0.0f, 14.0f },
+    { 2.5f, -1.5f, 11.0f },
+    { -2.5f, -1.3f, 10.0f },
+    { 4.0f, -1.3f, 9.0f },
+    { -4.0f, -1.5f, 10.0f },
+};
+
+s16 D_00719C60[16] = {
+    0, 0, 0, 0, 0, 0, 15360, -15360, 0, 0, 0, 0, 0, 0, 15360, -15360,
+};
+#else
+Vec3 D_006D7C60[12] = {
+    { 1.0f, -0.5f, 15.0f },
+    { 2.0f, -0.3f, 14.0f },
+    { -2.0f, -0.3f, 14.0f },
+    { -1.0f, -0.5f, 15.0f },
+    { 2.5f, 0.0f, 9.0f },
+    { -2.5f, 0.0f, 9.0f },
+    { 4.0f, 0.0f, 6.0f },
+    { -4.0f, 0.0f, 6.0f },
+    { 3.0f, 0.0f, 12.0f },
+    { 2.0f, 0.0f, 10.0f },
+    { 3.0f, 0.0f, 12.0f },
+    { 2.0f, 0.0f, 14.0f },
+};
+
+s16 D_006D7CF0[24] = {
+    0, 0, 0, 0, 0, 0, 15360, -15360, 0, 0, 0, 0, 96, 199, 80, 144, 70, -1, 0, 0, 0, 0, 0, 0,
+};
+#endif
+
 /* Applies motion ref1 on the primary channel, unpacks ref2 across the secondary channels, and blends both by w.
    File 2 applies ref1 with its own routine, passing 0xFF as well.
    Both games. */
@@ -168,4 +212,13 @@ void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *o, u
         (*cnt)--;
     }
 }
+#endif
+
+#ifdef VERSION_F2
+BloodDripDefF2 D_00719C80[4] = {
+    { 0x11, 0, 0x10, 5 },
+    { 0x12, 4, 0x12, 0x0F },
+    { 0x18, 8, 0x0E, 0x19 },
+    { 0x14, 0x0C, 0, 0x2B },
+};
 #endif

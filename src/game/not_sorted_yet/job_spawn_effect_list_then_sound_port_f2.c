@@ -5,6 +5,13 @@
 
 #include "job_spawn_effect_list_then_sound_decls.h"
 
+Vec3 D_0074E090[4] = {
+    {7950.0f, 420.0f, 7500.0f},
+    {8050.0f, 425.0f, 7500.0f},
+    {8040.0f, 495.0f, 7570.0f},
+    {7990.0f, 495.0f, 7615.0f},
+};
+
 /* Decisions, Decisions (job 18 of its list, D_00708230): starts an effect at a set spot (D_00708420) for each of the
    script's five numbers that is not 0 (each counts from 1). Each is effect 0x5C with a burst
    (spawn_yaw_effect5c_then_selector5_directional_burst_candidate); what it looks like is not known yet. It then plays sound 165 (0xA5) of sound table 2

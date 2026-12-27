@@ -7,6 +7,13 @@
 #include "enums/scenario.h"
 #include "enemy_type_41_update_and_start_f2.h"
 
+f32 D_007501C0[4] = {
+    1.0f,
+    1.25f,
+    1.5f,
+    2.0f,
+};
+
 /* Whether this is one of the last three scenarios.
    File 2 only. */
 static inline s32 last_scenarios(void) {

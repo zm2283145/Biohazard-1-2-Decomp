@@ -27,7 +27,6 @@ extern SpeedRow gEnemySpeedsColumn1[];
 extern u8 gEnemySetsStartDelay[];
 extern s8 D_006E5230[];
 extern Vec3 D_006E5568;
-extern s16 D_00726D80[];
 extern f32 D_00239DFC;
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
 void activate_actor_animation_track_banks(ActorF2 *a);
@@ -53,6 +52,50 @@ s32 f2_func_00688010(ActorF2 *a);
 void func_00687210(ActorF2 *a, s32 x, s32 y);
 s32 Thing_Notices(ActorF2 *a, ActorF2 *other, u32 range, s32 n, f32 far);
 s32 Zombie_CanAttackTarget(ActorF2 *a);
+
+CrowdPlace D_00725C00[3][4] = {
+    {
+        { { 13852.0f, 300.0f, 7965.0f }, 5, 96 },
+        { { 13822.0f, 300.0f, 5735.0f }, 5, 80 },
+        { { 14072.0f, 300.0f, 6865.0f }, 5, 64 },
+        { { 13982.0f, 300.0f, 8355.0f }, 5, 48 },
+    },
+    {
+        { { 13992.0f, 300.0f, 6765.0f }, 5, 96 },
+        { { 14172.0f, 300.0f, 5595.0f }, 5, 80 },
+        { { 14022.0f, 300.0f, 6065.0f }, 5, 64 },
+        { { 13892.0f, 300.0f, 5675.0f }, 5, 48 },
+    },
+    {
+        { { 13932.0f, 300.0f, 5925.0f }, 5, 0 },
+        { { 14532.0f, 300.0f, 5565.0f }, 5, 0 },
+        { { 13752.0f, 300.0f, 5995.0f }, 5, 0 },
+        { { 14032.0f, 300.0f, 6035.0f }, 5, 0 },
+    },
+};
+
+/* Zombie_PatrolStart selects a group of eight motion choices, then
+   uses the actor's timer at 0xC as the index within that group. */
+u16 D_007268C0[64] = {
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+    2, 3, 4, 2, 2, 3, 4, 3,
+};
+
+Vec3 D_00726AA0 = { 0.0f, 0.0f, -35.0f };
+
+Vec3 D_00726AD0 = { 0.0f, 0.0f, -14.0f };
+
+/* The same initial wait choices as File 1's D_006E5650. */
+s16 D_00726D80[16] = {
+    60, 55, 50, 45, 70, 70, 75, 80,
+    60, 90, 90, 120, 120, 150, 150, 180,
+};
 
 /* match: an identity inline, for the operand order of one address sum.
    File 2 only. */

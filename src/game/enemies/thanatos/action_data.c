@@ -3,45 +3,6 @@
    indexes D_00707E90, the second the six-byte motions below. */
 #include "enemy_motion.h"
 
-u16 D_00707B48[] = { 1, 17, 18, 7, 0xFFFF };
-u16 D_00707B58[] = { 1, 3, 25, 23, 10, 17, 0xFFFF };
-
-/* Rotate the local Z step, replace its Y component, then set the two
-   movement parameters at 0xD0 and 0xD4. */
-f32 D_00707B70[4] = { 22.0f, 32.0f, -2.0f, 0.25f };
-
-/* Animation bank for each of the five layers, by variation. */
-u8 D_00707B88[3][5] = {
-    { 0, 0, 0, 0, 0 },
-    { 1, 0, 0, 0, 0 },
-    { 0, 1, 1, 1, 1 },
-};
-
-/* Thanatos_PickCalmAction chooses a four-byte row with the low four
-   bits of the random number. */
-u8 D_00707BA0[16][4] = {
-    { 1 }, { 1 }, { 1 }, { 1 },
-    { 1 }, { 1 }, { 1 }, { 1 },
-    { 1 }, { 1 }, { 1 }, { 1 },
-    { 5 }, { 5, 2 }, { 5, 2 }, { 5, 2 },
-};
-
-/* Thanatos_PickSpottedAction copies the last byte separately. */
-u8 D_00707BE0[16][4] = {
-    { 6 }, { 6 }, { 6 }, { 6 },
-    { 6 }, { 6 }, { 6 }, { 6 },
-    { 6 }, { 6 }, { 6 }, { 6 },
-    { 6 }, { 5, 0, 0, 1 }, { 5, 0, 0, 1 }, { 5, 1, 0, 1 },
-};
-
-/* Thanatos_PickAttack also stores the last byte separately. */
-u8 D_00707C20[16][4] = {
-    { 2 }, { 2 }, { 2 }, { 2 },
-    { 2 }, { 2 }, { 2, 1 }, { 2, 1 },
-    { 2, 1 }, { 2, 3 }, { 2, 3 }, { 2, 3 },
-    { 2, 3 }, { 2, 3 }, { 2, 2 }, { 5, 0, 0, 1 },
-};
-
 /* Headings for navigation nodes 18 through 25. The lookup starts 18
    shorts before this array and uses the node number as the index. */
 s16 D_00707C60[] = {

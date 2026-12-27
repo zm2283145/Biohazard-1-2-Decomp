@@ -94,6 +94,65 @@ void Zombie_ChooseActionByTargetHeight(Thing *t);
 s32 Enemy_TurnYawLimited(Thing *t, s16 turn, s16 step);
 void Zombie_StepTowardPoint(Thing *t, f32 *goal, f32 threshold);
 
+#ifndef VERSION_F2
+extern s16 D_006E5070[];
+extern s16 D_006E5090[];
+extern s16 D_006E50C0[];
+extern s16 D_006E50F0[];
+extern s16 D_006E5120[];
+extern s16 D_006E5140[];
+#endif
+
+#ifndef VERSION_F2
+/* Pattern 1 lives in MAIN along with the scenario and mark pointers. */
+s16 *D_006E5160[8] = {
+    D_006E5070, D_0023AD50, D_006E5090, D_006E50F0, D_006E5120, D_006E5140,
+};
+
+s16 *D_006E5180[8] = {
+    D_006E5070, D_0023AD50, D_006E50C0, D_006E50F0, D_006E5120, D_006E5140,
+};
+
+u8 D_006E51A0[] = { 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 4, 5 };
+
+ZombieMark D_006E51B0[2] = {
+    { 7607, 0, 13918, 0x3600, 6 },
+    { 7548, 0, 14029, 0x3700, 6 },
+};
+
+ZombieMark D_006E51D0[2] = {
+    { 9745, 0, 13997, 0x4000, 7 },
+    { 9705, 0, 14087, 0x4000, 7 },
+};
+
+s8 D_006E5230[8 * 8] = {
+#ifdef VERSION_F2
+    3, 3, 3, 4, 3, 3, 3, 5,
+    4, 4, 4, 3, 4, 4, 4, 5,
+    5, 5, 5, 3, 5, 5, 5, 4,
+    3, 4, 3, 5, 3, 4, 3, 5,
+    2, 3, 4, 5, 2, 3, 4, 5,
+    2, 3, 4, 5, 2, 3, 4, 5,
+    2, 2, 2, 2, 2, 2, 2, 2,
+    4, 4, 4, 4, 4, 4, 4, 4,
+#else
+    8, 8, 8, 102, 8, 8, 8, 103,
+    102, 102, 102, 8, 102, 102, 102, 103,
+    103, 103, 103, 8, 103, 103, 103, 102,
+    8, 102, 8, 103, 8, 102, 8, 103,
+    5, 8, 102, 103, 5, 8, 102, 103,
+    5, 8, 102, 103, 5, 8, 102, 103,
+    5, 5, 5, 5, 5, 5, 5, 5,
+    102, 102, 102, 102, 102, 102, 102, 102,
+#endif
+};
+
+s16 D_006E56E0[16] = {
+    80, 75, 85, 70, 90, 65, 95, 60,
+    60, 90, 90, 120, 120, 150, 150, 180,
+};
+#endif
+
 /* match: passing the flag word through a parameter keeps the compiler's operand order of the bit test.
    File 1 only. */
 static inline s32 BitSet(u32 word, s32 bit) {

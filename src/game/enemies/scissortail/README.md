@@ -27,10 +27,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [probes.c](probes.c)
 
-### [probes_f1.c](probes_f1.c)
-
-**File 1 only.**
-
 ### [reactions.c](reactions.c)
 
 | Function | What it does |

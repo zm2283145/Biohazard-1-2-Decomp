@@ -25,6 +25,17 @@ void or_primary_animation_track_flags_82(DrawObjFull *o);
 void set_resource_instance_high_flag(u8 a, s32 b);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
+#ifndef VERSION_F2
+u8 D_006DC1A0[48] = {
+    0x10, 0, 0, 0, 0xE1, 2, 0xE1, 2, 0x10, 0, 0, 0, 0xDD, 2, 0xDD, 2, 0x10, 0, 0, 0, 0xE1, 2, 0xE1, 2,
+    0x10, 0, 0, 0, 0x4D, 2, 0x4D, 2, 0x10, 0, 0, 0, 0x49, 2, 0x49, 2, 0x10, 0, 0, 0, 0xE3, 2, 0xE3, 2,
+};
+
+u8 D_006DC3C0[16] = {
+    0x10, 0, 0, 0, 0xF6, 0, 0xF6, 0, 0x10, 0, 0, 0, 0xF4, 0, 0xF4, 0,
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/player/push_and_scripted/push_and_scripted_f2.c. */
 /* Plays the motion D_006DC198 of action 0x2D, then puts the actor in action 1, substate 0x74.
    File 1 only. */

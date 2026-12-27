@@ -32,10 +32,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [game_small_layouts_f1.c](game_small_layouts_f1.c)
-
-**File 1 only.**
-
 ### [game_small_layouts_f2.c](game_small_layouts_f2.c)
 
 **File 2 only.**
@@ -73,10 +69,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [item_name_tables_f1.c](item_name_tables_f1.c)
-
-**File 1 only.**
-
 ### [item_name_tables_f2.c](item_name_tables_f2.c)
 
 **File 2 only.**
@@ -99,15 +91,5 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `find_demo_stream_name` |  |
 | `select_demo_streams_for_messages` |  |
 | `Msg_FindDemoStreamIndex` | Which demo stream of this scenario belongs to a message key (its first five letters count): its place in the list, or -1 when there is none |
-
-### [npc_item_tables_f1.c](npc_item_tables_f1.c)
-
-**File 1 only.**
-
-### [npc_item_tables_f2.c](npc_item_tables_f2.c)
-
-**File 2 only.**
-
-### [sprite_tables.c](sprite_tables.c)
 
 Made by `tools/signs.py`.

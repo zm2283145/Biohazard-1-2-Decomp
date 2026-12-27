@@ -133,6 +133,12 @@ s32 request_actor_voice_stream(DrawObjFull *who, s32 a, s32 b);
 void deactivate_queued_messages_by_text(u8 *buf);
 void create_priority1_text_message_alpha(s32 x, s32 y, s32 timer, s32 size, u8 *text, u8 alpha);
 
+#ifndef VERSION_F2
+s16 D_006EF7B0[16] = {
+    4, 1, 2, 3, -1, -1, -1, -1, 5, 6, 0, 0, 0, 0, 0, 0,
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/talk/speech/talk_start_and_choose_f2.c. */
 /* Whether our player p asks for an ad-lib this frame (L2 or a right-stick direction), and
    which (the second set while R1 is held; online, not the 0x82 one).
@@ -1441,3 +1447,15 @@ Pair16 *find_or_claim_first_free_spk_history(s32 id) {
     }
     return slot;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifndef VERSION_F2
+char D_0070BF08[] = "\201i";
+
+char D_0070BF10[32] = {
+    60, 99, 55, 62, 0, 0, 0, 0, -127, 99, 0, 0, 0, 0, 0, 0, -126, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,
+};
+#endif

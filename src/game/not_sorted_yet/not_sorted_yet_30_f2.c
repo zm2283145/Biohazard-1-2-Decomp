@@ -63,9 +63,7 @@ void func_005AAB90(void *task);
 void update_pose_following_effect();
 extern u8 D_0071F5CB[];
 
-extern f32 D_007518E0[][4];
 extern s32 D_007518EC[][4];
-extern u8 D_00751960[][2];
 
 extern DrawObjFull gPlayers[];
 extern u8 gCharacterModelSlots[];
@@ -182,7 +180,6 @@ void Crow_AttackTurnAway(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 void Crow_SetMotion(Thing *t, s32 motion, f32 start);
 extern u8 gFrameStep;
-extern s8 D_006D8030[][3];
 
 void Crow_ChooseNextMoveStep(Thing *t);
 void Crow_StartStepTimersF2(Thing *t);
@@ -210,16 +207,78 @@ extern void (*jtbl_24A3E4[2])(Thing *);
 extern void (*jtbl_24A3E8[2])(Thing *t);
 extern void (*jtbl_0074E9E0[])(Thing *t);
 
-extern f32 D_0074E948[];
 extern u32 gEventFlags[];
 s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 dist);
 void func_006F1D20(ActorF2 *a);
 s16 Enemy_RandomWaitFrames();
-extern u8 D_0074FEE0[];
 extern u8 D_0074FEEC[];
 
 void func_005B1210(void *a, s32 b, s32 c, f32 d);
 s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
+
+void Enemy_PlayLoopingMotion();
+void Enemy_RunStepA(Enemy *t);
+void Enemy_RunStepB(Enemy *t);
+void Enemy_StartHiddenWithOneHealth(ActorF2 *a);
+void func_006F2010();
+void func_006F20D0();
+void func_006F21D0();
+
+s8 D_006D8030[5][3] = {
+    { 0, 5, 3 },
+    { 0, 2, 3 },
+    { 0, 6, 4 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
+
+void (*D_0073E780[4])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Enemy_StartHiddenWithOneHealth, (void (*)(ActorF2 *))Enemy_RunStepA,
+    (void (*)(ActorF2 *))Enemy_RunStepB, NULL,
+};
+
+f32 D_0074E948[3] = {
+    8204.0f, 0.0f, 4074.0f,
+};
+
+void (*jtbl_0074E9E0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006F2010, (void (*)(Enemy *t))func_006F20D0, (void (*)(Enemy *t))Enemy_PlayLoopingMotion,
+    (void (*)(Enemy *t))Enemy_PlayLoopingMotion, (void (*)(Enemy *t))func_006F21D0,
+};
+
+u8 D_0074FEE0[48] = {
+    0, 0x58, 0xA8, 0x45, 0, 0, 0x16, 0x43, 0, 0x98, 0xDD, 0x45, 0, 0, 0, 0, 0, 0x50, 0xA1, 0x45, 0, 0, 0x16, 0x43, 0,
+    0x98, 0xDD, 0x45, 0, 0, 0, 0, 0, 0x18, 0x9A, 0x45, 0, 0, 0x16, 0x43, 0, 0x98, 0xDD, 0x45, 0, 0, 0, 0,
+};
+
+f32 D_007518E0[8][4] = {
+    { 7545.0f, 1500.0f, 3800.0f, 6.8877e-41f },
+    { 7360.0f, 1600.0f, 3800.0f, 2.2959e-41f },
+    { 7670.0f, 400.0f, 3500.0f, 2.2959e-41f },
+    { 7840.0f, 500.0f, 3500.0f, 6.8877e-41f },
+    { 1000.0f, 200.0f, 1535.0f, 4.5918e-41f },
+    { 1000.0f, 300.0f, 1350.0f, 0.0f },
+    { 10035.0f, 1700.0f, 13540.0f, 2.2959e-41f },
+    { 10220.0f, 1800.0f, 13525.0f, 6.8877e-41f },
+};
+
+u8 D_00751960[8][2] = {
+    { 0x13, 0 },
+    { 0x14, 0 },
+    { 0x13, 0 },
+    { 0x14, 0 },
+    { 0x13, 0 },
+    { 0x14, 0 },
+    { 0x13, 0 },
+    { 0x14, 0 },
+};
+
+f32 D_00751970[4][4] = {
+    { 7360.0f, 1600.0f, 3800.0f, 2.2959e-41f },
+    { 7834.0f, 500.0f, 3496.0f, 6.8877e-41f },
+    { 1000.0f, 300.0f, 1330.0f, 2.2959e-41f },
+    { 10237.465f, 1800.0f, 13540.0f, 6.8877e-41f },
+};
 
 /* Starts a motion on every track of the actor, blended over 10 frames, unless it is already playing; then it just
    moves the animation on.

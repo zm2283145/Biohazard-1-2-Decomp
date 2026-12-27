@@ -25,6 +25,10 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
 void Licker_ChooseNextAction(Thing *t);
 
+Vec3 D_006DBD60 = { 0.0f, 1.0f, 0.0f };
+
+Vec3 D_006DBD70 = { 0.0f, 50.0f, 0.0f };
+
 /* Picks the next action toward its target when a step has finished, unless scenario 2 wants it elsewhere. It idles
    when the target interests it too little, leaves or takes up its resting motions first, and turns first (step 4)
    when a target within 130 is behind it.

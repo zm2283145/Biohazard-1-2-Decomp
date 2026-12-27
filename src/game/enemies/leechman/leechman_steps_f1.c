@@ -412,8 +412,8 @@ s32 Leechman_GetSpawnPoint(f32 *out, u8 room, s8 index) {
 #ifdef VERSION_F1_PAL
 typedef struct LeechmanTracker {
     u8 pad0[0xD49];
-    u8 seen;    /* one bit per player */
-    s8 last;    /* the player who came last, or -1 */
+    u8 seen; /* one bit per player */
+    s8 last; /* the player who came last, or -1 */
 } LeechmanTracker;
 #define LEECH_SEEN(o) ((o)->seen)
 #define LEECH_LAST(o) ((o)->last)

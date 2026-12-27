@@ -8,8 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [goal_vectors.c](goal_vectors.c)
-
 ### [licker.c](licker.c)
 
 | Function | What it does |

@@ -72,6 +72,20 @@ extern AotWork D_00470090;
 
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
+#ifndef VERSION_F2
+f32 D_006D76F0[4][3] = {
+    { 72.7f, 0.0f, 93.0f },
+    { -42.7f, 0.0f, 93.0f },
+    { 42.7f, 0.0f, -93.0f },
+    { -42.7f, 0.0f, -93.0f },
+};
+#endif
+
+Vec3 D_006D77F0[2] = {
+    { 0.0f, 0.0f, -43.46f },
+    { 0.0f, 0.0f, -43.46f },
+};
+
 /* For a type 2 area a (on model p.w[1], unless p.w[4] is set): a new type 0x85 area (off), the
    box made 120 deep across the model's plane. */
 

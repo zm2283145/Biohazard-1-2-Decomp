@@ -111,8 +111,8 @@ typedef struct {
 typedef void (*CharStep)(DrawObjFull *o);
 
 typedef struct {
-    u8 heavy;           /* 0x00 */
-    u8 unk1;            /* 0x01: its turn-speed column (action 0x80) */
+    u8 heavy; /* 0x00 */
+    u8 unk1; /* 0x01: its turn-speed column (action 0x80) */
     u8 unk2[0x42];
 } WeaponTurn;
 
@@ -123,15 +123,15 @@ typedef struct {
 /* The motion layers as Char_StepWalkLayer sees them (cf. objmot_f2.c ObjLayer at 0x1E4). */
 typedef struct {
     u8 unk0[0x1E4];
-    f32 frame0;         /* 0x1E4: the first layer's frame */
-    f32 len0;           /* 0x1E8: the first layer's length */
+    f32 frame0; /* 0x1E4: the first layer's frame */
+    f32 len0; /* 0x1E8: the first layer's length */
     u8 unk1EC[0x1F1 - 0x1EC];
-    s8 flags0;          /* 0x1F1 */
+    s8 flags0; /* 0x1F1 */
     u8 unk1F2[0x364 - 0x1F2];
-    f32 frame;          /* 0x364: the extra layer's frame */
-    f32 len;            /* 0x368: its length */
+    f32 frame; /* 0x364: the extra layer's frame */
+    f32 len; /* 0x368: its length */
     u8 unk36C[0x4FC - 0x36C];
-    f32 root[3];        /* 0x4FC */
+    f32 root[3]; /* 0x4FC */
 } MotLayers;
 
 /* Back to standing after picking up. */
@@ -148,11 +148,11 @@ typedef struct {
 
 /* The task that hides the item being taken in hand (Char_StepTakeInHand) for timer frames. */
 typedef struct {
-    s8 active;          /* 0x00 */
+    s8 active; /* 0x00 */
     u8 unk1[7];
-    u8 state;           /* 0x08: 0xFF ends it */
+    u8 state; /* 0x08: 0xFF ends it */
     u8 unk9[3];
-    s16 timer;          /* 0x0C */
+    s16 timer; /* 0x0C */
     u8 unkE[0x28 - 0xE];
     DrawObjFull *owner; /* 0x28 */
 } HandTask;
@@ -163,14 +163,14 @@ typedef struct {
 
 typedef struct {
     u8 unk0[8];
-    s16 frame1;         /* 0x8 */
-    s16 frame0;         /* 0xA */
+    s16 frame1; /* 0x8 */
+    s16 frame0; /* 0xA */
 } CmMotInfo;
 
 extern Thing gEnemyPool[50];
-extern u32 D_0023ACC0;          /* how long it keeps looking at someone: the random part */
-extern u32 D_0023ACC4;          /* and the fixed part */
-extern f32 D_00477EE8[3];      /* a point in the room (mode 2 looks 170 above it) */
+extern u32 D_0023ACC0; /* how long it keeps looking at someone: the random part */
+extern u32 D_0023ACC4; /* and the fixed part */
+extern f32 D_00477EE8[3]; /* a point in the room (mode 2 looks 170 above it) */
 extern s8 D_0048BF88[];
 extern DrawObjFull gPlayers[];
 extern u32 D_0023BE14;
@@ -178,15 +178,11 @@ extern u16 D_00389692[];
 extern u8 D_003065A8[];
 
 /* The character's expression (its face's motion table, by kind or NPC model). */
-extern u8 D_0023ABA0[8];        /* per character kind */
+extern u8 D_0023ABA0[8]; /* per character kind */
 
-extern u8 D_0023ABA8[8];        /* (the zombie forms) */
-extern u8 D_006DB4FF[];         /* per NPC model (from 1) */
-extern u8 D_006DB500[];
-extern u8 D_006DB5E0[];
-extern void *D_006DB880[];
-extern s16 D_006DB6C0[][4];     /* per face: its eyes, -1 ended */
-extern EyeDef D_006DB6E0[];
+extern u8 D_0023ABA8[8]; /* (the zombie forms) */
+extern u8 D_006DB4FF[]; /* per NPC model (from 1) */
+extern s16 D_006DB6C0[][4]; /* per face: its eyes, -1 ended */
 extern u16 D_006DB730[][2];
 extern f32 D_006DB740[][3];
 extern f32 D_006DB780[];
@@ -195,67 +191,69 @@ extern f32 D_006DB7C0[];
 extern f32 D_006DB7D0[][6];
 extern f32 D_006DB850[][2];
 extern f32 D_0023ABB0[2];
-extern s8 D_0023ABE8[8];        /* Cindy's: the four bones the pairs hang from, then the four */
-extern s8 D_0023ABF0[8];        /* (her zombie form) */
-extern f32 D_006DB8A0[2][3];    /* where the pairs hang, from the bones */
-extern f32 D_00239E98;          /* how far the first of a pair hangs */
-extern f32 D_00239E9C;          /* and the second */
-extern void *D_006DB890[];      /* the faces' other links (by the same number) */
+extern s8 D_0023ABE8[8]; /* Cindy's: the four bones the pairs hang from, then the four */
+extern s8 D_0023ABF0[8]; /* (her zombie form) */
+extern f32 D_006DB8A0[2][3]; /* where the pairs hang, from the bones */
+extern f32 D_00239E98; /* how far the first of a pair hangs */
+extern f32 D_00239E9C; /* and the second */
+extern void *D_006DB890[]; /* the faces' other links (by the same number) */
 extern u8 D_0048BF92[];
-extern u32 D_006E6C90[];        /* per character: its virus per second */
-extern f32 D_006E6BF0[];        /* (NPC models, by unkBBE & 7) its rate */
-extern f32 D_00239DC8;          /* the % at which the virus is full */
-extern u8 D_006FB3E0[][4];      /* per hit kind: its damage set, health set and stagger chance */
-extern u16 D_006F9BE0[][4][8];  /* damage sets: by difficulty, eight to pick from */
-extern u16 D_006FA7E0[][4][8];  /* the second set (adjust_actor_bac_progression_gauge_with_authority_modifier_and_cap_event_gates) */
+extern u32 D_006E6C90[]; /* per character: its virus per second */
+extern f32 D_006E6BF0[]; /* (NPC models, by unkBBE & 7) its rate */
+extern f32 D_00239DC8; /* the % at which the virus is full */
+extern u8 D_006FB3E0[][4]; /* per hit kind: its damage set, health set and stagger chance */
+extern u16 D_006F9BE0[][4][8]; /* damage sets: by difficulty, eight to pick from */
+extern u16
+    D_006FA7E0[][4]
+              [8]; /* the second set (adjust_actor_bac_progression_gauge_with_authority_modifier_and_cap_event_gates) */
 extern WeaponDef D_006E5948[];
 extern PickShape D_006EF080[];
-extern f32 D_006E76E0[4];       /* the heights of the four ways to pick up */
-extern Vec3 D_006DEC28;         /* the ground samples: ahead */
-extern Vec3 D_006DEC38;         /* ahead to the left */
-extern Vec3 D_006DEC48;         /* ahead to the right */
-extern Vec3 D_006DEC58;         /* up */
-extern StepSet gWalkStepSets[];   /* [0] on ordinary floors, [1] on kind 3 */
+extern f32 D_006E76E0[4]; /* the heights of the four ways to pick up */
+extern Vec3 D_006DEC28; /* the ground samples: ahead */
+extern Vec3 D_006DEC38; /* ahead to the left */
+extern Vec3 D_006DEC48; /* ahead to the right */
+extern Vec3 D_006DEC58; /* up */
+extern StepSet gWalkStepSets[]; /* [0] on ordinary floors, [1] on kind 3 */
 extern void (*D_006DEC90[])(DrawObjFull *o);
-extern void (*D_006DDA80[])(DrawObjFull *o);    /* the reactions */
-extern void (*gActionOneStepChecks[])(DrawObjFull *o);    /* action 1's steps */
+extern void (*D_006DDA80[])(DrawObjFull *o); /* the reactions */
+extern void (*gActionOneStepChecks[])(DrawObjFull *o); /* action 1's steps */
 extern WeaponInfo gWeapons[];
 extern Npc gNpcPool[];
 extern SetThing gEnemySets[];
-extern f32 D_00239D84;          /* (two-handed in motion 0x80) its turn */
+extern f32 D_00239D84; /* (two-handed in motion 0x80) its turn */
 extern f32 D_00239D88;
 extern f32 D_00239D8C;
-extern f32 D_00239D90;          /* and place */
+extern f32 D_00239D90; /* and place */
 extern f32 D_00239D94;
 extern f32 D_00239D98;
 extern u8 D_0048C01D[];
-extern u8 D_003AEF54[];         /* the camera cut this frame */
-extern f32 gCameraTarget[3];       /* what it looks at */
-extern u16 D_006DEC10[5][2];    /* (motion 0x16) the stick's sectors against the heading */
-extern u16 D_006DEBF0[5][2];    /* (the others) */
-extern s16 gRoomItemCount[][0x1E];  /* per item: (+0) ... */
-extern void (*jtbl_006DEC90[])(DrawObjFull *o);    /* per action: its step */
-extern void (*jtbl_006DECD0[])(DrawObjFull *o);    /* per action: after the step */
-extern u8 D_0023BF14;           /* the action before the step */
-extern u8 D_0023BF10;           /* its sub-step */
+extern u8 D_003AEF54[]; /* the camera cut this frame */
+extern f32 gCameraTarget[3]; /* what it looks at */
+extern u16 D_006DEC10[5][2]; /* (motion 0x16) the stick's sectors against the heading */
+extern u16 D_006DEBF0[5][2]; /* (the others) */
+extern s16 gRoomItemCount[][0x1E]; /* per item: (+0) ... */
+extern void (*jtbl_006DEC90[])(DrawObjFull *o); /* per action: its step */
+extern void (*jtbl_006DECD0[])(DrawObjFull *o); /* per action: after the step */
+extern u8 D_0023BF14; /* the action before the step */
+extern u8 D_0023BF10; /* its sub-step */
 extern s16 D_0023AE70[];
 extern s8 D_00389694[];
 extern CharStep jtbl_006DECD0[];
 extern CharStep jtbl_006DED10[];
 extern WeaponTurn D_006E5944[];
-extern s16 D_006E7210[][13];    /* (action 0x80) by condition */
-extern s16 *D_006E72E0[];       /* by the action's kind: [condition * 5 + heavy] */
-extern s16 *D_006E7690[];       /* (the same while 0xBA0 & 0x2000) */
-extern s16 D_006E76C0[];        /* (0xBA0 & 0x80) by the action's kind */
-extern s16 D_006E7280[][8];     /* 0x8000 | n: per character */
+extern s16 D_006E7210[][13]; /* (action 0x80) by condition */
+extern s16 *D_006E72E0[]; /* by the action's kind: [condition * 5 + heavy] */
+extern s16 *D_006E7690[]; /* (the same while 0xBA0 & 0x2000) */
+extern s16 D_006E76C0[]; /* (0xBA0 & 0x80) by the action's kind */
+extern s16 D_006E7280[][8]; /* 0x8000 | n: per character */
 extern s16 D_006E7630[][8];
 extern f32 D_00239DFC;
-extern u16 D_006E7C10[][3];     /* the walk motions (by condition), per kind 0-2 */
+extern u16 D_006E7C10[][3]; /* the walk motions (by condition), per kind 0-2 */
 
-extern f32 D_006E76F0[][4][6];  /* pick-up motions' frame to take the item (shared motions, condition,
+extern f32 D_006E76F0[][4][6]; /* pick-up motions' frame to take the item (shared motions, condition,
                                    height) */
 
-extern s16 D_006E77E0[];        /* the pick-up motions by height (0xC79) */
+extern s16 D_006E77E0[]; /* the pick-up motions by height (0xC79) */
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 s16 func_00346C50(const f32 *a, const f32 *b);
 Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range);
@@ -300,7 +298,7 @@ s32 Menu_IsOptionsPageOpen(void);
 void set_actor_flag400_and_reset_motion_candidate(DrawObjFull *o);
 void Char_EnterDownOrDead(DrawObjFull *o, s32 a);
 void notify_progression_gauge_threshold_crossings_candidate(DrawObjFull *o, u32 from, u32 to);
-void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *o);     /* SINGLE.BIN */
+void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *o); /* SINGLE.BIN */
 s32 Player_UpdateVirus(DrawObjFull *o);
 s32 tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate(DrawObjFull *o);
 s32 is_session_submode_1_or_2(void);
@@ -393,15 +391,948 @@ void Char_StepDoor(DrawObjFull *o);
 s32 Char_SlideToDoorSpot(DrawObjFull *o);
 CmMotRef *Char_GetMotionRef(DrawObjFull *o, u16 motion);
 void Char_UnpackMotionRef(DrawObjFull *o, CmMotInfo *info, CmMotRef *m);
-void configure_animation_from_actor_resource518_then_store_selected_motion_halfword(DrawObjFull *o, s32 frame, s32 a, f32 start, f32 blend);
-void select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate(DrawObjFull *o, u16 a, u16 b, f32 c);
-s8 advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate(DrawObjFull *o, f32 speed, f32 w);
+void configure_animation_from_actor_resource518_then_store_selected_motion_halfword(DrawObjFull *o, s32 frame, s32 a,
+                                                                                    f32 start, f32 blend);
+void select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate(DrawObjFull *o, u16 a, u16 b,
+                                                                                      f32 c);
+s8 advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate(DrawObjFull *o,
+                                                                                                 f32 speed, f32 w);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 s8 advance_and_evaluate_actor_animation_channel_in_bank_candidate(DrawObjFull *o, s32 a, s32 b, f32 speed);
 void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, s32 a, f32 w, f32 inv);
 s32 advance_actor_animation_track_and_extract_motion_candidate(DrawObjFull *o, u16 layer, f32 speed);
 void interpolate_position_smooth(f32 *pos, const f32 *from, const f32 *to, f32 t, f32 n);
 void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
+
+#ifndef VERSION_F2
+extern u8 Char_StartStepD9[];
+extern u8 Char_StartStepDASynced[];
+extern u8 Char_StartStepDB[];
+extern u8 Char_StartStepDCSynced[];
+extern u8 Char_StartStepDFSynced[];
+extern u8 Reaction18_EnterStep12[];
+extern u8 Reaction21_EnterAction3Step13[];
+extern u8 enter_actor_action_one_substate_e1[];
+extern u8 enter_primary_one_secondary_be_and_publish_state_mode_three[];
+extern u8 enter_primary_one_secondary_c2_and_publish_state_mode_three[];
+extern u8 enter_primary_one_secondary_c3_and_publish_state_mode_three[];
+extern u8 enter_primary_one_secondary_ce_and_publish_state_mode_three[];
+extern u8 enter_primary_one_secondary_cf_and_publish_state_mode_three[];
+extern u8 set_actor_action_one_secondary_1a_snapshot_and_publish_selector_3[];
+extern u8 set_actor_action_one_secondary_1d_snapshot_and_publish_selector_3[];
+extern u8 set_actor_action_one_secondary_2e_variant_2_and_snapshot[];
+extern u8 set_actor_action_one_secondary_2e_variant_3_and_snapshot[];
+extern u8 set_actor_action_one_secondary_2e_variant_4_and_snapshot[];
+extern u8 set_actor_action_one_secondary_39_snapshot_and_publish_selector_3[];
+extern u8 set_actor_action_one_secondary_61_snapshot_and_publish_selector_3[];
+extern u8 set_actor_action_one_secondary_6b_snapshot_and_publish_selector_3[];
+extern u8 set_actor_action_one_secondary_6c_and_tail_snapshot[];
+extern u8 set_actor_action_one_secondary_70_and_tail_snapshot[];
+extern u8 set_actor_action_one_secondary_7f_snapshot_and_publish_selector_3[];
+extern u8 set_actor_action_one_secondary_80_and_tail_snapshot[];
+extern u8 set_actor_action_one_snapshot[];
+extern u8 set_actor_ba0_command_bit200000_and_pending_byte[];
+extern u8 set_actor_ba0_transient_command_bit200000[];
+extern u8 set_cdd_metric_sixty_then_enter_primary_one_state_b9[];
+
+s32 Char_RunItemActionStep();
+
+s32 actor_action_five_primary_dispatch();
+void Char_RunStep(Character *o);
+void actor_action_three_primary_dispatch();
+void actor_dispatch_noop();
+#endif
+extern u8 clear_actor_transient_command_then_set_secondary6f_and_snapshot_candidate[];
+extern u8 conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate[];
+extern u8 enter_actor_action_one_d7[];
+extern u8 initialize_actor_zero_health_flags[];
+extern u8 restore_actor_saved_transform[];
+extern u8 set_actor_action_one_secondary_0[];
+extern u8 set_actor_action_one_secondary_0_snapshot_and_publish_selector_1_005F4C70[];
+extern u8 set_actor_action_one_secondary_2e_variant_0_and_snapshot[];
+extern u8 set_actor_action_one_secondary_2e_variant_1_and_snapshot[];
+extern u8 set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate[];
+extern u8 set_actor_command_pending_flag_and_global_notification_byte[];
+extern u8 set_actor_secondary8c_or8d[];
+void clear_actor_transient_command_and_restore_saved_word_candidate(Character *o);
+#ifdef VERSION_F2
+extern u8 Char_StartStep2EVariant2[];
+extern u8 Char_StartStep2EVariant3[];
+extern u8 Char_StartStep2EVariant4[];
+extern u8 Char_StartStepBEAndTell[];
+extern u8 Char_StartStepCFAndTell[];
+extern u8 Char_StartStepD9F2[];
+extern u8 Char_StartStepDBF2[];
+extern u8 Char_StartStepDFSyncedF2[];
+extern u8 Char_StartStepDFSyncedVariant1[];
+extern u8 Reaction16_EnterStepDC[];
+extern u8 Reaction23_EnterStepDA[];
+extern u8 Reaction24_SetCommandFlag[];
+extern u8 Reaction28_SetCommandFlagAndMark[];
+extern u8 Reaction2B_EnterStepB9[];
+extern u8 Reaction1B_EnterStepCE[];
+extern u8 Reaction14_EnterStepC2[];
+extern u8 Reaction15_EnterStepC3[];
+extern u8 Reaction02_EnterStep1D[];
+extern u8 Reaction03_EnterStep1A[];
+extern u8 Reaction04_EnterStep6B[];
+extern u8 Reaction11_EnterStep6C[];
+extern u8 Reaction0F_EnterStep70[];
+extern u8 Reaction1D_EnterStep61[];
+extern u8 Reaction1E_EnterStep39[];
+extern u8 Reaction1F_EnterStep7F[];
+extern u8 Reaction20_EnterStep80[];
+extern u8 func_00601BB0[];
+extern u8 Reaction2A_EnterStep41[];
+extern u8 Reaction18_EnterStep12[];
+extern u8 Reaction21_EnterAction3Step13[];
+extern u8 func_006DEF10[];
+void Char_RunActionOneChecks();
+void actor_action_five_primary_dispatch();
+void func_00554C20();
+void func_00567840();
+void func_00640860();
+#endif
+
+u8 D_006DB500[224] = {
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    0,   255, 255, 0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+};
+
+u8 D_006DB5E0[224] = {
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 3,   255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 3,   255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 2,   255, 255, 255, 255, 255, 255, 255,
+    1,   255, 255, 0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+};
+
+s16 D_006DB6C0[4][4] = {
+    {0, -1, -1, -1},
+    {1, -1, -1, -1},
+    {2, -1, -1, -1},
+    {3, -1, -1, -1},
+};
+
+EyeDef D_006DB6E0[4] = {
+    {0, 0, 1, 0, 0, 0, -1, 0, 3},
+    {1, 0, 1, 0, 0, 0, -1, 0, 3},
+    {2, 0, 1, 0, 0, 0, -1, 0, 3},
+    {3, 0, 1, 0, 0, 4, -1, 0, 3},
+};
+
+u16 D_006DB730[4][2] = {
+    {36, 38},
+    {73, 75},
+    {75, 77},
+    {73, 75},
+};
+
+f32 D_006DB740[5][3] = {
+    {0.0f, -0.3f, -1.0f}, {0.0f, -0.2f, -1.0f}, {0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.3f, -1.0f},
+};
+
+f32 D_006DB780[4] = {
+    -0.200000003f,
+    -1.0f,
+    -1.5f,
+    0.0f,
+};
+
+f32 D_006DB790[4][3] = {
+    {0.0f, -0.5f, 0.0f},
+    {0.0f, 0.0f, -1.0f},
+    {0.0f, -0.4f, -0.2f},
+    {0.0f, 0.0f, 0.0f},
+};
+
+f32 D_006DB7C0[4] = {
+    0.5f,
+    1.0f,
+    0.300000012f,
+    1.5f,
+};
+
+f32 D_006DB7D0[5][6] = {
+    {-0.01f, 0.01f, 0.1f, 100.0f, -0.05f, 100.0f},  {-100.0f, 0.2f, -0.8f, 100.0f, -100.0f, 0.01f},
+    {-0.2f, 100.0f, -0.8f, 100.0f, -100.0f, 0.01f}, {-0.1f, 0.1f, 0.3f, 100.0f, 0.05f, 100.0f},
+    {-0.01f, 0.01f, -0.3f, 0.3f, 0.5f, 100.0f},
+};
+
+f32 D_006DB850[6][2] = {
+    {8.0f, 13.0f}, {10.5f, 11.0f}, {6.0f, 0.0f}, {12.0f, 0.0f}, {8.0f, 8.0f}, {0.0f, 0.0f},
+};
+
+#ifdef VERSION_F2
+void *D_006DB880[4] = {
+    (void *)0x249ba8,
+    (void *)0x249bb0,
+    (void *)0x249bb4,
+    (void *)0x249bb8,
+};
+
+void (*D_006DDA80[48])(Character *o) = {
+    (void (*)(Character *o))clear_actor_transient_command_and_restore_saved_word_candidate,
+    (void (*)(Character *o))set_actor_action_one_secondary_0_snapshot_and_publish_selector_1_005F4C70,
+    (void (*)(Character *o))Reaction02_EnterStep1D,
+    (void (*)(Character *o))Reaction03_EnterStep1A,
+    (void (*)(Character *o))Reaction04_EnterStep6B,
+    (void (*)(Character *o))set_actor_command_pending_flag_and_global_notification_byte,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_0_and_snapshot,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_1_and_snapshot,
+    (void (*)(Character *o))Char_StartStep2EVariant2,
+    (void (*)(Character *o))Char_StartStep2EVariant3,
+    (void (*)(Character *o))Char_StartStep2EVariant4,
+    (void (*)(Character *o))Char_StartStepDBF2,
+    (void (*)(Character *o))enter_actor_action_one_d7,
+    (void (*)(Character *o))set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
+    (void (*)(Character *o))set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
+    (void (*)(Character *o))Reaction0F_EnterStep70,
+    (void (*)(Character *o))clear_actor_transient_command_then_set_secondary6f_and_snapshot_candidate,
+    (void (*)(Character *o))Reaction11_EnterStep6C,
+    (void (*)(Character *o))set_actor_secondary8c_or8d,
+    (void (*)(Character *o))Char_StartStepBEAndTell,
+    (void (*)(Character *o))Reaction14_EnterStepC2,
+    (void (*)(Character *o))Reaction15_EnterStepC3,
+    (void (*)(Character *o))Reaction16_EnterStepDC,
+    (void (*)(Character *o))Char_StartStepD9F2,
+    (void (*)(Character *o))Reaction18_EnterStep12,
+    (void (*)(Character *o))Char_StartStepDFSyncedF2,
+    (void (*)(Character *o))Char_StartStepCFAndTell,
+    (void (*)(Character *o))Reaction1B_EnterStepCE,
+    (void (*)(Character *o))conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate,
+    (void (*)(Character *o))Reaction1D_EnterStep61,
+    (void (*)(Character *o))Reaction1E_EnterStep39,
+    (void (*)(Character *o))Reaction1F_EnterStep7F,
+    (void (*)(Character *o))Reaction20_EnterStep80,
+    (void (*)(Character *o))Reaction21_EnterAction3Step13,
+    (void (*)(Character *o))func_006DEF10,
+    (void (*)(Character *o))Reaction23_EnterStepDA,
+    (void (*)(Character *o))Reaction24_SetCommandFlag,
+    (void (*)(Character *o))initialize_actor_zero_health_flags,
+    (void (*)(Character *o))restore_actor_saved_transform,
+    (void (*)(Character *o))set_actor_action_one_secondary_0,
+    (void (*)(Character *o))Reaction28_SetCommandFlagAndMark,
+    (void (*)(Character *o))func_00601BB0,
+    (void (*)(Character *o))Reaction2A_EnterStep41,
+    (void (*)(Character *o))Reaction2B_EnterStepB9,
+    (void (*)(Character *o))Char_StartStepDFSyncedVariant1,
+    NULL,
+    NULL,
+    NULL,
+};
+#else
+void *D_006DB880[4] = {
+    (void *)0x23abb8,
+    (void *)0x23abc0,
+    (void *)0x23abc4,
+    (void *)0x23abc8,
+};
+
+void *D_006DB890[4] = {
+    (void *)0x23abd0,
+    (void *)0x23abd8,
+    (void *)0x23abdc,
+    (void *)0x23abe0,
+};
+
+void (*D_006DDA80[44])(Character *o) = {
+    (void (*)(Character *o))clear_actor_transient_command_and_restore_saved_word_candidate,
+    (void (*)(Character *o))set_actor_action_one_secondary_0_snapshot_and_publish_selector_1_005F4C70,
+    (void (*)(Character *o))set_actor_action_one_secondary_1d_snapshot_and_publish_selector_3,
+    (void (*)(Character *o))set_actor_action_one_secondary_1a_snapshot_and_publish_selector_3,
+    (void (*)(Character *o))set_actor_action_one_secondary_6b_snapshot_and_publish_selector_3,
+    (void (*)(Character *o))set_actor_command_pending_flag_and_global_notification_byte,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_0_and_snapshot,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_1_and_snapshot,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_2_and_snapshot,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_3_and_snapshot,
+    (void (*)(Character *o))set_actor_action_one_secondary_2e_variant_4_and_snapshot,
+    (void (*)(Character *o))Char_StartStepDB,
+    (void (*)(Character *o))enter_actor_action_one_d7,
+    (void (*)(Character *o))set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
+    (void (*)(Character *o))set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
+    (void (*)(Character *o))set_actor_action_one_secondary_70_and_tail_snapshot,
+    (void (*)(Character *o))clear_actor_transient_command_then_set_secondary6f_and_snapshot_candidate,
+    (void (*)(Character *o))set_actor_action_one_secondary_6c_and_tail_snapshot,
+    (void (*)(Character *o))set_actor_secondary8c_or8d,
+    (void (*)(Character *o))enter_primary_one_secondary_be_and_publish_state_mode_three,
+    (void (*)(Character *o))enter_primary_one_secondary_c2_and_publish_state_mode_three,
+    (void (*)(Character *o))enter_primary_one_secondary_c3_and_publish_state_mode_three,
+    (void (*)(Character *o))Char_StartStepDCSynced,
+    (void (*)(Character *o))Char_StartStepD9,
+    (void (*)(Character *o))Reaction18_EnterStep12,
+    (void (*)(Character *o))Char_StartStepDFSynced,
+    (void (*)(Character *o))enter_primary_one_secondary_cf_and_publish_state_mode_three,
+    (void (*)(Character *o))enter_primary_one_secondary_ce_and_publish_state_mode_three,
+    (void (*)(Character *o))conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate,
+    (void (*)(Character *o))set_actor_action_one_secondary_61_snapshot_and_publish_selector_3,
+    (void (*)(Character *o))set_actor_action_one_secondary_39_snapshot_and_publish_selector_3,
+    (void (*)(Character *o))set_actor_action_one_secondary_7f_snapshot_and_publish_selector_3,
+    (void (*)(Character *o))set_actor_action_one_secondary_80_and_tail_snapshot,
+    (void (*)(Character *o))Reaction21_EnterAction3Step13,
+    (void (*)(Character *o))enter_actor_action_one_substate_e1,
+    (void (*)(Character *o))Char_StartStepDASynced,
+    (void (*)(Character *o))set_actor_ba0_transient_command_bit200000,
+    (void (*)(Character *o))initialize_actor_zero_health_flags,
+    (void (*)(Character *o))restore_actor_saved_transform,
+    (void (*)(Character *o))set_actor_action_one_secondary_0,
+    (void (*)(Character *o))set_actor_ba0_command_bit200000_and_pending_byte,
+    (void (*)(Character *o))set_actor_action_one_snapshot,
+    (void (*)(Character *o))set_cdd_metric_sixty_then_enter_primary_one_state_b9,
+    NULL,
+};
+#endif
+
+u16 D_006DEBF0[5][2] = {
+    {0xFF00, 256}, {0xC800, 0x3800}, {0xB000, 0x5000}, {0x8800, 0x7800}, {0x8000, 0x8000},
+};
+
+u16 D_006DEC10[5][2] = {
+    {0xFD00, 768}, {0xC800, 0x3800}, {0xB000, 0x5000}, {0x8800, 0x7800}, {0x8000, 0x8000},
+};
+
+#ifdef VERSION_F2
+void (*D_006DEC90[16])(Character *o) = {
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))Char_RunActionOneChecks,
+    (void (*)(Character *o))func_00554C20,
+    (void (*)(Character *o))func_00567840,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))actor_action_five_primary_dispatch,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860,
+    (void (*)(Character *o))func_00640860,
+    NULL,
+    NULL,
+    NULL,
+};
+
+DoorMot D_006E78F0[53] = {
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {8237, 0, {0.0f, 0.0f}, 80.0f}, {8238, 0, {0.0f, 0.0f}, 80.0f},
+    {8239, 0, {0.0f, 0.0f}, 0.0f}, {8240, 0, {0.0f, 0.0f}, 0.0f},  {8241, 0, {0.0f, 0.0f}, 0.0f},
+    {8242, 0, {0.0f, 0.0f}, 0.0f}, {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {8281, 0, {0.0f, 0.0f}, 0.0f}, {8282, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 60.0f},   {0, 0, {0.0f, 0.0f}, 60.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {4125, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 30.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 30.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 10.0f},
+    {0, 0, {0.0f, 0.0f}, 30.0f},   {0, 0, {0.0f, 0.0f}, 30.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 2.0f},     {0, 0, {0.0f, 0.0f}, 2.0f},
+    {875, 0, {0.0f, 0.0f}, 0.0f},  {880, 0, {0.0f, 0.0f}, 0.0f},   {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {8307, 0, {0.0f, 0.0f}, 0.0f}, {8308, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 10.0f},
+    {875, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {8237, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 2.0f},
+    {0, 0, {0.0f, 0.0f}, 2.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},
+};
+#else
+void (*D_006DEC90[16])(Character *o) = {
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))Char_RunStep,
+    (void (*)(Character *o))Char_RunItemActionStep,
+    (void (*)(Character *o))actor_action_three_primary_dispatch,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_action_five_primary_dispatch,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop,
+    (void (*)(Character *o))actor_dispatch_noop,
+    NULL,
+    NULL,
+    NULL,
+};
+
+f32 D_006E6BF0[8] = {
+    0.5f, 0.699999988f, 0.899999976f, 1.0f, 1.20000005f, 1.39999998f, 1.60000002f, 1.0f,
+};
+
+u32 D_006E6C90[8] = {
+    0x0000001Eu, 0x0000003Cu, 0x00000018u, 0x0000003Cu, 0x0000003Cu, 0x0000001Eu, 0x0000001Eu, 0x0000000Fu,
+};
+
+u32 D_006E6EF0[20] = {
+    0x016C016CU, 0x016C016CU, 0x00000000U, 0x00000000U, 0x00000000U, 0x016C016CU, 0x02220222U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x016C016CU, 0x02220222U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E6F40[20] = {
+    0x80048004U, 0x00910091U, 0x00000000U, 0x00000000U, 0x00000000U, 0x80048004U, 0x00910091U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00500050U, 0x00E000E0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00500050U, 0x00600060U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E6F90[20] = {
+    0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00500050U, 0x00C000C0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E6FE0[20] = {
+    0x80058005U, 0x00DC00DCU, 0x00000000U, 0x00000000U, 0x00000000U, 0x80058005U, 0x00DC00DCU,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00820082U, 0x01000100U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00820082U, 0x00600060U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7030[20] = {
+    0x01400140U, 0x01400140U, 0x00000000U, 0x00000000U, 0x00000000U, 0x01400140U, 0x01400140U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x01400140U, 0x01400140U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x01400140U, 0x01400140U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7080[20] = {
+    0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U, 0x00400040U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E70D0[20] = {
+    0x00790079U, 0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U, 0x00790079U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U, 0x00790079U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00790079U, 0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7120[20] = {
+    0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U, 0x00800080U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7170[20] = {
+    0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E71C0[20] = {
+    0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+s16 D_006E7210[4][13] = {
+    {364, -32767, -32768, -32765, 546, 546, 546, 546, 436, 436, -32765, 436, 256},
+    {364, -32767, -32768, -32765, 546, 546, 546, 546, 436, 436, -32765, 436, 256},
+    {364, -32766, 364, 364, 436, 436, 546, 546, 312, 436, 364, 436, 256},
+    {234, 234, -32768, 436, 546, 546, 546, 546, 546, 546, 546, 546, 546},
+};
+
+s16 D_006E7280[6][8] = {
+    {292, 303, 546, 546, 546, 546, 546, 546}, {303, 303, 303, 303, 303, 182, 182, 182},
+    {436, 436, 436, 436, 436, 546, 546, 546}, {436, 436, 436, 436, 436, 445, 445, 445},
+    {145, 120, 120, 110, 125, 130, 130, 120}, {220, 200, 220, 170, 210, 200, 190, 200},
+};
+
+s16 *D_006E72E0[12] = {
+    (s16 *)D_006E6EF0,
+    (s16 *)D_006E6F40,
+    (s16 *)D_006E6F90,
+    (s16 *)D_006E6FE0,
+    (s16 *)D_006E7030,
+    (s16 *)D_006E7080,
+    (s16 *)D_006E70D0,
+    (s16 *)D_006E7120,
+    (s16 *)D_006E7170,
+    (s16 *)D_006E71C0,
+    NULL,
+    NULL,
+};
+
+u32 D_006E7310[20] = {
+    0x016C016CU, 0x016C016CU, 0x00000000U, 0x00000000U, 0x00000000U, 0x016C016CU, 0x02220222U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x016C016CU, 0x02220222U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00EA00EAU, 0x02220222U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7360[20] = {
+    0x80048004U, 0x00910091U, 0x00000000U, 0x00000000U, 0x00000000U, 0x80048004U, 0x00910091U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x016C016CU, 0x00E000E0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00500050U, 0x00600060U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E73B0[20] = {
+    0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00500050U, 0x00C000C0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7400[20] = {
+    0x80058005U, 0x00DC00DCU, 0x00000000U, 0x00000000U, 0x00000000U, 0x80058005U, 0x00DC00DCU,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x01A401A4U, 0x01000100U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00600060U, 0x00600060U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7450[20] = {
+    0x01400140U, 0x01400140U, 0x00000000U, 0x00000000U, 0x00000000U, 0x01400140U, 0x01400140U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x01400140U, 0x01400140U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x01400140U, 0x01400140U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E74A0[20] = {
+    0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U, 0x00400040U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00400040U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E74F0[20] = {
+    0x00790079U, 0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U, 0x00790079U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U, 0x00790079U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00790079U, 0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7540[20] = {
+    0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U, 0x00800080U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00800080U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E7590[20] = {
+    0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006E75E0[20] = {
+    0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00A000A0U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+s16 D_006E7630[6][8] = {
+    {292, 303, 546, 546, 546, 546, 546, 546}, {303, 303, 303, 303, 303, 546, 546, 546},
+    {436, 436, 436, 436, 436, 546, 546, 546}, {436, 436, 436, 436, 436, 445, 445, 445},
+    {364, 364, 364, 364, 364, 364, 364, 364}, {420, 420, 420, 420, 420, 420, 420, 420},
+};
+
+s16 *D_006E7690[12] = {
+    (s16 *)D_006E7310,
+    (s16 *)D_006E7360,
+    (s16 *)D_006E73B0,
+    (s16 *)D_006E7400,
+    (s16 *)D_006E7450,
+    (s16 *)D_006E74A0,
+    (s16 *)D_006E74F0,
+    (s16 *)D_006E7540,
+    (s16 *)D_006E7590,
+    (s16 *)D_006E75E0,
+    NULL,
+    NULL,
+};
+
+s16 D_006E76C0[16] = {
+    80, 80, 80, 80, 80, 64, 64, 64, 64, 64, 0, 0, 0, 0, 0, 0,
+};
+
+f32 D_006E76E0[4] = {
+    40.0f,
+    90.0f,
+    175.0f,
+    185.0f,
+};
+
+DoorMot D_006E78F0[50] = {
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {8237, 0, {0.0f, 0.0f}, 80.0f}, {8238, 0, {0.0f, 0.0f}, 80.0f},
+    {8239, 0, {0.0f, 0.0f}, 0.0f}, {8240, 0, {0.0f, 0.0f}, 0.0f},  {8241, 0, {0.0f, 0.0f}, 0.0f},
+    {8242, 0, {0.0f, 0.0f}, 0.0f}, {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {8281, 0, {0.0f, 0.0f}, 0.0f}, {8282, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 60.0f},   {0, 0, {0.0f, 0.0f}, 60.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {4125, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 30.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 30.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 10.0f},
+    {0, 0, {0.0f, 0.0f}, 30.0f},   {0, 0, {0.0f, 0.0f}, 30.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 2.0f},     {0, 0, {0.0f, 0.0f}, 2.0f},
+    {875, 0, {0.0f, 0.0f}, 0.0f},  {880, 0, {0.0f, 0.0f}, 0.0f},   {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {8303, 0, {0.0f, 0.0f}, 0.0f}, {8304, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 10.0f},
+    {875, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 0.0f},     {0, 0, {0.0f, 0.0f}, 0.0f},
+    {0, 0, {0.0f, 0.0f}, 0.0f},    {8237, 0, {0.0f, 0.0f}, 0.0f},  {0, 0, {0.0f, 0.0f}, 2.0f},
+    {0, 0, {0.0f, 0.0f}, 2.0f},    {0, 0, {0.0f, 0.0f}, 0.0f},
+};
+#endif
+
+u16 D_006E7C10[5][3] = {
+    {0x2003, 0x2004, 0x2005}, {0x2012, 0x2014, 0x2012}, {0x2015, 0x2011, 0x2015}, {0, 0, 0}, {0, 0, 0},
+};
+
+#ifdef VERSION_F2
+f32 D_00728480[8] = {
+    0.5f, 0.699999988f, 0.899999976f, 1.0f, 1.20000005f, 1.39999998f, 1.60000002f, 1.0f,
+};
+
+u32 D_00728520[8] = {
+    0x0000001Eu, 0x0000003Cu, 0x00000018u, 0x0000003Cu, 0x0000003Cu, 0x0000001Eu, 0x0000002Du, 0x0000000Fu,
+};
+#else
+u16 D_006F9BE0[48][4][8] = {
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{300, 300, 300, 350, 350, 350, 400, 400},
+     {500, 550, 550, 600, 600, 600, 650, 650},
+     {550, 600, 600, 600, 650, 650, 650, 700},
+     {600, 600, 650, 650, 650, 700, 750, 750}},
+    {{100, 100, 110, 110, 110, 120, 120, 150},
+     {110, 110, 110, 120, 120, 150, 150, 200},
+     {110, 120, 120, 150, 150, 200, 200, 250},
+     {120, 150, 150, 200, 200, 250, 250, 300}},
+    {{300, 300, 350, 350, 400, 400, 450, 450},
+     {400, 400, 400, 500, 500, 500, 550, 550},
+     {450, 450, 500, 500, 550, 550, 600, 600},
+     {500, 500, 500, 600, 600, 700, 700, 800}},
+    {{100, 100, 100, 100, 100, 100, 100, 100},
+     {100, 100, 100, 100, 200, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{350, 350, 350, 400, 400, 400, 450, 450},
+     {450, 450, 450, 450, 450, 450, 550, 600},
+     {500, 500, 550, 550, 600, 600, 650, 650},
+     {550, 550, 550, 650, 650, 750, 750, 850}},
+    {{100, 100, 100, 100, 100, 100, 100, 100},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{100, 100, 100, 150, 150, 150, 200, 200},
+     {100, 100, 150, 150, 150, 200, 200, 250},
+     {100, 200, 200, 200, 200, 200, 200, 300},
+     {100, 200, 200, 200, 200, 200, 200, 300}},
+    {{20, 20, 30, 30, 30, 30, 40, 40},
+     {20, 30, 30, 30, 30, 40, 40, 40},
+     {30, 30, 30, 40, 40, 40, 40, 50},
+     {30, 40, 40, 40, 40, 50, 50, 50}},
+    {{200, 200, 200, 200, 300, 300, 300, 300},
+     {300, 300, 300, 300, 400, 400, 400, 400},
+     {300, 300, 400, 400, 450, 450, 500, 600},
+     {400, 400, 450, 500, 500, 600, 650, 700}},
+    {{100, 100, 100, 100, 100, 100, 100, 150},
+     {100, 100, 100, 100, 100, 100, 150, 200},
+     {100, 100, 100, 100, 100, 150, 200, 200},
+     {100, 100, 100, 150, 200, 200, 250, 300}},
+    {{200, 200, 200, 250, 250, 250, 300, 300},
+     {250, 250, 300, 300, 350, 400, 450, 500},
+     {300, 300, 350, 350, 400, 450, 450, 500},
+     {350, 350, 400, 450, 450, 500, 500, 550}},
+    {{100, 100, 100, 100, 100, 100, 100, 200},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{100, 100, 120, 120, 120, 140, 140, 140},
+     {120, 120, 120, 140, 140, 160, 160, 180},
+     {120, 140, 140, 160, 160, 180, 200, 200},
+     {140, 160, 160, 180, 200, 200, 220, 240}},
+    {{20, 20, 30, 30, 30, 30, 40, 40},
+     {20, 30, 30, 30, 30, 40, 40, 40},
+     {30, 30, 30, 40, 40, 40, 40, 50},
+     {30, 40, 40, 40, 40, 50, 50, 50}},
+    {{300, 300, 300, 350, 350, 400, 400, 500},
+     {300, 300, 350, 400, 400, 400, 500, 500},
+     {300, 350, 400, 400, 500, 500, 500, 600},
+     {400, 400, 400, 500, 500, 500, 600, 600}},
+    {{100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 150, 200, 250, 300, 300},
+     {100, 150, 200, 200, 200, 250, 300, 400}},
+    {{300, 300, 300, 350, 350, 400, 400, 500},
+     {300, 300, 350, 400, 400, 400, 500, 500},
+     {300, 350, 400, 400, 500, 500, 500, 600},
+     {400, 400, 400, 500, 500, 500, 600, 600}},
+    {{100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 150, 200, 250, 300, 300},
+     {100, 150, 200, 200, 200, 250, 300, 400}},
+    {{400, 400, 400, 400, 500, 500, 600, 600},
+     {400, 400, 500, 500, 600, 600, 600, 600},
+     {500, 500, 600, 600, 600, 600, 600, 600},
+     {600, 600, 600, 600, 600, 600, 700, 800}},
+    {{100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 150, 200, 250, 300, 300},
+     {100, 150, 200, 200, 200, 250, 300, 400}},
+    {{400, 400, 400, 500, 600, 700, 800, 900},
+     {300, 300, 400, 500, 600, 700, 800, 900},
+     {300, 400, 500, 600, 700, 800, 900, 1000},
+     {400, 500, 600, 700, 800, 900, 1000, 1100}},
+    {{100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 100, 150, 150, 200, 200},
+     {100, 100, 100, 150, 200, 250, 300, 300},
+     {100, 150, 200, 200, 200, 250, 300, 400}},
+    {{10, 10, 10, 10, 10, 20, 20, 30},
+     {10, 10, 10, 10, 10, 20, 20, 30},
+     {10, 10, 10, 10, 10, 20, 20, 30},
+     {10, 10, 10, 10, 10, 20, 20, 30}},
+    {{5, 5, 5, 5, 5, 5, 5, 5}, {5, 5, 5, 5, 5, 5, 5, 5}, {5, 5, 5, 5, 5, 5, 5, 5}, {5, 5, 5, 5, 5, 5, 5, 5}},
+    {{300, 300, 320, 320, 340, 340, 360, 360},
+     {400, 420, 420, 460, 460, 480, 500, 500},
+     {400, 420, 460, 480, 480, 500, 500, 500},
+     {460, 480, 480, 500, 500, 600, 600, 700}},
+    {{100, 100, 100, 120, 140, 160, 180, 200},
+     {100, 120, 140, 160, 180, 200, 220, 240},
+     {140, 160, 180, 200, 220, 240, 260, 280},
+     {180, 200, 220, 240, 260, 280, 300, 320}},
+    {{350, 350, 350, 450, 450, 450, 550, 650},
+     {450, 450, 450, 450, 450, 450, 550, 650},
+     {450, 450, 450, 550, 550, 650, 650, 750},
+     {550, 550, 550, 650, 650, 750, 750, 850}},
+    {{100, 100, 100, 100, 100, 100, 100, 200},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{300, 300, 300, 400, 400, 400, 500, 600},
+     {400, 400, 400, 400, 400, 400, 500, 600},
+     {400, 400, 400, 500, 500, 600, 600, 700},
+     {500, 500, 500, 600, 600, 700, 700, 800}},
+    {{100, 100, 100, 100, 100, 100, 100, 200},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{300, 300, 300, 400, 400, 400, 500, 600},
+     {400, 400, 400, 400, 400, 400, 500, 600},
+     {400, 400, 400, 500, 500, 600, 600, 700},
+     {500, 500, 500, 600, 600, 700, 700, 800}},
+    {{100, 100, 100, 100, 100, 100, 100, 200},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{200, 200, 200, 250, 250, 300, 300, 350},
+     {500, 550, 550, 600, 600, 600, 650, 650},
+     {550, 600, 600, 600, 650, 650, 650, 700},
+     {600, 600, 650, 650, 650, 700, 750, 750}},
+    {{100, 100, 110, 110, 110, 120, 120, 150},
+     {110, 110, 110, 120, 120, 150, 150, 200},
+     {110, 120, 120, 150, 150, 200, 200, 250},
+     {120, 150, 150, 200, 200, 250, 250, 300}},
+    {{300, 300, 300, 350, 350, 400, 400, 400},
+     {500, 500, 500, 550, 550, 600, 600, 600},
+     {700, 700, 700, 750, 750, 800, 800, 800},
+     {800, 800, 800, 900, 900, 900, 1000, 1000}},
+    {{100, 100, 100, 100, 100, 100, 100, 200},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{350, 350, 350, 450, 450, 450, 550, 550},
+     {550, 550, 550, 550, 650, 650, 650, 750},
+     {750, 750, 750, 750, 750, 850, 850, 950},
+     {850, 850, 850, 950, 950, 950, 950, 1050}},
+    {{100, 100, 100, 100, 100, 100, 100, 200},
+     {100, 100, 100, 100, 100, 200, 200, 300},
+     {100, 100, 100, 200, 200, 200, 200, 300},
+     {200, 200, 200, 300, 300, 300, 400, 400}},
+    {{50, 50, 50, 60, 60, 60, 70, 70},
+     {80, 80, 80, 90, 90, 90, 100, 100},
+     {100, 100, 100, 110, 110, 110, 120, 120},
+     {120, 120, 120, 130, 130, 130, 140, 140}},
+    {{10, 10, 10, 10, 10, 10, 10, 20},
+     {10, 10, 10, 10, 10, 20, 20, 30},
+     {10, 10, 10, 20, 20, 20, 20, 30},
+     {20, 20, 20, 30, 30, 30, 40, 40}},
+    {{300, 300, 300, 300, 350, 350, 350, 400},
+     {400, 400, 400, 400, 400, 400, 500, 600},
+     {400, 400, 400, 500, 500, 600, 600, 700},
+     {500, 500, 500, 600, 600, 700, 700, 800}},
+    {{50, 50, 50, 60, 60, 60, 70, 70},
+     {80, 80, 80, 90, 90, 90, 100, 100},
+     {100, 100, 100, 110, 110, 110, 120, 120},
+     {120, 120, 120, 130, 130, 130, 140, 140}},
+    {{200, 200, 200, 200, 250, 250, 250, 250},
+     {300, 300, 300, 300, 350, 350, 350, 350},
+     {400, 400, 400, 400, 450, 450, 450, 450},
+     {500, 500, 500, 500, 600, 600, 600, 600}},
+    {{50, 50, 50, 60, 60, 60, 70, 70},
+     {80, 80, 80, 90, 90, 90, 100, 100},
+     {100, 100, 100, 110, 110, 110, 120, 120},
+     {120, 120, 120, 130, 130, 130, 140, 140}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+};
+
+u16 D_006FA7E0[48][4][8] = {
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{1200, 1200, 1200, 1800, 1800, 1800, 1800, 1800},
+     {3000, 3000, 3000, 3000, 3600, 3600, 3600, 3600},
+     {3600, 3600, 3600, 3600, 4200, 4200, 4200, 4200},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 4800}},
+    {{600, 600, 600, 600, 900, 900, 900, 900},
+     {900, 900, 900, 900, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1200, 1500, 1500, 1500, 1500},
+     {1800, 1800, 1800, 1800, 2400, 2400, 2400, 2400}},
+    {{1500, 1500, 1500, 1500, 2100, 2100, 2100, 2100},
+     {3300, 3300, 3300, 3900, 3900, 3900, 3900, 3900},
+     {3900, 3900, 3900, 4500, 4500, 4500, 4500, 4500},
+     {4500, 4500, 4500, 5100, 5100, 5100, 5100, 5100}},
+    {{600, 600, 600, 600, 900, 900, 900, 900},
+     {900, 900, 900, 900, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1200, 1500, 1500, 1500, 1500},
+     {1800, 1800, 1800, 1800, 2400, 2400, 2400, 2400}},
+    {{1800, 1800, 1800, 1800, 2400, 2400, 2400, 2400},
+     {3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3600, 3600, 4200, 4200, 4200, 4200, 4800, 5400},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 5400}},
+    {{600, 600, 1200, 1200, 1200, 1800, 1800, 2400},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 2400},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{600, 600, 1200, 1200, 1200, 1800, 1800, 2400},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 2400},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{600, 600, 1200, 1200, 1200, 1800, 1800, 2400},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 2400},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{1800, 1800, 1800, 1800, 2400, 2400, 2400, 2400},
+     {2400, 2400, 3000, 3600, 3600, 3600, 3600, 3600},
+     {3000, 3000, 3600, 3600, 3600, 3600, 4200, 4200},
+     {3600, 3600, 3600, 4200, 4200, 4200, 4200, 4800}},
+    {{600, 600, 600, 900, 900, 900, 1200, 1200},
+     {600, 900, 900, 900, 1200, 1200, 1200, 1500},
+     {900, 900, 1200, 1200, 1200, 1500, 1500, 1800},
+     {1200, 1200, 1200, 1500, 1500, 1800, 1800, 2100}},
+    {{300, 300, 300, 300, 300, 300, 300, 300},
+     {600, 600, 600, 600, 600, 600, 600, 600},
+     {900, 900, 900, 900, 900, 900, 900, 900},
+     {1200, 1200, 1200, 1200, 1200, 1200, 1200, 1200}},
+    {{300, 300, 300, 300, 300, 300, 300, 300},
+     {600, 600, 600, 600, 600, 600, 600, 600},
+     {900, 900, 900, 900, 900, 900, 900, 900},
+     {1200, 1200, 1200, 1200, 1200, 1200, 1200, 1200}},
+    {{1800, 2400, 2400, 3000, 3000, 3000, 3600, 3600},
+     {2400, 2400, 3000, 3600, 3600, 3600, 3600, 3600},
+     {3000, 3000, 3600, 3600, 3600, 3600, 4200, 4200},
+     {3600, 3600, 3600, 4200, 4200, 4200, 4200, 4800}},
+    {{300, 360, 420, 480, 540, 600, 660, 720},
+     {300, 360, 420, 480, 540, 600, 660, 720},
+     {300, 360, 420, 480, 540, 600, 660, 720},
+     {300, 360, 420, 480, 540, 600, 660, 720}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{2400, 2400, 2400, 2400, 3000, 3000, 3000, 3000},
+     {3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3600, 3600, 4200, 4200, 4200, 4200, 4800, 5400},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 5400}},
+    {{0, 0, 0, 0, 0, 0, 0, 0},
+     {0, 0, 0, 0, 0, 0, 0, 0},
+     {0, 0, 0, 0, 0, 0, 0, 0},
+     {600, 600, 600, 600, 600, 600, 600, 600}},
+    {{3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3600, 3600, 4200, 4200, 4200, 4200, 4800, 5400},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 5400}},
+    {{600, 600, 1200, 1200, 1200, 1800, 1800, 2400},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 2400},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3600, 3600, 4200, 4200, 4200, 4200, 4800, 5400},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 5400}},
+    {{600, 600, 1200, 1200, 1200, 1800, 1800, 2400},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 2400},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3600, 3600, 4200, 4200, 4200, 4200, 4800, 5400},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 5400}},
+    {{600, 600, 1200, 1200, 1200, 1800, 1800, 2400},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 2400},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3000, 3600, 3600, 3600, 4200, 4200, 4800, 5400},
+     {3600, 3600, 4200, 4200, 4200, 4200, 4800, 5400},
+     {4200, 4200, 4200, 4200, 4800, 4800, 4800, 5400}},
+    {{300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300}},
+    {{1800, 1800, 1800, 1800, 2400, 2400, 2400, 2400},
+     {2400, 2400, 2400, 2400, 3000, 3000, 3000, 3000},
+     {3000, 3000, 3000, 3000, 3600, 3600, 3600, 3600},
+     {3600, 3600, 3600, 3600, 4200, 4200, 4200, 4200}},
+    {{600, 600, 600, 600, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1200, 1800, 1800, 1800, 1800},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{1800, 1800, 1800, 1800, 2400, 2400, 2400, 2400},
+     {2400, 2400, 2400, 2400, 3000, 3000, 3000, 3000},
+     {3000, 3000, 3000, 3000, 3600, 3600, 3600, 3600},
+     {3600, 3600, 3600, 3600, 4200, 4200, 4200, 4200}},
+    {{600, 600, 1200, 1200, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 1800},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{600, 600, 1200, 1200, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 1800},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300}},
+    {{600, 600, 1200, 1200, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 1800},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300}},
+    {{600, 600, 1200, 1200, 1200, 1200, 1200, 1200},
+     {1200, 1200, 1200, 1800, 1800, 1800, 1800, 1800},
+     {1200, 1200, 1800, 1800, 1800, 1800, 2400, 2400},
+     {1800, 1800, 1800, 1800, 1800, 2400, 2400, 3000}},
+    {{300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300},
+     {300, 300, 300, 300, 300, 300, 300, 300}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+    {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}},
+};
+
+u8 D_006FB3E0[48][4] = {
+    {0, 0, 0, 0},          {1, 1, 0, 0},          {2, 2, 0, 0},          {3, 3, 0, 0},          {4, 4, 5, 0},
+    {5, 5, 0x14, 0},       {6, 6, 8, 0},          {7, 7, 0x1E, 0},       {8, 8, 0, 0},          {9, 9, 0, 0},
+    {0x0A, 0x0A, 5, 0},    {0x0B, 0x0B, 0x0A, 0}, {0x0C, 0x0C, 0x14, 0}, {0x0D, 0x0D, 0x28, 0}, {0x0E, 0x0E, 0, 0},
+    {0x0F, 0x0F, 0, 0},    {0x10, 0x10, 0, 0},    {0x11, 0x11, 0, 0},    {0x12, 0x12, 0x0A, 0}, {0x13, 0x13, 0x0A, 0},
+    {0x14, 0x14, 0x14, 0}, {0x15, 0x15, 0x14, 0}, {0x16, 0x16, 0x19, 0}, {0x17, 0x17, 0x19, 0}, {0x18, 0x18, 0, 0},
+    {0x19, 0x19, 0, 0},    {0x1A, 0x1A, 0, 0},    {0x1B, 0x1B, 0x0A, 0}, {0x1C, 0x1C, 2, 0},    {0x1D, 0x1D, 5, 0},
+    {0x1E, 0x1E, 8, 0},    {0x1F, 0x1F, 0x14, 0}, {0x20, 0x20, 0, 0},    {0x21, 0x21, 0, 0},    {0x22, 0x22, 0, 0},
+    {0x23, 0x23, 0, 0},    {0x24, 0x24, 0, 0},    {0x25, 0x25, 0, 0},    {0x26, 0x26, 0, 0},    {0x27, 0x27, 0, 0},
+    {0x28, 0x28, 0, 0},    {0x29, 0x29, 0, 0},    {0x2A, 0x2A, 0, 0},    {0x2B, 0x2B, 0, 0},    {0x2C, 0x2C, 0, 0},
+    {0x2D, 0x2D, 0, 0},    {0, 0, 0, 0},          {0, 0, 0, 0},
+};
+#endif
 
 /* Where o's bone b is (its position when it has no skeleton).
    File 1 only. */
@@ -456,7 +1387,7 @@ void Char_TurnHead(DrawObjFull *o, s16 *ang) {
     x = o->headAngle[0];
     y = o->headAngle[1];
     func_00340310(o->headAngleSet[0] = x, o->headAngleSet[1] = y, ANG(bones[0x15]->cur[1][2]),
-            (Mat44 *)bones[0x15]->local);
+                  (Mat44 *)bones[0x15]->local);
     neck = bones[0x14];
     flCalcTransSISub(bones[0x15], neck->world[0], neck->cur[0][0], neck->cur[0][1], neck->cur[0][2]);
     flmatCopy(o->headMtx, bones[0x15]->local[0]);
@@ -768,17 +1699,17 @@ extern u16 D_0038AE12[];
 void Log_EventRecordWithValues();
 typedef struct {
     u8 pad0[0x148];
-    u8 attackerKind;    /* 0x148 */
-    u8 attackerSlot;    /* 0x149 */
-    u8 attackerKind2;   /* 0x14A */
-    u8 attackerSlot2;   /* 0x14B */
+    u8 attackerKind; /* 0x148 */
+    u8 attackerSlot; /* 0x149 */
+    u8 attackerKind2; /* 0x14A */
+    u8 attackerSlot2; /* 0x14B */
     u8 pad14C[CHR(0xB3C) - CHR(0x14C)];
     DrawObjFull *target; /* 0xB3C */
 } ReportView;
 typedef struct {
     u8 pad0[CHR(0x1096)];
-    u8 hitBy;           /* 0x1096 */
-    u8 hitTo;           /* 0x1097 */
+    u8 hitBy; /* 0x1096 */
+    u8 hitTo; /* 0x1097 */
 } HitLinkView;
 #endif
 /* o was hit by its attacker (unkB24) on behalf of player 0x149 (or 0x14B): an online hit counts
@@ -872,8 +1803,8 @@ void Net_ReportHit(DrawObjFull *o) {
 #else
         Log_EventRecordWithValues(8, q->character, 0);
 #endif
+        }
     }
-}
 #ifdef VERSION_F2
 }
 #endif
@@ -1068,7 +1999,7 @@ void Face_UpdateEyes(DrawObjFull *o, u8 n) {
     s16 b;
     s16 j;
 #if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
-    s16 k;    /* match: the US and PAL File 1 discs keep k in memory and j in a register, the other way round */
+    s16 k; /* match: the US and PAL File 1 discs keep k in memory and j in a register, the other way round */
 #endif
     FlBone **bp;
     f32 *e;
@@ -1429,7 +2360,8 @@ void Char_GetStepTo(DrawObjFull *o, f32 *to, f32 *step, u32 frames) {
     d[0] = to[0] - o->pos[0];
     d[1] = to[1] - o->pos[1];
     d[2] = to[2] - o->pos[2];
-    if (!(Math_SafeSqrt((*(Vec3 *)d).x * (*(Vec3 *)d).x + (*(Vec3 *)d).y * (*(Vec3 *)d).y + (*(Vec3 *)d).z * (*(Vec3 *)d).z) <= 500.0f)) {
+    if (!(Math_SafeSqrt((*(Vec3 *)d).x * (*(Vec3 *)d).x + (*(Vec3 *)d).y * (*(Vec3 *)d).y +
+                        (*(Vec3 *)d).z * (*(Vec3 *)d).z) <= 500.0f)) {
         o->pos[0] = to[0];
         o->pos[1] = to[1];
         o->pos[2] = to[2];
@@ -1543,8 +2475,8 @@ void Char_UpdateBleedPoison(DrawObjFull *o) {
                 o->poisonTick = hurt;
             }
             if (o->poisonTick != 0) {
-                if (--o->poisonTick == 0 && admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(
-                        o)) {
+                if (--o->poisonTick == 0 &&
+                    admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(o)) {
                     gate_actor_health_adjustment_and_refresh_remote_class_candidate(o, 5, 0);
                     if (o->hp == 0) {
                         o->hp = 1;
@@ -1649,11 +2581,11 @@ s32 Player_UpdateVirus(DrawObjFull *o) {
 #else
     if (o->status & 0x10) {
 #endif
-        rate = 60.0f;
-    }
-    if (o->character == 2 && o->motionKind == 0x41 && o->act[2] >= 3) {
-        rate = 10.0f;
-    }
+            rate = 60.0f;
+        }
+        if (o->character == 2 && o->motionKind == 0x41 && o->act[2] >= 3) {
+            rate = 10.0f;
+        }
 #ifdef VERSION_F2
     }
     if (o->motionKind == 0x46) {
@@ -1674,9 +2606,9 @@ s32 Player_UpdateVirus(DrawObjFull *o) {
 #ifdef VERSION_F2
         if (disabled_feature_query_zero(0xAD) == 0) {
 #endif
-        if (is_locally_controlled_actor(o) == 1) {
-            show_virus_meter();
-        }
+            if (is_locally_controlled_actor(o) == 1) {
+                show_virus_meter();
+            }
 #ifdef VERSION_F2
         }
         add = add * rate / (f32)(gOptions.halfRate ? 30 : 60);
@@ -1946,8 +2878,8 @@ f32 Char_GetCritFactor(DrawObjFull *o, u8 *item) {
    hurt (unk544) or out (status 0x80) it goes to action 3 step 0x11 / 0x10 instead.
    File 1 only. */
 void Char_KnockDown(DrawObjFull *o) {
-    s32 front = (u16)((s16)func_00346C50(o->pos, (f32 *)(FIELD((u8 *)o->model, u8 *, 0x874) + 0x30)) -
-                      o->unk92 + 0x4000) < 0x8000;
+    s32 front = (u16)((s16)func_00346C50(o->pos, (f32 *)(FIELD((u8 *)o->model, u8 *, 0x874) + 0x30)) - o->unk92 +
+                      0x4000) < 0x8000;
 
     if (o->hp == 0 && !(o->status & 0x80)) {
         if (o->type == 1) {
@@ -1992,8 +2924,8 @@ void Char_KnockDown(DrawObjFull *o) {
    blend, and act[3] keeps whether it was. "Out" is status 0x20 here.
    File 2 only. */
 void Char_KnockDownF2(DrawObjFull *o, s32 quick) {
-    s32 front = (u16)((s16)func_00346C50(o->pos, (f32 *)(FIELD((u8 *)o->model, u8 *, 0x874) + 0x30)) -
-                      o->unk92 + 0x4000) < 0x8000;
+    s32 front = (u16)((s16)func_00346C50(o->pos, (f32 *)(FIELD((u8 *)o->model, u8 *, 0x874) + 0x30)) - o->unk92 +
+                      0x4000) < 0x8000;
 
     if (o->hp == 0 && !(o->status & 0x20)) {
         if (o->type == 1) {
@@ -2087,8 +3019,7 @@ void Char_GuardBlockFrontHit(DrawObjFull *o) {
     Vec3 dir = gGuardAheadDir;
     DrawObjFull *hitter;
 
-    if (o->type == 0 && o->character == 1 && (o->motionKind == 0x41 || o->motion == 0x1049) &&
-        o->hitStrength != 2) {
+    if (o->type == 0 && o->character == 1 && (o->motionKind == 0x41 || o->motion == 0x1049) && o->hitStrength != 2) {
         /* match: a switch, not an if; it puts the call after the partner case. */
         switch (o->hitterType) {
         case 9:
@@ -2689,8 +3620,7 @@ s32 Char_ProbeAhead(DrawObjFull *o, s32 mask, s32 b, f32 dist) {
     p[0] = o->pos[0] + dist * func_003400C0(o->unk92);
     p[2] = o->pos[2] + dist * func_00340100(o->unk92);
     p[1] = 10.0f + o->pos[1];
-    o->probeHitSomething = Grid_ShortenSegment(
-            o->pos, p, o->probeHit, o->probeNormal, mask, b, &kind);
+    o->probeHitSomething = Grid_ShortenSegment(o->pos, p, o->probeHit, o->probeNormal, mask, b, &kind);
     if (o->probeHitSomething) {
 #ifdef VERSION_F2
         return kind;
@@ -3022,7 +3952,6 @@ void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone) {
 #pragma pop
 #endif
 
-
 /* Action 1 (standing, walking): its step, unless held (0xBA4 & 4).
    File 1 only. */
 void Char_RunStep(DrawObjFull *o) {
@@ -3090,7 +4019,7 @@ void Player_SetStickButtons(DrawObjFull *o) {
     walk = hold;
     eight = 0;
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
-    if (o->unkBD0 || D_0048C01D[0]) {    /* SLES_515.89 has File 2's test */
+    if (o->unkBD0 || D_0048C01D[0]) { /* SLES_515.89 has File 2's test */
 #else
     if (o->unkBD0 || ((o->status & 0x80) && D_0048C01D[0])) {
 #endif
@@ -3525,7 +4454,7 @@ void Player_Step(DrawObjFull *o) {
 #else
             Char_HandleJointRequest(o);
 #endif
-            if (is_locally_controlled_actor(o) == 1) {
+                if (is_locally_controlled_actor(o) == 1) {
                 if (D_0048BF7E[0] == 0) {
 #ifdef VERSION_F2
                     D_006DEC90[o->act[0]](o);
@@ -3746,7 +4675,7 @@ void Char_TakePendingHit(DrawObjFull *o) {
         o->act[3] = 0;
         Char_SaveStart(o);
 #ifdef VERSION_F1_PAL
-        memset((u8 *)o + 0xB34, 0, 0x18);    /* SLES_515.89 keeps these 0x18 bytes after the ones it adds */
+        memset((u8 *)o + 0xB34, 0, 0x18); /* SLES_515.89 keeps these 0x18 bytes after the ones it adds */
 #else
         memset(&o->unk_B1C_2, 0, 0x18);
 #endif
@@ -4613,7 +5542,7 @@ void Char_StepPickUp(DrawObjFull *o) {
         break;
     case 3:
         if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E76F0[(u8)o->motionGroup][cond][o->act[3]],
-                o->motionSpeed) != 0) {
+                                                             o->motionSpeed) != 0) {
             o->act[2]++;
             o->timer0 = gOptions.halfRate != 0 ? 600 : 1200;
             if (is_session_submode_1_or_2() == 1) {
@@ -4691,8 +5620,8 @@ void Char_StepPickUp(DrawObjFull *o) {
                 break;
             }
             o->act[2]++;
-            if ((s8)execute_single_inventory_admission_result_candidate(o, o->wantItem, o->itemPlace,
-                    o->itemFound) == 0) {
+            if ((s8)execute_single_inventory_admission_result_candidate(o, o->wantItem, o->itemPlace, o->itemFound) ==
+                0) {
                 clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->wantItem);
             }
             break;
@@ -4911,11 +5840,11 @@ void Char_StepDoor(DrawObjFull *o) {
         break;
     case 6:
         if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].frame[(u8)o->motionGroup],
-                o->motionSpeed) != 0) {
+                                                             o->motionSpeed) != 0) {
             Actor_StartDoorModelProgram(o, o->doorModel);
         }
         if (o->type == 0 && animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].open,
-                o->motionSpeed) != 0) {
+                                                                             o->motionSpeed) != 0) {
             Char_SetStopStatus(o);
         }
         if ((s8)tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
@@ -5036,10 +5965,12 @@ s32 Char_SlideToDoorSpot(DrawObjFull *o) {
             if (w & 0xF000) {
                 ref = *Char_GetMotionRef(o, w & 0xFFFF);
                 Char_UnpackMotionRef(o, &info, &ref);
-                configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, info.frame1, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
+                configure_animation_from_actor_resource518_then_store_selected_motion_halfword(
+                    o, info.frame1, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
                 FIELD(o, f32, 0x388) = 0.0f;
             } else if (w & 0xFFF) {
-                configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, w & 0xFFF, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
+                configure_animation_from_actor_resource518_then_store_selected_motion_halfword(
+                    o, w & 0xFFF, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
                 FIELD(o, f32, 0x388) = 0.0f;
             }
             o->timer3 = gOptions.halfRate != 0 ? o->motionTracks[0].endFrame / 2.0f : o->motionTracks[0].endFrame;

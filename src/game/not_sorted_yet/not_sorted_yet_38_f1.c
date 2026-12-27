@@ -77,11 +77,17 @@ typedef struct {
     u8 pad[0x60];
     s32 idx;
 } IdxView;
-extern PosPair D_007083E0;
-extern PosPair D_00708400;
 void create_pose_shot(s32 a, f32 *m, Vec3 *pos, s32 b);
 void *Effect_SpawnStandard(void *m, Vec3 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(Vec3 *pos);
+
+PosPair D_007083E0 = {
+    { { 6365.0f, 170.0f, 7902.0f }, { 8545.0f, 175.0f, 7835.0f } },
+};
+
+PosPair D_00708400 = {
+    { { 6365.0f, 170.0f, 7902.0f }, { 8545.0f, 175.0f, 7835.0f } },
+};
 
 /* Slides a model slot along a keyframed horizontal path in two moves with a delay between them, tells the job that
    started it when each move is done, and releases the slot at the end.

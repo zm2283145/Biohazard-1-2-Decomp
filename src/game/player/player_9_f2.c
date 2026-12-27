@@ -44,7 +44,6 @@ s32 conditionally_encode_actor_action_and_flush_changed_record_candidate();
 extern s8 D_24B2CC;
 extern s8 D_24B2F4;
 extern f32 D_007201F8[];
-extern f32 D_00720200[];
 void func_00654000(ActorF2 *a);
 s8 func_00654140(ActorF2 *a);
 /* match: declared without its argument, because the original calls it without setting one (a0 is left over). */
@@ -69,6 +68,10 @@ void func_006F6E50(ActorF2 *a);
 void func_006F6CE0(ActorF2 *a);
 s32 func_00708D00();
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
+
+f32 D_00720200[4] = {
+    2450.0f, 0.0f, 0.0f, 0.0f,
+};
 
 /* Walk action handler: step 0 starts motion 2 and refreshes the route goal. Step 1 ends through Enemy_PickNextAction
    when its

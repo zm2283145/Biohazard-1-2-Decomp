@@ -23,10 +23,3 @@ ActorHitSphere D_006FE470[] = {
     { { 0.0f, 75.0f, 0.0f }, 50.0f, 0 },
     { { 0.0f,  0.0f, 0.0f }, -1.0f, 0 },
 };
-
-void *D_006FE498[] = { D_006FE410, D_006FE440, D_006FE470 };
-
-/* Effect positions relative to the actor at destruction and on hits. */
-Vec3 D_006FE4A8 = { 0.0f, -35.0f, 0.0f };
-Vec3 D_006FE4B8 = { 200.0f, 50.0f, -50.0f };
-Vec3 D_006FE4C8 = { 0.0f, 100.0f, -150.0f };

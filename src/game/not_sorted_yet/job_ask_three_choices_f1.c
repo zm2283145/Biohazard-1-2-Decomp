@@ -29,7 +29,6 @@ typedef struct {
     u32 flagC;          /* 0x70 */
 } ChoiceWork;
 
-extern Vec3 D_006D5380;
 extern s32 gMenuPad[];
 extern s32 D_0048C020[];
 extern u8 D_0048C019[];
@@ -51,6 +50,11 @@ void request_bank2_sound_remapped(Vec3 *pos, s32 a);
 /* Three-choice menu tick: step 0 opens it, step 1 moves the cursor and confirms or cancels, step 2 picks the reply by the choice and the flags set, then step 3 closes it. */
 void Job_AskThreeChoicesThenReply(ChoiceWork *w);
 extern u32 D_48AC10[];
+
+Vec3 D_006D5380 = {
+    5776.0f, -658.0f, 2710.0f,
+};
+
 #ifdef VERSION_F1
 static inline u32 MaskAnd(u32 w, u32 m) { return w & m; }
 void Job_AskThreeChoicesThenReply(ChoiceWork *w) {

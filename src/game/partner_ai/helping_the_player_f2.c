@@ -19,9 +19,12 @@ typedef struct {
     s8 v[8][3];
 } ChoiceOrder;
 
-extern ChoiceOrder D_007EFFE0;
 extern f32 D_00728774[];
 extern Vec3 D_008055E0[];       /* by character: the lead's place the partner walks to */
+
+ChoiceOrder D_007EFFE0 = {
+    { { 2, 4, 3 }, { 4, 2, 3 }, { 4, 3, 2 }, { 3, 4, 2 }, { 4, 2, 3 }, { 2, 4, 3 }, { 4, 2, 3 }, { 3, 4, 2 } },
+};
 
 /* The item among slots the partner should pick for the lead: for characters 3 and 7 first by the lead's
    state (low health, status, the partner's status), then by what it can load, by the character's

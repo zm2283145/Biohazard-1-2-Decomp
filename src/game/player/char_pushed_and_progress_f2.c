@@ -7,6 +7,13 @@
 #include "enums/actor_type.h"
 #include "char_pushed_and_progress_f2.h"
 
+f32 D_00728440[4] = {
+    0.0f,
+    0.3f,
+    0.5f,
+    0.8f,
+};
+
 /* Moves a player that another machine runs along to where that machine says it is. Returns 2 while it moves, 1 on its
    last frame, 0 when there is nothing to do.
    Runs when Players_Update calls it.
