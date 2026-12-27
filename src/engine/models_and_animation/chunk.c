@@ -342,8 +342,8 @@ void plCreateMotionFromAANSub_SRT(void *p, MotionAnim *a, MotionFileTrack *m, s3
     MotionTrack *tracks;
     MotionFileTrack *t;
     s32 n = m->count;
-    MotionTrack *k;
     u32 type;
+    MotionTrack *k;
     s32 i;
 
     a->n = n;

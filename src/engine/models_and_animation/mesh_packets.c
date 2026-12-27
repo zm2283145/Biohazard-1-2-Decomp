@@ -441,8 +441,8 @@ void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
     s32 j;
     u32 base;
     u32 unpackPos;
-    s32 cnt;
     s32 lastA;
+    s32 i;
     s32 curA;
     s32 lastB;
     s32 curB;
@@ -455,23 +455,23 @@ void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
     u32 regs;
     u32 nreg;
     Vu1ProgInfo *info = entry->shader_ptr;
+    u32 *walk;
     s32 bits = gVu1ProgLayouts[info->layout][1];
     s32 boneIdx[4] = {0};
     s32 boneWt[4] = {0};
     u32 starts[32];
     s32 toggle;
+    u32 *w;
     u32 limit;
-    s32 i;
     s32 k;
     u32 out;
     u32 tag;
+    s32 cnt;
     u16 *stream;
-    u32 *walk;
-    u32 *w;
+    MeshVtxTex *texVtx;
     f32 *weightOut;
     u32 *lastQw;
     MeshVtxCol *colVtx;
-    MeshVtxTex *texVtx;
     MeshVtxSkin *skinVtx;
 
     for (i = 0; i < 32; i++) {

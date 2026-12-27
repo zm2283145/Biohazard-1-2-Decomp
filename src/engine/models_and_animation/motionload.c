@@ -11,6 +11,13 @@
 #include "model.h"
 #include "vu0.h"
 
+/* Where the scratch area for models starts in the work memory. */
+#ifdef VERSION_F1_PAL
+#define MODEL_WORK 0x3FF000
+#else
+#define MODEL_WORK 0x2FF000
+#endif
+
 extern char D_00238490[];
 #ifdef VERSION_F2   /* File 2's name */
 #define D_48C070 D_0048C070
@@ -617,7 +624,7 @@ void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind) {
     if (kind == 0) {
         bp = (BodyParts *)D_00389750;
     } else {
-        bp = (BodyParts *)((u32)gOptionsWorkMemory[0] + 0x2FF000);
+        bp = (BodyParts *)((u32)gOptionsWorkMemory[0] + MODEL_WORK);
     }
     m->nblocks = plAHIGetModelNum(motion);
     bp->nroots = plAHIGetTreeNum(motion);

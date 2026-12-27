@@ -310,7 +310,7 @@ void cnLBS_Init_LobbyBgBurstProcess(void) {
    Returns the slot, -1 when there is none.
    Both games. */
 // src: MH1 0x005AD310
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(CNET_WEST_F2)
 /* US File 1 takes the result by address, copies it, and matches the reply's command as well as its sequence. */
 int __cnetSub_Return_BgProcess(CNET_RES *pres, int mode, int slot) {
     CNET_RES res = *pres;

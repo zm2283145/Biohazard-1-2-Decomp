@@ -851,3 +851,9 @@ main,0x114DF0,getpid,
 main,0x114DF8,kill,
 main,0x208EF0,_impure_ptr,
 main,0x36E75C,errno,
+main,0x1B0400,begin_online_loading,regional/files_and_disc/online_loading_us.c
+main,0x1B0440,end_online_loading,regional/files_and_disc/online_loading_us.c
+main,0x1B0480,update_loading_screen,regional/files_and_disc/online_loading_us.c
+main,0x2B8470,gLoadingLocked,
+main,0x2B8478,gLoadingOnline,
+main,0x2B8480,gLoadingNoPicture,

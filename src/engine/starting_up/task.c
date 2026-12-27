@@ -8,6 +8,21 @@
 #include "options.h"
 #include "game.h"
 
+/* The numbers of the overlays with the online and the offline game's code. */
+#if defined(VERSION_F1_PAL)
+#define OVL_ONLINE 9
+#define OVL_OFFLINE 4
+#elif defined(VERSION_F1_US)
+#define OVL_ONLINE 8
+#define OVL_OFFLINE 9
+#elif defined(VERSION_F2)
+#define OVL_ONLINE 9
+#define OVL_OFFLINE 8
+#else
+#define OVL_ONLINE 7
+#define OVL_OFFLINE 8
+#endif
+
 extern s8 gPendingMainOverlay;    /* overlay to load next frame (slot 0x540000), -1 none */
 extern s8 gPendingSecondOverlay;    /* overlay to load next frame (slot 0x820000), -1 none */
 void D_540080(Task *t);          /* DEMO.BIN */
@@ -122,13 +137,9 @@ void go_to_game(void) {
 
     replace_resident_callback_slot(D_5CD580, 4);
     if (online == 1) {
-#ifdef VERSION_F2
-        request_overlays(2, 9);
-#else
-        request_overlays(2, 7);
-#endif
+        request_overlays(2, OVL_ONLINE);
     } else if (online == 0) {
-        request_overlays(2, 8);
+        request_overlays(2, OVL_OFFLINE);
     }
 }
 
@@ -137,11 +148,7 @@ void go_to_game(void) {
 void go_to_network_screens(void) {
     get_session_mode_byte();
     replace_resident_callback_slot(D_599570, 4);
-#ifdef VERSION_F2
-    request_overlays(3, 9);
-#else
-    request_overlays(3, 7);
-#endif
+    request_overlays(3, OVL_ONLINE);
 }
 
 /* Goes to the network screens through their other task, with overlays 3 and 7.

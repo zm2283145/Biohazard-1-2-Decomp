@@ -18,6 +18,14 @@ extern s32 gPowerOffSema;          /* its semaphore */
 extern s32 gPowerOffThread;          /* the thread */
 extern s32 _gp;
 void *sceCdPOffCallback(void (*func)(void *), void *data);
+void *scePowerOffHandler(void (*func)(void *), void *data);
+
+/* The US and PAL games wait for the power button through the HDD library's handler instead of the CD/DVD library's. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define SET_POWER_OFF_HANDLER scePowerOffHandler
+#else
+#define SET_POWER_OFF_HANDLER sceCdPOffCallback
+#endif
 
 /* Starts the thread that waits for the console's power-off (PowerOffThread, woken through the semaphore by the
    CD/DVD library's power-off callback).
@@ -38,20 +46,27 @@ void ps2HddPowerOffSet(void) {
     tp.initPriority = 1;
     gPowerOffThread = CreateThread(&tp);
     StartThread(gPowerOffThread, (void *)gPowerOffSema);
-    sceCdPOffCallback(PowerOffHandler, (void *)gPowerOffSema);
+    SET_POWER_OFF_HANDLER(PowerOffHandler, (void *)gPowerOffSema);
 }
 
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
 void Movie_StopAndSilence(void);        /* GAME.BIN */
 extern char D_0023DF98[], D_0023DFA0[], D_0023DFB8[];
 extern s32 D_0024ADD4;         /* File 2: the power-off request's drive status */
+#ifdef VERSION_F2_PAL
+extern s32 gPowerOffRequested;
+#endif
 
 /* Once woken: closes the files on the HDD and switches the expansion bay off through its driver (with no HDD,
    directly), then switches the console off through the CD/DVD drive.
-   File 2 only. */
+   File 2, and File 1 in the US. */
 void PowerOffThread(void *sema) {
     WaitSema((s32)sema);
+#ifdef VERSION_F2_PAL
+    gPowerOffRequested = 1;
+#else
     Movie_StopAndSilence();
+#endif
     if (sceSifSearchModuleByName(D_0023DF98) >= 0) {
         D_0024ADD4 = sceDevctl(D_0023DFA0, 0x4807, NULL, 0, NULL, 0);
         switch (D_0024ADD4) {

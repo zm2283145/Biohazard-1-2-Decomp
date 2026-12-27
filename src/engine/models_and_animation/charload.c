@@ -7,6 +7,13 @@
 #include "object.h"
 #include "model.h"
 
+/* Where the scratch area for models starts in the work memory. */
+#ifdef VERSION_F1_PAL
+#define MODEL_WORK 0x3FF000
+#else
+#define MODEL_WORK 0x2FF000
+#endif
+
 void flSetRenderState(s32 cmd, u32 arg);
 void set_current_asset_registry_key(s32 base);
 void load_texture_list_file(u32 arg, s32 id);
@@ -348,7 +355,7 @@ void load_scenario_effects(void) {
     D_00363950.unk20 = 0;
     D_00363950.unk24 = 0;
     D_00363950.model = &D_00389750;
-    buf = (u8 *)(gOptions.workMemory + 0x2FF000);
+    buf = (u8 *)(gOptions.workMemory + MODEL_WORK);
     memset(name, 0, 0x20);
     sprintf(name, D_002382E0, gOptions.scenario);
     if (gOptions.useArchives != 0) {
@@ -713,14 +720,14 @@ void load_file_list_screen_model(void) {
     language = gOptionsScenario[0];
     sprintf(model, D_00238310, language);
     sprintf(picture, D_00238320, language);
-    slot = (Slot1468 *)(gOptions.workMemory + 0x2FF000);
+    slot = (Slot1468 *)(gOptions.workMemory + MODEL_WORK);
     slot->buf = record_pool_reserve(0x200, 0xA);
     slot->unk818 = NULL;
-    screen = (EffectData *)(gOptions.workMemory + 0x301000);
+    screen = (EffectData *)(gOptions.workMemory + MODEL_WORK + 0x2000);
     screen->model = slot;
     screen->unk20 = 0;
     screen->unk24 = 0;
-    screen->unk1C = (u8 *)(gOptions.workMemory + 0x301100);
+    screen->unk1C = (u8 *)(gOptions.workMemory + MODEL_WORK + 0x2100);
     if (gOptions.useArchives == 0) {
         load_model_by_file_name(gOptionsScenario[0], -1, slot, 2);
     } else {
@@ -728,7 +735,7 @@ void load_file_list_screen_model(void) {
         sprintf(picture, D_00238340, language);
     }
     gfx_decode_image_dispatch(picture, screen->unk1C, 0x10001, 0);
-    screen->unk1C = (u8 *)(gOptions.workMemory + 0x301500);
+    screen->unk1C = (u8 *)(gOptions.workMemory + MODEL_WORK + 0x2500);
 }
 
 

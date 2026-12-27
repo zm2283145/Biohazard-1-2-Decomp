@@ -341,13 +341,14 @@ EXTRA_REGION_DEFINES = {
     ("f2", "US"): (" -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST -DVERSION_F2_US -DVERSION_F1_US",),
     ("f2", "PAL"): (" -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST -DVERSION_F2_PAL -DVERSION_F1_US",
                     " -DNETFRONT_REGIONAL -DVERSION_F2_PAL -DVERSION_F1_PAL"),
+    ("f1", "US"): (" -DVERSION_F1_US -DVERSION_F1_US_200",),
     ("f1", "PAL"): (" -DVERSION_F1_PAL -DVERSION_F1_US",),
 }
 
 
-def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, allow_fail=False):
+def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, region=None, allow_fail=False):
     import os
-    from us_gameplay import regional_flags
+    from us_gameplay import PAL_BUILD, PAL_OLD_BUILD, regional_flags
 
     files = defaultdict(list)
     for row in rows:
@@ -360,6 +361,8 @@ def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, allow_
         cc, flags = build.compiler_for(ROOT / source, game)
         if not cc.startswith("mwcps2"):
             continue
+        if (game, region) == ("f2", "PAL") and cc == PAL_OLD_BUILD:
+            cc = PAL_BUILD  # PAL File 2 came later and used the July build throughout, as in us_gameplay.py
         if "-sdatathreshold" in flags:
             flags = re.sub(r"-sdatathreshold\s+\S+", "-sdatathreshold 0", flags)
         else:
@@ -393,7 +396,8 @@ def regional_functions(game, elf, module, rows, region):
     layouts. A function of such an object earns credit only through the same placement and
     link checks as a Japanese object.
     """
-    yield from _compile_mwcc_module(game, elf, module, rows, REGION_DEFINES.get((game, region), ""), region)
+    yield from _compile_mwcc_module(game, elf, module, rows, REGION_DEFINES.get((game, region), ""), region,
+                                    region=region)
 
 
 def extra_regional_variants(game, elf, module, rows, region, jp_data):
@@ -402,7 +406,7 @@ def extra_regional_variants(game, elf, module, rows, region, jp_data):
     variants = []
     for idx, defs_str in enumerate(EXTRA_REGION_DEFINES.get((game, region), ())):
         fns = [f for _, obj, members in _compile_mwcc_module(game, elf, module, rows, defs_str,
-                                                             f"{region}_v{idx}", allow_fail=True)
+                                                             f"{region}_v{idx}", region=region, allow_fail=True)
                for _, f in object_functions(obj, members, elf, None, jp_data)]
         if fns:
             variants.append(fns)
@@ -891,7 +895,7 @@ def _game_callee_map(game, region, donors_game, source):
             f.name: f
             for _, obj, mem in _compile_mwcc_module(game, elf, "game_callees", members,
                                                     REGION_DEFINES.get((game, region), ""),
-                                                    f"{region}_game", allow_fail=True)
+                                                    f"{region}_game", region=region, allow_fail=True)
             for _, f in object_functions(obj, mem, elf, None, jp_game_data)
         }
         _GAME_CALLEE_CACHE[key] = fn_map

@@ -53,13 +53,13 @@ extern char gBackslash[];   /* "\\" */
    Both games. */
 void set_up_file_systems(const char *host, const char *dvd) {
     gRoomPrefix[0] = 0;
-    gFileSystem = 0;
     gSoundPrefix[0] = 0;
     gFileRoot[0] = 0;
     gFsRoots[0][0] = 0;
     gFsRoots[1][0] = 0;
     gLoadedFileList[0][0] = 0;
     gLoadedFileList[1][0] = 0;
+    gFileSystem = 0;
     if (host != NULL) {
         printf(gSetupHostMsg);
         memset(gHostFsParams, 0, sizeof(gHostFsParams));

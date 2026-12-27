@@ -9,6 +9,8 @@
 #include "sprite2d.h"
 #include "src/engine/memory_cards/save_work.h"
 
+extern u8 D_491341[];     /* the voice member playing now */
+
 
 /* An entry of a sound table: how to play it, and the sound or stream. */
 typedef struct {
@@ -170,7 +172,7 @@ s32 play_sound_table_entry(s32 a, s32 b) {
     case 9:
     case 10:
     case 11:
-        cur = *(u8 *)0x491341;
+        cur = D_491341[0];
         if (cur == 0 || cur != kind - 3) {
             request_voice_member(0, kind - 4);
         }
@@ -428,7 +430,7 @@ s32 card_confirm_msg37(SaveScreenWork *w) {
         /* fallthrough */
     case 1:
         pressed = w->pressed;
-        if (pressed & 0x20) {
+        if (pressed & PAD_OK) {
             request_card_confirm_sound();
             w->yesNo = 0;
             if (w->cursor == 1) {
@@ -502,7 +504,7 @@ s32 card_confirm_msg38(SaveScreenWork *w) {
         /* fallthrough */
     case 1:
         pressed = w->pressed;
-        if (pressed & 0x20) {
+        if (pressed & PAD_OK) {
             request_card_confirm_sound();
             w->yesNo = 0;
             if (w->cursor == 1) {

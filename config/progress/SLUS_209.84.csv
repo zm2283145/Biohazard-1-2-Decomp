@@ -105,7 +105,7 @@ address,size,name,source
 0x593100,380,Hit_RecordActorPair,src/game/combat/hit_shapes/hit_shapes.c
 0x593280,92,restore_packet_response_serial,src/game/not_sorted_yet/not_sorted_yet_19.c
 0x5932e0,436,Coll_NearestTriangleHitInCell,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x5934a0,736,,
+0x5934a0,732,Coll_SegmentCrossTriangle,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x593780,324,Grid_ShortenSegment,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5938d0,580,Coll_Grid0CellsOnSegment,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x593b20,208,Coll_IsBlockedOnGrid0,src/game/not_sorted_yet/collision_and_npc_movement.c
@@ -197,7 +197,7 @@ address,size,name,source
 0x59be10,68,func_00551FF0,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x59be60,84,Shot_DrawAll,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x59bec0,308,create_shot,src/game/not_sorted_yet/not_sorted_yet_12.c
-0x59c000,832,,
+0x59c000,828,Shot_Fire,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x59c340,404,Shot_Create,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x59c4e0,376,Shot_CreateSilent,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x59c660,8,f2_func_005521B0,src/game/not_sorted_yet/not_sorted_yet_f2.c
@@ -3181,7 +3181,7 @@ address,size,name,source
 0x6bf9c0,172,func_0065C8F0,src/game/scripts/scripts_2.c
 0x6bfa70,108,func_0065C9A0,src/game/scripts/scripts_2.c
 0x6bfae0,184,Scr_SetExamine,src/game/scripts/scripts.c
-0x6bfba0,144,,
+0x6bfba0,132,Scr_ResetExamine,src/game/scripts/scripts.c
 0x6bfc30,188,script_op_restart_type_five_byte_parameter_candidate,src/game/scripts/scripts_f2.c
 0x6bfcf0,192,script_op_enable_type_three_four_odd,src/game/scripts/scripts_2.c
 0x6bfdb0,172,script_op_disable_type_three_four_odd,src/game/scripts/scripts_2.c

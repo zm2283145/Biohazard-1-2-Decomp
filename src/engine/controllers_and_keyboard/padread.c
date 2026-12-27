@@ -111,6 +111,33 @@ static s32 scale_stick_axis(u32 v) {
 /* match: needs `#pragma opt_propagation off` (set when matched; not re-tried in the review). */
 #pragma push
 #pragma opt_propagation off
+#ifdef VERSION_F2_PAL
+void compute_stick_angle_and_magnitude(PadStick *s, s16 dead) {
+    f32 rad;
+
+    if ((s->y | s->x) == 0) {
+        rad = 0.0f;
+    } else {
+        rad = atan2(-s->y, s->x);
+        if (rad < 0.0f) {
+            rad += D_00239CB0;
+        }
+    }
+    s->rad = rad;
+    s->angle = 360.0f * (rad / D_00239CB0);
+    s->mag = sqrt((double)(s->x * s->x) + (double)(s->y * s->y));
+    if (s->mag > 0x7F) {
+        s->mag = 0x7F;
+    }
+    if (s->mag < dead) {
+        s->x = 0;
+        s->y = 0;
+        s->rad = 0;
+        s->angle = 0;
+        s->mag = 0;
+    }
+}
+#else
 void compute_stick_angle_and_magnitude(PadStick *s, s16 dead) {
     f32 zero;
     f32 rad;
@@ -139,6 +166,7 @@ void compute_stick_angle_and_magnitude(PadStick *s, s16 dead) {
         s->mag = 0;
     }
 }
+#endif
 #pragma pop
 
 /* Returns the direction bits of a stick pushed past 37, picked from 16 slices of its angle; 0 near the centre.
@@ -363,11 +391,22 @@ s32 decode_controller_packet(s32 port) {
     case 0x08:
     case 0x10:
     case 0x20:
+#ifdef VERSION_F2_PAL
+        b = 0;
+        map = gPadButtonMaps[port];
+#else
         map = gPadButtonMaps[port];
         b = 0;
+#endif
+#ifndef VERSION_F2_PAL
         btn = &gPadRawData[port].buttons;
+#endif
         for (i = 0; i < 16; i++) {
+#ifdef VERSION_F2_PAL
+            if (gPadRawData[port].buttons & map[i].mask) {
+#else
             if (*btn & map[i].mask) {
+#endif
                 b |= gPadButtonBits[i];
             }
         }
@@ -430,5 +469,14 @@ s32 poll_pad_identify(void) {
         }
     }
     flPADFixedAnalogSelectSwitch(1);
+#ifdef VERSION_F1_PAL
+    /* only a pad of type 1 with both sticks will do */
+    if (gPadInputPorts[0].type == 0) {
+        return -2;
+    }
+    if (gPadInputPorts[0].type != 1 || gPadInputPorts[0].flags != 0x73) {
+        return -2;
+    }
+#endif
     return (s8)is_known_pad_in_port0();
 }

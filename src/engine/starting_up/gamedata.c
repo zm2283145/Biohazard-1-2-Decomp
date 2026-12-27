@@ -199,7 +199,11 @@ void zero_motion_stores_reset_id_map(void) {
     for (i = 0; i < 6; i++) {
         clear_500_motion_store(&D_0048E620[i]);
     }
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 0x42; i++) {
+#else
     for (i = sizeof(D_0048C030) - 1; i >= 0; i--) {
+#endif
         D_0048C030[i] = 0xFF;
     }
 }
@@ -307,7 +311,11 @@ void clr_shell_work(void) {
 /* Clears the game's state (gGame) and the block at D_0048AC10.
    Both games. */
 void clear_two_scene_state_blocks(void) {
+    #ifdef VERSION_F1_PAL
+    memset(&gGame, 0, 0xD4);
+#else
     memset(&gGame, 0, VER(sizeof(gGame), 0xD4));
+#endif
     memset(D_0048AC10, 0, sizeof(D_0048AC10));
 }
 
@@ -566,6 +574,12 @@ void release_scene_caches_variant(void) {
     AreaFade_ResetAndClearPause();
 }
 
+#ifdef VERSION_F1_PAL
+#define OVL_FRONT_END 5
+#else
+#define OVL_FRONT_END 3
+#endif
+
 /* Ends a game: stops sound and effects, clears the tasks and the game's work.
    Both games. */
 void return_to_front_end(void) {
@@ -582,13 +596,15 @@ void return_to_front_end(void) {
             clr_shell_work();
         }
     }
-    if (is_overlay_loaded(3, 0)) {
+    if (is_overlay_loaded(OVL_FRONT_END, 0)) {
         clr_shell_work();
     }
     release_scene_subsystems();
     D_0023BB98 = 0;
     empty_room_archive_hook();
+#if !defined(VERSION_F1_US_200) && !defined(VERSION_F1_PAL)
     func_001B69B0();
+#endif
     reset_front_end_graphics();
     start_front_end_task();
 }
@@ -889,7 +905,11 @@ void release_motion_store_pairs(void) {
         set2->unk0 = 0;
         set2->unk1 = 0;
     }
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 0x42; i++) {
+#else
     for (i = sizeof(D_0048C030) - 1; i >= 0; i--) {
+#endif
         D_0048C030[i] = 0xFF;
     }
 }

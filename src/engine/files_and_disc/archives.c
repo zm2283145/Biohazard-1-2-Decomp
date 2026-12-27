@@ -5373,7 +5373,15 @@ void start_default_room_archive(void) {
     gRoomPartition->room = 0;
     gRoomPartition->names = gRoomPartNames;
     gRoomPartition->base = 0;
-#ifdef VERSION_F2
+#if defined(VERSION_F2_US)
+    gRoomPartition->count = 1087;
+#elif defined(VERSION_F2_PAL)
+    gRoomPartition->count = 1122;
+#elif defined(VERSION_F1_US)
+    gRoomPartition->count = 1342;
+#elif defined(VERSION_F1_PAL)
+    gRoomPartition->count = 1367;
+#elif defined(VERSION_F2)
     gRoomPartition->count = 1397;
 #else
     gRoomPartition->count = 1344;

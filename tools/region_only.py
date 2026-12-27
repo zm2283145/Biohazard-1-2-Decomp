@@ -56,7 +56,7 @@ RESULT = ("module", "address", "size", "name", "source")
 DEFINES = {("f1", "US"): ["-DVERSION_F1_US"], ("f1", "PAL"): ["-DVERSION_F1_PAL"],
            ("f2", "US"): ["-DNETFRONT_REGIONAL", "-DMENU_BUTTONS_WEST", "-DVERSION_F2_US"],
            ("f2", "PAL"): ["-DNETFRONT_REGIONAL", "-DMENU_BUTTONS_WEST", "-DVERSION_F2_PAL"]}
-JUNK = 0x7F000000          # where the linker puts the sections this list does not place
+JUNK = 0x0F000000          # where the linker puts the sections this list does not place
 RESIDENT = ("main", "submain", "single")
 BUILT = {}                 # {(version, name): (address, linked code, the disc's bytes there)} of the last verify()
 

@@ -13,6 +13,11 @@ extern u8 D_0023BB7C;
 extern u16 *gCallbackIdTop;          /* top of the id stack */
 extern DrawCb gDrawCallbackPool[0x100]; /* the callbacks; the id stack grows down from here */
 extern s16 gCallbackIdCount;           /* ids on the stack */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern u16 gCallbackIdsEnd[];          /* the US and PAL games keep other variables between the ids and the pool */
+#else
+#define gCallbackIdsEnd ((u16 *)gDrawCallbackPool)
+#endif
 
 extern s32 D_0023BB30;           /* per-frame callbacks registered */
 extern void (*D_0029B0D0[])(void);
@@ -37,7 +42,7 @@ void DrawCb_Init(void) {
 
     plplInit(0xA0, gDrawCallbackBuckets);
     D_0023BB7C = 1;
-    gCallbackIdTop = (u16 *)gDrawCallbackPool;
+    gCallbackIdTop = gCallbackIdsEnd;
     for (id = 255, i = 0; i < 256; i++, id--) {
         *--gCallbackIdTop = id;
     }
@@ -72,7 +77,7 @@ void DrawCb_Reset(void) {
     for (i = 0; i < 256; i++) {
         memset(gDrawCallbackPool, 0, sizeof(DrawCb));
     }
-    gCallbackIdTop = (u16 *)gDrawCallbackPool;
+    gCallbackIdTop = gCallbackIdsEnd;
     for (id = 255, i = 0; i < 256; i++, id--) {
         *--gCallbackIdTop = id;
     }

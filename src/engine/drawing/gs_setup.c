@@ -53,7 +53,14 @@ extern Image gFrameImage;
 
 extern ClearPacket flPs2DrawStart;
 
-extern u64 gDrawEnv[2][20];
+#ifdef VERSION_F2_PAL   /* its packets also copy the back buffer to the front one, stretched to the PAL lines */
+#define DRAW_ENV_WORDS 44
+#define ENV_XYOFFSET 36
+#else
+#define DRAW_ENV_WORDS 20
+#define ENV_XYOFFSET 12
+#endif
+extern u64 gDrawEnv[2][DRAW_ENV_WORDS];
 
 extern struct SysWork flPs2State;
 
@@ -85,10 +92,14 @@ void Gs_SetupDisplay(s32 fbDepth, s32 zDepth, s32 frameMode, s32 tvMode, s32 nar
     s32 frameWidth;
     s32 frameHeight;
     s32 lines;
+#ifndef VERSION_F2_PAL
     u32 size;
+#endif
     u64 *firstEnv;
     u64 *secondEnv;
+#ifndef VERSION_F2_PAL
     u64 fbw;
+#endif
 
     flPs2State.tvMode = tvMode;
     flPs2State.frameMode = frameMode;
@@ -140,10 +151,17 @@ void Gs_SetupDisplay(s32 fbDepth, s32 zDepth, s32 frameMode, s32 tvMode, s32 nar
             break;
         case TV_MODE_PAL_NTSC_HEIGHT:
             sceGsResetGraph(0, 1, 3, 0);
+#ifdef VERSION_F2_PAL
+            frameHeight = 448;
+            lines = 512;
+            flPs2State.dispX = 656;
+            flPs2State.dispY = 72;
+#else
             flPs2State.dispX = 656;
             frameHeight = 448;
             lines = 448;
             flPs2State.dispY = 98;
+#endif
             break;
         case TV_MODE_PAL:
             sceGsResetGraph(0, 1, 3, 0);
@@ -154,10 +172,17 @@ void Gs_SetupDisplay(s32 fbDepth, s32 zDepth, s32 frameMode, s32 tvMode, s32 nar
             break;
         }
     }
+#ifdef VERSION_F2_PAL
+    flWidth = frameWidth;
+    flHeight = frameHeight;
+    flPs2State.fbWidth = frameWidth;
+    flPs2State.fbLines = lines;
+#else
     flPs2State.fbLines = lines;
     flWidth = frameWidth;
     flHeight = frameHeight;
     flPs2State.fbWidth = frameWidth;
+#endif
     switch (flPs2State.fbDepth) {
     case 2:
         flPs2State.fbPsm = GS_PSMCT16;
@@ -176,12 +201,23 @@ void Gs_SetupDisplay(s32 fbDepth, s32 zDepth, s32 frameMode, s32 tvMode, s32 nar
         flPs2State.fbPageH = 32;
         break;
     }
+#ifdef VERSION_F2_PAL
+    flPs2State.fbBlock[0] = Vram_AllocBlock(
+        fbDepth * (flPs2State.fbPageH * (((lines + flPs2State.fbPageH - 1) / flPs2State.fbPageH) *
+                                       (flPs2State.fbPageW *
+                                        ((frameWidth + flPs2State.fbPageW - 1) / flPs2State.fbPageW))))) & 0xFFFF;
+    flPs2State.fbBlock[1] = Vram_AllocBlock(
+        fbDepth * (flPs2State.fbPageH * (((frameHeight + flPs2State.fbPageH - 1) / flPs2State.fbPageH) *
+                                       (flPs2State.fbPageW *
+                                        ((frameWidth + flPs2State.fbPageW - 1) / flPs2State.fbPageW))))) & 0xFFFF;
+#else
     size =
         fbDepth * (flPs2State.fbPageH * (((frameHeight + flPs2State.fbPageH - 1) / flPs2State.fbPageH) *
                                        (flPs2State.fbPageW *
                                         ((frameWidth + flPs2State.fbPageW - 1) / flPs2State.fbPageW))));
     flPs2State.fbBlock[0] = Vram_AllocBlock(size) & 0xFFFF;
     flPs2State.fbBlock[1] = Vram_AllocBlock(size) & 0xFFFF;
+#endif
     switch (flPs2State.zDepth) {
     case 2:
         if (flPs2State.fbDepth == 2) {
@@ -243,6 +279,105 @@ void Gs_SetupDisplay(s32 fbDepth, s32 zDepth, s32 frameMode, s32 tvMode, s32 nar
     flPs2State.field = 1;
     firstEnv = gDrawEnv[0];
     secondEnv = gDrawEnv[1];
+#ifdef VERSION_F2_PAL
+    flPS2DmaAddEndTag((u128 *)firstEnv, 21, 0, 0);
+    flPS2DmaAddEndTag((u128 *)secondEnv, 21, 0, 0);
+    firstEnv[2] = 0x1000000000008014;
+    firstEnv[3] = GIF_REG_AD;
+    secondEnv[2] = 0x1000000000008014;
+    secondEnv[3] = GIF_REG_AD;
+    {
+        u64 frame = ((u64)flPs2State.fbPsm << 24) |
+                    ((u64)(flPs2State.fbBlock[0] >> 5) | ((u64)(flWidth / 64) << 16)) | ((u64)1 << 32);
+        u64 clip = ((u64)(frameWidth - 1) << 16) | ((u64)(lines - 1) << 48);
+
+        firstEnv[4] = frame;
+        secondEnv[4] = frame;
+        firstEnv[5] = GS_REG_FRAME_1;
+        secondEnv[5] = GS_REG_FRAME_1;
+        firstEnv[6] = clip;
+        secondEnv[6] = clip;
+        firstEnv[7] = GS_REG_SCISSOR_1;
+        secondEnv[7] = GS_REG_SCISSOR_1;
+    }
+    if (flPs2State.tvMode == TV_MODE_PAL_NTSC_HEIGHT) {
+        firstEnv[8] = 0x31001;
+        secondEnv[8] = 0x31001;
+    } else {
+        firstEnv[8] = 0x30001;
+        secondEnv[8] = 0x30001;
+    }
+    firstEnv[9] = GS_REG_TEST_1;
+    secondEnv[9] = GS_REG_TEST_1;
+    firstEnv[14] = 0;
+    secondEnv[14] = 0;
+    firstEnv[15] = 8;
+    secondEnv[15] = 8;
+    firstEnv[10] = (u64)flPs2State.fbBlock[1] | ((u64)(flWidth / 64) << 14) | ((u64)flPs2State.fbPsm << 20) | 0x2A8000000;
+    secondEnv[10] = (u64)flPs2State.fbBlock[1] | ((u64)(flWidth / 64) << 14) | ((u64)flPs2State.fbPsm << 20) | 0x2A8000000;
+    firstEnv[11] = 6;
+    secondEnv[11] = 6;
+    firstEnv[12] = 0x60;
+    secondEnv[12] = 0x60;
+    firstEnv[13] = 0x14;
+    secondEnv[13] = 0x14;
+    firstEnv[16] = 0x116;
+    secondEnv[16] = 0x116;
+    firstEnv[17] = GS_REG_PRIM;
+    secondEnv[17] = GS_REG_PRIM;
+    firstEnv[18] = 0x3F80000080808080;
+    secondEnv[18] = 0x3F80000080808080;
+    firstEnv[19] = GS_REG_RGBAQ;
+    secondEnv[19] = GS_REG_RGBAQ;
+    {
+        s32 x = flPs2State.offsetX;
+        s32 y = flPs2State.offsetY;
+        s32 x1 = x + flPs2State.fbWidth;
+        s32 y1 = y + flPs2State.fbLines;
+        u64 to = (u64)(x1 << 4) | ((u64)(y1 << 4) << 16);
+        u64 from = (u64)(x << 4) | ((u64)(y << 4) << 16);
+
+        firstEnv[20] = 0x80008;
+        secondEnv[20] = 0x80008;
+        firstEnv[21] = 3;
+        secondEnv[21] = 3;
+        firstEnv[22] = from;
+        secondEnv[22] = from;
+        firstEnv[23] = GS_REG_XYZ2;
+        secondEnv[23] = GS_REG_XYZ2;
+        secondEnv[24] = firstEnv[24] = (u64)(flWidth * 16 - 8) | ((u64)(flHeight * 16 - 8) << 16);
+        firstEnv[25] = 3;
+        secondEnv[25] = 3;
+        firstEnv[26] = to;
+        secondEnv[26] = to;
+    }
+    firstEnv[27] = GS_REG_XYZ2;
+    secondEnv[27] = GS_REG_XYZ2;
+    firstEnv[28] = ((u64)flPs2State.fbPsm << 24) | ((u64)(flPs2State.fbBlock[1] >> 5) | ((u64)(flWidth / 64) << 16)) | ((u64)1 << 32);
+    firstEnv[30] = ((u64)flPs2State.fbPsm << 24) | ((u64)(flPs2State.fbBlock[1] >> 5) | ((u64)(flWidth / 64) << 16)) | ((u64)1 << 32);
+    firstEnv[29] = GS_REG_FRAME_1;
+    firstEnv[31] = GS_REG_FRAME_2;
+    secondEnv[28] = ((u64)flPs2State.fbPsm << 24) | ((u64)(flPs2State.fbBlock[0] >> 5) | ((u64)(flWidth / 64) << 16)) | ((u64)1 << 32);
+    secondEnv[30] = ((u64)flPs2State.fbPsm << 24) | ((u64)(flPs2State.fbBlock[0] >> 5) | ((u64)(flWidth / 64) << 16)) | ((u64)1 << 32);
+    secondEnv[29] = GS_REG_FRAME_1;
+    secondEnv[31] = GS_REG_FRAME_2;
+    firstEnv[32] = (u64)(flPs2State.zBlock >> 5) | ((u64)flPs2State.zPsm << 24);
+    firstEnv[34] = (u64)(flPs2State.zBlock >> 5) | ((u64)flPs2State.zPsm << 24);
+    firstEnv[33] = GS_REG_ZBUF_1;
+    firstEnv[35] = GS_REG_ZBUF_2;
+    secondEnv[32] = (u64)(flPs2State.zBlock >> 5) | ((u64)flPs2State.zPsm << 24);
+    secondEnv[34] = (u64)(flPs2State.zBlock >> 5) | ((u64)flPs2State.zPsm << 24);
+    secondEnv[33] = GS_REG_ZBUF_1;
+    secondEnv[35] = GS_REG_ZBUF_2;
+    firstEnv[36] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
+    firstEnv[38] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
+    firstEnv[37] = GS_REG_XYOFFSET_1;
+    firstEnv[39] = GS_REG_XYOFFSET_2;
+    secondEnv[36] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
+    secondEnv[38] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
+    secondEnv[37] = GS_REG_XYOFFSET_1;
+    secondEnv[39] = GS_REG_XYOFFSET_2;
+#else
     flPS2DmaAddEndTag((u128 *)firstEnv, 9, 0, 0);
     flPS2DmaAddEndTag((u128 *)secondEnv, 9, 0, 0);
     gDrawEnv[0][2] = 0x1000000000008008;
@@ -272,19 +407,20 @@ void Gs_SetupDisplay(s32 fbDepth, s32 zDepth, s32 frameMode, s32 tvMode, s32 nar
     secondEnv[14] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
     secondEnv[13] = GS_REG_XYOFFSET_1;
     secondEnv[15] = GS_REG_XYOFFSET_2;
+#endif
     if (flPs2State.fbDepth == 2) {
-        firstEnv[16] = 1;
-        secondEnv[16] = 1;
+        firstEnv[DRAW_ENV_WORDS - 4] = 1;
+        secondEnv[DRAW_ENV_WORDS - 4] = 1;
     } else {
-        firstEnv[16] = 0;
-        secondEnv[16] = 0;
+        firstEnv[DRAW_ENV_WORDS - 4] = 0;
+        secondEnv[DRAW_ENV_WORDS - 4] = 0;
     }
-    firstEnv[17] = GS_REG_DTHE;
-    secondEnv[17] = GS_REG_DTHE;
-    firstEnv[18] = 1;
-    secondEnv[18] = 1;
-    firstEnv[19] = GS_REG_COLCLAMP;
-    secondEnv[19] = GS_REG_COLCLAMP;
+    firstEnv[DRAW_ENV_WORDS - 3] = GS_REG_DTHE;
+    secondEnv[DRAW_ENV_WORDS - 3] = GS_REG_DTHE;
+    firstEnv[DRAW_ENV_WORDS - 2] = 1;
+    secondEnv[DRAW_ENV_WORDS - 2] = 1;
+    firstEnv[DRAW_ENV_WORDS - 1] = GS_REG_COLCLAMP;
+    secondEnv[DRAW_ENV_WORDS - 1] = GS_REG_COLCLAMP;
     flPS2DmaAddEndTag((u128 *)&flPs2DrawStart, 19, 1, 0);
     flPs2DrawStart.fba.data = 0;
     flPs2DrawStart.vifFlush = VIF_FLUSHA;
@@ -348,11 +484,11 @@ void Gs_ShowFrame(s32 buf, s32 boot) {
 
     if (flPs2State.frameMode != FRAME_MODE_FULL) {
         if (flPs2State.field == 1) {
-            env[12] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
-            env[14] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
+            env[ENV_XYOFFSET] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
+            env[ENV_XYOFFSET + 2] = (u64)(flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 32);
         } else {
-            env[12] = (u64)(flPs2State.offsetX << 4) | ((u64)((flPs2State.offsetY << 4) + 8) << 32);
-            env[14] = (u64)(flPs2State.offsetX << 4) | ((u64)((flPs2State.offsetY << 4) + 8) << 32);
+            env[ENV_XYOFFSET] = (u64)(flPs2State.offsetX << 4) | ((u64)((flPs2State.offsetY << 4) + 8) << 32);
+            env[ENV_XYOFFSET + 2] = (u64)(flPs2State.offsetX << 4) | ((u64)((flPs2State.offsetY << 4) + 8) << 32);
         }
     }
     if (boot == 0) {
@@ -375,7 +511,11 @@ void Gs_ShowFrame(s32 buf, s32 boot) {
             HW_WR64(GS_DISPFB2, GS_SET_DISPFB(flPs2State.fbBlock[1] >> 5, flWidth / 64, flPs2State.fbPsm));
         }
         HW_WR64(GS_DISPLAY2, GS_SET_DISPLAY(displayX, displayY, flPs2State.magH, 0x9FF, flPs2State.fbLines - 1));
+#ifdef VERSION_F2_PAL
+    } else if (flPs2State.oneCircuit == 0 && flPs2State.tvMode != TV_MODE_PAL_NTSC_HEIGHT) {
+#else
     } else if (flPs2State.oneCircuit == 0) {
+#endif
         HW_WR64(GS_SMODE2, 1);
         HW_WR64(GS_PMODE, 0x7F27);
         if (buf == 0) {

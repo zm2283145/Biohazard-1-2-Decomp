@@ -1709,7 +1709,7 @@ s32 save_screen_load_from_select(SaveScreenWork *w) {
 s32 decide_button_pressed(SaveScreenWork *w) {
     switch (w->mode) {
     case 3:
-        if (D_48C020[0] & PAD_OK) {
+        if (D_48C020[0] & 0x20) {
             return 1;
         }
         break;
@@ -2480,6 +2480,13 @@ s32 save_screen_ask_quit_unloaded(SaveScreenWork *w) {
     return 1;
 }
 
+/* The option that chooses full-width digits: the US version looks at the language. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+#define CARD_TEXT_JAPANESE unk3D
+#else
+#define CARD_TEXT_JAPANESE unk3
+#endif
+
 /* Draws the current message. "%s" becomes slot 1, "%a" the save's size in clusters, and "%r"
    ends the line with a "press a button" line after the message.
    File 1 only. */
@@ -2518,7 +2525,7 @@ void draw_card_message(SaveScreenWork *w) {
                 strcat(out, p);
                 strcat(out, gCardColorRed);
                 p = q + 2;
-                if (opt->unk3 == 0) {
+                if (opt->CARD_TEXT_JAPANESE == 0) {
                     strcpy(num, gCardFullWidthOne);
                     *glyphEnd = 0;
                 } else {
@@ -2533,7 +2540,7 @@ void draw_card_message(SaveScreenWork *w) {
                 strcat(out, p);
                 strcat(out, gCardColorRed);
                 p = q + 2;
-                if (opt->unk3 == 0) {
+                if (opt->CARD_TEXT_JAPANESE == 0) {
                     copy_three_digit_glyphs(num, w->saveClusters);
                     end = num + 6;
                     *end = 0;

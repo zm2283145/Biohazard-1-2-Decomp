@@ -103,7 +103,11 @@ void clear_frame_callbacks(void) {
 
     D_0023BB30 = 0;
     D_0023BB2C = 0;
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 8; i++) {
+#else
     for (i = 7; i >= 0; i--) {
+#endif
         D_0029B0D0[i] = NULL;
     }
 }

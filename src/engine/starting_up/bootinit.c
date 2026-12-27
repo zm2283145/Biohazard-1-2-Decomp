@@ -80,13 +80,36 @@ s32 Tex_CreateFromTim2(void *tim, u32 owner);
 s32 flRetrieveTextureInfo(PixFormat *fmt, s32 handle);
 u32 flCreateTextureFromBMP_mem(u8 *bmp, u32 flag);
 extern u8 *gOptionsWorkMemory[];    /* (Options) work memory */
+#if defined(VERSION_F1_PAL)
+#define SHARED_TEXTURES 2
+#define DEMO_WORK (void *)buf
+#define DEMO_FIRST_TEXTURE 0x121840
+#define UI_TEXTURES 4
+#elif defined(VERSION_F1_US)
+#define SHARED_TEXTURES 3
+#define DEMO_WORK gOptionsWorkMemory[0]
+#define DEMO_FIRST_TEXTURE 0x1E2740
+#define UI_TEXTURES 5
+#else
+#define SHARED_TEXTURES 3
+#define DEMO_WORK gOptionsWorkMemory[0]
+#define DEMO_FIRST_TEXTURE 0x1E2740
+#define UI_TEXTURES 3
+#endif
+#ifdef VERSION_F1_PAL
+extern char *gLanguageSuffixes[];   /* "_e", "_f", ... (scenario.c) */
+#endif
 #ifdef VERSION_F2
 extern s32 D_00218E60[3];
+#elif defined(VERSION_F1_PAL)
+s32 D_00218E60[2] = { 0x0, 0x131ec0 };
 #else
 s32 D_00218E60[3] = { 0x0, 0x40440, 0xe1340 };
 #endif   /* offsets in the file */
 #ifdef VERSION_F2
 extern s32 D_00218E70[3];
+#elif defined(VERSION_F1_PAL)
+s32 D_00218E70[2] = { 1, 3 };
 #else
 s32 D_00218E70[3] = { 1, 2, 3 };
 #endif   /* texture ids */
@@ -103,12 +126,17 @@ extern DnasData gUpdatePatchInfo;
 extern u8 gUpdatePatch[0x8000];
 extern u8 gUpdatePatchWork[0x8000];
 s32 func_743F50(s8 *a, s8 *b, u8 *data, s32 size, s32 bufSize);
+#ifdef VERSION_F1_US
+void PatchInit(void);
+#endif
 void PatchInitCS(void);
 void apply_overlay_patch(s32 a);
 void *memcpy(void *dst, const void *src, u32 n);
 void flCompact(void);
 #ifdef VERSION_F2
 extern s32 D_00218E80[6];
+#elif defined(VERSION_F1_PAL)
+s32 D_00218E80[6] = { 0x40440, 0x60940, 0xa0e40, 0xe1340, -1, 0x129d40 };   /* -1: the PAL game has none */
 #else
 s32 D_00218E80[6] = { 0x80940, 0xa0e40, 0x121840, 0x161d40, 0x1a2240, 0x1eac40 };
 #endif   /* offsets in the file */
@@ -410,9 +438,15 @@ void init_cached_render_mode(s32 keep) {
 void set_background_colour(s32 i) {
     u8 *c = gBackgroundColourPresets[i];
 
+#ifdef VERSION_F2_PAL
+    gBackgroundColour[0] = *c++;
+    gBackgroundColour[1] = *c++;
+    gBackgroundColour[2] = *c;
+#else
     gBackgroundColour[0] = c[0];
     gBackgroundColour[1] = c[1];
     gBackgroundColour[2] = c[2];
+#endif
     flSetRenderState(0x14,
                      (gBackgroundColour[0] << 16) | 0xFF000000 | (gBackgroundColour[1] << 8) | gBackgroundColour[2]);
 }
@@ -669,6 +703,9 @@ TexSlot *rescache_alloc_load_variantB(s32 id, u32 addr) {
 
 /* Loads the textures shared by the demo screens (texture 0) unless they're loaded. */
 #ifdef VERSION_F2
+#ifdef VERSION_F2_PAL
+char *localize_file_name(char *name);   /* adds the language to a file name */
+#endif
 extern char D_00247810[];     /* "data\\rom\\scene\\pit_tex\\demo_com.tex" */
 
 /* File 2 loads only the archive's last entry.
@@ -683,7 +720,11 @@ void load_demo_common_texture(void) {
     if (rescache_lookup_current(0) == 0) {
         buf = (u32)gOptionsWorkMemory[0];
         out = buf + 0x100000;
+#ifdef VERSION_F2_PAL
+        strcpy(name, localize_file_name(D_00247810));
+#else
         strcpy(name, D_00247810);
+#endif
         if (gfx_decode_image_dispatch(name, (u8 *)buf, 1, 0) != 0) {
             e = (u32 *)buf + 2;
             for (i = 0; i < ((s32 *)buf)[1] - 1; i++) {
@@ -705,10 +746,14 @@ void load_demo_common_texture(void) {
     if (rescache_lookup_current(0) == 0) {
         buf = (u32)gOptionsWorkMemory[0];
         out = buf + 0x100000;
+#ifdef VERSION_F1_PAL
+        sprintf(name, "data\\rom\\scene\\pit_tex\\demo_com%s.tex", gLanguageSuffixes[gOptions.unk3D]);
+#else
         strcpy(name, "data\\rom\\scene\\pit_tex\\demo_com.tex");
-        if (gfx_decode_image_dispatch(name, gOptionsWorkMemory[0], 1, 0) != 0) {
+#endif
+        if (gfx_decode_image_dispatch(name, DEMO_WORK, 1, 0) != 0) {
             lz_decompress_halfwords((u16 *)buf, (u16 *)out);
-            rescache_alloc_load_variantA(0, out + 0x1E2740);
+            rescache_alloc_load_variantA(0, out + DEMO_FIRST_TEXTURE);
         }
     }
 }
@@ -740,13 +785,26 @@ void load_demo_shared_textures(void) {
 
     buf = (u32)gOptionsWorkMemory[0];
     out = buf + 0x100000;
+#ifdef VERSION_F1_PAL
+    sprintf(name, "data\\rom\\scene\\pit_tex\\demo_com%s.tex", gLanguageSuffixes[gOptions.unk3D]);
+#else
     strcpy(name, "data\\rom\\scene\\pit_tex\\demo_com.tex");
-    if (gfx_decode_image_dispatch(name, gOptionsWorkMemory[0], 1, 0) != 0) {
+#endif
+    if (gfx_decode_image_dispatch(name, DEMO_WORK, 1, 0) != 0) {
         lz_decompress_halfwords((u16 *)buf, (u16 *)out);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < SHARED_TEXTURES; i++) {
             rescache_alloc_load_variantA(D_00218E70[i], out + D_00218E60[i]);
         }
     }
+#ifdef VERSION_F1_US
+    buf = (u32)gOptionsWorkMemory[0];
+    if (gfx_decode_image_dispatch("data\\rom\\scene\\pit_tex\\snap.tm2", (void *)buf, 1, 0) != 0) {
+        rescache_alloc_load_variantA(4, buf);
+    }
+    if (gfx_decode_image_dispatch("data\\rom\\scene\\pit_tex\\esrb.tm2", gOptionsWorkMemory[0], 1, 0) != 0) {
+        rescache_alloc_load_variantA(5, buf);
+    }
+#endif
 }
 
 /* Resets the step counters of the DNAS data loading.
@@ -792,6 +850,9 @@ s32 func_001D99C0(void) {
             DP_r_no = 0;
             DP_cnt = 0;
         } else if (r < 0) {
+#ifdef VERSION_F1_US
+            PatchInit();
+#endif
             PatchInitCS();
             DR_NO_0 = 0;
             DP_end = -1;
@@ -845,7 +906,7 @@ void release_asset_key_range_from_pair_table(s32 n) {
 /* The logos' textures.
    File 1 only. */
 void release_common_ui_keys(void) {
-    release_assets_by_key_range(1, 3);
+    release_assets_by_key_range(1, UI_TEXTURES);
     flCompact();
 }
 
@@ -865,10 +926,20 @@ void load_demo_common_textures(s32 *tex) {
 
     buf = (u32)gOptionsWorkMemory[0];
     out = buf + 0x100000;
+#ifdef VERSION_F1_PAL
+    sprintf(name, "data\\rom\\scene\\pit_tex\\demo_com%s.tex", gLanguageSuffixes[gOptions.unk3D]);
+#else
     strcpy(name, "data\\rom\\scene\\pit_tex\\demo_com.tex");
+#endif
     if (gfx_decode_image_dispatch(name, (void *)buf, 1, 0) != 0) {
         lz_decompress_halfwords((u16 *)buf, (u16 *)out);
         for (i = 0; i < 6; i++) {
+#ifdef VERSION_F1_PAL
+            if (D_00218E80[i] == -1) {
+                *tex++ = 0;
+                continue;
+            }
+#endif
             rescache_alloc_load_variantA(D_00218EA0[i], out + D_00218E80[i]);
             *tex++ = rescache_lookup_current(D_00218EA0[i]);
         }
@@ -907,11 +978,19 @@ void load_selection_textures_key_4200(s32 *offsets, s32 *tex, s32 n) {
     u32 out;
     u32 buf;
     s32 i;
+#ifdef VERSION_F1_PAL
+    char name[0x100];
+#endif
 
     set_current_asset_registry_key(0x4200);
     buf = (u32)gOptionsWorkMemory[0];
     out = buf + 0x100000;
+#ifdef VERSION_F1_PAL
+    sprintf(name, D_00238560, gLanguageSuffixes[gOptions.unk3D]);
+    if (gfx_decode_image_dispatch(name, (void *)buf, 1, 0) != 0) {
+#else
     if (gfx_decode_image_dispatch(D_00238560, (void *)buf, 1, 0) != 0) {
+#endif
         lz_decompress_halfwords((u16 *)buf, (u16 *)out);
         for (i = 0; i < n; i++) {
             rescache_alloc_load_variantA(i + 0x4200, out + *offsets);

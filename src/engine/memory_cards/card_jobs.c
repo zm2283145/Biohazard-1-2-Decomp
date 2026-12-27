@@ -1270,8 +1270,8 @@ void fill_card_icon_sys(McJob *mc) {
 /* Deletes each port's sceMc2 socket and ends the library.
    Both games. */
 void close_card_sockets(void) {
-    McJob *mc = &MemcardWork;
     s32 i;
+    McJob *mc = &MemcardWork;
 
     for (i = 0; i < mc->ports; i++) {
         sceMc2DeleteSocket(gCardSockets[i]);

@@ -103,6 +103,18 @@ extern f32 gSysZMax[]; /* (an array: read absolutely) */
    primitives below do. */
 #define ZMAX_ABS (*(f32 *)&flPs2State.zMax)
 
+/* The words of a packet that change, written one after the other into the scratchpad. PAL File 2 has a later version
+   of this library, which goes through them with a pointer. */
+#ifdef VERSION_F2_PAL
+#define PACKET_POINTER u64 *word;
+#define PACKET_START() word = (u64 *)PS2_SPR(0x70000028)
+#define PACKET_WORD(address) *word++
+#else
+#define PACKET_POINTER
+#define PACKET_START()
+#define PACKET_WORD(address) *(u64 *)PS2_SPR(address)
+#endif
+
 /* GS packet templates (DMA tag, GIF tag, PRIM), one per primitive. */
 
 
@@ -181,25 +193,27 @@ s32 Sprite2D_DrawRectGame(Rect2D *r) {
     u32 c;
     s32 x;
     s32 y;
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gFlatRectPacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(r->color, 1);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, 1);
     x = flPS2ConvScreenX(r->x0);
     y = flPS2ConvScreenY(r->y0);
     if (!test_offset_xy_in_gs_range((s16)x, (s16)y, 1.0f)) {
         return 0;
     }
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000030) = PRIM_XYZ(x, y);
     x = flPS2ConvScreenX(r->x1);
     y = flPS2ConvScreenY(r->y1);
     if (!test_offset_xy_in_gs_range((s16)x, (s16)y, 1.0f)) {
         return 0;
     }
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000038) = PRIM_XYZ(x, y);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -212,21 +226,23 @@ s32 Sprite2D_DrawTexRectGame(Sprite2D *s) {
     u32 c;
     s32 x;
     s32 y;
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gTexturedRectPacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(s->color, 0);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, 1);
-    *(u64 *)PS2_SPR(0x70000030) = (s64)(s->u0 << 4) | ((s64)(s->v0 << 4) << 16);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000030) = (s64)(s->u0 << 4) | ((s64)(s->v0 << 4) << 16);
     x = flPS2ConvScreenX(s->x);
     y = flPS2ConvScreenY(s->y);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZ(x, y);
-    *(u64 *)PS2_SPR(0x70000040) = (s64)(s->u1 << 4) | ((s64)(s->v1 << 4) << 16);
+    PACKET_WORD(0x70000038) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000040) = (s64)(s->u1 << 4) | ((s64)(s->v1 << 4) << 16);
     x = flPS2ConvScreenX(s->x + s->w);
     y = flPS2ConvScreenY(s->y + s->h);
-    *(u64 *)PS2_SPR(0x70000048) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000048) = PRIM_XYZ(x, y);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -238,22 +254,24 @@ s32 emit_flat_screen_triangle(FlatTri2D *t) {
     u32 c;
     s32 x;
     s32 y;
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gFlatTrianglePacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(t->color, 1);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, 1);
     x = flPS2ConvScreenX(t->x0);
     y = flPS2ConvScreenY(t->y0);
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000030) = PRIM_XYZ(x, y);
     x = flPS2ConvScreenX(t->x1);
     y = flPS2ConvScreenY(t->y1);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000038) = PRIM_XYZ(x, y);
     x = flPS2ConvScreenX(t->x2);
     y = flPS2ConvScreenY(t->y2);
-    *(u64 *)PS2_SPR(0x70000040) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000040) = PRIM_XYZ(x, y);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -266,28 +284,30 @@ s32 Sprite2D_DrawTexTriGame(TexTri2D *t) {
     FlTexture *tex;
     s32 x;
     s32 y;
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gTexturedTrianglePacket, (u128 *)PS2_SPR(0x70000000), 3);
     tex = &flTexture[D_0023BAA8 - 1];
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(0x80808080, 1);
+    PACKET_START();
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(0x80808080, 1);
     flPS2CheckUV((s16 *)tex, (u16 *)&t->u0, (u16 *)&t->v0);
-    *(u64 *)PS2_SPR(0x70000030) = (s64)(t->u0 << 4) | ((s64)(t->v0 << 4) << 16);
+    PACKET_WORD(0x70000030) = (s64)(t->u0 << 4) | ((s64)(t->v0 << 4) << 16);
     x = flPS2ConvScreenX(t->x0);
     y = flPS2ConvScreenY(t->y0);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000038) = PRIM_XYZ(x, y);
     flPS2CheckUV((s16 *)tex, (u16 *)&t->u1, (u16 *)&t->v1);
-    *(u64 *)PS2_SPR(0x70000040) = (s64)(t->u1 << 4) | ((s64)(t->v1 << 4) << 16);
+    PACKET_WORD(0x70000040) = (s64)(t->u1 << 4) | ((s64)(t->v1 << 4) << 16);
     x = flPS2ConvScreenX(t->x1);
     y = flPS2ConvScreenY(t->y1);
-    *(u64 *)PS2_SPR(0x70000048) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000048) = PRIM_XYZ(x, y);
     flPS2CheckUV((s16 *)tex, (u16 *)&t->u2, (u16 *)&t->v2);
-    *(u64 *)PS2_SPR(0x70000050) = (s64)(t->u2 << 4) | ((s64)(t->v2 << 4) << 16);
+    PACKET_WORD(0x70000050) = (s64)(t->u2 << 4) | ((s64)(t->v2 << 4) << 16);
     x = flPS2ConvScreenX(t->x2);
     y = flPS2ConvScreenY(t->y2);
-    *(u64 *)PS2_SPR(0x70000058) = PRIM_XYZ(x, y);
+    PACKET_WORD(0x70000058) = PRIM_XYZ(x, y);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -300,21 +320,23 @@ s32 emit_float_screen_sprite(Sprite3D *l) {
     f32 x;
     f32 y;
     f32 z;
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gFloatSpritePacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(l->color, 1);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&l->q0);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&l->q0);
     x = flPS2ConvScreenFX(l->x0);
     y = flPS2ConvScreenFY(l->y0);
     z = flPS2ConvScreenFZ(l->z0);
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000030) = PRIM_XYZF(x, y, z);
     x = flPS2ConvScreenFX(l->x1);
     y = flPS2ConvScreenFY(l->y1);
     z = flPS2ConvScreenFZ(l->z1);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000038) = PRIM_XYZF(x, y, z);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -330,16 +352,18 @@ s32 emit_float_textured_sprite(TexSprite3D *s) {
     f32 z;
     f32 st;
     f32 tt;
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gFloatTexturedSpritePacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(s->color, 0);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&s->q0);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&s->q0);
     st = s->s0 * s->q0;
     tt = s->t0 * s->q0;
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000030) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = s->x0 - (f32)flPs2State.unk3AC;
     if (flPs2State.field == 0) {
         y = 0.5f * (s->y0 - (f32)flPs2State.unk3B0);
@@ -347,10 +371,10 @@ s32 emit_float_textured_sprite(TexSprite3D *s) {
         y = s->y0 - (f32)flPs2State.unk3B0;
     }
     z = -0.5f * (s->z0 - 1.0f) * flPs2State.zMax;
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000038) = PRIM_XYZF(x, y, z);
     st = s->s1 * s->q1;
     tt = s->t1 * s->q1;
-    *(u64 *)PS2_SPR(0x70000040) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000040) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = s->x1 - (f32)flPs2State.unk3AC;
     if (flPs2State.field == 0) {
         y = 0.5f * (s->y1 - (f32)flPs2State.unk3B0);
@@ -358,7 +382,7 @@ s32 emit_float_textured_sprite(TexSprite3D *s) {
         y = s->y1 - (f32)flPs2State.unk3B0;
     }
     z = -0.5f * (s->z1 - 1.0f) * flPs2State.zMax;
-    *(u64 *)PS2_SPR(0x70000048) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000048) = PRIM_XYZF(x, y, z);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -373,6 +397,7 @@ s32 project_and_emit_gouraud_line(WorldLine *l) {
     f32 z;
     f32 v[4];
     f32 m[16];
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
@@ -380,28 +405,29 @@ s32 project_and_emit_gouraud_line(WorldLine *l) {
     flPS2_Mem_move16_16A((u128 *)gWorldLinePacket, (u128 *)PS2_SPR(0x70000000), 3);
     flmatMul(m, (f32 *)PS2_SPR(0x70003700), (f32 *)PS2_SPR(0x70003F40));
     flmatMul(m, m, gProjViewportMatrix);
+    PACKET_START();
     flvecApplyMatTrans(v, l->v0, m);
     v[3] = 1.0f / v[3];
     c = convert_color_to_half_intensity(l->color[0], 1);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
     if (!test_offset_xy_in_gs_range(x, y, z)) {
         return 0;
     }
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000030) = PRIM_XYZF(x, y, z);
     flvecApplyMatTrans(v, l->v1, m);
     v[3] = 1.0f / v[3];
     c = convert_color_to_half_intensity(l->color[1], 1);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000038) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
     if (!test_offset_xy_in_gs_range(x, y, z)) {
         return 0;
     }
-    *(u64 *)PS2_SPR(0x70000040) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000040) = PRIM_XYZF(x, y, z);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -416,6 +442,7 @@ s32 project_and_emit_flat_sprite(WorldSprite *l) {
     f32 z;
     f32 v[4];
     f32 m[16];
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
@@ -423,20 +450,21 @@ s32 project_and_emit_flat_sprite(WorldSprite *l) {
     flPS2_Mem_move16_16A((u128 *)gWorldSpritePacket, (u128 *)PS2_SPR(0x70000000), 3);
     flmatMul(m, (f32 *)PS2_SPR(0x70003700), (f32 *)PS2_SPR(0x70003F40));
     flmatMul(m, m, gProjViewportMatrix);
+    PACKET_START();
     flvecApplyMatTrans(v, l->v0, m);
     v[3] = 1.0f / v[3];
     c = convert_color_to_half_intensity(l->color, 1);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000030) = PRIM_XYZF(x, y, z);
     flvecApplyMatTrans(v, l->v1, m);
     v[3] = 1.0f / v[3];
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000038) = PRIM_XYZF(x, y, z);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -453,6 +481,7 @@ s32 project_and_emit_textured_sprite(TexWorldSprite *s) {
     f32 tt;
     f32 v[4];
     f32 m[16];
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
@@ -460,26 +489,27 @@ s32 project_and_emit_textured_sprite(TexWorldSprite *s) {
     flPS2_Mem_move16_16A((u128 *)gWorldTexturedSpritePacket, (u128 *)PS2_SPR(0x70000000), 3);
     flmatMul(m, (f32 *)PS2_SPR(0x70003700), (f32 *)PS2_SPR(0x70003F40));
     flmatMul(m, m, gProjViewportMatrix);
+    PACKET_START();
     c = convert_color_to_half_intensity(s->color, 0);
     flvecApplyMatTrans(v, s->v0, m);
     v[3] = 1.0f / v[3];
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     st = s->s0 * v[3];
     tt = s->t0 * v[3];
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000030) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000038) = PRIM_XYZF(x, y, z);
     flvecApplyMatTrans(v, s->v1, m);
     v[3] = 1.0f / v[3];
     st = s->s1 * v[3];
     tt = s->t1 * v[3];
-    *(u64 *)PS2_SPR(0x70000040) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000040) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000048) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000048) = PRIM_XYZF(x, y, z);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -496,6 +526,7 @@ s32 project_textured_triangle_packet(WorldTri *t) {
     f32 tt;
     f32 v[4];
     f32 m[16];
+    PACKET_POINTER
 
     if (flPs2State.drawOff != 0) {
         return 1;
@@ -503,39 +534,40 @@ s32 project_textured_triangle_packet(WorldTri *t) {
     flPS2_Mem_move16_16A((u128 *)gWorldTexturedTrianglePacket, (u128 *)PS2_SPR(0x70000000), 3);
     flmatMul(m, (f32 *)PS2_SPR(0x70003700), (f32 *)PS2_SPR(0x70003F40));
     flmatMul(m, m, gProjViewportMatrix);
+    PACKET_START();
     c = convert_color_to_half_intensity(t->color[0], 0);
     flvecApplyMatTrans(v, t->v0, m);
     v[3] = 1.0f / v[3];
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     st = t->st[0][0] * v[3];
     tt = t->st[0][1] * v[3];
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000030) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000038) = PRIM_XYZF(x, y, z);
     c = convert_color_to_half_intensity(t->color[1], 0);
     flvecApplyMatTrans(v, t->v1, m);
     v[3] = 1.0f / v[3];
-    *(u64 *)PS2_SPR(0x70000040) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000040) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     st = t->st[1][0] * v[3];
     tt = t->st[1][1] * v[3];
-    *(u64 *)PS2_SPR(0x70000048) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000048) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000050) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000050) = PRIM_XYZF(x, y, z);
     c = convert_color_to_half_intensity(t->color[2], 0);
     flvecApplyMatTrans(v, t->v2, m);
     v[3] = 1.0f / v[3];
-    *(u64 *)PS2_SPR(0x70000058) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
+    PACKET_WORD(0x70000058) = PRIM_RGBAQ(c, *(u32 *)&v[3]);
     st = t->st[2][0] * v[3];
     tt = t->st[2][1] * v[3];
-    *(u64 *)PS2_SPR(0x70000060) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
+    PACKET_WORD(0x70000060) = PRIM_ST(*(u32 *)&st, *(u32 *)&tt);
     x = flPS2ConvScreenFX(v[0]);
     y = flPS2ConvScreenFY(v[1]);
     z = flPS2ConvScreenFZ(v[2]);
-    *(u64 *)PS2_SPR(0x70000068) = PRIM_XYZF(x, y, z);
+    PACKET_WORD(0x70000068) = PRIM_XYZF(x, y, z);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -578,6 +610,7 @@ u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly) {
 /* Queues a flat rectangle given in 640x448 screen units, its x scaled to the display's width.
    Both games. */
 s32 Sprite2D_DrawRectScreen(Rect2D *r) {
+    PACKET_POINTER
     s32 ox;
     s32 oy;
     s32 x0;
@@ -606,12 +639,13 @@ s32 Sprite2D_DrawRectScreen(Rect2D *r) {
     y0 += oy;
     y1 += oy;
     flPS2_Mem_move16_16A((u128 *)gScreenRectPacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(r->color, 1);
-    *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) | ((u64)(c & 0xFF) << 16) |
+    PACKET_WORD(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) | ((u64)(c & 0xFF) << 16) |
                                    ((u64)((c >> 24) & 0xFF) << 24)) |
                                   ((u64)1 << 32);
-    *(u64 *)PS2_SPR(0x70000030) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x0 | ((s64)y0 << 16));
-    *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x1 | ((s64)y1 << 16));
+    PACKET_WORD(0x70000030) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x0 | ((s64)y0 << 16));
+    PACKET_WORD(0x70000038) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x1 | ((s64)y1 << 16));
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -646,6 +680,7 @@ s32 Sprite2D_FillScreenRect(u8 mode, u32 c) {
 /* Queues a rectangle of the current texture in 640x448 screen units; the texture coordinates are not clamped.
    Both games. */
 s32 Sprite2D_DrawTexRectScreen(Sprite2D *s) {
+    PACKET_POINTER
     s32 ox;
     s32 oy;
     s32 x;
@@ -672,14 +707,15 @@ s32 Sprite2D_DrawTexRectScreen(Sprite2D *s) {
     x += ox;
     y += oy;
     flPS2_Mem_move16_16A((u128 *)gScreenTexturedRectPacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(s->color, 0);
-    *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+    PACKET_WORD(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
                                    ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) |
                                   ((u64)1 << 32);
-    *(u64 *)PS2_SPR(0x70000030) = (s64)(s->u0 * 16 + 8) | ((s64)(s->v0 * 16 + 8) << 16);
-    *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x | ((s64)y << 16));
-    *(u64 *)PS2_SPR(0x70000040) = (s64)(s->u1 * 16 + 8) | ((s64)(s->v1 * 16 + 8) << 16);
-    *(u64 *)PS2_SPR(0x70000048) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)(x + w) | ((s64)(y + h) << 16));
+    PACKET_WORD(0x70000030) = (s64)(s->u0 * 16 + 8) | ((s64)(s->v0 * 16 + 8) << 16);
+    PACKET_WORD(0x70000038) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x | ((s64)y << 16));
+    PACKET_WORD(0x70000040) = (s64)(s->u1 * 16 + 8) | ((s64)(s->v1 * 16 + 8) << 16);
+    PACKET_WORD(0x70000048) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)(x + w) | ((s64)(y + h) << 16));
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -687,6 +723,7 @@ s32 Sprite2D_DrawTexRectScreen(Sprite2D *s) {
 /* Queues a triangle of the current texture in 640x448 screen units; the texture coordinates are not clamped.
    Both games. */
 s32 Sprite2D_DrawTexTriScreen(Tri2D *t) {
+    PACKET_POINTER
     s32 ox;
     s32 oy;
     s32 x0;
@@ -722,16 +759,17 @@ s32 Sprite2D_DrawTexTriScreen(Tri2D *t) {
     y1 += oy;
     y2 += oy;
     flPS2_Mem_move16_16A((u128 *)gScreenTexturedTrianglePacket, (u128 *)PS2_SPR(0x70000000), 3);
+    PACKET_START();
     c = convert_color_to_half_intensity(t->color, 0);
-    *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) | ((u64)(c & 0xFF) << 16) |
+    PACKET_WORD(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) | ((u64)(c & 0xFF) << 16) |
                                    ((u64)((c >> 24) & 0xFF) << 24)) |
                                   ((u64)1 << 32);
-    *(u64 *)PS2_SPR(0x70000030) = (s64)(t->u0 * 16 + 8) | ((s64)(t->v0 * 16 + 8) << 16);
-    *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x0 | ((s64)y0 << 16));
-    *(u64 *)PS2_SPR(0x70000040) = (s64)(t->u1 * 16 + 8) | ((s64)(t->v1 * 16 + 8) << 16);
-    *(u64 *)PS2_SPR(0x70000048) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x1 | ((s64)y1 << 16));
-    *(u64 *)PS2_SPR(0x70000050) = (s64)(t->u2 * 16 + 8) | ((s64)(t->v2 * 16 + 8) << 16);
-    *(u64 *)PS2_SPR(0x70000058) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x2 | ((s64)y2 << 16));
+    PACKET_WORD(0x70000030) = (s64)(t->u0 * 16 + 8) | ((s64)(t->v0 * 16 + 8) << 16);
+    PACKET_WORD(0x70000038) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x0 | ((s64)y0 << 16));
+    PACKET_WORD(0x70000040) = (s64)(t->u1 * 16 + 8) | ((s64)(t->v1 * 16 + 8) << 16);
+    PACKET_WORD(0x70000048) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x1 | ((s64)y1 << 16));
+    PACKET_WORD(0x70000050) = (s64)(t->u2 * 16 + 8) | ((s64)(t->v2 * 16 + 8) << 16);
+    PACKET_WORD(0x70000058) = ((u64)(u32)ZMAX_ABS << 32) | ((s64)x2 | ((s64)y2 << 16));
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
@@ -750,6 +788,7 @@ typedef struct {
 /* Queues a screen rectangle shaded between four corner colours.
    Both games. */
 s32 Sprite2D_DrawGradientRect(GradientRect2D *r) {
+    PACKET_POINTER
     s32 ox;
     s32 oy;
     s32 x0;
@@ -779,18 +818,19 @@ s32 Sprite2D_DrawGradientRect(GradientRect2D *r) {
     x1 += ox;
     y0 += oy;
     y1 += oy;
+    PACKET_START();
     c = convert_color_to_half_intensity(r->color[0], 1);
-    *(u64 *)PS2_SPR(0x70000028) = PRIM_RGBAQ(c, 1);
-    *(u64 *)PS2_SPR(0x70000030) = PRIM_XYZ_FIXED(x0, y0);
+    PACKET_WORD(0x70000028) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000030) = PRIM_XYZ_FIXED(x0, y0);
     c = convert_color_to_half_intensity(r->color[1], 1);
-    *(u64 *)PS2_SPR(0x70000038) = PRIM_RGBAQ(c, 1);
-    *(u64 *)PS2_SPR(0x70000040) = PRIM_XYZ_FIXED(x1, y0);
+    PACKET_WORD(0x70000038) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000040) = PRIM_XYZ_FIXED(x1, y0);
     c = convert_color_to_half_intensity(r->color[2], 1);
-    *(u64 *)PS2_SPR(0x70000048) = PRIM_RGBAQ(c, 1);
-    *(u64 *)PS2_SPR(0x70000050) = PRIM_XYZ_FIXED(x0, y1);
+    PACKET_WORD(0x70000048) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000050) = PRIM_XYZ_FIXED(x0, y1);
     c = convert_color_to_half_intensity(r->color[3], 1);
-    *(u64 *)PS2_SPR(0x70000058) = PRIM_RGBAQ(c, 1);
-    *(u64 *)PS2_SPR(0x70000060) = PRIM_XYZ_FIXED(x1, y1);
+    PACKET_WORD(0x70000058) = PRIM_RGBAQ(c, 1);
+    PACKET_WORD(0x70000060) = PRIM_XYZ_FIXED(x1, y1);
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }

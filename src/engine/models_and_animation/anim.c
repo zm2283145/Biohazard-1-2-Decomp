@@ -334,12 +334,12 @@ s32 Anim_PoseLayer(FlBone *root, u16 id, f32 frame) {
    bind, with the channels track animates); last keeps each channel's last key.
    Both games. */
 s32 compute_node_matrix_at_time(AnimTrack *t, f32 *bind, f32 time, f32 *v, f32 *m, u16 *last) {
-    s32 i;
+    u16 k2;
     u8 *c;
     u8 k;
-    u16 k2;
-    s32 j;
     f32 *p;
+    s32 i;
+    s32 j;
     u8 *c2;
 
     for (i = 0; i < 10; i++) {

@@ -57,10 +57,17 @@ void DrawList_PublishMain(void) {
                 Render_ApplyState(RS_ZWRITE, 0);
             }
             p = dl->ptr;
+#ifdef VERSION_F2_PAL
+            *p++ = 0xF0000000;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0;
+#else
             p[0] = 0xF0000000;
             p[1] = 0;
             p[2] = 0;
             p[3] = 0;
+#endif
             flPS2DmaAddQueue(dl->head[dl->cur] & 0x0FFFFFFF, &flPs2VIF1Control);
         }
         dl->cur ^= 1;
@@ -72,6 +79,14 @@ void DrawList_PublishMain(void) {
 
 /* Builds the second list (GAME.BIN fills it) and closes it.
    Both games. */
+#ifdef VERSION_F2_PAL
+void DrawList_BuildSecond(void) {
+    if (gDrawList.unk88 == 0) {
+        gDrawList.unk88++;
+    }
+    func_6AC010();
+}
+#else
 void DrawList_BuildSecond(void) {
     DrawList *gl = &D_0029CCD0;
     u32 *p;
@@ -79,6 +94,20 @@ void DrawList_BuildSecond(void) {
     if (gDrawList.unk88 == 0) {
         gDrawList.unk88++;
     }
+#if defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
+    if (gOptions.unk3 != 2) {
+        select_draw_list(1);
+        func_6AC010();
+        p = gl->ptr;
+        p[0] = 0xF0000000;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        select_draw_list(0);
+    } else {
+        func_6AC010();
+    }
+#else
     select_draw_list(1);
     func_6AC010();
     p = gl->ptr;
@@ -87,7 +116,9 @@ void DrawList_BuildSecond(void) {
     p[2] = 0;
     p[3] = 0;
     select_draw_list(0);
+#endif
 }
+#endif
 
 /* Sends the frame's draw lists. In the order the code tests:
    - the main list's unk0 set: only its buffers flip (unk50 takes unk9C), nothing is sent;
@@ -101,6 +132,71 @@ void DrawList_BuildSecond(void) {
    Every path but the first two ends by asking for the loading picture. What unk0, unk88 and unk2A stand for is not
    known yet.
    Both games. */
+#ifdef VERSION_F2_PAL
+/* PAL File 2 draws all its text through the one list, so the second list only gets its packet ended here. */
+void DrawList_SendFrame(void) {
+    DrawList *l = &gDrawList;
+    u32 *p;
+
+    if (gOptions.fontTbp == 0) {
+        return;
+    }
+    if (l->sendNow != 0) {
+        l->bytesLeft = l->bufferBytes;
+        goto flip;
+    }
+    if (l->mode == 7) {
+        DrawList_PublishMain();
+        return;
+    }
+    if (gOptions.fontReady == 0 && gOptions.unk2A == 0) {
+        return;
+    }
+    Render_ApplyState(RS_ALPHA_TEST, RS_CMP_NOTEQUAL);
+    Render_ApplyState(RS_ALPHA_REF, 0);
+    Render_ApplyState(RS_ZWRITE, 0);
+    if (l->unk88 > 0) {
+        if (gOptions.unk2A != 0) {
+            if (flPs2VIF1Control.count[0] != 0 || flPs2VIF1Control.count[1] != 0) {
+                flPS2DmaWait();
+            }
+            DrawList_BuildSecond();
+            if (l->count != 0) {
+                p = l->ptr;
+                *p++ = 0xF0000000;
+                *p++ = 0;
+                *p++ = 0;
+                *p++ = 0;
+                flPs2State.dmaChan[2]->chcr.TTE = 1;
+                flPs2State.dmaChan[2]->chcr.TIE = 1;
+                FlushCache(0);
+                while (HW_REG32(D2_CHCR) & 0x100) {
+                }
+                sceDmaSend(flPs2State.dmaChan[2], (void *)l->head[l->cur]);
+            }
+        } else if (l->count != 0) {
+            p = l->ptr;
+            *p++ = 0xF0000000;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0;
+            flPS2DmaAddQueue(l->head[l->cur] & 0x0FFFFFFF, &flPs2VIF1Control);
+            Render_ApplyState(RS_ZWRITE, 1);
+        }
+    flip:
+        l->cur ^= 1;
+        l->start = l->ptr = l->buf[l->cur];
+        l->lastCount = l->count;
+        l->count = 0;
+        Loading_Request();
+        return;
+    }
+    if (gOptions.unk2A == 0 && gDrawList.unk88 == 0) {
+        gDrawList.unk88++;
+    }
+    Loading_Request();
+}
+#else
 void DrawList_SendFrame(void) {
     DrawList *l;
     u32 *p;
@@ -121,6 +217,43 @@ void DrawList_SendFrame(void) {
         return;
     }
     if (l->unk88 > 0) {
+#if defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
+        if (gOptions.unk2A != 0) {
+            if (flPs2VIF1Control.count[0] != 0 || flPs2VIF1Control.count[1] != 0) {
+                flPS2DmaWait();
+            }
+            if (gOptions.unk3 != 2) {
+                l = &D_0029CCD0;
+                DrawList_BuildSecond();
+                flPs2State.dmaChan[2]->chcr.TTE = 1;
+                flPs2State.dmaChan[2]->chcr.TIE = 1;
+                FlushCache(0);
+                while (HW_REG32(D2_CHCR) & 0x100) {
+                }
+                sceDmaSend(flPs2State.dmaChan[2], (void *)l->head[l->cur]);
+                l->cur ^= 1;
+                l->ptr = l->buf[l->cur];
+                l->lastCount = l->count;
+                l->count = 0;
+                return;
+            }
+            DrawList_BuildSecond();
+            if (l->count != 0) {
+                p = l->ptr;
+                p[0] = 0xF0000000;
+                p[1] = 0;
+                p[2] = 0;
+                p[3] = 0;
+                flPs2State.dmaChan[2]->chcr.TTE = 1;
+                flPs2State.dmaChan[2]->chcr.TIE = 1;
+                FlushCache(0);
+                while (HW_REG32(D2_CHCR) & 0x100) {
+                }
+                sceDmaSend(flPs2State.dmaChan[2], (void *)l->head[l->cur]);
+            }
+            goto flip;
+        }
+#else
         if (gOptions.unk2A != 0) {
             l = &D_0029CCD0;
             if (flPs2VIF1Control.count[0] != 0 || flPs2VIF1Control.count[1] != 0) {
@@ -142,6 +275,7 @@ void DrawList_SendFrame(void) {
 #endif
             return;
         }
+#endif
         if (l->count != 0) {
             p = l->ptr;
             p[0] = 0xF0000000;
@@ -182,6 +316,7 @@ void DrawList_SendFrame(void) {
     }
     Loading_Request();
 }
+#endif
 
 /* Copies Shift-JIS text to dst, turning each single-byte character into its double-byte form (gDoubleByteForms) and
    copying double-byte characters as they are, and ends dst with 0.

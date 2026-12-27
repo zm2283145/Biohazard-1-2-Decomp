@@ -4,27 +4,39 @@
 #define run_boot_sequence func_001BC6C0
 #define load_demo_shared_textures load_init_tex_pictures
 #endif
+#include "options.h"
 #include "task.h"
 
 extern s8 gPlayerCount;
 extern s32 D_0023BBB0;      /* func_001D99C0's answer (0: still working) */
 
 void load_overlay(u32 ovl);
+#ifdef VERSION_F2_PAL
+void func_0019FEC0(void);
+#endif
+void Tsk_Execute(void (*fn)(Task *), s16 slot);
 void set_callback_slot_cleanup(s16 slot, void (*onKill)(void));
 void remove_resident_callback_slot(s16 slot);
 #ifdef VERSION_F2
 void release_list_screen_assets();
 void MemcardInit(void);
 #else
-void Tsk_Execute(void (*fn)(Task *), s16 slot);
 void func_001BB200(void);
 void MemcardInit(void);
+#endif
+#if (!defined(VERSION_F2) && !defined(VERSION_F1_PAL)) || defined(VERSION_F2_US)
 void run_vibration_task(Task *t);
 #endif
 void select_font6_reset_text_workspace(void);
 void load_common_sound_bank(void);
 s32 func_001D99C0(void);
+#ifdef VERSION_F1_US
+void load_netdnas_overlay(s32 which);   /* 0: overlay 4, else overlay 5 */
+#define NETDNAS_ARG 1
+#else
 void load_netdnas_overlay(void);
+#define NETDNAS_ARG
+#endif
 void PatchLoadinDNAS_Init(void);
 void reset_front_end_graphics(void);
 void load_demo_shared_textures(void);
@@ -40,6 +52,12 @@ void Backdrop_DrawBarsAndFade(void);
 void start_session_options(void);
 void AreaFade_ResetAndClearPause(void);
 void start_front_end_task(void);
+
+#ifdef VERSION_F1_US
+#define LAST_BOOT_STEP 12
+#else
+#define LAST_BOOT_STEP 10
+#endif
 
 void init_boot_task(Task *t);
 void run_boot_step(Task *t);
@@ -63,6 +81,9 @@ void run_boot_task(Task *t) {
 void init_boot_task(Task *t) {
     t->step++;
     t->sub = 0;
+#ifdef VERSION_F2_PAL
+    func_0019FEC0();
+#endif
     load_overlay(0);
 #ifdef VERSION_F2
     set_callback_slot_cleanup(0, release_list_screen_assets);
@@ -70,11 +91,20 @@ void init_boot_task(Task *t) {
 #else
     set_callback_slot_cleanup(0, func_001BB200);
     MemcardInit();
+#endif
+#if (!defined(VERSION_F2) && !defined(VERSION_F1_PAL)) || defined(VERSION_F2_US)
     Tsk_Execute(run_vibration_task, 14);
 #endif
     gPlayerCount = 1;
     select_font6_reset_text_workspace();
     load_common_sound_bank();
+#if defined(VERSION_F2_PAL)
+    gOptions.unkCE = 1;
+#elif defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
+    if (gOptions.unk3 == 2) {
+        gOptions.unkCE = 1;
+    }
+#endif
 #ifdef VERSION_F2
     flSetRenderState(0x14, 0xFF000000);
 #endif
@@ -91,7 +121,7 @@ void func_001BAE50(void) {
 /* Loads overlay 4 and resets the DNAS patch loading.
    File 1 only. */
 void load_dnas_overlay_and_reset_patch(void) {
-    load_netdnas_overlay();
+    load_netdnas_overlay(NETDNAS_ARG);
     PatchLoadinDNAS_Init();
 }
 
@@ -143,6 +173,71 @@ void run_boot_sequence(Task *t) {
             t->sub++;
         }
         break;
+#ifdef VERSION_F1_US   /* five logos on an unchanged background */
+    case 7:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+            Logo_Draw(1);
+            Backdrop_DrawBarsAndFade();
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+        }
+        break;
+    case 8:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+            Logo_Draw(2);
+            Backdrop_DrawBarsAndFade();
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+        }
+        break;
+    case 9:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+            Logo_Draw(4);
+            Backdrop_DrawBarsAndFade();
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+        }
+        break;
+    case 10:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+            Logo_Draw(5);
+            Backdrop_DrawBarsAndFade();
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+        }
+        break;
+    case 11:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+            Logo_Draw(3);
+            Backdrop_DrawBarsAndFade();
+        } else {
+            t->sub++;
+        }
+        break;
+#else
     case 7:
         if (--t->count != 0) {
             if (t->count == 20) {
@@ -185,19 +280,22 @@ void run_boot_sequence(Task *t) {
             t->sub++;
         }
         break;
-    case 10:
+#endif
+    case LAST_BOOT_STEP:
         if (D_0023BBB0 == 0) {
             func_001BAE50();
             return;
         }
         start_session_options();
+#ifndef VERSION_F1_US
         flSetRenderState(0x14, 0xFF000000);
+#endif
         AreaFade_ResetAndClearPause();
         start_front_end_task();
         remove_resident_callback_slot(0);
         break;
     }
-    if (t->sub >= 7 && t->sub < 10) {
+    if (t->sub >= 7 && t->sub < LAST_BOOT_STEP) {
         func_001BAE50();
     }
 }

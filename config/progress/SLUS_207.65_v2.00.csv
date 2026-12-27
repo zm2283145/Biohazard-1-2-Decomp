@@ -132,7 +132,7 @@ address,size,name,source
 0x578f60,380,Hit_RecordActorPair,src/game/combat/hit_shapes/hit_shapes.c
 0x5790e0,92,restore_packet_response_serial,src/game/not_sorted_yet/not_sorted_yet_19.c
 0x579140,436,Coll_NearestTriangleHitInCell,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x579300,736,,
+0x579300,732,Coll_SegmentCrossTriangle,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5795e0,324,Grid_ShortenSegment,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x579730,580,Coll_Grid0CellsOnSegment,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x579980,208,Coll_IsBlockedOnGrid0,src/game/not_sorted_yet/collision_and_npc_movement.c
@@ -207,7 +207,7 @@ address,size,name,source
 0x5821f0,68,func_00551FF0,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x582240,84,Shot_DrawAll,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5822a0,308,create_shot,src/game/not_sorted_yet/not_sorted_yet_12.c
-0x5823e0,832,,
+0x5823e0,828,Shot_Fire,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x582720,404,Shot_Create,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x5828c0,376,Shot_CreateSilent,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x582a40,312,create_pose_shot,src/game/not_sorted_yet/not_sorted_yet_12.c
@@ -2982,7 +2982,7 @@ address,size,name,source
 0x68e800,172,func_0065C8F0,src/game/scripts/scripts_2.c
 0x68e8b0,108,func_0065C9A0,src/game/scripts/scripts_2.c
 0x68e920,184,Scr_SetExamine,src/game/scripts/scripts.c
-0x68e9e0,144,,
+0x68e9e0,132,Scr_ResetExamine,src/game/scripts/scripts.c
 0x68ea70,188,script_op_restart_type_five_byte_parameter_candidate,src/game/scripts/scripts_24.c
 0x68eb30,192,script_op_enable_type_three_four_odd,src/game/scripts/scripts_2.c
 0x68ebf0,172,script_op_disable_type_three_four_odd,src/game/scripts/scripts_2.c
@@ -3124,7 +3124,7 @@ address,size,name,source
 0x694470,44,script_op_three_byte_adapter_5a8f40,src/game/scripts/scripts.c
 0x6944a0,384,Scr_SetFlagWhenEnemiesInZone,src/game/scripts/enemy_zone.c
 0x694620,140,script_op_update_matching_scene_record_transform,src/game/scripts/scripts_24.c
-0x6946b0,752,,
+0x6946b0,748,script_op_scenario1c_reassign_type1b_room_candidate,src/game/scripts/scripts_13_f1.c
 0x6949a0,252,script_op_set_resource_quantity_with_cap_candidate,src/game/scripts/scripts_24.c
 0x694aa0,40,script_op_resource_signed_byte_adapter,src/game/scripts/scripts_f1.c
 0x694ad0,240,script_op_set_session_flag_from_actor_resource_test,src/game/scripts/scripts_24.c

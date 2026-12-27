@@ -73,8 +73,8 @@ typedef struct CNET_PIECE {
     char name[0x42];    /* 0x20 */
     char explain[0x102];/* 0x62 */
 #elif defined(CNET_WEST_F2)
-    char name[0x44];    /* 0x1E US and PAL File 2: an entry is 0x144 bytes; which part is 0x20 shorter is a guess */
-    char explain[0xE2];
+    char name[0x24];    /* 0x1E US and PAL File 2: an entry is 0x144 bytes, and the name is 0x20 shorter (SLUS_209.84 0x59F7E0) */
+    char explain[0x102];/* 0x42 */
 #elif defined(CNET_WEST)
     char name[0x18];    /* 0x1C US File 1: an entry is 0x34 bytes (SLUS_207.65 0x586D10) and holds no explanation */
 #elif defined(VERSION_F1)
@@ -549,8 +549,8 @@ typedef struct CNET_PIECE {
     char name[0x42];    /* 0x20 */
     char explain[0x102];/* 0x62 */
 #elif defined(CNET_WEST_F2)
-    char name[0x44];    /* 0x1E US and PAL File 2: an entry is 0x144 bytes; which part is 0x20 shorter is a guess */
-    char explain[0xE2];
+    char name[0x24];    /* 0x1E US and PAL File 2: an entry is 0x144 bytes, and the name is 0x20 shorter (SLUS_209.84 0x59F7E0) */
+    char explain[0x102];/* 0x42 */
 #elif defined(CNET_WEST)
     char name[0x18];    /* 0x1C US File 1: an entry is 0x34 bytes (SLUS_207.65 0x586D10) and holds no explanation */
 #elif defined(VERSION_F1)

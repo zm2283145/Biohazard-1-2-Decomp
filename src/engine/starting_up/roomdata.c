@@ -22,6 +22,15 @@ typedef struct {
 
 extern RoomPart D_00218F20[];
 void load_relocate_dispatch_room_sections(void);
+#ifdef VERSION_F2_PAL
+char *localize_file_name(char *name);   /* adds the language to a file name */
+#define LOCALIZED(name) localize_file_name(name)
+#else
+#define LOCALIZED(name) (name)
+#endif
+#ifdef VERSION_F1_PAL
+extern char *gLanguageBinSuffixes[];   /* (scenario.c) */
+#endif
 char D_00238728[] = "%s/dm%03d.bin"; /* "%s/dm%03d.bin" */
 char D_00238738[] = "data/edit/eve"; /* "data/edit/eve" */
 char D_00238748[] = "dm%03d.bin"; /* "dm%03d.bin" */
@@ -123,11 +132,19 @@ void load_scenario_dm_event_file(s32 mode) {
         buf = (s32 *)gOptions.speech;
     }
     if (gOptions.useArchives == 0) {
+#ifdef VERSION_F1_PAL
+        sprintf(name, D_00238728, o->scenario, gLanguageBinSuffixes[o->unk3D]);
+#else
         sprintf(name, D_00238728, D_00238738, o->scenario);
-        size = gfx_decode_image_dispatch(name, buf, 1, 0);
+#endif
+        size = gfx_decode_image_dispatch(LOCALIZED(name), buf, 1, 0);
     } else {
+#ifdef VERSION_F1_PAL
+        sprintf(name, D_00238748, o->scenario, gLanguageBinSuffixes[o->unk3D]);
+#else
         sprintf(name, D_00238748, o->scenario);
-        size = read_room_file(name, buf);
+#endif
+        size = read_room_file(LOCALIZED(name), buf);
     }
     if (size <= 0) {
         *buf = 0;

@@ -27,6 +27,11 @@ void Mat_CopySlot(Mat44 *dst, s32 n);
 s32 project_and_emit_gouraud_line(WorldLine *l);
 
 extern f32 D_0023BB60;
+#ifdef VERSION_F2_PAL
+#define SCREEN_WIDTH 512
+#else
+#define SCREEN_WIDTH 640
+#endif
 extern s32 gFrameStepPhase;
 extern u16 gFrameCounter;
 extern u16 D_0023BBA8;
@@ -91,7 +96,7 @@ extern char D_0029C480[];
 s32 run_system_frame_step(void) {
     switch (gFrameStepPhase) {
     case 0:
-        while (flInitialize(640, 448) == 0) {
+        while (flInitialize(SCREEN_WIDTH, 448) == 0) {
         }
         allocate_game_system_memory();
         start_boot_systems();
@@ -100,6 +105,12 @@ s32 run_system_frame_step(void) {
         break;
     case 1:
         Frame_RunSystemFrames(1);
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
+        if (gOptions.unkCE == 1) {
+            gOptions.unkCF++;
+            gOptions.unkCF = gOptions.unkCF % 5;
+        }
+#endif
         D_0023BBA8 = gGamePaused;
         gFrameCounter++;
         D_0023BB60 = get_frame_seconds();
@@ -135,15 +146,22 @@ void service_adx_vblank(void) {
 
 /* End of frame: ask the v-blank handler to flip, and wait until it has (when the frame took no longer than
    its v-blank budget). */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)   /* the US games of File 1 have File 2's delay */
+extern s32 D_0024AC1C;      /* frames to wait before the next swap; cleared while the options' first byte is set
+                               (dmaq.c sets 2) */
+#ifdef VERSION_F1_US
+#define SOUND_CONTROL flSndControll
+#else
 void func_001AC140(s32 a);     /* File 2's sound control (not_sorted_yet/stubs_f2.c) */
+#define SOUND_CONTROL func_001AC140
+#endif
 void tick_sync_counter(void);      /* File 2: asks for the swap unless D_0024AC1C counts down
    (not_sorted_yet/own1_f2.c) */
 
 /* Waits for the screen's vertical blank and swaps the displayed frame.
    File 2 only. */
 void flmwFlip(void) {
-    func_001AC140(1);
+    SOUND_CONTROL(1);
     if (flPs2State.vcount <= flPs2State.swapWait) {
         u64 csr = HW_REG64(GS_CSR);
         flPs2State.vsync = (csr >> 13) & 1;
@@ -191,6 +209,17 @@ void flmwFlip(void) {
 }
 #endif
 
+#ifdef VERSION_F1_US
+/* Asks for the display swap, or, while the delay runs, counts that down instead (File 2: not_sorted_yet/own1_f2.c). */
+void tick_sync_counter(void) {
+    if (D_0024AC1C == 0) {
+        flPs2State.swapRequest = 1;
+        return;
+    }
+    D_0024AC1C -= 1;
+}
+#endif
+
 /* Returns 0.
    Both games. */
 s32 constant_zero_leaf_1AF5C0(void) {
@@ -209,17 +238,13 @@ s32 disabled_positioned_debug_text_sink(s32 a, s32 b, s32 c, ...) {
     return 1;
 }
 
-#ifdef VERSION_F2
-extern s32 D_0024AC1C;      /* cleared while the options' first byte is set (dmaq.c sets 2) */
-#endif
-
 /* Run `frames` frames of system work.
    Both games. */
 void Frame_RunSystemFrames(s32 frames) {
     s32 i;
 
     for (i = 0; i < frames; i++) {
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
         if (gOptions.inGame) {
             D_0024AC1C = 0;
         }

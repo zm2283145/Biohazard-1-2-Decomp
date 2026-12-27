@@ -35,6 +35,9 @@ extern s32 D_003160B0[];
 extern s32 D_00318334[];
 extern s32 D_00325930[];
 extern s32 D_0048A810[];
+extern s16 D_490C1E[];
+extern s16 D_490C20[];
+extern s16 D_490C22[];
 extern s32 D_490C24[];
 void f2_func_001B2B50(u8 group);
 extern s32 flFMS[];
@@ -136,7 +139,11 @@ s32 open_archive_member_by_name(s32 arg0, s32 arg1) {
 /* Clears the options and session state (0x100 bytes from gOptions) and the heap checkpoints.
    File 2 only. */
 void reset_session_state(void) {
+#ifdef VERSION_F2_PAL
+    memset(&gOptions, 0, 0x108);
+#else
     memset(&gOptions, 0, 0x100);
+#endif
     clear_heap_checkpoints();
 }
 
@@ -192,9 +199,9 @@ s32 pad0_is_dualshock2(void) {
 /* Clears five session values and fills a 0x600-byte table with 0xFF.
    File 2 only. */
 void func_001B2A80(void) {
-    *(s16 *)0x490C1E = 0;
-    *(s16 *)0x490C20 = 0;
-    *(s16 *)0x490C22 = 0;
+    D_490C1E[0] = 0;
+    D_490C20[0] = 0;
+    D_490C22[0] = 0;
     memset(D_490C24, 0, 4);
     memset(D_0048A810, 0xFF, 0x600);
 }

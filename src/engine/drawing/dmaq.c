@@ -336,23 +336,30 @@ void start_dma_send(void) {
    Both games. */
 // src: MH1 0x0016EFD0
 s32 flPS2DmaWait(void) {
+#ifdef VERSION_F2_PAL
+    s32 b = flPs2State.bufIndex ^ 1;
+
+    while (*(volatile u32 *)&flPs2VIF1Control.count[b] != 0) {
+    }
+#else
     volatile u32 *count = &flPs2VIF1Control.count[flPs2State.bufIndex ^ 1];
 
     while (*count != 0) {
     }
+#endif
     while (sceDmaSync(flPs2State.dmaChan[1], 1, 0) != 0) {
     }
     return 1;
 }
 
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
 extern s32 D_0024AC1C;
 #endif
 
 // src: MH1 0x0016F050
 /* flPS2DmaTerminate: Capcom's PS2 hardware code, DMA copy terminate.
    Finishes everything queued: waits for the frame being drawn, then sends and waits for the one being built. Returns 0
-   when nothing was queued, else 1. File 2 also sets D_0024AC1C to 2 (what that means is not known).
+   when nothing was queued, else 1. File 2 and the US File 1 also set D_0024AC1C to 2 (what that means is not known).
    Both games. */
 s32 flPS2DmaTerminate(void) {
     if (flPs2VIF1Control.count[0] == 0 && flPs2VIF1Control.count[1] == 0) {
@@ -365,7 +372,7 @@ s32 flPS2DmaTerminate(void) {
     start_dma_send();
     flPS2DmaWait();
     flPS2SystemTmpBuffFlush();
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
     D_0024AC1C = 2;
 #endif
     return 1;

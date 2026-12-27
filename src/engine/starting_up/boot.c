@@ -295,7 +295,11 @@ void init_boot_graphics_and_image(void) {
         sceGsSyncPath(0, 0);
     }
 
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
+    sceGsResetGraph(0, 1, 3, 0);
+#else
     sceGsResetGraph(0, 1, 2, 0);
+#endif
     for (i = 0; i < 20; i++) {
         sceGsSyncV(0);
     }

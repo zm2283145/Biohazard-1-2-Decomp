@@ -4,6 +4,14 @@
 #include "system.h"
 #include "capcom/render_state.h"
 
+#ifdef VERSION_F2_PAL
+/* One quadword of a GIF packet. */
+typedef union {
+    u64 ud[2];
+    u32 uw[4];
+} PktQw;
+#endif
+
 s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q);
 u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
 
@@ -31,6 +39,30 @@ s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64
    the flags hold RF_TEX_NEAREST. Despite its name it sets the filter, not a texture.
    Both games. */
 s32 Gs_QueueTexFilter(s32 flags, s32 ctx) {
+#ifdef VERSION_F2_PAL   /* a later version of the library, which moves the pointer along */
+    PktQw *p = (PktQw *)flPS2GetSystemTmpBuff(0x30, 0x10);
+    PktQw *start = p;
+
+    p->ud[0] = (u32)(0xF000 << 16) | 2;
+    p->uw[2] = 0x13000000;
+    p->uw[3] = 0x50000002;
+    p++;
+    p->ud[0] = 1 | 0x8000 | ((u64)1 << 60);
+    p->ud[1] = 0xE;
+    p++;
+    if ((flags & RF_TEX_NEAREST) == RF_TEX_NEAREST) {
+        p->ud[0] = 0;
+    } else {
+        p->ud[0] = 0x60;
+    }
+    if (ctx == 0) {
+        p->ud[1] = 0x14;
+    } else {
+        p->ud[1] = 0x15;
+    }
+    DmaQueue_AddChain(0, PHYS(start), (u32 *)start, &flPs2VIF1Control);
+    return 1;
+#else
     u64 *p = (u64 *)flPS2GetSystemTmpBuff(0x30, 0x10);
 
     p[0] = (u32)(0xF000 << 16) | 2;
@@ -50,6 +82,7 @@ s32 Gs_QueueTexFilter(s32 flags, s32 ctx) {
     }
     DmaQueue_AddChain(0, PHYS(p), (u32 *)p, &flPs2VIF1Control);
     return 1;
+#endif
 }
 
 /* Gs_SendTexRegisters: Capcom's PS2 hardware code, send texture register.
@@ -163,7 +196,11 @@ s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64
     *mip1 = 0;
     *mip2 = 0;
     if (t->mips > 1) {
+#ifdef VERSION_F2_PAL
+        for (i = 0; i < 6; i++) {
+#else
         for (i = 5; i >= 0; i--) {
+#endif
             tbp[i] = 0;
             tbw[i] = 0;
         }

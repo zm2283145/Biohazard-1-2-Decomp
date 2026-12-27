@@ -54,6 +54,21 @@ extern char D_00239B90[];       /* "1000" */
 char *strncpy(char *dst, const char *src, u32 n);
 
 /* The game's persistent state (what goes into a save), cleared at start-up. */
+#ifdef VERSION_F1_PAL
+typedef struct {
+    u8 unk0[0x1C];
+    u8 unk1C;
+    u8 unk1D;
+    u8 nameCount;               /* 0x1E */
+    u8 unk1F;
+    u8 unk20[0x48 - 0x20];
+    char names[1][0x18];        /* 0x48 */
+    u8 unk60[0x2340 - 0x60];
+    s32 unk2340;
+    u8 unk2344[0x235C - 0x2344];
+    u32 unlocked[(0x241C - 0x235C) / 4];     /* 0x235C: bit set */
+} GameState;
+#else
 typedef struct {
     u8 unk0[0x1C];
     u8 unk1C;
@@ -70,6 +85,7 @@ typedef struct {
     u8 unk407C[0x4094 - 0x407C];
     u32 unlocked[(0x4234 - 0x4094) / 4];     /* 0x4094: bit set */
 } GameState;
+#endif
 
 extern GameState gSystemSave;
 extern s16 D_002167D0[];        /* bits set at start, -1 terminated */
@@ -130,7 +146,13 @@ void clear_heap_checkpoints(void) {
 /* Clears the session settings and the heap checkpoints.
    File 1 only. */
 void clear_session_settings(void) {
+#if defined(VERSION_F1_PAL)
+    memset(&gOptions, 0, 0xF4);
+#elif defined(VERSION_F1_US_200)
+    memset(&gOptions, 0, 0xF0);
+#else
     memset(&gOptions, 0, 0xE0);
+#endif
     clear_heap_checkpoints();
 }
 
@@ -308,9 +330,14 @@ void init_new_game_state(void) {
 
     memset(&gSystemSave, 0, sizeof(GameState));
     gSystemSave.unk1C = 1;
+#ifdef VERSION_F1_PAL
+    gSystemSave.unk2340 |= 1;
+    gSystemSave.unk1F |= 3;
+#else
     gSystemSave.unk4078 |= 1;
     gSystemSave.unk2394 |= 1;
     gSystemSave.unk23 |= 3;
+#endif
     /* match: the test reads the bit as an int (the cast) and the body reads it again; with `(bit = D[i]) != -1` the
        table and the bit swap registers, and without the cast the body's read is sign-extended again */
     for (i = 0; (s32)D_002167D0[i] != -1; i++) {
@@ -398,13 +425,29 @@ void allocate_game_system_memory(void) {
     D_00313824[0] = D_003065F4[0] + 0x8000;
     D_003065F0[0] = gOptionsWorkMemory[0];
     D_00313820[0] = D_003065F0[0] + 0x180000;
+#ifdef VERSION_F2_PAL
+    gDictionaryBuffer[0] = ((u32)malloc(0xF7000 + 0x3F) + 0x3F) & ~0x3F;
+#else
     gDictionaryBuffer[0] = ((u32)malloc(0x110000 + 0x3F) + 0x3F) & ~0x3F;
+#endif
     start_new_game_state();
+#ifndef VERSION_F2_PAL
     func_001B98A0();
+#endif
     PatchInitCS();
+#if !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL)
     func_001AC0C0();
+#endif
 }
 #else
+#ifdef VERSION_F1_PAL
+#define MAIN_ARENA_SIZE 0x6C0000
+#define DICTIONARY_SIZE 0x100000
+#else
+#define MAIN_ARENA_SIZE 0x5C0000
+#define DICTIONARY_SIZE 0x110000
+#endif
+
 /* Memory for the game's systems: a 5.75 MiB block from the heap, split into named areas.
    File 1 only. */
 void allocate_game_system_memory(void) {
@@ -416,8 +459,8 @@ void allocate_game_system_memory(void) {
     empty_leaf_1AF900_preserving_v0();
     flSetFPS(1);
     push_front_arena_checkpoint(D_0023BB68);
-    D_003065D8.a3065E0 = alloc_front_arena_bytes(0x5C0000);
-    memset((void *)D_003065D8.a3065E0, 0, 0x5C0000);
+    D_003065D8.a3065E0 = alloc_front_arena_bytes(MAIN_ARENA_SIZE);
+    memset((void *)D_003065D8.a3065E0, 0, MAIN_ARENA_SIZE);
     D_003065D8.a3065D8 = D_003065D8.a3065E0;
     D_003065D8.a3065DC = D_003065D8.a3065E0 + 0x240000;
     initialize_small_unaligned_bump_arena(D_003065D8.a3065D8, 0x240000);
@@ -437,14 +480,19 @@ void allocate_game_system_memory(void) {
     D_003065D8.a306628 = alloc_small_arena_bytes(0x4000);
     D_003065D8.a306634 = alloc_small_arena_bytes(0xC000);
     D_003065D8.a306638 = alloc_small_arena_bytes(0x5400);
+#ifdef VERSION_F1_PAL
+    D_003065D8.a30663C = alloc_small_arena_bytes(-1);
+#endif
     D_003065D8.a306604 = D_003065D8.a3065F4 + 0x8000;
     D_003065D8.a3065F0 = D_003065D8.a3065DC;
     D_003065D8.a306600 = D_003065D8.a3065F0 + 0x180000;
     D_003065D8.a306610 = D_003065D8.a3065DC + 0xA0000;
-    D_003065D8.a306630 = ((u32)malloc(0x110000 + 0x3F) + 0x3F) & ~0x3F;
+    D_003065D8.a306630 = ((u32)malloc(DICTIONARY_SIZE + 0x3F) + 0x3F) & ~0x3F;
     D_003065D8.a306620 = (u32)((u8 *)D_003065D8.a306610 + 0x18000);
     init_new_game_state();
+#ifndef VERSION_F1_PAL
     func_001B98A0();
     PatchInitCS();
+#endif
 }
 #endif

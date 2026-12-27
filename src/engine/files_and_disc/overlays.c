@@ -24,8 +24,49 @@ typedef struct {
 
 void MWo3_Init(void *image, s32 size);   /* Metrowerks runtime: clears bss, runs static initialisers */
 
-#ifdef VERSION_F2
-extern const char D_0022A798[];    /* "BIN\\%d.DAT": File 2 names its overlays by number */
+/* The US and PAL games of File 1 name their overlays by number, as File 2 does, and some of them are compressed. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+#define PACKED_OVERLAYS
+#endif
+#if defined(VERSION_F2) || defined(PACKED_OVERLAYS)
+#define OVERLAYS_BY_NUMBER
+extern const char D_0022A798[];    /* "BIN\\%d.DAT" */
+#endif
+#ifdef PACKED_OVERLAYS
+void lz_decompress_halfwords(void *src, void *dst);
+#endif
+
+/* The overlays' numbers. LOW ones load at 0x540000, MID ones at 0x6C0000 and HIGH ones at 0x820000. */
+#if defined(VERSION_F1_PAL)
+#define OVL_GAME 5
+#define CASE_OVL_LOW case 1: case 2: case OVL_GAME
+#define CASE_OVL_MID case 6: case 7
+#define OVL_MID_IN_GAME 8
+#define CASE_OVL_HIGH case 3: case 4: case 9
+#define OVL_NETDNAS 6
+#define IS_PACKED(ovl) ((ovl) != 6 && (ovl) != 7 && (ovl) != 8)
+#elif defined(VERSION_F1_US)
+#define OVL_GAME 3
+#define CASE_OVL_LOW case 1: case 2: case OVL_GAME
+#define CASE_OVL_MID case 4: case 5
+#define OVL_MID_IN_GAME 6
+#define CASE_OVL_HIGH case 7: case 8: case 9
+#define OVL_NETDNAS 6
+#define IS_PACKED(ovl) ((ovl) != 4 && (ovl) != 5 && (ovl) != 6)
+#elif defined(VERSION_F2)
+#define OVL_GAME 3
+#define CASE_OVL_LOW case 1: case 2: case OVL_GAME
+#define CASE_OVL_MID case 4: case 6
+#define OVL_MID_IN_GAME 5
+#define CASE_OVL_HIGH case 7: case 8: case 9
+#define OVL_NETDNAS 4
+#else
+#define OVL_GAME 3
+#define CASE_OVL_LOW case 1: case 2: case OVL_GAME
+#define CASE_OVL_MID case 4
+#define OVL_MID_IN_GAME 5
+#define CASE_OVL_HIGH case 6: case 7: case 8
+#define OVL_NETDNAS 4
 #endif
 
 extern const char *gOverlayPaths[];   /* overlay file names */
@@ -81,7 +122,7 @@ void load_overlay(u32 ovl) {
     s8 *slot;
     void *buf;
     s32 ok;
-#ifdef VERSION_F2
+#ifdef OVERLAYS_BY_NUMBER
     char path[32];
 #endif
 
@@ -91,9 +132,7 @@ void load_overlay(u32 ovl) {
         gOverlayHigh = -1;
         gOverlayMid = -1;
         break;
-    case 1:
-    case 2:
-    case 3:
+    CASE_OVL_LOW:
         slot = &gOverlayLow;
         if (ovl == gOverlayLow) {
             return;
@@ -102,24 +141,19 @@ void load_overlay(u32 ovl) {
             gOverlayMid = -1;
         }
         break;
-    case 4:
-#ifdef VERSION_F2
-    case 6:
-#endif
-        if (gOverlayLow != 3 && gOverlayLow != 1 && gOverlayLow != -1) {
+    CASE_OVL_MID:
+        if (gOverlayLow != OVL_GAME && gOverlayLow != 1 && gOverlayLow != -1) {
             return;
         }
         slot = &gOverlayMid;
         break;
-    case 5:
-        if (gOverlayLow != 3) {
+    case OVL_MID_IN_GAME:
+        if (gOverlayLow != OVL_GAME) {
             return;
         }
         slot = &gOverlayMid;
         break;
-    case VER(6, 7):
-    case VER(7, 8):
-    case VER(8, 9):
+    CASE_OVL_HIGH:
         slot = &gOverlayHigh;
         if (ovl == gOverlayHigh) {
             return;
@@ -127,10 +161,19 @@ void load_overlay(u32 ovl) {
         break;
     }
     buf = PS2_RAM(gOverlayAddrs[ovl]);
-#ifdef VERSION_F2
+#ifdef OVERLAYS_BY_NUMBER
     sprintf(path, D_0022A798, ovl);
+    if (read_whole_file_polled(path, buf) != 0) {
+#else
+    if (read_whole_file_polled(gOverlayPaths[ovl], buf) != 0) {
 #endif
-    if (read_whole_file_polled(VER(gOverlayPaths[ovl], path), buf) != 0) {
+#ifdef PACKED_OVERLAYS
+        if (IS_PACKED(ovl)) {
+            lz_decompress_halfwords(buf, (void *)gOptions.workMemory);
+            FlushCache(0);
+            buf = (void *)gOptions.workMemory;
+        }
+#endif
         ok = load_mwo_image_and_init(buf);
         apply_overlay_patch(ovl + 1);
         if (ovl != 0 && ok == 1) {
@@ -165,8 +208,8 @@ s32 is_overlay_loaded(s32 id, s32 slot) {
 /* Loads overlay 4 (NETDNAS) and records it as the one to come back to.
    File 1 only. */
 void load_netdnas_overlay(void) {
-    load_overlay(4);
-    gLastNetOverlay[0] = 4;
+    load_overlay(OVL_NETDNAS);
+    gLastNetOverlay[0] = OVL_NETDNAS;
 }
 
 /* Loads overlay 5 (NETHTTP) and records it as the one to come back to.

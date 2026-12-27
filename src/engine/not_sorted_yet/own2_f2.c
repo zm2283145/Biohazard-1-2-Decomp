@@ -6,6 +6,10 @@
 #include "vu0.h"
 #include "options.h"
 
+extern u8 D_491341[];     /* the voice member playing now */
+extern u16 D_47C8F8[];
+extern u16 D_490C1C[];
+
 extern s32 *gCurrentUpdatePatch[];
 extern s32 *gCurrentUpdatePatchWork[];
 extern s32 *gCurrentUpdatePatchInfo[];
@@ -75,25 +79,45 @@ void set_active_font_cursor_xy(s32 x, s32 y);
 void set_text_no_shadow(s32 a);
 void draw_text_at_cursor(char *s);
 
+/* Where the list of text lines goes, and how tall a line is. */
+#ifdef VERSION_F2_PAL
+#define TEXT_LIST_LEFT 0x3C
+#define TEXT_LIST_TOP 0x28
+#define TEXT_LIST_LINE 0x12
+#else
+#define TEXT_LIST_LEFT 0x1E
+#define TEXT_LIST_TOP 0xB4
+#define TEXT_LIST_LINE 0x14
+#endif
+
 /* Draws the list D_0021F0A0 (ends at a NULL) as 20-pixel lines from y = 180 at x = 30.
    File 2 only. */
 void draw_text_list_fixed_lines(void) {
     char **p;
     s32 y;
 
-    set_font_square_size(0x14);
+    set_font_square_size(TEXT_LIST_LINE);
     set_active_font_packed_rgba(0x80808080);
     set_text_no_shadow(1);
     p = D_0021F0A0;
-    y = 0xB4;
+    y = TEXT_LIST_TOP;
     while (*p != NULL) {
-        set_active_font_cursor_xy(0x1E, y);
+        set_active_font_cursor_xy(TEXT_LIST_LEFT, y);
         draw_text_at_cursor(*p);
         p++;
-        y += 0x14;
+        y += TEXT_LIST_LINE;
     }
     set_text_no_shadow(0);
 }
+
+/* Where a player's save block keeps its two sets of bits. */
+#ifdef VERSION_F2_PAL
+#define SAVE_FLAGS_1 0x235C
+#define SAVE_FLAGS_2 0x237C
+#else
+#define SAVE_FLAGS_1 0x4094
+#define SAVE_FLAGS_2 0x40F4
+#endif
 
 /* File 2's small leaf functions (placeholders: what they are for is not shown yet). */
 extern s32 flSystemRenderOperation;
@@ -314,7 +338,11 @@ void load_overlay_4_or_6(s32 a) {
 /* Releases the list screen's asset keys 1 to 4 and 10 and compacts memory.
    File 2 only. */
 void release_list_channels_and_flush(void) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    release_assets_by_key_range(1, 7);
+#else
     release_assets_by_key_range(1, 4);
+#endif
     release_assets_by_key_range(10, 1);
     flCompact();
 }
@@ -555,7 +583,7 @@ void merge_save_flags_into_game_state(s32 block) {
     }
     /* match: the cast keeps the loop test at the bottom, entered by a jump (as fill_save_flag_sets). */
     for (k = 0; (u8)((u32)k < 0x1F); k++) {
-        if (test_bit_in_array((u32 *)(obj + 0x40F4), D_0021BFE0[k])) {
+        if (test_bit_in_array((u32 *)(obj + SAVE_FLAGS_2), D_0021BFE0[k])) {
             set_bit_in_array((u32 *)(g + 0x13BC), D_0021C000[k]);
             set_bit_in_array((u32 *)(g + 0x1420), D_0021C000[k]);
         }
@@ -564,7 +592,7 @@ void merge_save_flags_into_game_state(s32 block) {
 }
 
 /* Fills the flag sets of the save block at obj from the table at gSystemSave: the bit lists, the masked words at
-   obj + 4 and obj + 0xC, and the bits at obj + 0x40F4 for the entries of D_0021BFE0 that are set in the table's
+   obj + 4 and obj + 0xC, and the bits at obj + SAVE_FLAGS_2 for the entries of D_0021BFE0 that are set in the table's
    bit set at +0x1420.
    File 2 only. */
 void fill_save_flag_sets(u8 *obj) {
@@ -573,11 +601,11 @@ void fill_save_flag_sets(u8 *obj) {
     u32 j;
     u8 v;
 
-    set_bits_from_byte_list(D_0021BFE0, (u32 *)(obj + 0x4094), 0x1F);
-    set_bits_from_byte_list(D_0021C020, (u32 *)(obj + 0x4094), 0x3E);
-    set_bits_from_byte_list(D_0021C060, (u32 *)(obj + 0x4094), 0x3B);
-    set_bits_from_byte_list(D_0021C0A0, (u32 *)(obj + 0x4094), 0x10);
-    set_bits_from_byte_list(D_002493E0, (u32 *)(obj + 0x4094), 4);
+    set_bits_from_byte_list(D_0021BFE0, (u32 *)(obj + SAVE_FLAGS_1), 0x1F);
+    set_bits_from_byte_list(D_0021C020, (u32 *)(obj + SAVE_FLAGS_1), 0x3E);
+    set_bits_from_byte_list(D_0021C060, (u32 *)(obj + SAVE_FLAGS_1), 0x3B);
+    set_bits_from_byte_list(D_0021C0A0, (u32 *)(obj + SAVE_FLAGS_1), 0x10);
+    set_bits_from_byte_list(D_002493E0, (u32 *)(obj + SAVE_FLAGS_1), 4);
     for (i = 0; i < 8; i++) {
         v = g[8 + i];
         obj[4 + i] |= v & D_002493E8[i];
@@ -588,7 +616,7 @@ void fill_save_flag_sets(u8 *obj) {
     /* match: the cast makes the loop test stay at the bottom, entered by a jump (as the original's). */
     for (j = 0; (u8)(j < 0x1F); j++) {
         if (test_bit_in_array((u32 *)(g + 0x1420), D_0021C000[j])) {
-            set_bit_in_array((u32 *)(obj + 0x40F4), D_0021BFE0[j]);
+            set_bit_in_array((u32 *)(obj + SAVE_FLAGS_2), D_0021BFE0[j]);
         }
     }
 }
@@ -665,7 +693,7 @@ void start_voice_member_5_stream(s32 a, s32 b) {
     s32 r;
 
     if (a == 0) {
-        s32 v = *(u8 *)0x491341;
+        s32 v = D_491341[0];
 
         if (v == 0 || v != 5) {
             request_voice_member(0, 5);
@@ -799,7 +827,7 @@ void build_save_summary_text(void) {
         strcpy(p, func_001C1EC0(func_34E4B0(gOptionsScenario[0])));
         copy_map_room_name(p + 0x80);
         o = gPlayers;
-        if (*(u16 *)0x47C8F8 == 0) {
+        if (D_47C8F8[0] == 0) {
             strcpy(p + 0x100, get_default_character_name_unchecked(o[0xBB0]));
         } else {
             r = find_npc_model_name_index(*(u16 *)(o + 0xBC8) - 1);
@@ -1013,7 +1041,7 @@ s32 blend_layer_motion(void *g, s32 a, f32 t) {
 /* Clears a 16-bit session value.
    File 2 only. */
 void f2_func_001B29F0(void) {
-    *(u16 *)0x490C1C = 0;
+    D_490C1C[0] = 0;
 }
 
 /* Clears a 0x820-byte block and sets its halfword at offset 0x810 to 0xFFFF.
