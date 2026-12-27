@@ -38,6 +38,10 @@ SyscallEntry SysEntry_initsys[2] = {
 };
 #endif
 
+#ifndef VERSION_F2
+int *_SyscallEntry __attribute__((aligned(8))) = 0;
+#endif
+
 /* Finds the system call table: the one place where kFindAddress and kCopy sit at their own slots. */
 // src: DW4 src/sony/libkernl/initsys.c InitSystemCallTableAddress
 void InitSystemCallTableAddress(void)  {

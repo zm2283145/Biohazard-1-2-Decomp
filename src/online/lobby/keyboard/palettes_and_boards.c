@@ -24,6 +24,10 @@ s8 daisyo_tbl_1423[32] = {
     0,
 };
 
+u8 palette_set_tbl[16] = {
+    0, 0, 0, 1, 0, 2, 0, 3, 1, 3, 4, 3, 0, 0, 0, 0,
+};
+
 /* Enter on the fixed-phrase palette (reibun, Capcom's word for example phrases): types the phrase under the cursor,
    unless the cursor is on the palette's own row (where its palette key sits: palette_set_tbl).
    File 1 JP/US + File 2 only.

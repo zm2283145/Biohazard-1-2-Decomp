@@ -839,29 +839,53 @@ def rename_gnu_data(path, kind, aligned=None):
     return f"{kind}.{first}"
 
 
+def name_table_references(path):
+    """Make every relocation that goes through the section symbol of a variable's own section (`.data.gTable`) go through
+    the variable. GCC writes a reference to a table of the same file through its section, while mwcc and GCC's references
+    to other files' tables use the name, which is what the regional link (region_objects.py) can place."""
+    d = bytearray(Path(path).read_bytes())
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shnum, shstrndx = struct.unpack_from("<HH", d, 0x30)
+    sh = [struct.unpack_from("<10I", d, shoff + i * 40) for i in range(shnum)]
+    symtab = next((s for s in sh if s[1] == 2), None)
+    if symtab is None:
+        return
+
+    def text(table, at):
+        return d[sh[table][4] + at:d.index(0, sh[table][4] + at)].decode()
+
+    names = [text(shstrndx, s[0]) for s in sh]
+    syms = [struct.unpack_from("<IIIBBH", d, symtab[4] + k * 16) for k in range(symtab[5] // 16)]
+    variable = {s[5]: k for k, s in enumerate(syms) if 0 < s[5] < shnum and s[1] == 0 and s[3] >> 4
+                and names[s[5]] in {f"{kind}.{text(symtab[6], s[0])}" for kind in (".data", ".sdata", ".rodata")}}
+    changed = False
+    for s in sh:
+        if s[1] == SHT_REL:
+            for at in range(s[4], s[4] + s[5], 8):
+                info, = struct.unpack_from("<I", d, at + 4)
+                sym = syms[info >> 8]
+                if sym[3] & 0xF == 3 and sym[5] in variable:
+                    struct.pack_into("<I", d, at + 4, variable[sym[5]] << 8 | info & 0xFF)
+                    changed = True
+    if changed:
+        Path(path).write_bytes(d)
+
+
 def undefine(path, name):
-    """Make `name`, a variable at the start of a data section of its own, undefined in the object, with the relocations
-    that went through the section's symbol going through it, so that the link takes it from elsewhere."""
+    """Make the variable `name` undefined in the object, so that the link takes it from elsewhere. Its references have
+    to go through the name (name_table_references)."""
     d = bytearray(Path(path).read_bytes())
     shoff, = struct.unpack_from("<I", d, 0x20)
     shnum, = struct.unpack_from("<H", d, 0x30)
     sh = [struct.unpack_from("<10I", d, shoff + i * 40) for i in range(shnum)]
     symtab = next(s for s in sh if s[1] == 2)
     strings = sh[symtab[6]][4]
-    syms = [struct.unpack_from("<IIIBBH", d, symtab[4] + k * 16) for k in range(symtab[5] // 16)]
-    own = next((k for k, s in enumerate(syms)
-                if s[5] and s[1] == 0 and s[3] >> 4 and d[strings + s[0]:d.index(0, strings + s[0])] == name.encode()), None)
-    if own is None:
-        return
-    sec = syms[own][5]
-    struct.pack_into("<IIIBBH", d, symtab[4] + own * 16, syms[own][0], 0, 0, syms[own][3] & 0xF0, 0, 0)
-    for s in sh:
-        if s[1] == 9 and s[7] != sec:
-            for at in range(s[4], s[4] + s[5], 8):
-                info, = struct.unpack_from("<I", d, at + 4)
-                if syms[info >> 8][3] == 3 and syms[info >> 8][5] == sec:
-                    struct.pack_into("<I", d, at + 4, own << 8 | info & 0xFF)
-    Path(path).write_bytes(d)
+    for at in range(symtab[4], symtab[4] + symtab[5], 16):
+        st_name, value, _, info, _, shndx = struct.unpack_from("<IIIBBH", d, at)
+        if shndx and value == 0 and info >> 4 and d[strings + st_name:d.index(0, strings + st_name)] == name.encode():
+            struct.pack_into("<IIIBBH", d, at, st_name, 0, 0, info & 0xF0, 0, 0)
+            Path(path).write_bytes(d)
+            return
 
 
 def data_rodata_offset(path, data_sec, ro_sec):

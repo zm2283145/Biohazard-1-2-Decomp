@@ -43,6 +43,8 @@ char D_0035F8E0[32] = "demo/Survive.adx";
 
 char D_0035F900[32] = "PS2title1_jpn.sfd";
 
+char D_0035BC38[24] = "PS2title2_jpn.sfd";
+
 /* Plays the game-over movie (PS2youdead.sfd) once, full screen, with its sound (Died.adx).
    File 2 only. */
 void play_game_over_movie(void) {

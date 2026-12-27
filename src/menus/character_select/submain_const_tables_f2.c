@@ -67,5 +67,3 @@ char D_0035EA40[48] = "data\\rom\\motion\\enemy\\ep49_tbl.bin";
 char D_0035EA70[48] = "data\\rom\\motion\\enemy\\ep59_tbl.bin";
 
 char D_0035EAA0[48] = "data\\rom\\motion\\enemy\\ep63_tbl.bin";
-
-char D_0035BC38[24] = "PS2title2_jpn.sfd";

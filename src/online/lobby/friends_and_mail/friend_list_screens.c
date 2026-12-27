@@ -156,6 +156,18 @@ s16 D_005E9C40[8] = {
     124, 156, 188, 220, 252, 284, 316, 0,
 };
 
+s16 D_005E9C30[8] = {
+    120, 152, 184, 216, 248, 280, 312, 0,
+};
+
+#ifndef VERSION_F2
+char D_005F12E0[16] =
+    "DUMMY\0\0\0"
+    "No.";
+
+char D_005F12F0[16] = "\203v\203\214\203C\211\361\220\224";
+#endif
+
 /* Shows the mark beside a row (one of two pictures by the row's flag) when the list has that row, otherwise hides
    it.
    Both games. */

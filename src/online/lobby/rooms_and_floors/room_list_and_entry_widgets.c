@@ -211,6 +211,12 @@ char D_005FA4B0[16] = {
 char D_005FA4C0[16] = "AREA %02d";
 #endif
 
+#ifdef VERSION_F2
+char **D_005DE250[4] = {
+    (char **)0x24a6d0, (char **)0x24a6d4, (char **)0x24a6d8, (char **)0x24a6dc,
+};
+#endif
+
 /* The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor
    (update_room_scenario_icon); the page's table widgets last. Gives up when the widgets run out.
    File 1 JP/US + File 2 only.

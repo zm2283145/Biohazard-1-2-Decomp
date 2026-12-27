@@ -24,6 +24,8 @@ int mwg_field_no = 0;
 
 MwsfdPly *mwsfd_hn_last = 0;
 
+volatile int mwg_vcnt = 0;
+
 /* Asks the server to stay out of the player and waits, up to 10 frames, until it has left it. */
 // src: DW4 src/cri/mwsfsvr.c mwsfsvr_ExecForceSvrBdr
 void mwsfsvr_ExecForceSvrBdr(MwsfdPly *ply) {

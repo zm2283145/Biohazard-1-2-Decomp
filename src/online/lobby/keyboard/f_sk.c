@@ -289,6 +289,17 @@ char fmt_text[32] =
     "%3d/%3d\0"
     "LOCKROCK";
 
+SkKeySize key_size_tbl[4] = {
+    { 20.0f, 16, 0 },
+    { 51.0f, 16, 0 },
+    { 105.0f, 16, 0 },
+    { 0.0f, 0, 0 },
+};
+
+#ifdef VERSION_F2
+char D_005F16A0[16] = "\201\100";
+#endif
+
 /* sk_init_mode: soft keyboard, set up mode.
    Sets the input mode (SK_INPUT_*; modes 0 to 3, 5 and 14 are known only by the board they start on): the boards it
    bars, the board it starts on and what the text accepts (modeFlags, KBD_ACCEPT_*), then shows the palette.

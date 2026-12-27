@@ -37,8 +37,4 @@ char D_0021F7D0[40] = {
     "\164\145\040\123\112\130\040\157\146\040\111\117\120\012"
 };
 
-char f2_D_00227C80[40] = "E10911A mwPlySetAudioCh: Invalid ch no.";
-
 char f2_D_00228620[56] = "E2011918: mwPlyFxSetOutZscale: handle is invalid.";
-
-char D_00223180[16] = "<SUDPS_>";

@@ -1,5 +1,5 @@
 {
-  "inputs": "f767ba854382de2693078f5caec78fa074bf639e2c9f0b80852d054ba029c398",
+  "inputs": "c439b39e2249364805df850b43eaf63032d8f911c6ad5647f1efc76ce955f19f",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "1dcbf3dc133ee963a1f7e27f174994814b6538329c3ae87c141709e079568fd7",
+    "report": "a00e39fbe6248401b68bc890b094cfaf5c777712e4b3c983d388f893c083c719",
     "audit": "5120db6204311589327548ee8724305e5294adca6038a655204e1b262db64c59",
     "tables": {
       "main": [
@@ -209,10 +209,16 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/sony/libcdvd/text_00260000_s8_w4.c",
           "section": ".data",
           "address": 2006688,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006692,
+          "size": 4
         },
         {
           "source": "libraries/sony/sdk_runtime_tables_f1.c",
@@ -352,7 +358,7 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/open_source/newlib/libc_123BE8.c",
           "section": ".data",
           "address": 2014592,
           "size": 8
@@ -1132,10 +1138,15 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/open_source/newlib/mallocr_2.c",
           "section": ".data",
           "address": 2015640,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 2015644,
+          "size": 4
         },
         {
           "source": "libraries/open_source/newlib/mallocr_2.c",
@@ -1150,7 +1161,7 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/open_source/newlib/mallocr_2.c",
           "section": ".data",
           "address": 2015664,
           "size": 40
@@ -1227,7 +1238,7 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/sony/libkernl/filestub.c",
           "section": ".data",
           "address": 2015960,
           "size": 128
@@ -1333,10 +1344,15 @@
           "size": 4
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/sony/libkernl/initsys_0_InitSystemCallTableAddress.c",
           "section": ".data",
           "address": 2017752,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 2017756,
+          "size": 4
         },
         {
           "source": "libraries/sony/libkernl/initsys_0_InitSystemCallTableAddress.c",
@@ -1726,103 +1742,109 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042456,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042464,
-          "size": 8
+          "size": 4
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
+          "section": ".data",
+          "address": 2042468,
+          "size": 4
+        },
+        {
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042472,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042480,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042488,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042496,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042504,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042512,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042520,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042528,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042536,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042544,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042552,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042560,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042568,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042576,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2042584,
           "size": 8
@@ -1971,7 +1993,7 @@
           "size": 29
         },
         {
-          "padding": 8,
+          "padding": 4,
           "address": 2088141,
           "size": 3
         },
@@ -1979,7 +2001,13 @@
           "source": "libraries/sony/sdk_runtime_tables_f1.c",
           "section": ".data",
           "address": 2088144,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/cri/adx/adx_tlk.c",
+          "section": ".data",
+          "address": 2088148,
+          "size": 4
         },
         {
           "source": "libraries/cri/adx/adxt.c",
@@ -2106,10 +2134,16 @@
           "size": 16
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/system/srd.c",
           "section": ".data",
           "address": 2089312,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/cri/system/srd.c",
+          "section": ".data",
+          "address": 2089316,
+          "size": 4
         },
         {
           "source": "libraries/cri/system/srd.c",
@@ -2446,10 +2480,15 @@
           "size": 2264
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/stream_joint/sjcrs.c",
           "section": ".data",
           "address": 2125016,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 2125020,
+          "size": 4
         },
         {
           "source": "libraries/cri/stream_joint/sjcrs.c",
@@ -2559,13 +2598,13 @@
           "size": 4
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/system/svm.c",
           "section": ".data",
           "address": 2149240,
           "size": 32
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "source": "libraries/cri/system/svm.c",
           "section": ".data",
           "address": 2149272,
           "size": 32
@@ -2793,7 +2832,7 @@
           "size": 4
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
+          "source": "libraries/cri/sofdec/mwsfsvr.c",
           "section": ".data",
           "address": 2168028,
           "size": 4
@@ -4994,7 +5033,7 @@
           "size": 88
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
+          "source": "libraries/open_source/newlib/locale.c",
           "section": ".data",
           "address": 2200904,
           "size": 8
@@ -8403,15 +8442,20 @@
           "size": 132
         },
         {
-          "padding": 16,
+          "padding": 8,
           "address": 2236700,
           "size": 4
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "libraries/cri/sofdec/mwsfsvr_scan4.c",
           "section": ".data",
           "address": 2236704,
-          "size": 48
+          "size": 42
+        },
+        {
+          "padding": 8,
+          "address": 2236746,
+          "size": 6
         },
         {
           "source": "libraries/cri/sofdec/mwsfsvr_scan4.c",
@@ -8508,7 +8552,7 @@
           "size": 56
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
+          "source": "libraries/cri/sofdec/sfmps_scan2.c",
           "section": ".data",
           "address": 2237592,
           "size": 56
@@ -8567,12 +8611,12 @@
           "size": 28
         },
         {
-          "padding": 16,
+          "padding": 8,
           "address": 2238316,
           "size": 4
         },
         {
-          "source": "src/engine/starting_up/engine_const_tables_f1.c",
+          "source": "libraries/cri/sofdec/sftim.c",
           "section": ".data",
           "address": 2238320,
           "size": 40
@@ -8635,7 +8679,7 @@
           "size": 32
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "libraries/cri/sofdec/sfxcnv_scan3.c",
           "section": ".data",
           "address": 2239152,
           "size": 64
@@ -8783,7 +8827,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "libraries/cri/sofdec/sfxz_scan2.c",
           "section": ".data",
           "address": 2240720,
           "size": 16
@@ -8812,7 +8856,7 @@
           "size": 104
         },
         {
-          "source": "libraries/cri/sofdec/cri_msg_tables_f1.c",
+          "source": "libraries/cri/sofdec/sud_scan.c",
           "section": ".data",
           "address": 2240896,
           "size": 16
@@ -8906,7 +8950,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "libraries/cri/sofdec/sud_scan.c",
           "section": ".data",
           "address": 2241040,
           "size": 16
@@ -29612,7 +29656,7 @@
           "size": 32
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "src/engine/files_and_disc/iop_modules.c",
           "section": ".data",
           "address": 2302336,
           "size": 16
@@ -29630,7 +29674,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_param_tables_f1.c",
+          "source": "src/engine/files_and_disc/hdd_install.c",
           "section": ".data",
           "address": 2302384,
           "size": 24
@@ -33375,7 +33419,7 @@
           "size": 15
         },
         {
-          "source": "src/engine/starting_up/engine_const_tables_f1.c",
+          "source": "src/online/connection/netdev_load_driver.c",
           "section": ".data",
           "address": 2313584,
           "size": 32
@@ -37635,7 +37679,7 @@
           "size": 3
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "src/engine/starting_up/bootinit.c",
           "section": ".data",
           "address": 2326672,
           "size": 16
@@ -38848,7 +38892,7 @@
           "size": 4
         },
         {
-          "source": "src/engine/starting_up/engine_small_tables_f1.c",
+          "source": "src/engine/starting_up/bootinit.c",
           "section": ".sdata",
           "address": 2334916,
           "size": 4
@@ -39609,7 +39653,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f1.c",
+          "source": "src/online/connection/netdev_load_selected_driver.c",
           "section": ".data",
           "address": 2341328,
           "size": 16
@@ -75769,67 +75813,67 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136688,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136736,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136784,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136832,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136880,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136928,
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6136992,
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137056,
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137120,
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137184,
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137248,
           "size": 120
@@ -75840,7 +75884,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137376,
           "size": 120
@@ -75851,7 +75895,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137504,
           "size": 120
@@ -75862,7 +75906,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137632,
           "size": 120
@@ -75873,7 +75917,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137760,
           "size": 120
@@ -75884,277 +75928,277 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137888,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137936,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6137984,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138032,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138080,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138128,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138176,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138224,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138272,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138304,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138352,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138400,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138448,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138496,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138544,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138592,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138640,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138688,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138720,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138768,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138816,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138864,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138912,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6138960,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139008,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139056,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139104,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139136,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139184,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139232,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139280,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139328,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139376,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139424,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139472,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139520,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139552,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139600,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139648,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139696,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139744,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139792,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139840,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139888,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139936,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6139968,
           "size": 144
@@ -77861,7 +77905,7 @@
           "size": 704
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "source": "src/online/lobby/talking_to_the_server/lobby_events_f1.c",
           "section": ".data",
           "address": 6149712,
           "size": 16
@@ -78251,7 +78295,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/rooms_and_floors/ported_joined_room.c",
           "section": ".data",
           "address": 6152800,
           "size": 16
@@ -78623,7 +78667,7 @@
           "size": 248
         },
         {
-          "source": "src/online/lobby/menus/lobby_small_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6156680,
           "size": 12
@@ -78681,13 +78725,13 @@
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/keyboard/f_sk.c",
           "section": ".data",
           "address": 6157456,
           "size": 32
         },
         {
-          "source": "src/online/lobby/network_settings/help_layout_tables_f1.c",
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6157488,
           "size": 576
@@ -78699,7 +78743,7 @@
           "size": 192
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6158256,
           "size": 96
@@ -78795,7 +78839,7 @@
           "size": 864
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6163856,
           "size": 288
@@ -78835,7 +78879,7 @@
           "size": 80
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/keyboard/palettes_and_boards.c",
           "section": ".data",
           "address": 6164688,
           "size": 16
@@ -78883,7 +78927,7 @@
           "size": 256
         },
         {
-          "source": "src/online/lobby/menus/lobby_small_tables_f1.c",
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
           "section": ".data",
           "address": 6165824,
           "size": 988
@@ -79579,7 +79623,7 @@
           "size": 80
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "source": "src/online/lobby/web_pages/html_tags/table_tags.c",
           "section": ".data",
           "address": 6177008,
           "size": 32
@@ -81105,7 +81149,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
+          "source": "src/online/lobby/network_settings/network_text.c",
           "section": ".data",
           "address": 6187680,
           "size": 32
@@ -81494,7 +81538,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
+          "source": "src/online/lobby/friends_and_mail/friend_list_screens.c",
           "section": ".data",
           "address": 6200368,
           "size": 16
@@ -82844,7 +82888,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216032,
           "size": 44
@@ -82855,7 +82899,7 @@
           "size": 4
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216080,
           "size": 46
@@ -82866,7 +82910,7 @@
           "size": 2
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216128,
           "size": 38
@@ -82877,7 +82921,7 @@
           "size": 10
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216176,
           "size": 27
@@ -82888,13 +82932,13 @@
           "size": 5
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216208,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216256,
           "size": 40
@@ -82905,7 +82949,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216304,
           "size": 44
@@ -82916,7 +82960,7 @@
           "size": 4
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216352,
           "size": 44
@@ -82927,7 +82971,7 @@
           "size": 4
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216400,
           "size": 46
@@ -82938,7 +82982,7 @@
           "size": 2
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216448,
           "size": 52
@@ -82949,7 +82993,7 @@
           "size": 12
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216512,
           "size": 40
@@ -82960,7 +83004,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216560,
           "size": 42
@@ -82971,7 +83015,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216608,
           "size": 25
@@ -82982,7 +83026,7 @@
           "size": 7
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216640,
           "size": 29
@@ -82993,7 +83037,7 @@
           "size": 3
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216672,
           "size": 42
@@ -83004,7 +83048,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216720,
           "size": 60
@@ -83015,13 +83059,13 @@
           "size": 4
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216784,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216832,
           "size": 42
@@ -83032,7 +83076,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216880,
           "size": 42
@@ -83043,7 +83087,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216928,
           "size": 36
@@ -83054,7 +83098,7 @@
           "size": 12
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6216976,
           "size": 40
@@ -83065,7 +83109,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217024,
           "size": 50
@@ -83076,7 +83120,7 @@
           "size": 14
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217088,
           "size": 46
@@ -83087,7 +83131,7 @@
           "size": 2
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217136,
           "size": 56
@@ -83098,7 +83142,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217200,
           "size": 46
@@ -83109,7 +83153,7 @@
           "size": 2
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217248,
           "size": 36
@@ -83120,7 +83164,7 @@
           "size": 12
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217296,
           "size": 42
@@ -83131,7 +83175,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217344,
           "size": 42
@@ -83142,7 +83186,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217392,
           "size": 38
@@ -83153,7 +83197,7 @@
           "size": 10
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217440,
           "size": 40
@@ -83164,7 +83208,7 @@
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217488,
           "size": 52
@@ -83175,7 +83219,7 @@
           "size": 12
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217552,
           "size": 46
@@ -83186,7 +83230,7 @@
           "size": 2
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217600,
           "size": 42
@@ -83197,7 +83241,7 @@
           "size": 6
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217648,
           "size": 50
@@ -83208,7 +83252,7 @@
           "size": 14
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217712,
           "size": 38
@@ -83219,7 +83263,7 @@
           "size": 10
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217760,
           "size": 50
@@ -83230,7 +83274,7 @@
           "size": 14
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217824,
           "size": 54
@@ -83241,37 +83285,37 @@
           "size": 10
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".rodata",
           "address": 6217888,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6217936,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6217952,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6217968,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6217984,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/plaza_scene_tables_f1.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6218000,
           "size": 16
@@ -87353,7 +87397,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/talking_to_the_server/lobby_events_f1.c",
           "section": ".data",
           "address": 6230176,
           "size": 16
@@ -87507,13 +87551,13 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/friends_and_mail/friend_list_screens.c",
           "section": ".data",
           "address": 6230752,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
+          "source": "src/online/lobby/friends_and_mail/friend_list_screens.c",
           "section": ".data",
           "address": 6230768,
           "size": 16
@@ -88516,13 +88560,13 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "source": "src/online/lobby/talking_to_the_server/cnlbse.c",
           "section": ".sdata",
           "address": 6237720,
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
+          "source": "src/online/lobby/talking_to_the_server/cnlbsg.c",
           "section": ".data",
           "address": 6237728,
           "size": 16
@@ -88649,7 +88693,7 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
+          "source": "src/online/lobby/web_pages/dialogs/dialog_steps.c",
           "section": ".data",
           "address": 6238304,
           "size": 32
@@ -95246,7 +95290,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "source": "src/online/lobby/network_settings/network_text.c",
           "section": ".data",
           "address": 6258560,
           "size": 16
@@ -104671,7 +104715,7 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "source": "src/online/lobby/accounts_and_records/mail_account_screens.c",
           "section": ".data",
           "address": 6269168,
           "size": 64
@@ -108687,7 +108731,7 @@
           "size": 10
         },
         {
-          "source": "src/online/lobby/menus/lobby_small_tables_f1.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6283552,
           "size": 22
@@ -110509,7 +110553,30 @@
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
           "section": ".data",
           "address": 7699720,
-          "size": 24
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7699728,
+          "size": 4
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7699732,
+          "size": 4
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7699736,
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 7699740,
+          "size": 4
         },
         {
           "source": "libraries/rsa/rcom/r_lock.c",
@@ -110518,7 +110585,8 @@
           "size": 108
         },
         {
-          "padding": 8,
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
           "address": 7699852,
           "size": 4
         },
@@ -110687,7 +110755,8 @@
           "size": 4
         },
         {
-          "padding": 8,
+          "source": "libraries/rsa/sslc/func_00BD8788.c",
+          "section": ".data",
           "address": 7704668,
           "size": 4
         },
@@ -113855,7 +113924,7 @@
           "size": 16
         },
         {
-          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "source": "libraries/rsa/sslc/ssl/ssl_ciph_description.c",
           "section": ".data",
           "address": 7836448,
           "size": 16
@@ -114605,34 +114674,46 @@
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_mem.c",
           "section": ".data",
           "address": 7426548,
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_mem.c",
           "section": ".data",
           "address": 7426552,
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_mem.c",
           "section": ".data",
           "address": 7426556,
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttps.c",
           "section": ".data",
           "address": 7426560,
-          "size": 8
+          "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttps.c",
+          "section": ".data",
+          "address": 7426564,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/libhttp/scehttps.c",
           "section": ".data",
           "address": 7426568,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/libhttp/scehttps.c",
+          "section": ".data",
+          "address": 7426572,
+          "size": 4
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
@@ -114647,10 +114728,16 @@
           "size": 8
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttps.c",
           "section": ".data",
           "address": 7426600,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/libhttp/scehttps.c",
+          "section": ".data",
+          "address": 7426604,
+          "size": 4
         },
         {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
@@ -115911,16 +115998,27 @@
           "size": 8
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "source": "libraries/rsa/rcom/r_lock.c",
           "section": ".data",
           "address": 7439872,
-          "size": 8
+          "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7439876,
+          "size": 4
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
           "section": ".data",
           "address": 7439880,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 7439884,
+          "size": 4
         },
         {
           "source": "libraries/rsa/rcom/r_lock.c",
@@ -115929,7 +116027,7 @@
           "size": 108
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/rsa/rcom/r_lock.c",
           "section": ".data",
           "address": 7439996,
           "size": 4
@@ -116155,7 +116253,7 @@
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/rsa/sslc/func_00BD8788.c",
           "section": ".data",
           "address": 7444812,
           "size": 4
@@ -116297,13 +116395,13 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446624,
           "size": 16
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446640,
           "size": 8
@@ -116315,7 +116413,7 @@
           "size": 16
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446664,
           "size": 16
@@ -116327,7 +116425,7 @@
           "size": 8
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446688,
           "size": 16
@@ -116339,7 +116437,7 @@
           "size": 24
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446728,
           "size": 8
@@ -116351,13 +116449,13 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446752,
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446768,
           "size": 16
@@ -116375,7 +116473,7 @@
           "size": 8
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446816,
           "size": 16
@@ -116387,7 +116485,7 @@
           "size": 40
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7446872,
           "size": 16
@@ -116537,7 +116635,7 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/http_connect.c",
           "section": ".data",
           "address": 7447680,
           "size": 16
@@ -116744,7 +116842,7 @@
           "size": 32
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttpauth.c",
           "section": ".data",
           "address": 7448512,
           "size": 16
@@ -116768,7 +116866,7 @@
           "size": 32
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/sony/libhttp/scehttpauth.c",
           "section": ".data",
           "address": 7448592,
           "size": 16
@@ -118841,7 +118939,7 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
+          "source": "libraries/rsa/sslc/ssl/ssl_ciph_description.c",
           "section": ".data",
           "address": 7468208,
           "size": 16
@@ -120735,7 +120833,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "851719724d976f743c5455862b95cdb291cb00d0d7eddb6c91788d9c1a480c0a",
+    "report": "8ea10395c7e3841c58983dfb170162835b924ea859eb1f2fa27ce1c754d54c1d",
     "audit": "8ffc07ceb665e748ceecaf186f27d23515ea0f40ac33039361833f12b3de901a",
     "tables": {
       "main": [
@@ -120932,10 +121030,16 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/sony/libcdvd/text_00260000_s8_w4.c",
           "section": ".data",
           "address": 2023200,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023204,
+          "size": 4
         },
         {
           "source": "libraries/sony/sdk_runtime_tables_f2.c",
@@ -121075,7 +121179,7 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/open_source/newlib/libc_123BE8.c",
           "section": ".data",
           "address": 2031104,
           "size": 8
@@ -121861,10 +121965,15 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/open_source/newlib/mallocr_2.c",
           "section": ".data",
           "address": 2032152,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 2032156,
+          "size": 4
         },
         {
           "source": "libraries/open_source/newlib/mallocr_2.c",
@@ -121879,7 +121988,7 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/open_source/newlib/mallocr_2.c",
           "section": ".data",
           "address": 2032176,
           "size": 40
@@ -122062,10 +122171,15 @@
           "size": 4
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/sony/libkernl/libkernl_f2.c",
           "section": ".data",
           "address": 2034264,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 2034268,
+          "size": 4
         },
         {
           "source": "libraries/sony/sdk_runtime_tables_f2.c",
@@ -122449,103 +122563,109 @@
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2058968,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2058976,
-          "size": 8
+          "size": 4
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
+          "section": ".data",
+          "address": 2058980,
+          "size": 4
+        },
+        {
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2058984,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2058992,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059000,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059008,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059016,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059024,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059032,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059040,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059048,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059056,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059064,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059072,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059080,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059088,
           "size": 8
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxps2_0_ADXPS2_ExecVint.c",
           "section": ".data",
           "address": 2059096,
           "size": 8
@@ -122694,15 +122814,21 @@
           "size": 29
         },
         {
-          "padding": 8,
+          "padding": 4,
           "address": 2104653,
           "size": 3
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/adx/adxt_0_ADXT_GetTime.c",
           "section": ".data",
           "address": 2104656,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/cri/adx/adx_tlk.c",
+          "section": ".data",
+          "address": 2104660,
+          "size": 4
         },
         {
           "source": "libraries/sony/sdk_runtime_tables_f2.c",
@@ -122799,7 +122925,7 @@
           "size": 4
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "source": "libraries/cri/system/srd.c",
           "section": ".data",
           "address": 2105796,
           "size": 4
@@ -122823,10 +122949,16 @@
           "size": 16
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/system/srd.c",
           "section": ".data",
           "address": 2105824,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/cri/system/srd.c",
+          "section": ".data",
+          "address": 2105828,
+          "size": 4
         },
         {
           "source": "libraries/cri/system/srd.c",
@@ -123167,10 +123299,15 @@
           "size": 2264
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/stream_joint/sjcrs.c",
           "section": ".data",
           "address": 2141528,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 2141532,
+          "size": 4
         },
         {
           "source": "libraries/cri/stream_joint/sjcrs.c",
@@ -123280,13 +123417,13 @@
           "size": 4
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/system/svm.c",
           "section": ".data",
           "address": 2165752,
           "size": 32
         },
         {
-          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "source": "libraries/cri/system/svm.c",
           "section": ".data",
           "address": 2165784,
           "size": 32
@@ -123514,7 +123651,7 @@
           "size": 4
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "source": "libraries/cri/sofdec/mwsfsvr.c",
           "section": ".data",
           "address": 2184540,
           "size": 4
@@ -124314,7 +124451,7 @@
           "size": 32
         },
         {
-          "source": "src/engine/starting_up/engine_param_tables_f2.c",
+          "source": "src/engine/not_sorted_yet/own2_f2.c",
           "section": ".data",
           "address": 2211840,
           "size": 32
@@ -126372,7 +126509,7 @@
           "size": 88
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "source": "libraries/open_source/newlib/locale.c",
           "section": ".data",
           "address": 2228552,
           "size": 8
@@ -129305,7 +129442,7 @@
           "size": 48
         },
         {
-          "source": "libraries/cri/sofdec/cri_msg_tables_f2.c",
+          "source": "libraries/cri/sofdec/mwplyprm_f2.c",
           "section": ".data",
           "address": 2260096,
           "size": 40
@@ -129787,15 +129924,20 @@
           "size": 132
         },
         {
-          "padding": 16,
+          "padding": 8,
           "address": 2264348,
           "size": 4
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "libraries/cri/sofdec/mwsfsvr_scan4.c",
           "section": ".data",
           "address": 2264352,
-          "size": 48
+          "size": 42
+        },
+        {
+          "padding": 8,
+          "address": 2264394,
+          "size": 6
         },
         {
           "source": "libraries/cri/sofdec/mwsfsvr_scan4.c",
@@ -129892,7 +130034,7 @@
           "size": 56
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "source": "libraries/cri/sofdec/sfd_mps_f2.c",
           "section": ".data",
           "address": 2265240,
           "size": 56
@@ -129951,12 +130093,12 @@
           "size": 28
         },
         {
-          "padding": 16,
+          "padding": 8,
           "address": 2265964,
           "size": 4
         },
         {
-          "source": "src/engine/starting_up/engine_const_tables_f2.c",
+          "source": "libraries/cri/sofdec/sftim.c",
           "section": ".data",
           "address": 2265968,
           "size": 40
@@ -130019,7 +130161,7 @@
           "size": 32
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "libraries/cri/sofdec/sfxcnv_scan3.c",
           "section": ".data",
           "address": 2266800,
           "size": 64
@@ -130167,7 +130309,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "libraries/cri/sofdec/sfxz_scan2.c",
           "section": ".data",
           "address": 2268368,
           "size": 16
@@ -130196,7 +130338,7 @@
           "size": 104
         },
         {
-          "source": "libraries/cri/sofdec/cri_msg_tables_f2.c",
+          "source": "libraries/cri/sofdec/sud_scan.c",
           "section": ".data",
           "address": 2268544,
           "size": 16
@@ -130290,7 +130432,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "libraries/cri/sofdec/sud_scan.c",
           "section": ".data",
           "address": 2268688,
           "size": 16
@@ -159246,7 +159388,7 @@
           "size": 32
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "src/engine/files_and_disc/iop_modules.c",
           "section": ".data",
           "address": 2350992,
           "size": 16
@@ -159270,7 +159412,7 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_param_tables_f2.c",
+          "source": "src/engine/files_and_disc/hdd_install.c",
           "section": ".data",
           "address": 2351056,
           "size": 24
@@ -160433,13 +160575,13 @@
           "size": 112
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "src/engine/not_sorted_yet/stubs_f2.c",
           "section": ".data",
           "address": 2354032,
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "src/engine/not_sorted_yet/stubs_f2.c",
           "section": ".data",
           "address": 2354048,
           "size": 32
@@ -161537,7 +161679,7 @@
           "size": 32
         },
         {
-          "source": "src/engine/starting_up/engine_const_tables_f2.c",
+          "source": "src/engine/not_sorted_yet/own2_f2.c",
           "section": ".data",
           "address": 2359232,
           "size": 32
@@ -162325,8 +162467,8 @@
           "size": 16
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "source": "src/engine/files_and_disc/hdd_install.c",
+          "section": ".sdata",
           "address": 2362512,
           "size": 8
         },
@@ -167284,7 +167426,7 @@
           "size": 15
         },
         {
-          "source": "src/engine/starting_up/engine_const_tables_f2.c",
+          "source": "src/online/connection/netdev_load_driver.c",
           "section": ".data",
           "address": 2374256,
           "size": 32
@@ -171765,13 +171907,18 @@
           "size": 24
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "source": "src/engine/starting_up/bootinit.c",
           "section": ".data",
           "address": 2388488,
-          "size": 24
+          "size": 14
         },
         {
-          "source": "src/engine/starting_up/engine_const_tables_f2.c",
+          "padding": 16,
+          "address": 2388502,
+          "size": 10
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
           "section": ".data",
           "address": 2388512,
           "size": 16
@@ -171799,8 +171946,8 @@
           "size": 7
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".sdata",
           "address": 2388560,
           "size": 8
         },
@@ -171947,7 +172094,7 @@
           "size": 3
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "src/engine/starting_up/bootinit.c",
           "section": ".data",
           "address": 2388848,
           "size": 16
@@ -172180,7 +172327,7 @@
           "size": 48
         },
         {
-          "source": "src/engine/starting_up/engine_param_tables_f2.c",
+          "source": "src/engine/not_sorted_yet/own4_f2.c",
           "section": ".data",
           "address": 2390032,
           "size": 48
@@ -173416,8 +173563,8 @@
           "size": 8
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".sdata",
           "address": 2397712,
           "size": 8
         },
@@ -175145,85 +175292,85 @@
           "size": 400
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3487264,
           "size": 464
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3487728,
           "size": 128
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3487856,
           "size": 128
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3487984,
           "size": 128
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3488112,
           "size": 352
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3488464,
           "size": 128
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3488592,
           "size": 464
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3489056,
           "size": 128
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3489184,
           "size": 448
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3489632,
           "size": 128
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3489760,
           "size": 320
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3490080,
           "size": 400
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3490480,
           "size": 192
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3490672,
           "size": 288
@@ -175487,7 +175634,7 @@
           "size": 256
         },
         {
-          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "source": "src/engine/drawing/ingame_f2.c",
           "section": ".data",
           "address": 3500800,
           "size": 160
@@ -175533,403 +175680,403 @@
           "size": 208
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3504688,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3504720,
           "size": 1600
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506320,
           "size": 80
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506400,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506432,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506448,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506464,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506480,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506496,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506512,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506528,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506544,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506560,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506576,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506592,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506608,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506624,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506656,
           "size": 48
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506704,
           "size": 64
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506768,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506784,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506800,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506816,
           "size": 48
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506864,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506880,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506896,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506912,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3506928,
           "size": 160
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507088,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507104,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507136,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507152,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507168,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507184,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507216,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507232,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507248,
           "size": 48
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507296,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507328,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507344,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507360,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507376,
           "size": 64
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507440,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507456,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507488,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507504,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507520,
           "size": 48
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507568,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507600,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507616,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507632,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507648,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507664,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507680,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507696,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507712,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507728,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507744,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507760,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507792,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507808,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507824,
           "size": 32
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507856,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507872,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507888,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507904,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3507920,
           "size": 528
@@ -181343,7 +181490,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/character_select/submain_const_tables_f2.c",
+          "source": "src/engine/movies/movie_f2.c",
           "section": ".data",
           "address": 3537184,
           "size": 24
@@ -208310,7 +208457,7 @@
           "size": 80
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c",
           "section": ".data",
           "address": 6147568,
           "size": 16
@@ -208394,7 +208541,7 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/rooms_and_floors/ported_joined_room.c",
           "section": ".data",
           "address": 6147872,
           "size": 32
@@ -208842,13 +208989,13 @@
           "size": 64
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/keyboard/f_sk.c",
           "section": ".data",
           "address": 6153088,
           "size": 32
         },
         {
-          "source": "src/online/lobby/network_settings/help_layout_tables_f2.c",
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6153120,
           "size": 576
@@ -208860,7 +209007,7 @@
           "size": 192
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6153888,
           "size": 96
@@ -208956,7 +209103,7 @@
           "size": 864
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6159488,
           "size": 288
@@ -208996,7 +209143,7 @@
           "size": 80
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/keyboard/palettes_and_boards.c",
           "section": ".data",
           "address": 6160320,
           "size": 16
@@ -209050,7 +209197,7 @@
           "size": 256
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
           "section": ".data",
           "address": 6161456,
           "size": 1040
@@ -209062,25 +209209,25 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/web_pages/browser_steps/page_steps.c",
           "section": ".data",
           "address": 6162512,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/web_pages/browser_steps/page_steps.c",
           "section": ".data",
           "address": 6162528,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/web_pages/browser_steps/page_steps.c",
           "section": ".data",
           "address": 6162560,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/web_pages/browser_steps/page_steps.c",
           "section": ".data",
           "address": 6162576,
           "size": 32
@@ -209312,7 +209459,7 @@
           "size": 5
         },
         {
-          "source": "src/online/lobby/menus/lobby_small_tables_f2.c",
+          "source": "src/online/lobby/web_pages/loading_and_cache/browser_memory.c",
           "section": ".data",
           "address": 6165640,
           "size": 9
@@ -211224,7 +211371,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f2.c",
+          "source": "src/online/lobby/network_settings/network_text.c",
           "section": ".data",
           "address": 6182384,
           "size": 32
@@ -211613,7 +211760,7 @@
           "size": 96
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f2.c",
+          "source": "src/online/lobby/friends_and_mail/friend_list_screens.c",
           "section": ".data",
           "address": 6195472,
           "size": 16
@@ -211749,7 +211896,7 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6203744,
           "size": 32
@@ -217227,7 +217374,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/menus/online_front_end_small.c",
           "section": ".data",
           "address": 6223504,
           "size": 16
@@ -218062,13 +218209,13 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/rooms_and_floors/ported_joined_room.c",
           "section": ".data",
           "address": 6230048,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/rooms_and_floors/ported_joined_room.c",
           "section": ".data",
           "address": 6230064,
           "size": 16
@@ -218452,7 +218599,7 @@
           "size": 4
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f2.c",
+          "source": "src/online/lobby/keyboard/f_sk.c",
           "section": ".data",
           "address": 6231712,
           "size": 16
@@ -218473,13 +218620,13 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/talking_to_the_server/cnlbse.c",
           "section": ".sdata",
           "address": 6231800,
           "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_param_tables_f2.c",
+          "source": "src/online/lobby/talking_to_the_server/cnlbsg.c",
           "section": ".data",
           "address": 6231808,
           "size": 16
@@ -218612,7 +218759,7 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/web_pages/dialogs/dialog_steps.c",
           "section": ".data",
           "address": 6232432,
           "size": 32
@@ -218624,7 +218771,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/web_pages/dialogs/dialog_steps.c",
           "section": ".data",
           "address": 6232480,
           "size": 48
@@ -225582,7 +225729,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/network_settings/network_text.c",
           "section": ".data",
           "address": 6253488,
           "size": 16
@@ -234784,7 +234931,7 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "source": "src/online/lobby/rooms_and_floors/ported_joined_room.c",
           "section": ".data",
           "address": 6262912,
           "size": 32
@@ -235952,31 +236099,31 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6266224,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6266240,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6266272,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6266304,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
           "section": ".data",
           "address": 6266336,
           "size": 24
@@ -240626,7 +240773,30 @@
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7617288,
-          "size": 24
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7617296,
+          "size": 4
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7617300,
+          "size": 4
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7617304,
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 7617308,
+          "size": 4
         },
         {
           "source": "libraries/rsa/rcom/r_lock.c",
@@ -240635,7 +240805,8 @@
           "size": 108
         },
         {
-          "padding": 8,
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
           "address": 7617420,
           "size": 4
         },
@@ -240798,7 +240969,8 @@
           "size": 4
         },
         {
-          "padding": 8,
+          "source": "libraries/rsa/sslc/func_00BD8788.c",
+          "section": ".data",
           "address": 7622236,
           "size": 4
         },
@@ -243945,7 +244117,7 @@
           "size": 16
         },
         {
-          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "source": "libraries/rsa/sslc/ssl/ssl_ciph_description.c",
           "section": ".data",
           "address": 7665184,
           "size": 16
@@ -244397,34 +244569,46 @@
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_mem.c",
           "section": ".data",
           "address": 7356916,
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_mem.c",
           "section": ".data",
           "address": 7356920,
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_mem.c",
           "section": ".data",
           "address": 7356924,
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttps.c",
           "section": ".data",
           "address": 7356928,
-          "size": 8
+          "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttps.c",
+          "section": ".data",
+          "address": 7356932,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/libhttp/scehttps.c",
           "section": ".data",
           "address": 7356936,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/libhttp/scehttps.c",
+          "section": ".data",
+          "address": 7356940,
+          "size": 4
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
@@ -244439,10 +244623,16 @@
           "size": 8
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttps.c",
           "section": ".data",
           "address": 7356968,
-          "size": 8
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/libhttp/scehttps.c",
+          "section": ".data",
+          "address": 7356972,
+          "size": 4
         },
         {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
@@ -245703,16 +245893,27 @@
           "size": 8
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "source": "libraries/rsa/rcom/r_lock.c",
           "section": ".data",
           "address": 7370240,
-          "size": 8
+          "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "source": "libraries/rsa/rcom/r_lock.c",
+          "section": ".data",
+          "address": 7370244,
+          "size": 4
+        },
+        {
+          "source": "libraries/rsa/rcom/r_lock.c",
           "section": ".data",
           "address": 7370248,
-          "size": 8
+          "size": 4
+        },
+        {
+          "padding": 8,
+          "address": 7370252,
+          "size": 4
         },
         {
           "source": "libraries/rsa/rcom/r_lock.c",
@@ -245721,7 +245922,7 @@
           "size": 108
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/rsa/rcom/r_lock.c",
           "section": ".data",
           "address": 7370364,
           "size": 4
@@ -245947,7 +246148,7 @@
           "size": 4
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/rsa/sslc/func_00BD8788.c",
           "section": ".data",
           "address": 7375180,
           "size": 4
@@ -246078,13 +246279,13 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7376992,
           "size": 16
         },
         {
-          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377008,
           "size": 7
@@ -246101,7 +246302,7 @@
           "size": 16
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377032,
           "size": 16
@@ -246113,7 +246314,7 @@
           "size": 8
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377056,
           "size": 16
@@ -246125,7 +246326,7 @@
           "size": 24
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377096,
           "size": 8
@@ -246137,13 +246338,13 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377120,
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377136,
           "size": 16
@@ -246161,7 +246362,7 @@
           "size": 8
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377184,
           "size": 16
@@ -246173,7 +246374,7 @@
           "size": 40
         },
         {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
+          "source": "libraries/sony/libhttp/scehttp_headers.c",
           "section": ".data",
           "address": 7377240,
           "size": 16
@@ -246323,7 +246524,7 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/http_connect.c",
           "section": ".data",
           "address": 7378048,
           "size": 16
@@ -246541,7 +246742,7 @@
           "size": 32
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttpauth.c",
           "section": ".data",
           "address": 7378880,
           "size": 16
@@ -246565,7 +246766,7 @@
           "size": 32
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/sony/libhttp/scehttpauth.c",
           "section": ".data",
           "address": 7378960,
           "size": 16
@@ -248718,7 +248919,7 @@
           "size": 16
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
+          "source": "libraries/rsa/sslc/ssl/ssl_ciph_description.c",
           "section": ".data",
           "address": 7398576,
           "size": 16

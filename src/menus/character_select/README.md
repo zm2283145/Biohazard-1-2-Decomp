@@ -33,10 +33,6 @@ See also:
 
 **File 1 only.**
 
-### [held_curve_tables_f2.c](held_curve_tables_f2.c)
-
-**File 2 only.**
-
 ### [npc_asset_tables_f1.c](npc_asset_tables_f1.c)
 
 **File 1 only.**

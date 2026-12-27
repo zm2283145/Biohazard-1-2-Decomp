@@ -21,32 +21,23 @@ struct sceHTTPHeaderList *http_find_header(struct sceHTTPHeaderList *list, const
    User-Agent, Content-Type, Content-Length; the Accept* and User-Agent ones
    only if enabled in std_headers) and sets in *mask a bit for each one added.
    Then drops a Keep-Alive "Connection" header left by the last response. */
-extern char D_0071A060[];
 
 extern char D_0071A068[];
 
-extern char D_0071A070[];
-
-
-extern char D_0071A088[];
-
-
-extern char D_0071A0A0[];
-
-
-extern char D_0071A0C8[];
-
-
-extern char D_0071A0E0[];
-
-extern char D_0071A0F0[];
 
 
 
-extern char D_0071A120[];
 
 
-extern char D_0071A158[];
+
+
+
+
+
+
+
+
+
 
 
 extern char D_0071A170[];
@@ -81,6 +72,30 @@ char D_0071A118[8] = ")";
 char D_0071A130[40] = "application/x-www-form-urlencoded";
 
 char D_0071A168[8] = "%d";
+
+char D_0071A060[16] =
+    "HOST\0\0\0\0"
+    "Host";
+
+#ifdef VERSION_F2
+char D_0071A070[] = "Accept";
+#else
+char D_0071A070[8] = "Accept";
+#endif
+
+char D_0071A088[16] = "Accept-Encoding";
+
+char D_0071A0A0[16] = "Accept-Charset";
+
+char D_0071A0C8[8] = "Pragma";
+
+char D_0071A0E0[16] = "Cache-Control";
+
+char D_0071A0F0[16] = "User-Agent";
+
+char D_0071A120[16] = "Content-Type";
+
+char D_0071A158[16] = "Content-Length";
 
 int prepare_headers(struct sceHTTPClient *conn, unsigned int *mask) {
     struct sceHTTPHeaderList *node;

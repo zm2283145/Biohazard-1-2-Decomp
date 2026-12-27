@@ -71,6 +71,48 @@ char gUrlLocalIndex[48] = "file://src/MMBB/browser/INDEX.HTM";
 char gUrlLocalIndexHtml[48] = "file://src/MMBB/browser/INDEX.HTML";
 #endif
 
+#ifdef VERSION_F2
+void Browser_Leave();
+void BsPoster00_PostData0();
+void BsPosterInit();
+void BsPosterMain();
+void BsPoster_NextStep();
+void func_005619D0();
+void func_005619F0();
+void func_00561A20();
+void func_00561A70();
+void func_00561B10();
+void func_00561B50();
+void func_00561BB0();
+void func_00561BF0();
+void skip_post_step_four();
+void skip_post_step_three();
+void skip_post_step_two();
+void wait_for_last_post_answer();
+void wait_for_post_answer();
+#endif
+
+#ifdef VERSION_F2
+void (*D_005E0850[4])() = {
+    BsPosterInit, BsPosterMain, Browser_Leave, func_00561B20,
+};
+
+void (*D_005E0860[8])() = {
+    BsPoster00_PostData0, skip_post_step_two, BsPoster_NextStep, skip_post_step_three,
+    skip_post_step_four, wait_for_post_answer, wait_for_last_post_answer, NULL,
+};
+
+void (*D_005E0880[4])() = {
+    func_005619D0, func_005619F0, func_00561BF0, func_00561B20,
+};
+
+void (*D_005E0890[8])() = {
+    func_00561A20, func_00561A70, func_00561B10, func_00561B50,
+    func_00561BB0,
+    NULL, NULL, NULL,
+};
+#endif
+
 /* BsNormalMode: lobby web browser, normal mode.
    A frame of the browser in normal mode: empties the draw list, runs the mode's frame, then the dialogs' step.
    File 1 JP/US + File 2 only.

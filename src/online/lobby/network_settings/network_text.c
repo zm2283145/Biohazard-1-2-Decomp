@@ -2707,6 +2707,26 @@ u32 D_005F7F70[4] = {
 char D_005F7F90[16] = "\201\223";
 #endif
 
+u32 D_005E6AA0[8] = {
+    0x80808080u, 0x80808080u, 0x80000080u, 0x80008080u, 0x80404040u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
+#ifdef VERSION_F2
+u32 D_005F6BB0[4] = {
+    0x00000032U,
+    0x00000000U,
+    0x00007625U,
+    0x00000000U,
+};
+#else
+u32 D_005F7F80[4] = {
+    0x00000032U,
+    0x00000000U,
+    0x00643325U,
+    0x00000000U,
+};
+#endif
+
 /* Where a page's text goes. */
 
 /* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end.

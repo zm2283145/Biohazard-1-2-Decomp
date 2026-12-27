@@ -35,7 +35,6 @@ extern volatile int srd_geterror_locked;
 extern volatile int srd_geterror_call;
 extern volatile unsigned int srd_wait_svr_cnt;
 extern volatile int srd_debug_geterror;
-extern volatile int srd_debug_rdbg_cnt;
 extern volatile int srd_debug_rded_cnt;
 extern int srd_filesystem64;
 extern int srd_host_lock;
@@ -151,6 +150,14 @@ volatile int srd_hst_exec_locked = 0;
 int srd_destroy_cnt = 0;
 
 volatile int srd_history = 0;
+
+volatile int srd_debug_rdbg_cnt = 0;
+
+volatile int srd_debug_rded_cnt = 0;
+
+#ifdef VERSION_F2
+int srd_enter_fg = 0;
+#endif
 
 /* Clears the request. */
 // src: DW4 src/cri/srd.c srd_reset_obj

@@ -172,11 +172,8 @@ extern unsigned char SFMEM_Standby[];
 extern unsigned char SFMEM_Start[];
 extern unsigned char SFMEM_Stop[];
 extern unsigned char Sofdec_peek_selected_backend_SJ_channel_zero_candidate[];
-extern unsigned int _SyscallEntry[];
 extern unsigned int __malloc_av_[];
-extern unsigned int __malloc_current_mallinfo[];
 extern unsigned int __malloc_lock_owner[];
-extern unsigned int __malloc_sbrk_base[];
 extern unsigned int __malloc_top_pad[];
 extern unsigned int __mb_cur_max[];
 extern unsigned int __sce_sema_id[];
@@ -194,7 +191,6 @@ extern unsigned int _sceCd_ee_read_mode[];
 extern unsigned int _sceCd_ncmd_semid[];
 extern unsigned int _sceCd_rcmd_semid[];
 extern unsigned int _sceCd_rd_intr_data[];
-extern unsigned int _sceFs_q[];
 extern unsigned int _sceSifInitCheck[];
 extern unsigned int _scmd_dr_bind[];
 extern unsigned int adx_decode_output_mono_flag[];
@@ -204,40 +200,22 @@ extern unsigned int adxf_build[];
 extern unsigned int adxf_ldpt_buf[];
 extern unsigned int adxm_cur_prio[];
 extern unsigned int adxm_fs_busy[];
-extern unsigned int adxm_fs_exit_request[];
-extern unsigned int adxm_fs_exited[];
-extern unsigned int adxm_id_main[];
-extern unsigned int adxm_id_safe[];
-extern unsigned int adxm_id_usridle[];
 extern unsigned int adxm_init_ex[];
 extern unsigned int adxm_lock_level[];
 extern unsigned int adxm_main_prio_def[];
-extern unsigned int adxm_mwidle_exit[];
-extern unsigned int adxm_mwidle_loop[];
 extern unsigned int adxm_safe_cnt[];
-extern unsigned int adxm_safe_exit[];
-extern unsigned int adxm_safe_loop[];
 extern unsigned int adxm_save_tprm[];
-extern unsigned int adxm_usridle_exit[];
-extern unsigned int adxm_usridle_loop[];
-extern unsigned int adxm_usrvsync_exit_request[];
-extern unsigned int adxm_usrvsync_exited[];
 extern unsigned int adxm_vsync_cnt[];
-extern unsigned int adxm_vsync_exit[];
-extern unsigned int adxm_vsync_loop[];
-extern unsigned int adxm_vsync_thid[];
 extern unsigned int adxm_vsyncproc_exec_flag[];
 extern unsigned int adxpd_odd_block_error[];
 extern unsigned int adxps2_build[];
-extern unsigned int adxps2_server_busy[];
 extern unsigned int adxt_build[];
 extern unsigned int adxt_fssvr_enter_cnt[];
 extern unsigned int adxt_init_cnt[];
 extern unsigned int adxt_svr_fs_id[];
 extern unsigned int adxt_svr_main_id[];
-extern unsigned int adxt_time_mode[];
+extern unsigned int adxt_time_mode;
 extern unsigned int ahxsetextfunc[];
-extern unsigned int cb_semid[];
 extern unsigned char copy_whole_words_for_optional_ee_osd_compatibility_patch[];
 extern unsigned char copy_whole_words_for_timer_mode_gated_kernel_patch_service[];
 extern unsigned int cvfs_errobj[];
@@ -318,14 +296,10 @@ extern unsigned int sftst_last[];
 extern unsigned int sfx_init_cnt[];
 extern unsigned int sfx_libwork[];
 extern unsigned int sfxz_work[];
-extern unsigned int sjcrs_svr_cnt[];
 extern unsigned int sjmem_init_cnt[];
 extern unsigned int sjx_dtx[];
 extern unsigned int sjx_eewk[];
 extern unsigned int sjx_iopwk[];
-extern unsigned int srd_debug_rdbg_cnt[];
-extern unsigned int svm_exec_cnt[];
-extern unsigned int svm_svr_exec_flag[];
 extern unsigned int topId[];
 extern unsigned int ttyinit[];
 extern unsigned int wav_fmt_chunk[];
@@ -334,9 +308,7 @@ unsigned int SCE_CD_debug[2] = { 0 };
 
 unsigned int scmd_sema_keep_cmd[2] = { 0 };
 
-unsigned int cb_semid[2] = {
-    0xFFFFFFFFU, 0x00000000U,
-};
+unsigned int Init_seq = 0;
 
 unsigned int _sceCd_ncmd_semid[2] = {
     0xFFFFFFFFU, 0xFFFFFFFFU,
@@ -417,8 +389,6 @@ unsigned int _impure_ptr[2] = {
 unsigned int __mb_cur_max[2] = {
     0x00000001U, 0x00000000U,
 };
-
-unsigned int __malloc_av_[2] = { 0 };
 
 unsigned int D_001EBD88[2] = {
     (unsigned int)__malloc_av_, (unsigned int)__malloc_av_,
@@ -930,12 +900,6 @@ unsigned int D_001EC178[4] = {
 
 unsigned int __malloc_top_pad[2] = { 0 };
 
-unsigned int __malloc_sbrk_base[2] = {
-    0xFFFFFFFFU, 0x00000000U,
-};
-
-unsigned int __malloc_current_mallinfo[10] = { 0 };
-
 unsigned int __malloc_lock_owner[6] = {
     0xFFFFFFFFU, 0x00000000U, 0x49497350U, 0x6762696CU, 0x68706172U, 0x30303832U,
 };
@@ -955,13 +919,6 @@ unsigned int topId[2] = { 0 };
 unsigned int _cmd_init_check[2] = { 0 };
 
 unsigned int _sceSifInitCheck[2] = { 0 };
-
-unsigned int _sceFs_q[32] = {
-    0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
-    0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
-    0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
-    0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
-};
 
 unsigned int ee_retbuf_sel[2] = { 0 };
 
@@ -988,8 +945,6 @@ unsigned int D_001EC708[16] = {
     0x00000000U, 0x00000056U, 0x00000000U, 0x00000057U, 0x00000000U, 0x00000058U, 0x00000000U, 0x00000059U,
     0x00000000U,
 };
-
-unsigned int _SyscallEntry[2] = { 0 };
 
 unsigned int __sce_sema_id[2] = { 0 };
 
@@ -1078,53 +1033,17 @@ unsigned int adxm_safe_cnt[2] = { 0 };
 
 unsigned int adxm_vsync_cnt[2] = { 0 };
 
-unsigned int adxm_id_safe[2] = { 0 };
-
-unsigned int adxm_vsync_thid[2] = { 0 };
-
-unsigned int adxm_id_main[2] = { 0 };
-
-unsigned int adxm_id_usridle[2] = { 0 };
-
-unsigned int adxm_safe_loop[2] = { 0 };
-
-unsigned int adxm_safe_exit[2] = { 0 };
-
-unsigned int adxm_usrvsync_exit_request[2] = { 0 };
-
-unsigned int adxm_usrvsync_exited[2] = { 0 };
-
-unsigned int adxm_vsync_loop[2] = { 0 };
-
-unsigned int adxm_vsync_exit[2] = { 0 };
-
-unsigned int adxm_fs_exit_request[2] = { 0 };
-
-unsigned int adxm_fs_exited[2] = { 0 };
-
-unsigned int adxm_mwidle_loop[2] = { 0 };
-
-unsigned int adxm_mwidle_exit[2] = { 0 };
-
-unsigned int adxm_usridle_loop[2] = { 0 };
-
-unsigned int adxm_usridle_exit[2] = { 0 };
-
-unsigned int adxps2_server_busy[2] = { 0 };
-
 unsigned int adxm_cur_prio[2] = { 0 };
 
 unsigned int adxm_main_prio_def[2] = { 0 };
 
 unsigned int sfa_init_cnt[2] = { 0 };
 
-unsigned int adxt_time_mode[2] = { 0 };
+unsigned int adxt_time_mode = 0;
 
 unsigned int adxpd_odd_block_error[2] = { 0 };
 
 unsigned int cvfs_errobj[2] = { 0 };
-
-unsigned int srd_debug_rdbg_cnt[2] = { 0 };
 
 /* The first variable of CRI's dtx.c. The file also holds the buffer for calls from the IOP (dtx_svrbuf), which needs
    16 bytes, so its data starts on 16. */
@@ -1191,8 +1110,6 @@ unsigned int ps2rna_eewk[2] = { 0 };
 
 unsigned int ps2rna_iopwk[2] = { 0 };
 
-unsigned int sjcrs_svr_cnt[2] = { 0 };
-
 unsigned int sjmem_init_cnt[2] = { 0 };
 
 unsigned int sjx_eewk[2] = { 0 };
@@ -1200,10 +1117,6 @@ unsigned int sjx_eewk[2] = { 0 };
 unsigned int sjx_iopwk[2] = { 0 };
 
 unsigned int sjx_dtx[2] = { 0 };
-
-unsigned int svm_exec_cnt[8] = { 0 };
-
-unsigned int svm_svr_exec_flag[8] = { 0 };
 
 unsigned int mpvhook_installed[2] = { 0 };
 

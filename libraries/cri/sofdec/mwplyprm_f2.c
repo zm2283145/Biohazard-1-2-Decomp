@@ -34,6 +34,8 @@ char D_00227EA8[56] = "E1122620: mwPlyGetNumTotalDec: handle is invalid.";
 
 char D_002280C8[48] = "E302251: mwPlySetSpeed: handle is invalid.";
 
+char f2_D_00227C80[40] = "E10911A mwPlySetAudioCh: Invalid ch no.";
+
 /* The ADX player that plays the movie's sound. 0, after an error report, when the player handle is not valid. */
 // src: DW4 src/cri/mwplyprm.c mwPlyGetAdxtHn
 void *mwPlyGetAdxtHn(MwsfdPly *ply) {

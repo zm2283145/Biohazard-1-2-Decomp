@@ -10,9 +10,10 @@ extern int CRYPTO_get_ex_new_index(int idx, STACK **sk, long argl, char *argp, i
                                    void (*free_func)());
 
 
-extern STACK *D_0071994C;
 
 int D_00719948 = 0;
+
+STACK *D_0071994C = 0;
 
 // src: PES6 src/overlays/https/func_00BD8788.c func_00BD8788
 int SSL_SESSION_get_ex_new_index(long argl, char *argp, int (*new_func)(), int (*dup_func)(), void (*free_func)()) {

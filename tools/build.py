@@ -685,6 +685,7 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
         # object compiled by a run that stopped early still gets it
         mwo_sections.rename_to_symbols(obj)
         name_gnu_rodata(obj, rel, label)
+        mwo_sections.name_table_references(obj)
         if origin == "library":
             funcs, drop = library.adapt(rel.as_posix(), obj, orig_bytes=orig_bytes, loads=loads)
             borrowed.update(funcs)

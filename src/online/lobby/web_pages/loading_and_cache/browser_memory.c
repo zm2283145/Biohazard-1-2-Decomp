@@ -589,6 +589,10 @@ char D_005E2F60[] =
     "\202\263\202\242\n";
 #endif
 
+#ifdef VERSION_F2
+char D_005E1488[] = "\203A\203h\203\214\203X";
+#endif
+
 /* Takes work as the browser's work area: clears it and points the browser's other pointers into it.
    File 1 JP/US + File 2 only.
    Both games. */

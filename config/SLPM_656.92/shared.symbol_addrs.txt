@@ -7410,6 +7410,8 @@ D_00237ED0 = 0x00247190;
 f2_D_002471B0 = 0x002471B0;
 D_00237EF0 = 0x002471D0;
 D_00237F10 = 0x002471F0;
+D_00247208 = 0x00247208;
+D_00247220 = 0x00247220;
 D_00237F50 = 0x00247230;
 D_00237F60 = 0x00247240;
 // src: BEHAVIOUR bootinit.c comment '.TEX'; build_numbered_asset_name appends it with strcat to the asset file name
@@ -9663,6 +9665,7 @@ mcsls_r0_init = 0x001CC660; // type:func
 CCnNetMsg_CnShareMSGDAT = 0x001CE6B0; // type:func
 load_scenario_common_sound_bank_slot1 = 0x001DAE30; // type:func guess
 adxkey_init_cnt = 0x001FED48;
+D_00219548 = 0x00220148;
 lconv = 0x00220150;
 D_0021B7E0 = 0x002223E0;
 D_0021CA18 = 0x00223618;

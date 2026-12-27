@@ -22,8 +22,6 @@ void softkbd_stub_minus_one();
 extern char D_005F8150[];
 extern char D_005F8170[];
 
-char D_005E1488[] = "\203A\203h\203\214\203X";
-
 /* Used by set_num. */
 void *D_005E7A28[2] = {
     D_005F8150, D_005F8170,

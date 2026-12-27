@@ -540,6 +540,16 @@ char D_00238560[48] = {
 };
 #endif
 
+char D_00238090[16] =
+    ".tm2\0\0\0\0"
+    ".AMO";
+
+#ifdef VERSION_F2
+char D_00247208[] = "DATA\\ROM\\TEX\\";
+#else
+s32 gAssetKeyBase = -1;
+#endif
+
 /* Default render state: fog from 500 to 10000 etc. With keep set only the last few.
    Both games. */
 void init_cached_render_mode(s32 keep) {
@@ -2058,5 +2068,22 @@ char *D_0023A0C0[1] = {
 
 char *gAssetNamePrefixes[2] = {
     D_00237F28, (char *)D_00237F40,
+};
+#endif
+
+#ifdef VERSION_F2
+extern char D_00247208[];
+#endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char D_00247220[16] = "DATA\\ROM\\MODEL\\";
+
+char kTexSuffix[8] = ".TEX";
+
+char *gAssetNamePrefixes[2] = {
+    D_00247208, (char *)D_00247220,
 };
 #endif

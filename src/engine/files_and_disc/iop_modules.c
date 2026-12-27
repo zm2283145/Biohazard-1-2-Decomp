@@ -25,6 +25,14 @@ void check_game_file_sizes(void);
 
 char gCantLoadModuleMsg[24] = "Can't load module %s";
 
+#ifdef VERSION_F2
+char gHddDevice[16] = "hdd0:\0\0\0"
+                      "hdd";
+#else
+char gHddDevice[16] = "hdd0:\0\0\0"
+                      "pfs:";
+#endif
+
 /* flPS2IopModuleLoad: Capcom's PS2 hardware code, second processor (IOP) module load.
    Load an IOP module from disc, retrying `tries` times (0: once, report failure).
    Both games. */

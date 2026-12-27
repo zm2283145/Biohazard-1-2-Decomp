@@ -87,6 +87,12 @@ StickSteps D_005E1A40 = {
 
 char gPageFocusBackKey[16] = "FOCUS_BACK_LINK";
 
+char gPageCancelLink[32] = "mmbb://BUTTON_NG";
+
+#ifdef VERSION_F2
+char gPortalTopUrl[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
+#endif
+
 /* No dialog: the page has the pad. Nothing in the refresh timer's last three frames, nor while the page is parsed;
    only the moves while it is requested, and from PAGE_STEP_RESHOW on. By the page's style: start or Esc opens the
    menu of three; the reload button or F5 reloads; the forward button goes forward; cancel, Backspace or Esc follows

@@ -170,7 +170,6 @@ extern unsigned int D_00718698[];
 extern unsigned int D_007189A0[];
 extern unsigned int D_00718A10[];
 extern unsigned int D_007199B8[];
-extern char D_0071A088[];
 extern char D_0071A2E0[];
 extern unsigned int D_0071B4D0[];
 extern unsigned int b64str[];
@@ -1173,8 +1172,6 @@ unsigned int D_00708EF0[36] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-char D_0071A088[16] = "Accept-Encoding";
-
 char D_0071A2E0[24] = "libhttp list semaphore";
 
 unsigned int D_0071B4D0[10] = {
@@ -1221,22 +1218,8 @@ unsigned int D_00707C30[2] = {
     (unsigned int)D_0071DBA0, 0x00000000U,
 };
 
-unsigned int sceHTTPLibMallocFunction = 0;
-
-unsigned int sceHTTPLibReallocFunction = 0;
-
-unsigned int sceHTTPLibFreeFunction = 0;
-
-unsigned int app_locks = 0;
-
 unsigned int D_00718724 = 0;
-
-unsigned int D_0071994C = 0;
 
 unsigned int extensions[2] = {
     0x00000000U, 0x00000000U,
 };
-
-char D_0071A0C8[8] = "Pragma";
-
-char D_0071A158[16] = "Content-Length";

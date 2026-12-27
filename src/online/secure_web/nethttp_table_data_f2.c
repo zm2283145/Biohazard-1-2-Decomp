@@ -80,18 +80,6 @@ u32 D_00719270[4] = {
 
 char D_00708F80[80] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-u32 D_0071A060[4] = {
-    0x54534F48U, 0x00000000U, 0x74736F48U, 0x00000000U,
-};
-
-char D_0071A0A0[16] = "Accept-Charset";
-
-char D_0071A0E0[16] = "Cache-Control";
-
-char D_0071A0F0[16] = "User-Agent";
-
-char D_0071A120[16] = "Content-Type";
-
 char D_0071A170[16] = "Connection";
 
 char D_0071A180[16] = "Keep-Alive";
@@ -111,14 +99,6 @@ u32 D_0071A270[12] = {
 };
 
 char D_0071A2A0[16] = "chunked";
-
-char D_0071A480[16] = "libhttp open";
-
-u32 D_0071A7C0[4] = {
-    0x78383025U, 0x00000000U, 0x6C616572U, 0x0000006DU,
-};
-
-char D_0071A810[16] = "MD5-sess";
 
 char D_0070B3B0[32] = "Netscape Server Gated Crypto";
 
@@ -560,10 +540,6 @@ u32 D_0070E3E0[4] = {
 
 u32 D_0070E3F0[4] = {
     0x4153526BU, 0x00000000U, 0x004C4C41U, 0x00000000U,
-};
-
-u32 D_0071F4B0[4] = {
-    0x6E6B6E75U, 0x006E776FU, 0x28415352U, 0x00296425U,
 };
 
 u32 D_0071F540[12] = {

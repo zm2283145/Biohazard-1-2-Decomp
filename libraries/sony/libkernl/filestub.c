@@ -244,6 +244,13 @@ char D_0021A808[8] = "....";
 char *_fswildcard = (char *)D_0021A808;
 #endif
 
+#ifndef VERSION_F2
+volatile int _sceFs_q[32] = {
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1,
+};
+#endif
+
 // src: DW4 src/sony/libkernl/filestub.c new_iob
 _sceFsIob *new_iob(void)  {
     _sceFsIob *io;

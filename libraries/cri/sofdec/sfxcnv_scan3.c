@@ -18,7 +18,6 @@ extern char D_00222BD0[];
 void cft_MergeArgb8888mbAlpha(CftArgb8888mb *src, CftArgb8888mb *dst);
 void sfxcnv_CnvAlphFulArgb8888mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst);
 
-extern char D_00222AB0[];
 extern char D_00222AB8[];
 extern char D_00222C08[];
 extern char D_00222FA8[];
@@ -88,6 +87,10 @@ char D_00229808[56] = "E201183: SFX_CnvFrmYUV422 : frmfmt is not support.";
 
 char D_00229BA8[56] = "E301281: SFX_CnvFrmRgb888 : frmfmt is not support.";
 #endif
+
+char D_00222AB0[64] =
+    "COMPO\0\0\0"
+    "E201181: SFX_CnvFrmArgb8888 : frmfmt is not support.";
 
 /* Converts a frame of ARGB8888 macroblocks to ARGB8888: nothing to do for mode 0x11, the alpha merge for 0x21. */
 void sfxcnv_CnvFrmArgb8888mbToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst) {

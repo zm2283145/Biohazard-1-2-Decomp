@@ -2082,6 +2082,25 @@ char D_005FE0F8[] = "http://%s:%d";
 char D_005FE108[] = "https://%s:%d";
 #endif
 
+#ifdef VERSION_F2
+char D_005F9D70[16] = "Auto-detect";
+
+char D_005F9D80[32] = "10BaseT Half-Duplex";
+
+char D_005F9DA0[32] = "10BaseT Full-Duplex";
+
+char D_005F9DC0[32] = "100BaseTX Half-Duplex";
+
+char f2_D_005F9DE0[24] = "100BaseTX Full-Duplex";
+
+char *D_005EBD50[8] = {
+    (char *)D_005F9D70, (char *)D_005F9D80, (char *)D_005F9DA0, (char *)D_005F9DC0, (char *)f2_D_005F9DE0, NULL, NULL,
+    NULL,
+};
+#else
+char D_005FE120[] = "cdrom0:\\SLPM_654.28;1";
+#endif
+
 /* Prints the names of the buttons the screen shows.
    File 1 JP/US + File 2 only.
    Both games. */

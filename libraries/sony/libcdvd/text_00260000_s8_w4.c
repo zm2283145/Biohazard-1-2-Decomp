@@ -77,6 +77,8 @@ char D_00219258[16] = "Libcdvd Exit\n";
 
 s32 D_001E9ED4 = 0;
 
+s32 cb_semid = -1;
+
 // src: KH1 src/sdk/gcc991111/text_00260000_s8_w4.c sceCdInit
 s32 sceCdInit(s32 mode)  {
     s32 r, b, j;

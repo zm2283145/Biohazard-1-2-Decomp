@@ -41,9 +41,6 @@ unsigned int D_0071849C = 0x8c;
 /* The objects added at run time (OBJ_obj2nid): none at first. */
 void *added = 0;
 
-/* Used by delete_auto_headers, prepare_headers. */
-char D_0071A070[] = "Accept";
-
 char D_0070B910[] = "X509v3 Key Usage";
 
 char D_0070B970[] = "ld-ce";

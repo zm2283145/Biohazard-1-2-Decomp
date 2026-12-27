@@ -17,6 +17,8 @@
 #include "capcom/lbnet_proto.h"
 #include "netwk_ver.h"
 
+char D_005F2E20[16] = "0";
+
 /* __cnet_SendSet_ConnectionPair: lobby client, send set connection pair.
    Answers the server's 0x6101 with the encoded key and the password of the login.
    Both games. */

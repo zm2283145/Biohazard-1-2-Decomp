@@ -770,6 +770,15 @@ char **gCharacterLogTabTexts[8] = {(char **)f2_D_0021E440};
 
 char **gViolenceWarningTexts[8] = {(char **)D_0021E4B0};
 
+unsigned char D_0023EB70[16] = {
+    0x45, 0x41, 0x53, 0x59, 0, 0, 0, 0, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0, 0,
+};
+
+unsigned char D_0023EB80[32] = {
+    0x48, 0x41, 0x52, 0x44, 0, 0, 0, 0, 0x56, 0x45, 0x52, 0x59, 0x20, 0x48, 0x41, 0x52,
+    0x44, 0,    0,    0,    0, 0, 0, 0, 0,    0,    0,    0,    0,    0,    0,    0,
+};
+
 /* Stores how many vertical blanks each frame waits for.
    File 2 only. */
 void set_frame_wait(s32 x) {

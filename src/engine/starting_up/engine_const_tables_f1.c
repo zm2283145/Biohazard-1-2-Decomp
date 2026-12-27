@@ -74,10 +74,6 @@ char cri_sfd_version[80] = {
     48, 48, 10, 0, 0, 0,
 };
 
-int SFTIM_prate[10] = {
-    1, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000, 0,
-};
-
 char D_00223450[32] = "Sony PS2 Memory Card Format";
 
 char D_00231B40[16] = "outbreak";
@@ -257,8 +253,6 @@ char D_00234A40[16] = "\203\215\203\223\203p\203\212";
 char D_00234A50[16] = "\203`\203\223\203`\203N\203\212\203\223";
 
 char D_00234CF0[32] = "Ethernet (Network Adaptor)";
-
-char lit_317_0036CDD0[32] = "Capcom_USB_Device_Searcher";
 
 char D_00238C00[32] = "data/rom/netwk/player_03.tm2";
 

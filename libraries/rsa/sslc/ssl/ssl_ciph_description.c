@@ -94,7 +94,6 @@ extern char D_0071F3C8[];
 
 extern char D_0071F4A8[];
 
-extern char D_0071F4B0[];
 
 extern char D_0071F4B8[];
 
@@ -126,6 +125,10 @@ char D_0071F4E0[16] =
     "None";
 
 char D_0071F4F0[16] = "%s(%d)";
+
+char D_0071F4B0[16] =
+    "unknown\0"
+    "RSA(%d)";
 
 /* @bug: an export ephemeral Diffie-Hellman suite is described as "DSA(bits)". */
 char *SSL_CIPHER_description(cipher, buf, len)

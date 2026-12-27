@@ -16,6 +16,10 @@ char C_locale[16] = {
     67, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 25, 0, 0, 0,
 };
 
+unsigned int D_00219548[2] = {
+    0x00000043U, 0x00000000U,
+};
+
 // src: DW4 src/newlib/locale.c _setlocale_r
 char *_setlocale_r(struct _reent *ptr, int category, const char *locale) {
     if (locale) {

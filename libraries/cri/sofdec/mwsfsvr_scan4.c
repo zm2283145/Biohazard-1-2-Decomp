@@ -41,6 +41,8 @@ void mwsfsvr_CheckStmErr(MwsfdPly *ply);
 
 char D_00222150[48] = "E211141 MWSTM_ReqStart: can't start '%s'";
 
+char mwply_lnk_err_msg[] = "E99072103 mwPlyStartXX: can't link stream";
+
 // src: DW4 src/cri/mwsfsvr.c mwSfdExecDecSvrHndl
 int mwSfdExecDecSvrHndl(MwsfdPly *ply)  {
     switch (ply->stat) {

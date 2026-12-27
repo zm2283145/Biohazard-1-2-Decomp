@@ -54,6 +54,8 @@ char D_0071A490[16] = "libhttp c_wait0";
 
 char D_0071A4A0[16] = "libhttp c_wait1";
 
+char D_0071A480[16] = "libhttp open";
+
 /* Sends the proxy a CONNECT for the client's host and reads its answer. Returns 0 when it says 200, else -1 with the
    error set and the socket closed.
    @bug: also returns 0 when reading the headers after the status line fails. */

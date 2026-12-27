@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0 -DSKIP_ASM
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -DSKIP_ASM -fdata-sections
 /* FILE 2 ONLY | libraries > sony > libkernl > libkernl_f2.c */
 /* From Digital Devil Saga's decomp (Megami-Decomps/dds-decomp, used with the owner's permission): src/dds1/sdk/libkernl.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -9,6 +9,8 @@
 #define systemCallEntryPairs SysEntry_initsys
 #define systemCallTable _SyscallEntry
 #include "sdk/sdk_libkernl.h"
+
+u32 *_SyscallEntry __attribute__((aligned(8))) = 0;
 
 /* Copies count bytes as whole words; returns 0. */
 // src: DDS src/dds1/sdk/libkernl.c kCopy

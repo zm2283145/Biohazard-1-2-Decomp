@@ -33,6 +33,12 @@ unsigned int first_free __attribute__((aligned(8))) = 0xFFFFFFFF;
 
 char D_0071A988[24] = "libhttp memory lock";
 
+void *(*sceHTTPLibMallocFunction)(unsigned int size) = 0;
+
+void *(*sceHTTPLibReallocFunction)(void *p, unsigned int size) = 0;
+
+void (*sceHTTPLibFreeFunction)(void *p) = 0;
+
 /* calloc through the replaceable malloc; fails on overflow of n * size. */
 /* The allocator used by xmalloc and friends (NULL = libc), then the user
  * hooks and the caller address saved by the trampolines. */

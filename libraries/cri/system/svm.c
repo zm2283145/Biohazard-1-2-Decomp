@@ -49,7 +49,6 @@ extern volatile int svm_init_cnt;
 
 
 
-extern int svm_exec_cnt[SVM_SVTYPE_NUM];
 
 extern int svm_svr_busy[SVM_SVTYPE_NUM];
 
@@ -82,6 +81,14 @@ volatile int svm_lock_level = 0;
 char svm_errmsg[128] = "";
 
 volatile int svm_lock_type = 0;
+
+int svm_exec_cnt[8] = {
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+int svm_svr_exec_flag[8] = {
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 // src: DW4 src/cri/svm.c svm_lock
 void svm_lock(int type)  {

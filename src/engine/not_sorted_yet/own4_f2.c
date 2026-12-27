@@ -16,7 +16,6 @@ void attenuate_spatial_sound_and_request(s32 a, s32 b, s32 c, f32 *pos, s32 e, s
 s32 copy_sound_source_position(s32 obj, f32 *pos);
 
 extern u8 *gOptionsWorkMemory[];
-extern char D_00247810[];
 
 /* One picture of the init.tex bundle's table, which starts at byte 8: where its packed data is, from the start of the bundle. */
 typedef struct {
@@ -75,6 +74,11 @@ char D_002478B0[32] = {
 char D_002478D0[48] = {
     "\144\141\164\141\134\162\157\155\134\163\143\145\156\145\134\160\151\164\137\164"
     "\145\170\134\163\145\154\145\143\164\056\164\145\170"
+};
+
+char D_00247810[48] = {
+    "\144\141\164\141\134\162\157\155\134\163\143\145\156\145\134\160\151\164\137\164"
+    "\145\170\134\144\145\155\157\137\143\157\155\056\164\145\170"
 };
 
 void load_cockpit_pictures(void) {

@@ -11,18 +11,4 @@ char f2_D_005EF8E0[16] = "\203v\203\214\203C\211\361\220\224";
 
 char f2_D_005EF920[16] = "\214\237\215\365\214\213\211\312";
 
-char gPageCancelLink[32] = "mmbb://BUTTON_NG";
-
-char gPortalTopUrl[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
-
 char D_005F3190[16] = "CHECKBOX";
-
-char D_005F9D70[16] = "Auto-detect";
-
-char D_005F9D80[32] = "10BaseT Half-Duplex";
-
-char D_005F9DA0[32] = "10BaseT Full-Duplex";
-
-char D_005F9DC0[32] = "100BaseTX Half-Duplex";
-
-char f2_D_005F9DE0[24] = "100BaseTX Full-Duplex";

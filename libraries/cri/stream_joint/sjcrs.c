@@ -11,7 +11,13 @@
 extern int sjcrs_svr_cnt;
 int *SJCRS_ClearWord(void) __asm__("SJCRS_Init");
 
-int sjcrs_word = 0;
+int sjcrs_word __attribute__((aligned(8))) = 0;
+
+#ifdef VERSION_F2
+int rna_crs_lvl = 0;
+#else
+int sjcrs_svr_cnt = 0;
+#endif
 
 /* Closes the lock: clears the count of servers at work. */
 // src: DW4 src/cri/sjcrs.c SJCRS_Finish

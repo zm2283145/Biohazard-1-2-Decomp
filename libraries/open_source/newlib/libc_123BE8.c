@@ -209,3 +209,7 @@ void _free_r(void *reent_ptr, void *mem)  {
 
     Newlib_MallocUnlock(reent_ptr);
 }
+
+mbinptr __malloc_av_[2] = {
+    0, 0,
+};

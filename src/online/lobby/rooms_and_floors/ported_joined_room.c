@@ -48,6 +48,36 @@ char D_005FA630[16] = "%s:";
 #endif
 
 #ifdef VERSION_F2
+extern u8 D_005F1028[];
+extern u8 D_005F1038[];
+extern u8 f2_D_005EF690[];
+#endif
+
+#ifdef VERSION_F2
+u32 D_005F1030[4] = {
+    0x0000443AU, 0x00000000U, 0x0000453AU, 0x00000000U,
+};
+
+u32 f2_D_005F1020[4] = {
+    0x0000423AU, 0x00000000U, 0x0000433AU, 0x00000000U,
+};
+
+char *D_005DE358[8] = {
+    (char *)f2_D_005EF690, (char *)f2_D_005F1020, (char *)D_005F1028, (char *)D_005F1030, (char *)D_005F1038, NULL,
+    NULL, NULL,
+};
+
+char f2_D_005F9080[32] =
+    "%s\0\0\0\0\0\0"
+    "   %2d%s\0\0\0\0\0\0\0\0"
+    "%s%s";
+#else
+char **D_005DE260[4] = {
+    (char **)0x23b4c0, (char **)0x23b4c4, (char **)0x23b4c8, (char **)0x23b4cc,
+};
+#endif
+
+#ifdef VERSION_F2
 /* File 2's room menu (File 1's is RoomListMenu_Run): a row of entries with two more beside the last (six in all when
    the room list has a fourth entry, else five). The cursor walks the row with left and right and the side entries
    with up and down; joining checks the room has a free place, "turn" swaps the member and detail views, the two side

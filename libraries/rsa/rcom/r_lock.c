@@ -22,7 +22,6 @@ extern R_ThreadIdCb g_thread_id_cb;
 
 #include "ssl/crypto/stack/stack_2.h"
 
-extern STACK *app_locks;
 
 /* The two error cases return the empty string. */
 
@@ -98,6 +97,15 @@ char *lock_names[27] = {
 char D_0071D590[8] = "";
 
 char D_0071D5C0[16] = "ERROR";
+
+R_LockCb D_00718600 = 0;
+
+/* called by CRYPTO_add_lock (func_00BC0778) */
+int (*D_00718604)(int *pointer, int amount, int type, char *file, int line) = 0;
+
+R_ThreadIdCb D_00718608 = 0;
+
+STACK *app_locks = 0;
 
 // src: OPENBN ref/rcom-1.1.0/r_lock.c lock_name_raw
 char *r_lock_get_name_unsafe(int type) {

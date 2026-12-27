@@ -75,6 +75,18 @@ char D_0071AC90[16] =
 
 char D_0071ACA0[16] = "TLSv1";
 
+X509 **x509_list = 0;
+
+int Read_dump_buf_len = 0;
+
+int Write_dump_buf_len = 0;
+
+int htnocert = 0;
+
+X509 *user_cert_X509 = 0;
+
+EVP_PKEY *user_pkey = 0;
+
 /* loaded certificates (g_https_ncert entries) */
 // src: OPENBN src/http/scehttps.c https_info_cb
 void ssl_info_cb(SSL *ssl, int where, int ret) {

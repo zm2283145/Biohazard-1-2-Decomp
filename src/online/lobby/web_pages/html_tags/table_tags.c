@@ -40,6 +40,20 @@ HtmlKeyword tr_valign_dat[4] = {
 };
 #endif
 
+#ifndef VERSION_F2
+extern u8 D_005F4298[];
+extern u8 D_005F42B0[];
+#endif
+
+#ifndef VERSION_F2
+HtmlKeyword tr_align_dat[4] = {
+    {(const char *)D_005F4298, 5, 1, {0, 0}},
+    {(const char *)D_005F42A0, 7, 2, {0, 0}},
+    {(const char *)D_005F42A8, 7, 2, {0, 0}},
+    {(const char *)D_005F42B0, 6, 3, {0, 0}},
+};
+#endif
+
 /* <TABLE ...>
    File 1 JP/US + File 2 only.
    Both games. */

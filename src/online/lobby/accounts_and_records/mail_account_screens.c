@@ -59,6 +59,13 @@ u8 D_005FA970[4] = {
 };
 #endif
 
+#ifndef VERSION_F2
+u32 D_005FA8F0[16] = {
+    0x69835683U, 0x49838A83U, 0x5B818283U, 0x54836883U, 0x6F835B81U, 0x00005B81U, 0x00000000U, 0x00000000U,
+    0x8A837483U, 0x82835B81U, 0x68835B81U, 0x5B815483U, 0x5B816F83U, 0x00000000U, 0x73257325U, 0x00000000U,
+};
+#endif
+
 /* Forgets which accounts have been tried already: clears the list and its count.
    File 1 JP/US + File 2 only.
    Both games. */

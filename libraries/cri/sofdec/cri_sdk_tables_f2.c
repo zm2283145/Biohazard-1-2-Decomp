@@ -78,7 +78,6 @@ extern char D_0021F518[];
 extern char D_0021F778[];
 extern char D_0021F7A8[];
 extern unsigned int D_0021FCA0[];
-extern unsigned int D_00220148[];
 extern unsigned int D_00220228[];
 extern char D_002213F8[];
 extern char D_00222B38[];
@@ -95,7 +94,6 @@ extern unsigned int D_00229578[];
 extern char D_00223258[];
 extern char D_002319D0[];
 extern char D_00231CB8[];
-extern char kTexSuffix[];
 extern char gCommonBankName[];
 extern char D_00238678[];
 extern char D_00238688[];
@@ -110,7 +108,6 @@ extern unsigned int D_00239F68[];
 extern unsigned int D_00239F70[];
 extern unsigned int D_00239F78[];
 extern unsigned int gTextDrawList[];
-extern unsigned int gAssetNamePrefixes[];
 extern unsigned int D_0023A0D0[];
 extern unsigned int D_0023A458[];
 extern unsigned int D_0023A7C0[];
@@ -132,8 +129,6 @@ extern unsigned int D_0023B8F8[];
 extern unsigned int D_0023B9B0[];
 extern char D_0023DA28[];
 extern char D_0023EA38[];
-extern unsigned int D_00240C90[];
-extern char D_00247208[];
 extern char D_002479F8[];
 extern char D_00247CA8[];
 extern unsigned int D_002494B0[];
@@ -196,7 +191,6 @@ extern unsigned int mwsfd_initsfdpara[];
 extern unsigned int ps2rna_build[];
 extern char semaid_rpc[];
 extern unsigned int sfadx_handler[];
-extern unsigned int sfmps_handler[];
 extern unsigned int sfmpv_handler[];
 extern unsigned int sjrmt_build[];
 extern unsigned int srd_filesystem64[];
@@ -449,7 +443,6 @@ extern unsigned char D_00247170[];
 extern unsigned char D_00247190[];
 extern unsigned char D_002471D0[];
 extern unsigned char D_002471F0[];
-extern unsigned char D_00247220[];
 extern unsigned char D_002480B0[];
 extern unsigned char D_002480D0[];
 extern unsigned char D_002480F0[];
@@ -492,11 +485,6 @@ int SFAOAP_Standby();
 int SFAOAP_Start();
 int SFAOAP_Stop();
 int SFMEM_GetRead();
-void SFMPS_AddWrite();
-int SFMPS_Create();
-void SFMPS_Destroy();
-void SFMPS_Init();
-int SFMPS_Seek();
 int SFMPV_AddRead();
 void SFMPV_AddWrite();
 int SFMPV_Create();
@@ -552,15 +540,6 @@ void func_00169C10();
 void func_00169C18();
 void func_00169C88();
 void func_00169CA8();
-void func_00169DD8();
-void func_00169DF8();
-void func_0016B668();
-void func_0016B670();
-void func_0016B678();
-void func_0016B680();
-void func_0016B688();
-void func_0016B6C8();
-void func_0016B6E8();
 void func_0016BFD0();
 void func_0016BFF0();
 void func_0016FB80();
@@ -925,10 +904,6 @@ char D_002192B8[24] = "NEW DiskReady Call\n";
 
 char D_00219378[24] = "libdma: sync timeout\n";
 
-unsigned int D_00220148[2] = {
-    0x00000043U, 0x00000000U,
-};
-
 unsigned int lconv[4] = {
     (unsigned int)D_00220188, (unsigned int)empty_locale, (unsigned int)empty_locale,
     (unsigned int)empty_locale,
@@ -1066,14 +1041,6 @@ unsigned int D_00229060[14] = {
     (unsigned int)SFMEM_GetRead, (unsigned int)func_00169C88, (unsigned int)func_00169CA8,
 };
 
-unsigned int sfmps_handler[14] = {
-    (unsigned int)SFMPS_Init, (unsigned int)func_00169DD8, (unsigned int)func_00169DF8,
-    (unsigned int)SFMPS_Create, (unsigned int)SFMPS_Destroy, (unsigned int)func_0016B668,
-    (unsigned int)func_0016B670, (unsigned int)func_0016B678, (unsigned int)func_0016B680,
-    (unsigned int)func_0016B688, (unsigned int)SFMPS_AddWrite, (unsigned int)func_0016B6C8,
-    (unsigned int)func_0016B6E8, (unsigned int)SFMPS_Seek,
-};
-
 unsigned int sfmpv_handler[14] = {
     (unsigned int)SFMPV_Init, (unsigned int)func_0016BFD0, (unsigned int)func_0016BFF0,
     (unsigned int)SFMPV_Create, (unsigned int)SFMPV_Destroy, (unsigned int)func_0016FB80,
@@ -1115,14 +1082,6 @@ char gCardDirPatternFmt[8] = "%s/*";
 char gTwoTextsFmt[8] = "%s%s";
 
 char D_0023EA38[8] = "\202\315\202\242";
-
-unsigned int D_00240C90[2] = {
-    0x00006295U, 0x00000000U,
-};
-
-char D_00247208[24] = "DATA\\ROM\\TEX\\";
-
-char kTexSuffix[8] = ".TEX";
 
 char gCommonBankName[8] = "common";
 
@@ -1272,10 +1231,6 @@ unsigned int D_00249608[2] = {
     (unsigned int)D_002471F0, 0xFFFFFFFFU,
 };
 
-unsigned int gAssetNamePrefixes[2] = {
-    (unsigned int)D_00247208, (unsigned int)D_00247220,
-};
-
 unsigned int D_0023A0D0[2] = {
     0x00000000U, 0x00000002U,
 };
@@ -1421,11 +1376,7 @@ unsigned int adxm_vsync_waiting = 0;
 
 unsigned int D_001FED4C = 0;
 
-unsigned int srd_enter_fg = 0;
-
 unsigned int dtx_init_cnt = 0;
-
-unsigned int mwg_vcnt = 0;
 
 unsigned int D_00249028[54] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,

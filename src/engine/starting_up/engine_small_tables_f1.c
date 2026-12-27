@@ -69,9 +69,6 @@ void *D_0023A078[1] = {
     D_00218260,
 };
 
-/* Used by build_model_from_raw_sections, find_asset_handle_at_offset, func_001CFC50 and others. */
-s32 gAssetKeyBase = -1;
-
 s32 D_0023AC84 = 32768;
 
 void *gStatusBarLabels[2] = {

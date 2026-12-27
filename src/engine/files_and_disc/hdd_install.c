@@ -587,6 +587,16 @@ char D_0023DE90[16] = "hddrc.bin";
 char D_0023DEA0[16] = "gcres.bin";
 #endif
 
+#ifdef VERSION_F2
+char gGamePartitionName[24] = "PP.SLPM-65692..OB2";
+
+unsigned int D_00240C90[2] = {
+    0x00006295U, 0x00000000U,
+};
+#else
+char gGamePartitionName[24] = "PP.SLPM-65428..NETBIO";
+#endif
+
 /* Notes the size of each of the game's files on the disc and, when the HDD partition mounts, on it:
    gHddPartitionState becomes 2 when one differs.
    Both games. */

@@ -43,7 +43,6 @@ extern char D_002191F8[];
 extern char D_00219268[];
 extern char D_002192B8[];
 extern char D_00219378[];
-extern unsigned int D_00219548[];
 extern unsigned int D_002195A0[];
 extern char D_0021BF38[];
 extern char D_0021C108[];
@@ -160,7 +159,6 @@ extern unsigned int mwsfd_initsfdpara[];
 extern unsigned int ps2rna_build[];
 extern char semaid_rpc[];
 extern unsigned int sfadx_handler[];
-extern unsigned int sfmps_handler[];
 extern unsigned int sfmpv_handler[];
 extern unsigned int sjrmt_build[];
 extern unsigned int srd_filesystem64[];
@@ -385,20 +383,6 @@ int SFAOAP_Seek();
 int SFAOAP_Standby();
 int SFAOAP_Start();
 int SFAOAP_Stop();
-void SFMPS_AddRead();
-void SFMPS_AddWrite();
-int SFMPS_Create();
-void SFMPS_Destroy();
-int SFMPS_ExecServer();
-int SFMPS_Finish();
-void SFMPS_GetRead();
-void SFMPS_GetWrite();
-void SFMPS_Init();
-int SFMPS_Pause();
-int SFMPS_Seek();
-int SFMPS_Standby();
-int SFMPS_Start();
-int SFMPS_Stop();
 int SFMPV_AddRead();
 void SFMPV_AddWrite();
 int SFMPV_Create();
@@ -769,10 +753,6 @@ char D_002192B8[24] = "NEW DiskReady Call\n";
 
 char D_00219378[24] = "libdma: sync timeout\n";
 
-unsigned int D_00219548[2] = {
-    0x00000043U, 0x00000000U,
-};
-
 unsigned int lconv[4] = {
     (unsigned int)D_00219588, (unsigned int)empty_locale, (unsigned int)empty_locale,
     (unsigned int)empty_locale,
@@ -898,14 +878,6 @@ unsigned int D_00222280[14] = {
     (unsigned int)SFAOAP_Stop, (unsigned int)SFAOAP_Pause, (unsigned int)SFAOAP_GetWrite,
     (unsigned int)SFAOAP_AddWrite, (unsigned int)SFAOAP_GetRead, (unsigned int)SFAOAP_AddRead,
     (unsigned int)SFAOAP_Seek,
-};
-
-unsigned int sfmps_handler[14] = {
-    (unsigned int)SFMPS_Init, (unsigned int)SFMPS_Finish, (unsigned int)SFMPS_ExecServer,
-    (unsigned int)SFMPS_Create, (unsigned int)SFMPS_Destroy, (unsigned int)SFMPS_Standby,
-    (unsigned int)SFMPS_Start, (unsigned int)SFMPS_Stop, (unsigned int)SFMPS_Pause,
-    (unsigned int)SFMPS_GetWrite, (unsigned int)SFMPS_AddWrite, (unsigned int)SFMPS_GetRead,
-    (unsigned int)SFMPS_AddRead, (unsigned int)SFMPS_Seek,
 };
 
 unsigned int sfmpv_handler[14] = {
@@ -1243,8 +1215,6 @@ unsigned int ahxexecfunc = 0;
 unsigned int adxm_vsync_waiting = 0;
 
 unsigned int dtx_init_cnt = 0;
-
-unsigned int mwg_vcnt = 0;
 
 unsigned int D_00239BA8[54] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,

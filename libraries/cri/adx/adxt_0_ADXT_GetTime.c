@@ -24,6 +24,10 @@ void adxt_time_adjust_trap(void);
 
 char E02080815_ADXT_GetTime_parameter_error[40] = "E02080815 ADXT_GetTime: parameter error";
 
+#ifdef VERSION_F2
+int adxt_time_mode = 0;
+#endif
+
 /* The time played, as a count and how many of it make a second. In a vertical sync mode it counts vertical syncs
    while the sound plays, and is set right again when it and the sample time are more than 60 ms apart. */
 // src: DW4 src/cri/adxt.c ADXT_GetTime

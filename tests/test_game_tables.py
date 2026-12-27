@@ -408,6 +408,36 @@ gB:
                                         {"D_00708000": 0x708000}, "f1")
             self.assertEqual(addr, 0x709980)
 
+    def test_references_to_a_table_of_the_same_file_use_its_name(self):
+        asm = """
+.section .data.gTable, "aw"
+.global gTable
+.type gTable, @object
+gTable:
+    .word 1
+.section .data.gUser, "aw"
+.global gUser
+.type gUser, @object
+gUser:
+    .word .data.gTable
+.section .text.own_fn, "ax"
+.global own_fn
+.type own_fn, @function
+own_fn:
+    lui $2, %hi(.data.gTable)
+    lw $2, %lo(.data.gTable)($2)
+    jr $31
+    nop
+"""
+        with TemporaryDirectory() as tmp:
+            src, obj = Path(tmp) / "a.s", Path(tmp) / "a.o"
+            src.write_text(asm)
+            build.run_as(src, obj)
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".text.own_fn"), {".data.gTable"})
+            mwo_sections.name_table_references(obj)
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".text.own_fn"), {"gTable"})
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".data.gUser"), {"gTable"})
+
     def test_undefine_sends_a_table_and_its_references_elsewhere(self):
         asm = """
 .section .data.gTable, "aw"
@@ -429,6 +459,7 @@ own_fn:
             src, obj = Path(tmp) / "a.s", Path(tmp) / "a.o"
             src.write_text(asm)
             build.run_as(src, obj)
+            mwo_sections.name_table_references(obj)
             mwo_sections.undefine(obj, "gTable")
             self.assertIn("gTable", mwo_sections.undefined_symbols(obj))
             self.assertEqual(mwo_sections.relocation_symbols(obj, ".text.own_fn"), {"gTable"})

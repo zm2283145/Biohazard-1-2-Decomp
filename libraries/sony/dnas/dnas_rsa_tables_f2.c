@@ -1564,8 +1564,8 @@ unsigned int D_007439F8[32] = {
     (unsigned int)func_006DD408, (unsigned int)func_006DD408, 0x00000000U,
 };
 
-unsigned int D_00743B08[6] = {
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+unsigned int D_00743B08[2] = {
+    0x00000000U, 0x00000000U,
 };
 
 unsigned int D_00743B90[18] = {

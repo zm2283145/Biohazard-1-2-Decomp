@@ -58,6 +58,10 @@ SfdTcFn sftim_tc2time[9][2] = {
     },
 };
 
+int SFTIM_prate[10] = {
+    1, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000, 0,
+};
+
 /* Sets up the clock part of the library; vrate is how many vertical blanks there are in 1000 seconds. */
 // src: DW4 src/cri/sftim.c SFTIM_Init
 void SFTIM_Init(SfdTimLib *lib, int vrate) {

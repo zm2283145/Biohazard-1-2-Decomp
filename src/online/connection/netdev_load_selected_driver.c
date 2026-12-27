@@ -26,6 +26,12 @@ s32 module_unload_00232D00(s32 id);
 void rpc_initialize();
 int sceSifSearchModuleByName();
 
+#ifndef VERSION_F2
+u32 INET_USBSRCH_LOCATION[4] = {
+    0x008249C0U, 0x008249F0U, 0x00824A20U, 0x00824A50U,
+};
+#endif
+
 /* Unloads the USB device searcher and loads the modules the selected device needs: for a modem or another PPP
    device its driver, AVE's PPP and wrapper; for Ethernet AVE's DHCP and PPP. Does nothing once the driver has been
    rolled back. Returns 1.

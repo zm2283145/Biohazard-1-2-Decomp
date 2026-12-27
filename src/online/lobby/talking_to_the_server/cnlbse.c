@@ -872,3 +872,15 @@ void _cnet_RecvFromLbs_AnswerRoomMatchEntryTypeList(void) {
     }
     _cnet_Return_CallBack(0);
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+/* The id cnlbse.c gives the fourth login user. (The six words before it are palette_ng_sub's switch table, which
+   its C now makes.) */
+char D_005F2E18[8] = "******";
+#else
+/* D_005F2E00 is the jump table of palette_ng_sub, built from C. */
+char D_005F2E18[8] = "******";
+#endif

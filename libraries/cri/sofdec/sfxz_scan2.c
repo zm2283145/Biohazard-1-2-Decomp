@@ -8,7 +8,6 @@
 
 void sfxzmv_GetZfrmInf(SfxZHn *zhn, char *tag, char *endtag, char **data, int *size);
 
-extern char D_002230D0[];
 extern char D_002230E8[];
 extern char D_002230F8[];
 
@@ -19,6 +18,10 @@ char D_002230E0[16] = {
 char D_002230F0[24] =
     "ZMFDATA\0"
     "%x %x %x";
+
+char D_002230D0[16] =
+    "SFXINFE\0"
+    "ZMVFRM";
 
 /* Reads the nearest and farthest depth of a frame from the stream's tags: ZMFSIZE gives the length of one entry,
    ZMFDATA holds the entries as hexadecimal text. Without the first tag the range is everything. */

@@ -71,6 +71,12 @@ char D_0071A850[32] = {
     0, 0, 0,
 };
 
+char D_0071A7C0[16] =
+    "%08x\0\0\0\0"
+    "realm";
+
+char D_0071A810[16] = "MD5-sess";
+
 /* Writes 16 bytes as 32 lowercase hex digits, without a NUL. */
 // src: OPENBN src/http/scehttpauth.c http_hex32
 void cvthex(const unsigned char *in, char *out) {

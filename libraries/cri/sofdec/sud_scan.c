@@ -14,7 +14,6 @@
 
 void SUD_SetFmtTypeToBuf(char *dst, int *flags);
 
-extern char D_00223180[];
 
 char D_00223190[8] = "<%06X>";
 
@@ -25,6 +24,13 @@ char D_002231A0[8] = "\n";
 volatile unsigned int *D_00223200[4] = {
     (volatile unsigned int *)0x10000010, (volatile unsigned int *)0x10000810, (volatile unsigned int *)0x10001010,
     (volatile unsigned int *)0x10001810,
+};
+
+char D_00223180[16] = "<SUDPS_>";
+
+volatile unsigned int *D_00223210[4] = {
+    (volatile unsigned int *)0x10000000, (volatile unsigned int *)0x10000800, (volatile unsigned int *)0x10001000,
+    (volatile unsigned int *)0x10001800,
 };
 
 // src: DW4 src/cri/sud.c SUD_MakePicUsrDat

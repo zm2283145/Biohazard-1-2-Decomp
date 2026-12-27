@@ -4,8 +4,6 @@
 // src: OPENBN ref/sslc-2.1.0 SSL-C / RCOM / libhttp tables
 
 extern unsigned int D_007153A8[];
-extern unsigned int D_00718600[];
-extern unsigned int D_00718608[];
 extern unsigned int D_007186B0[];
 extern unsigned int D_007186B8[];
 extern unsigned int D_00718728[];
@@ -18,7 +16,6 @@ extern unsigned int D_00719AB8[];
 extern unsigned int D_0071B500[];
 extern unsigned int SSLv23_data[];
 extern unsigned int TLSv1_data[];
-extern unsigned int Write_dump_buf_len[];
 extern unsigned int meth[];
 extern unsigned int sceHTTPLibCListSema[];
 extern unsigned char ssl23_default_timeout[];
@@ -69,26 +66,14 @@ extern unsigned char tls1_clear[];
 extern unsigned char tls1_default_timeout[];
 extern unsigned char tls1_free[];
 extern unsigned char tls1_new[];
-extern unsigned int user_cert_X509[];
-extern unsigned int x509_list[];
 
 unsigned int sceHTTPLibCListSema[2] = { 0 };
 
-unsigned int x509_list[2] = { 0 };
-
-unsigned int Write_dump_buf_len[2] = { 0 };
-
 unsigned int meth[2] = { 0 };
-
-unsigned int user_cert_X509[2] = { 0 };
 
 unsigned int D_007153A8[2] = { 0 };
 
 unsigned int time_func[2] = { 0 };
-
-unsigned int D_00718600[2] = { 0 };
-
-unsigned int D_00718608[2] = { 0 };
 
 unsigned int D_007186B0[2] = { 0 };
 

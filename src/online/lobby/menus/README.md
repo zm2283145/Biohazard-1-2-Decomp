@@ -629,10 +629,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Dialog_EndToFrontEnd` | Ends the dialogs over the screen and goes back to the front end's lobby state |
 | `tick_minute_flag` | While on, counts 1800 frames (a minute at 30 a second), then raises a flag and starts again |
 
-### [plaza_scene_tables_f1.c](plaza_scene_tables_f1.c)
-
-**File 1 only.**
-
 ### [ported_end_of_netwk.c](ported_end_of_netwk.c)
 
 | Function | What it does |

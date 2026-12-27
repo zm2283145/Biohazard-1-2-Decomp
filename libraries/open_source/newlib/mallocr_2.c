@@ -90,6 +90,12 @@ unsigned long __malloc_max_sbrked_mem = 0;
 
 unsigned long __malloc_max_total_mem = 0;
 
+char *__malloc_sbrk_base = (char *)0xffffffff;
+
+struct mallinfo __malloc_current_mallinfo = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 // src: KH1 src/sdk/libc/mallocr.c malloc_extend_top
 void malloc_extend_top(RARG INTERNAL_SIZE_T nb)  {
     char *brk;                      /* return value from sbrk */

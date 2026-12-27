@@ -22,7 +22,7 @@
 #include "cri/sj_3.h"
 #include "cri/string_5.h"
 
-extern Sint32 adxt_tsvr_enter_cnt;
+Sint32 adxt_tsvr_enter_cnt = 0;
 
 void adxt_start_sj(ADXT adxt, SJ sj);
 

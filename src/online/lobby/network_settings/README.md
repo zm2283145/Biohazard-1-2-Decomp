@@ -8,14 +8,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 ## Files here
 
-### [help_layout_tables_f1.c](help_layout_tables_f1.c)
-
-**File 1 only.**
-
-### [help_layout_tables_f2.c](help_layout_tables_f2.c)
-
-**File 2 only.**
-
 ### [net_name_display.c](net_name_display.c)
 
 | Function | What it does |
