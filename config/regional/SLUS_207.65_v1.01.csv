@@ -41,6 +41,7 @@ netwk,0x587440,UsLobby_OnGameValue,regional/online/lobby_us_f1.c
 netwk,0x5875A0,LobbyReq_Level2Name,regional/online/lobby_us_f1.c
 netwk,0x5877A0,cnLBS_Read_RoomJoinInfo,regional/online/lobby_us_f1.c
 netwk,0x5878F0,cnLBS_RoomCreate,regional/online/lobby_us_f1.c
+netwk,0x587940,UsLobby_StartRoomSetRule,regional/online/lobby_us_f1.c
 netwk,0x5879B0,UsLobby_SetServerMessage,regional/online/lobby_us_f1.c
 netwk,0x587A10,UsLobby_OnRoomEntry,regional/online/lobby_us_f1.c
 netwk,0x587AF0,cnLBS_RoomEntry,regional/online/lobby_us_f1.c
@@ -71,6 +72,7 @@ netwk,0x589D50,UsLobby_OnAnnexEntry,regional/online/lobby_us_f1.c
 netwk,0x589E20,Annex_RequestExit,regional/online/lobby_us_f1.c
 netwk,0x589EC0,Annex_RequestPlayerCount,regional/online/lobby_us_f1.c
 netwk,0x589EF0,UsAnnex_GetMemberCount,regional/online/lobby_us_f1.c
+netwk,0x589F10,UsLobby_OnAnnexMembers,regional/online/lobby_us_f1.c
 netwk,0x58A250,Annex_RequestMemberList,regional/online/lobby_us_f1.c
 netwk,0x58A320,UsAnnex_GetMember,regional/online/lobby_us_f1.c
 netwk,0x58A400,cnLBS_Read_MatchEntryJoinUser,regional/online/lobby_us_f1.c
@@ -94,8 +96,8 @@ netwk,0x622290,.rodata.UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
 netwk,0x585150,__cnet_SendSet_MiniDataRegist,
 netwk,0x585240,_cnet_Return_CallBack,
 netwk,0x588520,__cnet_SendReq_RoomMember,
+netwk,0x589450,__cnet_bgProg_RoomSetRule,
 netwk,0x589DD0,__cnet_SendReq_AnnexEntry,
-netwk,0x589F10,UsLobby_OnAnnexMembers,
 netwk,0x58A3B0,__cnet_SendReq_AnnexMember,
 netwk,0x58A600,UsGame_ReadSettings,
 netwk,0x58A880,UsGame_FillReport,
