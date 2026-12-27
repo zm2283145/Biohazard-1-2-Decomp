@@ -913,7 +913,6 @@ main,0x1a9d70,432,original
 main,0x1aa4a0,32,original
 main,0x1aaad0,592,original
 main,0x1ab050,640,original
-main,0x1adc00,768,original
 main,0x1afc60,128,original
 main,0x1afd50,128,original
 main,0x1aff60,48,original
@@ -939,8 +938,6 @@ main,0x1b6a40,560,original
 main,0x1b6c70,208,original
 main,0x1b8200,64,original
 main,0x1b8240,64,original
-main,0x1b8380,832,original
-main,0x1b8930,144,original
 main,0x1bb2b0,448,original
 main,0x1bb470,16,original
 main,0x1bc880,48,original
@@ -959,13 +956,6 @@ main,0x1c1e80,32,original
 main,0x1c1ec0,32,original
 main,0x1c1f00,32,original
 main,0x1c1f40,32,original
-main,0x1c1fb0,80,original
-main,0x1c2600,832,original
-main,0x1c2d00,1104,original
-main,0x1c3150,1088,original
-main,0x1c3590,960,original
-main,0x1c3950,752,original
-main,0x1c51b0,256,original
 main,0x1c6610,80,original
 main,0x1c67d0,16,original
 main,0x1c67e0,608,original

@@ -589,7 +589,7 @@ address,size,name,source
 0x5a5320,88,initialize_confirmation_selection_and_register_draw_callback_candidate,src/game/not_sorted_yet/not_sorted_yet_15.c
 0x5a5380,256,tick_confirmation_input_and_route_parent_task_phase_candidate,src/game/not_sorted_yet/not_sorted_yet_15.c
 0x5a5480,176,,
-0x5a5530,128,,
+0x5a5530,128,emit_grid_sized_rectangle_from_signed_coordinates_candidate,src/game/not_sorted_yet/not_sorted_yet_15.c
 0x5a55b0,72,SlidingModel_Run,src/game/enemies/common/action_dispatch_f1.c
 0x5a5600,416,SlidingModel_Init,src/game/enemies/common/action_dispatch_f1.c
 0x5a57a0,192,start_sliding,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
@@ -962,7 +962,7 @@ address,size,name,source
 0x5c1120,144,Zone_ResetPool,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5c11b0,236,Zone_Alloc,src/game/not_sorted_yet/trigger_zones.c
 0x5c12a0,232,Zone_Free,src/game/not_sorted_yet/trigger_zones.c
-0x5c1390,896,,
+0x5c1390,896,func_00590D90,src/game/not_sorted_yet/trigger_zones.c
 0x5c1710,100,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x5c1780,4164,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,src/game/game_flow/door_zones.c
 0x5c27d0,808,Zone_StartDoorWalkFromKind1,src/game/not_sorted_yet/not_sorted_yet_51.c
@@ -998,7 +998,7 @@ address,size,name,source
 0x5c66c0,332,reproject_only_proxy_corners_one,src/game/not_sorted_yet/trigger_zones.c
 0x5c6810,1124,actor_action_three_secondary_dispatch,src/game/player/hurt/hurt_5.c
 0x5c6c80,484,actor_action_four_secondary_dispatch,src/game/player/hurt/hurt_5.c
-0x5c6e70,2816,,
+0x5c6e70,2812,Char_StepStruck,src/game/player/hurt/hurt_blown_away.c
 0x5c7970,172,enter_secondary_three_forced_zero_health,src/game/player/hurt/hurt.c
 0x5c7a20,128,Char_RestoreBaseMotion,src/game/player/hurt/hurt.c
 0x5c7aa0,652,Char_StepGetUp,src/game/player/hurt/hurt.c
@@ -1178,7 +1178,7 @@ address,size,name,source
 0x5d7890,816,Char_GetStrideFrame,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5d7bc0,300,Char_TakeStepMove,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5d7cf0,112,initialize_128_room_shared_counter_rows,src/game/not_sorted_yet/not_sorted_yet_21.c
-0x5d7d60,368,,
+0x5d7d60,368,reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5d7ed0,48,clear_active_byte_in_sixteen_interaction_records,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d7f00,608,service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d8160,280,apply_model_style_override_and_advance_interaction_records_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1389,7 +1389,7 @@ address,size,name,source
 0x5ea180,340,Effect_SpawnSurfaceEffectAtBone,src/game/effects/effect_texture_offsets_and_spinners.c
 0x5ea2e0,192,Effect_SpawnSurfaceEffect,src/game/effects/effect_room_lights_and_followers.c
 0x5ea3a0,280,Effect_GetSpawnPoint,src/game/effects/effects_5.c
-0x5ea4c0,1200,,
+0x5ea4c0,1192,func_005B99B0,src/game/effects/effects.c
 0x5ea970,1016,Eff_UpdatePlayerWaterSplash,src/game/effects/effects_5.c
 0x5ead70,84,Effect_SetDefaultTint,src/game/effects/effects.c
 0x5eadd0,224,func_005BA2B0,src/game/game_flow/game_setup/game_setup.c
@@ -1481,7 +1481,7 @@ address,size,name,source
 0x5f1b30,8,Msg_RunNothing,src/game/game_flow/messages/message_data.c
 0x5f1b40,272,test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5f1c50,300,test_actor_flags_and_mode_specific_resource_action_blocking_candidate,src/game/not_sorted_yet/effects_pools_and_room_camera.c
-0x5f1d80,256,,
+0x5f1d80,256,func_005C1060,src/game/player/player_3.c
 0x5f1e80,140,copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate,src/game/items/item_actions/item_actions.c
 0x5f1f10,40,test_selected_resource_template_flag_one_is_absent_candidate,src/game/items/item_actions/item_actions_2.c
 0x5f1f40,36,get_resource_action_class_as_signed_byte_adapter_candidate,src/game/items/item_actions/item_actions.c
@@ -1634,7 +1634,7 @@ address,size,name,source
 0x5fe570,96,Game_LoadItemMessagesAndMap,src/game/game_flow/room_change/game_phases_f1.c
 0x5fe5d0,140,GamePhase_LeaveGame,src/game/game_flow/room_change/game_phases_f1.c
 0x5fe660,8,GameTask_Cleanup,src/game/game_flow/room_change/game_task_f1.c
-0x5fe670,336,,
+0x5fe670,332,GamePhase_Start,src/game/game_flow/room_change/game_task.c
 0x5fe7c0,108,GamePhase_EnterRoom,src/game/game_flow/room_change/game_task.c
 0x5fe830,320,,
 0x5fe970,60,GamePhase_LeavePlay,src/game/game_flow/room_change/game_phase_playing.c
@@ -1921,12 +1921,12 @@ address,size,name,source
 0x61a620,120,func_005E91A0,src/game/player/player_8.c
 0x61a6a0,372,Char_LinkFace,src/game/player/player.c
 0x61a820,632,Char_UpdateFace,src/game/player/player.c
-0x61aaa0,1792,,
+0x61aaa0,1780,Face_UpdateEyes,src/game/player/player.c
 0x61b1a0,176,Face_LinkBones,src/game/player/player.c
 0x61b250,224,hit_cap_pk,src/game/player/player.c
 0x61b330,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
 0x61b390,1420,Coll_SphereCapsule,src/game/player/sphere_capsule.c
-0x61b920,1104,,
+0x61b920,1100,Char_UpdateHangingBones,src/game/player/hanging_bones_f1.c
 0x61bd70,956,func_005EA8B0,src/game/player/motion_step_sounds.c
 0x61c130,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_3.c
 0x61c3e0,1008,dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate,src/game/player/player_3.c
@@ -2556,12 +2556,12 @@ address,size,name,source
 0x6606d0,256,set_actor_ba0_state_bit_and_initialize_mode_two_random_counters_candidate,src/game/player/player_2.c
 0x6607d0,424,Char_CheckDeath,src/game/player/player.c
 0x660980,364,override_hit_reaction,src/game/player/player_25_f1.c
-0x660af0,1568,,
+0x660af0,1556,Char_TakePendingHit,src/game/player/player.c
 0x661110,68,Char_GetBonePos,src/game/player/player.c
 0x661160,420,Char_TurnHead,src/game/player/player.c
 0x661310,136,Char_ReadHeadTurn,src/game/player/player.c
 0x6613a0,3660,Char_UpdateHeadLook,src/game/player/player.c
-0x6621f0,1696,,
+0x6621f0,1688,Player_SetStickButtons,src/game/player/player.c
 0x662890,292,ready_held_item_use,src/game/player/player_25_f1.c
 0x6629c0,148,calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate,src/game/player/player_7.c
 0x662a60,176,reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate,src/game/player/player.c
@@ -2652,7 +2652,7 @@ address,size,name,source
 0x669700,132,set_actor_xyz_and_clear_delta,src/game/player/player_3.c
 0x669790,200,Player_StepHeldStill,src/game/player/player.c
 0x669860,416,initialize_custom_actor,src/game/player/player_25_f1.c
-0x669a00,1024,,
+0x669a00,1012,func_00637ED0,src/game/player/player_25_f1.c
 0x669e00,264,publish_terminal_state,src/game/player/player_7.c
 0x669f10,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
 0x669f30,940,Players_Update,src/game/player/player_12.c
@@ -2684,7 +2684,7 @@ address,size,name,source
 0x66cb50,368,actor_action_one_state0f_motion205d,src/game/player/player_5.c
 0x66ccc0,368,actor_action_one_state10_motion205e,src/game/player/player_5.c
 0x66ce30,432,Char_StepTurnRound,src/game/player/player.c
-0x66cfe0,2160,,
+0x66cfe0,2148,Char_StepPickUp,src/game/player/player.c
 0x66d850,1276,Char_SlideToDoorSpot,src/game/player/player.c
 0x66dd50,2332,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
 0x66e670,1504,Char_StepDoor,src/game/player/player.c
@@ -4187,7 +4187,7 @@ address,size,name,source
 0x6dff80,312,load_storage_cells,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6e00c0,268,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
 0x6e01d0,368,rebuild_menu_player_list,src/menus/inventory_map_and_files/files_and_map_11.c
-0x6e0340,80,,
+0x6e0340,80,reset_selected_player_if_unlisted,src/menus/inventory_map_and_files/item_menu_control.c
 0x6e0390,1264,Menu_LoadPlayerItems,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6e0880,784,,
 0x6e0b90,656,,
