@@ -22,6 +22,26 @@
 
 #define US(T, off) (*(T *)((u8 *)&CnetSys_w + (off)))
 
+/* The start of the US service's part of the work area (CnetSys_w + 0x35500), which the disc's code addresses by
+   itself. */
+typedef struct UsNet {
+    s32 connection;             /* 0x00 */
+    u8 unk4[0x31];
+    u8 gameReady;               /* 0x35 */
+    u8 pinging;                 /* 0x36 a measurement of the connection is running */
+    u8 pingAnswers;             /* 0x37 */
+    u8 pingLost;                /* 0x38 */
+    u8 unk39[3];
+    s32 pingTotal;              /* 0x3C the time the answers took, in frames */
+    u8 unk40;
+    u8 gameState;               /* 0x41 */
+    u8 roomEntered;             /* 0x42 */
+    u8 unk43[0xD];
+    s32 roomCountdown;          /* 0x50 */
+} UsNet;
+
+extern UsNet gUsNet;                            /* 0x679310 */
+
 /* A world (a plaza or a lobby) or a game (a room) as the library lists it. */
 typedef struct UsPlace {
     char name[0x10];
@@ -2642,20 +2662,6 @@ void UsLobby_SetHandlers(void) {
 #define T1_COUNT (*(volatile u32 *)0x10000800)
 #define T1_MODE (*(volatile u32 *)0x10000810)
 
-/* The start of the US service's part of the work area (CnetSys_w + 0x35500), which the disc's code addresses by
-   itself. */
-typedef struct UsNet {
-    s32 connection;             /* 0x00 */
-    u8 unk4[0x31];
-    u8 gameReady;               /* 0x35 */
-    u8 pinging;                 /* 0x36 a measurement of the connection is running */
-    u8 pingAnswers;             /* 0x37 */
-    u8 pingLost;                /* 0x38 */
-    u8 unk39[3];
-    s32 pingTotal;              /* 0x3C the time the answers took, in frames */
-} UsNet;
-
-extern UsNet gUsNet;                            /* 0x679310 */
 #define gUsPinging gUsNet.pinging
 #define gUsPingAnswers gUsNet.pingAnswers
 #define gUsPingLost gUsNet.pingLost
@@ -2914,6 +2920,99 @@ void UsLobby_OnConnect(UsLoginResult *result) {
         _cnetEvent_JumpCallBack(2, 0);
     }
 }
+
+extern u8 gUsLoginBuf[];
+extern char gUsPassword[];                      /* 0x8A64E0 */
+extern s32 gUsNetOwnAddress;                    /* main 0x33C2D8 */
+extern s32 gUsNetAddress;                       /* main 0x33BE90 the server's address, */
+extern s32 gUsNetPort;                          /* main 0x33BE78 and port */
+extern void *gUsSnapTable[];                    /* 0x60C6E0 */
+extern char gUsAddressFormat[];                 /* 0x621F50 "%d.%d.%d.%d" */
+extern char gUsMailFormat[];                    /* 0x621F60 "%s@cei-auth" */
+int Snap_1D9C0C(char *address, int port, void *table);     /* 0x1D9C0C */
+int Snap_1E0D08(int connection, char *id, char *password, char *mail, char *name, char *address, int unk6, int unk7,
+                void *out, int flags, void (*cb)());    /* 0x1E0D08 */
+void func_001CB140(void);
+void UsFront_59BA00(void (*cb)());
+int strlen(const char *);
+
+/* Starts a login to the US service in burst slot 0; cb is the callback. The first time, this connects to the server
+   and logs in with the player's name; after that the connection is kept, and this goes on from where the last
+   login left it. Returns 0, or -1 when a login is already running.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbse.c. */
+#define W(T, off) (*(T *)(w + (off)))
+int cnLBS_LoginLobbyServer(CNET_LOGIN cfg, int cb) {
+    char text[0x20];
+    char own[0x10] = "";
+    char mail[0x20];
+    char name[0x10];
+    u32 address;
+    int n;
+    int leaving;
+    u8 *w = (u8 *)&CnetSys_w;
+
+    if (CnetSys_w.burst[0].state == 0) {
+        CnetSys_w.login = cfg;
+        CnetSys_w.x14 = 0;
+        CnetSys_w.active = 1;
+        CnetSys_w.echo_n = 0;
+        CnetSys_w.echo_sum = 0;
+        gUsWrongVersion = 0;
+        memset(&CnetSys_w.acct, 0, sizeof(CnetSys_w.acct));
+        memset(CnetSys_w.login_users, 0, 0x450);
+        strcpy(&W(char, 0x3550E), gUsServerName);
+        CnetSys_w.xff0 = 0;
+        CnetSys_w.xff4 = 0x1000;
+        CnetSys_w.xff8 = gUsLoginBuf;
+        memset(&US(u8, 0x2C78), 0, 6);
+        memset(gUsLoginBuf, 0, 0x2000);
+        CnetSys_w.burst[0].cb = (void *)cb;
+        CnetSys_w.burst[0].state = 1;
+        CnetSys_w.burst[0].x21 = 0;
+        CnetSys_w.burst[0].run = 0;
+        leaving = gUsLeaving;
+        if (leaving == 0) {
+            gUsLeaving = 2;
+            strcpy(&W(char, 0x3551E), gUsPassword);
+            W(s32, 0x35530) = gUsNetOwnAddress;
+            W(s32, 0x35504) = gUsNetAddress;
+            W(u16, 0x3550C) = gUsNetPort;
+            address = W(u32, 0x35504);
+            sprintf(text, gUsAddressFormat, address & 0xFF, (address >> 8) & 0xFF, (address >> 16) & 0xFF,
+                    (address >> 24) & 0xFF);
+            W(s32, 0x35500) = Snap_1D9C0C(text, W(u16, 0x3550C), gUsSnapTable);
+            address = W(u32, 0x35530);
+            sprintf(own, gUsAddressFormat, address & 0xFF, (address >> 8) & 0xFF, (address >> 16) & 0xFF,
+                    (address >> 24) & 0xFF);
+            memset(mail, 0, 0x20);
+            sprintf(mail, gUsMailFormat, &W(char, 0x3550E));
+            memset(name, 0, 0x10);
+            strcpy(name, &W(char, 0x3550E));
+            n = strlen(&W(char, 0x3550E));
+            if (n < 0xF) {
+                name[n] = '-';
+            }
+            UsLobby_SetHandlers();
+            Snap_1E0D08(W(s32, 0x35500), &W(char, 0x3550E), &W(char, 0x3551E), mail, name, own, 0xCAE0, 0xF0,
+                        &W(u8, 0x134C), 0xF7E00001, UsLobby_OnLogin);
+            gUsNetState = W(s32, 0x35500);
+            func_001CB140();
+        } else {
+        W(s32, 0x35500) = gUsNetState;
+        if ((u8)leaving == 2) {
+            UsFront_59BA00(UsLobby_OnConnect);
+        } else {
+            gUsLeaving = 2;
+            UsLobby_SetHandlers();
+            Snap_1E3B68(gUsNet.connection, 0xF7E00001, UsLobby_OnLoginReady);
+        }
+        }
+        return 0;
+    }
+    return -1;
+}
+
+#undef W
 
 /* Sets the handlers and makes the library's request that ends the login. */
 void UsLobby_FinishLogin(void) {
