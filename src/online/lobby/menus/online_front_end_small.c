@@ -7585,7 +7585,7 @@ void func_00542270(u8 *w) {
 
 /* File 1 only. */
 s32 func_005423E0(u8 *w) {
-    if (w[0xB57C] == 0) {
+    if (w[F1_US(0xB57C, 0x4F2E)] == 0) {
         return 0;
     }
     if ((s8)w[0x456] == 0) {
@@ -7610,10 +7610,10 @@ s32 func_005423E0(u8 *w) {
         clear_task_busy_flag(w);
         request_modal_close_by_id_or_all_marker(0x4C);
     }
-    if ((s8)w[0x43E] != 0 && w[0xB57C] != 2) {
+    if ((s8)w[0x43E] != 0 && w[F1_US(0xB57C, 0x4F2E)] != 2) {
         return 0;
     }
-    switch (w[0xB88E]) {
+    switch (w[F1_US(0xB88E, 0x5240)]) {
     case 0:
         func_00542540(w);
         break;
@@ -7837,6 +7837,10 @@ void Lobby_GetTimeLimit(s32 *);
    once one runs out, the connection drops or gBrowserLeaving asks; before the request is sent (unk456), only flags
    gBrowserLeaving.
    Both games. */
+#ifdef VERSION_F1_US
+extern u8 gUsWrongVersion;      /* 0x8A6500: the server refused this game version (regional/online/lobby_us_f1.c) */
+extern s8 gUsWrongVersionTries; /* 0x8A54C0 */
+#endif
 s32 FrontEnd_WaitTimers(NetFrontWork *w) {
     w->unk53C--;
     if (w->unk0 != 6) {
@@ -7861,7 +7865,19 @@ s32 FrontEnd_WaitTimers(NetFrontWork *w) {
                 return 1;
             }
             if (w->unk546 == 1) {
+#ifdef VERSION_F1_US    /* a wrong game version goes to screen 8 the first two times */
+                if (gUsWrongVersion != 0) {
+                    if (++gUsWrongVersionTries < 3) {
+                        enter_screen_mode(8);
+                    } else {
+                        enter_screen_mode(5);
+                    }
+                } else {
+                    enter_screen_mode(5);
+                }
+#else
                 enter_screen_mode(5);
+#endif
                 return 1;
             }
             if (w->unk546 == 2) {
@@ -11605,7 +11621,7 @@ extern s8 gNetFrontStep3[], gNetFrontStep2[];
 extern u8 gNetFrontServerMessage[], D_00633E24[];
 void LobbyRecord_CopyPersonal(void *);
 
-typedef struct { char id[8]; char handle[0x14]; u8 prop[0xF0]; } NetLeaver;
+typedef struct { char id[F1_US(8, 0x10)]; char handle[0x14]; u8 prop[0xF0]; } NetLeaver;
 void cnLBS_Get_RoomLeaveUser(NetLeaver *);
 
 /* A lobby callback: someone else left the room. It does not read the result.
@@ -11621,17 +11637,23 @@ void Room_OtherLeftCallback(NET_RES(r)) {
     }
     cnLBS_Get_RoomLeaveUser(&u);
     for (i = 0; i < 4; i++) {
-        e = (u8 *)gNetFront + i * 0x3A8;
-        if (*(s8 *)(e + BY_GAME(0x2C24, 0x2E6C)) == 0) {
-            strcpy((char *)e + BY_GAME(0x2C24, 0x2E6C), u.id);
-            strcpy((char *)e + BY_GAME(0x2C2C, 0x2E74), u.handle);
-            memcpy(e + BY_GAME(0x2C40, 0x2E88), u.prop, 0xF0);
+        /* US File 1: rows are 8 bytes bigger for the 0x10-byte id, and a free row is one with no handle. */
+        e = (u8 *)gNetFront + i * F1_US(0x3A8, 0x3B0);
+        if (*(s8 *)(e + BY_GAME(F1_US(0x2C24, 0x2E44), 0x2E6C)) == 0) {
+            strcpy((char *)e + BY_GAME(F1_US(0x2C24, 0x2E34), 0x2E6C), u.id);
+            strcpy((char *)e + BY_GAME(F1_US(0x2C2C, 0x2E44), 0x2E74), u.handle);
+            memcpy(e + BY_GAME(F1_US(0x2C40, 0x2E58), 0x2E88), u.prop, 0xF0);
             break;
         }
     }
-    for (i = 0, e = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048)); i < 4; i++, e += 0x820) {
+    for (i = 0, e = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048)); i < 4; i++, e += F1_US(0x820, 0x830)) {
         if (*(s8 *)(e + 4) == 0) {
+#ifdef VERSION_F1_US
+            strcpy((char *)e + 0x14, u.id);
+            strcpy((char *)e + 4, u.handle);
+#else
             strcpy((char *)e + 4, u.id);
+#endif
             e[0] = 1;
             e[1] = 1;
             break;
@@ -11701,13 +11723,20 @@ typedef struct BattleResult {
     u32 time1;
     u8 kind[3];
     u8 slot[3];
-    char id[3][8];
+    char id[3][F1_US(8, 0x10)];
     char handle[3][17];
     char name[16];
     u8 unk6D;
     u8 pad6E[4];
     s16 error;
+#ifdef VERSION_F1_US    /* 0x9C bytes: 0x10-byte IDs, and two counts the network code keeps */
+    u8 pad8C[4];
+    s16 mostQueued;     /* 0x90 */
+    s16 sessionPeaks;   /* 0x92 */
+    u8 pad94[8];
+#else
     u8 pad74[0x10];
+#endif
 } BattleResult;
 typedef struct SlotMap { u16 from; u8 to; u8 pad[9]; } SlotMap;
 typedef struct ResultScreen { u8 pad0[8]; u8 unk8; s8 unk9; u8 padA[2]; s16 unkC; u8 padE[0x42B]; u8 unk439; } ResultScreen;
@@ -11734,10 +11763,19 @@ void cnLBS_Set_BattleResult(void *src);
    get_network_auxiliary_flag_byte is 0.
    File 1 only: File 2's twin (f2_func_0054DE90) also checks the boot information and fills more fields.
    File 1 only. */
+#ifdef VERSION_F1_US
+extern s32 gMostQueued;        /* the most packets waiting at once this session (regional/network/session.c) */
+extern s32 gSessionPeaks[];     /* its first word: the frame that happened on */
+#endif
 void record_battle_result(ResultScreen *w) {
     BattleResult r;
+#ifdef VERSION_F1_US
+    char id[17];
+    char handle[17];
+#else
     char handle[17];
     char id[9];
+#endif
     s8 a;
     s8 b;
     s32 i;
@@ -11758,11 +11796,20 @@ void record_battle_result(ResultScreen *w) {
     w->unk8 = D_008B90A7[0];
     r.unk2 = D_008B90AB[0];
     r.error = mcsls_get_error_code();
+#ifdef VERSION_F1_US
+    r.mostQueued = gMostQueued;
+    r.sessionPeaks = gSessionPeaks[0];
+#endif
     for (i = 0, n = 0; i < 4; i++) {
-        memset(id, 0, 9);
+        memset(id, 0, F1_US(9, 17));
         memset(handle, 0, 17);
         MatchPlayer_Get(i, &a, &b, id, handle);
-        if (id[0] != 0 && strcmp(id, (char *)D_008B9120) != 0) {
+#ifdef VERSION_F1_US    /* US File 1 knows this player by the second text */
+        if (handle[0] != 0 && strcmp(handle, (char *)D_008B9120) != 0)
+#else
+        if (id[0] != 0 && strcmp(id, (char *)D_008B9120) != 0)
+#endif
+        {
             r.slot[n] = a;
             if (b != 0) {
                 r.slot[n] += 8;
