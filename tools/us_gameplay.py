@@ -282,10 +282,14 @@ def externalize_literals(path):
 
 
 PAL_OLD_BUILD, PAL_BUILD = "mwcps2-3.0b38-030307", "mwcps2-3.0b52-030722"
+# What SLUS_207.65 v2.00 defines besides VERSION_F1_US, as region_objects.py does for the main and demo programs.
+US_200 = "VERSION_F1_US_200"
 
 
 def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False, us_layout=False,
-                     file2_region=None, pal_build=False):
+                     file2_region=None, pal_build=False, us_200=False):
+    if us_200 and not (us_layout and game == "f1"):
+        raise ValueError("the v2.00 variant is specific to the US layout of File 1")
     if pal_sources and game != "f2":
         raise ValueError("the PAL source overrides are specific to File 2")
     if pal_actors and game != "f1":
@@ -306,7 +310,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
     if pal_enemy_ver:
         output = output.with_name(game + "_ver")
     if us_layout:
-        output = output.with_name(game + "_us")
+        output = output.with_name(game + ("_us200" if us_200 else "_us"))
     if file2_region:
         if game != "f2":
             raise ValueError("the regional File 2 layout is specific to File 2")
@@ -315,6 +319,8 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
             continue
+        if us_200 and US_200 not in (ROOT / source).read_text(errors="replace"):
+            continue  # only a file that names the macro itself can differ from the build shared by both US discs
         cc, flags = build.compiler_for(ROOT / source, game)
         if pal_build:
             # The PAL disc of File 2 came later than the Japanese one. Where a Japanese file needs the March 2003
@@ -333,7 +339,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
         elif pal_sources:
             flags += " -DVERSION_F2_PAL"
         elif us_layout:
-            flags += " -DVERSION_F1_US"
+            flags += " -DVERSION_F1_US" + (" -D" + US_200 if us_200 else "")
         elif file2_region:
             flags += " -DVERSION_F2_" + file2_region
         exe = compilers / cc / "mwccps2.exe"
@@ -341,7 +347,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, exe, flags, [f"-DVERSION_{game.upper()}"],
                                 raw, source, dict(os.environ, MWCIncludes="."))
-        if result.returncode and (pal_enemy_ver or us_layout or file2_region):
+        if result.returncode and (pal_enemy_ver or (us_layout and not us_200) or file2_region):
             continue  # VER() of something that is not a number: no such variant
         if result.returncode:
             raise SystemExit(source + "\n" + result.stdout + result.stderr)
@@ -1910,7 +1916,11 @@ def main():
         elif VERSIONS[version]["game"] == "f1":
             if "f1_us" not in compiled:
                 compiled["f1_us"] = list(compile_gameplay("f1", manifest, us_layout=True))
-            verify(version, functions, inputs, us_layout=compiled["f1_us"])
+            # v2.00 changed a little gameplay code of its own: those files are built once more with its macro,
+            # and chosen by the same whole-file rule.
+            newer = (list(compile_gameplay("f1", manifest, us_layout=True, us_200=True))
+                     if version == "SLUS_207.65_v2.00" else ())
+            verify(version, functions, inputs, us_layout=compiled["f1_us"], enemy_ver=newer)
         else:
             if "f2_us" not in compiled:
                 compiled["f2_us"] = list(compile_gameplay("f2", manifest, file2_region="US"))

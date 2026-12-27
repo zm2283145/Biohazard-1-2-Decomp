@@ -44,7 +44,11 @@ if version == "SLES_515.89":
 elif game == "f1":
     us = cached("f1_us", lambda: U.compile_gameplay("f1", manifest, us_layout=True))
     variants = {"us": us}
-    functions = U.file1_pal(functions, (), us, overlay, base, size)
+    newer = ()
+    if version == "SLUS_207.65_v2.00":
+        newer = cached("f1_us200", lambda: U.compile_gameplay("f1", manifest, us_layout=True, us_200=True))
+        variants["us200"] = newer
+    functions = U.file1_pal(functions, (), us, overlay, base, size, newer)
 else:
     region = spec["region"]
     if version == "SLES_533.19":
