@@ -101,6 +101,9 @@ void Collection_Start(u8 *w) {
     u8 *buf;
     u32 queue;
     s32 size;
+#ifdef VERSION_F2_PAL
+    char *name;
+#endif
 
     set_frame_wait_and_remember(0);
     Collection_LoadPictures();
@@ -113,11 +116,20 @@ void Collection_Start(u8 *w) {
     /* match: added as a number (seven CollectionPic slots in) */
     gCollectionWork->unk2114 = (u8 *)((u32)gCollectionWork->pics + 7 * sizeof(CollectionPic));
     queue = (u32)(w + 0xB40 + sizeof(CollectionWork) + 0x3F) & ~0x3F;
+#ifdef VERSION_F2_PAL
+    gCollectionWork->queue[0] = queue;
+    gCollectionWork->queue[1] = queue + 0x240;
+    name = localize_file_name(D_0056BC50);
+    buf = (u8 *)((queue + 0x4BF) & ~0x3F);
+    gCollectionWork->unk2244 = (u32 *)buf;
+    size = gfx_decode_image_dispatch(name, gCollectionWork->unk2244, 0x10001, 0);
+#else
     buf = (u8 *)((queue + 0x4BF) & ~0x3F);
     gCollectionWork->queue[0] = queue;
     gCollectionWork->queue[1] = queue + 0x240;
     gCollectionWork->unk2244 = (u32 *)buf;
-    size = gfx_decode_image_dispatch(LOCAL_NAME(D_0056BC50), gCollectionWork->unk2244, 0x10001, 0);
+    size = gfx_decode_image_dispatch(D_0056BC50, gCollectionWork->unk2244, 0x10001, 0);
+#endif
     if (size != 0) {
         u8 *p = (u8 *)gCollectionWork->unk2244;    /* match: the header and then the arrays through one pointer */
 
@@ -475,7 +487,7 @@ void Collection_RunTask(s8 *w) {
         func_00546420();
 #endif
         return_to_main_menu(w);
-        break;
+        return;     /* match: a return in the last case, for PAL's empty delay slots */
     }
 }
 
@@ -1541,6 +1553,36 @@ u32 *func_00546870(u32 *p, u32 color) {
     y0 = y + offY;
     x1 = x0 + width;
     y1 = y0 + height;
+#ifdef VERSION_F2_PAL      /* match: PAL steps through the packet's words */
+    *p++ = 0x10000008;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x51000008;
+    *((u64 *)p)++ = 3 | ((u64)0x10000000 << 32);
+    *((u64 *)p)++ = 0xE;
+    *((u64 *)p)++ = 0;
+    *((u64 *)p)++ = 0x3F;
+    *((u64 *)p)++ = (u64)(u32)gCollectionWork->unk221C | ((u64)(w >> 6) << 14) | 0x1300000 |
+                    ((u64)(u32)widthBits << 26) |
+                    ((u64)(u32)heightBits << 30) | ((u64)4 << 32) | ((u64)(u32)gCollectionWork->unk2220 << 37) |
+                    ((u64)0x20000000 << 32);
+    *((u64 *)p)++ = 6;
+    *((u64 *)p)++ = 0x60;
+    *((u64 *)p)++ = 0x14;
+    *((u64 *)p)++ = 0x8001 | ((u64)0x64000000 << 32);
+    *((u64 *)p)++ = 0x535310;
+    *((u64 *)p)++ = 0x156;
+    *((u64 *)p)++ = color;
+    *((u64 *)p)++ = 0;
+    *((u64 *)p)++ = ((s64)x0 | ((s64)y0 << 16)) | ((u64)0xFFFFFFF0 << 32);
+    *((u64 *)p)++ = (u64)((w << 4) - 8) | ((u64)((h << 4) - 8) << 16);
+    *((u64 *)p)++ = ((s64)x1 | ((s64)y1 << 16)) | ((u64)0xFFFFFFF0 << 32);
+    *p++ = 0xF0000000;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    return p;
+#else
     p[0] = 0x10000008;
     p[1] = 0;
     p[2] = 0;
@@ -1569,6 +1611,7 @@ u32 *func_00546870(u32 *p, u32 color) {
     p[38] = 0;
     p[39] = 0;
     return p + 40;
+#endif
 }
 
 

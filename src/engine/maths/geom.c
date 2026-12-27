@@ -745,29 +745,64 @@ s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, s32 n, f32 r) {
     f32 u[2];
     f32 w[2];
     s32 i;
+#ifdef VERSION_F2_PAL     /* match: pz and az after i, and dz before dx, set the registers. */
+    f32 *pz;
+    f32 *az;
+    f32 dx;
+    f32 dz;
+#endif
 
     if (Polygon_ContainsPointInt(pts, p, n) == 1) {
         return 1;
     }
     r = r * r;
     pf[0] = p[0];
+#ifdef VERSION_F2_PAL
+    pz = &pf[1];
+    *pz = p[1];
+#else
     pf[1] = p[1];
+#endif
     for (i = 0; i < 4; i++) {
+#ifdef VERSION_F2_PAL
+        az = &a[1];
+        a[0] = pts[i][0];
+        *az = pts[i][1];
+#else
         a[0] = pts[i][0];
         a[1] = pts[i][1];
+#endif
         b[0] = pts[(i + 1) & 3][0];
         b[1] = pts[(i + 1) & 3][1];
         find_nearest_point_on_line(a, b, pf, c);
+#ifdef VERSION_F2_PAL
+        dz = c[1] - *pz;
+        dx = c[0] - pf[0];
+        if (dx * dx + dz * dz <= r) {
+#else
         if (coord_minus(c, 0, pf[0]) * coord_minus(c, 0, pf[0]) + coord_minus(c, 1, pf[1]) * coord_minus(c, 1, pf[1]) <= r) {
+#endif
             sub_xz(u, a, c);
             sub_xz(w, b, c);
             if (u[0] * w[0] + u[1] * w[1] < 0.0f) {
                 return 1;
             }
+#ifdef VERSION_F2_PAL
+            dz = *pz - *az;
+            dx = pf[0] - a[0];
+            if (dx * dx + dz * dz < r) {
+#else
             if (coord_minus(pf, 0, a[0]) * coord_minus(pf, 0, a[0]) + coord_minus(pf, 1, a[1]) * coord_minus(pf, 1, a[1]) < r) {
+#endif
                 return 1;
             }
+#ifdef VERSION_F2_PAL
+            dz = *pz - b[1];
+            dx = pf[0] - b[0];
+            if (dx * dx + dz * dz < r) {
+#else
             if (coord_minus(pf, 0, b[0]) * coord_minus(pf, 0, b[0]) + coord_minus(pf, 1, b[1]) * coord_minus(pf, 1, b[1]) < r) {
+#endif
                 return 1;
             }
         }

@@ -143,6 +143,9 @@ void draw_filled_rectangle(Rect2D *r, s32 z) {
 extern u32 D_00568900[];
 
 void func_0054E6B0(f32 u, Sprite2D *s) {
+#ifdef VERSION_F2_PAL
+    u64 *p;     /* match: PAL steps through the packet's words */
+#endif
     s32 ox;
     s32 oy;
     s32 x;
@@ -168,7 +171,24 @@ void func_0054E6B0(f32 u, Sprite2D *s) {
         x += ox;
         y += oy;
         flPS2_Mem_move16_16A((u128 *)D_00568900, (u128 *)PS2_SPR(0x70000000), 3);
+#ifdef VERSION_F2_PAL
+        p = (u64 *)PS2_SPR(0x70000028);
+#endif
         c = convert_color_to_half_intensity(s->color, 0);
+#ifdef VERSION_F2_PAL
+        p[0] = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+                                       ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
+        p[1] = (s64)((s32)(16.0f * u) + 8) | ((s64)(s->v0 * 16 + 8) << 16);
+        p++;
+        p++;
+        p[0] = ((s64)(u32)flPs2State.zMax << 32) | ((s64)x | ((s64)y << 16));
+        right = 16.0f * (0x1FF + u);
+        right += 8;
+        p[1] = (s64)right | ((s64)(s->v1 * 16 + 8) << 16);
+        p++;
+        p++;
+        p[0] = ((s64)(u32)flPs2State.zMax << 32) | ((s64)(x + w) | ((s64)(y + h) << 16));
+#else
         *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
                                        ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
         *(u64 *)PS2_SPR(0x70000030) = (s64)((s32)(16.0f * u) + 8) | ((s64)(s->v0 * 16 + 8) << 16);
@@ -178,6 +198,7 @@ void func_0054E6B0(f32 u, Sprite2D *s) {
         right += 8;
         *(u64 *)PS2_SPR(0x70000040) = (s64)right | ((s64)(s->v1 * 16 + 8) << 16);
         *(u64 *)PS2_SPR(0x70000048) = ((s64)(u32)flPs2State.zMax << 32) | ((s64)(x + w) | ((s64)(y + h) << 16));
+#endif
         flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     }
 }

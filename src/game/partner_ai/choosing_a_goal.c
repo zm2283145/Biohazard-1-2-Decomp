@@ -688,6 +688,13 @@ void dispatch_actor_action_unless_paused(DrawObjFull *obj) {
     }
 }
 
+/* The right stick's offset in a player's object. */
+#ifdef VERSION_F1_PAL
+#define RIGHT_STICK 0xFA8
+#else
+#define RIGHT_STICK 0xF98
+#endif
+
 /* A partner's frame: its controls cleared, then (unless paused or held) its AI drives them.
    File 1 only. */
 void update_single_actor_observations_goal_and_action_candidate(DrawObjFull *obj) {
@@ -699,10 +706,10 @@ void update_single_actor_observations_goal_and_action_candidate(DrawObjFull *obj
     for (i = 0; i < 2; i++) {
         /* match: the stick is reached from the object's start (i * 8 + the right stick's offset); from &ctrl.rmag the
            register differs in one instruction. */
-        ((CtrlStick *)((u8 *)obj + i * 8 + 0xF98))->mag = 0;
-        ((CtrlStick *)((u8 *)obj + i * 8 + 0xF98))->angle = 0;
-        ((CtrlStick *)((u8 *)obj + i * 8 + 0xF98))->x = 0;
-        ((CtrlStick *)((u8 *)obj + i * 8 + 0xF98))->y = 0;
+        ((CtrlStick *)((u8 *)obj + i * 8 + RIGHT_STICK))->mag = 0;
+        ((CtrlStick *)((u8 *)obj + i * 8 + RIGHT_STICK))->angle = 0;
+        ((CtrlStick *)((u8 *)obj + i * 8 + RIGHT_STICK))->x = 0;
+        ((CtrlStick *)((u8 *)obj + i * 8 + RIGHT_STICK))->y = 0;
     }
     obj->unkFF2[0] = 1;
     obj->unkFF2[1] = 0;

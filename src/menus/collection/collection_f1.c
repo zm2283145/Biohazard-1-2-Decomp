@@ -249,11 +249,104 @@ MenuText gCollectionLayout[126] = {
 };     /* the menus' texts */
 extern char *gCollectionStrings[];
 
+#ifdef VERSION_F1_PAL
+/* The PAL disc keeps the collection's text and prompts per language. */
+extern char ***D_0054D560[], ***D_0054D580[], ***D_0054D5A0[];
+extern char **D_0054D5C0[], **D_0054D5E0[], **D_0054D600[], **D_0054D620[], **D_0054D640[], **D_0054D660[];
+extern MenuText *D_0054D680[];
+
+/* The lines that describe record n.
+   PAL File 1 only. */
+char **get_record_description(s32 n) {
+    return D_0054D560[gOptions.language][n];
+}
+
+/* The lines that describe costume n.
+   PAL File 1 only. */
+char **get_costume_description(s32 n) {
+    return D_0054D580[gOptions.language][n];
+}
+
+/* The lines that say how costume n is used.
+   PAL File 1 only. */
+char **get_costume_condition(s32 n) {
+    return D_0054D5A0[gOptions.language][n];
+}
+
+/* The lines under a costume.
+   PAL File 1 only. */
+char **get_costume_note(void) {
+    return D_0054D5C0[gOptions.language];
+}
+
+/* The names of the groups of movies.
+   PAL File 1 only. */
+static char **get_movie_group_names(void) {
+    return D_0054D5E0[gOptions.language];
+}
+
+/* The names of the movies.
+   PAL File 1 only. */
+static char **get_movie_names(void) {
+    return D_0054D600[gOptions.language];
+}
+
+/* The names of the sound tracks.
+   PAL File 1 only. */
+char **get_sound_track_names(void) {
+    return D_0054D620[gOptions.language];
+}
+
+/* The collection's text.
+   PAL File 1 only. */
+char **get_collection_text(void) {
+    return D_0054D640[gOptions.language];
+}
+
+/* The files of the prize pictures.
+   PAL File 1 only. */
+char **get_prize_picture_files(void) {
+    return D_0054D660[gOptions.language];
+}
+
+/* The prompts' button pictures, from the nth on.
+   PAL File 1 only. */
+MenuText *get_collection_prompt_sprites(s32 n) {
+    return D_0054D680[gOptions.language] + n;
+}
+
+#define COLLECTION_TEXT(n) text[n]
+#define RECORD_DESCRIPTION(n) get_record_description(n)
+#define COSTUME_DESCRIPTION(n) get_costume_description(n)
+#define COSTUME_CONDITION(n) get_costume_condition(n)
+#define COSTUME_NOTE get_costume_note()
+#define MOVIE_GROUP_NAMES get_movie_group_names()
+#define MOVIE_NAMES get_movie_names()
+#define COLLECTION_BOUGHT get_collection_text()[5]
+#define COLLECTION_UNIT get_collection_text()[14]
+#define COLLECTION_PROMPTS(n) get_collection_prompt_sprites((n) - 106)
+#else
+#define COLLECTION_TEXT(n) gCollectionStrings[n]
+#define RECORD_DESCRIPTION(n) D_0055F0B0[n]
+#define COSTUME_DESCRIPTION(n) D_0055F610[n]
+#define COSTUME_CONDITION(n) D_0055F880[n]
+#define COSTUME_NOTE D_0055F900
+#define MOVIE_GROUP_NAMES D_0055F910
+#define MOVIE_NAMES D_0055F930
+#define COLLECTION_BOUGHT D_0055FAB4[0]
+#define COLLECTION_UNIT D_0055FAD8[0]
+#define COLLECTION_PROMPTS(n) &gCollectionLayout[n]
+#endif
+
 /* Draws the collection menu's background sprites and its heading text.
    File 1 only. */
 void draw_collection_background_and_heading(void *m) {
     draw_collection_layout_sprites(&gCollectionLayout[1], gCollectionFonts, 5, -1);
+#ifdef VERSION_F1_PAL
+    create_text_message_unless_suppressed(0, 0x140, 0x2A, 1, 0x18, get_collection_text()[0]);
+#else
     create_text_message_unless_suppressed(0, 0x140, 0x2A, 1, 0x18, gCollectionStrings[0]);
+#endif
 }
 
 /* A menu cursor's reset: state 2, step 2, frame 0.
@@ -652,6 +745,20 @@ void step_disc_source_screen(void *unused, u16 pressed) {
 }
 
 
+#ifdef VERSION_F1_PAL
+char **get_records_page_labels(void);       /* 0x1B5CA0 */
+char **get_records_button_labels(void);     /* 0x1B5CC0 */
+s32 measure_text_width(char *s);
+void func_1B5090(char *s);
+#define RECORD_LABELS text
+#define RECORD_TEXT(s) func_1B5090(s)
+#define RECORD_TEXT_WIDTH(s) measure_text_width(s)
+#else
+#define RECORD_LABELS D_0055A5D0
+#define RECORD_TEXT(s) draw_text_at_cursor(s)
+#define RECORD_TEXT_WIDTH(s) strlen(s)
+#endif
+
 /* The records menu drawn: its boxes, the picked line lit, title and prompts (as File 2's
    draw_records_menu).
    File 1 only. */
@@ -661,6 +768,9 @@ void func_00552410(void *work) {
     s32 x;
     s32 y;
     s32 w;
+#ifdef VERSION_F1_PAL
+    char **text;
+#endif
 
     func_0054BFF0(D_0055A5F0, 7, -1);
     for (i = 0; i < 2; i++) {
@@ -671,25 +781,30 @@ void func_00552410(void *work) {
             func_0054BFF0(&box, 1, D_0023A448);
         }
     }
+#ifdef VERSION_F1_PAL
+    text = get_records_page_labels();
+#endif
     set_active_font_draw_order(-2);
     set_font_square_size(0x18);
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     set_active_font_cursor_xy(D_0055A5A0[0].x, D_0055A5A0[0].y);
-    draw_text_at_cursor(D_0055A5D0[0]);
+    RECORD_TEXT(RECORD_LABELS[0]);
     for (i = 1; i < 3; i++) {
         char **line;
 
         x = 0xA0;
         y = D_0055A5A0[i].y;
-        line = &D_0055A5D0[i];
-        w = strlen(*line);
+        line = &RECORD_LABELS[i];
+        w = RECORD_TEXT_WIDTH(*line);
         x += (0x140 - w * 12) / 2;
         set_active_font_cursor_xy(x, y);
-        draw_text_at_cursor(*line);
+        RECORD_TEXT(*line);
     }
+#ifndef VERSION_F1_PAL
     set_active_font_cursor_xy(D_0055A5A0[6].x, D_0055A5A0[6].y);
     draw_text_at_cursor(D_0055A5D0[6]);
+#endif
 }
 
 /* Clears the collection menu's state.
@@ -1040,6 +1155,10 @@ typedef struct {
     s32 unk17C;         /* 0x17C: frames counted while unk15C is set (and flag 0x52 clear) */
     s32 unk180;
     u8 unk184[4];
+#ifdef VERSION_F1_PAL
+    s32 language;       /* 0x188: the language when the screen was opened */
+    s32 shownLanguage;  /* 0x18C: the language whose pictures are loaded */
+#endif
 } OptionWork;           /* 0x188 */
 
 #define OPT ((OptionWork *)D_0023BE40)
@@ -1053,6 +1172,14 @@ void Movie_Destroy(void);
 void Movie_StartOptionsLoop(void);
 void func_005498E0(void);
 void step_options_menu(DemoTask *w, u16 pressed, u16 held);
+
+#ifdef VERSION_F1_PAL
+void release_assets_by_key_range(s32 base, s32 n);
+void flCompact(void);
+void load_demo_common_texture(void);
+extern volatile u8 gOptionsLanguage[];  /* match: gOptions.language, read again after gUnsavedChanges is set */
+void load_language_title_pictures(void *pictures);     /* 0x1BC5B0 */
+#endif
 
 /* The options screen: sets its work up from the task (picking itemCount and extended by flag 0x52 and D_003065A1),
    runs it (step_options_menu); while unk15C is set it counts frames, calling Movie_Destroy after 108000 and
@@ -1073,6 +1200,12 @@ void func_00549690(DemoTask *w) {
         OPT->unk18 = w->tex[0];
         OPT->unk1C = w->tex[1];
         OPT->unk20 = w->tex[3];
+#ifdef VERSION_F1_PAL
+        OPT->shownLanguage = gOptions.language;
+        OPT->language = gOptions.language;
+        OPT->itemCount = 7;
+        OPT->extended = 1;
+#else
         if (disabled_feature_query_zero(0x52) != 0) {
             OPT->itemCount = 6;
         } else if (D_003065A1[0] >= 2) {
@@ -1082,6 +1215,7 @@ void func_00549690(DemoTask *w) {
             OPT->itemCount = 6;
             OPT->extended = 0;
         }
+#endif
         w->sub++;
         break;
     case 1:
@@ -1111,20 +1245,50 @@ void func_00549690(DemoTask *w) {
         }
         break;
     case 2:
+#ifdef VERSION_F1_PAL
+        if (OPT->language != gOptionsLanguage[0]) {
+            gUnsavedChanges[0] = 1;
+        }
+#endif
         if (gUnsavedChanges[0] != 0) {
             w->sub++;
             func_001C0940(1, 1);
         } else {
+#ifdef VERSION_F1_PAL
+            if (OPT->shownLanguage != gOptionsLanguage[0]) {
+                release_assets_by_key_range(0, 10);
+                flCompact();
+                w->sub = 4;
+                break;
+            }
+#endif
             func_0054BFE0();
             return_to_main_menu(w);
         }
         break;
     case 3:
         if (func_001C0C20() == 0) {
+#ifdef VERSION_F1_PAL
+            if (OPT->language != gOptions.language) {
+                release_assets_by_key_range(0, 10);
+                flCompact();
+                w->sub++;
+                break;
+            }
+#endif
             func_0054BFE0();
             return_to_main_menu(w);
         }
         break;
+#ifdef VERSION_F1_PAL
+    case 4:
+        /* the language changed: its pictures are loaded before the title comes back */
+        load_demo_common_texture();
+        load_language_title_pictures(&w->unk2[0xE]);
+        func_0054BFE0();
+        return_to_main_menu(w);
+        break;
+#endif
     }
 }
 MenuText D_00559950[6] = {
@@ -2388,8 +2552,16 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
     }
 }
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
 void set_active_font_no_shadow(s32 a);
+#endif
+
+#ifdef VERSION_F1_PAL
+#define func_0054C370 run_no_demo_page
+/* The PAL disc has no network, so no demo page questions either: nothing.
+   PAL File 1 only. */
+static void run_no_demo_page(DemoPages *p, DemoTask *w) {
+}
 #endif
 
 /* The demo screen's pages: sets its work up, runs the pages (func_0054C370) until page 100, then
@@ -2400,11 +2572,11 @@ void func_0054CBB0(DemoTask *w) {
 
     switch (w->sub) {
     case 0:
-#ifdef VERSION_F1_US
-        set_active_font_no_shadow(1);   /* the US discs draw these pages' text without its shadow */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+        set_active_font_no_shadow(1);   /* the US and PAL discs draw these pages' text without its shadow */
 #endif
         D_0023BE40 = w->demo;
-        memset(D_0023BE40, 0, 0x188);
+        memset(D_0023BE40, 0, sizeof(OptionWork));
         ((MenuWork *)D_0023BE40)->tex[0] = w->tex[0];
         ((MenuWork *)D_0023BE40)->tex[1] = w->tex[1];
         ((MenuWork *)D_0023BE40)->tex[2] = w->tex[2];
@@ -2438,7 +2610,7 @@ void func_0054CBB0(DemoTask *w) {
         break;
     case 4:
         if (--((MenuWork *)D_0023BE40)->wait == 0) {
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
             set_active_font_no_shadow(0);
 #endif
             flSndAllStop();
@@ -2671,6 +2843,7 @@ u8 func_0034D4C0(u8 n);
         }                                                                           \
     }
 
+#ifndef VERSION_F1_PAL    /* the PAL disc's pages: regional/menus/records_pages_f1.c */
 /* The record pages, each filling gRecordPageLines's lines for one file's block of the save and returning how
    many there are. First: the play time, the money, the share of each kind of enemy beaten, the
    distance, the items, the shares of func_0034D120 and func_0034D4C0.
@@ -3092,6 +3265,7 @@ s32 format_network_play_special_records(void) {
 s32 format_network_play_special_item(void) {
     return FoundPage(0);
 }
+#endif
 
 /* Bit `bit` of player who's (-1: the first) two 256-bit sets. */
 extern u32 D_00305DF4[][8];
@@ -3626,6 +3800,9 @@ extern MenuRect D_0055FBC0[];
    File 1 only. */
 void draw_collection_return(MenuState *m) {
     MenuText t;
+#ifdef VERSION_F1_PAL
+    char **text;
+#endif
 
     switch ((u8)m->unk35) {
     case 1:
@@ -3639,9 +3816,12 @@ void draw_collection_return(MenuState *m) {
             t.x += 0x80;
         }
         draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
-        create_text_message_unless_suppressed(0, 0x80, 0xC8, 1, 0x14, gCollectionStrings[2]);
-        create_text_message_unless_suppressed(0, 0xEE, 0xDC, 1, 0x14, gCollectionStrings[3]);
-        create_text_message_unless_suppressed(0, 0x16E, 0xDC, 1, 0x14, gCollectionStrings[4]);
+#ifdef VERSION_F1_PAL
+        text = get_collection_text();
+#endif
+        create_text_message_unless_suppressed(0, 0x80, 0xC8, 1, 0x14, COLLECTION_TEXT(2));
+        create_text_message_unless_suppressed(0, 0xEE, 0xDC, 1, 0x14, COLLECTION_TEXT(3));
+        create_text_message_unless_suppressed(0, 0x16E, 0xDC, 1, 0x14, COLLECTION_TEXT(4));
         break;
     }
 }
@@ -4039,6 +4219,9 @@ char *strcat(char *to, const char *from);
    cost), and the not-enough-points message (unk36).
    File 1 only. */
 void draw_collection_purchase_yes_no_price(MenuState *m) {
+#ifdef VERSION_F1_PAL
+    char **text = get_collection_text();
+#endif
     MenuText t;
     char tmp[0x100];
     char **line;
@@ -4058,16 +4241,16 @@ void draw_collection_purchase_yes_no_price(MenuState *m) {
             t.x += 0x80;
         }
         draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
-        create_text_message_unless_suppressed(0, 0x80, 0xE8, 1, 0x14, gCollectionStrings[6]);
-        create_text_message_unless_suppressed(0, 0xEE, 0xFC, 1, 0x14, gCollectionStrings[3]);
-        create_text_message_unless_suppressed(0, 0x16E, 0xFC, 1, 0x14, gCollectionStrings[4]);
+        create_text_message_unless_suppressed(0, 0x80, 0xE8, 1, 0x14, COLLECTION_TEXT(6));
+        create_text_message_unless_suppressed(0, 0xEE, 0xFC, 1, 0x14, COLLECTION_TEXT(3));
+        create_text_message_unless_suppressed(0, 0x16E, 0xFC, 1, 0x14, COLLECTION_TEXT(4));
         list = gRecordLists[m->unk4];
-        for (line = D_0055F0B0[list[m->unk6].bit], y = 0xA8; *line != NULL; line++, y += 0x14) {
+        for (line = RECORD_DESCRIPTION(list[m->unk6].bit), y = 0xA8; *line != NULL; line++, y += 0x14) {
             strcpy(D_005A3F80, D_0055FB28[0]);
             strcat(D_005A3F80 + 4, *line);
             create_text_message_unless_suppressed(0, 0x78, y, 1, 0x14, D_005A3F80);
         }
-        create_text_message_unless_suppressed(0, 0x1E0, 0xA8, 1, 0x14, gCollectionStrings[13]);
+        create_text_message_unless_suppressed(0, 0x1E0, 0xA8, 1, 0x14, COLLECTION_TEXT(13));
         cost = list[m->unk6].cost;
         x = 0x1CC;
         if (cost <= 0) {
@@ -4078,7 +4261,7 @@ void draw_collection_purchase_yes_no_price(MenuState *m) {
             strcpy(tmp, D_005A3F80);
             strcpy(D_005A3F80, D_0055FB40[(s16)(cost % 10)]);
             strcat(D_005A3F80, tmp);
-            x -= 0x14;
+            x -= JP_PAL_F1(0x14, 0xA);
             cost /= 10;
         } while (cost > 0);
         strcpy(tmp, D_005A3F80);
@@ -4089,7 +4272,7 @@ void draw_collection_purchase_yes_no_price(MenuState *m) {
     }
     if (m->unk36) {
         draw_collection_layout_sprites(&gCollectionLayout[57], gCollectionFonts, 6, -1);
-        create_text_message_unless_suppressed(0, JP_US(0x148, 0x12A), 0x114, 1, 0x14, gCollectionStrings[1]);
+        create_text_message_unless_suppressed(0, JP_US_PAL_F1(0x148, 0x12A, 0x10C), 0x114, 1, 0x14, COLLECTION_TEXT(1));
     }
 }
 
@@ -4109,13 +4292,13 @@ void draw_collection_costume_preview(MenuState *m) {
         draw_collection_layout_sprites(&gCollectionLayout[64], gCollectionFonts, 0xB, -1);
         draw_collection_layout_sprites(&gCollectionLayout[129], gCollectionFonts, 1, -1);
         draw_collection_layout_sprites(&D_0055E400[m->unk6], D_0055E280, 1, -1);
-        for (line = D_0055F610[m->unk6], y = 0x74; *line != NULL; line++, y += 0x14) {
+        for (line = COSTUME_DESCRIPTION(m->unk6), y = 0x74; *line != NULL; line++, y += 0x14) {
             create_text_message_unless_suppressed(0, 0x158, y, 1, 0x14, *line);
         }
-        for (line = D_0055F880[m->unk6], y = 0xEA; *line != NULL; line++, y += 0x14) {
+        for (line = COSTUME_CONDITION(m->unk6), y = 0xEA; *line != NULL; line++, y += 0x14) {
             create_text_message_unless_suppressed(0, 0x158, y, 1, 0x14, *line);
         }
-        for (line = D_0055F900, y = 0x138; *line != NULL; line++, y += 0x14) {
+        for (line = COSTUME_NOTE, y = 0x138; *line != NULL; line++, y += 0x14) {
             create_text_message_unless_suppressed(0, 0x158, y, 1, 0x14, *line);
         }
         break;
@@ -4137,6 +4320,9 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
     s16 x;
     s32 y;
     s8 k;
+#ifdef VERSION_F1_PAL
+    char **text;
+#endif
 
     switch ((u8)m->unk35) {
     case 1:
@@ -4163,9 +4349,22 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
             if (k >= m->lines) {
                 break;
             }
+#ifdef VERSION_F1_PAL
+            /* the third language's names are longer */
+            if (gOptions.language == 3) {
+                r = &D_005A4080[k];
+                y = i * 24 + 0xA9;
+                create_text_message_unless_suppressed(0, 0x90, y, 1, 0x14, get_sound_track_names()[(s16)r->id]);
+            } else {
+                r = &D_005A4080[k];
+                y = i * 24 + 0xA9;
+                create_text_message_unless_suppressed(0, 0xAE, y, 1, 0x14, get_sound_track_names()[(s16)r->id]);
+            }
+#else
             r = &D_005A4080[k];
             y = i * 24 + 0xA9;
             create_text_message_unless_suppressed(0, 0xAE, y, 1, 0x14, D_0055FA50[(s16)r->id]);
+#endif
             n = r->unk2;
             x = 0x1AA;
             if (n < 0) {
@@ -4177,7 +4376,7 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
                 strcpy(num, D_005A3F80);
                 strcpy(D_005A3F80, D_0055FB40[(s16)(n % 10)]);
                 strcat(D_005A3F80, num);
-                x -= 0x14;
+                x -= JP_PAL_F1(0x14, 0xA);
                 n /= 10;
             } while (n > 0);
             strcpy(num, D_005A3F80);
@@ -4185,22 +4384,59 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
             strcat(D_005A3F80, num);
             create_text_message_unless_suppressed(0, x, y, 0, 0x14, D_005A3F80);
         }
-        draw_collection_layout_sprites(&gCollectionLayout[110], gCollectionFonts, 4, -1);
-        create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, gCollectionStrings[7]);
-        create_text_message_unless_suppressed(0, JP_US(0x128, 0x120), 0x108, 1, 0x12, gCollectionStrings[8]);
-        create_text_message_unless_suppressed(0, JP_US(0xBC, 0xB0), 0x118, 1, 0x12, gCollectionStrings[18]);
-        create_text_message_unless_suppressed(0, JP_US(0x154, 0xA4), 0x118, 1, 0x12, gCollectionStrings[10]);
+        draw_collection_layout_sprites(COLLECTION_PROMPTS(110), gCollectionFonts, 4, -1);
+#ifdef VERSION_F1_PAL
+        text = get_collection_text();
+#endif
+        create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, COLLECTION_TEXT(7));
+        create_text_message_unless_suppressed(0, JP_US_PAL_F1(0x128, 0x120, 0x134), 0x108, 1, 0x12, COLLECTION_TEXT(8));
+        create_text_message_unless_suppressed(0, JP_WEST(0xBC, 0xB0), 0x118, 1, 0x12, COLLECTION_TEXT(18));
+        create_text_message_unless_suppressed(0, JP_WEST(0x154, 0xA4), 0x118, 1, 0x12, COLLECTION_TEXT(10));
         break;
     }
 }
 #pragma pop
 
 /* The same for the second set of pages. */
+#ifndef VERSION_F1_PAL
 s32 func_0054F660(void);
 s32 format_network_play_battle(void);
 s32 format_network_play_scenario_clear(void);
 s32 format_network_play_special_records(void);
 s32 format_network_play_special_item(void);
+#endif
+
+#ifdef VERSION_F1_PAL
+/* The network-play pages, which the PAL disc leaves empty: the play record.
+   PAL File 1 only. */
+static s32 func_0054F660(void) {
+    return 0;
+}
+
+/* The battle page.
+   PAL File 1 only. */
+static s32 format_network_play_battle(void) {
+    return 0;
+}
+
+/* The scenario clear page.
+   PAL File 1 only. */
+static s32 format_network_play_scenario_clear(void) {
+    return 0;
+}
+
+/* The special achievement page.
+   PAL File 1 only. */
+static s32 format_network_play_special_records(void) {
+    return 0;
+}
+
+/* The special item page.
+   PAL File 1 only. */
+static s32 format_network_play_special_item(void) {
+    return 0;
+}
+#endif
 
 /* Builds the records page of a network-play category and sets its scroll bar from the number of lines.
    File 1 only. */
@@ -4240,9 +4476,9 @@ void build_network_play_record_page(MenuList *l, s32 kind) {
     l->lines = (s16)n;
 }
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
 extern MenuPos gUsRecordLabelPlaces[];  /* where the five labels go */
-extern char *gUsRecordLabels[];         /* the five labels */
+extern char *gUsRecordLabels[];         /* the five labels (US) */
 #endif
 
 /* The records screens' view of the screen work (D_0023BE40). */
@@ -4276,6 +4512,10 @@ void func_00552840(DemoScreenWork *work) {
     s32 first;
     s16 down;
     s32 i;
+#ifdef VERSION_F1_PAL
+    char **text;
+    s32 x;
+#endif
 
     func_0054BFF0(D_0055A660, 0x14, -1);
     for (i = 0; i < 5; i++) {
@@ -4284,7 +4524,7 @@ void func_00552840(DemoScreenWork *work) {
             func_0054BFF0(&box, 1, D_0023A44C);
         }
     }
-    func_0054BFF0(&D_0055A660[25], JP_US(0xA, 5), -1);
+    func_0054BFF0(&D_0055A660[25], JP_WEST(0xA, 5), -1);
     box = D_0055A660[35];
     n = (s32)((DemoScreenWork *)D_0023BE40)->list.bar;
     if (n >= 0) {
@@ -4305,17 +4545,26 @@ void func_00552840(DemoScreenWork *work) {
             box.y += 0x10;
         }
     }
+#ifdef VERSION_F1_PAL
+    text = get_records_page_labels();
+#endif
     set_active_font_draw_order(-2);
     set_font_square_size(0x18);
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     i = (&((DemoScreenWork *)D_0023BE40)->records)->kind;
+#ifdef VERSION_F1_PAL
+    n = measure_text_width(text[i + 1]);
+    set_active_font_cursor_xy((0x280 - n * 12) / 2, D_0055A5A0[i + 8].y);
+    func_1B5090(text[i + 1]);
+#else
     set_active_font_cursor_xy(D_0055A5A0[i + 8].x, D_0055A5A0[i + 8].y);
     draw_text_at_cursor(D_0055A5D0[i + 1]);
+#endif
     set_font_square_size(0x14);
     for (i = 4; i < 6; i++) {
         set_active_font_cursor_xy(D_0055A5A0[i].x, D_0055A5A0[i].y);
-        draw_text_at_cursor(D_0055A5D0[i]);
+        RECORD_TEXT(RECORD_LABELS[i]);
     }
     set_font_square_size(0x14);
     y = 0x86;
@@ -4342,6 +4591,19 @@ void func_00552840(DemoScreenWork *work) {
         draw_text_at_cursor(gUsRecordLabels[i]);
     }
 #endif
+#ifdef VERSION_F1_PAL
+    /* The PAL disc centres them. */
+    text = get_records_button_labels();
+    set_font_square_size(0x12);
+    set_active_font_packed_rgba(0x80808080);
+    for (i = 0; i < 5; i++) {
+        x = gUsRecordLabelPlaces[i].x;
+        y = gUsRecordLabelPlaces[i].y;
+        n = (0x68 - measure_text_width(text[i]) * 9) / 2;
+        set_active_font_cursor_xy(x + n, y);
+        func_1B5090(text[i]);
+    }
+#endif
 }
 void set_active_font_no_shadow(s32 a);
 
@@ -4355,6 +4617,14 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
     switch (*step) {
     case 0:
         (*step)++;
+#ifdef VERSION_F1_PAL
+        /* The PAL disc has single-play records only, so it opens them without asking which. */
+        RECORDS->page = 0;
+        RECORDS->scroll = 0;
+        RECORDS->step = 2;
+        build_single_play_record_page((MenuList *)D_0023BE40, RECORDS->page);
+        break;
+#endif
         /* falls through */
     case 1:
         if (pressed & PAD_BACK) {
@@ -4392,8 +4662,15 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
         break;
     case 2:
         if (pressed & PAD_BACK) {
+#ifdef VERSION_F1_PAL
+            request_bank_twelve_sound_by_event(1);
+            set_active_font_no_shadow(0);
+            return_to_main_menu(w);
+            break;
+#else
             *step = 1;
             request_bank_twelve_sound_by_event(1);
+#endif
         }
         if (pressed & 0x400) {
             request_bank_twelve_sound_by_event(2);
@@ -4501,11 +4778,17 @@ MenuText D_0055D3E8[3] __attribute__((aligned(4))) = {
 /* The help line: three texts and three button pictures.
    File 1 only. */
 void draw_collection_catalogue_navigation(MenuState *m) {
+#ifdef VERSION_F1_PAL
+    char **text;
+#endif
     draw_collection_layout_sprites(D_0055D3E8, gCollectionFonts, 3, -1);
-    /* The US discs put the three texts a little differently for their wider letters. */
-    create_text_message_unless_suppressed(0, JP_US(0xC8, 0xC0), JP_US(0x1A8, 0x1A0), 1, 0x12, gCollectionStrings[15]);
-    create_text_message_unless_suppressed(0, JP_US(0x160, 0x168), JP_US(0x1A8, 0x1A0), 1, 0x12, gCollectionStrings[16]);
-    create_text_message_unless_suppressed(0, JP_US(0x1B8, 0x1BE), JP_US(0x1A8, 0x1A0), 1, 0x12, gCollectionStrings[17]);
+#ifdef VERSION_F1_PAL
+    text = get_collection_text();
+#endif
+    /* The US and PAL discs put the three texts a little differently for their wider letters. */
+    create_text_message_unless_suppressed(0, JP_US_PAL_F1(0xC8, 0xC0, 0x82), JP_WEST(0x1A8, 0x1A0), 1, 0x12, COLLECTION_TEXT(15));
+    create_text_message_unless_suppressed(0, JP_US_PAL_F1(0x160, 0x168, 0x15A), JP_WEST(0x1A8, 0x1A0), 1, 0x12, COLLECTION_TEXT(16));
+    create_text_message_unless_suppressed(0, JP_US_PAL_F1(0x1B8, 0x1BE, 0x1D4), JP_WEST(0x1A8, 0x1A0), 1, 0x12, COLLECTION_TEXT(17));
 }
 
 extern void (*D_0055FB68[])(MenuState *m);
@@ -4536,7 +4819,7 @@ void update_collection_catalogue(MenuState *m) {
     draw_collection_reward_points_decimal((MenuNum *)m);
     draw_collection_catalogue_navigation(m);
     list = gRecordLists[m->unk4];
-    line = D_0055F0B0[list[m->unk6].bit];
+    line = RECORD_DESCRIPTION(list[m->unk6].bit);
     if (!test_collection_entry_available_bit(list[m->unk6].who, list[m->unk6].bit) && !test_collection_entry_purchased_bit(list[m->unk6].who, list[m->unk6].bit)) {
         return;
     }
@@ -4544,7 +4827,7 @@ void update_collection_catalogue(MenuState *m) {
         create_text_message_unless_suppressed(0, 0x1C, y, 1, 0x14, *line);
     }
     if (test_collection_entry_purchased_bit(list[m->unk6].who, list[m->unk6].bit)) {
-        create_text_message_unless_suppressed(0, JP_US(0x124, 0x98), JP_US(0x168, 0x178), 1, 0x14, D_0055FAB4[0]);
+        create_text_message_unless_suppressed(0, JP_WEST(0x124, 0x98), JP_WEST(0x168, 0x178), 1, 0x14, COLLECTION_BOUGHT);
     }
     cost = list[m->unk6].cost;
     for (limit = 1, i = 0; i < 6; i++) {
@@ -4559,10 +4842,10 @@ void update_collection_catalogue(MenuState *m) {
         strcpy(tmp, out);
         strcpy(out, D_0055FB40[cost % 10]);
         strcat(out, tmp);
-        x -= 0x14;
+        x -= JP_PAL_F1(0x14, 0xA);
         cost /= 10;
     } while (cost > 0);
-    strcat(out, D_0055FAD8[0]);
+    strcat(out, COLLECTION_UNIT);
     create_text_message_unless_suppressed(0, x, 0x12C, 1, 0x14, out);
 }
 
@@ -4698,7 +4981,7 @@ void handle_collection_purchase_yes_no(MenuState *m) {
                 request_bank_twelve_sound_by_event(1);
             } else {
                 m->step += 2;
-                m->wait = 30;
+                m->wait = JP_PAL_F1(30, 45);
                 m->unk36 = 1;
                 request_bank_twelve_sound_by_event(8);
             }
@@ -4827,6 +5110,9 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
     u16 k;
     s32 id;
     s32 n;
+#ifdef VERSION_F1_PAL
+    char **text;
+#endif
 
     switch ((u8)m->unk35) {
     case 1:
@@ -4846,7 +5132,7 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
                 if (id == -1) {
                     break;
                 }
-                create_text_message_unless_suppressed(0, 0x12E, i * 24 + 0xA8, 1, 0x14, D_0055F910[(s16)id]);
+                create_text_message_unless_suppressed(0, 0x12E, i * 24 + 0xA8, 1, 0x14, MOVIE_GROUP_NAMES[(s16)id]);
             }
             t = gCollectionLayout[105];
             t.y += (s16)((m->unk28 - m->unk2A) * 24);
@@ -4854,9 +5140,12 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
             t = gCollectionLayout[125];
             t.y += (s16)((m->unk28 - m->unk2A) * 24);
             func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
-            draw_collection_layout_sprites(&gCollectionLayout[106], gCollectionFonts, 2, -1);
-            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x14, gCollectionStrings[11]);
-            create_text_message_unless_suppressed(0, JP_US(0x128, 0x120), 0x108, 1, 0x14, gCollectionStrings[8]);
+            draw_collection_layout_sprites(COLLECTION_PROMPTS(106), gCollectionFonts, 2, -1);
+#ifdef VERSION_F1_PAL
+            text = get_collection_text();
+#endif
+            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x14, COLLECTION_TEXT(11));
+            create_text_message_unless_suppressed(0, JP_US_PAL_F1(0x128, 0x120, 0x98), JP_PAL_F1(0x108, 0x118), 1, 0x14, COLLECTION_TEXT(8));
         } else if (m->step == 8) {
             total = D_005A40C2[m->unk28].n - 4;
             if (total < 0) {
@@ -4869,7 +5158,12 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
                 if (!(n < D_005A40C0[m->unk28].count)) {
                     break;
                 }
-                create_text_message_unless_suppressed(0, 0x100, k * 24 + 0xA8, 1, 0x14, D_0055F930[D_005A40C0[m->unk28].line[n]]);
+#ifdef VERSION_F1_PAL
+                id = D_005A40C0[m->unk28].line[n];
+                create_text_message_unless_suppressed(0, 0x100, k * 24 + 0xA8, 1, 0x14, MOVIE_NAMES[(s16)id]);
+#else
+                create_text_message_unless_suppressed(0, 0x100, k * 24 + 0xA8, 1, 0x14, MOVIE_NAMES[D_005A40C0[m->unk28].line[n]]);
+#endif
             }
             t = gCollectionLayout[105];
             t.y += (s16)((m->unk29 - m->unk2B) * 24);
@@ -4877,11 +5171,14 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
             t = gCollectionLayout[125];
             t.y += (s16)((m->unk29 - m->unk2B) * 24);
             func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
-            draw_collection_layout_sprites(&gCollectionLayout[108], gCollectionFonts, 4, -1);
-            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, gCollectionStrings[7]);
-            create_text_message_unless_suppressed(0, JP_US(0x128, 0x120), 0x108, 1, 0x12, gCollectionStrings[12]);
-            create_text_message_unless_suppressed(0, JP_US(0xE0, 0xB0), 0x118, 1, 0x12, gCollectionStrings[9]);
-            create_text_message_unless_suppressed(0, JP_US(0x154, 0xA4), 0x118, 1, 0x12, gCollectionStrings[10]);
+            draw_collection_layout_sprites(COLLECTION_PROMPTS(108), gCollectionFonts, 4, -1);
+#ifdef VERSION_F1_PAL
+            text = get_collection_text();
+#endif
+            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, COLLECTION_TEXT(7));
+            create_text_message_unless_suppressed(0, JP_US_PAL_F1(0x128, 0x120, 0x134), 0x108, 1, 0x12, COLLECTION_TEXT(12));
+            create_text_message_unless_suppressed(0, JP_WEST(0xE0, 0xB0), 0x118, 1, 0x12, COLLECTION_TEXT(9));
+            create_text_message_unless_suppressed(0, JP_WEST(0x154, 0xA4), 0x118, 1, 0x12, COLLECTION_TEXT(JP_PAL_F1(10, 19)));
         }
         break;
     }
@@ -5197,15 +5494,31 @@ void run_collection_purchased_picture_viewer(MenuState *m) {
     draw_record_page_fraction(m);
 }
 
+#ifdef VERSION_F1_PAL
+/* The PAL save as far as these screens read it. */
+typedef struct {
+    u8 unk0[0x237C];
+    u32 seen[8];            /* 0x237C: the records bought, one set for all characters */
+    u32 unk239C;            /* 0x239C: the record page's money */
+} PalSave;
+#define PAL_SAVE ((PalSave *)&gSystemSave)
+#endif
+
 /* Marks record bit as seen by who (-1: all three).
    File 1 only. */
 void set_collection_entry_purchased_bit(s8 who, u16 bit) {
+#ifndef VERSION_F1_PAL
     u16 i;
 
+#endif
     if (who == -1) {
+#ifdef VERSION_F1_PAL
+        PAL_SAVE->seen[(u32)bit >> 5] |= 1 << (bit & 0x1F);
+#else
         for (i = 0; i < 3; i++) {
             gSystemSave.seen[i][(u32)bit >> 5] |= 1 << (bit & 0x1F);
         }
+#endif
     } else {
         D_00305E54[who][bit / 32] |= 1 << (bit & 0x1F);
     }

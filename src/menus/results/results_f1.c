@@ -4,11 +4,21 @@
 #include "common.h"
 #include "sgltext.h"
 #include "options.h"
+#include "menu_ver.h"
 
 /* The seven counts the page reads by the setting (D_0023B9A8). */
 typedef struct {
     s8 v[7];
 } StatsCopy;
+
+#ifdef VERSION_F1_PAL   /* the texts come from the chosen language's file */
+char **get_results_page_text(s32 n);
+char **get_difficulty_names(void);
+s32 measure_text_width(const char *s);
+#define TEXT_LENGTH(s) measure_text_width(s)
+#else
+#define TEXT_LENGTH(s) strlen(s)
+#endif
 
 extern StatsCopy D_0023B9A8;
 extern char *D_0023B998;                /* the last line's text */
@@ -133,8 +143,13 @@ void draw_single_stats_page(void) {
     s32 i;
     SglPos *pos;
     char *text;
+#ifdef VERSION_F1_PAL        /* match: the lines reuse the headings' counter and place */
+#define j i
+#define at pos
+#else
     SglPos *at;
     s32 j;
+#endif
     u16 id;
     StatsCopy copy;
     s32 y;
@@ -195,13 +210,19 @@ void draw_single_stats_page(void) {
     draw_text_at_cursor(head[1]);
     set_font_square_size(0x18);
     set_active_font_packed_rgba(D_0083A830[0]);
+#ifdef VERSION_F1_PAL
+    text = get_results_page_text(0)[9];
+#else
     text = D_0023B998;
+#endif
     set_active_font_cursor_xy(pos[2].x, pos[2].y);
     draw_text_at_cursor(text);
     at = D_0083AC00;
     for (j = 0; j < 9; j++) {
+#ifndef VERSION_F1_PAL
         s32 x;
         s32 y;
+#endif
         x = at->x;
         y = at->y;
         at++;
@@ -222,7 +243,11 @@ void draw_single_stats_page(void) {
             }
             break;
         case 1:
+#ifdef VERSION_F1_PAL
+            text = get_difficulty_names()[gGameDifficulty[0]];
+#else
             text = get_mode_and_difficulty_label(gGameDifficulty[0] + 0xA);
+#endif
             break;
         case 2:
             text = buf;
@@ -230,8 +255,13 @@ void draw_single_stats_page(void) {
             break;
         case 3:
             text = buf;
+#ifdef VERSION_F1_PAL
+            sprintf(text, D_0083B6D0, get_results_page_text(0)[8], copy.v[D_003896A7[0]], gSglText->hours,
+                    gSglText->minutes, gSglText->seconds);
+#else
             sprintf(text, D_0083B6D0, copy.v[D_003896A7[0]], gSglText->hours, gSglText->minutes,
                     gSglText->seconds);
+#endif
             if (D_003896A6[0] != 0) {
                 set_active_font_packed_rgba(D_0083A838[0]);
             }
@@ -256,20 +286,40 @@ void draw_single_stats_page(void) {
         case 8:
             set_font_square_size(0x18);
             text = buf;
+#ifdef VERSION_F1_PAL
+            sprintf(text, D_0083B718, D_00389654[0], get_results_page_text(0)[11]);
+#else
             sprintf(text, D_0083B718, D_00389654[0]);
+#endif
             if (D_003896A5[0] != 0) {
                 set_active_font_packed_rgba(D_0083A838[0]);
             }
             break;
         }
         if (j != 8) {
-            x -= strlen(text) * 10;
+            x -= TEXT_LENGTH(text) * 10;
         }
         set_active_font_cursor_xy(x, y);
         draw_text_at_cursor(text);
     }
     flSetRenderState(0x6C, 1);
 }
+#undef j
+#undef at
+
+#if defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)   /* the pages are drawn by callbacks run each frame */
+#define PAGES_AS_CALLBACKS
+void register_unique_render_callback_up(void (*fn)(void));
+void unregister_render_callback(void (*fn)(void));
+void clear_frame_callbacks(void);
+#define SHOW_PAGE(draw) register_unique_render_callback_up(draw);
+#define HIDE_PAGE(draw) unregister_render_callback(draw);
+#define DRAW_PAGE(draw)
+#else
+#define SHOW_PAGE(draw)
+#define HIDE_PAGE(draw)
+#define DRAW_PAGE(draw) draw();
+#endif
 
 /* One step of the results screen after a game: the stats and item pages (scrolled with up and down), then each note
    found, then the close (1 when it is done).
@@ -284,6 +334,9 @@ s32 run_results_screen(void) {
     s32 t;
     u32 bits;
 
+#ifdef VERSION_F1_US
+    set_active_font_no_shadow(1);
+#endif
     gSglText->pressed = gMenuPad[0];
     gSglText->repeat = D_003063F8[0];
     if (D_00306500[0] & 0x100) {
@@ -332,7 +385,12 @@ s32 run_results_screen(void) {
         } else {
             t = t - gSglText->hours * 108000;
             gSglText->minutes = t / 1800;
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+            t -= gSglText->minutes * 1800;
+            gSglText->seconds = t / 30;
+#else
             gSglText->seconds = (t - gSglText->minutes * 1800) / 30;
+#endif
         }
         gSglText->nfound = 0;
         gSglText->note = 0;
@@ -356,6 +414,7 @@ s32 run_results_screen(void) {
         gSglText->step = 0;
         gSglText->sub = 0;
         gSglText->wait = 0x1E;
+        SHOW_PAGE(draw_single_stats_page)
         break;
     case 1:
         if (gSglText->wait > 0) {
@@ -363,7 +422,7 @@ s32 run_results_screen(void) {
         }
         switch (gSglText->sub) {
         case 0:
-            if (gSglText->wait <= 0 && gSglText->pressed == 0x20) {
+            if (gSglText->wait <= 0 && gSglText->pressed == PAD_OK) {
                 request_bank_twelve_sound_by_event(3);
                 if (gSglText->nfound == 0) {
                     gSglText->state = 3;
@@ -386,13 +445,29 @@ s32 run_results_screen(void) {
                     gSglText->step++;
                     gSglText->unk4 = 0;
                     request_bank_twelve_sound_by_event(4);
+                    HIDE_PAGE(draw_single_stats_page)
+                    SHOW_PAGE(draw_single_item_list_page)
                 }
-                draw_single_stats_page();
+                DRAW_PAGE(draw_single_stats_page)
                 break;
             case 1:
                 if (gSglText->pressed == 0x200) {
                     gSglText->step--;
                     request_bank_twelve_sound_by_event(4);
+#ifdef PAGES_AS_CALLBACKS
+                    HIDE_PAGE(draw_single_item_list_page)
+                    SHOW_PAGE(draw_single_stats_page)
+                    break;
+                }
+                if (gSglText->top + 5 < gSglText->nitems && (gSglText->repeat & 2)) {
+                    gSglText->top++;
+                    request_bank_twelve_sound_by_event(2);
+                }
+                if (gSglText->top != 0 && (gSglText->repeat & 1)) {
+                    gSglText->top--;
+                    request_bank_twelve_sound_by_event(2);
+                }
+#else
                 }
                 if (gSglText->top + 5 < gSglText->nitems && (gSglText->repeat & 2)) {
                     gSglText->top++;
@@ -401,11 +476,13 @@ s32 run_results_screen(void) {
                     gSglText->top--;
                     request_bank_twelve_sound_by_event(2);
                 }
-                draw_single_item_list_page();
+                DRAW_PAGE(draw_single_item_list_page)
+#endif
                 break;
             }
             break;
         case 1:
+#ifndef PAGES_AS_CALLBACKS
             switch (gSglText->step) {
             case 0:
                 draw_single_stats_page();
@@ -414,9 +491,13 @@ s32 run_results_screen(void) {
                 draw_single_item_list_page();
                 break;
             }
+#endif
             if (--gSglText->timer <= 0) {
                 gSglText->state++;
                 gSglText->step = 0;
+                HIDE_PAGE(draw_single_stats_page)
+                HIDE_PAGE(draw_single_item_list_page)
+                SHOW_PAGE(draw_results_note)
             }
             break;
         }
@@ -434,7 +515,7 @@ s32 run_results_screen(void) {
             }
             break;
         case 1:
-            if (gSglText->pressed == 0x20) {
+            if (gSglText->pressed == PAD_OK) {
                 gSglText->step++;
                 gSglText->timer = 10;
                 request_bank_twelve_sound_by_event(3);
@@ -451,6 +532,7 @@ s32 run_results_screen(void) {
                 }
                 gSglText->nfound--;
                 if (gSglText->nfound == 0) {
+                    HIDE_PAGE(draw_results_note)
                     gSglText->state = 3;
                     gSglText->timer = 10;
                     stop_three_stream_channels();
@@ -461,10 +543,17 @@ s32 run_results_screen(void) {
             }
             break;
         }
-        draw_results_note();
+        DRAW_PAGE(draw_results_note)
         break;
     case 3:
         if (--gSglText->timer == 0) {
+#ifdef PAGES_AS_CALLBACKS
+            clear_frame_callbacks();
+            Frame_RunSystemFrames(3);
+#endif
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+            set_active_font_no_shadow(0);
+#endif
             release_assets_by_key_range(0x2600, 5);
             gSglText = NULL;
             return 1;

@@ -764,7 +764,7 @@ void func_00553420(void) {
         if (func_005533E0(s) != 0) {
             set_active_font_packed_rgba(0x80806080);
             set_font_square_size(0x20);
-            set_active_font_cursor_xy(0x38, 0x48);
+            set_active_font_cursor_xy(JP_PAL_F2(0x38, 0x2C), 0x48);
 #if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)   /* the English names have no reading beside them */
             draw_text_at_cursor(func_1C1EC0(s->file[s->cur]));
 #else
@@ -778,6 +778,13 @@ void func_00553420(void) {
             set_font_square_size(0x14);
             set_active_font_packed_rgba(0x80808080);
             if (s->sel == 3) {
+#ifdef VERSION_F2_PAL    /* PAL names the first list too */
+                set_font_square_size(0x16);
+                set_active_font_packed_rgba(0x80808080);
+                set_active_font_cursor_xy(0x40, 0x6C);
+                draw_text_at_cursor(get_achievement_list_text()[3]);
+                set_font_square_size(0x14);
+#endif
                 if (s->itemCount[s->file[s->cur]] == 0) {
                     set_font_square_size(0x14);
                     set_active_font_cursor_xy(0x90, 0xEA);
@@ -821,7 +828,7 @@ void func_00553420(void) {
                         if (id == -1) {
                             break;
                         }
-                        set_active_font_cursor_xy(0x90, y);
+                        set_active_font_cursor_xy(JP_PAL_F2(0x90, 0x38), y);
                         draw_text_at_cursor(get_message_table_entry_text(id));
                     }
                 }
@@ -1316,7 +1323,7 @@ void func_005548E0(TitleWork *w, SelectWork *s) {
         draw_select_pictures(s, &s->elems[234], 1);
         set_active_font_packed_rgba(0x80806080);
         set_font_square_size(0x20);
-        set_active_font_cursor_xy(0x38, 0x48);
+        set_active_font_cursor_xy(JP_PAL_F2(0x38, 0x2C), 0x48);
 #if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)   /* the English names have no reading beside them */
         draw_text_at_cursor(func_1C1EC0(s->file[s->cur]));
 #else
@@ -1330,6 +1337,13 @@ void func_005548E0(TitleWork *w, SelectWork *s) {
         set_font_square_size(0x14);
         set_active_font_packed_rgba(0x80808080);
         if (s->sel == 6) {
+#ifdef VERSION_F2_PAL    /* PAL names the first list too */
+            set_font_square_size(0x16);
+            set_active_font_packed_rgba(0x80808080);
+            set_active_font_cursor_xy(0x40, 0x6C);
+            draw_text_at_cursor(get_achievement_list_text()[3]);
+            set_font_square_size(0x14);
+#endif
             if (s->itemCount[s->file[s->cur]] == 0) {
                 set_font_square_size(0x14);
                 set_active_font_cursor_xy(0x90, 0xEA);
@@ -1373,7 +1387,7 @@ void func_005548E0(TitleWork *w, SelectWork *s) {
                     if (id == -1) {
                         break;
                     }
-                    set_active_font_cursor_xy(0x90, y);
+                    set_active_font_cursor_xy(JP_PAL_F2(0x90, 0x38), y);
                     draw_text_at_cursor(get_message_table_entry_text(id));
                 }
             }
@@ -1489,20 +1503,35 @@ void func_005548E0(TitleWork *w, SelectWork *s) {
         char **lines;
         s32 k;
         s32 px;
+#ifdef VERSION_F2_PAL
+        s16 *p;     /* match: PAL steps through the line's three numbers in two goes */
+#else
         ProfileLine *p;
+#endif
         s32 py;
         s32 size;
 
+#ifdef VERSION_F2_PAL
+        p = (s16 *)D_00568C20;
+#else
         p = D_00568C20;
+#endif
         if (row == 8 && func_00552060((u8 *)s) == 0) {
             row = 9;
         }
         for (k = 0; k < 5; k++) {
+#ifdef VERSION_F2_PAL
+            px = p[0];
+            py = p[1];
+            p += 2;
+            set_font_square_size(*p++);
+#else
             px = p->x;
             py = p->y;
             size = p->size;
             p++;
             set_font_square_size(size);
+#endif
             lines = get_character_profile_text();
             set_active_font_packed_rgba(0x80000000);
             set_active_font_cursor_xy(px + 2, py + 2);
@@ -1578,7 +1607,11 @@ void func_00555450(TitleWork *w, SelectWork *s) {
     UiElem *e;
 
     white = -1;
+#ifdef VERSION_F2_PAL
+    if (s->f2_unk8B64 == 0) {
+#else
     if (s->state != 10) {
+#endif
         func_005518F0(&s->elems[151], &D_00569B60, white);
     } else {
         func_005518F0(&s->elems[151], &D_00569B74, white);
@@ -1622,7 +1655,7 @@ void func_00555450(TitleWork *w, SelectWork *s) {
         draw_select_pictures(s, &s->elems[234], 1);
         set_active_font_packed_rgba(0x80806080);
         set_font_square_size(0x20);
-        set_active_font_cursor_xy(0x38, 0x48);
+        set_active_font_cursor_xy(JP_PAL_F2(0x38, 0x2C), 0x48);
 #if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)   /* the English names have no reading beside them */
         draw_text_at_cursor(func_1C1EC0(s->file[s->cur]));
 #else
@@ -1636,6 +1669,13 @@ void func_00555450(TitleWork *w, SelectWork *s) {
         set_font_square_size(0x14);
         set_active_font_packed_rgba(0x80808080);
         if (s->sel == 6) {
+#ifdef VERSION_F2_PAL    /* PAL names the first list too */
+            set_font_square_size(0x16);
+            set_active_font_packed_rgba(0x80808080);
+            set_active_font_cursor_xy(0x40, 0x6C);
+            draw_text_at_cursor(get_achievement_list_text()[3]);
+            set_font_square_size(0x14);
+#endif
             if (s->itemCount[s->file[s->cur]] == 0) {
                 set_font_square_size(0x14);
                 set_active_font_cursor_xy(0x90, 0xEA);
@@ -1679,7 +1719,7 @@ void func_00555450(TitleWork *w, SelectWork *s) {
                     if (id == -1) {
                         break;
                     }
-                    set_active_font_cursor_xy(0x90, y);
+                    set_active_font_cursor_xy(JP_PAL_F2(0x90, 0x38), y);
                     draw_text_at_cursor(get_message_table_entry_text(id));
                 }
             }
@@ -1772,18 +1812,33 @@ void func_00555450(TitleWork *w, SelectWork *s) {
         s32 k;
         s32 px;
         s32 py;
+#ifdef VERSION_F2_PAL
+        s16 *p;     /* match: PAL steps through the line's three numbers in two goes */
+#else
         ProfileLine *p;
+#endif
         s32 size;
 
+#ifdef VERSION_F2_PAL
+        p = (s16 *)D_00568C20;
+#else
         p = D_00568C20;
+#endif
         id = get_pick_list_entry(s, w->cursor, w->subSel);
         if (id != -1) {
             for (k = 0; k < 5; k++) {
+#ifdef VERSION_F2_PAL
+                px = p[0];
+                py = p[1];
+                p += 2;
+                set_font_square_size(*p++);
+#else
                 px = p->x;
                 py = p->y;
                 size = p->size;
                 p++;
                 set_font_square_size(size);
+#endif
                 lines = get_character_profile_text();
                 if (k == 0) {
                     set_active_font_packed_rgba(0x80000000);
@@ -1812,8 +1867,13 @@ void func_00555450(TitleWork *w, SelectWork *s) {
     draw_select_pictures(s, &s->elems[223], 1);
     flSetRenderState(0x6C, 0);
     if (s->sel != 2 && gBootInfo.file != 0) {
+#ifdef NETFRONT_REGIONAL
+        s32 ty;
+        s32 tx;
+#else
         s32 tx;
         s32 ty;
+#endif
 
         id = get_pick_list_entry(s, w->cursor, w->subSel);
         if (s->pickCount[w->cursor] > 1) {
@@ -2287,6 +2347,10 @@ s32 wait_scene_stream_ready(void) {
    then puts them back.
    File 2 only. */
 void func_0055C590(void) {
+#ifdef VERSION_F2_PAL
+    Options *o = &gOptions;
+
+#endif
     D_0023BE40->saved.unk2C = gOptions.buttonType;
     D_0023BE40->saved.vibration = gOptions.vibration;
     D_0023BE40->saved.sound = gOptions.sound;
@@ -2320,11 +2384,7 @@ void func_0055C590(void) {
         D_0023BE40->saved.brightness = 0x80;
     }
 #ifdef VERSION_F2_PAL
-    {
-        Options *o = &gOptions;
-
-        D_0023BE40->data.unk190 = o->unk3D;
-    }
+    D_0023BE40->data.unk190 = o->unk3D;
 #endif
     copy_options_from_screen();
 }
@@ -2497,7 +2557,7 @@ void func_00549690(OptionTask *w) {
         release_common_ui_keys_1_to_6();
         flCompact();
         load_demo_common_texture();
-        load_demo_common_pictures((s32 *)&w->tex);
+        load_demo_common_pictures((s32 *)&w->unk2[0x10 - 2]);
         func_0055F720();
         return_to_main_menu(w);
         break;
@@ -3205,6 +3265,10 @@ char **get_screen_adjust_text(void);
    layout's colour, the vibration on or off picture), the action names, the picked layout's three button lines, and
    the layout's letter. File 2's twin of the drawing in File 1's step_pad_settings_screen.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+void draw_menu_pictures_at_depth(Item12 *t, s32 n, u32 color, s32 depth);
+#endif
+
 /* match: the declaration order and the width temporary in the last loop give the original registers. */
 void func_0055D7A0(void) {
     s32 k;
@@ -3221,13 +3285,41 @@ void func_0055D7A0(void) {
     s32 size;
     char ***layouts;
     char letter[8];
+#ifdef VERSION_F2_PAL
+    MenuText part;
+    u32 white;
+#endif
 
-    for (k = 0, t = D_0056A650; k < 52; k++, t++) {
+    for (k = 0, t = D_0056A650; k < JP_PAL_F2(52, 51); k++, t++) {
+#ifdef VERSION_F2_PAL     /* PAL draws these after the loop, at their own depths */
+        if (k == 0x10 || (k >= 0x25 && k <= 0x28)) {
+            continue;
+        }
+#endif
         if (k == 0x2C || k == 0x2E || (k == 0xD && SW_->vibration == 0) || (k == 0xE && SW_->vibration == 1)) {
             continue;
         }
         if (t->kind == 0) {
-            func_0054BFF0((Item12 *)t, 1, -1);
+#ifdef VERSION_F2_PAL     /* a wider heading in three parts */
+            if (k == 0x20 || k == 0x21) {
+                part = *t;
+                part.id = 0x47;
+                part.x -= 0x10;
+                part.w = 0x10;
+                func_0054BFF0((Item12 *)&part, 1, -1);
+                part.id = 0x48;
+                part.x += 0x10;
+                part.w = 0x10;
+                func_0054BFF0((Item12 *)&part, 1, -1);
+                part.id = 0x49;
+                part.x += 0x10;
+                part.w = 0x90;
+                func_0054BFF0((Item12 *)&part, 1, -1);
+            } else
+#endif
+            {
+                func_0054BFF0((Item12 *)t, 1, -1);
+            }
         } else if (k >= 7 && k < 9) {
             if (k - 7 == SW_->line) {
                 func_0054BFF0((Item12 *)t, 1, D_002496B4);
@@ -3235,23 +3327,54 @@ void func_0055D7A0(void) {
                 func_0054BFF0((Item12 *)t, 1, D_002496B0);
             }
         } else if (k >= 0x11 && k < 0x1E) {
-            func_0054BFF0((Item12 *)t, 1, D_0056A8C0[SW_->unk17]);
+#ifdef VERSION_F2_PAL
+            if (k >= 0x18 && k < 0x1C) {
+                draw_menu_pictures_at_depth((Item12 *)t, 1, D_0056A8C0[SW_->unk17], -0x18);
+            } else
+#endif
+            {
+                func_0054BFF0((Item12 *)t, 1, D_0056A8C0[SW_->unk17]);
+            }
         } else {
             func_0054BFF0((Item12 *)t, 1, D_002496B0);
         }
     }
+#ifdef VERSION_F2_PAL
+    for (i = 0x25; i <= 0x28; i++) {
+        if (i == 0x26) {
+            part = D_0056A650[i];
+            white = -1;
+            part.id = 0x47;
+            part.w = 0x10;
+            part.h = 0x1E;
+            draw_menu_pictures_at_depth((Item12 *)&part, 1, white, -0x10);
+            part.id = 0x48;
+            part.x += 0x10;
+            part.w = 0x10;
+            draw_menu_pictures_at_depth((Item12 *)&part, 1, white, -0x10);
+            part.id = 0x49;
+            part.x += 0x10;
+            part.w = 0x34;
+            draw_menu_pictures_at_depth((Item12 *)&part, 1, white, -0x10);
+        } else {
+            white = -1;
+            draw_menu_pictures_at_depth((Item12 *)&D_0056A650[i], 1, white, -0x10);
+        }
+    }
+    draw_menu_pictures_at_depth((Item12 *)&D_0056A650[0x10], 1, white, -0x20);
+#endif
     names = get_button_action_names();
     layouts = get_button_layout_lists();
     set_active_font_draw_order(-2);
     set_active_font_palette_index(0);
-    set_font_square_size(0x14);
+    set_font_square_size(JP_PAL_F2(0x14, 0x12));
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 8; i++) {
         s = names[i];
         x = D_0056A5D0[i].x;
         y = D_0056A5D0[i].y;
         width = D_0056A5D0[i].w;
-        off = (width - measure_text_width(s) * 10) / 2;
+        off = (width - measure_text_width(s) * JP_PAL_F2(10, 9)) / 2;
         set_active_font_cursor_xy(x + off, y + 2);
         draw_text_at_cursor(s);
     }
@@ -3261,7 +3384,7 @@ void func_0055D7A0(void) {
         y = D_0056A5D0[i].y;
         width = D_0056A5D0[i].w;
         line = &buttons[i] - 8;   /* match: entry i - 8, with the offset applied after the index */
-        off = (width - measure_text_width(*line) * 10) / 2;
+        off = (width - measure_text_width(*line) * JP_PAL_F2(10, 9)) / 2;
         set_active_font_cursor_xy(x + off, y + 2);
         draw_text_at_cursor(*line);
     }
@@ -3270,7 +3393,7 @@ void func_0055D7A0(void) {
         x = D_0056A5D0[i].x;
         y = D_0056A5D0[i].y;
         width = D_0056A5D0[i].w;
-        off = (width - measure_text_width(s) * 10) / 2;
+        off = (width - measure_text_width(s) * JP_PAL_F2(10, 9)) / 2;
         set_active_font_cursor_xy(x + off, y + 2);
         draw_text_at_cursor(s);
     }
@@ -3726,6 +3849,112 @@ void step_data_screen(void *unused, u16 pressed, u16 held) {
 /* The sound screen: its boxes (the picked line's lit), the two volume bars (lit up to each volume), the last
    two boxes, then the lines (mono or stereo, as sound says).
    File 2 only. */
+#ifdef VERSION_F2_PAL
+/* PAL's sound screen: the choices' boxes are as wide as their texts, which differ by language. */
+void func_0055DF80(void) {
+    s32 x;
+    s32 y;
+    s32 i;
+    ChoiceBox box;
+    s32 w;
+    s32 size;
+    char **msg;
+    u8 *p;
+    s32 first;
+    s32 wide;
+
+    msg = get_sound_settings_text();
+    p = D_0056AB10;
+    first = measure_text_width(msg[4]);
+    wide = measure_text_width(msg[5]);
+    if (wide < first) {
+        wide = first;
+    }
+    for (i = 0; i < 10; i++, p += 0xC) {
+        if (((LitBox *)p)->lit == 0) {
+            func_0054BFF0((Item12 *)p, 1, -1);
+        } else {
+            func_0054BFF0((Item12 *)p, 1, D_002496B0);
+        }
+    }
+    for (i = 13, p = &D_0056AB10[13 * 0xC]; i < 20; i++, p += 0xC) {
+        box = *(ChoiceBox *)p;
+        if (i - 13 < SND->bgmVol) {
+            func_0054BFF0((Item12 *)&box, 1, -1);
+        } else {
+            func_0054BFF0((Item12 *)&box, 1, 0xFF404040);
+        }
+        box.p[1].b += 0x30;
+        func_0054BFF0((Item12 *)&box, 1, 0xFF404040);
+        if (i - 13 < SND->seVol) {
+            func_0054BFF0((Item12 *)&box, 1, -1);
+        } else {
+            func_0054BFF0((Item12 *)&box, 1, 0xFF404040);
+        }
+    }
+    for (; i < 22; i++, p += 0xC) {
+        box = *(ChoiceBox *)p;
+        func_0054BFF0((Item12 *)&box, 1, -1);
+    }
+    p = D_0056AB10;
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80808080);
+    wide *= 10;
+    for (i = 0; i < 12; i++) {
+        if (i == 0) {
+            size = 0x18;
+        } else {
+            size = 0x14;
+        }
+        if (i == 2 && SND->sound != 0) {
+            continue;
+        }
+        if (i == 3 && SND->sound == 0) {
+            continue;
+        }
+        x = D_0056AC20[i][0];
+        y = D_0056AC20[i][1];
+        w = measure_text_width(msg[i]);
+        w *= size / 2;
+        switch (i) {
+        case 0:
+            x = (0x280 - w) / 2;
+            break;
+        case 1:
+            box = *(ChoiceBox *)&p[10 * 0xC];
+            box.p[2].a = w + 0x28;
+            x -= wide;
+            box.p[1].a = x - 0x14;
+            if (SND->line == 0) {
+                func_0054BFF0((Item12 *)&box, 1, D_002496B4);
+            } else {
+                func_0054BFF0((Item12 *)&box, 1, D_002496B0);
+            }
+            break;
+        case 2:
+        case 3:
+            x += (0x68 - w) / 2;
+            break;
+        case 4:
+        case 5:
+            box = *(ChoiceBox *)(p + i * 0xC + 7 * 0xC);
+            box.p[2].a = w + 0x28;
+            x -= wide;
+            box.p[1].a = x - 0x14;
+            if (i - 3 == SND->line) {
+                func_0054BFF0((Item12 *)&box, 1, D_002496B4);
+            } else {
+                func_0054BFF0((Item12 *)&box, 1, D_002496B0);
+            }
+            break;
+        }
+        set_font_square_size(size);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(msg[i]);
+    }
+}
+#else
 void func_0055DF80(void) {
     s32 x;
     s32 y;
@@ -3811,6 +4040,7 @@ void func_0055DF80(void) {
         draw_text_at_cursor(*line);
     }
 }
+#endif
 
 char **get_save_load_settings_text(void);
 
@@ -6238,6 +6468,13 @@ static inline void LeaveList(ModeListTask *list, ModeListWork *w) {
    difficulty names. File 2's twin of draw_difficulty_step; the third row's name skips to the fourth when only the
    second unlock (bit 3 of D_00311D55) added it.
    File 2 only. */
+/* match: the copied element's fields through pointers taken before the loops; PAL's compiler does so by itself */
+#ifdef VERSION_F2_PAL
+#define TMP_FIELD(ptr, field) tmp.field
+#else
+#define TMP_FIELD(ptr, field) (*ptr)
+#endif
+
 /* match: the copy's members are written through pointers set up once, as the original keeps their addresses in saved
    registers; the declarations' order gives each its register. */
 void func_00557110(void) {
@@ -6278,11 +6515,15 @@ void func_00557110(void) {
         s->blink2 += 0x20;
     }
     e = &s->elems[256];
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 5; i++, e++) {
+#else
     for (i = 0, page = &tmp.page; i < 5; i++, e++) {
+#endif
         if ((gBootInfo.playerModel[0] == 0 || i != 0) && e->visible != 0) {
             if (i == 0) {
                 tmp = *e;
-                *page += gBootInfo.playerCharacter[0];
+                TMP_FIELD(page, page) += gBootInfo.playerCharacter[0];
                 draw_select_pictures(s, &tmp, 1);
             } else {
                 draw_select_pictures(s, e, 1);
@@ -6291,16 +6532,26 @@ void func_00557110(void) {
     }
     e = &s->elems[270];
     d = D_00569CBC;
+#ifdef VERSION_F2_PAL
+    for (i = 14; i < 17; i++, e++) {
+#else
     for (i = 14, vis = &tmp.visible, color = &tmp.color, bw = &tmp.bw; i < 17; i++, e++) {
+#endif
         if (i - 14 == 1 || i - 14 == 2) {
             func_005518F0(e, d++, -1);
             tmp = *e;
+#ifdef VERSION_F2_PAL
+            vis = &tmp.visible;
+#endif
             *vis = 1;
-            *color = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
+            TMP_FIELD(color, color) = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
         } else {
             tmp = *e;
+#ifdef VERSION_F2_PAL
+            vis = &tmp.visible;
+#endif
             *vis = 1;
-            *bw = (f32)*bw * s->open[i - 14];
+            TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[i - 14];
         }
         draw_select_pictures(s, &tmp, 1);
     }
@@ -6308,26 +6559,26 @@ void func_00557110(void) {
         tmp = s->elems[264];
         *vis = 1;
         tmp.by = s->elems[275 + w->rowSel * 2].by + 4;
-        *color = 0xFF804000;
+        TMP_FIELD(color, color) = 0xFF804000;
         tmp.b = 1;
         tmp.u0 = s->blink2;
         draw_select_pictures(s, &tmp, 1);
     }
     tmp = s->elems[275];
     *vis = 1;
-    *bw = (f32)*bw * s->open[3];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[3];
     draw_select_pictures(s, &tmp, 1);
     tmp = s->elems[277];
     *vis = 1;
-    *bw = (f32)*bw * s->open[4];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[4];
     draw_select_pictures(s, &tmp, 1);
     tmp = s->elems[279];
     *vis = 1;
-    *bw = (f32)*bw * s->open[5];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[5];
     draw_select_pictures(s, &tmp, 1);
     tmp = s->elems[281];
     *vis = 1;
-    *bw = (f32)*bw * s->open[6];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[6];
     draw_select_pictures(s, &tmp, 1);
     if (s->sel == 5) {
         tmp = s->elems[265];
@@ -6534,6 +6785,23 @@ void step_main_menu_list(ModeListTask *list, ModeListWork *w) {
 /* match: the copy's members are written through pointers set up once, as the original keeps their addresses in saved
    registers; the declarations' order gives each its register. */
 void func_00557DC0(void) {
+#ifdef VERSION_F2_PAL   /* match: this build's registers need this order of the locals */
+    s32 y;
+    TitleWork *w;
+    s32 i;
+    UiElem tmp;
+    u32 *color;
+    UiDef *d;
+    s32 *page;
+    s32 x;
+    SelectWork *s;
+    s16 *vis;
+    char *name;
+    s16 *bw;
+    UiElem *e;
+    s32 len;
+    s32 *an;
+#else
     s32 y;
     UiElem *e;
     s32 i;
@@ -6549,6 +6817,7 @@ void func_00557DC0(void) {
     TitleWork *w;
     s32 len;
     s32 *an;
+#endif
 
     s = *(SelectWork **)&D_0024B080;
     w = s->title;
@@ -6570,11 +6839,15 @@ void func_00557DC0(void) {
         s->blink2 += 0x20;
     }
     e = &s->elems[256];
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 5; i++, e++) {
+#else
     for (i = 0, page = &tmp.page; i < 5; i++, e++) {
+#endif
         if ((gBootInfo.playerModel[0] == 0 || i != 0) && e->visible != 0) {
             if (i == 0) {
                 tmp = *e;
-                *page += gBootInfo.playerCharacter[0];
+                TMP_FIELD(page, page) += gBootInfo.playerCharacter[0];
                 draw_select_pictures(s, &tmp, 1);
             } else {
                 draw_select_pictures(s, e, 1);
@@ -6587,16 +6860,26 @@ void func_00557DC0(void) {
     } else {
         d = D_00569DD4;
     }
+#ifdef VERSION_F2_PAL
+    for (i = 14; i < 17; i++, e++) {
+#else
     for (i = 14, vis = &tmp.visible, color = &tmp.color, bw = &tmp.bw; i < 17; i++, e++) {
+#endif
         if (i - 14 == 1 || i - 14 == 2) {
             func_005518F0(e, d++, -1);
             tmp = *e;
+#ifdef VERSION_F2_PAL
+            vis = &tmp.visible;
+#endif
             *vis = 1;
-            *color = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
+            TMP_FIELD(color, color) = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
         } else {
             tmp = *e;
+#ifdef VERSION_F2_PAL
+            vis = &tmp.visible;
+#endif
             *vis = 1;
-            *bw = (f32)*bw * s->open[i - 14];
+            TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[i - 14];
         }
         draw_select_pictures(s, &tmp, 1);
     }
@@ -6604,26 +6887,26 @@ void func_00557DC0(void) {
         tmp = s->elems[264];
         *vis = 1;
         tmp.by = s->elems[275 + w->rowSel * 2].by + 4;
-        *color = 0xFF804000;
+        TMP_FIELD(color, color) = 0xFF804000;
         tmp.b = 1;
         tmp.u0 = s->blink2;
         draw_select_pictures(s, &tmp, 1);
     }
     tmp = s->elems[275];
     *vis = 1;
-    *bw = (f32)*bw * s->open[3];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[3];
     draw_select_pictures(s, &tmp, 1);
     tmp = s->elems[277];
     *vis = 1;
-    *bw = (f32)*bw * s->open[4];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[4];
     draw_select_pictures(s, &tmp, 1);
     tmp = s->elems[279];
     *vis = 1;
-    *bw = (f32)*bw * s->open[5];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[5];
     draw_select_pictures(s, &tmp, 1);
     tmp = s->elems[281];
     *vis = 1;
-    *bw = (f32)*bw * s->open[6];
+    TMP_FIELD(bw, bw) = (f32)TMP_FIELD(bw, bw) * s->open[6];
     draw_select_pictures(s, &tmp, 1);
     if (s->sel == 5) {
         tmp = s->elems[265];

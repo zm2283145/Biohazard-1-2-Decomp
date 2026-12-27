@@ -296,8 +296,10 @@ void func_00557DC0(void);
 void func_00544250(void *w) {
     load_font_and_start_text_list(6);
     func_001DAC60();
+#ifndef VERSION_F2_PAL      /* PAL's screens take their own callbacks out */
     unregister_render_callback(draw_scrolling_menu_background);
     unregister_render_callback(CollectionChoice_Draw);
+#endif
     AreaFade_ResetAndClearPause();
     return_to_main_menu(w);
 }
@@ -527,6 +529,7 @@ void func_0055F720(void) {
 void draw_shaded_boxes(MenuText2 *t, s32 unused, s32 n, u32 c0, u32 c1, u32 c2, u32 c3) {
     Box4 b;
     s32 i;
+#ifndef VERSION_F2_PAL
     s16 *y0;
     s16 *x1;
     s16 *y1;
@@ -534,9 +537,24 @@ void draw_shaded_boxes(MenuText2 *t, s32 unused, s32 n, u32 c0, u32 c1, u32 c2, 
     u32 *p1;
     u32 *p2;
     u32 *p3;
+#endif
 
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < n; i++, t++) {
+#else
     for (i = 0, y0 = &b.r[1], x1 = &b.r[2], y1 = &b.r[3], p0 = &b.c[0], p1 = &b.c[1], p2 = &b.c[2], p3 = &b.c[3];
          i < n; i++, t++) {
+#endif
+#ifdef VERSION_F2_PAL
+        b.r[0] = t->x;
+        b.r[1] = t->y;
+        b.r[2] = b.r[0] + t->w;
+        b.r[3] = b.r[1] + t->h;
+        b.c[0] = c0;
+        b.c[1] = c1;
+        b.c[2] = c2;
+        b.c[3] = c3;
+#else
         b.r[0] = t->x;
         *y0 = t->y;
         *x1 = b.r[0] + t->w;
@@ -545,6 +563,7 @@ void draw_shaded_boxes(MenuText2 *t, s32 unused, s32 n, u32 c0, u32 c1, u32 c2, 
         *p1 = c1;
         *p2 = c2;
         *p3 = c3;
+#endif
         Sprite2D_DrawGradientRect(&b);
     }
 }
@@ -560,15 +579,21 @@ void func_0054BFF0(MenuText *t, s32 n, u32 color) {
     Sprite2D *sp;
     MenuFont *f;
     s32 i;
+#ifndef VERSION_F2_PAL     /* match: PAL's compiler keeps the corners' addresses itself */
     s16 *y0;
     s16 *x1;
     s16 *y1;
     u32 *c;
+#endif
 
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
     flSetRenderState(0x6C, 0);
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < n; i++, t++) {
+#else
     for (i = 0, y0 = &b.r[1], x1 = &b.r[2], y1 = &b.r[3], c = &b.c[0]; i < n; i++, t++) {
+#endif
         if (t->kind == 0) {
             f = &D_0056A160[t->id];
             sp = &s;
@@ -606,11 +631,19 @@ void func_0054BFF0(MenuText *t, s32 n, u32 color) {
             }
             Sprite2D_DrawTexRectScreen(sp);
         } else {
+#ifdef VERSION_F2_PAL
+            b.r[0] = t->x;
+            b.r[1] = t->y;
+            b.r[2] = b.r[0] + t->w;
+            b.r[3] = b.r[1] + t->h;
+            b.c[0] = color;
+#else
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
+#endif
             Sprite2D_DrawRectScreen(&b);
         }
     }
@@ -626,12 +659,18 @@ void func_0054BDB0(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
     Sprite2D *sp;
     MenuFont *f;
     s32 i;
+#ifndef VERSION_F2_PAL     /* match: PAL's compiler keeps the corners' addresses itself */
     s16 *y0;
     s16 *x1;
     s16 *y1;
     u32 *c;
+#endif
 
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < n; i++, t++) {
+#else
     for (i = 0, y0 = &b.r[1], x1 = &b.r[2], y1 = &b.r[3], c = &b.c[0]; i < n; i++, t++) {
+#endif
         switch (t->kind) {
         case 0:
             sp = &s;
@@ -666,21 +705,37 @@ void func_0054BDB0(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
         case 1:
             set_blend_mode(4, 5);
             flSetRenderState(0x6C, 0);
+#ifdef VERSION_F2_PAL
+            b.r[0] = t->x;
+            b.r[1] = t->y;
+            b.r[2] = b.r[0] + t->w;
+            b.r[3] = b.r[1] + t->h;
+            b.c[0] = color;
+#else
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
+#endif
             Sprite2D_DrawRectScreen(&b);
             break;
         case 2:
             set_blend_mode(4, 1);
             flSetRenderState(0x6C, 1);
+#ifdef VERSION_F2_PAL
+            b.r[0] = t->x;
+            b.r[1] = t->y;
+            b.r[2] = b.r[0] + t->w;
+            b.r[3] = b.r[1] + t->h;
+            b.c[0] = color;
+#else
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
+#endif
             draw_filled_rectangle(&b, -16);
             break;
         }
@@ -697,12 +752,18 @@ void func_0054C050(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
     Sprite2D *sp;
     MenuFont *f;
     s32 i;
+#ifndef VERSION_F2_PAL     /* match: PAL's compiler keeps the corners' addresses itself */
     s16 *y0;
     s16 *x1;
     s16 *y1;
     u32 *c;
+#endif
 
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < n; i++, t++) {
+#else
     for (i = 0, y0 = &b.r[1], x1 = &b.r[2], y1 = &b.r[3], c = &b.c[0]; i < n; i++, t++) {
+#endif
         switch (t->kind) {
         case 0:
             sp = &s;
@@ -737,21 +798,37 @@ void func_0054C050(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
         case 1:
             set_blend_mode(4, 5);
             flSetRenderState(0x6C, 0);
+#ifdef VERSION_F2_PAL
+            b.r[0] = t->x;
+            b.r[1] = t->y;
+            b.r[2] = b.r[0] + t->w;
+            b.r[3] = b.r[1] + t->h;
+            b.c[0] = color;
+#else
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
+#endif
             Sprite2D_DrawRectScreen(&b);
             break;
         case 2:
             set_blend_mode(4, 1);
             flSetRenderState(0x6C, 1);
+#ifdef VERSION_F2_PAL
+            b.r[0] = t->x;
+            b.r[1] = t->y;
+            b.r[2] = b.r[0] + t->w;
+            b.r[3] = b.r[1] + t->h;
+            b.c[0] = color;
+#else
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
+#endif
             draw_filled_rectangle(&b, -16);
             break;
         }

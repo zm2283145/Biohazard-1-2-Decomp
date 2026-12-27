@@ -81,6 +81,29 @@ s32 flPS2psAddQueue(u32 *pkt);
 s32 flPS2DmaWait(void);
 void draw_debug_text_colored(s32 a, s32 line, s32 color, const char *s);
 
+#if defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
+extern s32 gMovieSpeedUp;       /* 1: the movie plays faster, for a 60 Hz picture on the PAL disc */
+void set_movie_speed_up(s32 on);
+#define MOVIE_SPEED_UP(on) set_movie_speed_up(on);
+#else
+#define MOVIE_SPEED_UP(on)
+#endif
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
+extern u8 gOptionsPictureRate[];    /* 1: the player chose the 60 Hz picture */
+s32 mwPlySetSpeed(MwPly *ply, s32 speed);   /* in thousandths */
+#endif
+#ifdef VERSION_F2_PAL
+void func_00197A90(void);
+#endif
+#ifdef VERSION_F1_PAL
+extern u8 gOptionsLanguage[];
+extern char *D_00206A50[];          /* per language, the letters its movie file names end with */
+extern u8 D_0032DACF[];
+extern s32 D_006F8FE8;
+extern s32 D_00257F30;
+s32 is_overlay_loaded(s32 a, s32 b);
+#endif
+
 void func_003479A0(void);
 void func_003478F0(void);
 void alloc_movie_gs_memory(s32 w, s32 h);
@@ -220,8 +243,12 @@ s32 flPS2DeleteAllVramList(void);
 
 /* Vram_DeleteAllTextures: graphics memory delete all textures.
    Drops the textures cached in GS memory.
-   File 1 only. */
+   File 1, and PAL File 2. */
 void Vram_DeleteAllTextures(void) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
+    flPS2DmaWait();
+    Frame_RunSystemFrames(1);
+#endif
     flPS2DeleteAllVramList();
 }
 
@@ -233,7 +260,12 @@ void alloc_movie_gs_memory(s32 w, s32 h) {
 
 #endif
     if (disabled_feature_query_zero(0xE) == 0) {
+#if !defined(VERSION_F1_PAL) && !defined(VERSION_F2_PAL)
         Frame_RunSystemFrames(3);
+#endif
+#ifdef VERSION_F1_US_200
+        flPS2DmaWait();
+#endif
         if (D_003065D5[0] != 0) {
             release_vram_block(D_003065E6[0]);
             D_003065D5[0] = 0;
@@ -279,6 +311,57 @@ void release_movie_gs_memory(void) {
 /* The upload packet: a w x h picture of psm to dbp, as 16x16 IMAGE transfers of 0x40
    quadwords each, column by column (their source addresses are filled in per frame).
    Both games. */
+#ifdef VERSION_F2_PAL
+u32 *build_movie_upload_packet(u32 *p, u32 src, s32 dbp, s32 psm, s32 w, s32 h) {
+    s32 x;
+    s32 bh;
+    s32 bw;
+    s32 y;
+    s32 fbw = D_0023BD18 / 64;  /* match: read before the header's stores; declaration order sets the registers */
+
+    *p++ = 0x10000004;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *((u64 *)p)++ = 0x8003 | ((u64)0x10000000 << 32);
+    *((u64 *)p)++ = 0xE;
+    *((u64 *)p)++ = 0;
+    *((u64 *)p)++ = 0x3F;
+    *((u64 *)p)++ = ((u64)psm << 56) | (((u64)dbp << 32) | ((u64)fbw << 48));
+    *((u64 *)p)++ = 0x50;
+    *((u64 *)p)++ = 0x10 | ((u64)0x10 << 32);
+    *((u64 *)p)++ = 0x52;
+    x = 0;
+    gMovieMem->blocks = p;
+    bh = h / 16;
+    bw = w / 16;
+    for (; x < bw; x++) {
+        for (y = 0; y < bh; y++) {
+            *p++ = 0x10000004;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0;
+            *((u64 *)p)++ = 2 | ((u64)0x10000000 << 32);
+            *((u64 *)p)++ = 0xE;
+            *((u64 *)p)++ = ((u64)(x * 16) << 32) | ((u64)(y * 16) << 48);
+            *((u64 *)p)++ = 0x51;
+            *((u64 *)p)++ = 0;
+            *((u64 *)p)++ = 0x53;
+            *((u64 *)p)++ = 0x8040 | ((u64)0x08000000 << 32);
+            *((u64 *)p)++ = 0;
+            *p++ = 0x30000040;
+            *p++ = src;
+            *p++ = 0;
+            *p++ = 0x51000040;
+        }
+    }
+    *p++ = 0x70000000;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    return p;
+}
+#else
 u32 *build_movie_upload_packet(u32 *p, u32 src, s32 dbp, s32 psm, s32 w, s32 h) {
     s32 x;
     s32 bh;
@@ -330,6 +413,7 @@ u32 *build_movie_upload_packet(u32 *p, u32 src, s32 dbp, s32 psm, s32 w, s32 h) 
     p[3] = 0;
     return p + 4;
 }
+#endif
 
 /* Points the upload packet's macroblock transfers at a frame.
    Both games. */
@@ -343,8 +427,14 @@ void point_movie_upload_at_frame(u32 *p, u32 src, s32 w, s32 h) {
     for (; x < bw; x++) {
         for (y = 0; y < bh; y++) {
             p[21] = src;
+#ifdef VERSION_F2_PAL
+            p = (u32 *)((u64 *)p + 11);
+            src += 0x400;
+            p = (u32 *)((u64 *)p + 1);
+#else
             p += 24;
             src += 0x400;
+#endif
         }
         if (gMovieHeight == 0x1E0) {
             src += 0x800;
@@ -362,6 +452,11 @@ static inline u64 GsXyz(s32 x, s32 y, s32 z) {
    match: the top edge's texture row is scaled into tv and u is then used again for the right edge's column, before
    the packet's last six words are written.
    Both games. */
+#ifdef VERSION_F2_PAL     /* centred on the screen's own height, which differs between 50 and 60 Hz */
+#define SPRITE_Y(y) (oy + (y))
+#else
+#define SPRITE_Y(y) ((y) + 0x7200)
+#endif
 u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
     s32 x0;
     s32 y0;
@@ -373,6 +468,10 @@ u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
     s32 v;
     s32 th;
     s32 ox;
+#ifdef VERSION_F2_PAL
+    s32 oy;
+    s32 th2;
+#endif
     s32 tv;
 
     v = D_0023BD18;
@@ -395,6 +494,26 @@ u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
     if (r != 0) {
         th++;
     }
+#ifdef VERSION_F2_PAL
+    *p++ = 0xF000000A;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x5100000A;
+    *((u64 *)p)++ = 5 | ((u64)0x10000000 << 32);
+    *((u64 *)p)++ = 0xE;
+    *((u64 *)p)++ = 0x44;
+    *((u64 *)p)++ = 0x42;           /* ALPHA_1 */
+    *((u64 *)p)++ = 5;
+    *((u64 *)p)++ = 8;              /* TEST_1 */
+    *((u64 *)p)++ = 0;
+    *((u64 *)p)++ = 0x3F;           /* TEXFLUSH */
+    *((u64 *)p)++ = gMovieMem->vram | ((u64)(D_0023BD18 / 64) << 14) | ((u64)tw << 26) | ((u64)th << 30) | ((u64)1 << 35);
+    *((u64 *)p)++ = 6;             /* TEX0_1 */
+    *((u64 *)p)++ = 0x20;
+    *((u64 *)p)++ = 0x14;          /* TEX1_1 */
+    *((u64 *)p)++ = 0x8001 | ((u64)0x64000000 << 32);
+    *((u64 *)p)++ = 0x535310;
+#else
     p[0] = 0xF000000A;
     p[1] = 0;
     p[2] = 0;
@@ -414,26 +533,48 @@ u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
     ((u64 *)p)[13] = 0x14;          /* TEX1_1 */
     ((u64 *)p)[14] = 0x8001 | ((u64)0x64000000 << 32);
     ((u64 *)p)[15] = 0x535310;
+#endif
     x0 = x * 16;
     x1 = (x + w) * 16;
     y0 = y * 16;
     y1 = (y + h) * 16;
     ox = (0x1000 - D_00281DBC[0]) / 2 * 16;
+#ifdef VERSION_F2_PAL
+    oy = (0x1000 - D_00281DC0[0]) / 2 * 16;
+    if (gMovieHeight == 0xF0) {
+        u = 0;
+        th2 = gMovieHeight;
+    } else {
+        th2 = h;
+        u = 0;
+    }
+#else
     if (gOptionsMovieKind[0] == 3) {
         u = 0;
         h = gMovieHeight;
     } else {
         u = 0;
     }
+#endif
     tv = u * 16;
     u = D_0023BD18 * 16;
+#ifdef VERSION_F2_PAL
+    *((u64 *)p)++ = 0x116;
+    *((u64 *)p)++ = (0x80808080) | ((u64)0x3F800000 << 32);
+    *((u64 *)p)++ = (u64)tv << 16;
+    *((u64 *)p)++ = GsXyz(ox + x0, SPRITE_Y(y0), z);
+    *((u64 *)p)++ = u | ((u64)(th2 * 16) << 16);
+    *((u64 *)p)++ = GsXyz(ox + x1, SPRITE_Y(y1), z);
+    return p;
+#else
     ((u64 *)p)[16] = 0x116;
     ((u64 *)p)[17] = (0x80808080) | ((u64)0x3F800000 << 32);
     ((u64 *)p)[18] = (u64)tv << 16;
-    ((u64 *)p)[19] = GsXyz(ox + x0, y0 + 0x7200, z);
+    ((u64 *)p)[19] = GsXyz(ox + x0, SPRITE_Y(y0), z);
     ((u64 *)p)[20] = u | ((u64)(h * 16) << 16);
-    ((u64 *)p)[21] = GsXyz(ox + x1, y1 + 0x7200, z);
+    ((u64 *)p)[21] = GsXyz(ox + x1, SPRITE_Y(y1), z);
     return p + 44;
+#endif
 }
 
 /* (Re)builds the packets for the current picture size.
@@ -447,15 +588,26 @@ void rebuild_movie_packets(void) {
     gMovieMem->sprite[0] = (u128 *)((u32)gMovieMem->upload + gMovieMem->packetSize);
     gMovieMem->sprite[1] = (u128 *)((u32)gMovieMem->upload + gMovieMem->packetSize + 0xC0);
     h = gMovieHeight;
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    /* match: written as a self-assigning ternary the branch keeps its delay slot empty. */
+    h = h > 0x1C0 ? 0x1C0 : h;
+#else
     if (h > 0x1C0) {
         h = 0x1C0;
     }
+#endif
     build_movie_upload_packet(gMovieMem->upload, (u32)zero, gMovieMem->vram, 0, D_0023BD18, h);
+#ifdef VERSION_F2_PAL
+    if (gMovieHeight == 0xF0) {
+        h = 0x140;
+    }
+#else
     if (gOptionsMovieKind[0] == 3) {
         build_movie_sprite_packet((u32 *)gMovieMem->sprite[0], 0, 0, 1, D_0023BD18 * 2, gMovieHeight * 2);
         build_movie_sprite_packet((u32 *)gMovieMem->sprite[1], 0, 0, 1, D_0023BD18 * 2, gMovieHeight * 2);
         return;
     }
+#endif
     build_movie_sprite_packet((u32 *)gMovieMem->sprite[0], 0, (D_00281DC0[0] - h) / 2, 1, D_00281DBC[0], h);
     build_movie_sprite_packet((u32 *)gMovieMem->sprite[1], 0, (D_00281DC0[0] - h) / 2, 1, D_00281DBC[0], h);
 }
@@ -470,6 +622,9 @@ void upload_and_draw_movie_frame(u32 frame, s32 w, s32 h, s32 justDraw) {
             rebuild_movie_packets();
         }
         if (justDraw != 1) {
+#ifdef VERSION_F1_US_200
+            flPS2DmaWait();
+#endif
             if (frame != 0) {
                 if (gMovieHeight == 0x1E0) {
                     frame += 0x400;
@@ -529,12 +684,20 @@ void setup_movie_player_memory(s16 w, s16 h) {
 
     switch (gOptionsMovieKind[0]) {
     case 0:
+#ifdef VERSION_F1_PAL
+        size = 0x3C0000;
+#else
         size = 0x2C0000;
+#endif
         packets = 0x10000;
         gMovieMem = (MovieMem *)gOptionsWorkMemory[0];
         break;
     case 3:
+#ifdef VERSION_F1_PAL
+        size = 0x2C0000;
+#else
         size = 0x1C0000;
+#endif
         packets = 0x10000;
         gMovieMem = (MovieMem *)(gOptionsWorkMemory[0] + 0x100000);
         break;
@@ -574,8 +737,21 @@ void create_movie_player(s16 w, s16 h) {
     switch (gOptionsMovieKind[0]) {
     case 0:
     case 3:
+#if defined(VERSION_F1_PAL)
+        c->maxBps = 3000000;
+        c->nfrmPool = 2;
+#elif defined(VERSION_F2_PAL)
+        if (gOptionsPictureRate[0] == 1) {
+            c->maxBps = 1500000;
+            c->nfrmPool = 2;
+        } else {
+            c->maxBps = 1500000;
+            c->nfrmPool = 1;
+        }
+#else
         c->maxBps = 1500000;
         c->nfrmPool = 1;
+#endif
         break;
     default:
         if (gOptions.inGame == 0) {
@@ -596,6 +772,9 @@ void create_movie_player(s16 w, s16 h) {
     c->workSize = mwPlyCalcWorkCprmSfd(c);
     if (c->workSize >= gMovieMem->workSize) {
         gMovieMem = NULL;
+#ifdef VERSION_F2_PAL
+        func_00197A90();
+#endif
         return;
     }
     D_0023BC74 = gMovieMem->work;
@@ -616,6 +795,11 @@ void create_movie_player(s16 w, s16 h) {
         D_003065A5[0] = 0;
         return;
     }
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
+    if (gOptionsPictureRate[0] == 1) {
+        mwPlySetSpeed(gMovie->ply, 1198);
+    }
+#endif
     gMovie->unk91 = 0;
     gMovie->errFrames = 0;
     gMovieFileName[0] = 0;
@@ -637,6 +821,7 @@ void Movie_PlayOpening(void) {
     if (disabled_feature_query_zero(0xE) != 0) {
         return;
     }
+    MOVIE_SPEED_UP(1)
     gMovie = &gMovieWork;
     if (gMovie->ply == NULL) {
 #ifdef VERSION_F2
@@ -733,7 +918,11 @@ s32 Movie_FindMessageMovieId(const char *name) {
 /* Queue the continue movie.
    File 1 only. */
 s32 Movie_QueueContinue(void) {
+#ifdef VERSION_F1_PAL
+    sprintf((char *)gMovieFileName, D_0035BA50, D_00206A50[gOptionsLanguage[0]]);
+#else
     strcpy((char *)gMovieFileName, D_0035BA50);
+#endif
     mwPlyEntryAfs(gMovie->ply, 3, lookup_sound_archive_name((char *)gMovieFileName));
     return 1;
 }
@@ -754,6 +943,7 @@ void Movie_PlayMessageMovies(void) {
     if (disabled_feature_query_zero(0xE) != 0) {
         return;
     }
+    MOVIE_SPEED_UP(1)
     skip = 0;
     if (gOptions.inGame != 0 && gOptionsMovieKind[0] == 2) {
         skip = 1;
@@ -766,46 +956,76 @@ void Movie_PlayMessageMovies(void) {
             return;
         }
     }
-    if (skip) {
-        return;
-    }
-    gMovie->unk91 = 1;
-    n = 0;
-    if (gOptions.inGame != 0) {
-        for (i = 0; i < gGame.msgCount; i++) {
-            t = gGame.msgs[i][1];
-            c = gGame.msgs[i][2];
-            a = gGame.msgs[i][0];
-            if (a == 0x63) {
-                if (Movie_QueueContinue() == 0) {
-                    continue;
+    if (!skip) {
+        gMovie->unk91 = 1;
+        n = 0;
+        if (gOptions.inGame != 0) {
+            for (i = 0; i < gGame.msgCount; i++) {
+                t = gGame.msgs[i][1];
+                c = gGame.msgs[i][2];
+                a = gGame.msgs[i][0];
+                if (a == 0x63) {
+                    if (Movie_QueueContinue() == 0) {
+                        continue;
+                    }
+                } else {
+                    sprintf((char *)gMovieFileName, D_0035BA60, a, t, c);
+                    if ((fid = Movie_FindMessageMovieId((char *)gMovieFileName)) == -1) {
+                        continue;
+                    }
+                    D_0023A148 = fid;
+                    mwPlyEntryAfs(gMovie->ply, 2, fid);
                 }
-            } else {
-                sprintf((char *)gMovieFileName, D_0035BA60, a, t, c);
-                if ((fid = Movie_FindMessageMovieId((char *)gMovieFileName)) == -1) {
-                    continue;
-                }
-                D_0023A148 = fid;
-                mwPlyEntryAfs(gMovie->ply, 2, fid);
+                n++;
             }
-            n++;
+            if (n == 0) {
+                Movie_Destroy();
+                return;
+            }
         }
-        if (n == 0) {
-            Movie_Destroy();
-            return;
+        mwPlySetLpFlg(gMovie->ply, 0);
+        mwPlyStartSeamless(gMovie->ply);
+        mwPlyReleaseSeamless(gMovie->ply);
+        gMovie->unk91 = 0;
+        set_background_colour(0);
+    }
+#ifdef VERSION_F1_PAL
+    if (is_overlay_loaded(2, 0) != 0) {
+        if (gOptionsPictureRate[0] == 1 && D_0032DACF[0] == 4 && D_006F8FE8 == 0) {
+            D_006F8FE8 = 1;
         }
     }
-    mwPlySetLpFlg(gMovie->ply, 0);
-    mwPlyStartSeamless(gMovie->ply);
-    mwPlyReleaseSeamless(gMovie->ply);
-    gMovie->unk91 = 0;
-    set_background_colour(0);
+    D_00257F30 = 1;
+#endif
 }
+
+#ifdef VERSION_F1_US_200
+/* Whether the movie plays faster: never, on this disc.
+   US File 1 v2.00 and PAL File 1. */
+void set_movie_speed_up(s32 on) {
+    gMovieSpeedUp = 0;
+}
+#endif
+
+#ifdef VERSION_F1_PAL
+/* Whether the movie plays faster: when it is asked for and the picture is 60 Hz.
+   US File 1 v2.00 and PAL File 1. */
+void set_movie_speed_up(s32 on) {
+    if (on == 0) {
+        gMovieSpeedUp = 0;
+    } else if (gOptionsPictureRate[0] == 1) {
+        gMovieSpeedUp = 1;
+    } else {
+        gMovieSpeedUp = 0;
+    }
+}
+#endif
 
 /* Tells the movie player to stop; the player stays loaded (Movie_Destroy removes it).
    Both games. */
 void Movie_StopPlayback(void) {
     gMovie = &gMovieWork;
+    MOVIE_SPEED_UP(0)
     if (gMovie->ply != NULL) {
         gMovie->ply->vtbl->stop(gMovie->ply);
     }
@@ -827,6 +1047,7 @@ void Movie_Destroy(void) {
     gOptionsMovieKind[0] = 0;
     release_movie_gs_memory();
     gMovieMem = NULL;
+    MOVIE_SPEED_UP(0)
 }
 
 typedef struct {
@@ -868,6 +1089,9 @@ void update_movie(void) {
             }
             break;
         case 2:
+#if defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
+            frm.bufadr = 0;
+#endif
             mwPlyGetCurFrm(gMovie->ply, &frm);
             draw_movie_frame(frm.bufadr, (u16)gMovie->width, (u16)gMovie->height);
             if (frm.bufadr != 0) {
@@ -953,6 +1177,7 @@ void Movie_PlayTitle(void) {
     if (disabled_feature_query_zero(0xE) != 0) {
         return;
     }
+    MOVIE_SPEED_UP(0)
     gOptionsMovieKind[0] = 2;
     gMovie = &gMovieWork;
     if (gMovie->ply == NULL) {
@@ -990,6 +1215,7 @@ void Movie_StartMenuLoop(void) {
     s32 fid;
 
     if (disabled_feature_query_zero(0xE) == 0) {
+        MOVIE_SPEED_UP(0)
         gOptionsMovieKind[0] = 2;
         gMovie = &gMovieWork;
         if (gMovie->ply == NULL) {
@@ -1062,6 +1288,7 @@ void Movie_StartSelectLoop(void) {
     s32 fid;
 
     if (disabled_feature_query_zero(0xE) == 0) {
+        MOVIE_SPEED_UP(0)
         gOptionsMovieKind[0] = 2;
         gMovie = &gMovieWork;
         if (gMovie->ply == NULL) {
@@ -1097,13 +1324,18 @@ void func_0034AA60(void) {
 }
 
 void load_font_and_start_text_list(u32 mode);
+void load_big_font(void);
 void set_active_font_render_flag(s32 a);
 
 /* Ends the movie, then loads the font, starts the text list in mode 7 and sets the font control word to 1.
    File 1 only. */
 void func_0034AAE0(void) {
     Movie_Destroy();
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+    load_big_font();
+#else
     load_font_and_start_text_list(7);
+#endif
     set_active_font_render_flag(1);
 }
 
@@ -1119,6 +1351,7 @@ void Movie_StartOptionsLoop(void) {
     s32 fid;
 
     if (disabled_feature_query_zero(0xE) == 0) {
+        MOVIE_SPEED_UP(0)
 #ifdef VERSION_F2   /* File 2 plays it full size */
         gOptionsMovieKind[0] = 2;
 #else
@@ -1215,6 +1448,11 @@ s32 func_0034AE10(s16 w, s16 h) {
         D_003065A5[0] = 0;
         return -1;
     }
+#ifdef VERSION_F1_PAL
+    if (gOptionsPictureRate[0] == 1) {
+        mwPlySetSpeed(gMovie->ply, 1198);
+    }
+#endif
     gMovie->unk91 = 1;
     gMovie->errFrames = 0;
     gMovieFileName[0] = 0;
@@ -1228,6 +1466,7 @@ void Movie_PlayDemo(s32 which) {
     s32 fid;
 
     if (disabled_feature_query_zero(0xE) == 0) {
+        MOVIE_SPEED_UP(1)
         gOptionsMovieKind[0] = 2;
         gMovie = &gMovieWork;
         if (gMovie->ply == NULL) {
@@ -1267,6 +1506,7 @@ void Movie_PlayEnding(s32 english) {
     if (disabled_feature_query_zero(0xE) != 0) {
         return;
     }
+    MOVIE_SPEED_UP(1)
     gOptionsMovieKind[0] = 2;
     if (english == 0) {
         gMovie = &gMovieWork;
@@ -1312,8 +1552,12 @@ void Movie_PlayEnding(s32 english) {
    File 1 only. */
 void Movie_PlayGameOver(void) {
     s32 fid;
+#ifdef VERSION_F1_PAL
+    char name[0x80];
+#endif
 
     if (disabled_feature_query_zero(0xE) == 0) {
+        MOVIE_SPEED_UP(1)
         gOptionsMovieKind[0] = 0;
         gMovie = &gMovieWork;
         if (gMovie->ply == NULL) {
@@ -1322,7 +1566,12 @@ void Movie_PlayGameOver(void) {
                 return;
             }
         }
+#ifdef VERSION_F1_PAL
+        sprintf(name, D_0035BB78, D_00206A50[gOptionsLanguage[0]]);
+        fid = lookup_sound_archive_name(name);
+#else
         fid = lookup_sound_archive_name(D_0035BB78);
+#endif
         if (fid == -1) {
             Movie_Destroy();
         } else {
@@ -1343,6 +1592,9 @@ void Movie_PlayGameOver(void) {
    File 1 only. */
 void Movie_PlayContinue(void) {
     s32 fid;
+#ifdef VERSION_F1_PAL
+    char name[0x80];
+#endif
 
     if (disabled_feature_query_zero(0xE) == 0) {
         gOptionsMovieKind[0] = 0;
@@ -1353,7 +1605,12 @@ void Movie_PlayContinue(void) {
                 return;
             }
         }
+#ifdef VERSION_F1_PAL
+        sprintf(name, D_0035BA50, D_00206A50[gOptionsLanguage[0]]);
+        fid = lookup_sound_archive_name(name);
+#else
         fid = lookup_sound_archive_name(D_0035BA50);
+#endif
         if (fid == -1) {
             Movie_Destroy();
         } else {

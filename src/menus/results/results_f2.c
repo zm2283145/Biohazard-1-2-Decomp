@@ -11,6 +11,7 @@
 #include "common.h"
 #include "sgltext.h"
 #include "options.h"
+#include "menu_ver.h"
 
 extern SglPos D_007EEE40[];             /* text places: the item share, five items, six facts, ... */
 extern SglSprite D_0083ABB8[];
@@ -161,8 +162,13 @@ void draw_single_item_list_page_f2(void) {
     s16 *py0;
     s16 *px1;
     s16 *py1;
+#ifdef NETFRONT_REGIONAL
+    u32 *color;
+    s32 factPlace;
+#else
     s32 factPlace;
     u32 *color;
+#endif
     char *text;
 
     flSetRenderState(0x6C, 0);
@@ -214,6 +220,22 @@ void draw_single_item_list_page_f2(void) {
     factPlace = 6;
     if (gSglText->chapter >= 6 && gSglText->chapter < 12) {
         /* match: the box written through pointers taken in the loop's start, which leaves factPlace in s1. */
+#ifdef VERSION_F2_PAL
+        for (k = 0; k < 8; k++, factPlace++) {
+            x = D_007EEE40[factPlace].x;
+            y = D_007EEE40[factPlace].y;
+            if (x == 0x140) {
+                x = 0x113;
+            }
+            y += 8;
+            box.x0 = x;
+            box.y0 = y;
+            box.x1 = x + 0xA0;
+            box.y1 = y;
+            box.color = 0xFFFFFFFF;
+            Sprite2D_DrawRectGame(&box);
+        }
+#else
         for (k = 0, py0 = &box.y0, px1 = &box.x1, py1 = &box.y1, color = &box.color; k < 8; k++, factPlace++) {
             x = D_007EEE40[factPlace].x;
             y = D_007EEE40[factPlace].y;
@@ -228,6 +250,7 @@ void draw_single_item_list_page_f2(void) {
             *color = 0xFFFFFFFF;
             Sprite2D_DrawRectGame(&box);
         }
+#endif
     } else {
         for (k = 0; k < D_00490109[0]; factPlace++, k++) {
             set_active_font_cursor_xy(D_007EEE40[factPlace].x, D_007EEE40[factPlace].y);
@@ -240,15 +263,24 @@ void draw_single_item_list_page_f2(void) {
         set_active_font_packed_rgba(D_0024AB3C);
         set_active_font_cursor_xy(pos->x, pos->y);
         draw_text_at_cursor(func_001C1EC0(gSglText->chapter));
+#ifndef NETFRONT_REGIONAL    /* the chapter's second name */
         draw_text_at_cursor(gResultsSpaceStr);
         set_font_square_size(0x14);
         w = measure_text_width(func_001C1EC0(gSglText->chapter));
         set_active_font_cursor_xy(pos->x + w * 16 + 0xA, pos->y + 8);
         draw_text_at_cursor(func_001C1EF0(gSglText->chapter));
+#endif
     }
     flSetRenderState(0x6C, 1);
 }
 
+#ifdef NETFRONT_REGIONAL
+#define PAGE_BUTTON 0x20
+void set_text_no_shadow(s32 on);
+void Frame_RunSystemFrames(s32 n);
+#else
+#define PAGE_BUTTON 0x200
+#endif
 extern s32 gMenuPad[];                /* the pad's buttons pressed */
 extern s32 D_003063F8[];                /* and repeating */
 extern u32 gScoreRecords[];                  /* the notes and items found (File 1: the same table at 0x00389650) */
@@ -277,6 +309,9 @@ s32 run_results_screen_f2(void) {
     s32 t;
     u32 bits;
 
+#ifdef NETFRONT_REGIONAL
+    set_text_no_shadow(1);
+#endif
     gSglText->pressed = gMenuPad[0];
     gSglText->repeat = D_003063F8[0];
     switch (gSglText->state) {
@@ -308,7 +343,12 @@ s32 run_results_screen_f2(void) {
         } else {
             t = t - gSglText->hours * 108000;
             gSglText->minutes = t / 1800;
+#ifdef NETFRONT_REGIONAL
+            t -= gSglText->minutes * 1800;
+            gSglText->seconds = t / 30;
+#else
             gSglText->seconds = (t - gSglText->minutes * 1800) / 30;
+#endif
         }
         gSglText->nfound = 0;
         gSglText->note = 0;
@@ -338,7 +378,7 @@ s32 run_results_screen_f2(void) {
         }
         switch (gSglText->sub) {
         case 0:
-            if (gSglText->wait <= 0 && gSglText->pressed == 0x20) {
+            if (gSglText->wait <= 0 && gSglText->pressed == PAD_OK) {
                 request_bank_twelve_sound_by_event(3);
                 if (gSglText->nfound == 0) {
                     gSglText->state = 3;
@@ -356,14 +396,14 @@ s32 run_results_screen_f2(void) {
             } else {
                 switch (gSglText->step) {
                 case 0:
-                    if (gSglText->pressed == 0x200) {
+                    if (gSglText->pressed == PAGE_BUTTON) {
                         gSglText->step++;
                         gSglText->unk4 = 0;
                         request_bank_twelve_sound_by_event(4);
                     }
                     break;
                 case 1:
-                    if (gSglText->pressed == 0x200) {
+                    if (gSglText->pressed == PAGE_BUTTON) {
                         gSglText->step--;
                         request_bank_twelve_sound_by_event(4);
                     }
@@ -399,7 +439,7 @@ s32 run_results_screen_f2(void) {
             }
             break;
         case 1:
-            if (gSglText->pressed == 0x20) {
+            if (gSglText->pressed == PAD_OK) {
                 gSglText->step++;
                 gSglText->timer = 10;
                 request_bank_twelve_sound_by_event(3);
@@ -429,7 +469,13 @@ s32 run_results_screen_f2(void) {
         break;
     case 3:
         if (--gSglText->timer == 0) {
+#ifdef VERSION_F2_PAL
+            Frame_RunSystemFrames(3);
+#endif
             unregister_render_callback(ResultsScreen_Draw);
+#ifdef NETFRONT_REGIONAL
+            set_text_no_shadow(0);
+#endif
             release_assets_by_key_range(0x2600, 5);
             gSglText = NULL;
             return 1;
@@ -591,20 +637,40 @@ void draw_single_stats_page_f2(void) {
     } else {
         set_active_font_packed_rgba(D_007EE7FC[0]);
     }
+#ifdef VERSION_F2_PAL
+    set_active_font_cursor_xy(pos->x, pos++->y);
+    head += 6;
+    draw_text_at_cursor(*head);
+    head++;
+#else
     set_active_font_cursor_xy(pos[0].x, pos[0].y);
     draw_text_at_cursor(head[6]);
+#endif
     if (D_0038AE15[0] == 0) {
         set_active_font_packed_rgba(D_007EE7F4[0]);
     } else {
         set_active_font_packed_rgba(D_007EE7FC[0]);
     }
+#ifdef VERSION_F2_PAL
+    set_active_font_cursor_xy(pos->x, pos++->y);
+    draw_text_at_cursor(*head);
+    head++;
+    p8 = head;
+    head++;
+#else
     set_active_font_cursor_xy(pos[1].x, pos[1].y);
     draw_text_at_cursor(head[7]);
     p8 = head + 8;
+#endif
     set_font_square_size(0x18);
     set_active_font_packed_rgba(D_007EE7F0[0]);
+#ifdef VERSION_F2_PAL
+    set_active_font_cursor_xy(pos->x, pos->y);
+    draw_text_at_cursor(*head);
+#else
     set_active_font_cursor_xy(pos[2].x, pos[2].y);
     draw_text_at_cursor(head[9]);
+#endif
     for (j = 0, at = D_007EEB80; j < 9; j++) {
         x = at->x;
         y = at->y;
@@ -683,7 +749,11 @@ void draw_single_stats_page_f2(void) {
         case 8:
             set_font_square_size(0x18);
             text = buf;
+#ifdef VERSION_F2_PAL
+            sprintf(text, gResultsPointsFmt, D_0038ADD4[0], ((char **)get_results_heading_group(0))[11]);
+#else
             sprintf(text, gResultsPointsFmt, D_0038ADD4[0]);
+#endif
             if (D_0038AE25[0] != 0) {
                 set_active_font_packed_rgba(D_007EE7F8[0]);
             }
@@ -703,11 +773,13 @@ void draw_single_stats_page_f2(void) {
         set_active_font_packed_rgba(D_0024AB3C);
         set_active_font_cursor_xy(pos->x, pos->y);
         draw_text_at_cursor(func_001C1EC0(gSglText->chapter));
+#ifndef NETFRONT_REGIONAL    /* the chapter's second name */
         draw_text_at_cursor(gResultsSpaceStr);
         set_font_square_size(0x14);
         w = measure_text_width(func_001C1EC0(gSglText->chapter));
         set_active_font_cursor_xy(pos->x + w * 16 + 0xA, pos->y + 8);
         draw_text_at_cursor(func_001C1EF0(gSglText->chapter));
+#endif
     }
     flSetRenderState(0x6C, 1);
 }

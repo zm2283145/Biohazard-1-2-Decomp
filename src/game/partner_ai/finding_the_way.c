@@ -335,7 +335,9 @@ s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to,
     s32 r;
     s32 i;
     SglLink *l;
+#ifndef VERSION_F2_PAL
     u8 *rv;
+#endif
     f32 v[4];
 
     if (from == to) {
@@ -361,7 +363,11 @@ s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to,
     *link = -1;
     if (r != -1) {
         l = gPartnerBufs.links;
+#ifdef VERSION_F2_PAL
+#define rv (&D_0048AC10.roomVariant[id])
+#else
         rv = &D_0048AC10.roomVariant[id];
+#endif
         for (i = 0; i < gPartnerBufs.size; i++, l++) {
             if (l->room == id && l->variant == *rv && l->place == to) {
                 if (admit_single_cross_room_link_condition(obj, l) == 1) {
@@ -373,6 +379,7 @@ s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to,
     }
     return r;
 }
+#undef rv
 
 /* The room link at place `place` of room/variant, or NULL.
    Both games. */
@@ -822,7 +829,11 @@ s32 resolve_actor_applicable_room_condition(DrawObjFull *obj, s32 n, s32 id) {
             case 8:
                 break;
             }
+#ifdef VERSION_F2_PAL
+            return r;   /* match: this leaves two delay slots empty */
+#else
             break;
+#endif
         }
     }
     return r;
@@ -1030,7 +1041,11 @@ void clear_link_visits_and_occupancy(s32 n) {
     }
     mask = ~(1 << n);
     for (i = 0; i < 128; i++) {
+#ifdef VERSION_F2_PAL
+        for (k = 0; k < 128; k++) {
+#else
         for (k = 127; k >= 0; k--) {
+#endif
             gPartnerRooms[i].seen[k] &= mask;
         }
     }
