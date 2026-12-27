@@ -1262,7 +1262,7 @@ void func_005BB050(NetWidget *w) {
     case 0:
         w->step++;
     case 1:
-        if (D_00630E54[w->channel * 0x3A8] != 0) {
+        if (D_00630E54[w->channel * F1_US(0x3A8, 0x3B0)] != 0) {
             if (D_0062EB06[0] == w->unk3) {
                 ui_draw_set_color(0xF);
             } else {
@@ -1271,26 +1271,28 @@ void func_005BB050(NetWidget *w) {
             ui_draw_set_color(0x11);
             sprintf(buf, D_005FA838, ((NetListedView *)gNetFront)->rec[w->channel].unk288);
             draw_lobby_text(0x48, w->y + 6, 0, buf);
+#ifndef VERSION_F1_US   /* US File 1 shows no id column, and has one line fewer in the table */
             ui_draw_set_color(0x10);
             sprintf(buf, D_005FA838, ((NetListedView *)gNetFront)->rec[w->channel].name);
             draw_lobby_text(0x120, w->y + 6, 0, buf);
+#endif
             info = (NetRoomInfo *)((NetListedView *)gNetFront)->rec[w->channel].info;
             ui_draw_set_color(0);
             if (info->unkCA == 0) {
                 sprintf(buf, D_005FA840, get_scenario_name(info->scenario), D_005DE358[info->level]);
-                draw_lobby_text(0x1F8, w->y + 6, 0, buf);
+                draw_lobby_text(F1_US(0x1F8, 0x192), w->y + 6, 0, buf);
             } else {
                 if ((k = lookup_id_to_index(info->scenario)) >= 0) {
                     if ((s = get_alternate_character_name(k)) != NULL) {
-                        draw_lobby_text(0x1F8, w->y + 6, 0, s);
+                        draw_lobby_text(F1_US(0x1F8, 0x192), w->y + 6, 0, s);
                     }
                 }
             }
         } else {
             line = (NetListLine *)D_005DDFD8[0];
-            ui_draw_set_size(line[4].size);
-            ui_draw_set_color((s8)line[4].unk2);
-            draw_lobby_text(line[4].x, w->y + 6, line[4].align, line[4].text);
+            ui_draw_set_size(line[F1_US(4, 3)].size);
+            ui_draw_set_color((s8)line[F1_US(4, 3)].unk2);
+            draw_lobby_text(line[F1_US(4, 3)].x, w->y + 6, line[F1_US(4, 3)].align, line[F1_US(4, 3)].text);
         }
         break;
     }
