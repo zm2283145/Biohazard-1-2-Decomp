@@ -144,7 +144,7 @@ void release_char_motion_record(void *);
 void flCompact(void);
 s32 query_stream_channel(s32, s32);
 void start_ADXT_archive_member(s32, s32, s32);
-typedef struct { char from[8]; char x[0x14]; char msg[0x100]; u8 a, b, c, d; } ChatMsg;
+typedef struct { char from[F1_US(8, 0x10)]; char x[0x14]; char msg[0x100]; u8 a, b, c, d; } ChatMsg; /* US File 1: a 0x10-byte id */
 void cnLBS_Get_ChatMessage(ChatMsg *);
 void ChatLog_AddMessage(char *, char *, char *, s32, s32, s32, s32);
 
@@ -164,7 +164,11 @@ extern u8 D_0062E682[], D_0062E684[];
 extern s32 D_0062EB70[], D_0062EB74[];
 void cnLBS_Get_MatchEntryJoinUser(u16, void *, void *);
 typedef struct { s32 kind; s32 val; } ChatBinHead;
+#if (defined(NETFRONT_REGIONAL) && defined(VERSION_F2)) || defined(VERSION_F1_US)
+typedef struct { u8 head[0x10]; ChatBinHead h; u8 rest[0x2F8]; } ChatBin;     /* the sender's id is 16 bytes */
+#else
 typedef struct { u8 head[8]; ChatBinHead h; u8 rest[0x300]; } ChatBin;
+#endif
 void cnLBS_Get_ChatBinary(ChatBin *);
 void Chat_AppendChunk(ChatBin *);
 void enter_screen_mode(s32);
@@ -6147,7 +6151,7 @@ char D_005EE110[16] = "r0411350";
 
 /* Both games. */
 void func_00540080(void) {
-    memset(gLobbyRecord, 0, BY_GAME(0x9C, 0xA4));
+    memset(gLobbyRecord, 0, BY_GAME(0x9C, F2_WEST(0xA4, 0xAC)));
     D_0023C290 = 0;
 }
 
@@ -6696,7 +6700,8 @@ void func_00540CC0(NetFrontWork *w) {
 }
 
 /* Both games. */
-void func_00540F30(CNET_RES res) {
+void func_00540F30(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep[0] = 8;
@@ -6738,7 +6743,7 @@ int LobbyPage_RunBrowserStep(u8 *o) {
 
 /* Both games. */
 s32 func_00541050(u8 *w) {
-    ((s8 *)w)[BY_GAME(0x963, NF2(0x98B))]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), NF2(0x98B))]++;
     w[BY_GAME(0x456, 0x45A)] = 0;
     gBrowserLeaving = 0;
     w[BY_GAME(0x449, 0x44D)] = 1;
@@ -6814,7 +6819,9 @@ s32 func_00541180(NetFrontWork *w) {
     case 1:
     case -1:
         close_browser_and_restore_font();
+#ifndef VERSION_F1_US   /* US File 1 leaves the flag alone */
         set_active_font_render_flag(1);
+#endif
         w->unk963++;
         break;
     }
@@ -6825,7 +6832,7 @@ s32 func_00541180(NetFrontWork *w) {
 /* Moves the front end screen on one step.
    Both games. */
 s32 advance_screen_step(u8 *w) {
-    ((s8 *)w)[BY_GAME(0x963, NF2(0x98B))]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), NF2(0x98B))]++;
     return 0;
 }
 
@@ -6921,10 +6928,10 @@ void func_00541380(u8 *w) {
     switch ((s8)w[0xF]) {
     case 0:
         clear_overlay_callback_pool();
-        memset(w + 0x8D0, 0, 0x20);
+        memset(w + NFU(0x8D0), 0, 0x20);
         ((s8 *)w)[0xF]++;
         func_00541ED0(w);
-        Caption_Spawn(3, 1, w + 0x8D6);
+        Caption_Spawn(3, 1, w + NFU(0x8D6));
         enable_special_black_overlay_pass();
         w[0x456] = 1;
         w[0x450] = 1;
@@ -6933,7 +6940,7 @@ void func_00541380(u8 *w) {
         break;
     case 1:
         if (func_00541D60(w) == 1) {
-            switch ((s8)w[0x8D6]) {
+            switch ((s8)w[NFU(0x8D6)]) {
             case 0:
                 w[0xE] = 2;
                 w[0xF] = 0;
@@ -6946,10 +6953,14 @@ void func_00541380(u8 *w) {
                 w[0x10] = 0;
                 w[0x456] = 0;
                 break;
+#ifdef VERSION_F1_US    /* the US menu has three entries: screen 10's is gone */
+            case 2:
+#else
             case 2:
                 FrontEnd_GoToScreen10(w);
                 break;
             case 3:
+#endif
                 w[0x456] = 0;
                 screen_obj_init_kind7(w);
                 break;
@@ -7284,10 +7295,10 @@ void RoomSettings_AskReturn(NetFrontWork *w) {
 
 /* File 1 only. */
 s32 func_00541D60(u8 *w) {
-    if (((s8 *)w)[0x8D0] != 0) {
+    if (((s8 *)w)[NFU(0x8D0)] != 0) {
         return -1;
     }
-    return func_00541D90(w, w + 0x8D0);
+    return func_00541D90(w, w + NFU(0x8D0));
 }
 
 extern WidgetDef D_005D60F0[];
@@ -7313,8 +7324,8 @@ typedef struct { u8 unk_0x0; s8 step; u8 unk_0x2[4]; s8 cursor; u8 unk_0x7[0x11]
 s32 func_00541D90(u8 *w, NetTopList *m) {
     switch (m->step) {
     case 0:
-        w[0x962] = 1;
-        if (cursor_nav_byte((u8 *)&m->cursor, 3, 2) == 0) {
+        w[NFU(0x962)] = 1;
+        if (cursor_nav_byte((u8 *)&m->cursor, F1_US(3, 2), 2) == 0) {
             if (input_pressed(PAD_OK) != 0) {
                 s32 i;
                 s32 ok = 1;
@@ -7332,7 +7343,7 @@ s32 func_00541D90(u8 *w, NetTopList *m) {
                 } else {
                     m->step++;
                     m->wait = 2;
-                    w[0x962] = 0;
+                    w[NFU(0x962)] = 0;
                     request_bank12_sound_by_event(1);
                 }
             } else {
@@ -8002,7 +8013,7 @@ void FriendData_CopyToTemp(void) {
 
 /* Both games. */
 void func_00542E90(void) {
-    memset(D_008B5440, 0, 0x5A0);
+    memset(D_008B5440, 0, F2_WEST(0x5A0, 0x690));
 }
 
 /* Both games. */
@@ -11287,7 +11298,7 @@ void ServerMessage_BlockOnScreens(void) {
 
 /* The answer to a request: sets gServerNoticeFlag to 1 and reads the server's message.
    Both games. */
-void flag_server_notice_1(CNET_RES_IN(res)) {
+void flag_server_notice_1(NET_RES(res)) {
     if (gNetFront[0] != 6) {
         gServerNoticeFlag[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
@@ -11295,7 +11306,7 @@ void flag_server_notice_1(CNET_RES_IN(res)) {
 }
 
 /* File 1 only. */
-void Chat_FetchMessage(CNET_RES res) {
+void Chat_FetchMessage(NET_RES(res)) {
     ChatMsg m;
 
     cnLBS_Get_ChatMessage(&m);
@@ -11303,7 +11314,7 @@ void Chat_FetchMessage(CNET_RES res) {
 }
 
 /* Both games. */
-void capture_session_text_notice(CNET_RES_IN(res)) {
+void capture_session_text_notice(NET_RES(res)) {
     u8 buf[0x20];
 
     memset(D_006397AC, 0, 0x31C);
@@ -11312,7 +11323,7 @@ void capture_session_text_notice(CNET_RES_IN(res)) {
 }
 
 /* Both games. */
-void mark_mode5_notice_state2(CNET_RES_IN(res)) {
+void mark_mode5_notice_state2(NET_RES(res)) {
     if (gNetFront[0] != 6 && gNetFront[0] == 5) {
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         D_0062EB91[0] = 2;
@@ -11321,7 +11332,7 @@ void mark_mode5_notice_state2(CNET_RES_IN(res)) {
 
 /* The answer to a request: sets gServerNoticeFlag to 2 and reads the server's message.
    Both games. */
-void flag_server_notice_2(CNET_RES_IN(res)) {
+void flag_server_notice_2(NET_RES(res)) {
     if (gNetFront[0] != 6) {
         gServerNoticeFlag[0] = 2;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
@@ -11379,7 +11390,7 @@ void empty_registered_session_callback(void) {
 }
 
 /* Both games. */
-void latch_mode3_event(CNET_RES_IN(res)) {
+void latch_mode3_event(NET_RES(res)) {
     if (gNetFront[0] != 6 && gNetFront[0] == 3 && D_0062E688[0] == 0) {
         D_0062E688[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
@@ -11387,7 +11398,7 @@ void latch_mode3_event(CNET_RES_IN(res)) {
 }
 
 /* Both games. */
-void latch_mode_3_4_13_event(CNET_RES_IN(res)) {
+void latch_mode_3_4_13_event(NET_RES(res)) {
     if (gNetFront[0] != 6) {
         if ((u32)(gNetFront[0] - 3) <= 1 || gNetFront[0] == BY_GAME(0xD, 0xE)) {
             if (gServerMessageBlocked[0] == 0 && D_0062E689[0] == 0) {
@@ -11409,7 +11420,7 @@ void MatchEntry_ReadJoin(CNET_RES res) {
 }
 
 /* Both games. */
-void ChatBinary_OnReceive(CNET_RES res) {
+void ChatBinary_OnReceive(NET_RES(res)) {
     ChatBin b;
     ChatBinHead *h;
 
@@ -11448,6 +11459,13 @@ extern s8 D_0062EB7A[];
 #endif
 void enter_screen_mode(s32 mode);
 
+/* The event number in a login result: its second byte. */
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
+#define LOGIN_RES_ID(res) ((s8)(res).unk1[0])
+#else
+#define LOGIN_RES_ID(res) ((res).id)
+#endif
+
 /* The lobby server's answers while logging in (res.val -1 for a refusal, res.id which answer). Answer 4 asks for the
    login warning, 1 moves on to step 3 (straight on, or by step 7 when the account state gLobbyEntryKind is set), 2 keeps
    the decided user ID, handle and mini data and copies the ID and handle aside, 5, 3 and 0 move to steps 1, 8 and 5.
@@ -11456,13 +11474,14 @@ void enter_screen_mode(s32 mode);
    id 9 goes to screen mode 4.
    Both games: File 2 adds answer 12, which makes its switch a chain of tests instead of a jump table.
    Both games. */
-void CallBack_Event_Login(CNET_RES res) {
+void CallBack_Event_Login(NET_RES(res)) {
 #ifdef VERSION_F2
     s32 t;
 #endif
+    NET_RES_TAKE(res)
 
     if (res.val != -1) {
-        switch (res.id) {
+        switch (LOGIN_RES_ID(res)) {
         case 4:
             gNetFrontStep2[0] = 0;
             gNetFrontStep[0] = 2;
@@ -11483,7 +11502,7 @@ void CallBack_Event_Login(CNET_RES res) {
             cnetGet_Login_DecideUserID(D_0062FC0C);
             cnetGet_Login_DecideUserHandle(LOGIN_HANDLE);
             cnetGet_Login_DecideUserMiniData(LOGIN_MINI);
-            memcpy(LOGIN_ID_COPY, D_0062FC0C, 8);
+            memcpy(LOGIN_ID_COPY, D_0062FC0C, F1_US(8, 0x10));
             memcpy(LOGIN_HANDLE_COPY, LOGIN_HANDLE, 0x11);
             break;
         case 5:
@@ -11515,7 +11534,7 @@ void CallBack_Event_Login(CNET_RES res) {
 #endif
         }
     } else {
-        switch (res.id) {
+        switch (LOGIN_RES_ID(res)) {
         case 7:
             gNetFrontStep2[0] = 0;
             gNetFrontStep[0] = 4;
@@ -11536,7 +11555,8 @@ void CallBack_Event_Login(CNET_RES res) {
 }
 
 /* Both games. */
-void FrontEnd_OnAnswerSubStepOr7(CNET_RES res) {
+void FrontEnd_OnAnswerSubStepOr7(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep2[0]++;
@@ -11606,7 +11626,8 @@ void PersonalRecord_OnAnswer(NET_RES(res)) {
 }
 
 /* Both games. */
-void FrontEnd_OnAnswerSubStep8(CNET_RES res) {
+void FrontEnd_OnAnswerSubStep8(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep2[0] = 8;
@@ -12504,7 +12525,7 @@ void draw_tagged_text_modal(NetWidget *w) {
         } else if (w->channel == 1) {
             ui_draw_set_size(0x14);
             ui_draw_set_color(2);
-            draw_lobby_text(0x140 - (s32)strlen((char *)D_006397AD) * 0x14 / 2 / 2, 0x4C, 2, D_006397AD);
+            draw_lobby_text(0x140 - (s32)strlen((char *)D_006397AD) * F1_US(0x14, 10) / 2 / 2, 0x4C, 2, D_006397AD);
             draw_tagged_text_default_font(w->unk10, 122.0f, 99.0f, 2.0f);
         } else {
             draw_tagged_text_default_font(w->unk10, 122.0f, 68.0f, 2.0f);
@@ -12661,7 +12682,7 @@ void ProgressBar_Draw(NetWidget *w) {
             len = strlen(text);
             ui_draw_set_color(0);
             ui_draw_set_size(0x14);
-            draw_lobby_text(0x140 - len * 0x14 / 2 / 2, 0x136, 2, text);
+            draw_lobby_text(0x140 - len * F1_US(F2_WEST(0x14, 10), 10) / 2 / 2, 0x136, 2, text);
         }
         break;
     case 2:
@@ -13196,9 +13217,11 @@ void run_chosen_popup_item(s8 *w) {
         MemberPage_Open();
         clear_overlay_callback_pool();
         break;
-    case 1:
+#if !defined(NETFRONT_REGIONAL)
+    case 1:     /* the US and PAL menus have no such item */
         reset_to_frontend_mode_11(w);
         break;
+#endif
     case 3:
         UserSearch_OpenFromMenu(w);
         break;
@@ -13248,9 +13271,11 @@ void run_chosen_popup_item(s8 *w) {
     case 3:
         reset_frontend_phases_and_set_mode_two(w);
         break;
+#ifndef VERSION_F1_US   /* the US menu has no such item */
     case 4:
         FrontEnd_SetMode3(w);
         break;
+#endif
     case 5:
     case 10:
         w[0x42C] = 1;
