@@ -295,9 +295,9 @@ extern int gWebPort;
 extern char gWebAddress[0x100];
 extern char gSnapAddress[0x100];
 extern u8 gAppLanguage;
-extern u8 gAppOption1[4];
-extern u8 gAppOption2[4];
-extern u8 gAppOption3[4];
+extern u8 gSessionDropSeconds[4];
+extern u8 gSessionReliableInterval[4];
+extern u8 gSessionPlainInterval[4];
 extern char gAppUserName[];
 extern char gAppUserPassword[];
 extern u8 gAppHasDisk;
@@ -1036,15 +1036,15 @@ int App_OnOptions(AppClient *client) {
     if (client->mode == APP_EVERYTHING || client->mode == APP_FIRST) {
         value = App_Read32(client);
         if (value != 0) {
-            memcpy(gAppOption1, &value, 4);
+            memcpy(gSessionDropSeconds, &value, 4);
         }
         value = App_Read32(client);
         if (value != 0) {
-            memcpy(gAppOption2, &value, 4);
+            memcpy(gSessionReliableInterval, &value, 4);
         }
         value = App_Read32(client);
         if (value != 0) {
-            memcpy(gAppOption3, &value, 4);
+            memcpy(gSessionPlainInterval, &value, 4);
         }
         App_Read32(client);
         App_Read32(client);
