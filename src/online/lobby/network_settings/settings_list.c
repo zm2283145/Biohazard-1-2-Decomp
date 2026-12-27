@@ -293,10 +293,12 @@ void draw_settings_screen(void) {
         break;
     case 4:
         yn_sprite_draw_sub(0xB, 0, 0);
+#ifndef VERSION_F1_US   /* US File 1 draws no scroll marks here */
         if (W->unk27 >= 4) {
             yn_sprite_draw_sub(0xE, 0, 0);
             yn_sprite_draw_sub(0xF, 0, 0);
         }
+#endif
         yn_sprite_draw_sub(0x12, 0, (s16)((W->unk12 - W->unk1D) * 0x1C));
         break;
     case 17:
@@ -331,8 +333,8 @@ void draw_settings_screen(void) {
         yn_sprite_draw_sub(0xB, 0, 0);
         yn_sprite_draw_sub(0xC, 0, 0);
         yn_sprite_draw_sub(0xD, 0, 0);
-        yn_sprite_draw_sub(0x15, 0, (s16)(W->unk4B6 * 0x38));
-        yn_sprite_draw_sub(0x16, 0, (s16)(W->proxyCursor * 0x38));
+        yn_sprite_draw_sub(F1_US(0x15, 0x18), 0, (s16)(W->unk4B6 * 0x38));
+        yn_sprite_draw_sub(F1_US(0x16, 0x19), 0, (s16)(W->proxyCursor * 0x38));
         break;
     case 8:
         yn_sprite_draw_sub(0xB, 0, 0);
