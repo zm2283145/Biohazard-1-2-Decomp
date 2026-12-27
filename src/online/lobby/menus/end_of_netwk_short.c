@@ -555,7 +555,12 @@ void RoomMembers_TakeAllRooms(NET_RES(res)) {
     NET_RES_TAKE(res)
     s32 i;
 
+#ifdef VERSION_F1_US    /* US File 1 takes the answer only on screen 13, and moves its step on */
+    if (gNetFront[0] != 6 && gNetFront[0] == 0xD) {
+        gNetFrontStep3[0]++;
+#else
     if (gNetFront[0] != 6) {
+#endif
         memset(gRoomMembers, 0, F1_US(0xEA0, 0xEC0));
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
@@ -571,8 +576,16 @@ void RoomMembers_TakeAllRooms(NET_RES(res)) {
 /* Both games. */
 void RoomMembers_TakeAnswer(NET_RES(res)) {
     NET_RES_TAKE(res)
+#ifdef VERSION_F1_US    /* US File 1 takes the answer only on screen 13, and moves its step on */
+    if (gNetFront[0] != 6 && gNetFront[0] == 0xD) {
+        s32 n;
+
+        gNetFrontStep3[0]++;
+        n = gLobbyFloor[0];
+#else
     if (gNetFront[0] != 6) {
         s32 n = gLobbyFloor[0];
+#endif
 
         if (res.val == 0) {
             Lobby_ReadRoomJoinedUsers(n, (u8 *)&PlazaInfo[n - 1].unk2);
