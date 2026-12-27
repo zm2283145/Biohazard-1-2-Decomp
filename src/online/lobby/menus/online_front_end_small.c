@@ -7592,9 +7592,12 @@ void func_00542270(u8 *w) {
     draw_lobby_text(0x95, 0x17C, 0, D_005DE2D8[0][0]);
 }
 
+/* Where the server message block sits in the front end work: 0x664E lower on US File 1. */
+#define SRV_MSG(o) F1_US(o, (o) - 0x664E)
+
 /* File 1 only. */
 s32 func_005423E0(u8 *w) {
-    if (w[F1_US(0xB57C, 0x4F2E)] == 0) {
+    if (w[SRV_MSG(0xB57C)] == 0) {
         return 0;
     }
     if ((s8)w[0x456] == 0) {
@@ -7619,10 +7622,10 @@ s32 func_005423E0(u8 *w) {
         clear_task_busy_flag(w);
         request_modal_close_by_id_or_all_marker(0x4C);
     }
-    if ((s8)w[0x43E] != 0 && w[F1_US(0xB57C, 0x4F2E)] != 2) {
+    if ((s8)w[0x43E] != 0 && w[SRV_MSG(0xB57C)] != 2) {
         return 0;
     }
-    switch (w[F1_US(0xB88E, 0x5240)]) {
+    switch (w[SRV_MSG(0xB88E)]) {
     case 0:
         func_00542540(w);
         break;
@@ -7653,31 +7656,31 @@ int sprintf(char *, const char *, ...);
 void func_00542540(u8 *w) {
     char buf[0x20];
 
-    switch (w[0xB88F]) {
+    switch (w[SRV_MSG(0xB88F)]) {
     case 0:
-        w[0xB88F]++;
+        w[SRV_MSG(0xB88F)]++;
         break;
     case 1:
-        w[0xB88F]++;
-        w[0xB57C] = 2;
-        create_modal_for_tagged_text(1, w + 0xB58E);
+        w[SRV_MSG(0xB88F)]++;
+        w[SRV_MSG(0xB57C)] = 2;
+        create_modal_for_tagged_text(1, w + SRV_MSG(0xB58E));
         break;
     case 2:
-        if (w[0xB897] != 0) {
-            w[0xB88F]++;
-            *(s16 *)(w + 0xB894) = 0x12C;
+        if (w[SRV_MSG(0xB897)] != 0) {
+            w[SRV_MSG(0xB88F)]++;
+            *(s16 *)(w + SRV_MSG(0xB894)) = 0x12C;
         }
         break;
     case 3:
-        (*(s16 *)(w + 0xB894))--;
-        if (*(s16 *)(w + 0xB894) == 0) {
-            w[0xB88E]++;
-            w[0xB88F] = 0;
-            *(s16 *)(w + 0xB894) = 0;
+        (*(s16 *)(w + SRV_MSG(0xB894)))--;
+        if (*(s16 *)(w + SRV_MSG(0xB894)) == 0) {
+            w[SRV_MSG(0xB88E)]++;
+            w[SRV_MSG(0xB88F)] = 0;
+            *(s16 *)(w + SRV_MSG(0xB894)) = 0;
         }
         ui_draw_set_color(0);
         ui_draw_set_size(0x14);
-        sprintf(buf, D_005ED640, *(s16 *)(w + 0xB894) / 30);
+        sprintf(buf, D_005ED640, *(s16 *)(w + SRV_MSG(0xB894)) / 30);
         draw_lobby_text(0x1F2, 0x4C, 2, buf);
         break;
     }
@@ -7685,25 +7688,25 @@ void func_00542540(u8 *w) {
 
 /* File 1 only. */
 void func_005426D0(u8 *w) {
-    switch (w[0xB88F]) {
+    switch (w[SRV_MSG(0xB88F)]) {
     case 0:
         if (input_pressed(PAD_OK) != 0) {
-            w[0xB88F]++;
+            w[SRV_MSG(0xB88F)]++;
             request_bank12_sound_by_event(1);
-            *(s16 *)(w + 0xB894) = 6;
+            *(s16 *)(w + SRV_MSG(0xB894)) = 6;
             request_modal_close_by_id_or_all_marker(0x4C);
         }
         ui_draw_set_color(4);
         ui_draw_set_size(0x14);
-        draw_lobby_text(0xD2, 0x160, 2, *D_005DE1F4[0]);
+        draw_lobby_text(F1_US(0xD2, 0x109), 0x160, 2, *D_005DE1F4[0]);
         break;
     case 1:
-        (*(s16 *)(w + 0xB894))--;
-        if (*(s16 *)(w + 0xB894) < 0) {
-            w[0xB896] = 1;
+        (*(s16 *)(w + SRV_MSG(0xB894)))--;
+        if (*(s16 *)(w + SRV_MSG(0xB894)) < 0) {
+            w[SRV_MSG(0xB896)] = 1;
             cnLBS_AnswerAdminMessage();
-            w[0xB88E]++;
-            w[0xB88F] = 0;
+            w[SRV_MSG(0xB88E)]++;
+            w[SRV_MSG(0xB88F)] = 0;
         }
         break;
     }
@@ -7711,11 +7714,11 @@ void func_005426D0(u8 *w) {
 
 /* File 1 only. */
 void func_00542800(u8 *w) {
-    w[0xB57C] = 0;
-    w[0xB88E] = 0;
-    w[0xB88F] = 0;
-    w[0xB896] = 0;
-    w[0xB892] = 0;
+    w[SRV_MSG(0xB57C)] = 0;
+    w[SRV_MSG(0xB88E)] = 0;
+    w[SRV_MSG(0xB88F)] = 0;
+    w[SRV_MSG(0xB896)] = 0;
+    w[SRV_MSG(0xB892)] = 0;
 }
 
 /* Clears the background request flags in the front end work and restarts the lobby background and its burst effect.
@@ -10494,8 +10497,8 @@ s32 load_lobby_dictionary_into_workspace(void) {
 /* Selects lobby song i: keeps its table entry (D_005DB040) in the work at +0x8C8 and loads sound bank i.
    File 1 only. */
 void select_lobby_song(u8 *o, s32 i) {
-    *(s32 *)(o + 0x8C8) = 0;
-    *(u8 **)(o + 0x8C8) = D_005DB040[i];
+    *(s32 *)(o + NFU(0x8C8)) = 0;
+    *(u8 **)(o + NFU(0x8C8)) = D_005DB040[i];
     load_lobby_sound_bank(i);
 }
 
