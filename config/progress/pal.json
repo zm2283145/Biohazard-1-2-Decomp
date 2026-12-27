@@ -1,9 +1,9 @@
 {
-  "inputs": "3e6eb2970a431a6cfdf695272e0df44cc3cfbbb88b6b097bc214cd2e863499df",
+  "inputs": "2a5c52c3d4648d44f34a329e06b998c002cf091ce45083365ac7cfcb324818f3",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
-    "region_functions.py": "4014e4568edb4dd8ba413955952166dc3e2fccd7212b0176321ff02022ce5e7a",
+    "region_functions.py": "f5d4df183f3c8779241dc0e91107d0b9c2b81303aaa0af65dad3d03e1ca3802f",
     "region_progress.py": "3c6ddf4d21ffb7a88c3ff607fda71c9750709d941e57c78cacca0b9cc6a33b2b",
     "region_only.py": "80a73d3a2ac5426fb9e5f21bb369efe3ae7311df5de1a3637344c70579b35dd9"
   },
@@ -12,10 +12,10 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "7d6bf0b60de8e5e00b8a2b43aef06ceb7f127c07eb0dcb8692a3f3b34d5714e1",
-    "objects": "714e9d48c568fb06e30a991397772ec7003d5ad6404132829c2e4f3a68e2452e",
-    "functions": "92d1241727acb2ce431723687cb1cfceabf173262f9f60c93f213eae56986c76",
-    "regional": "af20afe2d4a34f7f1b9822b1664850d4e83e0a453fa061d64b8e18180a4df56c",
-    "report": "887cd8d438fd77ab52a7df534057b5b6b74e3e56958882b1e59b38d35880d677",
+    "objects": "11f46f98b7506c3acfe0af14f7de4f63711bd52496f4b5819677407a6e4dda47",
+    "functions": "713d107089930d0fbde3df03fb71a7706e88f80f19a7786426de5a7560af9653",
+    "regional": "8116000c503beec8d49550624ec481f4bf3ad5ac15a5e05c12cf1dd14ad0f5b6",
+    "report": "1f67444dcb157885b44eefb056bca8c41810192cc87ddc018af09bee10fe001e",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1149,7 +1149,6 @@
       "Room_StepVariantEActor",
       "ScenarioIntro_StartMusic",
       "Scenario_LoadAllResources",
-      "Scenario_LoadData",
       "Scr_StartEvent",
       "SeveredArms_Init",
       "SoundSlot_ResetPool",
@@ -1244,10 +1243,10 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "1d93c427748cc1c8fa88d9da27eb61202379c3fc9cc818be762e28501a801d97",
-    "objects": "d87d254ac11d56b17752fb601a4c85894023f7070c652b725169ad2b7fde6c87",
-    "functions": "4e00bea161e137881b7a7895c4e0904c14f457e98a9e86412aa168ad2cbb459c",
-    "regional": "428e3038e742f10001ab9b80da6c7e63accd77039a3a49390dea54fef5083743",
-    "report": "a43d6de6fe6b9b686bcaf1e802648f56aae90920703ba2da58efd8cbd943f3c4",
+    "objects": "a326b976799329aed808439d2dc380f4bcec7445771d1d36e8db1a7cc0c96fc1",
+    "functions": "dfedbe806cfd17e0f9f754969a64ee5cb181039bdc0666171ad58d99046d18f3",
+    "regional": "c2293caa80079eddce5ad0c5b7d216bdd020545d5d24208ed2110c24de69af73",
+    "report": "cb67f076188e24ced45258341c88f2224921f2442474e2ac42b318b50084bf66",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",

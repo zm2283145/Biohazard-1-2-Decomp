@@ -1,9 +1,9 @@
 {
-  "inputs": "3e6eb2970a431a6cfdf695272e0df44cc3cfbbb88b6b097bc214cd2e863499df",
+  "inputs": "2a5c52c3d4648d44f34a329e06b998c002cf091ce45083365ac7cfcb324818f3",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
-    "region_functions.py": "4014e4568edb4dd8ba413955952166dc3e2fccd7212b0176321ff02022ce5e7a",
+    "region_functions.py": "f5d4df183f3c8779241dc0e91107d0b9c2b81303aaa0af65dad3d03e1ca3802f",
     "region_progress.py": "3c6ddf4d21ffb7a88c3ff607fda71c9750709d941e57c78cacca0b9cc6a33b2b",
     "region_only.py": "80a73d3a2ac5426fb9e5f21bb369efe3ae7311df5de1a3637344c70579b35dd9"
   },
@@ -12,10 +12,10 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "b567e94c8b36affa145de1647a6dee86269973b538a68b2df35341b87e542094",
-    "objects": "b5bcaa151c78c113735ff6181a80dc35996dfa03bba9ede8ed148ec6223dabc9",
-    "functions": "e5aaa6797663b70fa0eb1bd9bba7ba0d3b1c96b38f025ec1584bdd1d3393d894",
-    "regional": "08d64da82dbb5d4d3d3d96f8d026ae508be0f5b9a96933967a896fb67f7f4c92",
-    "report": "fe5498e12899ea6cb198dd61f44a2a026571386faeb3ce46688b5ef1bb82ea61",
+    "objects": "9e09d6e4ff4bfd34a80ee3ac3db8771dc7c9ddd7992283e082aa1fe1bd1ba348",
+    "functions": "b8385f8c42add3fd368dfb64877e86ba791fd30141ecb593f1c889b3efc9a2f0",
+    "regional": "2643fa7fb2516ba93cbd8070c62706ba45feac5120d7e5df45b6b467a1ee5ded",
+    "report": "7bee991b3361f945f800261e479a22f265bc56377b7faf219dc73fcf31c184db",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1273,10 +1273,10 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "d2a542b72fee5f57b4b4e9c403265d9401394b6f385b94198b4c45b7d0936d55",
-    "objects": "3b01387475cd7f5dbadf963ab55b351e8da9c052a008e718ad98aba11797c356",
-    "functions": "4a2a09c4e6666d3384976a21a79ef03360b557053785df5247c4d66997325f75",
-    "regional": "bc397f308928f4fe779f865aa5d15b367b5fcdcd8ebd96291ea4b27d9de31878",
-    "report": "d0028620cc80cd0f53d03ef287025caf91ff09e3346161309c4da3719a5b7989",
+    "objects": "c4fa97a631d6021a1b3ca945272f32df0f906d80feeda0b147494e5aa13a6428",
+    "functions": "b69c2e087e4997f75b5d2c95544bf761cedaa12941caee4fb59ebb07bd0261f8",
+    "regional": "6291d8f644c550f0276997704a21f65d82e9edf039921f3050f97f0ea0263265",
+    "report": "aedd93a0997d4dd7bd5ff80e3e852ecf4c869385600d1ed583d5b0c29c25cadf",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -2536,10 +2536,10 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "c4fa979f77decf642b326c5b785de8c6a1c267f9df119ae1a7cfe1887898a4be",
-    "objects": "77cfbb1f56884c2495c7d10fdbddbf0967a732c146f617e6a0c934a6db68c318",
-    "functions": "54abfb215055d2d431462fd372ac781a6af4805165e1e236941687d612ad61e3",
-    "regional": "933ca05f00cfbda2a8f468d62b0538bf3801463b044474aa9001f5c43fa11b19",
-    "report": "1139b8c43bb04527a3d9cbde7e426c3a37fbde74a249c99249171dd5f65fc450",
+    "objects": "8d2b782672aea3f121a107788b3d149e03f56f9dec455254b2fdff3909ba4eda",
+    "functions": "9d5bdbb6451cca131dcee3048c4b630879faec40700a960411e7d3d629a18476",
+    "regional": "548e79be9205421f050e8255fb4d90d28ce07769bfab94ac58c2c0d128b8cbf3",
+    "report": "ea9a7322b9118989168fed43ead1cce944664bcbd49f4e06f8dc513050fc8b6b",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
