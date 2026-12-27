@@ -6,19 +6,20 @@
 #include "common.h"
 #include "object.h"
 #include "game.h"
+#include "menu_ver.h"
 
-/* One row of the in-game item menu's lists (0x98 bytes); bit 7 of its first byte makes it a double-width entry. */
+/* One row of the in-game item menu's lists (0x98 bytes, 0xB8 in the US and PAL builds); bit 7 of its first byte makes it a double-width entry. */
 typedef struct {
     u8 flags;
-    u8 pad1[0x97];
+    u8 pad1[0x97 + INVCELL_EXTRA];
 } ItemMenuRow;
 
 /* The item menu's state as the cursor placement reads it: twelve rows for each of four players, then two more rows. */
 typedef struct {
     u8 pad0[0x20];
     ItemMenuRow rows[51];   /* 0x20 */
-    u8 pad1E68[0x3109 - 0x1E68];
-    u8 itemCursor[4];       /* 0x3109: per player, the item cursor */
+    u8 pad1E68[MENU_AT(0x3109) - 0x20 - 51 * sizeof(ItemMenuRow)];
+    u8 itemCursor[4];       /* 0x3109 (MENU_AT): per player, the item cursor */
 } ItemMenu;
 
 extern u32 D_0023BE14;          /* how many players */

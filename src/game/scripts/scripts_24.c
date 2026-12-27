@@ -1356,9 +1356,9 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
 typedef struct {
     u8 pad0[0xCC];
     f32 accel[3];           /* 0xCC */
-    u8 padD8[0xD58 - 0xD8];
+    u8 padD8[ENM(0xD58) - 0xD8];
     f32 vel[3];             /* 0xD58 */
-    u8 padD64[0xD6D - 0xD64];
+    u8 padD64[ENM(0xD6D) - ENM(0xD58) - 0xC];
     u8 landed;              /* 0xD6D */
     u8 padD6E;
     u8 step;                /* 0xD6F */

@@ -42,6 +42,7 @@ s32 Hit_SweepLine(f32 radius, HitSweep *h, Vec3 *from, Vec3 *to, Vec3 *outPos);
 /* The way of a swing or a shot through the room's targets. */
 
 #include "common.h"
+#include "ver.h"
 
 /* What a swing or a shot does to what it hits (0x1C bytes). */
 typedef struct {
@@ -92,9 +93,9 @@ typedef struct HitTarget {
     struct TargetBall *shapes; /* 0x1D8 */
     Vec3 *shapePos;     /* 0x1DC: where each is */
     u8 shapeCount;      /* 0x1E0 */
-    u8 unk1E1[0xBA0 - 0x1E1];
+    u8 unk1E1[ENM(0xBA0) - 0x1E1];
     u32 status;         /* 0xBA0: (characters) */
-    u8 unkBA4[0xC94 - 0xBA4];
+    u8 unkBA4[ENM(0xC94) - ENM(0xBA0) - 4];
     u32 enemyFlags;     /* 0xC94: (enemies) */
 } HitTarget;
 

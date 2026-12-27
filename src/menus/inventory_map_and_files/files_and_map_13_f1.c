@@ -9,6 +9,7 @@
 #include "ver.h"
 #include "item.h"
 #include "uiscreen.h"
+#include "menu_ver.h"
 
 /* Names inside the room archive, selected by the message language. */
 char D_0070DB08[] = "itmsg%03d.dat";
@@ -258,7 +259,7 @@ u8 *func_006AB9D0(s32 n) {
     if (D_0023BFD0 == NULL) {
         return NULL;
     }
-    String_CopyInverted((s8 *)D_0023BFD0 + n * 0x108 + 4, (s8 *)D_00720770);
+    String_CopyInverted((s8 *)D_0023BFD0 + n * JP_WEST(0x108, 0x100) + 4, (s8 *)D_00720770);
     return D_00720770;
 }
 
@@ -268,7 +269,7 @@ u8 *copy_special_item_description(s32 n) {
     if (D_0023BFD0 == NULL) {
         return NULL;
     }
-    String_CopyInverted((s8 *)D_0023BFD0 + n * 0x108 + 0x18, (s8 *)D_00720680);
+    String_CopyInverted((s8 *)D_0023BFD0 + n * JP_WEST(0x108, 0x100) + JP_WEST(0x18, 0x2E), (s8 *)D_00720680);
     return D_00720680;
 }
 

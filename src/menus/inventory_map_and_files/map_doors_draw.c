@@ -13,6 +13,8 @@
 #include "map_doors_draw.h"
 #include "world_state.h"
 
+extern u8 D_003065D5[], D_003137F5[];
+
 /* Draws the doors of the rooms seen on floor `floor` of the map, whose corner is at (x, y), its size times `scale`
    (`size` is not used).
    Both games. */
@@ -48,7 +50,7 @@ void Map_DrawDoors(s32 floor, s32 x, s32 y, f32 size, f32 scale) {
     f32 t;
     f32 angle;
 
-    if (D_00720AB8[0] != 0 && *(u8 *)VER(0x3065D5, 0x3137F5) == 1) {
+    if (D_00720AB8[0] != 0 && *(u8 *)VER_LABEL(D_003065D5, D_003137F5) == 1) {
         flSetRenderState(0x6C, 0);
         f = map->floors;
         f += floor;

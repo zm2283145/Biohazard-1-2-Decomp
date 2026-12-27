@@ -940,7 +940,7 @@ void Scissortail_StepOntoWall(Thing *t) {
     Scissortail_BuildMatrixAndMove(t);
     FIELD(t, u8, ENM(0xC36)) = 7;
     FIELD(t, Vec3, ENM(0xD0C)) = hit;
-    FIELD(t, Vec3, 0xD00) = nrm;
+    FIELD(t, Vec3, ENM(0xD00)) = nrm;
 }
 
 typedef struct {

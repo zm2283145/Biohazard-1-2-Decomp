@@ -20,7 +20,7 @@
 
 /* An actor at a room point (from 0xD0C; File 2: 0xD24). */
 typedef struct {
-    u8 pad0[VER(0xD0C, 0xD24)];
+    u8 pad0[ENM_VER(0xD0C, 0xD24)];
     f32 point[3];
     Vec3 delta;
     u8 padD24[0xD2E - 0xD24];

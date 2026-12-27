@@ -203,11 +203,11 @@ s8 Licker_SteerOffSurface(Thing *t) {
     to.x = target.x - FIELD(t, f32, ENM(0xD00)) * offset;
     to.y = target.y;
     to.z = target.z - FIELD(t, f32, ENM(0xD08)) * offset;
-    if (FIELD(t, u8, 0xBA3) == 1 && target.y < FIELD(t, f32, 0xD2C)) {
+    if (FIELD(t, u8, ENM(0xBA3)) == 1 && target.y < FIELD(t, f32, ENM(0xD2C))) {
         target = *(Vec3 *)t->pos;
         target.y -= reach;
         turn = 1;
-    } else if (FIELD(t, u8, 0xBA3) == 1 && !(target.y <= FIELD(t, f32, 0xD28))) {
+    } else if (FIELD(t, u8, ENM(0xBA3)) == 1 && !(target.y <= FIELD(t, f32, ENM(0xD28)))) {
         target = *(Vec3 *)t->pos;
         target.y += reach;
         turn = 1;
@@ -223,7 +223,7 @@ s8 Licker_SteerOffSurface(Thing *t) {
         turn = 1;
     }
     if (turn) {
-        t->rot[1] += S16_ClampAbs(Licker_GetHeadingToPoint(t, &target.x) - t->rot[1], FIELD(t, s16, 0xBDA));
+        t->rot[1] += S16_ClampAbs(Licker_GetHeadingToPoint(t, &target.x) - t->rot[1], FIELD(t, s16, ENM(0xBDA)));
     }
     return turn;
 }
