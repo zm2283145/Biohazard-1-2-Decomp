@@ -5,7 +5,8 @@
 #include "enemy_types.h"
 #include "enemy_room_update.h"
 
-s16 D_00719150[66] = {
+/* 104 entries in both games. The types after 65 are unused here and stay zero. */
+s16 D_00719150[104] = {
     [ENEMY_LICKER] = 1,
     [ENEMY_ZOMBIE] = 2,
     [ENEMY_DOG] = 3,

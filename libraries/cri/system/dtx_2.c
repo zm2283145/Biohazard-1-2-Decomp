@@ -29,6 +29,10 @@ void DTX_ExecServer();
 
 DTX_OBJ dtx_clnt[DTX_MAX_OBJ] = {0};
 
+/* Nothing in the program uses this block. It has the client table's size and follows it, so it is probably the
+   library's server table, which only the IOP side needs. The name is a guess. */
+DTX_OBJ dtx_svr[DTX_MAX_OBJ] = {0};
+
 extern sceSifClientData dtx_cd;
 
 extern Sint32 dtx_init_cnt;

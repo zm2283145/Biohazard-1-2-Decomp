@@ -13278,3 +13278,4 @@ bind_actor_or_common_spk_subtables = 0x00684FC0; // type:func
 
 // Shared 2*pi literal in SLPM_654.28 main .sdata2
 kTwoPiWalk67 = 0x00239D30;
+dtx_svr = 0x001FEBD0;
