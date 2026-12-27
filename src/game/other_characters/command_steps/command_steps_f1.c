@@ -170,7 +170,7 @@ void start_motion_six_then_wait_fcc(Npc *n) {
             n->visible = 1;
         }
         n->scriptStep[2]++;
-        n->unkFCC = 1;
+        FIELD(n, u8, CHR(0xFCC)) = 1;
         n->visible = 1;
         publish_selected_notification_ID_duration_and_active_record_candidate(7, 0xFFFF);
     case 1:

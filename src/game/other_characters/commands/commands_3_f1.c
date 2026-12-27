@@ -181,7 +181,7 @@ void rotate_then_relocate_actor(Npc *n) {
             n->visible = 1;
         }
         n->scriptStep[2]++;
-        n->unkFCC = 1;
+        FIELD(n, u8, CHR(0xFCC)) = 1;
         n->walkHeading = 0x4000;
         return;
     case 1:

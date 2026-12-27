@@ -2419,15 +2419,15 @@ void Char_SendOwnState(DrawObjFull *o, u8 kind) {
         *(s16 *)&m.data[0x12] = o->hp;
         *(s32 *)&m.data[0x14] = o->status;
         m.data[0x18] = o->handItem;
-        m.data[0x19] = FIELD(o, u8, 0xC7F);
-        m.data[0x1A] = FIELD(o, u8, 0xC80);
-        m.data[0x1B] = FIELD(o, u8, 0xCB0);
+        m.data[0x19] = FIELD(o, u8, CHR(0xC7F));
+        m.data[0x1A] = FIELD(o, u8, CHR(0xC80));
+        m.data[0x1B] = FIELD(o, u8, CHR(0xCB0));
         *(s16 *)&m.data[0x1C] = FIELD(o, s16, CHR(0xBC8));
-        *(s16 *)&m.data[0x1E] = FIELD(o, s16, 0xCD4);
-        m.data[0x21] = FIELD(o, u8, 0xCDC);
+        *(s16 *)&m.data[0x1E] = FIELD(o, s16, CHR(0xCD4));
+        m.data[0x21] = FIELD(o, u8, CHR(0xCDC));
         m.data[0x23] = classify_selected_actor_stat_percent();
-        m.data[0x24] = FIELD(o, u8, 0xCAA);
-        m.data[0x25] = FIELD(o, u8, 0xCAB);
+        m.data[0x24] = FIELD(o, u8, CHR(0xCAA));
+        m.data[0x25] = FIELD(o, u8, CHR(0xCAB));
         if (o->flags & 0x20000000) {
             m.data[0x26] = 1;
         } else {
@@ -2443,7 +2443,7 @@ void Char_SendOwnState(DrawObjFull *o, u8 kind) {
         m.data[3] = o->itemB;
         m.data[4] = o->itemHolder;
         m.data[5] = o->unkDA5;
-        m.data[6] = FIELD(o, u8, 0xC7F);
+        m.data[6] = FIELD(o, u8, CHR(0xC7F));
         break;
     }
     func_001AF000(o->kind + 1, (u8 *)&m, 0, pri);
@@ -2492,7 +2492,7 @@ void copy_entire_room_entity_registry_state(void *buf, s8 fromCaller) {
 /* Binds an effect resource id to the actor and finds its model index in the catalogue.
    Both games. */
 void bind_effect_resource_id_model_index(Thing *t, s16 id, s16 variant) {
-    u8 *catalogue = (u8 *)(*(s32 *)VER_LABEL(D_003065DC, D_003137FC) + 0x301100);
+    u8 *catalogue = (u8 *)(*(s32 *)VER_LABEL(D_003065DC, D_003137FC) + WORK(0x301100));
 
     FIELD(t, s16, 0x204) = id;
     FIELD(t, s16, 0x23A) = find_resource_id(id);

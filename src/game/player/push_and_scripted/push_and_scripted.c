@@ -31,7 +31,7 @@ void TimedText_ShowMode2For60(s32 id);
 
 /* The members of a routed actor that object.h does not name yet. */
 typedef struct {
-    u8 pad0[VER(0xCE2, 0xCEA)];
+    u8 pad0[CHR_VER(0xCE2, 0xCEA)];
     u8 unkCE2;
 } RouteView;
 void Char_RunAction(DrawObjFull *o);
@@ -2679,7 +2679,7 @@ extern f32 D_00239DE0;
 void compose_actor_model_node_basis_from_signed16_angle_triple_candidate(DrawObjFull *o, u8 k, s16 *r);
 
 #define PAIR_TIMER(o) ((o)->timer0)
-#define PAIR_SIDE(o) FIELD(o, u8, 0xB99)
+#define PAIR_SIDE(o) FIELD(o, u8, CHR(0xB99))
 
 /* In a paired action, bends node 13 of the character o as the pair's timer runs down. The timer (timer0)
    is first held to two seconds and counted down. When o is the first of the pair (unkB99 0) and its partner the

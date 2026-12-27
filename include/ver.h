@@ -55,6 +55,23 @@
 #define CHR(o) (o)
 #endif
 
+/* An offset into the work memory (gOptions.workMemory) past the heap: the model work at 0x2FF000, the message actors
+   at 0x31F000. SLES_515.89 keeps them 0x100000 further on. */
+#ifdef VERSION_F1_PAL
+#define WORK(o) ((o) + 0x100000)
+#else
+#define WORK(o) (o)
+#endif
+
+/* The size of a character (Character, one of gPlayers' eight): SLES_515.89's lies between the two games'. */
+#ifdef VERSION_F2
+#define CHARACTER_SIZE 0x1100
+#elif defined(VERSION_F1_PAL)
+#define CHARACTER_SIZE 0x10F0
+#else
+#define CHARACTER_SIZE 0x10E0
+#endif
+
 /* A character offset that File 1 and File 2 put in different places: f2 in File 2, else CHR(f1). */
 #ifdef VERSION_F2
 #define CHR_VER(f1, f2) (f2)

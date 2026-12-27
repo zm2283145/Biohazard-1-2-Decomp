@@ -229,7 +229,11 @@ u32 *build_file_icon_packet(FileIcon *icon, u32 *p, u32 src, s32 clutIndex) {
 
     p = append_gs_image_upload_dma_packet(p, src, icon->tbp, 2, 0x13, 0, 0, 0x80, 0x80);
     screenWidth = D_00281DBC[0];
-    offsetY = VER(0xB80, 0x980);
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+    offsetY = 0x980;
+#else
+    offsetY = 0xB80;
+#endif
     x = ((0x1000 - screenWidth) / 2) << 4;
     y = ((0x1000 - D_00281DC0[0]) / 2) << 4;
     height = 0x800;

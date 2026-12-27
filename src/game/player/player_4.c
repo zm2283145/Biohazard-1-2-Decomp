@@ -1241,7 +1241,7 @@ void invalidate_local_registry_ownership(void) {
    it is not there.
    Both games. */
 s16 find_resource_id(s16 id) {
-    MarkIdList *w = (MarkIdList *)(gOptions.workMemory + 0x2FF000);
+    MarkIdList *w = (MarkIdList *)(gOptions.workMemory + WORK(0x2FF000));
     s16 n = w->n;
     s32 i;
 

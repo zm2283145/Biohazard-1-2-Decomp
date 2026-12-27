@@ -55,11 +55,11 @@ void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *b) {
         b->timer = 0;
         m = Talk_FindTalker(1, n->npcModel, 3);
         if (m != NULL) {
-            b->timer = FIELD(m, s16, VER(0xDBC, 0xDCC)) / 2 + VER(0x10, 0x1E);
+            b->timer = FIELD(m, s16, CHR_VER(0xDBC, 0xDCC)) / 2 + VER(0x10, 0x1E);
             b->state = 1;
         } else if (b->wait == 0) {
             if (n->visible != 0) {
-                FIELD(n, u8, VER(0xDA8, 0xDAC)) = 1;
+                FIELD(n, u8, CHR_VER(0xDA8, 0xDAC)) = 1;
             }
             b->wait = 8;
         } else {
@@ -72,7 +72,7 @@ void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *b) {
             b->state = 0;
             m = Talk_FindTalker(1, n->npcModel, 3);
             if (m != NULL) {
-                b->timer = FIELD(m, s16, VER(0xDBC, 0xDCC)) + VER(0x10, 0x1E);
+                b->timer = FIELD(m, s16, CHR_VER(0xDBC, 0xDCC)) + VER(0x10, 0x1E);
                 b->state = 2;
             }
         } else {
@@ -81,7 +81,7 @@ void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *b) {
         break;
     case 2:
         b->state = 3;
-        FIELD(n, u8, VER(0xDA8, 0xDAC)) = 1;
+        FIELD(n, u8, CHR_VER(0xDA8, 0xDAC)) = 1;
         break;
     case 3:
         b->timer--;

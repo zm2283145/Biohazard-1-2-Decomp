@@ -37,8 +37,8 @@ void Msg_ClearActors(void) {
     s32 i;
     DrawObjFull *o;
 
-    memset((void *)(gOptions.workMemory + 0x2FF000), 0, 0x20000);
-    gMsgWork.objs = (void *)(gOptions.workMemory + 0x31F000);
+    memset((void *)(gOptions.workMemory + WORK(0x2FF000)), 0, 0x20000);
+    gMsgWork.objs = (void *)(gOptions.workMemory + WORK(0x31F000));
     for (i = 0, o = gMsgWork.objs; i < 8; i++, o++) {
         memset(o, 0, sizeof(DrawObjFull));
         o->kind = i;

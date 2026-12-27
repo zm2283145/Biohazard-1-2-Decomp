@@ -760,6 +760,13 @@ void Actor_PlaceAtModelZone(PlacedActor *o, s32 category, s32 mode) {
 }
 #endif
 
+/* Whether the actor uses the shared motions. SLES_515.89 keeps a character's members 0x18 further on there. */
+#ifdef VERSION_F1_PAL
+#define SHARED_MOTIONS(o) FIELD(o, u8, CHR(0xB99))
+#else
+#define SHARED_MOTIONS(o) ((o)->unkB99)
+#endif
+
 /* Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the
    zone's own kind) and sets the zone's event flag; zone kind 6 also queues reaction 11.
    Both games. */
@@ -805,7 +812,7 @@ void Actor_PlaceFromScenarioRecord(PlacedActor *o, s32 category) {
     case 1:
         o->yaw = o->unkAC8 = last->yaw - 0x8000;
         func_00340310(0, o->yaw, 0, mat);
-        flvecApplyMat33(dir, &D_006D7720[o->unkB99].x, mat);
+        flvecApplyMat33(dir, &D_006D7720[SHARED_MOTIONS(o)].x, mat);
         func_003404F0(&o->pos.x, &last->pos.x, dir);
         o->target = o->pos;
         o->unkACC = 0.0f;
@@ -815,7 +822,7 @@ void Actor_PlaceFromScenarioRecord(PlacedActor *o, s32 category) {
     case 4:
         o->yaw = o->unkAC8 = last->yaw;
         func_00340310(0, o->yaw, 0, mat);
-        flvecApplyMat33(dir, &D_006D7780[o->unkB99].x, mat);
+        flvecApplyMat33(dir, &D_006D7780[SHARED_MOTIONS(o)].x, mat);
         func_003404F0(&o->pos.x, &last->pos.x, dir);
         o->target = o->pos;
         o->unkACC = last->timer;
@@ -824,7 +831,7 @@ void Actor_PlaceFromScenarioRecord(PlacedActor *o, s32 category) {
     case 5:
         o->yaw = o->unkAC8 = last->yaw;
         func_00340310(0, o->yaw, 0, mat);
-        flvecApplyMat33(dir, &D_006D7780[o->unkB99].x, mat);
+        flvecApplyMat33(dir, &D_006D7780[SHARED_MOTIONS(o)].x, mat);
         func_003404F0(&o->pos.x, &last->pos.x, dir);
         o->target = o->pos;
         o->unkACC = last->timer;

@@ -195,7 +195,7 @@ void func_005BA2B0(void) {
     gOptions.unk26 = 0;
     gOptions.unk28 = 0;
     gOptions.unk29 = 0;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     memset(&gGame, 0, 0xD4);
 #else
     memset(&gGame, 0, sizeof(gGame));

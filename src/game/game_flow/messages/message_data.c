@@ -310,7 +310,7 @@ void Msg_ReleaseSceneResources(void) {
     DrawObjFull *o;
 
     release_asset_key_range_from_pair_table(0xC);
-    workModel = (u8 *)(0x2FF000 + gOptions.workMemory);
+    workModel = (u8 *)(WORK(0x2FF000) + gOptions.workMemory);
     release_model_parts_and_motion(workModel);
     if (*(void **)(workModel + 0x808) != NULL) {
         clear_model_part_span(*(void **)(workModel + 0x808));

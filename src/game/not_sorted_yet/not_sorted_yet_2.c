@@ -2210,7 +2210,7 @@ void func_005ABB80(void) {
 
     for (t = gEnemyList; t != NULL; t = t->next) {
         reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(t);
-        if (FIELD(t, s32, CHR_VER(0xC94, 0xCB0)) & 2) {
+        if (FIELD(t, s32, ENM_VER(0xC94, 0xCB0)) & 2) {
             transform_terminated_collision_points_by_actor_matrix50_candidate(t);
         } else {
             transform_terminated_model_joint_collision_points_into_world_xyz_candidate(t);

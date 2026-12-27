@@ -246,7 +246,11 @@ Npc *construct_auxiliary_actor_from_owned_template_and_standard_callbacks(u16 mo
     n->unk1A8 = D_006E7C30[0];
     *(Vec4f *)n->unk1AC = *(Vec4f *)*D_006E7C50[0];
     *(Vec4f *)n->unk1BC = *(Vec4f *)n->unk1AC;
+#ifdef VERSION_F1_PAL
+    FIELD(n, s32, CHR(0xCB8)) = (s32)*D_006E7C50[0];
+#else
     n->unkCB8 = (s32)*D_006E7C50[0];
+#endif
     n->unkAB0 = D_0023AE88[0];
     n->unk1D8 = D_006E2480[info->unk4];
     n->unk1DC = n->unkAEC;
@@ -618,8 +622,13 @@ void func_00651340(void) {
             n->status &= VER(~0x4000, ~0x1000000);
         }
         n->unk1028[2] = 0;
+#ifdef VERSION_F1_PAL
+        FIELD(n, u8, CHR(0x1112)) = 0;
+        FIELD(n, u8, CHR(0x1113)) = 0;
+#else
         *(u8 *)&n->unk104C[0xC6] = 0;
         n->unk104C[0xC7] = 0;
+#endif
         n->hasTarget = 0;
         n = n->next;
     }

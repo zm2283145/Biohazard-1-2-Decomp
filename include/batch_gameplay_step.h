@@ -87,10 +87,10 @@ typedef struct {
     StepVec3 curRoot;
     u8 pad508[0x524 - 0x508];
     u8 layerCount;
-    u8 pad525[0xBC8 - 0x525];
-    s16 angA;
-    u8 padBCA[0xCD4 - 0xBCA];
-    s16 angB;
+    u8 pad525[CHR(0xBC8) - 0x525];
+    s16 angA;                        /* 0xBC8 */
+    u8 padBCA[CHR(0xCD4) - CHR(0xBC8) - 2];
+    s16 angB;                        /* 0xCD4 */
 } DirPoseActor;
 
 typedef struct {
@@ -270,10 +270,10 @@ typedef struct {
     StepVec3 curRoot;
     u8 pad508[0x524 - 0x508];
     u8 layerCount;
-    u8 pad525[0xBC8 - 0x525];
-    s16 angA;
-    u8 padBCA[0xCD4 - 0xBCA];
-    s16 angB;
+    u8 pad525[CHR(0xBC8) - 0x525];
+    s16 angA;                        /* 0xBC8 */
+    u8 padBCA[CHR(0xCD4) - CHR(0xBC8) - 2];
+    s16 angB;                        /* 0xCD4 */
 } DirPoseActor;
 
 typedef struct {
@@ -453,10 +453,10 @@ typedef struct {
     StepVec3 curRoot;
     u8 pad508[0x524 - 0x508];
     u8 layerCount;
-    u8 pad525[VER(0xBC8, 0xBC8) - VER(0x525, 0x525)];
-    s16 angA;
-    u8 padBCA[0xCD4 - 0xBCA];
-    s16 angB;
+    u8 pad525[CHR(0xBC8) - 0x525];
+    s16 angA;                        /* 0xBC8 */
+    u8 padBCA[CHR(0xCD4) - CHR(0xBC8) - 2];
+    s16 angB;                        /* 0xCD4 */
 } DirPoseActor;
 
 typedef struct {

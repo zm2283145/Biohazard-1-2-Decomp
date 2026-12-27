@@ -196,7 +196,7 @@ void consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candida
     flmatInit(m);
     func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
     if (FIELD(t, u8, CHR(0xBA3)) != 0) {
-        flQuatCnv((f32 *)((u8 *)t + 0xD18), q);
+        flQuatCnv((f32 *)((u8 *)t + ENM(0xD18)), q);
         flmatMul33_2(m, q);
     }
     flvecApplyMat33(w, d->local, m);

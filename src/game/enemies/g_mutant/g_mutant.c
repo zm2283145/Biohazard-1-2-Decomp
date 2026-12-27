@@ -359,7 +359,7 @@ s8 GMutant_LookBehind(Thing *t) {
             t->rot[1] ^= -0x8000;
             return gLoopIndex;
         }
-        p += VER(0x10E0, 0x1100);
+        p += CHARACTER_SIZE;
     }
     t->rot[1] ^= -0x8000;
     return -1;

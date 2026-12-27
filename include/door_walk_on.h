@@ -33,7 +33,7 @@ typedef struct {
 } EnemySlotRow;
 
 typedef struct {
-    u8 pad[VER(0xFDC, 0xFFC)];
+    u8 pad[CHR_VER(0xFDC, 0xFFC)];
     f32 goal[3];
 } NpcAimGoal;
 

@@ -412,7 +412,11 @@ void Effect_RunStepOrEndIfTargetGone(Obj250L *e) {
     if (p == NULL || gOptionsRoom[0] != p->room) {
         e->act[0] = 2;
         if (p != NULL) {
+#ifdef VERSION_F1_PAL
+            FIELD(p, u8, ENM(0xD33)) = 0;       /* the target is an enemy: 0x18 further on */
+#else
             p->unkD33[0] = 0;
+#endif
         }
     }
     jtbl_006D4EC0[e->act[0]](e);

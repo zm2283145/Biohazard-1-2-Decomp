@@ -902,7 +902,7 @@ void actor_action_one_states45_5c_consume(DrawObjFull *o) {
     case 2:
         tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         /* match: the first read at 0xC48 as an integer address keeps the later store from sharing its base */
-        left = *(f32 *)((s32)o + 0xC48) - flAbs(o->rootMove[1]);
+        left = *(f32 *)((s32)o + CHR(0xC48)) - flAbs(o->rootMove[1]);
         FIELD(o, f32, CHR(0xC48)) = left;
         if (left <= 0.0f) {
             o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;

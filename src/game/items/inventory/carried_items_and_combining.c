@@ -565,7 +565,7 @@ void consume_matching_primary_inventory(DrawObjFull *o, u16 item) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        id = ((u8 *)o)[VER(0xC84, 0xC94) + i];
+        id = ((u8 *)o)[CHR_VER(0xC84, 0xC94) + i];
         if (id != 0) {
             it = &gRoomItems[id];
             if (it->itemId == item && (ItemSlot_TypeInfo(it)->flags & 0x200) != 0) {
@@ -595,7 +595,7 @@ void destroy_first_matching_inventory_content(DrawObjFull *o, u16 item) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        id = ((u8 *)o)[0xC84 + i];
+        id = ((u8 *)o)[CHR(0xC84) + i];
         if (id != 0) {
             it = &gRoomItems[id];
             if (it->itemId == item) {
@@ -607,7 +607,7 @@ void destroy_first_matching_inventory_content(DrawObjFull *o, u16 item) {
     }
     if (((u8 *)o)[CHR(0xB98)] == 6) {
         for (i = 1; i < 32; i++) {
-            id = ((u8 *)o)[0xC88 + i];
+            id = ((u8 *)o)[CHR(0xC88) + i];
             if (id != 0) {
                 it = &gRoomItems[id];
                 if (it->itemId == item) {
