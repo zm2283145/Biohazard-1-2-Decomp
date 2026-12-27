@@ -184,6 +184,8 @@ u32 *append_file_clut_upload_reference(u8 *o, u32 *p) {
    at 0x5C0 bytes.
    File 2 keeps where each copy starts as an offset into the record.
    Both games. */
+#define V200_RECORD 0x31E728
+
 void func_006AB010(void *buf) {
     void **blocks;
     Restore *r;
@@ -203,6 +205,15 @@ void func_006AB010(void *buf) {
     r->src1 = (u8 *)0x600;
     memcpy((u8 *)r + 0x680, gPositionRecords, 0x200);
     r->src2 = (u8 *)0x680;
+#elif defined(VERSION_F1_US_200)
+    /* SLUS_207.65 v2.00 notes where the copies lie in one fixed record in the main program, at 0x31E728, whatever
+       record it fills. */
+    memcpy((u8 *)r + 0x40, blocks[0], r->len);
+    r->src0 = (u8 *)(V200_RECORD + 0x40);
+    memcpy((u8 *)r + 0x600, blocks[6], 0x80);
+    r->src1 = (u8 *)(V200_RECORD + 0x600);
+    memcpy(r->src2 = (u8 *)r + 0x680, gPositionRecords, 0x200);
+    r->src2 = (u8 *)(V200_RECORD + 0x680);
 #else
     r->src0 = (u8 *)r + 0x40;
     r->src1 = (u8 *)r + 0x600;
@@ -216,6 +227,8 @@ void func_006AB010(void *buf) {
 /* Copies three blocks of inventory menu data from a record into their work areas. File 2's record keeps where each
    block starts as an offset into it.
    File 1 only. */
+/* SLUS_207.65 v2.00 differs here and is not fitted yet: for a record other than the fixed one it first sets the
+   three places to the record's own blocks (+0x40, +0x600, +0x680), then copies as below. */
 void func_006AB0C0(Restore *r) {
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     u32 *h = (u32 *)r; /* the length, then the three offsets */

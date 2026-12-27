@@ -269,7 +269,7 @@ void Scenario_LoadAllResources(void) {
    Both games. */
 void Loading_ShowStatusOnce(void) {
     if (gOptions.unk3E == 0) {
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US_200)   /* SLUS_207.65 v2.00 clears the colour too */
         set_background_colour(0);
 #endif
         Loading_DrawPictureThrice();

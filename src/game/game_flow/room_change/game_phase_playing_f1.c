@@ -28,6 +28,12 @@ s32 Game_IsScenarioEnding(void);
    message (4), the room change (3), the end of the scenario (12) or the exit (15) when asked.
    File 1 only. */
 void GamePhase_Playing(void) {
+#ifdef VERSION_F1_US_200
+    /* SLUS_207.65 v2.00 asks setting 0x54 first, and closes the map when it is set. */
+    if (disabled_feature_query_zero(0x54) != 0) {
+        goto no_map;
+    }
+#endif
     if (gGame.mapOpen != 0) {
         func_006AE420(4, gGame.playerNo);
         gameplay_ui_update_dispatch();
@@ -40,6 +46,12 @@ void GamePhase_Playing(void) {
         }
         goto map;
     }
+#ifdef VERSION_F1_US_200
+    goto play;
+no_map:
+    gGame.mapOpen = 0;
+play:
+#endif
     Game_UpdateFrame();
     if (Msg_IsUp() != 0) {
         goto play_msg;
@@ -69,6 +81,11 @@ void GamePhase_Playing(void) {
         goto unk29_end;
     }
 map:
+#ifdef VERSION_F1_US_200
+    if (disabled_feature_query_zero(0x54) != 0) {
+        return;
+    }
+#endif
     if (get_session_mode_byte() != 1 && D_0023BB98 == 0) {
         if (FIELD(&gGame, u8, 0xC7) == 1) {
             gGame.mapOpen = 1;
