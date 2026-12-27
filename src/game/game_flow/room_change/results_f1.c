@@ -541,6 +541,18 @@ void ResultScreen_DrawStatsPage(void) {
    the first one shown.
    File 1 only. */
 void ResultScreen_DrawEventList(void) {
+#ifdef VERSION_F1_US
+    /* match: the disc's code needs this order of the locals */
+    s16 *pos;
+    s32 item;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 end;
+    u8 *name;
+    char text[64];
+    s32 page;
+#else
     char text[64];
     s32 item;
     s32 i;
@@ -550,6 +562,7 @@ void ResultScreen_DrawEventList(void) {
     u8 *name;
     s16 *pos;
     s32 page;
+#endif
 
     ResultScreen_DrawFrame();
     ScreenSprites_Draw(D_006DA0B0, 1, 0xFFB712FF, 0);

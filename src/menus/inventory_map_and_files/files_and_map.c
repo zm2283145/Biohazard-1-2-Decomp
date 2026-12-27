@@ -256,6 +256,29 @@ s32 load_files_screen_data(void) {
 #pragma push
 #pragma optimization_level 4 /* match: -O4 schedules spark modulo and DMA upload loop */
 void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
+#ifdef VERSION_F1_US
+    /* match: the disc's code needs this order of the locals */
+    FilesBackground *bg = gFilesBackground;
+    s32 vtbp;
+    u8 *b;
+    u8 *q;
+    FileBgPart *e;
+    s32 w;
+    s32 ofs;
+    s32 h;
+    s32 etbp;
+    u32 *c;
+    u8 *p;
+    s32 i;
+    s32 j;
+    s32 bw;
+    s32 x;
+    u32 *src;
+    u8 *vsrc;
+    FilesBackground *b8;
+    FilesBackground *bo;
+    s32 i2;
+#else
     FilesBackground *bg = gFilesBackground;
     u32 *src;
     u8 *b;
@@ -276,6 +299,7 @@ void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
     FilesBackground *b8;
     FilesBackground *bo;
     s32 i2;
+#endif
 
     if (bg == NULL) {
         return;
