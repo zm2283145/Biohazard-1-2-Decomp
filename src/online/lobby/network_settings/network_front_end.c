@@ -460,7 +460,14 @@ s32 connect_to_network(void) {
         gNetCommonTimer[0] = D_0031F86D[0];
         switch (state) {
         case 2:
+#ifdef VERSION_F1_US    /* US File 1 stops the music and ends in a step of its own */
+            Ncm_spr_kill_all();
+            begin_immediate_text_list();
+            stop_music();
+            gNetCommonStep[0] = 10;
+#else
             gNetCommonStep[0]++;
+#endif
             break;
         case 4:
             gNetCommonSub[0] = 0;
@@ -469,10 +476,23 @@ s32 connect_to_network(void) {
         }
         result = 0;
         break;
+#ifdef VERSION_F1_US
+    case 10:
+        Ncm_spr_kill_all();
+        result = 1;
+        begin_immediate_text_list();
+        break;
+    case 2:
+        Ncm_spr_kill_all();
+        result = 1;
+        begin_immediate_text_list();
+        break;
+#else
     case 2:
         Ncm_spr_kill_all();
         result = 1;
         break;
+#endif
     case 3:
         if (func_00598B80() != 0) {
             gNetCommonStep[0]++;
@@ -481,6 +501,9 @@ s32 connect_to_network(void) {
     case 4:
         Ncm_spr_kill_all();
         result = -1;
+#ifdef VERSION_F1_US
+        begin_immediate_text_list();
+#endif
         break;
     }
     return result;
@@ -514,6 +537,9 @@ s32 open_portal_page(void) {
 
     switch (gNetCommonStep[0]) {
     case 0:
+#ifdef VERSION_F1_US    /* US File 1 clears the text list first */
+        begin_immediate_text_list();
+#endif
         gNetCommonStep[0]++;
         gNetCommonTimer[0] = 0xA;
     case 1:
