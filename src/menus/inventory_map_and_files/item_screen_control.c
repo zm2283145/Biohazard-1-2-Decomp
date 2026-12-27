@@ -252,7 +252,7 @@ s32 ItemMenu_RunScreen(InvCell *cell) {
                     D_0023BFBC->step = 1;
                     clear_item_message();
                     request_bank_zero_sound_event_zero();
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
                     goto close;
 #else
                     return 1;

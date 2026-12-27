@@ -1057,7 +1057,9 @@ void Face_UpdateEyes(DrawObjFull *o, u8 n) {
     s32 count;
     u8 *eyes;
     s32 end;
+#if !defined(VERSION_F1_PAL) && !defined(VERSION_F1_US)
     s16 k;
+#endif
     s32 ki;
     s16 *l;
     s16 i;
@@ -1065,6 +1067,9 @@ void Face_UpdateEyes(DrawObjFull *o, u8 n) {
     s16 limIdx;
     s16 b;
     s16 j;
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    s16 k;    /* match: the US and PAL File 1 discs keep k in memory and j in a register, the other way round */
+#endif
     FlBone **bp;
     f32 *e;
     f32 ry;
@@ -1595,11 +1600,11 @@ s32 Player_UpdateVirus(DrawObjFull *o) {
 #endif
     f32 t;
     u32 max;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     u32 nv;
 #endif
 
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     if (disabled_feature_query_zero(8) != 0) {
         return 0;
     }
@@ -1852,7 +1857,7 @@ s32 Player_UpdateVirus(DrawObjFull *o) {
         }
         return 1;
     }
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     nv = cur;
     notify_progression_gauge_threshold_crossings_candidate(o, o->virus, nv);
     o->virus = nv;
@@ -3084,7 +3089,7 @@ void Player_SetStickButtons(DrawObjFull *o) {
     hold = 1;
     walk = hold;
     eight = 0;
-#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
     if (o->unkBD0 || D_0048C01D[0]) {    /* SLES_515.89 has File 2's test */
 #else
     if (o->unkBD0 || ((o->status & 0x80) && D_0048C01D[0])) {
@@ -3622,7 +3627,7 @@ void Char_TakePendingHit(DrawObjFull *o) {
     s16 hp;
     s32 id;
 
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
     if (gGame.unk28 != 0 || gGame.unkBD != 0) {
 #else
     if (gGame.unk28 != 0) {
@@ -4524,7 +4529,7 @@ void Char_StepWalkLayer(DrawObjFull *o) {
     activate_actor_animation_track_banks(o)
 
 /* SLES_515.89 also stops waiting once the virus is full, as File 2 does. */
-#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 #define PICK_UP_TIME_IS_UP(o) ((o)->timer1 == 0 || (u32)(o)->virus >= gVirusMax[(o)->character])
 #else
 #define PICK_UP_TIME_IS_UP(o) ((o)->timer1 == 0)

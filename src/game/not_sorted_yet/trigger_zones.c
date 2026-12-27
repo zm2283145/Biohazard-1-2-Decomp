@@ -349,7 +349,7 @@ void VER_LABEL(func_00590D90, CollisionProxy_LoadRoomRecords)(s32 *f) {
             D_00470090.entries[a->p.w[0]][0x14] = d->type;
             create_inactive_type85_proxy(a);
             a->on = 1;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
             if (gOptions.scenario == 1 && gOptions.room == 1) {
                 a->on = 0;
             }

@@ -912,6 +912,9 @@ void open_found_file(s32 n) {
     ((UiTail *)D_0023BFBC)->unk307E = 0;
     ((UiTail *)D_0023BFBC)->unk307F = 0;
     ((UiTail *)D_0023BFBC)->unk3100 = NULL;
+#ifdef VERSION_F1_PAL
+    *((u8 *)D_0023BFBC + MENU_AT(0x3077)) = 0xFF;    /* SLES_515.89 also keeps the file's number */
+#endif
     p = (s32 *)D_0023BFB4;
     base = (u8 *)p;
     if (p != NULL) {
@@ -921,6 +924,9 @@ void open_found_file(s32 n) {
             for (i = 0; i < ((UiTail *)D_0023BFBC)->unk3078; i++) {
                 if (FlagBank_Test(i) == 1) {
                     if (k == n) {
+#ifdef VERSION_F1_PAL
+                        *((u8 *)D_0023BFBC + MENU_AT(0x3077)) = i;
+#endif
                         break;
                     }
                     k++;
@@ -931,6 +937,9 @@ void open_found_file(s32 n) {
             for (i = 0; i < n; i++) {
                 p = (s32 *)(base + *p);
             }
+#ifdef VERSION_F1_PAL
+            *((u8 *)D_0023BFBC + MENU_AT(0x3077)) = n;
+#endif
         }
         len = p[0];
         flags = p[1];

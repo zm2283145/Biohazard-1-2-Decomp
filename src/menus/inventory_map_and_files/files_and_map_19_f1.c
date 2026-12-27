@@ -438,6 +438,9 @@ void update_file_reader_page(void) {
             LIST->unk3074 = 0;
             LIST->unk3075 = 0;
             LIST->row = 0;
+#ifdef VERSION_F1_PAL
+            *((u8 *)D_0023BFBC + MENU_AT(0x3077)) = 0xFF;    /* SLES_515.89: no file open yet */
+#endif
             LIST->count = (u8)count_found_files();
             LIST->scroll = 0;
             menu->step++;

@@ -135,9 +135,15 @@ DrawObjFull *user;
     ItemSlot *s;
 
     s = &gRoomItems[(u8)item];
+#ifdef VERSION_F1_PAL
+    s->flags &= ~0x40;    /* SLES_515.89 marks (0x40) an item that could not be used */
+#endif
     r = 0;
     res = 0;
     if (s->active == 0 || s->count <= 0) {
+#ifdef VERSION_F1_PAL
+        s->flags |= 0x40;
+#endif
         return 0;
     }
     if (s->owner != 0) {
@@ -147,6 +153,11 @@ DrawObjFull *user;
         }
         if (s->count > 0 && r) {
             if (r == 1) {
+#ifdef VERSION_F1_PAL
+                if (disabled_feature_query_zero(0x4E) != 0) {    /* SLES_515.89: a setting that keeps the count */
+                    s->count++;
+                }
+#endif
                 s->count--;
             }
             res = 1;
@@ -194,6 +205,11 @@ DrawObjFull *user;
         }
         if (s->count > 0 && r) {
             if (r == 1) {
+#ifdef VERSION_F1_PAL
+                if (disabled_feature_query_zero(0x4E) != 0) {    /* SLES_515.89: a setting that keeps the count */
+                    s->count++;
+                }
+#endif
                 s->count--;
             }
             res = 1;

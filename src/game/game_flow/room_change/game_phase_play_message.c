@@ -184,7 +184,7 @@ void GamePhase_PlayMessage(void) {
         AdxDelete__Fv();
         select_font6_reset_text_workspace();
         ItemSlot_ClearAllReservations();
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
         func_0068B8E0();
 #endif
         service_room_entity_owner_changes_and_flush_queued_payloads();

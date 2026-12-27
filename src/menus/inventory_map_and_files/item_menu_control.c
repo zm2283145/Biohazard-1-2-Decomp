@@ -593,8 +593,13 @@ static void reset_selected_player_if_unlisted(void) {
     u8 *owner;
     UiScreen *p;
 
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    sel = gGamePlayerNo[0];    /* SLES_515.89 reads these the other way round */
+    p = D_0023BFBC;
+#else
     p = D_0023BFBC;
     sel = gGamePlayerNo[0];
+#endif
     if (p->sel != sel) {
         owner = &p->sel;
         for (i = 0; i < 4; i++) {

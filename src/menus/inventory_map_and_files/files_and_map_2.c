@@ -174,7 +174,7 @@ s32 find_next_map_view(void) {
     return -1;
 }
 
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 /* Writes the scrolling texture coordinates of the item message background.
    File 2 (File 1 keeps a static copy in files_sparks_f1.c). */
 #ifndef VERSION_F2
@@ -281,7 +281,7 @@ u32 *build_file_icon_packet(FileIcon *icon, u32 *p, u32 src, s32 clutIndex) {
 }
 
 /* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_background_f2.c. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 /* write_dma_tag: write DMA copy tag.
    Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
    File 2 (File 1 keeps a static copy in files_sparks_f1.c).

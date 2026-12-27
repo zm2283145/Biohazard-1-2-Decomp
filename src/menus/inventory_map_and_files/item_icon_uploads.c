@@ -76,7 +76,7 @@ void append_consecutive_item_icon_uploads(s32 first, s32 palette, s32 count, s32
 
 /* Whether the scenario's rooms are on the map.
    Both games. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
 #define HAS_ROOM_MAPS (scenario_silences_map_close() == 0)
 #else
 #define HAS_ROOM_MAPS \
@@ -117,7 +117,7 @@ s32 Map_DrawFloor(s32 floor, s32 x, s32 y, f32 size, f32 scale) {
     gMapDefinition->left = 0;
     gMapDefinition->bottom = 0;
     gMapDefinition->top = 0;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     gMapDefinition->room = -1;
 #endif
     for (i = 0; i < 64; i++) {
@@ -232,7 +232,7 @@ s32 Map_DrawFloor(s32 floor, s32 x, s32 y, f32 size, f32 scale) {
             s8 *src;
             s8 *dst;
 
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
             gMapDefinition->room = room->id;
 #endif
             if (gOptions.unk3D == 0) {

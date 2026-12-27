@@ -13,7 +13,7 @@ extern MapView *gMapDefinition;
 extern MapState gMapScreen;
 extern PositionRecord gPositionRecords[];
 extern DrawObjFull gPlayers[8];
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)    /* SLES_515.89 keeps the map file's address as File 2 does */
 /* The room map file (File 1: gOptions.mapBuf). */
 extern s32 gMapFile[];
 #endif
@@ -24,7 +24,7 @@ s8 *strchr(const s8 *s, s32 c);
 
 /* What is at an offset in the map file.
    Both games. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)    /* SLES_515.89 keeps the map file's address as File 2 does */
 #define MAP_FILE_AT(at) ((at) + gMapFile[0])
 #else
 #define MAP_FILE_AT(at) ((at) + (s32)gOptions.mapBuf)
@@ -46,7 +46,7 @@ extern MapView *gMapDefinition;
 extern MapState gMapScreen;
 extern PositionRecord gPositionRecords[];
 extern DrawObjFull gPlayers[8];
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)    /* SLES_515.89 keeps the map file's address as File 2 does */
 /* The room map file (File 1: gOptions.mapBuf). */
 extern s32 gMapFile[];
 #endif
@@ -57,7 +57,7 @@ s8 *strchr(const s8 *s, s32 c);
 
 /* What is at an offset in the map file.
    Both games. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)    /* SLES_515.89 keeps the map file's address as File 2 does */
 #define MAP_FILE_AT(at) ((at) + gMapFile[0])
 #else
 #define MAP_FILE_AT(at) ((at) + (s32)gOptions.mapBuf)
@@ -85,7 +85,7 @@ extern MapView *gMapDefinition;
 extern MapState gMapScreen;
 extern PositionRecord gPositionRecords[];
 extern DrawObjFull gPlayers[8];
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)    /* SLES_515.89 keeps the map file's address as File 2 does */
 /* The room map file (File 1: gOptions.mapBuf). */
 extern s32 gMapFile[];
 #endif
@@ -96,7 +96,7 @@ s8 *strchr(const s8 *s, s32 c);
 
 /* What is at an offset in the map file.
    Both games. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)    /* SLES_515.89 keeps the map file's address as File 2 does */
 #define MAP_FILE_AT(at) ((at) + gMapFile[0])
 #else
 #define MAP_FILE_AT(at) ((at) + (s32)gOptions.mapBuf)

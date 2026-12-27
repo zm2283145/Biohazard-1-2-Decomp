@@ -249,7 +249,7 @@ void display_two_cached_confirmation_strings(u16 color) {
 }
 
 /* How wide a cell of the box below is. SLES_515.89 draws them half as wide. */
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 #define GRID_CELL_WIDTH 12
 #else
 #define GRID_CELL_WIDTH 24

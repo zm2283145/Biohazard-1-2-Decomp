@@ -450,7 +450,11 @@ void func_00637ED0(DrawObjFull *o) {
             }
         }
     }
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    if (!(o->status & 4) && !(o->flags & 0x20000000)) {
+#else
     if (!(o->status & 4)) {
+#endif
         o->status &= ~0x18;
         Char_Recover(o, 5);
         o->status &= ~0x80;

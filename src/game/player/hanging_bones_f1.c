@@ -50,7 +50,7 @@ void Char_UpdateHangingBones(DrawObjFull *o) {
     s8 *ids;
 
     if (o->character == 7 && o->costume == 0 && o->npcModel == 0) {
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
         if (o->form == 1) {    /* SLES_515.89 chooses between the two, with no default first */
             ids = D_0023ABF0;
         } else {

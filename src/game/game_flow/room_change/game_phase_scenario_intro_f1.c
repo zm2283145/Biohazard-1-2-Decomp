@@ -157,6 +157,11 @@ void GamePhase_ScenarioIntro(void) {
             g->step2 = 1;
         }
         Msg_RunFrame();
+#ifdef VERSION_F1_PAL
+        if (g->step2 == 0) {    /* SLES_515.89 waits here until the film has started */
+            break;
+        }
+#endif
         if (get_session_mode_byte() == 1) {
             n = 0;
             for (i = 0; i < D_0023BE14; i++) {

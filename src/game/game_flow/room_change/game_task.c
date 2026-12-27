@@ -184,7 +184,7 @@ void GamePhase_Enter(s8 state) {
 void GamePhase_Start(void) {
     switch (gGame.step) {
     case 0:
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
         D_0023BE98 = 0;    /* SLES_515.89 clears the two the other way round */
         gOptions.unk19 = 0;
 #else

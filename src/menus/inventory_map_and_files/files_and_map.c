@@ -613,7 +613,7 @@ void list_room_map_parts(s32 room, s32 *parts) {
     if (gMapScreen.unk18 == NULL) {
         return;
     }
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     /* File 2 lists them in the scenarios where the map can be closed (scenario_silences_map_close says no). */
     if (scenario_silences_map_close() == 0) {
 #else

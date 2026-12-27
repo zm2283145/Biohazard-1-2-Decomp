@@ -60,7 +60,7 @@ void Map_DrawDoors(s32 floor, s32 x, s32 y, f32 size, f32 scale) {
             drawn[i] = 0xFF;
         }
         for (i = 0; i < nparts; part++, i++) {
-#ifndef VERSION_F2
+#if !defined(VERSION_F2) && !defined(VERSION_F1_PAL)
             if (part->room == 0) {
                 continue;
             }

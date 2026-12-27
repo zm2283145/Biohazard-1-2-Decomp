@@ -59,7 +59,19 @@ void Char_StepStruck(DrawObjFull *o) {
         }
         switch (o->hitterType) {
         case 9:
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+            switch (o->hitterOwnerType) {    /* SLES_515.89 looks up who owns the thing that hit, as File 2 does */
+            case 0:
+            case 1:
+                by = Char_Get(o->hitterOwnerType, o->hitterOwnerIndex);
+                break;
+            default:
+                by = o->partner;
+                break;
+            }
+#else
             by = o->partner;
+#endif
             break;
         default:
             by = Char_Get(o->hitterType, o->hitterIndex);

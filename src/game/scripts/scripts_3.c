@@ -367,7 +367,8 @@ void clear_second_script_flag_in_selected(u32 n) {
    1 a per-player flag, 2 an event flag (told as the scene's).
    Both games. */
 #ifdef VERSION_F2_PAL
-/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+/* script_op_route_global: room script command, route global.
+   The PAL build reads the list into locals through a stepping copy of its pointer. */
 s32 script_op_route_global(u32 *args) {
     u32 *q = args;
     u32 a0 = *q++;
@@ -425,7 +426,8 @@ s32 script_op_route_global(u32 *args) {
    told to the others too.
    Both games. */
 #ifdef VERSION_F2_PAL
-/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+/* script_op_route_second_context: room script command, route second context.
+   The PAL build reads the list into locals through a stepping copy of its pointer. */
 s32 script_op_route_second_context(u32 *args) {
     u32 *q = args;
     u32 a0 = *q++;

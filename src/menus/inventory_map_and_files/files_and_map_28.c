@@ -195,7 +195,7 @@ void func_006AB010(void *buf) {
     if (r->len >= 0x5C0) {
         r->len = 0x5C0;
     }
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     /* File 2 keeps where each copy starts as an offset into the record */
     memcpy((u8 *)r + 0x40, blocks[0], r->len);
     r->src0 = (u8 *)0x40;
@@ -217,7 +217,7 @@ void func_006AB010(void *buf) {
    block starts as an offset into it.
    File 1 only. */
 void func_006AB0C0(Restore *r) {
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     u32 *h = (u32 *)r; /* the length, then the three offsets */
     u8 *base = (u8 *)r;
 

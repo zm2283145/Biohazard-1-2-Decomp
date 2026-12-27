@@ -417,7 +417,8 @@ s32 Scr_FlagOp(u32 *args) {
    Op 0x0C: sets/clears (args[2]) bit args[1] of gGlobalFlags (args[0] 0) or D_0048ACD0
    Both games. */
 #ifdef VERSION_F2_PAL
-/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+/* Scr_SetFlag: room script command set flag.
+   The PAL build reads the list into locals through a stepping copy of its pointer. */
 s32 Scr_SetFlag(u32 *args) {
     u32 *q = args;
     u32 a0 = *q++;
