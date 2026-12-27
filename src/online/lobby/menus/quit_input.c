@@ -45,7 +45,7 @@ void QuitMenu_ReadInput(void) {
         gBrowserSub->dlgMode = 0;
         gBrowserWork->dlgPointerState = 1;
     }
-    if ((PRESSED & 0x20) || KEY == 0x28) {
+    if ((PRESSED & NET_PAD_OK) || KEY == 0x28) {
         play_confirm_sound();
         if (gBrowserState->page == 8) {
             return;

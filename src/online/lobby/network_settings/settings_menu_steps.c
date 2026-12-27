@@ -4,6 +4,7 @@
    settings list (settings_list_steps.c) and the questions on leaving. Built with an older compiler (3.0.3) than the
    rest. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "netwk_yn.h"
 #include "capcom/yn.h"
 #include "collection_f2.h"
@@ -166,11 +167,11 @@ s32 run_settings_screens(void) {
         return gNetSettingsWork->changed + 1;
     case 7:
         gNetSettingsWork->timer++;
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             gNetSettingsWork->msg = 0;
             request_network_menu_sound_event_one();
             gNetSettingsStep = 5;
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             if (gNetSettingsWork->unk1F != 0) {
                 request_net_menu_sound_0a();
                 end_settings_screens();
@@ -192,7 +193,7 @@ s32 run_settings_screens(void) {
         break;
     case 8:
         gNetSettingsWork->timer++;
-        if ((gMenuPad.pressed & 0x20) || (gMenuPad.pressed & 0x10)) {
+        if ((gMenuPad.pressed & NET_PAD_OK) || (gMenuPad.pressed & NET_PAD_BACK)) {
             request_net_menu_sound_0a();
             end_settings_screens();
             gNetCommonCursor[0] = 0;
@@ -200,7 +201,7 @@ s32 run_settings_screens(void) {
         }
         break;
     case 9:
-        if ((gMenuPad.pressed & 0x20) || (gMenuPad.pressed & 0x10)) {
+        if ((gMenuPad.pressed & NET_PAD_OK) || (gMenuPad.pressed & NET_PAD_BACK)) {
             gNetSettingsStep = 5;
             gNetSettingsWork->msg = 0;
             request_net_menu_sound_0a();

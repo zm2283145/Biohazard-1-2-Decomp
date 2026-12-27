@@ -6,6 +6,7 @@
 #include "capcom/html.h"
 #include "capcom/texture.h"
 #include "capcom/heap.h"
+#include "netwk_ver.h"
 
 extern s32 gOptionsWorkMemory[];
 void apply_saved_options(void);
@@ -51,22 +52,30 @@ s32 load_net_settings_from_card(void) {
     case 0:
         net_common_w.unk4 = 0x14;
         net_common_w.step2++;
+#ifdef VERSION_F1_US    /* US File 1 clears the work's two bytes first */
+        net_common_w.unk3 = 0;
+        net_common_w.unk79 = 0;
+        err_status_no_card = 0;
+        err_status_no_file = 0;
+        err_status_ng_err = 0;
+#else
         err_status_no_card = 0;
         err_status_no_file = 0;
         err_status_ng_err = 0;
         net_common_w.unk3 = 0;
         net_common_w.unk79 = 0;
+#endif
         McActInit(0);
         break;
     case 1:
-        Ncm_mssage_disp_req(0x7B);
+        Ncm_mssage_disp_req(NET_MSG(0x7B));
         if (--net_common_w.unk4 > 0) {
             net_common_w.step2++;
             McActSave0Set(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000, 1);
         }
         break;
     case 2:
-        Ncm_mssage_disp_req(0x7B);
+        Ncm_mssage_disp_req(NET_MSG(0x7B));
         McActMain();
         net_common_w.unk6 = McActResult();
         switch (net_common_w.unk6) {
@@ -101,7 +110,7 @@ s32 load_net_settings_from_card(void) {
         }
         break;
     case 3:
-        Ncm_mssage_disp_req(0x7C);
+        Ncm_mssage_disp_req(NET_MSG(0x7C));
         if (--net_common_w.unk4 > 0) {
             net_common_w.step2++;
             McActLoadSet(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
@@ -137,7 +146,7 @@ s32 load_net_settings_from_card(void) {
         }
         break;
     case 5:
-        Ncm_mssage_disp_req(0x7D);
+        Ncm_mssage_disp_req(NET_MSG(0x7D));
         if (--net_common_w.unk4 <= 0) {
             net_common_w.step2++;
         } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
@@ -148,14 +157,14 @@ s32 load_net_settings_from_card(void) {
         r = 1;
         break;
     case 0xA:
-        Ncm_mssage_disp_req(0x80);
+        Ncm_mssage_disp_req(NET_MSG(0x80));
         if (--net_common_w.unk6 <= 0) {
             net_common_w.step2++;
             net_common_w.unk4 = 0x12C;
         }
         break;
     case 0xB:
-        Ncm_mssage_disp_req(0x80);
+        Ncm_mssage_disp_req(NET_MSG(0x80));
         if (--net_common_w.unk4 <= 0) {
             net_common_w.step2++;
         } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
@@ -166,14 +175,14 @@ s32 load_net_settings_from_card(void) {
         r = -1;
         break;
     case 0x14:
-        Ncm_mssage_disp_req(0x7F);
+        Ncm_mssage_disp_req(NET_MSG(0x7F));
         if (--net_common_w.unk6 <= 0) {
             net_common_w.step2++;
             net_common_w.unk4 = 0x12C;
         }
         break;
     case 0x15:
-        Ncm_mssage_disp_req(0x7F);
+        Ncm_mssage_disp_req(NET_MSG(0x7F));
         if (--net_common_w.unk4 <= 0) {
             net_common_w.step2++;
         } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
@@ -184,14 +193,14 @@ s32 load_net_settings_from_card(void) {
         r = -1;
         break;
     case 0x1E:
-        Ncm_mssage_disp_req(0x7E);
+        Ncm_mssage_disp_req(NET_MSG(0x7E));
         if (--net_common_w.unk6 <= 0) {
             net_common_w.step2++;
             net_common_w.unk4 = 0x12C;
         }
         break;
     case 0x1F:
-        Ncm_mssage_disp_req(0x7E);
+        Ncm_mssage_disp_req(NET_MSG(0x7E));
         if (--net_common_w.unk4 <= 0) {
             net_common_w.step2++;
         } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
@@ -202,14 +211,14 @@ s32 load_net_settings_from_card(void) {
         r = -1;
         break;
     case 0x28:
-        Ncm_mssage_disp_req(0x86);
+        Ncm_mssage_disp_req(NET_MSG(0x86));
         if (--net_common_w.unk6 <= 0) {
             net_common_w.step2++;
             net_common_w.unk4 = 0x12C;
         }
         break;
     case 0x29:
-        Ncm_mssage_disp_req(0x7E);
+        Ncm_mssage_disp_req(NET_MSG(0x7E));
         if (--net_common_w.unk4 <= 0) {
             net_common_w.step2++;
         } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {

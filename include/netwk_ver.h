@@ -94,6 +94,22 @@ int measure_text_width(); /* no parameter list: the files that use it declare it
 #define US_F1(us, other) (other)
 #endif
 
+/* A constant that only US File 1 (VERSION_F1_US) changed, written Japanese value first. Unlike US_F1 it leaves the
+   US and PAL builds of File 2 with the Japanese value. */
+#ifdef VERSION_F1_US
+#define F1_US(jp, us) (us)
+#else
+#define F1_US(jp, us) (jp)
+#endif
+
+/* The lobby's confirm and back buttons in the pressed mask. US File 1 swapped them. */
+#define NET_PAD_OK F1_US(0x20, 0x10)
+#define NET_PAD_BACK F1_US(0x10, 0x20)
+
+/* The number of a network settings message (Ncm_mssage_disp_req). US File 1 put four more messages in front of
+   0x5A; the numbers up to 0x10 are the same. */
+#define NET_MSG(n) ((n) + F1_US(0, 4))
+
 /* A friend row: a member id (0x10 bytes in US File 1, 8 elsewhere), a 0x10-byte name, then 0x18 bytes more.
    The list holds 0x32 rows (SLUS_207.65 0x5D7600 steps 0x38 a row). */
 #define NET_ID_LEN US_F1(0x10, 8)

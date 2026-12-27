@@ -2,6 +2,7 @@
 /* NETWK.BIN: the list of saved network settings: reading it from the memory card, going from
    one settings screen to another, and drawing the parts of the current screen. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_yn.h"
 #include "capcom/yn.h"
@@ -147,7 +148,7 @@ s32 offer_stored_settings(void) {
         gNetSettingsWork->msg = 0;
         return -1;
     case 4:
-        if (gMenuPad.pressed & 0x20) {
+        if (gMenuPad.pressed & NET_PAD_OK) {
             gNetSettingsWork->step = 0;
             gNetSettingsWork->msg = 0;
             request_net_menu_sound_0a();
@@ -155,7 +156,7 @@ s32 offer_stored_settings(void) {
         }
         break;
     case 5:
-        if (gMenuPad.pressed & 0x20) {
+        if (gMenuPad.pressed & NET_PAD_OK) {
             gNetSettingsWork->step = 0;
             gNetSettingsWork->msg = 0;
             request_net_menu_sound_0a();
