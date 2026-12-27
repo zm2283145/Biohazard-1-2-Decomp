@@ -58,7 +58,7 @@ typedef struct {
 /* One player's record (stride 0x10E0), seen at its flags word. */
 typedef struct {
     u32 flags;
-    u8 pad4[CHR(0x10E0) - 4];
+    u8 pad4[CHARACTER_SIZE - 4];
 } FlagsView;
 
 extern UiSprite D_006FEAD0[];

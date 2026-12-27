@@ -3,6 +3,7 @@
 /* The menu's state setup, its sprite drawing and item action dispatch, and the pool of position records (where the
    other players were last seen, for the map). */
 
+#include "ver.h"
 #include "common.h"
 #include "menu_ver.h"
 #include "options.h"
@@ -191,7 +192,7 @@ u8 run_item_action_handler(s32 i, DrawObjFull *o, s32 a) {
 /* For our own player: item event 0x80 and D_0048C000 set.
    File 1 only. */
 void mark_own_items_changed(DrawObjFull *o) {
-    if ((u8 *)o == &gPlayers[gGame.playerNo * 0x10E0]) {
+    if ((u8 *)o == &gPlayers[gGame.playerNo * CHARACTER_SIZE]) {
         o->itemEvents |= 0x80;
         D_0048C000[0] = 1;
     }

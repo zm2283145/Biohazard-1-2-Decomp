@@ -1112,6 +1112,9 @@ void Job_ClaimSpotAndRunPoseAction(PoseActionJob *j) {
             j->unk3 = 9;
             break;
         }
+#ifdef VERSION_F1_PAL
+        Actor_QueueReaction(p, 0);
+#endif
         /* fall through */
     case 7:
         if (s->flagMode == 2) {
@@ -1216,6 +1219,9 @@ void Job_ClaimSpotAndQueueReaction3(Job *j) {
             j->unk3 = 6;
             break;
         }
+#ifdef VERSION_F1_PAL
+        Actor_QueueReaction(p, 0);
+#endif
     case 5:
         request_or_release_timed_claim_slot_using_local_session_owner(j->args[0], 0, 0);
         j->interaction.hasClaim = 0;

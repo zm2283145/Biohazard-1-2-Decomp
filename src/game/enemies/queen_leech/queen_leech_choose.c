@@ -14,7 +14,7 @@ typedef struct {
     u8 unk4[8];
 } ThingSpeed;
 
-extern u8 gPlayers[][VER(0x10E0, 0x1100)]; /* the players */
+extern u8 gPlayers[][CHARACTER_SIZE]; /* the players */
 extern s16 D_0023BF94;          /* (a shared loop counter) */
 extern void *D_0023BF8C;
 extern void *D_0023AFF8[];

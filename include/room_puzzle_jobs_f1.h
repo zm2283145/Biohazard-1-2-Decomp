@@ -2,6 +2,7 @@
 /* FILE 1 ONLY | include > room_puzzle_jobs_f1.h */
 #ifndef ROOM_PUZZLE_JOBS_F1_H
 #define ROOM_PUZZLE_JOBS_F1_H
+#include "ver.h"
 
 #include "common.h"
 #include "ctrl.h"
@@ -64,7 +65,7 @@ typedef struct {
 
 typedef struct {
     u32 status;         /* 0x00 (a player's 0xBA0) */
-    u8 unk4[0x10E0 - 4];
+    u8 unk4[CHARACTER_SIZE - 4];
 } PuzzlePlayerStatus;
 
 extern PuzzleModels D_00470090;
@@ -172,7 +173,7 @@ typedef struct {
 
 typedef struct {
     u32 status;         /* 0x00 (a player's 0xBA0) */
-    u8 unk4[0x10E0 - 4];
+    u8 unk4[CHARACTER_SIZE - 4];
 } PuzzlePlayerStatus;
 
 extern PuzzleModels D_00470090;

@@ -93,7 +93,13 @@ extern u16 D_0048B7B0[2][0x80];
 extern u16 D_006D5F20[10];
 
 extern char *D_0070E280[10];
-extern char D_0070E2B0[10][0x28];
+/* SLES_515.89 keeps 0x40 bytes for each prompt, where the others keep 0x28. */
+#ifdef VERSION_F1_PAL
+#define PROMPT_SIZE 0x40
+#else
+#define PROMPT_SIZE 0x28
+#endif
+extern char D_0070E2B0[10][PROMPT_SIZE];
 extern s32 gMenuPad[];        /* buttons pressed */
 extern s32 gJobHooks[];        /* (the job hooks: hook 0's first word) */
 char *get_interaction_prompt_string(s32 id);
@@ -123,17 +129,24 @@ u16 lookup_halfword_from_one_two_matching(s8 type, s16 room) {
 /* Copies ten of the interaction prompt strings into bounded slots, cutting each to 38 characters.
    Both games. */
 void cache_ten_localized_resource_strings_in_bounded_slots_candidate(void) {
+#ifdef VERSION_F1_PAL
+    s32 j;    /* match: SLES_515.89's registers come out with j and n the other way round */
+    s32 i;
+    char *src;
+    s32 n;
+#else
     s32 n;
     s32 i;
     char *src;
     s32 j;
+#endif
     char *dst;
 
     for (i = 0; i < VER(10, 0xB); i++) {
         src = get_interaction_prompt_string(D_006D5F20[i]);
         n = strlen(src);
-        if (n >= 0x27) {
-            n = 0x26;
+        if (n >= PROMPT_SIZE - 1) {
+            n = PROMPT_SIZE - 2;
         }
         dst = D_0070E2B0[i];
         D_0070E280[i] = dst;
@@ -235,6 +248,13 @@ void display_two_cached_confirmation_strings(u16 color) {
     create_text_message_unless_suppressed(0, 0x1D0, 0x198, color, 0x18, (u8 *)D_0070E280[1]);
 }
 
+/* How wide a cell of the box below is. SLES_515.89 draws them half as wide. */
+#ifdef VERSION_F1_PAL
+#define GRID_CELL_WIDTH 12
+#else
+#define GRID_CELL_WIDTH 24
+#endif
+
 /* Draws a box in color round w by h cells of 24 at x, y.
    Both games. */
 void emit_grid_sized_rectangle_from_signed_coordinates_candidate(s16 x, s16 y, s16 w, s16 h, u32 color) {
@@ -242,7 +262,7 @@ void emit_grid_sized_rectangle_from_signed_coordinates_candidate(s16 x, s16 y, s
 
     b.x0 = x - 3;
     b.y0 = y - 1;
-    b.x1 = x + w * 24 + 5;
+    b.x1 = x + w * GRID_CELL_WIDTH + 5;
     b.y1 = y + h * 24 + 3;
     b.color = color;
     Sprite2D_DrawRectScreen(&b);

@@ -23,12 +23,18 @@ void GameTask_Init(void) {
     clear_two_scene_state_blocks();
     gOptions.inGame = 1;
     D_0023BB94 = 0;
+#ifdef VERSION_F1_PAL
+    gOptions.unkB = 0;
+#endif
     GamePhase_Enter(GAME_PHASE_START);
     initialize_model_part_record_arena(0x12C0);
     LevelFade_Stop();
     gOptions.unk10[2] = 0;
     route_session_op_8101D0_or_811BB0(0);
     set_callback_slot_cleanup(4, GameTask_Cleanup);
+#ifdef VERSION_F1_PAL
+    D_00306659[6] = 0;
+#endif
     D_00306659[0] = 1;
 }
 

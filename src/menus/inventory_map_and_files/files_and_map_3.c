@@ -1268,6 +1268,15 @@ void deactivate_type_four_position_records(void) {
     }
 }
 
+/* The screen position option: how far it goes either way, and its step across. SLES_515.89 goes to 16 by 2. */
+#ifdef VERSION_F1_PAL
+#define ADJUST_LIMIT 16
+#define ADJUST_X_STEP 2
+#else
+#define ADJUST_LIMIT 10
+#define ADJUST_X_STEP 1
+#endif
+
 /* Runs one frame of the options screen: moves between rows, changes the selected setting, resets all
    settings to their defaults, and handles the quit question and the closing countdown.
    Both games. */
@@ -1440,22 +1449,22 @@ void update_options_screen(void) {
             }
             break;
         case 6:
-            if ((buttons & 8) && gOptions.adjustX < 10) {
-                gOptions.adjustX++;
+            if ((buttons & 8) && gOptions.adjustX < ADJUST_LIMIT) {
+                gOptions.adjustX += ADJUST_X_STEP;
                 set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
-            } else if ((buttons & 4) && gOptions.adjustX > -10) {
-                gOptions.adjustX--;
+            } else if ((buttons & 4) && gOptions.adjustX > -ADJUST_LIMIT) {
+                gOptions.adjustX -= ADJUST_X_STEP;
                 set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
             }
             break;
         case 7:
-            if ((buttons & 8) && gOptions.adjustY < 10) {
+            if ((buttons & 8) && gOptions.adjustY < ADJUST_LIMIT) {
                 gOptions.adjustY += 2;
                 set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
-            } else if ((buttons & 4) && gOptions.adjustY > -10) {
+            } else if ((buttons & 4) && gOptions.adjustY > -ADJUST_LIMIT) {
                 gOptions.adjustY -= 2;
                 set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();

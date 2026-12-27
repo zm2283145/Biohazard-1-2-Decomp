@@ -232,7 +232,7 @@ typedef struct {
     u16 room;           /* 0x1E2: the room the player is in */
     u8 pad1E4[VER(0xBA0, 0xBB8) - 0x1E4];
     u32 status;         /* 0xBA0 / 0xBB8: the actor's status bits */
-    u8 padBA4[VER(0x10E0, 0x1100) - VER(0xBA4, 0xBBC)];
+    u8 padBA4[CHARACTER_SIZE - VER(0xBA4, 0xBBC)];
 } PlayerRecord;
 
 
@@ -495,7 +495,7 @@ typedef struct {
     u16 room;           /* 0x1E2: the room the player is in */
     u8 pad1E4[VER(0xBA0, 0xBB8) - 0x1E4];
     u32 status;         /* 0xBA0 / 0xBB8: the actor's status bits */
-    u8 padBA4[VER(0x10E0, 0x1100) - VER(0xBA4, 0xBBC)];
+    u8 padBA4[CHARACTER_SIZE - VER(0xBA4, 0xBBC)];
 } PlayerRecord;
 
 
@@ -885,7 +885,7 @@ typedef struct {
     u16 room;           /* 0x1E2: the room the player is in */
     u8 pad1E4[VER(0xBA0, 0xBB8) - 0x1E4];
     u32 status;         /* 0xBA0 / 0xBB8: the actor's status bits */
-    u8 padBA4[VER(0x10E0, 0x1100) - VER(0xBA4, 0xBBC)];
+    u8 padBA4[CHARACTER_SIZE - VER(0xBA4, 0xBBC)];
 } PlayerRecord;
 
 

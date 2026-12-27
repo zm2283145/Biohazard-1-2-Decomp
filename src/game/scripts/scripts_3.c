@@ -517,9 +517,9 @@ s32 script_op_1a4_set_active_single_actor(u32 *args) {
 /* Op 0x1A5 online: Every partner: unk1034 = (args[0] == 1).
    File 1 only. */
 s32 script_op_1a5_set_eight_active_single(u32 *args) {
+    DrawObjFull *p;
     s32 i;
     s32 v = args[0];
-    DrawObjFull *p;
 
     for (i = 0; i < 8; i++) {
         p = &gPlayers[i];
@@ -634,9 +634,9 @@ s32 script_op_1a7_clear_single_actor(u32 *args) {
 /* Op 0x1A8 online: Every partner: unk10A8 = args[0] (0-2).
    File 1 only. */
 s32 script_op_1a8_set_eight_active_single(u32 *args) {
+    DrawObjFull *p;
     s32 i;
     s32 v = args[0];
-    DrawObjFull *p;
 
     for (i = 0; i < 8; i++) {
         p = &gPlayers[i];

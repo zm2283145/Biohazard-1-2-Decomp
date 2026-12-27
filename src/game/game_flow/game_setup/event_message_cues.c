@@ -267,6 +267,12 @@ void Msg_TickCue(void) {
 
 extern u8 *D_0023A948[2];
 
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 keeps the message's frame count in a variable of its own, and its cue table 0x10000 into the speech
+   memory. (The name is ours: the Japanese game has no such variable.) */
+extern u16 gMsgFramesPal;
+#endif
+
 /* Same as Msg_StartDueCues, timed by the message work that gMsgWorkPtr points to and reading the lines from the
    room's speech data.
    Both games. */
@@ -283,14 +289,22 @@ void MsgPlay_StartDueCues(void) {
     if (e == NULL) {
         return;
     }
+#ifdef VERSION_F1_PAL
+    now = gMsgFramesPal;
+#else
     now = gMsgWorkPtr->frames;
+#endif
     t = e->time;
     if (gOptions.halfRate != 0) {
         t >>= 1;
         now >>= 1;
     }
     if (t == now) {
+#ifdef VERSION_F1_PAL
+        base = (u8 *)((s32 *)gOptions.speech + 0x4000);
+#else
         base = gOptions.speech;
+#endif
         tab = (s32 *)(base + 4);
         memset(&gMsgCueFx, 0, sizeof(gMsgCueFx));
         if (*tab != 0) {

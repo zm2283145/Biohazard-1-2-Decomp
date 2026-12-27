@@ -1,12 +1,13 @@
 /* FILE 1 ONLY | game > enemies > targeting > targeting_f1.c */
 /* Angles, distances and choosing who to attack. */
 
+#include "ver.h"
 #include "common.h"
 #include "actord.h"
 #include "thing.h"
 #include "vu0.h"
 
-extern u8 gNpcPool[10][0x1170];
+extern u8 gNpcPool[10][NPC_SIZE];
 extern f32 D_0023BEE0;
 extern f32 D_0023BEE4;
 extern f32 D_0023BEE8;

@@ -129,7 +129,7 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 void announce_own_player_left_room(s32 player);
 void Char_SendOwnState(DrawObjFull *o, u8 what);
 
-extern u8 D_00477A80[][0x10E0];
+extern u8 D_00477A80[][CHARACTER_SIZE];
 extern u32 gVirusMax[];
 /* The play record: distance moved and frames spent in each condition. */
 typedef struct {

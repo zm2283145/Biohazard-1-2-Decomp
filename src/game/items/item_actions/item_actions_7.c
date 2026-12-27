@@ -131,7 +131,7 @@ s32 swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candid
     case 1:
         if (owner != 0) {
             if (is_session_up()) {
-                if (*(s32 *)(D_00476890 + (u8)owner * VER(0x10E0, 0x1100)) & HELD_APART) {
+                if (*(s32 *)(D_00476890 + (u8)owner * CHARACTER_SIZE) & HELD_APART) {
                     ItemSlot_Release(item, VER((u8)owner - 1, 0xFF));
                 } else {
                     VER_LABEL(ItemSlot_Reserve, func_00585B80)(item, (u8)owner - 1);
@@ -142,7 +142,7 @@ s32 swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candid
                     ItemSlot_Release(other, 0xFF);
                 }
             }
-            status = (s32 *)(D_00476890 + (u8)owner * VER(0x10E0, 0x1100));
+            status = (s32 *)(D_00476890 + (u8)owner * CHARACTER_SIZE);
             if (*status & HELD_APART) {
                 regroup_active_auxiliary_resource_list_and_return_count_candidate((u8)owner - 1);
             } else {

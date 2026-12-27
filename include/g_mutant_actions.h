@@ -48,7 +48,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x38];
     f32 pos[3];
-    u8 pad44[VER(0x10E0, 0x1100) - 0x44];
+    u8 pad44[CHARACTER_SIZE - 0x44];
 } GMutantPlayerSlot;
 
 typedef struct {
@@ -224,7 +224,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x38];
     f32 pos[3];
-    u8 pad44[VER(0x10E0, 0x1100) - 0x44];
+    u8 pad44[CHARACTER_SIZE - 0x44];
 } GMutantPlayerSlot;
 
 typedef struct {

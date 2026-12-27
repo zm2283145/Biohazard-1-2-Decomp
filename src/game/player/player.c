@@ -3084,8 +3084,8 @@ void Player_SetStickButtons(DrawObjFull *o) {
     hold = 1;
     walk = hold;
     eight = 0;
-#ifdef VERSION_F2
-    if (o->unkBD0 || D_0048C01D[0]) {
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+    if (o->unkBD0 || D_0048C01D[0]) {    /* SLES_515.89 has File 2's test */
 #else
     if (o->unkBD0 || ((o->status & 0x80) && D_0048C01D[0])) {
 #endif
@@ -3622,7 +3622,11 @@ void Char_TakePendingHit(DrawObjFull *o) {
     s16 hp;
     s32 id;
 
+#ifdef VERSION_F1_PAL
+    if (gGame.unk28 != 0 || gGame.unkBD != 0) {
+#else
     if (gGame.unk28 != 0) {
+#endif
         h->f13F = 0;
         return;
     }
@@ -3736,7 +3740,11 @@ void Char_TakePendingHit(DrawObjFull *o) {
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
+#ifdef VERSION_F1_PAL
+        memset((u8 *)o + 0xB34, 0, 0x18);    /* SLES_515.89 keeps these 0x18 bytes after the ones it adds */
+#else
         memset(&o->unk_B1C_2, 0, 0x18);
+#endif
     } else {
         hp = o->hp;
         if (h->f138 > 0) {
@@ -4515,11 +4523,15 @@ void Char_StepWalkLayer(DrawObjFull *o) {
     Char_StartMotion(o, 0x2050, 0.0f, 10.0f); \
     activate_actor_animation_track_banks(o)
 
-#ifdef VERSION_F2
+/* SLES_515.89 also stops waiting once the virus is full, as File 2 does. */
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
 #define PICK_UP_TIME_IS_UP(o) ((o)->timer1 == 0 || (u32)(o)->virus >= gVirusMax[(o)->character])
-#define PICK_UP_ANSWERED(o) (pickup_confirmation_ui_service(o) != 0)
 #else
 #define PICK_UP_TIME_IS_UP(o) ((o)->timer1 == 0)
+#endif
+#ifdef VERSION_F2
+#define PICK_UP_ANSWERED(o) (pickup_confirmation_ui_service(o) != 0)
+#else
 #define PICK_UP_ANSWERED(o) (pickup_confirmation_ui_service(o, 0) != 0)
 #endif
 

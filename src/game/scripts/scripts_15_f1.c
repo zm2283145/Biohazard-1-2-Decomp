@@ -1,6 +1,7 @@
 /* FILE 1 ONLY | game > scripts > scripts_15_f1.c */
 /* GAME.BIN (File 1 only): script ops that queue a request on the selected player record. */
 
+#include "ver.h"
 #include "common.h"
 #include "gamedecl.h"
 
@@ -11,7 +12,7 @@ typedef struct {
     u8 request;
     u8 requestArg;
     u16 requestParam;
-    u8 unkAD8[0x10E0 - 0xAD8];
+    u8 unkAD8[CHARACTER_SIZE - 0xAD8];
 } PlayerRequest;
 
 extern PlayerRequest gPlayers[];

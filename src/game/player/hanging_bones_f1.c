@@ -50,10 +50,18 @@ void Char_UpdateHangingBones(DrawObjFull *o) {
     s8 *ids;
 
     if (o->character == 7 && o->costume == 0 && o->npcModel == 0) {
+#ifdef VERSION_F1_PAL
+        if (o->form == 1) {    /* SLES_515.89 chooses between the two, with no default first */
+            ids = D_0023ABF0;
+        } else {
+            ids = D_0023ABE8;
+        }
+#else
         ids = D_0023ABE8;
         if (o->form == 1) {
             ids = D_0023ABF0;
         }
+#endif
         for (i = 0; i < 4; i++) {
             a[i] = *(FlBone **)&((Slot1468 *)o->model)->blockTable[ids[i] * 4];
             b[i] = *(FlBone **)&((Slot1468 *)o->model)->blockTable[ids[i + 4] * 4];

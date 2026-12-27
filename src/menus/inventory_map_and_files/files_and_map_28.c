@@ -110,7 +110,7 @@ void register_unique_render_callback_up(void *);
 void Inventory_DrawVirusPercent(void);
 typedef struct {
     u8 v;
-    u8 pad[0x10DF];
+    u8 pad[CHARACTER_SIZE - 1];    /* one byte of each player */
 } Byte10E0;
 extern Byte10E0 D_0047731F[];
 extern u8 *D_00720B84[];

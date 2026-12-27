@@ -17,8 +17,8 @@ typedef struct {
     f32 v[3];
 } SeePos;
 
-extern u8 gNpcPool[][VER(0x1170, 0x1180)];     /* the NPCs */
-extern u8 gPlayers[][VER(0x10E0, 0x1100)];     /* the players */
+extern u8 gNpcPool[][NPC_SIZE];     /* the NPCs */
+extern u8 gPlayers[][CHARACTER_SIZE];     /* the players */
 extern s8 gFrameStep;
 /* The best target found so far: kind (0 a player, 1 an NPC), index (0x7F none) and distance. */
 extern u8 D_0023BEEC;

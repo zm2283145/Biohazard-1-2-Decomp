@@ -51,12 +51,16 @@ void GamePhase_ReturnToRoom(void) {
     gOptions.unk10[2] = 1;
     gGame.unk64 = 1;
     Room_ReloadResources();
-    restore_saved_world();
+#ifndef VERSION_F1_PAL
+    restore_saved_world();    /* SLES_515.89 leaves these three out */
     D_002F88D0[0] = 0;
+#endif
     Room_FinishLoading();
     gGame.unk64 = 0;
     Camera_SetDefaults();
+#ifndef VERSION_F1_PAL
     func_0034F050();
+#endif
     LevelFade_FromColour(0x10, 0xFF000000);
     GamePhase_Enter(GAME_PHASE_PLAYING);
     AdxDelete__Fv();

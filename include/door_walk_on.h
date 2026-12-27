@@ -1,5 +1,6 @@
 #ifndef DOOR_WALK_ON_H
 #define DOOR_WALK_ON_H
+#include "ver.h"
 
 #include "common.h"
 #include "object.h"

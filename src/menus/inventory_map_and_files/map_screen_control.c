@@ -36,6 +36,13 @@ static inline s16 stick_speed(MenuPadView *pad) {
    File 2 only. */
 #define IS_UNDERBELLY_LEVEL_3() (gOptions.scenario == SCENARIO_UNDERBELLY && gMapDefinition->shownLevel == 3)
 
+/* The button that closes the map from its first step. SLES_515.89 uses another one. */
+#ifdef VERSION_F1_PAL
+#define MAP_CLOSE_BUTTON 0x200
+#else
+#define MAP_CLOSE_BUTTON 0x10
+#endif
+
 /* Runs the map screen, a frame: the buttons change the floor or the level and close it, one stick changes its size and
    the other moves it, not further than its rooms reach. Opened by a button, it goes away with the button once that was
    held.
@@ -99,7 +106,7 @@ void Map_RunScreen(void) {
     }
     switch (gMapDefinition->step) {
     case 0:
-        if (pad->pressed & 0x10) {
+        if (pad->pressed & MAP_CLOSE_BUTTON) {
             close_status_menu();
             return;
         }

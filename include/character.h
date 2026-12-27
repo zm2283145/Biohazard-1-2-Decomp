@@ -2,6 +2,7 @@
 /* BOTH GAMES | include > character.h */
 #ifndef CHARACTER_H
 #define CHARACTER_H
+#include "ver.h"
 
 #include "actor.h"
 
@@ -245,7 +246,7 @@ OFFSET_CHECK(Character, unkBA0, 0xBB8);
 OFFSET_CHECK(Character, handItem, 0xC8C);
 OFFSET_CHECK(Character, unkC7C, 0xC8C);
 #else
-SIZE_CHECK(Character, VER(0x10E0, 0x1100));
+SIZE_CHECK(Character, CHARACTER_SIZE);
 #endif
 
 #endif
@@ -496,7 +497,7 @@ OFFSET_CHECK(Character, unkBA0, 0xBB8);
 OFFSET_CHECK(Character, handItem, 0xC8C);
 OFFSET_CHECK(Character, unkC7C, 0xC8C);
 #else
-SIZE_CHECK(Character, VER(0x10E0, 0x1100));
+SIZE_CHECK(Character, CHARACTER_SIZE);
 #endif
 
 #endif
@@ -723,7 +724,7 @@ OFFSET_CHECK(Character, unkBA0, 0xBB8);
 OFFSET_CHECK(Character, handItem, 0xC8C);
 OFFSET_CHECK(Character, unkC7C, 0xC8C);
 #else
-SIZE_CHECK(Character, VER(0x10E0, 0x1100));
+SIZE_CHECK(Character, CHARACTER_SIZE);
 #endif
 
 #endif

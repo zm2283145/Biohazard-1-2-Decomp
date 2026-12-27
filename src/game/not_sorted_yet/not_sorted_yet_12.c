@@ -232,9 +232,16 @@ s32 step_toward_point(const f32 *from, const f32 *to, f32 *out, f32 step, f32 sl
     dir[1] = to[1] - from[1];
     dir[2] = to[2] - from[2];
     flvecNormalize(dir);
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 gives the point reached, not the step to it. */
+    out[0] = from[0] + dir[0] * step;
+    out[1] = from[1] + dir[1] * step;
+    out[2] = from[2] + dir[2] * step;
+#else
     out[0] = dir[0] * step;
     out[1] = dir[1] * step;
     out[2] = dir[2] * step;
+#endif
     return 1;
 }
 

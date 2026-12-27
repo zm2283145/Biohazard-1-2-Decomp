@@ -48,7 +48,7 @@ typedef struct {
 
 typedef struct {
     u8 v;
-    u8 pad[CHR(0xD90) - CHR(1)];
+    u8 pad[ENEMY_SIZE - 1];    /* one byte of each enemy in gEnemyPool */
 } ThingByte;
 
 typedef struct {

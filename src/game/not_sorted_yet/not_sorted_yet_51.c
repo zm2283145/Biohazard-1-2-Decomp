@@ -1417,7 +1417,7 @@ void Task_TurnRoomModelByCurve(SlotTask *t) {
 #endif
 #pragma pop
 
-extern u8 gEnemyPool[][0xD90];
+extern u8 gEnemyPool[][ENEMY_SIZE];
 s8 Enemy_PickRoutePoint(f32 *out, s8 node, s8 scen);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
 void EnemySet_ApplyToEnemy(Thing *entity, EnemySet *rec);
@@ -1485,7 +1485,7 @@ typedef struct {
 extern u8 gGamePlayerNo[];
 #define SCENE_BITS ((u32 *)&D_0048AC10)
 extern u32 D_0048ADCC[];
-extern u32 D_00477970[][0x10E0 / 4];
+extern u32 D_00477970[][CHARACTER_SIZE / 4];
 extern u8 D_00470090[];
 u8 resolve_resource_byte_id_table32(u8 id);
 void display_at_most_two_indexed_resource(s32 a, s32 b, s32 c);

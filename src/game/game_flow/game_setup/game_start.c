@@ -53,12 +53,26 @@ extern u8 D_24AF3C[3];
 s32 func_0034E530(s32 scenario);
 #endif
 void Players_SetUpFromBootInfo(void) {
+#ifdef VERSION_F1_PAL
+    Options *opt;
+    GameState *g;
+    u8 *sel;
+#else
     Options *opt = &gOptions;
     GameState *g = &gGame;
     u8 *sel = gBootInfo;
+#endif
     DrawObjFull *o;
     s32 i;
 
+#ifdef VERSION_F1_PAL
+    if (get_session_mode_byte() == 1) {    /* SLES_515.89 leaves an online game's players as they are */
+        return;
+    }
+    opt = &gOptions;
+    g = &gGame;
+    sel = gBootInfo;
+#endif
 #ifdef VERSION_F2
     gGame.unkC6 = 0;
     if (get_session_mode_byte() == 0) {

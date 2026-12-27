@@ -254,6 +254,9 @@ void Scenario_LoadAllResources(void) {
     release_assets_by_key_range(0x2600, 2);
     func_001D5200();
     flCompact();
+#ifdef VERSION_F1_PAL
+    func_006BA8C0();    /* as File 2's scenario load does */
+#endif
     load_door_records();
     clear_position_records();
     func_0060DE80();
@@ -266,6 +269,9 @@ void Scenario_LoadAllResources(void) {
    Both games. */
 void Loading_ShowStatusOnce(void) {
     if (gOptions.unk3E == 0) {
+#ifdef VERSION_F1_PAL
+        set_background_colour(0);
+#endif
         Loading_DrawPictureThrice();
         gOptions.unk3E = 1;
     }
@@ -416,13 +422,18 @@ void Room_FinishLoading(void) {
 #endif
     read_vblank_counter();
     invoke_overlay_810F40_in_mode1();
-#ifdef VERSION_F2
-    func_006BA8C0();
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+    func_006BA8C0();    /* SLES_515.89 has File 2's call here */
 #endif
     mark_room_seen(gOptions.room);
     load_item_message_files(-1);
     gOptions.unk3E = 0;
 }
+
+#ifdef VERSION_F1_PAL
+void register_unique_render_callback_up(void (*fn)(void));
+void draw_queued_messages(void);
+#endif
 
 /* Leaving a room: hides the players, saves the enemy sets and releases models, then clears the callbacks, routes, crowd
    and contacts. When D_0023BB98 is 1, or a message is to play (gGame.unk28), all the models go; otherwise one set of
@@ -474,4 +485,7 @@ void Room_ClearForLeaving(void) {
         clear_single_room_navigation_banks();
     }
     flCompact();
+#ifdef VERSION_F1_PAL
+    register_unique_render_callback_up(draw_queued_messages);   /* SLES_515.89 draws the queued text from here on */
+#endif
 }

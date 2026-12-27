@@ -2250,8 +2250,8 @@ s32 script_op_condition_mapped_resource_type(u32 *args) {
    Op 0x56: the doors' zones (kind 5) of switch args[0] are set off (reset_collision_proxy_type_five_contact_status_fields_candidate).
    Both games. */
 s32 Scr_ResetExamine(u32 *args) {
-    s32 id = args[0];
     Zone *z;
+    s32 id = args[0];
 
     if (gFreeZoneCount == 0x80) {
         return 0;

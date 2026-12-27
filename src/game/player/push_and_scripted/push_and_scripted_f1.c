@@ -67,7 +67,7 @@ s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFu
                 }
                 {
                     /* match: the other actor's step byte as an array of its own, so it is re-read after the store */
-                    u8 (*steps)[0x10E0] = (u8 (*)[0x10E0])((u8 *)gPlayers + 9);
+                    u8 (*steps)[CHARACTER_SIZE] = (u8 (*)[CHARACTER_SIZE])((u8 *)gPlayers + 9);
 
                     switch (steps[i][0]) {
                     case 0xB2:
@@ -181,7 +181,7 @@ s32 Char_JoinSharedObjectPush(DrawObjFull *o) {
             if ((gPlayers[i].status & 0x04000000) && id == ((ObjectView *)&gPlayers[i])->unkCB0) {
                 {
                     /* match: the other actor's step byte as an array of its own, so it is re-read after the store */
-                    u8 (*steps)[0x10E0] = (u8 (*)[0x10E0])((u8 *)gPlayers + 9);
+                    u8 (*steps)[CHARACTER_SIZE] = (u8 (*)[CHARACTER_SIZE])((u8 *)gPlayers + 9);
 
                     switch (steps[i][0]) {
                     case 0xB2:

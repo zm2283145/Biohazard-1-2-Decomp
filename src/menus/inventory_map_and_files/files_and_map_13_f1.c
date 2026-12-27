@@ -370,6 +370,9 @@ void func_006AE0F0(s32 n) {
 void func_006AE3D0(u8 *o) {
     memset(o, 0, 0x174);
     FIELD(o, u8, 4) = 1;
+#ifdef VERSION_F1_PAL
+    FIELD(o, s16, 6) = -1;
+#endif
 }
 
 /* Returns a counter minus one.

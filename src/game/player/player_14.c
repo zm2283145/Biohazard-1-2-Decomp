@@ -14,7 +14,7 @@
 typedef struct {
     u8 unk0[3];
     u8 id;
-    u8 unk4[CHR(VER(0x1170, 0x1180)) - CHR(4)];  /* File 2's are 0x10 bytes longer */
+    u8 unk4[NPC_SIZE - CHR(4)];  /* File 2's are 0x10 bytes longer */
 } Obj1170;
 
 #ifdef VERSION_F2

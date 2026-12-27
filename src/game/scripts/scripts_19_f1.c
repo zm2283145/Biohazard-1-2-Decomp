@@ -22,7 +22,7 @@ s8 func_006D3F80(Thing *t) {
             t->rot[1] ^= 0x8000;
             return D_0023C034;
         }
-        p += CHR(0x10E0);
+        p += CHARACTER_SIZE;
     }
     t->rot[1] ^= 0x8000;
     return -1;

@@ -235,7 +235,9 @@ void ResultScreen_DrawPictureCursor(u16 n) {
 void ErrorPicture_Load(void) {
     void *buf;
 
-    func_001CFC50();
+#ifndef VERSION_F1_PAL
+    func_001CFC50();    /* SLES_515.89 goes straight to the picture */
+#endif
     if (rescache_lookup_current(ERROR_PICTURE) == 0) {
         buf = (void *)gOptions.workMemory;
         if (gfx_decode_image_dispatch(D_0070A7A0, buf, 1, 0) != 0) {

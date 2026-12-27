@@ -1099,8 +1099,8 @@ void advance_uv_grid(UvOwner *owner, UvGrid *grid) {
    0 no, 1 yes, 2 yes but hurt (status 0x480).
    Both games. */
 s32 func_005C1060(DrawObjFull *p) {
-#ifdef VERSION_F2
-    if (p->unkBD0 != 0 || gGame.unkBD != 0) {
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+    if (p->unkBD0 != 0 || gGame.unkBD != 0) {    /* SLES_515.89 has File 2's check */
 #else
     if (p->unkBD0 != 0) {
 #endif

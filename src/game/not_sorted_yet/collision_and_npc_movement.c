@@ -356,8 +356,8 @@ s32 Coll_NearestTriangleHitInCell(CollTri **list, const f32 *from, f32 *to, f32 
    triangles facing the segment count, unless *flag is set (then set again).
    Both games. */
 s32 Coll_SegmentCrossTriangle(CollTri *t, const f32 *from, const f32 *to, f32 *hit, u8 *flag) {
-    u8 back = 0;
     s32 res = 0;
+    u8 back = 0;
     f32 e[4];
     f32 a[4];
     f32 b[4];

@@ -52,7 +52,7 @@ typedef struct {
 } Obj1170;
 #else
 typedef struct {
-    u8 unk0[CHR(0x1170)];
+    u8 unk0[NPC_SIZE];
 } Obj1170;
 #endif
 

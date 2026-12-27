@@ -576,7 +576,15 @@ void Players_Update(void) {
         }
         p->hasTarget = 0;
         p->unk10A9 = 0;
+#ifdef VERSION_F1_PAL
+        if (disabled_feature_query_zero(8)) {    /* SLES_515.89 asks, as File 2 does, with File 1's bit */
+            p->status |= 0x400000;
+        } else {
+            p->status &= 0xFFBFFFFF;
+        }
+#else
         p->status &= 0xFFBFFFFF;
+#endif
         if (p->kind == gGame.playerNo) {
             gGame.unkB9 = 0;
         }

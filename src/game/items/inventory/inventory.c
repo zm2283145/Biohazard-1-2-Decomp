@@ -366,6 +366,10 @@ s32 transfer_resource_quantity_to_capacity(ItemSlot *dst, ItemSlot *src, s16 amo
     return r;
 }
 
+#ifdef VERSION_F1_PAL
+s32 disabled_feature_query_zero(s32 id);
+#endif
+
 /* Uses up one of an item slot's quantity (unless free use is on) and sets up its use vectors; returns 0, 1 when
    used up, or 2.
    File 1 only. */
@@ -379,6 +383,11 @@ s32 use_resource_instance(s32 slot, void *a, void *b) {
         configure_resource_instance_use_vectors(slot, a, b);
         return 2;
     }
+#ifdef VERSION_F1_PAL
+    if (disabled_feature_query_zero(0x4E) != 0) {    /* SLES_515.89: feature 0x4E keeps the count as it is */
+        it->count++;
+    }
+#endif
     it->count--;
     configure_resource_instance_use_vectors(slot, a, b);
     return it->count <= 0 ? 1 : 2;

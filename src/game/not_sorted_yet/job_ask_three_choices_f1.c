@@ -70,7 +70,7 @@ void Job_AskThreeChoicesThenReply(ChoiceWork *w) {
     case 0:
         w->step++;
         Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 5);
-        D_4778A4[gGamePlayerNo[0] * 0x10E0] = 2;
+        D_4778A4[gGamePlayerNo[0] * CHARACTER_SIZE] = 2;
         publish_selected_notification_ID_duration_and_active_record_candidate(w->notice, 0xFFFF);
         w->cursor = 2;
         patch_selected_color_markup(w->msg, w->cursor, 3);

@@ -135,7 +135,7 @@ typedef struct {
 } AnchorPoses;
 
 typedef struct {
-    u8 pad[0x10E0];
+    u8 pad[CHARACTER_SIZE];
 } AnchorViewSlot;
 
 extern AnchorLight D_006D7A20;
@@ -1159,7 +1159,7 @@ void PlayerFlag_Put(u32 n, s32 on, u8 player);
 s32 count_matching_resource_contents_across_actor_four_and_thirty_two_slot_banks_candidate(DrawObjFull *o, u16 code);
 s32 test_mode_selected_active_actor_ba4_flag_one_thousand_candidate(void);
 #define PLAYERS ((DrawObjFull *)gPlayers)
-extern s8 D_00477968[][0x10E0]; /* gPlayers[0].character */
+extern s8 D_00477968[][CHARACTER_SIZE]; /* gPlayers[0].character */
 
 /* Job: counts our player's items 0x138. With player flag 0x1000 it raises player flag 0x40 for none or 0x41 for any;
    otherwise 0x40 for one and 0x41 for two or more, and for none it raises 0x43 to 0x46 when both characters of our

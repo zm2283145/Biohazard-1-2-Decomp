@@ -64,6 +64,11 @@
 #endif
 
 /* The size of a character (Character, one of gPlayers' eight): SLES_515.89's lies between the two games'. */
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+#define NPC_SIZE 0x1180
+#else
+#define NPC_SIZE 0x1170
+#endif
 #ifdef VERSION_F2
 #define CHARACTER_SIZE 0x1100
 #elif defined(VERSION_F1_PAL)

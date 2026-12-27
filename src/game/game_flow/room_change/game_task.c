@@ -170,6 +170,11 @@ void GamePhase_Enter(s8 state) {
     gGame.step2 = 0;
     gGame.step = 0;
     gGame.timer = 0;
+#ifdef VERSION_F1_PAL
+    if ((u8)state == 0xF) {    /* SLES_515.89 starts phase 15 with 3 on the timer */
+        gGame.timer = 3;
+    }
+#endif
 }
 
 /* Phase 0, the start of the game: offline it goes to phase 8 when byte gBootInfo[0x20] (File 2: 0x22) is set and to
@@ -179,8 +184,13 @@ void GamePhase_Enter(s8 state) {
 void GamePhase_Start(void) {
     switch (gGame.step) {
     case 0:
+#ifdef VERSION_F1_PAL
+        D_0023BE98 = 0;    /* SLES_515.89 clears the two the other way round */
+        gOptions.unk19 = 0;
+#else
         gOptions.unk19 = 0;
         D_0023BE98 = 0;
+#endif
         if (gOptions.online == 1) {
             gGame.step++;
             break;

@@ -53,8 +53,8 @@ extern FootprintOffsets D_006E5880;     /* the eight points around an actor that
 extern u32 D_00710C00[][3];             /* the room grid's cells in use this frame: a bit per row cell */
 extern u32 D_00711080[96][3];           /* the room grid's cells the room itself takes */
 extern f32 D_00395EA4[];                /* the room's floor height */
-extern u8 gNpcPool[10][0x1170];
-extern u8 gEnemyPool[50][0xD90];
+extern u8 gNpcPool[10][NPC_SIZE];
+extern u8 gEnemyPool[50][ENEMY_SIZE];
 s32 RoomObj_GetCell(s32 *xy, f32 *pos);
 void *memcpy(void *dst, const void *src, u32 n);
 

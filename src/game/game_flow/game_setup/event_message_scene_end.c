@@ -161,7 +161,7 @@ void configure_scene_actor(DrawObjFull *o, SceneActorSlot *slot, s8 owner) {
         if (gMsgWork.chr[i] == o->character) {
             slot->reused = 0;
             savedKind = o->kind;
-            memcpy(o, &gPlayers[i], CHR(0x10E0));
+            memcpy(o, &gPlayers[i], CHARACTER_SIZE);
             o->kind = savedKind;
             found = (s8)i;
             goto placed;

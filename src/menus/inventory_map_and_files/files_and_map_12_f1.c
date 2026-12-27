@@ -974,5 +974,8 @@ s32 open_file_by_number(s32 n) {
     ((UiTail *)D_0023BFBC)->unk307E = flags & 0xFFFF;
     ((UiTail *)D_0023BFBC)->unk3108 = (flags & 0xFFFF0000) >> 16;
     ((UiTail *)D_0023BFBC)->unk3104 = base + len;
+#ifdef VERSION_F1_PAL
+    *((u8 *)D_0023BFBC + MENU_AT(0x3077)) = n;    /* SLES_515.89 also keeps the file's number */
+#endif
     return 1;
 }

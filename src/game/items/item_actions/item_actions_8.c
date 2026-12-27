@@ -72,7 +72,7 @@ void report_item_transfer(DrawObjFull *o, s32 owner, s32 item) {
 
     if (owner != 0) {
         index = (u8)owner;
-        if (!(*(s32 *)(D_00476890 + index * VER(0x10E0, 0x1100)) & VER(0x5E4, 0x3F0))) {
+        if (!(*(s32 *)(D_00476890 + index * CHARACTER_SIZE) & VER(0x5E4, 0x3F0))) {
             if (is_locally_controlled_actor(o) == 1) {
                 D_00389690[0]++;
 #ifdef VERSION_F2
@@ -83,7 +83,7 @@ void report_item_transfer(DrawObjFull *o, s32 owner, s32 item) {
                 Log_EventRecordWithValues(0xB, gRoomItemId[(u8)item * 30], D_00476888[index * 0x10E0]);
 #endif
             }
-            if (is_locally_controlled_actor((DrawObjFull *)(gPlayers + (index - 1) * VER(0x10E0, 0x1100))) == 1) {
+            if (is_locally_controlled_actor((DrawObjFull *)(gPlayers + (index - 1) * CHARACTER_SIZE)) == 1) {
                 D_0038968E[0]++;
 #ifdef VERSION_F2
                 Log_EventRecordWithValues(0xA, gRoomItemId[(u8)item * 30],

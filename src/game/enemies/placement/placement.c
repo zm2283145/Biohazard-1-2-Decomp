@@ -49,8 +49,8 @@ extern f32 gEnemySightRanges[];
 extern s16 gEnemyTurnSpeeds[][8];
 extern s16 gEnemyRouteTurnSpeeds[][8];
 extern u8 D_006F7AE0[];
-extern u8 gNpcPool[][VER(0x1170, 0x1180)]; /* the enemies */
-extern u8 gPlayers[][VER(0x10E0, 0x1100)]; /* the players */
+extern u8 gNpcPool[][NPC_SIZE]; /* the enemies */
+extern u8 gPlayers[][CHARACTER_SIZE]; /* the players */
 extern s8 gFrameStep;
 extern u8 D_0023BF84[4];
 extern u8 D_0023BD80;

@@ -69,11 +69,11 @@ s32 script_op_set_flag_on_actor_pair_match(s32 *args) {
    always returns 0.
    File 1 only. */
 s32 script_op_scenario1c_reassign_type1b_room_candidate(u8 *op) {
-    s8 count[0x24];
+    u8 room;
     s16 i;
     DrawObjFull *p;
     SetRecord *rec;
-    u8 room;
+    s8 count[0x24];
     u8 id;
 
     room = 0;

@@ -259,7 +259,7 @@ void Job_RunKind1ZoneForLocalPlayer(void *job) {
 
     proxy = find_linked_interaction_proxy_kind_one_by_id_candidate(0);
     *(s32 *)(proxy + 0x48) = v.b[*(u8 *)gGamePlayerNo];
-    *(u8 **)(proxy + 0x34) = (u8 *)gPlayers + *(u8 *)gGamePlayerNo * 0x10E0;
+    *(u8 **)(proxy + 0x34) = (u8 *)gPlayers + *(u8 *)gGamePlayerNo * CHARACTER_SIZE;
     proxy[0x3E] = proxy[0x31];
     dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(proxy);
     Job_Clear(job);
@@ -460,7 +460,7 @@ void Job_GiveEventToPlayer(Job *j) {
                     PlayerFlag_Put(0x54, 1, 0);
                 }
                 PlayerFlag_Put(0x8B, 1, 0);
-                PlayerFlag_Put(D_00477969[i * 0x10E0] + 0x88, 1, 0);
+                PlayerFlag_Put(D_00477969[i * CHARACTER_SIZE] + 0x88, 1, 0);
                 PlayerFlag_Put(j->args[4], 0, who - 1);
                 break;
             }

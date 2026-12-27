@@ -1,6 +1,7 @@
 /* BOTH GAMES | include > game_enemies_placement_decls.h */
 #ifndef GAME_ENEMIES_PLACEMENT_DECLS_H
 #define GAME_ENEMIES_PLACEMENT_DECLS_H
+#include "ver.h"
 
 #include "common.h"
 #include "actor.h"
@@ -30,7 +31,7 @@ extern f32 gEnemySightRanges[];
 extern s16 gEnemyTurnSpeeds[][8];
 extern s16 gEnemyRouteTurnSpeeds[][8];
 extern u8 D_006F7AE0[];
-extern u8 gNpcPool[][VER(0x1170, 0x1180)]; /* the enemies */
+extern u8 gNpcPool[][NPC_SIZE]; /* the enemies */
 extern u8 D_0023BD80;
 extern s8 D_0023A434;
 s32 test_thing_def_flag_nonzero(Thing *t);

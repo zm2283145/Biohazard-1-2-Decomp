@@ -781,6 +781,9 @@ void reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate(
     D_0048BE14[3] = 0;
     D_0048AEAA[0] = 0;
     gGame.unk3A = 0;
+#ifdef VERSION_F1_PAL
+    gGame.unkBD = 0;
+#endif
     reset_camera_notification_duration();
 }
 

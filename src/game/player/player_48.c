@@ -586,7 +586,7 @@ s32 func_006511E0(Thing *t) {
             t->next->prev = NULL;
             gNpcList = t->next;
         }
-        memset(t, 0, CHR(0x1170));
+        memset(t, 0, NPC_SIZE);
         t->kind = kind;
         return 1;
     } else if (D_0023BE00 == t) {
@@ -597,13 +597,13 @@ s32 func_006511E0(Thing *t) {
             t->prev->next = NULL;
             D_0023BE00 = t->prev;
         }
-        memset(t, 0, CHR(0x1170));
+        memset(t, 0, NPC_SIZE);
         t->kind = kind;
         return 1;
     } else {
         t->prev->next = t->next;
         t->next->prev = t->prev;
-        memset(t, 0, CHR(0x1170));
+        memset(t, 0, NPC_SIZE);
         t->kind = kind;
         return 1;
     }

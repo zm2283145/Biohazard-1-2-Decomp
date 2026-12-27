@@ -3,6 +3,7 @@
 /* GAME.BIN (File 1): two puzzle jobs of the rooms: three pieces that open something once all are in their places, and
    a dial that must be set to two numbers in turn. */
 
+#include "ver.h"
 #include "common.h"
 #include "room_puzzle_jobs_f1.h"
 #include "world_state.h"
@@ -197,7 +198,7 @@ void Job_RunThreePieces(PiecesJob *j) {
 
 /* The player at this machine.
    File 1 only. */
-#define OUR_PLAYER ((DrawObjFull *)((u8 *)gPlayers + gGamePlayerNo[0] * 0x10E0))
+#define OUR_PLAYER ((DrawObjFull *)((u8 *)gPlayers + gGamePlayerNo[0] * CHARACTER_SIZE))
 
 /* Puts the dial's own matrix where the model stands, but not turned.
    File 1 only. */

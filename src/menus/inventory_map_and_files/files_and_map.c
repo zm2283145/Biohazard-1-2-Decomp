@@ -1047,7 +1047,11 @@ void gameplay_ui_update_dispatch(void) {
             break;
         }
         r = (u8)func_005C1060(p);
+#ifdef VERSION_F1_PAL
+        if (disabled_feature_query_zero(0x54) == 0 && get_session_mode_byte() == 1 && (m->pad & 0x4000)) {
+#else
         if (get_session_mode_byte() == 1 && (m->pad & 0x4000)) {
+#endif
             if (r != 0) {
                 func_006AE420(4, gGame.playerNo);
             }
