@@ -707,6 +707,46 @@ def shift_clusters(game, jp_images, us_images, uses, symbols, max_span=0x400):
                 yield name, target
 
 
+def text_pointers(game, jp_images, us_images, uses, symbols):
+    """Confirm a lone pointer variable by the text it points to, such as a CRI library's version text. The text must
+    be the same on both discs, at least 16 characters long and there only once, with one pointer to it."""
+    def image_of(images, address):
+        for module, (base, text, data) in images.items():
+            if base + len(text) <= address <= base + len(text) + len(data) - 4:
+                return module, base + len(text), data
+        return None
+
+    def pointed_text(images, address):
+        found = image_of(images, address)
+        if found is None:
+            return None
+        module, start, data = found
+        pointer = data[address - start:address - start + 4]
+        at, = struct.unpack("<I", pointer)
+        at -= start
+        if not 0 < at < len(data) or data[at - 1]:
+            return None
+        end = data.find(b"\0", at)
+        line = data[at:end]
+        if len(line) < 16 or any(c >= 0x7F or c < 0x20 and c not in b"\t\n\r" for c in line):
+            return None
+        pointers = sum(data[i:i + 4] == pointer for i in range(-start % 4, len(data) - 3, 4))
+        return (module, line) if pointers == 1 and data.count(line) == 1 else None
+
+    for name, seen in list(uses.items()):
+        if len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        source = symbols.get(name)
+        if source is None and game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+            source = int(m.group(1), 16)
+        if source is None or len(refs) >= 2:
+            continue
+        text = pointed_text(jp_images, source)
+        if text is not None and text == pointed_text(us_images, target):
+            yield name, target
+
+
 def main_pooled_constants(game, module, jp, retail, uses, main_syms):
     """Confirm a nonzero 4-byte word in a regional overlay's initialized data that holds a
     copy of a constant Japan pools in main's small-data area."""
@@ -927,6 +967,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None, *
                             confirmed={n: a for n, (a, owner) in (main_confirmed or {}).items() if owner != module})
     yield from data_brackets(game, jp_imgs, us_imgs, uses, symbols, span=0x1000)
     yield from shift_clusters(game, jp_imgs, us_imgs, uses, symbols, max_span=0x800)
+    yield from text_pointers(game, jp_imgs, us_imgs, uses, symbols)
     yield from main_pooled_constants(game, module, jp, retail, uses, symbols)
 
     jbase, jtext, jdata = jp[module]

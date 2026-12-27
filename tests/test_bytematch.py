@@ -605,6 +605,25 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(unmatched("game", base, text, b"", [dict(address=base, size=32)]), [])
         self.assertEqual(unmatched("game", base, text, b"", [dict(address=base, size=12)]), [(base + 16, 16, "original")])
 
+    def test_text_pointers(self):
+        from region_objects import text_pointers
+
+        def image(base, line, copies=1):
+            """One pointer to `line`, after 16 bytes of code."""
+            start = base + 16
+            data = struct.pack("<II", start + 12, 7) + bytes(4) + line + b"\0"
+            data += bytes(-len(data) % 4) + (line + b"\0") * (copies - 1)
+            return {"main": (base, bytes(16), data + bytes(-len(data) % 4))}
+
+        def found(jp, us, callers=(0x2000,)):
+            return list(text_pointers("f1", jp, us, {"build": {0x2010: set(callers)}}, {"build": 0x1010}))
+
+        line = b"ADXF/PS2EE Ver.7.10 Build"
+        self.assertEqual(found(image(0x1000, line), image(0x2000, line)), [("build", 0x2010)])
+        self.assertEqual(found(image(0x1000, line), image(0x2000, line[:-1] + b"t")), [])      # another text
+        self.assertEqual(found(image(0x1000, line), image(0x2000, line, 2)), [])               # not the only one
+        self.assertEqual(found(image(0x1000, b"short"), image(0x2000, b"short")), [])
+
     def test_regional_function_list(self):
         from region_progress import function_rows
         spec = dict(sizes={"main": [64, 0], "game": [32, 0], "netdnas": [32, 0]})
