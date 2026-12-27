@@ -58,7 +58,12 @@ u8 Html_MapKeyCode(u8 *key) {
     case 11:
         keyCode = 2;
         break;
+#ifdef VERSION_F1_US    /* US File 1 gives key 9 no code */
     case 9:
+        break;
+#else
+    case 9:
+#endif
     case 10:
         keyCode = 1;
         break;
