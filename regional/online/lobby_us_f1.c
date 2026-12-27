@@ -1905,6 +1905,14 @@ void __cnet_bgProg_RoomSetRule(void) {
     }
 }
 
+typedef struct UsBinaryMessage {
+    u8 kind;
+    u8 unk1[3];
+    u8 data[0x300];
+} UsBinaryMessage;
+
+void UsFront_59A7A0(int to, s32 *target);       /* 0x59A7A0 */
+int Snap_1E48A0(int connection, int flags, void *data, int size, int unk, int target);     /* 0x1E48A0 */
 extern u8 gUsLeaving;                           /* 0x8A6530 */
 void UsLobby_Job15(void);
 void UsLobby_DisconnectJob(void);
@@ -2363,6 +2371,49 @@ void UsChat_SendAndShow(int kind, char *text, int size) {
     memcpy(gUsChatLine.id, gUsOwnId, strlen(gUsOwnId));
     strncpy(gUsChatLine.text, text, (u16)size);
     _cnetEvent_JumpCallBack(5, 0);
+}
+
+/* Sends a binary message to the other players through the library, and reports success at once; cb is the
+   callback.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbs.c. */
+int cnLBS_Send_ChatBinaryTU(int to, void *data, int len, int cb) {
+    UsBinaryMessage message;
+    s32 target;
+
+    UsFront_59A7A0(to, &target);
+    memset(&message, 0, 0x304);
+    message.kind = 1;
+    memcpy(message.data, data, (u16)len);
+    Snap_1E48A0(US(s32, 0x35500), 0x8000, &message, (len & 0xFFFF) + 4, 1, target);
+    UsLobby_ReportResult(cb);
+    return 0;
+}
+
+void func_00560F80(void) {
+}
+
+/* Burst slot 15 after UsLobby_Disconnect: closes the connection and the network a turn later. Returns 1 when the
+   slot is idle or done, 0 otherwise. */
+int UsLobby_DisconnectStep(void) {
+    CNET_BURST *b = &CnetSys_w.burst[15];
+
+    if (b->state == 0) {
+        return 1;
+    }
+    switch (b->x21) {
+    case 0:
+        b->x21++;
+        break;
+    case 1:
+        b->x21++;
+        Snap_1DA300(US(s32, 0x35500));
+        func_001CB010();
+        gUsNetState = -1;
+        break;
+    case 2:
+        return 1;
+    }
+    return 0;
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The

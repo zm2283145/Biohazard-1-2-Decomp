@@ -8,6 +8,7 @@ netwk,0x585980,UsLobby_Job15,regional/online/lobby_us_f1.c
 netwk,0x585B00,UsLobby_StartDisconnect,regional/online/lobby_us_f1.c
 netwk,0x585B60,UsLobby_DisconnectJob,regional/online/lobby_us_f1.c
 netwk,0x585C40,UsLobby_Disconnect,regional/online/lobby_us_f1.c
+netwk,0x585C80,UsLobby_DisconnectStep,regional/online/lobby_us_f1.c
 netwk,0x585D50,__cnet_Recv_ServerMessage,regional/online/lobby_us_f1_packets.c
 netwk,0x585D60,SetSendCommand,regional/online/lobby_us_f1_packets.c
 netwk,0x585D70,Mcs_SetSendCommand,regional/online/lobby_us_f1_packets.c
@@ -108,6 +109,8 @@ netwk,0x58B550,UsLobby_Unused58B550,regional/online/lobby_us_f1.c
 netwk,0x58B560,UsLobby_Unused58B560,regional/online/lobby_us_f1.c
 netwk,0x58B570,UsChat_SendAndShow,regional/online/lobby_us_f1.c
 netwk,0x58B650,UsChat_Send,regional/online/lobby_us_f1.c
+netwk,0x58B750,cnLBS_Send_ChatBinaryTU,regional/online/lobby_us_f1.c
+netwk,0x58B7F0,func_00560F80,regional/online/lobby_us_f1.c
 netwk,0x622020,.rodata.UsLobby_Job15,regional/online/lobby_us_f1.c
 netwk,0x622230,.rodata.__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
 netwk,0x622250,.rodata.__cnet_bgProg_ReadLobbyAllocation,regional/online/lobby_us_f1.c
@@ -123,6 +126,7 @@ netwk,0x599BA0,UsFront_599BA0,
 netwk,0x59A1C0,UsFront_CountChanged,
 netwk,0x59A310,UsFront_59A310,
 netwk,0x59A640,UsFront_FindPlayer,
+netwk,0x59A7A0,UsFront_59A7A0,
 netwk,0x59AB80,UsFront_AskTimeLeft,
 netwk,0x59AC60,UsFront_AskMatchEntry,
 netwk,0x60C700,gUsWorldNames,
@@ -174,6 +178,7 @@ main,0x1E35E0,Snap_RequestGamePlayers,
 main,0x1E3990,Snap_SendToGame,
 main,0x1E3B68,Snap_1E3B68,
 main,0x1E3D60,Snap_1E3D60,
+main,0x1E48A0,Snap_1E48A0,
 main,0x1E5E6C,Snap_RequestWorldList,
 main,0x1E63F8,Snap_1E63F8,
 main,0x33BE70,gUsNetState,
