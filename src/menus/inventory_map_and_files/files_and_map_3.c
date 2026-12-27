@@ -1870,9 +1870,18 @@ void update_options_screen(void) {
 typedef struct {
     u8 step;               /* 0x0: 0 set-up, 1 asking, 2 saving, 3 done */
     u8 choice;             /* 0x1: the answer under the cursor, 0 yes and 1 no */
+#ifdef VERSION_F1_US
+    u8 unk2[0x3DE1 - 2];   /* the US menu state is 0xA20 longer before this */
+#else
     u8 unk2[0x33C1 - 2];
+#endif
     u8 autosave;           /* 0x33C1: gAutosaveOn when the save started */
 } SuspendMenu;
+#ifdef VERSION_F1_US
+extern u16 gOptionsScenario[];
+extern u8 gSuspendedFile[];     /* 0x323B0D on v1.01: the suspended game's file plus 1, 0 for none */
+s32 func_0034B080();
+#endif
 
 extern u8 gHasSuspendedGame[];
 extern u8 gAutosaveOn[];
@@ -1929,6 +1938,9 @@ void update_suspend_screen(void) {
             gGame.mapLoaded = 0;
             request_bank_zero_sound_event_zero();
             gHasSuspendedGame[0] = 1;
+#ifdef VERSION_F1_US
+            gSuspendedFile[0] = func_0034B080(gOptionsScenario[0]) + 1;     /* the US discs note which file */
+#endif
             menu->autosave = gAutosaveOn[0];
             func_001C0940(3, 1);
             menu->step++;
@@ -1963,6 +1975,9 @@ void update_suspend_screen(void) {
             break;
         }
         gHasSuspendedGame[0] = 0;
+#ifdef VERSION_F1_US
+        gSuspendedFile[0] = 0;
+#endif
         menu->step = 0;
         break;
     case 3:

@@ -105,8 +105,8 @@ void func_006ABD70(u8 room, u8 kind, s32 unused, s32 mode) {
         }
         w->index = i;
         set_window_text_en(w, w->en + w->index * 0x40);
-#ifdef VERSION_F1_PAL
-        expand_glyph_pictures(w->speaker, w->speakerGlyphs);
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+        expand_glyph_pictures(w->speaker, w->speakerGlyphs);    /* the US discs show one line too */
 #else
         w->textGlyphs = expand_glyph_pictures(w->speaker, w->speakerGlyphs);
         set_window_text_jp(w, w->jp + w->index * 0x80);
@@ -132,7 +132,7 @@ void func_006ABD70(u8 room, u8 kind, s32 unused, s32 mode) {
             w->text[i] = 0;
         }
         String_CopyInverted((char *)r + 0x28, w->speaker);
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
         expand_glyph_pictures(w->speaker, w->speakerGlyphs);
 #else
         w->textGlyphs = expand_glyph_pictures(w->speaker, w->speakerGlyphs);

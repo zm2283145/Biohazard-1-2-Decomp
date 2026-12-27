@@ -133,12 +133,16 @@ void request_bank_zero_sound_event_zero(void);
 void request_bank_zero_sound_event_one(void);
 void request_bank_zero_sound_event_two(void);
 
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 /* Draws the open file's text page: the title, the page counter, then the page body with its line breaks and the
    <c0> and <c1> colour tags, and the arrows for the neighbouring pages.
-   SLES_515.89: the letters are one size in every language, and the body is walked to its end mark. */
+   SLES_515.89 and the US discs: the letters are one size in every language, and the body is walked to its end
+   mark. */
 void draw_file_text_page(void) {
     /* match: the disc's code needs this order of the locals */
+#ifdef VERSION_F1_US
+    s32 chars;      /* the US discs count the letters, as the Japanese disc does */
+#endif
     char line[0x100];
     s32 ty;
     char *dst;
@@ -152,6 +156,9 @@ void draw_file_text_page(void) {
     s32 n;
     char *src;
     char text[0x100];
+#ifdef VERSION_F1_US
+    s32 pos;
+#endif
 
     base = D_0023BFB4;
     entry = LIST->pages;
@@ -195,10 +202,18 @@ void draw_file_text_page(void) {
         String_CopyInverted(line, text);
         set_active_font_cursor_xy(x, ty);
         set_active_font_packed_rgba(0x80808080);
+#ifdef VERSION_F1_US
+        src = text;
+        line[0] = 0;
+        dst = line;
+        chars = strlen(src);
+        for (pos = 0; pos < chars; pos++) {
+#else
         line[0] = 0;
         dst = line;
         src = text;
         while (*src != 0) {
+#endif
             if (*src == '\n') {
                 *dst = 0;
                 draw_text_at_cursor(line);

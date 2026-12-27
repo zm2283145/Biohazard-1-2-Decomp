@@ -79,6 +79,12 @@ void Npc_StepRoom8DemoTalk(Npc *n) {
     }
     if (n->scriptStep[3] == 0) {
         if (n->demoTimer == gRoom8DemoLineFrames[n->demoStep]) {
+#ifdef VERSION_F1_US
+            /* The US discs show no timed text for the spoken lines here. */
+            if (n->demoTimer == 0x12) {
+                request_sound_default_params(0xC, 0, 0);
+            }
+#else
             if (n->demoTimer == 0x12) {
                 request_sound_default_params(0xC, 0, 0);
                 life = 0xCD;
@@ -90,6 +96,7 @@ void Npc_StepRoom8DemoTalk(Npc *n) {
             if (gRoom8DemoSpkIds[n->demoStep] >= 0) {
                 TimedText_ShowMode0(gRoom8DemoSpkIds[n->demoStep], (s16)life);
             }
+#endif
             publish_selected_notification_ID_duration_and_active_record_candidate(gRoom8DemoNoticeIds[n->demoStep],
                 0xFFFF);
             n->demoStep++;
