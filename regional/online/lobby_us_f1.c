@@ -1534,6 +1534,90 @@ int UsAnnex_GetMember(int index, char *id, char *name, void *data) {
     return 0;
 }
 
+/* The library's answer to cnLBS_Send_UserMiniData: passed on as the Japanese server's answer would be. */
+void UsLobby_OnMiniDataSent(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendSet_MiniDataRegist(0, 0);
+    _cnet_Return_CallBack(0);
+}
+
+/* Sends the player's small data to the game, and keeps a copy as the message being built; cb is the callback.
+   Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int cnLBS_Send_UserMiniData(void *data, int size, void (*cb)()) {
+    int slot;
+    int seq;
+
+    memset(gUsOutMessage, 0, 0xF0);
+    memcpy(gUsOutMessage, data, (u16)size);
+    US(u16, 0x37B00) = size;
+    slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    if (slot != -1) {
+        seq = __cnet_SendSet_MiniDataRegist(data, size);
+        CnetSys_w.bg[slot].rcmd = seq;
+        CnetSys_w.bg[slot].cmd = Snap_SendToGame(US(s32, 0x35500), data, UsLobby_OnMiniDataSent);
+        return slot;
+    }
+    return -1;
+}
+
+extern void (*gUsMatchDone)();                  /* 0x67936C */
+void UsFront_AskMatchEntry(int handle);         /* 0x59AC60 */
+
+/* Enters the player for the match, or with 0 takes the entry back; cb is the callback. In a game the room's count
+   becomes 1 at once; otherwise the front end is asked.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int Lobby_AskMatchEntry(int enter, void (*cb)()) {
+    if ((enter & 0xFF) == 0) {
+        US(s8, 0x12A0) = 0;
+        UsLobby_ReportResult((int)cb);
+        return 0;
+    }
+    if (gUsInGame != 0) {
+        CnetSys_w.room[US(u8, 0x3BDC) - 1].ma = 1;
+        US(s8, 0x12A0) = 0;
+        UsLobby_ReportResult((int)cb);
+        return 0;
+    }
+    gUsMatchDone = cb;
+    UsFront_AskMatchEntry(gUsGameHandle);
+    return 0;
+}
+
+void UsLobby_Job7(void);                        /* 0x58B1E0 */
+
+/* Starts burst job 7; cb is the callback. Returns 0, or -1 while the job is running. */
+int UsLobby_StartJob7(void (*cb)()) {
+    if (CnetSys_w.burst[7].state == 0) {
+        CnetSys_w.burst[7].cb = cb;
+        CnetSys_w.burst[7].state = 1;
+        CnetSys_w.burst[7].run = (void (*)(int))UsLobby_Job7;
+        CnetSys_w.burst[7].x21 = 0;
+        return 0;
+    }
+    return -1;
+}
+
+typedef struct UsGameReport {
+    s32 words[0x195];
+} UsGameReport;
+
+void UsGame_FillReport(char *out);              /* 0x58A880 */
+
+/* Makes the room the player is in the annex's game, and copies out what is kept about that game. */
+int UsLobby_GetGameReport(UsGameReport *out) {
+    gUsAnnexGame = US_GAME_IDS[US(u8, 0x3BDC)].id;
+    UsGame_FillReport(&US(char, 0x2EBEF));
+    *out = US(UsGameReport, 0x2EBDC);
+    return 0;
+}
+
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
    Japanese job asks the server about each room in turn.
    The Japanese counterpart is __cnet_bgProg_ReadRoomAllocation in
