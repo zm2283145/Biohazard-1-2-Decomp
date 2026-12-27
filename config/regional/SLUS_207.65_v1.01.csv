@@ -2,7 +2,12 @@ module,address,name,source
 netwk,0x584BD0,UsLobby_OnMiniDataSent,regional/online/lobby_us_f1.c
 netwk,0x584C50,cnLBS_Send_UserMiniData,regional/online/lobby_us_f1.c
 netwk,0x584D30,UsLobby_GetDate,regional/online/lobby_us_f1.c
+netwk,0x5858A0,UsLobby_StartLeaveAll,regional/online/lobby_us_f1.c
 netwk,0x585930,UsLobby_OnJob15,regional/online/lobby_us_f1.c
+netwk,0x585980,UsLobby_Job15,regional/online/lobby_us_f1.c
+netwk,0x585B00,UsLobby_StartDisconnect,regional/online/lobby_us_f1.c
+netwk,0x585B60,UsLobby_DisconnectJob,regional/online/lobby_us_f1.c
+netwk,0x585C40,UsLobby_Disconnect,regional/online/lobby_us_f1.c
 netwk,0x585D50,__cnet_Recv_ServerMessage,regional/online/lobby_us_f1_packets.c
 netwk,0x585D60,SetSendCommand,regional/online/lobby_us_f1_packets.c
 netwk,0x585D70,Mcs_SetSendCommand,regional/online/lobby_us_f1_packets.c
@@ -91,6 +96,7 @@ netwk,0x58B030,UsLobby_StartJob7,regional/online/lobby_us_f1.c
 netwk,0x58B080,UsLobby_GetGameReport,regional/online/lobby_us_f1.c
 netwk,0x58B1A0,UsLobby_OnJob7,regional/online/lobby_us_f1.c
 netwk,0x58B1E0,UsLobby_Job7,regional/online/lobby_us_f1.c
+netwk,0x622020,.rodata.UsLobby_Job15,regional/online/lobby_us_f1.c
 netwk,0x622230,.rodata.__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
 netwk,0x622250,.rodata.__cnet_bgProg_ReadLobbyAllocation,regional/online/lobby_us_f1.c
 netwk,0x622270,.rodata.__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us_f1.c
@@ -131,6 +137,10 @@ netwk,0x67936C,gUsMatchDone,
 netwk,0x67B820,gUsOutMessage,
 netwk,0x67B912,gUsPlaceFlag,
 netwk,0x8A6510,gUsAnnexGame,
+netwk,0x8A6530,gUsLeaving,
+main,0x1CB010,func_001CB010,
+main,0x1DA300,Snap_1DA300,
+main,0x1E1380,Snap_Disconnect,
 main,0x1E1A28,Snap_CreateGame,
 main,0x1E1F1C,Snap_EnterWorld,
 main,0x1E231C,Snap_EnterGame,
@@ -144,4 +154,5 @@ main,0x1E35E0,Snap_RequestGamePlayers,
 main,0x1E3990,Snap_SendToGame,
 main,0x1E3B68,Snap_1E3B68,
 main,0x1E5E6C,Snap_RequestWorldList,
+main,0x33BE70,gUsNetState,
 main,0x35E2FC,gUsGameInfo,

@@ -2,7 +2,12 @@ module,address,name,source
 netwk,0x584BD0,UsLobby_OnMiniDataSent,regional/online/lobby_us_f1.c
 netwk,0x584C50,cnLBS_Send_UserMiniData,regional/online/lobby_us_f1.c
 netwk,0x584D30,UsLobby_GetDate,regional/online/lobby_us_f1.c
+netwk,0x5858A0,UsLobby_StartLeaveAll,regional/online/lobby_us_f1.c
 netwk,0x585930,UsLobby_OnJob15,regional/online/lobby_us_f1.c
+netwk,0x585980,UsLobby_Job15,regional/online/lobby_us_f1.c
+netwk,0x585B00,UsLobby_StartDisconnect,regional/online/lobby_us_f1.c
+netwk,0x585B60,UsLobby_DisconnectJob,regional/online/lobby_us_f1.c
+netwk,0x585C40,UsLobby_Disconnect,regional/online/lobby_us_f1.c
 netwk,0x585D50,__cnet_Recv_ServerMessage,regional/online/lobby_us_f1_packets.c
 netwk,0x585D60,SetSendCommand,regional/online/lobby_us_f1_packets.c
 netwk,0x585D70,Mcs_SetSendCommand,regional/online/lobby_us_f1_packets.c
@@ -17,7 +22,6 @@ netwk,0x585DF0,SetSendEncodeStringData,regional/online/lobby_us_f1_packets.c
 netwk,0x585E00,Write_Socket,regional/online/lobby_us_f1_packets.c
 netwk,0x586460,UsLobby_SetEntering,regional/online/lobby_us_f1.c
 netwk,0x5864B0,UsLobby_ClearPlace,regional/online/lobby_us_f1.c
-netwk,0x586500,__cnet_SetEntryFloorInfo,regional/online/lobby_us_f1.c
 netwk,0x586560,UsLobby_ReportResult,regional/online/lobby_us_f1.c
 netwk,0x5865B0,UsLobby_FindGame,regional/online/lobby_us_f1.c
 netwk,0x586610,UsLobby_FindWorld,regional/online/lobby_us_f1.c
@@ -91,6 +95,7 @@ netwk,0x58B030,UsLobby_StartJob7,regional/online/lobby_us_f1.c
 netwk,0x58B080,UsLobby_GetGameReport,regional/online/lobby_us_f1.c
 netwk,0x58B1A0,UsLobby_OnJob7,regional/online/lobby_us_f1.c
 netwk,0x58B1E0,UsLobby_Job7,regional/online/lobby_us_f1.c
+netwk,0x622020,.rodata.UsLobby_Job15,regional/online/lobby_us_f1.c
 netwk,0x622230,.rodata.__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
 netwk,0x622250,.rodata.__cnet_bgProg_ReadLobbyAllocation,regional/online/lobby_us_f1.c
 netwk,0x622270,.rodata.__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us_f1.c
@@ -129,6 +134,10 @@ netwk,0x679364,gUsLeaveDone,
 netwk,0x67B820,gUsOutMessage,
 netwk,0x67B912,gUsPlaceFlag,
 netwk,0x8A6510,gUsAnnexGame,
+netwk,0x8A6530,gUsLeaving,
+main,0x1CB920,func_001CB010,
+main,0x1DAC10,Snap_1DA300,
+main,0x1E1C90,Snap_Disconnect,
 main,0x1E2338,Snap_CreateGame,
 main,0x1E282C,Snap_EnterWorld,
 main,0x1E2C2C,Snap_EnterGame,
@@ -142,6 +151,8 @@ main,0x1E3EF0,Snap_RequestGamePlayers,
 main,0x1E42A0,Snap_SendToGame,
 main,0x1E4478,Snap_1E3B68,
 main,0x1E677C,Snap_RequestWorldList,
+main,0x33C7F0,gUsNetState,
 main,0x35EC7C,gUsGameInfo,
+netwk,0x586500,__cnet_SetEntryFloorInfo,regional/online/lobby_us_f1.c
 netwk,0x679368,gUsTimeDone,
 netwk,0x67936C,gUsMatchDone,

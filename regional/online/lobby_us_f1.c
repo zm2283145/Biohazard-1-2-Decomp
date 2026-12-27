@@ -1902,6 +1902,145 @@ void __cnet_bgProg_RoomSetRule(void) {
     }
 }
 
+extern u8 gUsLeaving;                           /* 0x8A6530 */
+void UsLobby_Job15(void);
+void UsLobby_DisconnectJob(void);
+int Snap_1DA300(int connection);                /* 0x1DA300 */
+void func_001CB010(void);
+extern s32 gUsNetState;                         /* main 0x33BE70 */
+
+/* Starts burst job 15, which leaves the room and the lobby; cb is the callback. A player who is in the annex is
+   placed in the second plaza, lobby 1 and room 1 first. Returns 0, or -1 while the job is running. */
+int UsLobby_StartLeaveAll(void (*cb)()) {
+    if (CnetSys_w.burst[15].state == 0) {
+        CnetSys_w.burst[15].cb = cb;
+        gUsLeaving = 1;
+        CnetSys_w.burst[15].run = (void (*)(int))UsLobby_Job15;
+        CnetSys_w.burst[15].state = 1;
+        CnetSys_w.burst[15].x21 = 0;
+        if (gUsPlaceFlag != 0) {
+            US(u8, 0x3BDB) = 1;
+            US(u8, 0x3BDA) = 2;
+            US(u8, 0x3BDC) = 1;
+            gUsGameState = 3;
+        }
+        return 0;
+    }
+    return -1;
+}
+
+/* Burst job 15: leaves the room when the player is in one, then the lobby when in one or in the second plaza,
+   clears the places and reports the result. */
+void UsLobby_Job15(void) {
+    CNET_BURST *b = &CnetSys_w.burst[15];
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->res = 0;
+            if (US(u8, 0x3BDC) == 0) {
+                b->x21 = 2;
+            } else {
+                Room_RequestLeave(UsLobby_OnJob15);
+            }
+            break;
+        case 1:
+            if (b->res != 0) {
+                b->x21++;
+                b->res = 0;
+            }
+            break;
+        case 2:
+            b->x21++;
+            if (US(u8, 0x3BDB) == 0 && US(u8, 0x3BDA) != 2) {
+                b->x21 = 4;
+            } else {
+                UsLobby_RequestLobbyLeave(UsLobby_OnJob15);
+            }
+            break;
+        case 3:
+            if (b->res != 0) {
+                b->x21++;
+                b->res = 0;
+            }
+            break;
+        case 4:
+            memset(&US(u8, 0x3BD4), 0, 0xA);
+            gUsPlaceFlag = 0;
+            res.val = 0;
+            gUsGameState = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 5:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+/* Disconnects from the server and starts the job that closes the connection; cb is the callback. Returns 0, or -1
+   while burst job 15 is running. */
+int UsLobby_StartDisconnect(void (*cb)()) {
+    if (CnetSys_w.burst[15].state == 0) {
+        CnetSys_w.burst[15].x21 = 0;
+        CnetSys_w.burst[15].state = 1;
+        CnetSys_w.burst[15].run = (void (*)(int))UsLobby_DisconnectJob;
+        CnetSys_w.burst[15].cb = cb;
+        Snap_Disconnect(US(s32, 0x35500));
+        return 0;
+    }
+    return -1;
+}
+
+/* The job of burst slot 15 after a disconnect: a turn later closes the connection and the network, and reports
+   the result. */
+void UsLobby_DisconnectJob(void) {
+    CNET_BURST *b = &CnetSys_w.burst[15];
+    CNET_RES res;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->x21++;
+            b->a0C = 1;
+            break;
+        case 1:
+            b->x21++;
+            Snap_1DA300(US(s32, 0x35500));
+            func_001CB010();
+            gUsNetState = -1;
+            break;
+        case 2:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 3:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
+}
+
+/* Disconnects from the server with burst slot 15 marked as running. */
+int UsLobby_Disconnect(void) {
+    CnetSys_w.burst[15].x21 = 0;
+    CnetSys_w.burst[15].state = 1;
+    Snap_Disconnect(US(s32, 0x35500));
+    return 0;
+}
+
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
    Japanese job asks the server about each room in turn.
    The Japanese counterpart is __cnet_bgProg_ReadRoomAllocation in
