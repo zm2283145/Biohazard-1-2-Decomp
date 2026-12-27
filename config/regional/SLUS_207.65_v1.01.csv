@@ -1,9 +1,11 @@
 module,address,name,source
 netwk,0x582F20,UsLobby_Init,regional/online/lobby_us_f1.c
 netwk,0x582FB0,UsLobby_OnPlayerCame,regional/online/lobby_us_f1.c
+netwk,0x5831A0,UsLobby_OnPlayerLeft,regional/online/lobby_us_f1.c
 netwk,0x583420,UsLobby_RefreshLobbyUsers,regional/online/lobby_us_f1.c
 netwk,0x5839E0,UsLobby_Unused5839E0,regional/online/lobby_us_f1.c
 netwk,0x5839F0,UsLobby_PickAnnexMembers,regional/online/lobby_us_f1.c
+netwk,0x583AB0,UsLobby_OnPlayerData,regional/online/lobby_us_f1.c
 netwk,0x583C20,UsLobby_OnChat,regional/online/lobby_us_f1.c
 netwk,0x584BD0,UsLobby_OnMiniDataSent,regional/online/lobby_us_f1.c
 netwk,0x584C50,cnLBS_Send_UserMiniData,regional/online/lobby_us_f1.c
@@ -150,7 +152,6 @@ netwk,0x643D50,gUsLobbyCount,
 netwk,0x643D58,gUsMemberCount,
 netwk,0x643E10,CnetSys_w,
 netwk,0x643E10,gUsCnet,
-netwk,0x646A8E,gUsNewMember,
 netwk,0x6730EC,gUsFindMessage,
 netwk,0x6732EE,gUsChatLine,
 netwk,0x67931E,gUsOwnId,

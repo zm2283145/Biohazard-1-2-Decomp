@@ -407,7 +407,9 @@ typedef struct UsCnet {
     char roomName[0x10];        /* 0x1636 the room being made: its name, */
     char roomPassword[9];       /* 0x1646 its password, */
     u8 roomChoices[0x20];       /* 0x164F and the value chosen for each rule */
-    u8 unk166F[0x31F2 - 0x166F];
+    u8 unk166F[0x2C7E - 0x166F];
+    UsCnetMember newMember;     /* 0x2C7E the member the last notice was about */
+    u8 unk2D96[0x31F2 - 0x2D96];
     UsCnetMember members[4];
     UsCnetMember annexMembers[4];
     u8 unk3AB2[0x50CC - 0x3AB2];
@@ -2427,7 +2429,7 @@ void UsLobby_Init(void) {
     memset(&US(u8, 0x1670), 0, 0x9C);
 }
 
-extern UsCnetMember gUsNewMember;               /* 0x646A8E, CnetSys_w + 0x2C7E */
+int UsLobby_PickAnnexMembers(void);
 void UsFront_599B50(void);                      /* 0x599B50 */
 
 /* The library's notice that a player has come into the game: kept as the new member, passed on as event 0x1F, and
@@ -2437,23 +2439,23 @@ void UsLobby_OnPlayerCame(int unused, UsPlayer *player) {
     int n;
     int idx;
 
-    memset(&gUsNewMember, 0, 0x114);
+    memset(&gUsCnet.newMember, 0, 0x114);
     code = player->code;
-    gUsNewMember.id[0] = ((code >> 28) & 0xF) + '0';
-    gUsNewMember.id[1] = ((code >> 24) & 0xF) + '0';
-    gUsNewMember.id[2] = ((code >> 20) & 0xF) + '0';
-    gUsNewMember.id[3] = ((code >> 16) & 0xF) + '0';
-    gUsNewMember.id[4] = ((code >> 12) & 0xF) + '0';
-    gUsNewMember.id[5] = ((code >> 8) & 0xF) + '0';
-    gUsNewMember.id[6] = ((code >> 4) & 0xF) + '0';
-    gUsNewMember.id[7] = (code & 0xF) + '0';
-    memset(gUsNewMember.name, 0, 0x10);
-    strncpy(gUsNewMember.name, player->name, 0x10);
-    n = strlen(gUsNewMember.name);
-    if (gUsNewMember.name[n - 1] == '-') {
-        gUsNewMember.name[n - 1] = 0;
+    gUsCnet.newMember.id[0] = ((code >> 28) & 0xF) + '0';
+    gUsCnet.newMember.id[1] = ((code >> 24) & 0xF) + '0';
+    gUsCnet.newMember.id[2] = ((code >> 20) & 0xF) + '0';
+    gUsCnet.newMember.id[3] = ((code >> 16) & 0xF) + '0';
+    gUsCnet.newMember.id[4] = ((code >> 12) & 0xF) + '0';
+    gUsCnet.newMember.id[5] = ((code >> 8) & 0xF) + '0';
+    gUsCnet.newMember.id[6] = ((code >> 4) & 0xF) + '0';
+    gUsCnet.newMember.id[7] = (code & 0xF) + '0';
+    memset(gUsCnet.newMember.name, 0, 0x10);
+    strncpy(gUsCnet.newMember.name, player->name, 0x10);
+    n = strlen(gUsCnet.newMember.name);
+    if (gUsCnet.newMember.name[n - 1] == '-') {
+        gUsCnet.newMember.name[n - 1] = 0;
     }
-    memcpy(gUsNewMember.data, player->data, 0xF0);
+    memcpy(gUsCnet.newMember.data, player->data, 0xF0);
     CnetSys_w.rres = 0;
     CnetSys_w.rcat = 0x10;
     _cnet_Return_CallBack(0x1F);
@@ -2502,6 +2504,103 @@ void UsLobby_OnChat(int unused, UsChatMessage *message) {
     strncpy(gUsChatLine.id, message->id, message->idLength);
     strncpy(gUsChatLine.text, message->data, message->size);
     _cnetEvent_JumpCallBack(5, 0);
+}
+
+/* The library's notice that a player has gone, by the player's code. Outside the annex it is passed on as event
+   0x20 and the room's counts go down (events 0x19 and, in a game, 0x21). In the annex the member with that code is
+   taken off the list (event 0x25) and the annex's members are picked again (event 0x23). */
+void UsLobby_OnPlayerLeft(int unused, s32 *who) {
+    u32 code;
+    int i;
+    int idx;
+    int n;
+
+    memset(&gUsCnet.newMember, 0, 0x114);
+    code = *who;
+    gUsCnet.newMember.id[0] = ((code >> 28) & 0xF) + '0';
+    gUsCnet.newMember.id[1] = ((code >> 24) & 0xF) + '0';
+    gUsCnet.newMember.id[2] = ((code >> 20) & 0xF) + '0';
+    gUsCnet.newMember.id[3] = ((code >> 16) & 0xF) + '0';
+    gUsCnet.newMember.id[4] = ((code >> 12) & 0xF) + '0';
+    gUsCnet.newMember.id[5] = ((code >> 8) & 0xF) + '0';
+    gUsCnet.newMember.id[6] = ((code >> 4) & 0xF) + '0';
+    gUsCnet.newMember.id[7] = (code & 0xF) + '0';
+    if (gUsPlaceFlag == 0) {
+        CnetSys_w.rres = 0;
+        CnetSys_w.rcat = 0x10;
+        _cnet_Return_CallBack(0x20);
+        idx = US(u8, 0x3BDC) - 1;
+        CnetSys_w.room[idx].ja--;
+        if ((s16)CnetSys_w.room[idx].ja < 0) {
+            CnetSys_w.room[idx].ja = 0;
+        }
+        CnetSys_w.last_id = idx + 1;
+        US(u16, 0x56EE) = CnetSys_w.room[idx].ja;
+        _cnet_Return_CallBack(0x19);
+        if (gUsInGame != 0) {
+            n = CnetSys_w.room[idx].ma - 1;
+            if (n <= 0) {
+                n = 1;
+            }
+            CnetSys_w.room[idx].ma = n;
+            _cnet_Return_CallBack(0x21);
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            UsFront_59A7A0((int)gUsCnet.members[i].id, (s32 *)&code);
+            if (code == *who) {
+                strncpy(gUsCnet.newMember.id, gUsCnet.members[i].id, 0x10);
+                memset(&gUsCnet.members[i], 0, 0x118);
+                CnetSys_w.rres = 0;
+                CnetSys_w.rcat = 0x10;
+                _cnet_Return_CallBack(0x25);
+                US(u16, 0x2EBCA) = UsLobby_PickAnnexMembers();
+                CnetSys_w.rcat = 0x10;
+                _cnet_Return_CallBack(0x23);
+            }
+        }
+    }
+}
+
+typedef struct UsPlayerData {
+    s32 code;
+    s32 size;
+    u8 data[1];
+} UsPlayerData;
+
+/* The library's notice that a player's data has changed, in the annex: the member with that code gets the data,
+   and when it marks the player as in the annex (a 1 where the message being built ends) the change is passed on
+   (event 0x24) and the annex's members are picked again (event 0x23). */
+void UsLobby_OnPlayerData(int unused, s32 *news) {
+    s32 code;
+    int i;
+    int size;
+    UsCnet *m;       /* the work area moved on by i members: the disc keeps this address, not the member\x27s */
+
+    if (gUsPlaceFlag != 0) {
+        memset(&gUsCnet.newMember, 0, 0x114);
+        for (i = 0; i < 4; i++) {
+            m = (UsCnet *)((u8 *)&gUsCnet + i * 0x118);
+            UsFront_59A7A0((int)m->members[0].id, &code);
+            if (code == news[0]) {
+                size = news[1];
+                news += 2;
+                strncpy(gUsCnet.newMember.id, m->members[0].id, 0x10);
+                strncpy(gUsCnet.newMember.name, m->members[0].name, 0x10);
+                memcpy(gUsCnet.newMember.data, news, size);
+                memcpy(m->members[0].data, news, size);
+                if (gUsCnet.newMember.data[US(u16, 0x37B00)] == 1) {
+                    CnetSys_w.rres = 0;
+                    CnetSys_w.rcat = 0x10;
+                    _cnet_Return_CallBack(0x24);
+                    US(u16, 0x2EBCA) = UsLobby_PickAnnexMembers();
+                    CnetSys_w.rcat = 0x10;
+                    _cnet_Return_CallBack(0x23);
+                    return;
+                }
+            }
+        }
+    }
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
