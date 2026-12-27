@@ -192,7 +192,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `SaveNotice_ReleasePicture` | Releases resource 0x2600, the picture SaveNotice_Draw shows |
 | `SaveNotice_Draw` | Draws the picture in resource 0x2600 (probably the save picture, or in session mode 1 results picture 0, as the results pictures are loaded first) and, in ... |
 | `GamePhase_ShowResultsOnline` | Phase 13 in session mode 1: loads the results files and pictures, shows the results screen and the save notice, fades and goes on to phase 15 |
-| `ResultScreen_DrawStatsPage` | Draws the stats page: its panels, fourteen headings (the fifth and sixth only while their flag is clear), twelve values (five counts func_34CE90 fills in, the ... |
+| `ResultScreen_DrawStatsPage` | Draws the stats page: its panels, fourteen headings (the fifth and sixth only while their flag is clear), twelve values (five counts func_0034CE90 fills in, ... |
 | `ResultScreen_DrawEventList` | Draws a page of the events list: its panels, a heading with the completion rate, and up to eight event names from the first one shown |
 
 ### [results_f2.c](results_f2.c)

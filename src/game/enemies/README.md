@@ -752,8 +752,6 @@ Far-off zombies drawn as simple walking models (enemy type 37), so a crowd costs
 | `Crowd_TakeRecord` | Takes the next of the crowd's 32 records, clears it and puts an id in it |
 | `Crowd_PickRandomPointAhead` | Sets out to a random distance, 0.3 to 0.99 of radius, in the direction heading |
 
-Drafts that do not match the game yet: `func_00663560`.
-
 ### [low_zombie_update_crowd_f1.c](low_zombie_update_crowd_f1.c)
 
 **File 1 only.**

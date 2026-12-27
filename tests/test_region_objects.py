@@ -251,16 +251,73 @@ class RegionalObjects(unittest.TestCase):
             sym_sh = struct.unpack_from("<10I", out, e_shoff + 5 * 40)
             str_sh = struct.unpack_from("<10I", out, e_shoff + 6 * 40)
             new_str = out[str_sh[4]:str_sh[4] + str_sh[5]]
-            # `kept` stays STB_GLOBAL (1), `other` is weakened to STB_WEAK (2).
-            kept_info = out[sym_sh[4] + 3 * 16 + 12] >> 4
-            other_info = out[sym_sh[4] + 4 * 16 + 12] >> 4
-            self.assertEqual((kept_info, other_info), (1, 2))
+            # `kept` stays defined in section 1; `other` becomes SHN_UNDEF (0) STB_GLOBAL (1).
+            _, _, _, kept_info, _, kept_shndx = struct.unpack_from("<IIIBBH", out, sym_sh[4] + 3 * 16)
+            _, _, _, other_info, _, other_shndx = struct.unpack_from("<IIIBBH", out, sym_sh[4] + 4 * 16)
+            self.assertEqual((kept_info >> 4, kept_shndx, other_info >> 4, other_shndx), (1, 1, 1, 0))
             # Both relocations now target the two appended SHN_UNDEF STB_GLOBAL symbols.
             _, r0, _, r1 = struct.unpack_from("<IIII", out, rel_sh[4])
             for idx, expected in ((r0 >> 8, "__ext_local"), (r1 >> 8, "__ext_sec")):
                 st_name, _, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", out, sym_sh[4] + idx * 16)
                 nm = new_str[st_name:new_str.index(b"\0", st_name)].decode()
                 self.assertEqual((nm, st_info >> 4, st_shndx), (expected, 1, 0))
+
+    def test_cross_game_donor_validation_and_syscall_thunks(self):
+        cross = {
+            "main": [
+                dict(name="sdk_open", address=self.base + 48, source="libraries/sony/libkernl/filestub.c",
+                     size=32, status="version", draft="False", shared_skip="False"),
+                dict(name="sdk_close", address=self.base + 80, source="libraries/sony/libkernl/filestub.c",
+                     size=32, status="version", draft="False", shared_skip="False"),
+            ]
+        }
+        cross_match = dict(name="sdk_open", address=self.base + 48,
+                           source="libraries/sony/libkernl/filestub.c", size=32)
+        mod = dict(self.module, matches=[self.link, cross_match])
+        doc = dict(self.doc, modules={"main": mod})
+        with patch.dict(objects.VERSIONS, test=self.spec):
+            rows, incomplete = objects.validated_rows("test", doc, "source", {"main": self.rows}, cross_donors=cross)
+        self.assertEqual([r["name"] for r in rows["main"]], ["first", "sdk_open"])
+        self.assertIn("libraries/sony/libkernl/filestub.c", incomplete)
+        # A complete primary source stays complete even when cross_donors has an extra #ifdef function in that file.
+        both_primary = [self.link, dict(self.link, name="second", address=self.base + 40)]
+        extra_other_game = {"main": [dict(self.rows[0], name="f2_only_fn", address=self.base + 80)]}
+        full_doc = dict(self.doc, modules={"main": dict(self.module, matches=both_primary)})
+        with patch.dict(objects.VERSIONS, test=self.spec):
+            _, inc_full = objects.validated_rows("test", full_doc, "source", {"main": self.rows}, cross_donors=extra_other_game)
+        self.assertEqual(inc_full, set())
+        # Without cross_donors, or when marked draft, cross_match must be rejected.
+        with self.assertRaises(ValueError):
+            self.validate(doc)
+        cross["main"][0]["draft"] = "True"
+        with patch.dict(objects.VERSIONS, test=self.spec), self.assertRaises(ValueError):
+            objects.validated_rows("test", doc, "source", {"main": self.rows}, cross_donors=cross)
+
+        # exact_syscall_thunks requires the syscall opcode (0x0000000c) and uniqueness on both discs.
+        stub = struct.pack("<II", 0x2403003c, 0x0000000c)
+        ret_nop = struct.pack("<II", 0x03e00008, 0)
+        jp_main = (0x100000, stub + ret_nop, b"")
+        us_main = (0x100000, bytes(8) + stub + ret_nop, b"")
+        uses = {"ExitStub": {0x100008: {0x100040}}, "PlainRet": {0x100010: {0x100040}}}
+        syms = {"ExitStub": 0x100000, "PlainRet": 0x100008}
+        self.assertEqual(dict(objects.exact_syscall_thunks(jp_main, us_main, uses, syms)), {"ExitStub": 0x100008})
+
+    def test_choose_layouts_accepts_disjoint_cross_game_only(self):
+        boundary = struct.pack("<II", 0x03e00008, 0)
+        c1 = struct.pack("<8I", *range(10, 16), 0x03e00008, 0)
+        c2 = struct.pack("<8I", 0x0c000000, *range(21, 26), 0x03e00008, 0)
+        c3 = struct.pack("<8I", 0x0c000000, *range(31, 36), 0x03e00008, 0)
+        # Place c1 at +8 (calling target 0x100200? keep c1 calling callee at 0x100200), c2 at +40 (same callee), c3 at +72 (conflicting callee)
+        c1 = struct.pack("<8I", 0x0c000000, *range(11, 16), 0x03e00008, 0)
+        t1 = struct.pack("<I", 0x0c000000 | (0x100200 >> 2)) + c1[4:]
+        t2 = struct.pack("<I", 0x0c000000 | (0x100200 >> 2)) + c2[4:]
+        t3 = struct.pack("<I", 0x0c000000 | (0x100240 >> 2)) + c3[4:]
+        text = boundary + t1 + t2 + t3
+        f1 = Function("own_fn", "src/a.c", Path("a.o"), c1, [(0, "R_MIPS_26", "shared_sym")], b"", set())
+        f_ok = Function("cross_ok", "src/b_f1.c", Path("b.o"), c2, [(0, "R_MIPS_26", "shared_sym")], b"", set())
+        f_bad = Function("cross_bad", "src/c_f1.c", Path("c.o"), c3, [(0, "R_MIPS_26", "shared_sym")], b"", set())
+        chosen = objects.choose_layouts([f1], [], self.base, text, b"", cross_game=[[f_ok, f_bad]])
+        self.assertEqual({f.name for f in chosen}, {"own_fn", "cross_ok"})
 
 
 if __name__ == "__main__":

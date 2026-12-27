@@ -1171,6 +1171,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | Function | What it does |
 |---|---|
 | `Pose_FallForward` | Per-frame task of a falling pose effect: the first step starts the fall (speed -2, the floor height under it); the second moves it forward by 1.5 times its ... |
+| `func_00663560` | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D_00710A80 by 10 along x and ... |
 | `request_actor_bone_offset_child_resource64_with_callback580230_candidate` | Starts effect 100 on the effect's target at a fixed offset turned by the target's yaw and carried by one of its bones (bone 14, or bone 21 when the target's ... |
 | `func_00547E10` | Plays the effect's start sound once, then casts a segment 30 units down from the given position; on the first hit it marks the effect and starts the splash ... |
 | `Effect_FollowHeldItemMuzzle` | Per-frame task: copies the held item's muzzle position and matrix each frame until the item is gone or its owner's flag 1 is set, then marks the effect done ... |

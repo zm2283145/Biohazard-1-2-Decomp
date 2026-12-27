@@ -43,7 +43,25 @@ def eligible(row):
             and row["draft"] == "False" and row["shared_skip"] == "False" and row["size"] >= 8)
 
 
-def validated_rows(version, evidence, inputs, donors, retail=None):
+def _cross_game_donors(version, spec, inputs):
+    game = spec.get("game")
+    if game not in ("f1", "f2"):
+        return {}
+    manifest_path = ROOT / "config/progress/manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("inputs") != inputs:
+        return {}
+    other_game = "f2" if game == "f1" else "f1"
+    other_elf = bytematch.VERSIONS[other_game]["elf"]
+    other_path = ROOT / "config/progress" / f"{other_elf}.csv"
+    if not other_path.is_file() or bytematch.sha256(other_path) != manifest.get(other_elf, {}).get("audit"):
+        raise ValueError(f"{version}: stale cross-game donor audit")
+    return bytematch.staged_rows(other_path, other_game)
+
+
+def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_donors=None):
     """Check compact evidence without a disc or build directory. Optional retail = sections(version)."""
     spec = VERSIONS[version]
     expected = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"])
@@ -52,6 +70,8 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
         raise ValueError(f"{version}: stale regional object link")
     if not isinstance(evidence["modules"], dict) or not evidence["modules"]:
         raise ValueError(f"{version}: no linked objects")
+    if cross_donors is None:
+        cross_donors = _cross_game_donors(version, spec, inputs)
     result, incomplete = {}, set()
     for name, group in evidence["modules"].items():
         if name == "game" or name not in donors or name not in spec["sizes"]:
@@ -81,16 +101,22 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
                 raise ValueError(f"{version}: mismatched retail text for {name}")
             if has_tables and isinstance(data_item, (bytes, bytearray)) and digest(data_item) != group["data_sha256"]:
                 raise ValueError(f"{version}: mismatched retail data for {name}")
-        approved = {r["name"]: r for r in donors[name] if eligible(r)}
-        rows, seen, end = [], set(), base
+        primary = {(r["source"], r["name"]): r for r in donors[name] if eligible(r)}
+        secondary = {(r["source"], r["name"]): r for r in (cross_donors or {}).get(name, ()) if eligible(r)}
+        rows, seen, used_secondary, end = [], set(), set(), base
         for match in group["matches"]:
             if (not isinstance(match, dict) or set(match) != {"name", "source", "address", "size"}
-                    or not isinstance(match["name"], str)):
+                    or not isinstance(match["name"], str) or not isinstance(match["source"], str)):
                 raise ValueError(f"{version}: invalid regional match fields")
             symbol, start, length = match["name"], match["address"], match["size"]
-            row = approved.get(symbol)
+            key = (match["source"], symbol)
+            row = primary.get(key)
+            if row is None:
+                row = secondary.get(key)
+                if row is not None:
+                    used_secondary.add(match["source"])
             # A regional rebuild without small-data addressing can be longer than the Japanese code.
-            if (not row or symbol in seen or match["source"] != row["source"]
+            if (not row or symbol in seen
                     or type(start) is not int or type(length) is not int or start % 4 or length % 4
                     or not end <= start < start + length <= base + size):
                 raise ValueError(f"{version}: invalid {name} function {symbol}")
@@ -109,6 +135,8 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
             data_end = tstart + tlen
         used = {r["source"] for r in rows}
         incomplete.update(r["source"] for r in donors[name] if r["source"] in used and r["name"] not in seen)
+        incomplete.update(r["source"] for r in (cross_donors or {}).get(name, ())
+                          if r["source"] in used_secondary and r["name"] not in seen)
         result[name] = rows
     return result, incomplete
 
@@ -302,16 +330,15 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
 REGION_DEFINES = {("f1", "US"): " -DVERSION_F1_US", ("f1", "PAL"): " -DVERSION_F1_PAL",
                   ("f2", "US"): " -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST",
                   ("f2", "PAL"): " -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST"}
+EXTRA_REGION_DEFINES = {
+    ("f2", "US"): (" -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST -DVERSION_F1_US",),
+    ("f2", "PAL"): (" -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST -DVERSION_F1_US",
+                    " -DNETFRONT_REGIONAL -DVERSION_F1_PAL"),
+    ("f1", "PAL"): (" -DVERSION_F1_PAL -DVERSION_F1_US",),
+}
 
 
-def regional_functions(game, elf, module, rows, region):
-    """Rebuild each Metrowerks source of a module without small-data addressing.
-
-    The US and PAL builds load small globals with absolute addresses where Japan uses GP,
-    as the regional gameplay overlays do. REGION_DEFINES selects a region's own record
-    layouts. A function of such an object earns credit only through the same placement and
-    link checks as a Japanese object.
-    """
+def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, allow_fail=False):
     import os
     from us_gameplay import regional_flags
 
@@ -320,7 +347,7 @@ def regional_functions(game, elf, module, rows, region):
         if eligible(row):
             files[row["source"]].append(row)
     compilers = ROOT / "tools/compilers"
-    output = OUT / elf / region / module
+    output = OUT / elf / subdir / module
     output.mkdir(parents=True, exist_ok=True)
     for source, members in sorted(files.items()):
         cc, flags = build.compiler_for(ROOT / source, game)
@@ -330,12 +357,14 @@ def regional_functions(game, elf, module, rows, region):
             flags = re.sub(r"-sdatathreshold\s+\S+", "-sdatathreshold 0", flags)
         else:
             flags += " -sdatathreshold 0"
-        flags += regional_flags(source) + REGION_DEFINES.get((game, region), "")
+        flags += regional_flags(source) + defines_str
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, compilers / cc / "mwccps2.exe", flags, [f"-DVERSION_{game.upper()}"],
                                 raw, source, dict(os.environ, MWCIncludes="."))
         if result.returncode:
+            if allow_fail:
+                continue
             raise SystemExit(source + "\n" + result.stdout + result.stderr)
         mwo_sections.rename(raw, obj)
         mwo_sections.rename_to_symbols(obj)
@@ -349,9 +378,34 @@ def regional_functions(game, elf, module, rows, region):
         yield source, obj, members
 
 
-def choose_layouts(japanese, regional, base, text, data, fallback=()):
-    """Upgrade whole files with pal_layouts first, then allow unplaced functions to take a
-    variant placement when every external reference agrees with already-settled targets."""
+def regional_functions(game, elf, module, rows, region):
+    """Rebuild each Metrowerks source of a module without small-data addressing.
+
+    The US and PAL builds load small globals with absolute addresses where Japan uses GP,
+    as the regional gameplay overlays do. REGION_DEFINES selects a region's own record
+    layouts. A function of such an object earns credit only through the same placement and
+    link checks as a Japanese object.
+    """
+    yield from _compile_mwcc_module(game, elf, module, rows, REGION_DEFINES.get((game, region), ""), region)
+
+
+def extra_regional_variants(game, elf, module, rows, region, jp_data):
+    """Additional regional macro variants (such as Western 16-byte lobby IDs on File 2)
+    tried only as per-function fallbacks for unplaced functions."""
+    variants = []
+    for idx, defs_str in enumerate(EXTRA_REGION_DEFINES.get((game, region), ())):
+        fns = [f for _, obj, members in _compile_mwcc_module(game, elf, module, rows, defs_str,
+                                                             f"{region}_v{idx}", allow_fail=True)
+               for _, f in object_functions(obj, members, elf, None, jp_data)]
+        if fns:
+            variants.append(fns)
+    return variants
+
+
+def choose_layouts(japanese, regional, base, text, data, fallback=(), cross_game=()):
+    """Upgrade whole files with pal_layouts first, then allow unplaced functions (including
+    verified cross-game donors) to take a non-overlapping placement when every external
+    reference agrees with already-settled targets."""
     from us_gameplay import pal_layouts
 
     current = list(japanese)
@@ -363,42 +417,65 @@ def choose_layouts(japanese, regional, base, text, data, fallback=()):
     cur_placed = list(placements(current, base, text, data))
     placed_names = {f.name for _, f, _ in cur_placed}
     cur_by_name = {f.name: f for f in current}
-    for var in (japanese, regional, *fallback):
-        extra_cands = [f for f in var if f.name in cur_by_name and f.name not in placed_names]
-        if not extra_cands:
-            continue
-        seen = defaultdict(set)
-        for _, f, refs in cur_placed:
-            own = own_ro_syms(f)
-            for s, a in refs.items():
-                if s not in own:
-                    seen[s].add(a)
-        cand_names = {g.name for g in extra_cands}
-        trial = [f for f in current if f.name not in cand_names] + extra_cands
-        trial_placed = list(placements(trial, base, text, data))
-        trial_by_name = {f.name: (a, f, refs) for a, f, refs in trial_placed}
-        if not (placed_names <= set(trial_by_name)):
-            continue
-        safe_extra = [
-            g for g in extra_cands
-            if g.name in trial_by_name and all(
-                len(seen[s]) != 1 or a in seen[s]
-                for s, a in trial_by_name[g.name][2].items() if s not in own_ro_syms(g)
-            )
-        ]
-        if not safe_extra:
-            continue
-        safe_names = {g.name for g in safe_extra}
-        merged = [f for f in current if f.name not in safe_names] + safe_extra
-        merged_placed = list(placements(merged, base, text, data))
-        merged_names = {f.name for _, f, _ in merged_placed}
-        if placed_names <= merged_names:
-            for g in safe_extra:
-                if g.name in merged_names:
-                    cur_by_name[g.name] = g
-            current = list(cur_by_name.values())
-            cur_placed = merged_placed
-            placed_names = merged_names
+
+    for allow_new_names, pools in ((False, (japanese, regional, *fallback, *cross_game)),
+                                   (True, cross_game)):
+        for var in pools:
+            extra_cands = [
+                f for f in var
+                if f.name not in placed_names
+                and (allow_new_names or f.name in cur_by_name)
+                and (not allow_new_names or f.name not in cur_by_name)
+            ]
+            if not extra_cands:
+                continue
+            occupied_spans = sorted((a, a + len(f.code)) for a, f, _ in cur_placed)
+            starts_only = [s for s, _ in occupied_spans]
+
+            def free_span(a, sz):
+                idx = bisect_right(starts_only, a)
+                if idx > 0 and occupied_spans[idx - 1][1] > a:
+                    return False
+                if idx < len(occupied_spans) and a + sz > occupied_spans[idx][0]:
+                    return False
+                return True
+
+            seen = defaultdict(set)
+            for _, f, refs in cur_placed:
+                own = own_ro_syms(f)
+                for s, a in refs.items():
+                    if s not in own:
+                        seen[s].add(a)
+            cand_names = {g.name for g in extra_cands}
+            trial = [f for f in current if f.name not in cand_names] + extra_cands
+            trial_placed = list(placements(trial, base, text, data))
+            safe_extra = []
+            used_spans = []
+            for ga, g, grefs in trial_placed:
+                if g.name not in cand_names or not free_span(ga, len(g.code)):
+                    continue
+                if any(not (ga + len(g.code) <= b0 or ga >= b1) for b0, b1 in used_spans):
+                    continue
+                own = own_ro_syms(g)
+                if all(len(seen[s]) != 1 or a in seen[s] for s, a in grefs.items() if s not in own):
+                    safe_extra.append(g)
+                    used_spans.append((ga, ga + len(g.code)))
+                    for s, a in grefs.items():
+                        if s not in own:
+                            seen[s].add(a)
+            if not safe_extra:
+                continue
+            safe_names = {g.name for g in safe_extra}
+            merged = [f for f in current if f.name not in safe_names] + safe_extra
+            merged_placed = list(placements(merged, base, text, data))
+            merged_names = {f.name for _, f, _ in merged_placed}
+            if placed_names <= merged_names:
+                for g in safe_extra:
+                    if g.name in merged_names:
+                        cur_by_name[g.name] = g
+                current = list(cur_by_name.values())
+                cur_placed = merged_placed
+                placed_names = merged_names
     return current
 
 
@@ -644,12 +721,12 @@ def main_pooled_constants(game, module, jp, retail, uses, main_syms):
                 yield name, target
 
 
-def private_module_constants(placements, game, elf, data_start, data_end, directory):
+def private_module_constants(placements, game, elf, module, data_start, data_end, directory):
     """Give each source file its own copy of a main-executable constant when a regional
     overlay keeps per-file copies in its own initialized data."""
-    if "main" not in VERSIONS.get(elf, {}).get("sizes", {}):
+    if elf not in VERSIONS:
         return placements
-    main_syms = module_symbols(game, elf, ["main"])
+    main_syms = module_symbols(game, elf, [module, "main"])
     main_base, main_text, main_data = loaded_sections(elf)["main"]
     main_end = main_base + len(main_text) + len(main_data)
     addresses = defaultdict(set)
@@ -674,10 +751,10 @@ def private_module_constants(placements, game, elf, data_start, data_end, direct
     for _, f, refs in placements:
         used[f.obj] |= pooled & refs.keys()
     copies = {}
-    for obj, names in used.items():
+    for idx, (obj, names) in enumerate(sorted(used.items(), key=lambda kv: str(kv[0]))):
         if names:
-            tag = re.sub(r"[^0-9A-Za-z_]", "_", obj.stem)
-            copy = directory / "private" / obj.name
+            tag = f"{idx}_{re.sub(r'[^0-9A-Za-z_]', '_', obj.stem)}"
+            copy = directory / "private" / f"{idx}_{obj.name}"
             copy.parent.mkdir(parents=True, exist_ok=True)
             copy.write_bytes(obj.read_bytes())
             new = {name: f"{name}__{tag}" for name in sorted(names)}
@@ -695,6 +772,91 @@ def private_module_constants(placements, game, elf, data_start, data_end, direct
     return result
 
 
+_GAME_CALLEE_CACHE = {}
+_SHAPE_CACHE = {}
+_ENTRY_CACHE = {}
+
+
+def _cached_shape(buf):
+    key = (len(buf), hash(buf[:64]), hash(buf[-64:]))
+    if key not in _SHAPE_CACHE:
+        from us_gameplay import shape
+
+        _SHAPE_CACHE[key] = shape(buf)
+    return _SHAPE_CACHE[key]
+
+
+def _cached_entries(base, text):
+    key = (base, len(text), hash(text[:64]))
+    if key not in _ENTRY_CACHE:
+        _ENTRY_CACHE[key] = entry_points(base, text)
+    return _ENTRY_CACHE[key]
+
+
+def _verify_regional_callee(fn_map, peer_base, peer_text, nm, target):
+    from us_gameplay import references, shape
+
+    fg = fn_map.get(nm)
+    if fg is None or len(fg.code) < 24:
+        return False
+    peer_starts, _ = _cached_entries(peer_base, peer_text)
+    if target not in peer_starts:
+        return False
+    u = target - peer_base
+    n = len(fg.code)
+    if not (0 <= u <= len(peer_text) - n) or references(fg, peer_text[u:u + n]) is None:
+        return False
+    peer_keys = _cached_shape(peer_text)
+    sh_key = shape(fg.code[:min(32, n)])
+    hits = 0
+    for off in range(0, len(peer_text) - n + 1, 4):
+        if peer_keys[off:off + len(sh_key)] == sh_key and references(fg, peer_text[off:off + n]) is not None:
+            hits += 1
+            if hits > 1:
+                return False
+    return hits == 1
+
+
+def _game_callee_map(game, region, donors_game, source):
+    key = (game, region, source)
+    if key not in _GAME_CALLEE_CACHE:
+        elf = bytematch.VERSIONS[game]["elf"]
+        jp_game_data = loaded_sections(elf)["game"][2]
+        members = [r for r in donors_game if r["source"] == source and eligible(r)]
+        fn_map = {
+            f.name: f
+            for _, obj, mem in _compile_mwcc_module(game, elf, "game_callees", members,
+                                                    REGION_DEFINES.get((game, region), ""),
+                                                    f"{region}_game", allow_fail=True)
+            for _, f in object_functions(obj, mem, elf, None, jp_game_data)
+        }
+        _GAME_CALLEE_CACHE[key] = fn_map
+    return _GAME_CALLEE_CACHE[key]
+
+
+def exact_syscall_thunks(jp_main, us_main, uses, symbols):
+    """Confirm 8..12-byte kernel syscall stubs in main.text when byte-for-byte unique in both."""
+    jb, jt, _ = jp_main
+    ub, ut, _ = us_main
+    for name, seen in list(uses.items()):
+        if len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        if len(refs) >= 2:
+            continue
+        s = symbols.get(name)
+        if s is None or not (jb <= s <= jb + len(jt) - 8 and ub <= target <= ub + len(ut) - 8):
+            continue
+        j, u = s - jb, target - ub
+        for w in (8, 12):
+            if j + w <= len(jt) and u + w <= len(ut):
+                sig = jt[j:j + w]
+                words = struct.unpack(f"<{w // 4}I", sig)
+                if 0x0000000c in words and jt.count(sig) == 1 and ut.count(sig) == 1 and ut.find(sig) == u:
+                    yield name, target
+                    break
+
+
 PEER_MODULES = {
     "submain": ("game", "single", "netwk"),
     "single": ("game", "netwk"),
@@ -707,7 +869,8 @@ PEER_MODULES = {
 }
 
 
-def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
+def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None, *,
+                  region=None, reg_by_mod=None, other_info=None):
     """Confirm lone references from content unique on both discs (us_gameplay.fingerprints).
     Addresses that an earlier relink of a resident module (main, submain, single) confirmed
     also confirm a later module's references there."""
@@ -742,16 +905,17 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
             elif len(fields) == 3 and fields[0].startswith("0x"):
                 symbols.setdefault(build.Library.PREFIX + fields[1], int(fields[0], 16))
     rows = {r["name"]: r for n in names for r in donors.get(n, ())}
-    starts, _ = entry_points(retail[module][0], retail[module][1])
+    starts, _ = _cached_entries(retail[module][0], retail[module][1])
     jp_imgs = {n: jp[n] for n in names}
     us_imgs = {n: retail[n] for n in names}
 
     yield from fingerprints(game, jp_imgs, us_imgs, uses, symbols, rows, starts)
-    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols, span=0x400,
+    yield from exact_syscall_thunks(jp["main"], retail["main"], uses, main_syms)
+    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols, span=0x1000,
                             confirmed={n: a for n, (a, owner) in (main_confirmed or {}).items() if owner != module})
-    yield from data_brackets(game, jp_imgs, us_imgs, uses, symbols, span=0x400)
-    yield from shift_clusters(game, jp_imgs, us_imgs, uses, symbols, max_span=0x400)
-    yield from main_pooled_constants(game, module, jp, retail, uses, main_syms)
+    yield from data_brackets(game, jp_imgs, us_imgs, uses, symbols, span=0x1000)
+    yield from shift_clusters(game, jp_imgs, us_imgs, uses, symbols, max_span=0x800)
+    yield from main_pooled_constants(game, module, jp, retail, uses, symbols)
 
     jbase, jtext, jdata = jp[module]
     ubase, utext, udata = retail[module]
@@ -770,7 +934,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
             (addr, refs), = seen.items()
             if (addr in refs or len(refs) >= 2) and addr in starts:
                 anchors[module_rows[nm]["address"]] = addr
-    j_starts, _ = entry_points(jbase, jtext)
+    j_starts, _ = _cached_entries(jbase, jtext)
     between = action_targets(j_starts, starts, anchors)
     for nm, seen in uses.items():
         if nm in module_rows and len(seen) == 1:
@@ -778,13 +942,53 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
             if len(refs) == 1 and target not in refs and between.get(module_rows[nm]["address"]) == target:
                 yield nm, target
 
+    if reg_by_mod:
+        for cm in dict.fromkeys([*names, *PEER_MODULES.get(module, ())]):
+            if cm == "game" or cm not in retail or cm not in reg_by_mod:
+                continue
+            fn_map = reg_by_mod[cm]
+            cbase, ctext, _ = retail[cm]
+            for nm, seen in list(uses.items()):
+                if len(seen) != 1 or nm not in fn_map:
+                    continue
+                (target, refs), = seen.items()
+                if len(refs) < 2 and target not in refs and _verify_regional_callee(fn_map, cbase, ctext, nm, target):
+                    yield nm, target
+
     for peer in PEER_MODULES.get(module, ()):
         if peer not in jp or peer not in retail:
             continue
         peer_rows = {r["name"]: r for r in donors.get(peer, ())}
         peer_syms = module_symbols(game, elf, [peer])
-        p_starts, _ = entry_points(retail[peer][0], retail[peer][1])
+        p_starts, _ = _cached_entries(retail[peer][0], retail[peer][1])
         yield from fingerprints(game, {peer: jp[peer]}, {peer: retail[peer]}, uses, peer_syms, peer_rows, p_starts)
+        if peer == "game" and region is not None:
+            gbase, gtext, _ = retail["game"]
+            for nm, seen in list(uses.items()):
+                if len(seen) != 1 or nm not in peer_rows:
+                    continue
+                (target, refs), = seen.items()
+                if len(refs) >= 2 or target not in p_starts:
+                    continue
+                r = peer_rows[nm]
+                if eligible(r):
+                    fn_map = _game_callee_map(game, region, donors["game"], r["source"])
+                    if _verify_regional_callee(fn_map, gbase, gtext, nm, target):
+                        yield nm, target
+
+    if other_info is not None:
+        og, oelf, odonors, ojp = other_info
+        onames = [n for n in names if n in ojp and n in retail]
+        if onames:
+            osyms = dict(module_symbols(og, oelf, onames))
+            orows = {r["name"]: r for n in onames for r in odonors.get(n, ())}
+            ojp_imgs = {n: ojp[n] for n in onames}
+            ous_imgs = {n: retail[n] for n in onames}
+            yield from fingerprints(og, ojp_imgs, ous_imgs, uses, osyms, orows, starts)
+            if "main" in ojp:
+                yield from bss_brackets(og, ojp["main"], retail["main"], uses, osyms, span=0x1000)
+            yield from data_brackets(og, ojp_imgs, ous_imgs, uses, osyms, span=0x1000)
+            yield from shift_clusters(og, ojp_imgs, ous_imgs, uses, osyms, max_span=0x800)
 
 
 def corroborate_objects(placements, evidence=None, confirmed_out=None):
@@ -875,11 +1079,11 @@ def rewrite_elf_for_selection(src_obj, dst_obj, kept_funcs, sym_renames):
     nsyms = len(symtab) // 16
     for k in range(1, nsyms):
         st_name, _, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", symtab, k * 16)
-        if 0 < st_shndx < e_shnum and (st_info >> 4) == 1:
+        if 0 < st_shndx < e_shnum and (st_info >> 4) in (1, 2):
             nm = sym_name(st_name)
             sec_nm = sec_names[st_shndx]
             if not (nm in kept_funcs or sec_nm in kept_ro_secs):
-                symtab[k * 16 + 12] = (2 << 4) | (st_info & 0xf)
+                struct.pack_into("<IIIBBH", symtab, k * 16, st_name, 0, 0, (1 << 4) | (st_info & 0xf), 0, 0)
 
     if sym_renames:
         new_idx_for_old = {}
@@ -928,24 +1132,23 @@ def rewrite_elf_for_selection(src_obj, dst_obj, kept_funcs, sym_renames):
 
 
 def stage_objects(selected, directory):
-    """Rewrite objects that reference corroborated unlinked local helpers or mix variants within a source."""
-    included = {f.name for _, f, _, _ in selected}
-    objs_by_src = defaultdict(set)
-    src_of_obj = {}
+    """Rewrite objects that reference unkept local helpers or leave unkept global functions."""
     kept_in_obj = defaultdict(set)
     missing_locals = defaultdict(set)
-    for _, f, refs, _ in selected:
-        objs_by_src[f.source].add(f.obj)
-        src_of_obj[f.obj] = f.source
+    for _, f, _, _ in selected:
         kept_in_obj[f.obj].add(f.name)
-        miss = (f.local & refs.keys()) - included
+    for _, f, refs, _ in selected:
+        miss = (f.local & refs.keys()) - kept_in_obj[f.obj]
         if miss:
             missing_locals[f.obj] |= miss
 
-    need_stage = {
-        obj for obj in kept_in_obj
-        if obj in missing_locals or len(objs_by_src[src_of_obj[obj]]) > 1
-    }
+    need_stage = set(missing_locals)
+    for obj, kept in kept_in_obj.items():
+        if obj in need_stage or not obj.is_file():
+            continue
+        all_text = {nm[6:] for nm, _ in mwo_sections.sections(obj) if nm.startswith(".text.")}
+        if all_text - kept:
+            need_stage.add(obj)
     if not need_stage:
         return selected
 
@@ -1038,7 +1241,8 @@ def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=
     """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
     placed = list(placements(functions, base, text, data))
     if game and elf and directory.name != "main":
-        placed = private_module_constants(placed, game, elf, base + len(text), base + len(text) + len(data), directory)
+        placed = private_module_constants(placed, game, elf, directory.name, base + len(text),
+                                          base + len(text) + len(data), directory)
     selected = exclude_overlapping_tables(list(corroborate_objects(placed, evidence, confirmed)))
     while selected:
         ro_included = {sl.section for _, _, _, tlist in selected for _, sl in tlist}
@@ -1064,6 +1268,7 @@ def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=
 
 
 RESIDENT = ("main", "submain", "single")
+MODULE_ORDER = ("main", "submain", "single", "demo", "netwk", "netdnas", "insdnas", "nethttp", "netaq")
 
 
 def main(versions):
@@ -1072,12 +1277,18 @@ def main(versions):
     inputs = bytematch.input_digest()
     if inputs != manifest["inputs"]:
         raise ValueError("stale JP progress metadata")
-    need_f2_pal = "SLES_515.89" in versions
+    needed_regions = defaultdict(set)
+    for v in versions:
+        if v in REGIONS:
+            g, r = VERSIONS[v]["game"], VERSIONS[v]["region"]
+            needed_regions[g].add(r)
+            needed_regions["f2" if g == "f1" else "f1"].add(r)
+
     compiled_by_game = {}
     regional_by_game = {}
+    extra_by_game = {}
     for game, donor in bytematch.VERSIONS.items():
-        targets = [v for v in REGIONS if v in versions and VERSIONS[v]["game"] == game]
-        if not targets and not (game == "f2" and need_f2_pal):
+        if game not in needed_regions:
             continue
         elf = donor["elf"]
         path = progress / (elf + ".csv")
@@ -1088,58 +1299,79 @@ def main(versions):
         functions = {name: list(compiled_functions(elf, name, rows, *jp[name]))
                      for name, rows in donors.items() if name != "game"}
         compiled_by_game[game] = (elf, donors, jp, functions)
-        regions = sorted({VERSIONS[v]["region"] for v in targets} | ({"PAL"} if game == "f2" and need_f2_pal else set()))
-        for region in regions:
+        for region in sorted(needed_regions[game]):
             regional_by_game[game, region] = {
                 name: [f for _, obj, members in regional_functions(game, elf, name, rows, region)
                        for _, f in object_functions(obj, members, elf, None, jp[name][2])]
                 for name, rows in donors.items() if name != "game"
             }
+            if any(VERSIONS[v]["game"] == game and VERSIONS[v]["region"] == region for v in versions if v in REGIONS):
+                extra_by_game[game, region] = {
+                    name: extra_regional_variants(game, elf, name, rows, region, jp[name][2])
+                    for name, rows in donors.items() if name != "game"
+                }
 
     for game in bytematch.VERSIONS:
         targets = [v for v in REGIONS if v in versions and VERSIONS[v]["game"] == game]
         if not targets:
             continue
+        other_game = "f2" if game == "f1" else "f1"
         elf, donors, jp, functions = compiled_by_game[game]
+        oelf, odonors, ojp, ofunctions = compiled_by_game[other_game]
+        other_info = (other_game, oelf, odonors, ojp)
         for version in targets:
             spec = VERSIONS[version]
+            reg = spec["region"]
             retail = loaded_sections(version)
             directory = OUT / version
             (directory / "objects.json").unlink(missing_ok=True)
             (directory / "confirmed.json").unlink(missing_ok=True)
             modules = {}
+            reg_maps = {m: {f.name: f for f in flist} for m, flist in regional_by_game[game, reg].items()}
             # Relink the resident modules first. The addresses each confirms in its own text,
             # data and BSS support the later modules' references there.
             main_confirmed = {}
-            for name, (base, text, data) in sorted(retail.items(), key=lambda item: RESIDENT.index(item[0])
-                                                   if item[0] in RESIDENT else len(RESIDENT)):
+            netwk_confirmed = {}
+            for name, (base, text, data) in sorted(retail.items(), key=lambda item: MODULE_ORDER.index(item[0])
+                                                   if item[0] in MODULE_ORDER else len(MODULE_ORDER)):
                 if name not in functions:
                     continue
-                fallback = []
-                if version == "SLES_515.89" and "f2" in compiled_by_game and name in compiled_by_game["f2"][3]:
-                    f1_elig = {(r["source"], r["name"]) for r in donors[name] if eligible(r)}
-                    f1_jp_addr = {r["name"]: r["address"] for r in donors[name]}
-                    for f2_src in (compiled_by_game["f2"][3][name], regional_by_game["f2", "PAL"][name]):
+                cross_game = []
+                if name in ofunctions:
+                    own_jp_addr = {r["name"]: r["address"] for r in donors[name]}
+                    for osrc in (ofunctions[name], regional_by_game[other_game, reg][name]):
                         adapted = []
-                        for g in f2_src:
-                            if (g.source, g.name) in f1_elig:
-                                h = replace(g, game=elf, jp_address=f1_jp_addr[g.name])
-                                h.ro_slices = ro_slices_of(g)
-                                adapted.append(h)
-                        fallback.append(adapted)
-                evidence = partial(disc_evidence, game, name, jp, retail, donors, main_confirmed=main_confirmed)
-                candidates = choose_layouts(functions[name], regional_by_game[game, spec["region"]][name],
-                                            base, text, data, fallback)
+                        for g in osrc:
+                            if g.name in own_jp_addr:
+                                h = replace(g, game=elf, jp_address=own_jp_addr[g.name])
+                            else:
+                                h = replace(g, game=oelf, jp_address=g.jp_address)
+                            h.ro_slices = ro_slices_of(g)
+                            adapted.append(h)
+                        cross_game.append(adapted)
+                conf_in = dict(main_confirmed)
+                if name == "nethttp":
+                    for k, v in netwk_confirmed.items():
+                        conf_in.setdefault(k, v)
+                evidence = partial(disc_evidence, game, name, jp, retail, donors,
+                                   main_confirmed=conf_in, region=reg, reg_by_mod=reg_maps, other_info=other_info)
+                candidates = choose_layouts(functions[name], regional_by_game[game, reg][name],
+                                            base, text, data, extra_by_game[game, reg][name], cross_game)
                 found = {}
                 group = relink(directory / name, candidates, base, text, data, evidence,
-                               found if name in RESIDENT else None, game=game, elf=elf)
-                for symbol, address in found.items():
-                    main_confirmed.setdefault(symbol, (address, name))
-                if group and name in RESIDENT:
-                    # A function this relink verified byte for byte is a known body at its address,
-                    # so a later module's lone call to it there is confirmed, as a second caller would.
-                    for match in group["matches"]:
-                        main_confirmed.setdefault(match["name"], (match["address"], name))
+                               found if name in RESIDENT or name == "netwk" else None, game=game, elf=elf)
+                if name in RESIDENT:
+                    for symbol, address in found.items():
+                        main_confirmed.setdefault(symbol, (address, name))
+                    if group:
+                        for match in group["matches"]:
+                            main_confirmed.setdefault(match["name"], (match["address"], name))
+                elif name == "netwk":
+                    for symbol, address in found.items():
+                        netwk_confirmed.setdefault(symbol, (address, name))
+                    if group:
+                        for match in group["matches"]:
+                            netwk_confirmed.setdefault(match["name"], (match["address"], name))
                 if group:
                     modules[name] = group
             modules = {name: modules[name] for name in retail if name in modules}
@@ -1148,7 +1380,7 @@ def main(versions):
             (directory / "confirmed.json").write_text(
                 json.dumps({n: a for n, (a, _) in sorted(main_confirmed.items())}, separators=(",", ":")) + "\n")
             doc = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"], modules=modules)
-            rows, _ = validated_rows(version, doc, inputs, donors, retail)
+            rows, _ = validated_rows(version, doc, inputs, donors, retail, cross_donors=odonors)
             total = sum(len(group) for group in rows.values())
             count = sum(r["size"] for group in rows.values() for r in group)
             ro_bytes = sum(t["size"] for group in modules.values() for t in group.get("tables", ()))

@@ -66,7 +66,7 @@ address,size,name,source
 0x58fe30,88,Plane_IsPointInFront,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x58fe90,1648,SoundSource_BoxContainsPoint,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x590500,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x590610,704,,
+0x590610,700,instantiate_scene_render_program_work,src/game/not_sorted_yet/not_sorted_yet.c
 0x5908d0,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x590950,296,initialize_scene_texture_frame_workers,src/game/not_sorted_yet/not_sorted_yet.c
 0x590a80,208,,
@@ -1589,7 +1589,7 @@ address,size,name,source
 0x61aa60,1712,,
 0x61b110,1952,,
 0x61b8b0,240,ResultScreen_LoadPictures,src/game/game_flow/room_change/results_f2.c
-0x61b9a0,208,,
+0x61b9a0,204,ResultScreen_Init,src/game/game_flow/room_change/results_f2.c
 0x61ba70,3168,,
 0x61c6d0,168,ResultScreen_Update,src/game/game_flow/room_change/results_f2.c
 0x61c780,368,,

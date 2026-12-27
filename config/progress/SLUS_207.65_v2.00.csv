@@ -100,7 +100,7 @@ address,size,name,source
 0x575f80,860,Job_SlideTwoDoorSlots,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x5762e0,1920,,
 0x576a60,488,Job_ReturnPlayerFromZone,src/game/not_sorted_yet/not_sorted_yet_27.c
-0x576c50,704,,
+0x576c50,700,instantiate_scene_render_program_work,src/game/not_sorted_yet/not_sorted_yet.c
 0x576f10,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x576f90,296,initialize_scene_texture_frame_workers,src/game/not_sorted_yet/not_sorted_yet.c
 0x5770c0,208,,

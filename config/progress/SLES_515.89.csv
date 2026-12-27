@@ -3075,7 +3075,7 @@ address,size,name,source
 0x64a450,212,func_00660F70,src/game/scripts/scripts_24.c
 0x64a530,520,script_op_random_filtered_type_five,src/game/scripts/scripts.c
 0x64a740,160,script_op_restart_type_five_with_byte6e,src/game/scripts/scripts.c
-0x64a7e0,48,,
+0x64a7e0,48,script_op_store_banked_halfword_4ba420,src/game/scripts/scripts_2.c
 0x64a810,292,Scr_IfPlayerInRoom,src/game/scripts/scripts.c
 0x64a940,364,Scr_IfAllPlayersInRoom,src/game/scripts/scripts.c
 0x64aab0,268,script_op_condition_any_actor_excluded_predicate,src/game/scripts/scripts_24.c

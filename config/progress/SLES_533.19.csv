@@ -539,7 +539,7 @@ address,size,name,source
 0x5d9c30,88,Plane_IsPointInFront,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5d9c90,1648,SoundSource_BoxContainsPoint,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5da300,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x5da410,704,,
+0x5da410,700,instantiate_scene_render_program_work,src/game/not_sorted_yet/not_sorted_yet.c
 0x5da6d0,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x5da750,296,initialize_scene_texture_frame_workers,src/game/not_sorted_yet/not_sorted_yet.c
 0x5da880,208,,
