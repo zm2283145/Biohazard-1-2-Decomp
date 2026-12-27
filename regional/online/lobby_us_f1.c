@@ -387,14 +387,33 @@ typedef struct UsCnetMember {
     char data[0xF4];
 } UsCnetMember;
 
+/* A player of the game as the game report lists it, and as the client keeps it. */
+typedef struct UsCnetReportPlayer {
+    char id[0x10];
+    char name[0x14];
+    char data[0x128];
+    u8 number;
+    u8 unk14D[3];
+} UsCnetReportPlayer;
+
+typedef struct UsCnetPlayer {
+    char id[0x10];
+    char name[0x14];
+    char data[0xF0];
+} UsCnetPlayer;
+
 typedef struct UsCnet {
     u8 unk0[0x31F2];
     UsCnetMember members[4];
     UsCnetMember annexMembers[4];
     u8 unk3AB2[0x50CC - 0x3AB2];
     CNET_PIECE room[30];
-    u8 unk56E4[0x363DC - 0x56E4];
+    u8 unk56E4[0x2ECF0 - 0x56E4];
+    UsCnetReportPlayer report[4];
+    u8 unk2F230[0x363DC - 0x2F230];
     UsPlace games[30];
+    u8 unk36814[0x37540 - 0x36814];
+    UsCnetPlayer players[4];
 } UsCnet;
 
 extern UsCnet gUsCnet;                          /* 0x643E10, the address of CnetSys_w */
@@ -1591,7 +1610,8 @@ int Lobby_AskMatchEntry(int enter, void (*cb)()) {
     return 0;
 }
 
-void UsLobby_Job7(void);                        /* 0x58B1E0 */
+void UsLobby_Job7(void);
+void UsLobby_OnJob7(UsResult *result);
 
 /* Starts burst job 7; cb is the callback. Returns 0, or -1 while the job is running. */
 int UsLobby_StartJob7(void (*cb)()) {
@@ -1703,6 +1723,90 @@ void UsLobby_OnAnnexMembers(void *answer, void *answerData) {
     _cnet_Return_CallBack(0);
     CnetSys_w.rcat = 0x10;
     _cnet_Return_CallBack(0x23);
+}
+
+extern u8 gUsGameReady;                         /* 0x679345 */
+int Snap_1E3B68(int connection, int unk, void (*cb)());    /* 0x1E3B68 */
+
+/* Burst job 7: starts the game. Fills the game report's players from the four the client keeps, at once in a game
+   or once the game is ready, then makes the library's request, waits for its answer, and reports the result. */
+void UsLobby_Job7(void) {
+    CNET_BURST *b = &CnetSys_w.burst[7];
+    CNET_RES res;
+    int i;
+
+    if (b->state != 0) {
+        switch (b->x21) {
+        case 0:
+            b->res = 0;
+            if (gUsInGame == 0) {
+                b->x21 = 3;
+            } else {
+                b->x21 = 4;
+                US(u8, 0x2EBDC) = US(u8, 0x36814);
+                US(u8, 0x2EBDD) = US(u8, 0x36815);
+                for (i = 0; i < 4; i++) {
+                    gUsCnet.report[i].number = i + 1;
+                    strncpy(gUsCnet.report[i].id, gUsCnet.players[i].id, 0x10);
+                    strncpy(gUsCnet.report[i].name, gUsCnet.players[i].name, 0x10);
+                    memcpy(gUsCnet.report[i].data, gUsCnet.players[i].data, 0xF0);
+                }
+            }
+            break;
+        case 1:
+            if (b->res == 1) {
+                b->x21++;
+                b->res = 0;
+                b->a0C = 300;
+            } else if (b->res == 2) {
+                b->x21 = 7;
+            }
+            break;
+        case 2:
+            b->a0C--;
+            if (b->a0C < 0) {
+                b->x21 = 4;
+            }
+            break;
+        case 3:
+            if (gUsGameReady != 0) {
+                b->x21 = 4;
+                US(u8, 0x2EBDC) = US(u8, 0x36814);
+                US(u8, 0x2EBDD) = US(u8, 0x36815);
+                for (i = 0; i < 4; i++) {
+                    gUsCnet.report[i].number = i + 1;
+                    strncpy(gUsCnet.report[i].id, gUsCnet.players[i].id, 0x10);
+                    strncpy(gUsCnet.report[i].name, gUsCnet.players[i].name, 0x10);
+                    memcpy(gUsCnet.report[i].data, gUsCnet.players[i].data, 0xF0);
+                }
+            }
+            break;
+        case 4:
+            b->x21++;
+            Snap_1E3B68(US(s32, 0x35500), 1, UsLobby_OnJob7);
+            break;
+        case 5:
+            if (b->res == 1) {
+                b->x21 = 6;
+                b->res = 0;
+            } else if (b->res == 2) {
+                b->x21 = 7;
+            }
+            break;
+        case 6:
+            res.val = 0;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        case 7:
+            res.val = -1;
+            b->state = 0;
+            b->x21 = 0;
+            b->cb(&res, &res);
+            break;
+        }
+    }
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
