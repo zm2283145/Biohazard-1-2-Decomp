@@ -624,6 +624,17 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(found(image(0x1000, line), image(0x2000, line, 2)), [])               # not the only one
         self.assertEqual(found(image(0x1000, b"short"), image(0x2000, b"short")), [])
 
+    def test_routines_handwritten_in_japan_are_handwritten_on_other_discs(self):
+        import region_functions
+        body, ret, load = 0x24020001, 0x03E00008, 0x8C820000
+        code = [load | 0x10] + [body] * 7 + [ret, 0]
+        text = struct.pack(f"<{len(code) + 2}I", *code, 0, 0)
+        known = region_functions.trimmed([load] + [body & 0xFFFF0000] * 7 + [ret])
+        with patch.object(region_functions, "japanese_handwritten", lambda: {known}), \
+                patch.object(region_functions, "handwritten", lambda a, c: False):
+            self.assertEqual([r[2] for r in region_functions.unmatched("main", 0x1000, text, b"", [])], ["handwritten"])
+            self.assertEqual([r[2] for r in region_functions.unmatched("netwk", 0x1000, text, b"", [])], ["original"])
+
     def test_regional_function_list(self):
         from region_progress import function_rows
         spec = dict(sizes={"main": [64, 0], "game": [32, 0], "netdnas": [32, 0]})

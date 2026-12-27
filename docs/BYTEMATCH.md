@@ -265,6 +265,9 @@ in that module's data on each disc, around the referenced regional address.
 A lone pointer variable, such as the one to a CRI library's version text, is confirmed when the text it points to is
 the same on both discs, at least 16 characters long and there only once, with one pointer to it.
 
+A function of the main executable counts as handwritten, and so stays out of the total, when its code is that of a
+routine that is handwritten on the Japanese discs (less what the linker fills in).
+
 The US and PAL builds of File 1 have 0x20 more bytes in each item cell of the in-game menu
 (`include/menu_ver.h`), so the menu state past its 81 cells is 0xA20 bytes further on. The
 PAL layout build includes it. The gameplay C is also compiled with `-DVERSION_F1_US` for
