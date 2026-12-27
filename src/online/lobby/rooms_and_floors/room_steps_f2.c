@@ -320,7 +320,9 @@ void Room_StepReadMembers(NetF2Work *w) {
    match start.
    File 2 only. */
 void Room_StepStartChoice(NetF2Work *w) {
+#if !defined(NETFRONT_REGIONAL)
     func_005D2B90();
+#endif
     switch (w->step3) {
     case 0:
         w->step3++;

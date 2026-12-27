@@ -120,7 +120,7 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
    File 1 JP/US + File 2 only.
    Both games. */
 void clear_chat_log(void) {
-    memset(CHAT_LOG, 0, 0xF48);
+    memset(CHAT_LOG, 0, F2_WEST(0xF48, 0x10D8));
 }
 
 /* Sets the text colour for one line of the chat log: kind 0 the sender's mark, kind 1 the name (our own stands out),
@@ -133,7 +133,7 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
 
     switch (kind) {
     case 0:
-        c = work[i + 0xEB2];
+        c = work[i + 0xEB2 + F2_WEST(0, 0x190)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4)) {
             ui_draw_set_color(0x10);
         } else {
@@ -141,9 +141,10 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
         }
         break;
     case 1:
-        c = work[i + 0xEE4];
+        c = work[i + 0xEE4 + F2_WEST(0, 0x190)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4)) {
-            if (strcmp((char *)work + i * 0x10, D_0062FC0C) == 0) {
+            /* the sender's id in Japan; its name on File 2's US and PAL discs */
+            if (strcmp((char *)work + i * F2_WEST(0x10, 0x11) + F2_WEST(0, 0x320), D_0062FC0C) == 0) {
                 ui_draw_set_color(0x15);
             } else {
                 ui_draw_set_color(0x11);
@@ -153,7 +154,7 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
         }
         break;
     case 2:
-        c = work[i + 0xF16];
+        c = work[i + 0xF16 + F2_WEST(0, 0x190)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4) || gChatFocus[0] != 0) {
             if (gChatFocus[0] == 0) {
                 ui_draw_set_color(0);

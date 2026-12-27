@@ -263,7 +263,11 @@ void PlazaMenu_DrawPlayerCounts(NetWidget *w) {
             ui_draw_set_size(l->size);
             ui_draw_set_color((s8)l->unk2);
             PlazaList_ReadPlayerCounts(ClassInfo_by39[0], score);
+#if defined(NETFRONT_REGIONAL)
+            sprintf(buf, f2_D_005F8DF8, l[0].text, score[0], l[1].text, score[1]);
+#else
             sprintf(buf, f2_D_005F8DF8, score[0], l[0].text, l[1].text, score[1], l[0].text);
+#endif
             draw_lobby_text(l->x, l->y, l->align, buf);
             ChatWindow_DrawRowsF2(0);
         } else if ((u8)k == 1) {

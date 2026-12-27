@@ -79,6 +79,9 @@ void PlazaList_StepRequest(NetFrontWork *w) {
     case 0:
         Lb_mix_init_member();
         fade_screen_in(0, 0xA);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        ListRefresh_Start(w, 0);
+#endif
         clear_overlay_callback_pool();
         memset(w->unk8D0, 0, sizeof(w->unk8D0));
         w->unk8D0[7] = ClassInfo_by39[0] - 1;
@@ -89,7 +92,7 @@ void PlazaList_StepRequest(NetFrontWork *w) {
         gLobbyArea[0] = 0;
         gLobbyFloor[0] = 0;
         memset(gPlazaInfo, 0, 10 * sizeof(NetPlazaInfo));
-        memset(gLobbyRecords, 0, 0x1464);
+        memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
         for (i = 9; i >= 0; i--) {
             ((NetPlazaInfo *)gPlazaInfo)[i].status = 0;
         }
@@ -233,8 +236,11 @@ void PlazaList_Restart(void) {
     NetFront_ResetBackground(gNetFront);
     gLobbyArea[0] = 0;
     gLobbyFloor[0] = 0;
-    memset(gLobbyRecords, 0, 0x1464);
+    memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
     memset((s32 *)&gLobbySelection, 0, 0x20);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    ListRefresh_Start(gNetFront, 1);
+#endif
 }
 
 /* Takes the server's area list: numbers the areas and reads each one's status, player count and name, or shows the

@@ -3,6 +3,7 @@
    test_requested_held_menu_input_mask only reads the pad). */
 #include "common.h"
 #include "capcom/types_4.h"
+#include "netwk_ver.h"
 
 extern s32 gNetPad[];
 extern u8 gNetUsbKey[];
@@ -16,11 +17,11 @@ s32 test_requested_held_menu_input_mask(s32 mask) {
     if (gNetPad[0] & mask) {
         return 1;
     }
-    if (mask & 0x20) {
+    if (mask & F2_WEST(0x20, 0x10)) {     /* confirm: Cross on the US and PAL discs */
         if (gNetUsbKey[0] == 0x28) {
             return 1;
         }
-    } else if (mask & 0x10) {
+    } else if (mask & F2_WEST(0x10, 0x200)) {
         if (gNetUsbKey[0] == 0x29) {
             return 1;
         }

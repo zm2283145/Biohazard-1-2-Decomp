@@ -349,6 +349,30 @@ void Browser_GoBack(void) {
 void Page_ReloadOrShow(void) {
     char *url;
 
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    if (BsRouteReloadCheck() != 0) {
+        /* the US and PAL discs do not reload during a fade either */
+        if (gBrowserState->styleWait != 0) {
+            return;
+        }
+        switch (gBrowserState->fade) {
+        case 0:
+            break;
+        default:
+            return;
+        }
+        url = BrowserReq_Reload();
+        if (url == NULL) {
+            To_BodyMain_ActDsp();
+        } else {
+            gBrowserWork->dlgMenuState = 0;
+            gBrowserSub->dlgMode = 0;
+            gBrowserSub->listCount = 0;
+            SetNextURL(url);
+            To_BodyMain_RcvSrc();
+        }
+    }
+#else
     if (BsRouteReloadCheck() != 0) {
         /* match: a switch on the one value; an if compiles to three instructions fewer. */
         switch (gBrowserState->styleWait) {
@@ -368,6 +392,7 @@ void Page_ReloadOrShow(void) {
             return;
         }
     }
+#endif
 }
 
 /* Scrolls a page that has the right scroll bar (PAGE_STYLE_VSCROLL): by 20 when the pointer, moved by the left stick or

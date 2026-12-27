@@ -25,6 +25,9 @@ void service_auto_room_flow(u8 *w) {
             dispatch_auto_room_flow(w);
             break;
         }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        ListRefresh_Take(w, 1);
+#endif
     }
 }
 

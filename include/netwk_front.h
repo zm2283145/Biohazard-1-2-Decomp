@@ -198,7 +198,7 @@ typedef struct NetRoomRec {
 typedef struct {
     char from[50][0x10];            /* 0x0 */
     char name[50][0x11];            /* 0x320 */
-    char line[50][0x29];            /* 0x672 */
+    char line[50][F2_WEST(0x29, 0x31)]; /* 0x672; 8 longer on File 2's US and PAL discs, which moves the rest by 0x190 */
     s32 next;                       /* 0xE74: the entry being filled (advance_chat_window_line moves it on) */
     s32 unkE78;
     s32 unkE7C;
@@ -225,10 +225,10 @@ typedef struct {
 typedef struct NetListedView {
     u8 unk0[0x448 + BY_GAME(0, 4)];
     s8 unk448;                      /* 0x448: the listed room picked */
-    u8 unk449[0x496 - 0x449 + NETFRONT_US(BY_GAME(8, 0))]; /* US File 1's 8 more start at 0x45D (NFU) */
+    u8 unk449[0x496 - 0x449 + NETFRONT_US(8)]; /* US File 1's 8 more start at 0x45D (NFU) */
     s8 unk496;                      /* 0x496 */
     s8 unk497;                      /* 0x497: the member being sent our data */
-    u8 unk498[0x8D6 - 0x498 + BY_GAME(0, 0x25) + NETFRONT_US(BY_GAME(0, 8))];
+    u8 unk498[0x8D6 - 0x498 + BY_GAME(0, 0x25)];
     s8 choice;                      /* 0x8D6: the menu entry (RoomListMenu_Run) */
     s8 cur;                         /* 0x8D7: the room shown */
     s8 unk8D8;                      /* 0x8D8 */
@@ -379,6 +379,15 @@ typedef struct NetResult {
 #define NET_RES_T NetResult
 #define NET_RES(res) NetResult res
 #define NET_RES_TAKE(res)
+#endif
+
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+/* The US and PAL discs of File 2 ask the server for the shown list again at intervals
+   (regional/online/lobby_front_f2.c). */
+void ListRefresh_Tick(void *w);
+void ListRefresh_Start(void *w, s32 kind);
+void ListRefresh_Stop(void *w);
+void ListRefresh_Take(void *w, s32 which);
 #endif
 
 #ifdef VERSION_F1_US

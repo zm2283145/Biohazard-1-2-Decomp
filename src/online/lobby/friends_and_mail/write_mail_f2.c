@@ -371,7 +371,11 @@ s32 MsgTarget_OpenKeyboard(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
     d->step++;
     d->sub = 0;
     SoftKeyboard_pos_set(76.0f, 0x118);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    SoftKeyboard_set(1, 0, 0xF, to->name);
+#else
     SoftKeyboard_set(1, 6, 6, to->id);
+#endif
     return 0;
 }
 

@@ -294,6 +294,9 @@ void Browser_OpenKeyboard(char *msg, s16 len, s32 color) {
     } else {
         strcpy(gBrowserWork->kbdText, msg);
     }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    SoftKeyboard_pos_set(66.0f, 0x12C);
+#endif
     SoftKeyboard_set(0, color, len, msg);
 }
 
@@ -305,7 +308,16 @@ char *Browser_RunKeyboard(void) {
     s8 r;
 
     set_font_glyph_sizes(0x16, 0x16);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    {
+        /* the US and PAL discs pass two words of the main program's pad state as they are */
+        extern s32 D_us_00300888, D_us_00300880;
+
+        r = SoftKeyboard_move((u8 *)gBrowserWork->kbdText, D_us_00300888, D_us_00300880);
+    }
+#else
     r = SoftKeyboard_move((u8 *)gBrowserWork->kbdText, gCtrlCur[0], (s16)(gCtrl[0] % 0xFFFF));
+#endif
     switch (r) {
     case 1:
         SoftKeyboard_exit();
@@ -315,7 +327,7 @@ char *Browser_RunKeyboard(void) {
         gBrowserWork->kbdText[0] = -1;
         return gBrowserWork->kbdText;
     case 0:
-        SoftKeyboard_pos_set(64.0f, 0x12C);
+        SoftKeyboard_pos_set(F2_WEST(64.0f, 66.0f), 0x12C);
         DispSoftkeyboard(0);
         break;
     }

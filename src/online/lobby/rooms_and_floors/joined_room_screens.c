@@ -453,7 +453,7 @@ void func_005B2040(NetFrontWork *w) {
         l->cur = w->unk448;
         w->countdown = 0xA;
         PlayRecord_FillPage(w);
-        memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 1:
@@ -463,7 +463,7 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         PlayRecord_FillPage(w);
-        memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -477,7 +477,7 @@ void func_005B2040(NetFrontWork *w) {
         }
         if (MemberList_ShiftShown(w) != 0) {
             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-            memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+            memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         } else if (input_pressed(0x80) != 0) {
             (*(s8 *)&w->unk97B)++;
             *(s8 *)&w->unk97B &= 3;
@@ -553,7 +553,7 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         func_005B5420(w);
-        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -566,7 +566,7 @@ void func_005B2040(NetFrontWork *w) {
         } else {
             if (MemberView_Step(w) != 0) {
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
             } else if (input_pressed(0x80) != 0) {
                 (*(s8 *)&w->unk97B)++;
                 *(s8 *)&w->unk97B &= 3;
@@ -753,7 +753,8 @@ void Room_FillOwnRecord(NetFrontWork *w) {
     D_0023C1C8 = 0;
     l->cur = 0;
     for (i = 0; i < 4; i++) {
-        if (strcmp(l->rec[i].name, l->own) == 0) {
+        /* the US and PAL discs of File 2 know the rooms' members by the second text */
+        if (strcmp(F2_WEST(l->rec[i].name, l->rec[i].unk288), l->own) == 0) {
             l->cur = i;
             l->unk496 = i;
             w->unk15 = i;
@@ -761,17 +762,22 @@ void Room_FillOwnRecord(NetFrontWork *w) {
         }
     }
     l->unk448 = l->cur;
-    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
+    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_WEST(0xC3048, 0xC90D8)));
     p += l->cur;
     memset(p, 0, sizeof(NetPlayerRec));
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    strcpy(p->name + 0x10, l->rec[l->cur].name);
+    strcpy(p->name, l->rec[l->cur].unk288);
+#else
     strcpy(p->name, l->rec[l->cur].name);
+#endif
     func_00822DC0(p->unk20);
     p->state = 4;
     p->unk1 = 4;
     p->unk3 = 1;
     w->step++;
-    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8)), p, sizeof(NetPlayerRec));
-    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDA608, F2_WEST(0xC50C8, 0xCB198))), p, sizeof(NetPlayerRec));
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
     memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
     fade_screen_in(0, 1);
     RoomDetail_Build(w);
@@ -800,7 +806,8 @@ void Cnet_GetAnnexPlayerCount(void *);
 
 /* Answer to a request: unless the front end is on screen 6, keeps the result on success and clears it on failure.
    Both games. */
-void AnnexCount_OnResult(CNET_RES res) {
+void AnnexCount_OnResult(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             Cnet_GetAnnexPlayerCount(gAnnexPlayerCount);
@@ -984,12 +991,18 @@ void Widget_PickPicture(u8 *o) {
         if (((s8 *)o)[3] == 0) {
             *(s16 *)(o + 0x22) = BY_GAME(0x36, 0x38);
         } else {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+            o[1] = 0;                   /* the US and PAL discs also set the widget's second byte */
+#endif
             *(s16 *)(o + 0x22) = BY_GAME(0x38, 0x3A);
         }
     } else {
         if (((s8 *)o)[3] == 0) {
             *(s16 *)(o + 0x22) = BY_GAME(0x35, 0x37);
         } else {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+            o[1] = 1;
+#endif
             *(s16 *)(o + 0x22) = BY_GAME(0x37, 0x39);
         }
     }
@@ -1256,7 +1269,7 @@ void func_005BB050(NetWidget *w) {
     case 0:
         w->step++;
     case 1:
-        if (D_00630E54[w->channel * 0x3A8] != 0) {
+        if (D_00630E54[w->channel * F2_WEST(0x3A8, 0x3B0)] != 0) {
             if (D_0062EB06[0] == w->unk3) {
                 ui_draw_set_color(0xF);
             } else {
@@ -1351,13 +1364,13 @@ void func_005BB280(s8 *w) {
     case 0:
         w[4]++;
     case 1:
-        if (D_00630E54[(u8)w[2] * 0x3A8] == 0) {
+        if (D_00630E54[(u8)w[2] * F2_WEST(0x3A8, 0x3B0)] == 0) {
             w[1] = 0;
         } else {
             w[1] = 1;
-            slot = (u8 *)gNetFront + (u8)w[2] * 0x3A8;
-            row = slot + BY_GAME(0x2C40, 0x2E88);
-            if (*(s16 *)(slot + BY_GAME(0x2D0A, 0x2F52)) == 0) {
+            slot = (u8 *)gNetFront + (u8)w[2] * F2_WEST(0x3A8, 0x3B0);
+            row = slot + BY_GAME(0x2C40, F2_WEST(0x2E88, 0x30C0));
+            if (*(s16 *)(slot + BY_GAME(0x2D0A, F2_WEST(0x2F52, 0x318A))) == 0) {
                 *(s16 *)(w + 0x22) = *(s16 *)(row + 0xC8) + BY_GAME(0xB9, 0xCE);
             } else {
                 *(s16 *)(w + 0x22) = BY_GAME(0xC1, 0xD6);
@@ -1401,32 +1414,33 @@ void func_005B6670(u8 *w) {
 /* Appends a received chunk to the slot with this name, starting the slot's state by whether more follows.
    Both games. */
 void Chat_AppendChunk(u8 *msg) {
-    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
+    /* the ids are 16 bytes on the US and PAL discs of File 2, so a row is 0x10 longer and the body 8 further in */
+    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_WEST(0xC3048, 0xC90D8)));
     s32 i = 0;
     s32 found = -1;
     u8 *body;
     s32 length;
     u8 *to;
 
-    for (; i < 4; i++, row += 0x820) {
-        if (strcmp((char *)row + 4, (char *)msg) == 0) {
+    for (; i < 4; i++, row += 0x820 + F2_WEST(0, 0x10)) {
+        if (strcmp((char *)row + 4 + F2_WEST(0, 0x10), (char *)msg) == 0) {
             found = i;
             break;
         }
     }
     if (found >= 0) {
-        body = msg + 8;
-        if (*(s32 *)(msg + 0xC) != 0) {
+        body = msg + 8 + F2_WEST(0, 8);
+        if (*(s32 *)(msg + 0xC + F2_WEST(0, 8)) != 0) {
             row[1] = 2;
         } else {
             row[1] = 4;
             row[3] = 1;
         }
         length = *(s32 *)(body + 8);
-        *(s32 *)(row + 0x1C) += length;
-        to = row + 0x20;
-        to += *(s32 *)(row + 0x18);
-        *(s32 *)(row + 0x18) += length;
+        *(s32 *)(row + 0x1C + F2_WEST(0, 0x10)) += length;
+        to = row + 0x20 + F2_WEST(0, 0x10);
+        to += *(s32 *)(row + 0x18 + F2_WEST(0, 0x10));
+        *(s32 *)(row + 0x18 + F2_WEST(0, 0x10)) += length;
         memcpy(to, body + 0xC, length);
     }
 }

@@ -51,7 +51,7 @@ typedef struct { u8 pad0[NET_KEY_OFS]; s8 used; u8 pad1[NET_FRIEND_SIZE - 1 - NE
 typedef struct { s8 used; u8 pad1[NET_FRIEND_SIZE - 1]; } ObSlot30;
 #endif
 #include "netwk_list_name.h"
-typedef struct { u8 unk0[0x18]; s32 unk18; u8 unk1C[0x14]; } ObUser30b;
+typedef struct { u8 unk0[F2_WEST(0x18, 0x20)]; s32 unk18; u8 unk1C[0x14 + F1_US(0, 8)]; } ObUser30b;  /* the id is 16 bytes on the US and PAL discs of File 2 */
 extern ObUser30b D_006A7330[];
 extern s16 gAnnexPlayerCount[];
 typedef struct {
