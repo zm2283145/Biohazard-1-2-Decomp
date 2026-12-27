@@ -176,6 +176,11 @@ void skip_post_step_two();
 void wait_for_last_post_answer();
 void wait_for_post_answer();
 
+extern char D_005F2AF8[];
+extern char D_005F2B00[];
+extern char D_005F2B40[];
+extern char D_005F2B48[];
+extern char D_005F2B50[];
 extern char D_0023B5C8[];
 extern char D_0023B5CC[];
 extern char D_0023B5D0[];
@@ -555,3 +560,13 @@ char D_005FE138[] = "1";
 char D_005FE678[] = "%s%s";
 
 char D_005FE780[] = "TYPE-C";
+
+/* Used by func_005511B0, from the second entry. */
+char *D_005DF188[3] = {
+    D_005F2AF8, D_005F2AF8, D_005F2B00,
+};
+
+/* Used by draw_message_box_text, from the second entry. */
+char *D_005DF1F8[3] = {
+    D_005F2B40, D_005F2B48, D_005F2B50,
+};

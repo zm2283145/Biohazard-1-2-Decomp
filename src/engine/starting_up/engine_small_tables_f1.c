@@ -254,3 +254,6 @@ char gEntityChars[] = "<>\"& ";
 
 /* Used by DeviceLoadDriver2. */
 s32 INET_SMAP_LOCATION = 8539040;
+
+/* The memory card configuration library's version tag, without an ending zero. */
+char D_002176C0[16] = "PsIIlibscf  2800";

@@ -1,5 +1,5 @@
 {
-  "inputs": "fc15895cb382cc0301687d75841911d7b4943faecc2828e7048cbc225b3aae39",
+  "inputs": "f6c8f4ee45fae9d3b8a729c6d8a59887c4bbd656c1d91aeacdfd6347562ae05f",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "2d4f3ca54534f7e6c6693c12d2b94b484348a50723849966a4f64107c9c003e3",
+    "report": "244c67ad948914d4e5f32e4dd52e95d52326fe9c6f10bc992275dfb337419267",
     "audit": "a240c46e7eb82a45f094258c531bff8ec6beec077fbb0016fde231a9ffd59ffb",
     "tables": {
       "main": [
@@ -3476,6 +3476,12 @@
           "source": "src/engine/memory_cards/card_jobs.c",
           "section": ".data",
           "address": 2193072,
+          "size": 16
+        },
+        {
+          "source": "src/engine/starting_up/engine_small_tables_f1.c",
+          "section": ".data",
+          "address": 2193088,
           "size": 16
         },
         {
@@ -54896,6 +54902,12 @@
           "size": 248
         },
         {
+          "source": "src/online/lobby/menus/lobby_small_tables_f1.c",
+          "section": ".data",
+          "address": 6156680,
+          "size": 12
+        },
+        {
           "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
           "section": ".data",
           "address": 6156704,
@@ -54906,6 +54918,12 @@
           "section": ".data",
           "address": 6156720,
           "size": 72
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_small_tables_f1.c",
+          "section": ".data",
+          "address": 6156792,
+          "size": 12
         },
         {
           "source": "src/online/lobby/menus/lobby_small_layouts_f1.c",
@@ -73790,16 +73808,40 @@
       ],
       "netdnas": [
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7569768,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7618816,
+          "size": 43
+        },
+        {
           "source": "libraries/sony/dnas/dnas2_api.c",
           "section": ".data",
           "address": 7618864,
           "size": 67392
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7686256,
+          "size": 188
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7686448,
           "size": 256
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7686704,
+          "size": 312
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -73862,10 +73904,22 @@
           "size": 72
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7692648,
+          "size": 292
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
           "section": ".data",
           "address": 7692944,
           "size": 1024
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7693972,
+          "size": 4
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -74756,10 +74810,40 @@
           "size": 504
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7700536,
+          "size": 244
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BCA090.c",
           "section": ".data",
           "address": 7700784,
           "size": 320
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7701104,
+          "size": 96
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".rodata",
+          "address": 7701200,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".rodata",
+          "address": 7701248,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7701296,
+          "size": 24
         },
         {
           "source": "libraries/rsa/sslc/func_00BCC150.c",
@@ -75283,9 +75367,105 @@
           "size": 120
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7818624,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7818632,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7818688,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7818752,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7819336,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7819344,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7819352,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820184,
+          "size": 10
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820200,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820216,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820224,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820232,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820240,
+          "size": 3
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820248,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820264,
+          "size": 9
+        },
+        {
           "name": "func_006D10C8",
           "address": 7820288,
           "size": 116
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7820408,
+          "size": 23
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -75339,6 +75519,42 @@
           "name": "func_006D9D90",
           "address": 7820784,
           "size": 608
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7821392,
+          "size": 21
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7821416,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7821440,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7821456,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7821472,
+          "size": 35
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7821512,
+          "size": 11
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -75449,6 +75665,48 @@
           "name": "func_006E15C0",
           "address": 7823232,
           "size": 64
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823296,
+          "size": 38
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823336,
+          "size": 35
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823376,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823416,
+          "size": 19
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823440,
+          "size": 3
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823456,
+          "size": 19
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7823480,
+          "size": 19
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -76824,6 +77082,12 @@
           "size": 44
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827552,
+          "size": 4
+        },
+        {
           "name": "func_006E9460",
           "address": 7827568,
           "size": 40
@@ -76839,9 +77103,129 @@
           "size": 32
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827680,
+          "size": 21
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827704,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827720,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827736,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827760,
+          "size": 53
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827816,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827832,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827848,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827864,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827888,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827904,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827928,
+          "size": 20
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827952,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827968,
+          "size": 10
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7827984,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828000,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828016,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828024,
+          "size": 10
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828040,
+          "size": 4
+        },
+        {
           "name": "func_006EE6C8",
           "address": 7828048,
           "size": 40
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828088,
+          "size": 4
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -77011,9 +77395,21 @@
           "size": 33
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828528,
+          "size": 6
+        },
+        {
           "name": "func_006F0840",
           "address": 7828544,
           "size": 36
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828584,
+          "size": 45
         },
         {
           "name": "func_006F1458",
@@ -77024,6 +77420,30 @@
           "name": "func_006F5C10",
           "address": 7828704,
           "size": 256
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7828960,
+          "size": 35
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7829000,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7829016,
+          "size": 39
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7829056,
+          "size": 56
         },
         {
           "name": "func_006F7038",
@@ -77099,6 +77519,60 @@
           "size": 64
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830864,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830872,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830888,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830904,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830912,
+          "size": 10
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830928,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830952,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7830976,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831000,
+          "size": 23
+        },
+        {
           "name": "func_006FDDC0",
           "address": 7831024,
           "size": 96
@@ -77112,6 +77586,66 @@
           "name": "func_006FE408",
           "address": 7831264,
           "size": 105
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831376,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831400,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831424,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831432,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831440,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831448,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831456,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831480,
+          "size": 3
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7831488,
+          "size": 18
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".rodata",
+          "address": 7831512,
+          "size": 52
         },
         {
           "name": "func_00704BA8",
@@ -77368,6 +77902,30 @@
           "size": 64
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7836592,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7836600,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7836616,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7836640,
+          "size": 18
+        },
+        {
           "name": "func_0070A100",
           "address": 7836672,
           "size": 14
@@ -77404,6 +77962,204 @@
           "size": 120
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837480,
+          "size": 42
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837528,
+          "size": 42
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837576,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837600,
+          "size": 15
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837616,
+          "size": 21
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837640,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837664,
+          "size": 13
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837680,
+          "size": 14
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837696,
+          "size": 13
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837712,
+          "size": 37
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837752,
+          "size": 43
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837800,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837840,
+          "size": 43
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837888,
+          "size": 41
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837936,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837944,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837952,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837960,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837968,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837976,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837984,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7837992,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838000,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838016,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838024,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838040,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838048,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838056,
+          "size": 14
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838072,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838080,
+          "size": 14
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838096,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838104,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838112,
+          "size": 7
+        },
+        {
           "name": "ConvertAlgaeError",
           "address": 7838128,
           "size": 84
@@ -77413,6 +78169,144 @@
           "section": ".data",
           "address": 7838256,
           "size": 58
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838544,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838560,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7838592,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839280,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839304,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839328,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839352,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839376,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839400,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839424,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839448,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839472,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839496,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839520,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839544,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839568,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839592,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839616,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839640,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839664,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839688,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839712,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f1.c",
+          "section": ".data",
+          "address": 7839736,
+          "size": 17
         }
       ],
       "nethttp": [
@@ -77423,16 +78317,34 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7425296,
+          "size": 4
+        },
+        {
           "source": "libraries/sony/libhttp/scebase64.c",
           "section": ".data",
           "address": 7425304,
           "size": 256
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7425560,
+          "size": 16
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7425576,
           "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7425600,
+          "size": 176
         },
         {
           "source": "libraries/sony/libhttp/scehttp.c",
@@ -77873,6 +78785,12 @@
           "size": 40
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7434840,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7434864,
@@ -78011,6 +78929,12 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435416,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7435440,
@@ -78038,6 +78962,18 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7435536,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435560,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435584,
           "size": 24
         },
         {
@@ -78077,6 +79013,24 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435752,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435776,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435800,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7435824,
@@ -78101,6 +79055,12 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7435920,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7435944,
@@ -78116,6 +79076,30 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7435992,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7436016,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7436040,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7436064,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7436088,
           "size": 24
         },
         {
@@ -78158,6 +79142,12 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7436256,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7436280,
           "size": 24
         },
         {
@@ -78419,6 +79409,18 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7437336,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7437360,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7437384,
@@ -78446,6 +79448,12 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7437480,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7437504,
           "size": 24
         },
         {
@@ -78561,6 +79569,12 @@
           "section": ".data",
           "address": 7439112,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7439516,
+          "size": 4
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
@@ -78773,6 +79787,12 @@
           "size": 48
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7441440,
+          "size": 20
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BCC150.c",
           "section": ".data",
           "address": 7441464,
@@ -78827,6 +79847,12 @@
           "size": 1524
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7444804,
+          "size": 4
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
           "section": ".data",
           "address": 7444808,
@@ -78855,6 +79881,12 @@
           "section": ".data",
           "address": 7445024,
           "size": 96
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7445120,
+          "size": 48
         },
         {
           "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
@@ -78921,6 +79953,12 @@
           "section": ".data",
           "address": 7446560,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7446576,
+          "size": 4
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
@@ -79736,6 +80774,12 @@
           "section": ".data",
           "address": 7451680,
           "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".rodata",
+          "address": 7451704,
+          "size": 16
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
@@ -80879,6 +81923,12 @@
           "size": 256
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".data",
+          "address": 7460720,
+          "size": 35
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7460760,
@@ -81043,6 +82093,12 @@
           "section": ".data",
           "address": 7463248,
           "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f1.c",
+          "section": ".rodata",
+          "address": 7463272,
+          "size": 52
         },
         {
           "name": "des_set_key",
@@ -82653,7 +83709,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "2aa8c451bf61ec32ba2921d388f4adc38fe5b811f35adc849c265e869524ffe3",
+    "report": "531a28a6ee3b5e75e7c3986779bc64dbf4e53daae9483e9dbc3de6a917d42bb0",
     "audit": "f9ef13631fa0b08f81a314bc32608cdfb096a78f13277999d2392e2bf12acf0d",
     "tables": {
       "main": [
@@ -86153,6 +87209,12 @@
           "source": "src/engine/memory_cards/card_jobs.c",
           "section": ".data",
           "address": 2216048,
+          "size": 16
+        },
+        {
+          "source": "src/engine/starting_up/engine_small_tables_f2.c",
+          "section": ".data",
+          "address": 2216064,
           "size": 16
         },
         {
@@ -166817,6 +167879,48 @@
           "size": 67392
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603824,
+          "size": 124
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603956,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603964,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603968,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603972,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603976,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7603984,
+          "size": 28
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7604016,
@@ -166905,6 +168009,12 @@
           "section": ".data",
           "address": 7610144,
           "size": 72
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7610216,
+          "size": 292
         },
         {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
@@ -167561,6 +168671,12 @@
           "size": 24
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7614456,
+          "size": 24
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7614480,
@@ -167777,6 +168893,12 @@
           "size": 404
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7616876,
+          "size": 4
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7616880,
@@ -167807,10 +168929,22 @@
           "size": 504
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7618104,
+          "size": 244
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BCA090.c",
           "section": ".data",
           "address": 7618352,
           "size": 320
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7618672,
+          "size": 212
         },
         {
           "source": "libraries/rsa/sslc/func_00BCC150.c",
@@ -168346,9 +169480,105 @@
           "size": 120
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7647360,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7647368,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7647424,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7647488,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648072,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648080,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648088,
+          "size": 6
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648920,
+          "size": 10
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648936,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648952,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648960,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648968,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648976,
+          "size": 3
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7648984,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7649000,
+          "size": 9
+        },
+        {
           "name": "func_006C0800",
           "address": 7649024,
           "size": 116
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7649144,
+          "size": 23
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -168402,6 +169632,42 @@
           "name": "func_006C94C8",
           "address": 7649520,
           "size": 608
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7650128,
+          "size": 21
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7650152,
+          "size": 23
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7650176,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7650192,
+          "size": 11
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7650208,
+          "size": 35
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7650248,
+          "size": 11
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -168922,6 +170188,18 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7653616,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7653624,
+          "size": 7
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7653632,
@@ -168944,6 +170222,12 @@
           "section": ".data",
           "address": 7653656,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7653664,
+          "size": 7
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -168976,6 +170260,12 @@
           "size": 24
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7653792,
+          "size": 18
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7653816,
@@ -169006,6 +170296,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7653936,
+          "size": 32
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7653968,
@@ -169028,6 +170324,12 @@
           "section": ".data",
           "address": 7654040,
           "size": 24
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7654064,
+          "size": 9
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -169106,6 +170408,12 @@
           "section": ".data",
           "address": 7654336,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7654352,
+          "size": 21
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -169857,6 +171165,12 @@
           "size": 44
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7656288,
+          "size": 4
+        },
+        {
           "name": "func_006D8B98",
           "address": 7656304,
           "size": 40
@@ -169881,6 +171195,12 @@
           "name": "func_006DDE00",
           "address": 7656784,
           "size": 40
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7656824,
+          "size": 4
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -170050,9 +171370,21 @@
           "size": 33
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7657264,
+          "size": 6
+        },
+        {
           "name": "func_006DFF78",
           "address": 7657280,
           "size": 36
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7657320,
+          "size": 45
         },
         {
           "name": "func_006E0B90",
@@ -170063,6 +171395,18 @@
           "name": "func_006E5348",
           "address": 7657440,
           "size": 256
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7657696,
+          "size": 35
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7657736,
+          "size": 9
         },
         {
           "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
@@ -170144,6 +171488,42 @@
           "size": 64
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7659600,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7659608,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7659624,
+          "size": 9
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7659640,
+          "size": 5
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7659648,
+          "size": 10
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7659664,
+          "size": 24
+        },
+        {
           "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
           "section": ".data",
           "address": 7659688,
@@ -170187,6 +171567,12 @@
           "size": 48
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7664704,
+          "size": 11
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7664720,
@@ -170209,6 +171595,12 @@
           "section": ".data",
           "address": 7664744,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7664752,
+          "size": 6
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -170241,6 +171633,12 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7664800,
+          "size": 4
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7664808,
@@ -170257,6 +171655,12 @@
           "section": ".data",
           "address": 7664824,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7664832,
+          "size": 4
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -170287,6 +171691,12 @@
           "section": ".data",
           "address": 7664872,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7664880,
+          "size": 5
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -170393,6 +171803,18 @@
           "name": "func_006F7580",
           "address": 7665264,
           "size": 64
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7665328,
+          "size": 7
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7665336,
+          "size": 12
         },
         {
           "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
@@ -170598,6 +172020,12 @@
           "section": ".data",
           "address": 7355672,
           "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7355928,
+          "size": 16
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -171050,6 +172478,12 @@
           "size": 40
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7365208,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7365232,
@@ -171227,6 +172661,12 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7365928,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7365952,
           "size": 24
         },
         {
@@ -171413,6 +172853,18 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7366696,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7366720,
+          "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7366744,
           "size": 24
         },
         {
@@ -171812,6 +173264,12 @@
           "size": 404
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7369884,
+          "size": 4
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7369896,
@@ -172076,6 +173534,12 @@
           "size": 1524
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7375172,
+          "size": 4
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
           "section": ".data",
           "address": 7375176,
@@ -172200,6 +173664,12 @@
           "section": ".data",
           "address": 7376992,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7377008,
+          "size": 7
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -172424,6 +173894,12 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7378240,
+          "size": 4
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7378248,
@@ -172635,10 +174111,22 @@
           "size": 48
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379168,
+          "size": 12
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
           "section": ".data",
           "address": 7379184,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379200,
+          "size": 5
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -172663,6 +174151,12 @@
           "section": ".data",
           "address": 7379256,
           "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379264,
+          "size": 20
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -172700,6 +174194,12 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379696,
+          "size": 16
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
           "section": ".data",
           "address": 7379712,
@@ -172718,10 +174218,22 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379792,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7379816,
           "size": 40
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379856,
+          "size": 18
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -172734,6 +174246,12 @@
           "section": ".data",
           "address": 7379912,
           "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7379936,
+          "size": 35
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -172943,6 +174461,12 @@
           "section": ".data",
           "address": 7382048,
           "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".rodata",
+          "address": 7382072,
+          "size": 16
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -173411,6 +174935,12 @@
           "size": 176
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7387408,
+          "size": 17
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7387432,
@@ -173427,6 +174957,12 @@
           "section": ".data",
           "address": 7387480,
           "size": 24
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7387504,
+          "size": 6
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -173561,10 +175097,22 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7388112,
+          "size": 5
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7388120,
           "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7388128,
+          "size": 13
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
@@ -174098,6 +175646,12 @@
           "size": 256
         },
         {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7391088,
+          "size": 35
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7391128,
@@ -174256,6 +175810,18 @@
           "section": ".data",
           "address": 7393584,
           "size": 32
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".data",
+          "address": 7393616,
+          "size": 18
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_small_tables_f2.c",
+          "section": ".rodata",
+          "address": 7393640,
+          "size": 52
         },
         {
           "name": "des_set_key",
@@ -175297,6 +176863,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7185712,
+          "size": 16
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7185728,
@@ -175447,6 +177019,12 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7209648,
+          "size": 7
+        },
+        {
           "name": "ConvertAlgaeError",
           "address": 7209664,
           "size": 84
@@ -175456,6 +177034,144 @@
           "section": ".data",
           "address": 7209792,
           "size": 58
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210080,
+          "size": 12
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210096,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210128,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210496,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210520,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210544,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210568,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210592,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210616,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210640,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210664,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210688,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210712,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210736,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210760,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210784,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210808,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210832,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210856,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210880,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210904,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210928,
+          "size": 17
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_small_tables_f2.c",
+          "section": ".data",
+          "address": 7210952,
+          "size": 17
         }
       ],
       "single": [
