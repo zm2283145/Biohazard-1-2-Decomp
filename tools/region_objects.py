@@ -80,6 +80,13 @@ def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_dono
         base_keys = {"address", "text_sha256", "matches"}
         has_tables = isinstance(group, dict) and ("tables" in group or "data_sha256" in group)
         want_keys = base_keys | ({"data_sha256", "tables"} if has_tables else set())
+        # The functions that rest on a lone reference (corroborate_objects), when there are any.
+        has_lone = isinstance(group, dict) and "lone" in group
+        if has_lone:
+            want_keys |= {"lone"}
+            if (not isinstance(group["lone"], list) or not group["lone"] or group["lone"] != sorted(set(group["lone"]))
+                    or not {m.get("name") for m in group.get("matches", ()) if isinstance(m, dict)} >= set(group["lone"])):
+                raise ValueError(f"{version}: invalid lone-reference list for {name}")
         if (not isinstance(group, dict) or set(group) != want_keys
                 or not group["matches"] or not isinstance(group["text_sha256"], str)
                 or not isinstance(group["matches"], list) or not re.fullmatch("[0-9a-f]{64}", group["text_sha256"])
@@ -502,8 +509,9 @@ def entry_points(base, text):
     return starts, sorted(calls)
 
 
-def placements(functions, base, text, data=b""):
-    """GCC and MWCC use different alignments. Require a direct call or a return boundary."""
+def placements(functions, base, text, data=b"", unique_out=None):
+    """GCC and MWCC use different alignments. Require a direct call or a return boundary.
+    unique_out, a set, receives the names of the placed functions whose code fits exactly one place."""
     from us_gameplay import by_neighbours, called_placements, references, shape
 
     starts, calls = entry_points(base, text)
@@ -593,6 +601,10 @@ def placements(functions, base, text, data=b""):
         if len(items) == 1 and end <= address and last <= limit:
             placed.append((address, *items[0]))
         end = max(end, last)
+
+    if unique_out is not None:
+        single = {f.name for f, choices in candidates if len(choices) == 1}
+        unique_out.update(f.name for _, f, _ in placed if f.name in single)
 
     def fits(f, address, symbols):
         # No direct call may land inside the body.
@@ -1044,8 +1056,10 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None, *
             yield from shift_clusters(og, ojp_imgs, ous_imgs, uses, osyms, max_span=0x800)
 
 
-def corroborate_objects(placements, evidence=None, confirmed_out=None):
-    """Corroborate external addresses across placements, supporting 0..N rodata slices per function."""
+def corroborate_objects(placements, evidence=None, confirmed_out=None, unique=(), lone_out=None):
+    """Corroborate external addresses across placements, supporting 0..N rodata slices per function.
+    unique and lone_out as in us_gameplay.corroborate: a function whose code fits one place only may rest on a
+    lone reference, and lone_out receives its name."""
     uses = defaultdict(lambda: defaultdict(set))
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
@@ -1069,13 +1083,27 @@ def corroborate_objects(placements, evidence=None, confirmed_out=None):
                  if len(seen) == 1 and len(sources) >= 2}
     if confirmed_out is not None:
         confirmed_out.update(confirmed)
+
+    def accepted(f, external):
+        """An address that only this function refers to passes when the function's code fits one place only."""
+        alone = False
+        for name, a in external.items():
+            if confirmed.get(name) == a:
+                continue
+            if f.name not in unique or name in confirmed or len(uses[name]) != 1:
+                return False
+            alone = True
+        if alone and lone_out is not None:
+            lone_out.add(f.name)
+        return True
+
     for start, f, symbols in placements:
         slices = ro_slices_of(f)
         own = {sl.sym for sl in slices}
         if any(sl.sym not in symbols for sl in slices):
             continue
         external = {name: a for name, a in symbols.items() if name not in own}
-        if all(confirmed.get(name) == a for name, a in external.items()):
+        if accepted(f, external):
             yield start, f, external, tuple((symbols[sl.sym], sl) for sl in slices)
 
 
@@ -1292,11 +1320,12 @@ def link_object_module(directory, image, load, size, selected):
 
 def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=None, *, game=None, elf=None):
     """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
-    placed = list(placements(functions, base, text, data))
+    unique, lone = set(), set()
+    placed = list(placements(functions, base, text, data, unique))
     if game and elf and directory.name != "main":
         placed = private_module_constants(placed, game, elf, directory.name, base + len(text),
                                           base + len(text) + len(data), directory)
-    selected = exclude_overlapping_tables(list(corroborate_objects(placed, evidence, confirmed)))
+    selected = exclude_overlapping_tables(list(corroborate_objects(placed, evidence, confirmed, unique, lone)))
     while selected:
         ro_included = {sl.section for _, _, _, tlist in selected for _, sl in tlist}
         closed = [(a, f, refs, tlist) for a, f, refs, tlist in selected
@@ -1317,6 +1346,9 @@ def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=
     if data or tables:
         result["data_sha256"] = digest(data)
         result["tables"] = tables
+    lone &= {m["name"] for m in matches}
+    if lone:
+        result["lone"] = sorted(lone)
     return result
 
 

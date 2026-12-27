@@ -85,6 +85,25 @@ class RegionalObjects(unittest.TestCase):
         placed = list(objects.placements([f], self.base, text))
         self.assertEqual(placed, [(self.base, f, {"second": target})])
         self.assertFalse(list(corroborate(placed)))
+        # Its code fits one place only, so the lone reference is accepted and the function recorded apart.
+        unique, lone = set(), set()
+        self.assertEqual(list(objects.placements([f], self.base, text, unique_out=unique)), placed)
+        self.assertEqual(unique, {"first"})
+        self.assertFalse(list(objects.corroborate_objects(placed, lone_out=lone)))
+        self.assertEqual([p[:3] for p in objects.corroborate_objects(placed, unique=unique, lone_out=lone)], placed)
+        self.assertEqual(lone, {"first"})
+        # Another placement that puts the label elsewhere is a conflict.
+        g = Function("third", "", Path(), code, [], b"", set())
+        clash = placed + [(self.base + 64, g, {"second": target + 8})]
+        self.assertFalse(list(objects.corroborate_objects(clash, unique={"first", "third"})))
+
+    def test_lone_reference_list_is_checked(self):
+        with patch.dict(self.module, lone=[self.link["name"]]):
+            rows, _ = self.validate()
+            self.assertEqual(rows["main"], [dict(self.link, status="shared")])
+        for bad in ([], ["missing"], [self.link["name"]] * 2, self.link["name"]):
+            with patch.dict(self.module, lone=bad), self.assertRaises(ValueError):
+                self.validate()
 
 
     def test_live_rodata_validation_and_bounds(self):

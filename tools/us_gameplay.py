@@ -1444,9 +1444,14 @@ def quantity_handler(jp, us):
     return True
 
 
-def corroborate(placements, evidence=None, confirmed_out=None):
+def corroborate(placements, evidence=None, confirmed_out=None, unique=(), lone_out=None):
     """Every external address needs a second caller, a known body or independent retail evidence.
-    confirmed_out, a dict, receives every confirmed name and address."""
+    confirmed_out, a dict, receives every confirmed name and address.
+
+    unique names the functions whose code fits exactly one place on the disc. Such a function may also refer
+    to an address that nothing else confirms (a lone reference), as long as no other placement puts that label
+    somewhere else. lone_out, a set, receives the names of the functions accepted that way. A lone reference
+    confirms nothing: it never enters confirmed_out."""
     uses = defaultdict(lambda: defaultdict(set))
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
@@ -1476,20 +1481,34 @@ def corroborate(placements, evidence=None, confirmed_out=None):
     }
     if confirmed_out is not None:
         confirmed_out.update(confirmed)
+
+    def accepted(f, external):
+        """An address that only this function refers to passes when the function's code fits one place only."""
+        alone = False
+        for name, a in external.items():
+            if confirmed.get(name) == a:
+                continue
+            if f.name not in unique or name in confirmed or len(uses[name]) != 1:
+                return False
+            alone = True
+        if alone and lone_out is not None:
+            lone_out.add(f.name)
+        return True
+
     for start, f, symbols in placements:
         if f.tables:
             own = {name: address for name, address in symbols.items() if own_rodata(f, name)}
             if own.keys() != {sym for sym, _, _ in f.tables}:
                 continue
             external = {name: a for name, a in symbols.items() if not own_rodata(f, name)}
-            if all(confirmed.get(name) == a for name, a in external.items()):
+            if accepted(f, external):
                 yield start, f, external, tuple((own[sym], sec_name, tbytes) for sym, sec_name, tbytes in f.tables)
             continue
         tables = [address for name, address in symbols.items() if own_rodata(f, name)]
         if len(tables) != (1 if f.table else 0):
             continue
         external = {name: a for name, a in symbols.items() if not own_rodata(f, name)}
-        if all(confirmed.get(name) == a for name, a in external.items()):
+        if accepted(f, external):
             yield start, f, external, tables[0] if tables else None
 
 
@@ -1665,10 +1684,13 @@ def by_neighbours(functions, found, text, base, starts, fits, game, step=16):
     return found
 
 
-def find_placements(functions, overlay, base, size, game=None):
+def find_placements(functions, overlay, base, size, game=None, unique_out=None):
+    """unique_out, a set, receives the names of the functions whose code fits exactly one place."""
     text = overlay[64:64 + size]
     starts = game_starts(base, text)
     found = list(locate(functions, overlay, base, size))
+    if unique_out is not None:
+        unique_out.update(f.name for _, f, _ in found)
     extra = called_placements(functions, found, base, text, starts, 16, overlay, size)
     found = sorted(found + list(extra), key=lambda p: p[0])
     pointers = {word for word, in struct.iter_unpack("<I", overlay[64 + size:])} | starts
@@ -1795,7 +1817,8 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
         # placements and moves none.
         functions = file1_pal(functions, (), us_layout, overlay, base, size,
                               same_game="f2" if spec["game"] == "f2" else None)
-    placements = find_placements(functions, overlay, base, size, spec["game"])
+    unique, lone = set(), set()
+    placements = find_placements(functions, overlay, base, size, spec["game"], unique)
     placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
     us_main = loaded_sections(version)["main"]
     loaded = loaded_sections(version)
@@ -1805,7 +1828,7 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
     literals = {sym: val for _, f, _ in placements for sym, val in f.literals}
     evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main, us_more=us_more,
                        resident=resident, literals=literals)
-    selected = list(corroborate(placements, evidence))
+    selected = list(corroborate(placements, evidence, unique=unique, lone_out=lone))
     # A static helper cannot resolve to a linker-script symbol. If a helper
     # remains in retail, retain the callers that require its original object too.
     while selected:
@@ -1829,10 +1852,12 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
     tables.sort(key=lambda entry: entry["address"])
     doc = dict(version=version, module="game", address=base, inputs=inputs, tools=gameplay_tools(), tables=tables,
                text_sha256=hashlib.sha256(overlay[64:64 + size]).hexdigest(),
-               overlay_sha256=hashlib.sha256(overlay).hexdigest(), matches=matches)
+               overlay_sha256=hashlib.sha256(overlay).hexdigest(), matches=matches,
+               lone=sorted(lone & {m["name"] for m in matches}))
     inventory(base, overlay[64:64 + size], matches)
     report.write_text(json.dumps(doc, indent=2) + "\n")
-    print(f"{version}: OK {len(matches)} functions, {sum(m['size'] for m in matches):,} code bytes")
+    print(f"{version}: OK {len(matches)} functions, {sum(m['size'] for m in matches):,} code bytes"
+          f" ({len(doc['lone'])} of the functions rest on a lone reference)")
 
 
 def file2_pal(functions, manifest):

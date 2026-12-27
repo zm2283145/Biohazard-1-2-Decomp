@@ -174,7 +174,7 @@ The first command reuses the object sections in the Japanese link maps
 for the other modules. It also writes the addresses that its relinks of the resident
 modules (main, submain, single) confirmed to `build/regions/<version>/confirmed.json`. The
 second command builds C for GAME.BIN. It checks switch destinations, external references
-and the final linked bytes. A lone reference to an address in that file counts as
+and the final linked bytes. An address in that file counts as
 confirmed. Run in the other order, it finds fewer functions, never different ones.
 An address inferred from a reference does not give the referenced function any credit. For
 short or repeated functions,
@@ -373,6 +373,48 @@ There, run `python tools/bytematch.py stage` followed by
 `python tools/region_progress.py --stage-us --stage-pal`. The older `--us` option still
 checks just the Japanese and US releases.
 
+### Functions that rest on a lone reference
+
+The checks above want every address a function refers to confirmed a second time: by another placed
+function, by the function that lives there, or by the disc's own bytes. Since 27 December 2026 one
+case is credited without that second use. The project's owner chose this after seeing the numbers below.
+
+A function is credited on a lone reference when all of this holds:
+
+- Its compiled code fits exactly one place on the disc. Every bit outside the address fields agrees there,
+  and nowhere else.
+- No other placed function puts the same label at a different address. A label seen at two addresses is
+  a conflict, and earns nothing, as before.
+- It links to the disc's bytes with the addresses read from that one place, like every other credited function.
+
+Code that fits several places keeps the stricter check. That covers repeated and short bodies, and
+everything placed by its callers or its neighbours. A lone reference also confirms nothing for anyone
+else: it is not written to `confirmed.json` and is no evidence for another function or module.
+
+These functions are counted apart, so the step in the numbers reads as a change of rule and not as new
+matches. `us_gameplay.py` lists their names under `lone` in `matches.json`, `region_objects.py` under `lone`
+in each module of `objects.json`, and staging copies both to `config/progress`. The PROGRESS.md table shows
+their number per disc in its own column, inside the matching count. Nothing marks them by hand: when a
+second use turns up, the function leaves the list on the next run and stays matched.
+
+What the rule can and cannot get wrong:
+
+- It cannot credit code that differs. The function's own bytes are compared in full.
+- It could name a label wrongly: the code would be right, and the address real, but the Japanese name given
+  to that address would belong to something else. That needs a function whose whole body matches while one
+  of its references points at a different thing than in Japan.
+- To see how likely that is, `tools/gameplay_uncredited.py` takes every label that two or more placed
+  gameplay functions refer to, and asks how often one use, taken alone, names another address than the rest.
+  On the gameplay of the three File 1 discs, 1 or 2 uses of about 8,100 to 8,750 per disc disagree (PAL File 1: 2 of 8,103; US File 1 v1.01: 1 of 8,752; v2.00: 1 of 8,735).
+  Every disagreement is a case the tools already treat on purpose: a float constant that Japan pools and the
+  regional builds keep in two copies, and a second copy of `strlen` in another library.
+- The test has a limit. The labels it can measure are the ones with several uses, mostly common globals. The
+  labels this rule accepts have one use, mostly a file's own data or a helper called once, and nothing
+  measures those directly.
+
+`python -I tools/gameplay_uncredited.py <version>` sorts the gameplay functions a disc does not credit by
+reason and prints that test.
+
 ### Functions that only the US or PAL discs have
 
 Some regional code has no Japanese counterpart, such as the lobby client of the US discs, which talks to another
@@ -425,6 +467,7 @@ There are two function counts, and they differ on purpose.
 | Total outside DNAS | Estimated. `tools/region_functions.py` finds the starts by following the code. |
 | DNAS total | Assumed from the Japanese lists: 29 in netdnas (File 1) and 9 in insdnas (File 2). |
 | Left | The total less the matching functions, so also an estimate. |
+| Resting on a lone reference | Measured. Part of the matching count, shown apart because it comes from a rule and not from new source. |
 
 An estimated total is fixed for a disc, apart from a start that a new match shows to be wrong.
 `--stage-us --stage-pal` together update the matching numbers, write the unmatched functions to
@@ -474,9 +517,9 @@ first:
 - PAL main replaces the memory card, libmc2 and font code. The US and PAL demo overlay
   (menus, collection screens) differs in code, and its string tables moved by uneven
   amounts.
-- Lone references remain. These include globals and data labels with only one caller,
-  where no neighbour, window or table confirms the address. `bss/other` and data account
-  for most of the blocked gameplay functions.
+- Lone references remain where the code fits several places. A function whose code fits one
+  place only is now credited on a lone reference and counted apart (see "Functions that rest
+  on a lone reference").
 - The remaining PAL gameplay differences are enemy and character fields declared as named
   members in local views, not padding. Those views need `VER()` or `CHR()` member by member.
 

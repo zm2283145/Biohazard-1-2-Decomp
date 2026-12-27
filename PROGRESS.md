@@ -58,6 +58,9 @@ starts by following the code. On the Japanese discs the same method lands within
 Hand-written functions and the second copies of the HTTPS library inside DNAS are left out here too. DNAS's own functions
 (at most 38 per disc) are taken from the Japanese lists, because that code is scrambled. PAL File 1 has no online programs.
 The fourth column counts the matching functions that have no Japanese counterpart (`tools/region_only.py`).
+The fifth counts the matching functions that refer to an address nothing else confirms. They are credited because
+their code fits exactly one place on the disc (see [docs/BYTEMATCH.md](docs/BYTEMATCH.md)). The next staging
+adds that column to the table.
 `tools/region_progress.py` writes the table when both regions are staged.
 
 ## Left to do

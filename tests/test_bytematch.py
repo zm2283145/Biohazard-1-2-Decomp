@@ -500,6 +500,34 @@ class ReportTests(unittest.TestCase):
         conflict = (0x1000, first, {"b": 0x3000})
         self.assertEqual(list(us_gameplay.corroborate([conflict, target])), [(*target, None)])
 
+    def test_lone_reference_needs_code_that_fits_one_place(self):
+        first, second, third = (us_gameplay.Function(n, "", Path(), b"", [], b"", set()) for n in ("a", "b", "c"))
+        call = (0x1000, first, {"b": 0x2000})
+        # Code that fits several places keeps the stricter check.
+        lone = set()
+        self.assertEqual(list(us_gameplay.corroborate([call], lone_out=lone)), [])
+        self.assertEqual(list(us_gameplay.corroborate([call], unique={"c"}, lone_out=lone)), [])
+        self.assertEqual(lone, set())
+        # Code that fits one place only is credited and recorded apart. The address confirms nothing.
+        confirmed = {}
+        self.assertEqual(list(us_gameplay.corroborate([call], None, confirmed, {"a"}, lone)), [(*call, None)])
+        self.assertEqual((lone, confirmed), ({"a"}, {}))
+        # A second use moves the function to the normal count.
+        lone = set()
+        target = (0x2000, second, {})
+        self.assertEqual(len(list(us_gameplay.corroborate([call, target], unique={"a", "b"}, lone_out=lone))), 2)
+        self.assertEqual(lone, set())
+        # A label seen at two addresses still earns nothing, lone or not.
+        other = (0x4000, third, {"b": 0x3000})
+        self.assertEqual(list(us_gameplay.corroborate([call, other], unique={"a", "c"}, lone_out=lone)), [])
+        self.assertEqual(list(us_gameplay.corroborate([(0x1000, first, {"b": 0x3000}), target], unique={"a", "b"},
+                                                      lone_out=lone)), [(*target, None)])
+        self.assertEqual(lone, set())
+        # One confirmed address and one lone address in the same function.
+        both = (0x1000, first, {"b": 0x2000, "d": 0x5000})
+        self.assertEqual(len(list(us_gameplay.corroborate([both, target], unique={"a"}, lone_out=lone))), 2)
+        self.assertEqual(lone, {"a"})
+
     def test_us_relocation_does_not_mask_instruction_changes(self):
         code = struct.pack("<II", 0x0C000000, 0x24020002)
         call = us_gameplay.Function("a", "", Path(), code, [(0, "R_MIPS_26", "b")], b"", set())
@@ -550,7 +578,8 @@ class ReportTests(unittest.TestCase):
         self.assertIn(b"address,size,name,source", verified_inventory(
             "SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence))
         for change in (dict(version="SLUS_207.65_v2.00"), dict(inputs="old"), dict(tools={}),
-                       dict(overlay_sha256="different"), dict(text_sha256="different")):
+                       dict(overlay_sha256="different"), dict(text_sha256="different"),
+                       dict(lone=["not_a_match"]), dict(lone="one"), dict(extra=1)):
             with self.assertRaises(ValueError):
                 verified_inventory("SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence | change)
 
@@ -564,6 +593,8 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verified_inventory(other, "build", 0x1000, text, "overlay", evidence)
         payload = verified_inventory("SLES_515.89", "build", 0x1000, text, "overlay", evidence)
+        self.assertEqual(payload, verified_inventory("SLES_515.89", "build", 0x1000, text, "overlay",
+                                                     evidence | dict(lone=["one"])))
         rows, _ = game_rows(payload, 0x1000, len(text), [donor], "PAL")
         self.assertEqual([r["status"] for r in rows], ["shared", "original"])
         self.assertEqual(rows[1]["name"], "pal_func_00001010")
