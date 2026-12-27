@@ -665,9 +665,11 @@ def _name_duplicate_sections(path, kind):
     return True
 
 
-def rename_gnu_data(path, kind):
+def rename_gnu_data(path, kind, aligned=None):
     """Rename GNU section `kind` (.data, .sdata, or unreferenced .rodata) to `<kind>.<first_symbol>`,
-    or split a pure-data GNU object with multiple global STT_OBJECT symbols into per-symbol sections."""
+    or split a pure-data GNU object with multiple global STT_OBJECT symbols into per-symbol sections. The object
+    has one alignment for all of them, so a piece gets 8 (4 when small) unless `aligned` = {symbol: alignment} has
+    what the C asks for; the compiler's own placement has to agree."""
     if _name_duplicate_sections(path, kind):
         return True
     objs = defined_objects(path, kind)
@@ -754,6 +756,10 @@ def rename_gnu_data(path, kind):
             rel_used_slot = False
             for idx_b, (b_start, b_sz, b_nm, _) in enumerate(bounds):
                 align = 8 if (b_start % 8 == 0 and b_sz >= 8) else 4
+                if (asked := (aligned or {}).get(b_nm, 0)) > align:
+                    if b_start % asked or data_sh[8] < asked:
+                        raise SystemExit(f"{path}: {b_nm} is not aligned to {asked} in the compiled object")
+                    align = asked
                 sh_entry = [add_nm(f"{kind}.{b_nm}"), data_sh[1], data_sh[2], 0, data_sh[4] + b_start, b_sz, 0, 0, align, 0]
                 if idx_b == 0:
                     shdrs[target_idx] = sh_entry

@@ -94,7 +94,15 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   gap must be zeros with no symbol or pointer inside, and the next object must land on its original address. The
   zeros that round a program's file up to 128 bytes follow the same rule. These bytes are in the
   `linker/alignment` units. Any other gap is copied from the disc and earns nothing. The US and PAL reports do not
-  measure alignment yet.
+  measure alignment yet. In the overlays all Metrowerks data is on 8 bytes, and the read-only section starts on a
+  multiple of 128. A library variable that needs more than 8 says so in its C (`aligned(16)`), and the build stops if
+  the compiler placed it elsewhere.
+* **Unexplained zeros**: 256 bytes in File 1 and 264 in File 2 are left. No code or pointer refers to them, and
+  nothing shows what they were, so they stay unmatched:
+  * 256 bytes after CRI's `ps2rna_psj_buf`, in both games (0x205D00 and 0x209D80). That is the size of one more of its
+    32 buffers, but the code makes at most 32.
+  * 8 bytes between `yn_spell_tbl_2236` and `D_005E8118` in File 2's lobby (0x5E8110). The code that searches the
+    first table takes its length from it, and that length leaves them out.
 * **VU1 microprograms** (`src/engine/models_and_animation/vu1/*.vu`) earn data credit when `tools/vu1asm.py` turns
   the commented source into the original bytes. They never count as code or functions.
 * Headers, ELF tails and BSS are outside both bars.

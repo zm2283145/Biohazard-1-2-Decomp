@@ -29,7 +29,6 @@ extern char D_00218090[];
 extern char D_002180A0[];
 extern char D_00218260[];
 extern char D_0021AFB0[];
-extern char D_0021E5A0[];
 extern char D_0021F7F8[];
 extern char D_00231B40[];
 extern char D_00231B50[];
@@ -81,10 +80,6 @@ void (*putchar_hook[1])() = {
 
 void *D_001EDEB8[1] = {
     D_0021AFB0,
-};
-
-void *D_001FE990[1] = {
-    D_0021E5A0,
 };
 
 /* Used by DTX_Init, dtx_svr_proc. */

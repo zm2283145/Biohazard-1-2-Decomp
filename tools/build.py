@@ -285,11 +285,16 @@ def resolve_data_sym(sym, known, shared, vkey):
     return None
 
 
+# `int name[4] __attribute__((aligned(16))) =`: a variable defined with an alignment of its own
+ALIGNED_VARIABLE = re.compile(r"(?m)^[\w *]*?\b(\w+)(?:\[\w*\])*\s*__attribute__\(\(aligned\((\d+)\)\)\)\s*=")
+
+
 def name_gnu_rodata(obj, rel, label):
     """Name GNU `.rodata`, `.data` and `.sdata` sections so the linker can place each at its retail address."""
     secs = dict(mwo_sections.sections(obj))
+    aligned = {name: int(n) for name, n in ALIGNED_VARIABLE.findall((ROOT / rel).read_text(errors="replace"))}
     for kind in (".data", ".sdata"):
-        if secs.get(kind, 0) > 0 and not mwo_sections.rename_gnu_data(obj, kind):
+        if secs.get(kind, 0) > 0 and not mwo_sections.rename_gnu_data(obj, kind, aligned):
             sys.exit(f"[{label}] {rel}: its {kind} has no global object at offset 0")
     if secs.get(".rodata", 0) <= 0:
         return
@@ -302,7 +307,7 @@ def name_gnu_rodata(obj, rel, label):
         elif cur and re.search(r"\s\.rodata(?:[+-]0x[0-9a-f]+)?$", line):
             users.add(cur)
     if not users:
-        if not mwo_sections.rename_gnu_data(obj, ".rodata"):
+        if not mwo_sections.rename_gnu_data(obj, ".rodata", aligned):
             sys.exit(f"[{label}] {rel}: its .rodata is used by no function and has no global object at offset 0")
         return
     # with several users the section is named after the one whose data comes first: build_target links the whole

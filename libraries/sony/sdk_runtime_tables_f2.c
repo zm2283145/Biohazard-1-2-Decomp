@@ -1030,7 +1030,8 @@ unsigned int __malloc_lock_owner[6] = {
     0xFFFFFFFFU, 0x00000000U, 0x49497350U, 0x6762696CU, 0x68706172U, 0x30303832U,
 };
 
-unsigned int D_001EC200[12] = {
+/* libgraph reads this as 128-bit words (gs_resetpath.c), so it has to start on 16 bytes. */
+unsigned int D_001EC200[12] __attribute__((aligned(16))) = {
     0x01000404U, 0x20000000U, 0x00000000U, 0x05000000U, 0x06000000U, 0x03000000U, 0x02000000U, 0x04000000U,
     0x49497350U, 0x6962696CU, 0x20207570U, 0x30303832U,
 };
@@ -1216,7 +1217,9 @@ unsigned int adxt_svr_main_id[2] = {
 
 unsigned int adxt_svr_fs_id[2] = { 0 };
 
-unsigned int adxps2_build[2] = {
+/* The first variable of CRI's adxps2.c. The file also holds the thread stacks, which need 16 bytes, so its data
+   starts on 16. */
+unsigned int adxps2_build[2] __attribute__((aligned(16))) = {
     (unsigned int)f2_D_00222D08, 0x00000000U,
 };
 
@@ -1321,6 +1324,13 @@ unsigned int srd_debug_rdbg_cnt[2] = { 0 };
 unsigned int srd_create_cnt[2] = { 0 };
 
 unsigned int srd_history_pre[2] = { 0 };
+
+/* The first variable of CRI's dtx.c. The file also holds the buffer for calls from the IOP (dtx_svrbuf), which needs
+   16 bytes, so its data starts on 16. */
+extern char f2_D_002251A0[];
+unsigned int D_00202A10[1] __attribute__((aligned(16))) = {
+    (unsigned int)f2_D_002251A0,
+};
 
 unsigned int dtx_def_rcvcbf_cnt[2] = { 0 };
 

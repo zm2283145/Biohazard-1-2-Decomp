@@ -1803,7 +1803,9 @@ unsigned int D_0071D800[2] = {
     0x0203242BU, 0x00000001U,
 };
 
-char D_0070CBA0[40] = "SSLv3 part of SSL-C 2.1.0 06-Mar-2001";
+/* The first text of s3_lib.c. The file has jump tables (ssl3_ctrl), which start on 16 bytes, so its read-only data
+   does too. */
+char D_0070CBA0[40] __attribute__((aligned(16))) = "SSLv3 part of SSL-C 2.1.0 06-Mar-2001";
 
 char D_0070E7A8[40] = "TLSv1 part of SSL-C 2.1.0 06-Mar-2001";
 

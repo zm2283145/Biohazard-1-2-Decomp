@@ -327,6 +327,33 @@ gSecondPtr:
             self.assertEqual(mwo_sections.relocation_symbols(obj, ".data.gFirstPtr"), {"gFirstStr"})
             self.assertEqual(mwo_sections.relocation_symbols(obj, ".data.gSecondPtr"), {"gSecondStr"})
 
+    def test_split_gnu_data_keeps_an_alignment_the_source_asks_for(self):
+        asm = """.section .data, "aw"
+.balign 16
+.global gA
+.type gA, @object
+.size gA, 8
+gA:
+    .word 1, 2
+.balign %d
+.global gB
+.type gB, @object
+.size gB, 8
+gB:
+    .word 3, 4
+"""
+        with TemporaryDirectory() as tmp:
+            src, obj = Path(tmp) / "a.s", Path(tmp) / "a.o"
+            src.write_text(asm % 16)
+            build.run_as(src, obj)
+            mwo_sections.rename_gnu_data(obj, ".data", {"gB": 16})
+            aligns = mwo_sections.section_alignments(obj)
+            self.assertEqual((aligns[".data.gA"], aligns[".data.gB"]), (8, 16))
+            src.write_text(asm % 8)
+            build.run_as(src, obj)
+            with self.assertRaises(SystemExit):   # the compiler put it on 8
+                mwo_sections.rename_gnu_data(obj, ".data", {"gB": 16})
+
 
     def test_rodata_address_excludes_external_struct_member_offsets(self):
         asm = (

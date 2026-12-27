@@ -19,7 +19,6 @@ void serialPutchar();
 
 extern char D_00221BB0[];
 extern char D_002263F8[];
-extern char f2_D_002251A0[];
 extern char gGame[];
 
 /* Used by sceGsGetGParam. */
@@ -34,10 +33,6 @@ void (*putchar_hook[1])() = {
 
 void *D_001F1F38[1] = {
     D_00221BB0,
-};
-
-void *D_00202A10[1] = {
-    f2_D_002251A0,
 };
 
 /* Used by DTX_Init, dtx_svr_proc. */
