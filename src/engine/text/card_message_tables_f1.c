@@ -257,3 +257,14 @@ char **gHddStatusMessages[8] = {
     D_0023A058, D_0023A060, D_0023A068, D_00217F30,
     D_00217F50, D_00217F60, D_00217F70, NULL,
 };
+
+extern char D_00233FD0[];
+extern char D_00233FF0[];
+extern char D_00234010[];
+extern char D_00234030[];
+extern char D_00233EE0[];
+
+/* One of the messages in gHddInstallMessages. */
+char *D_00217FE0[8] = {
+    D_00233FD0, D_00233FF0, D_00234010, D_00234030, D_00233EE0,
+};

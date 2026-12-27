@@ -31,7 +31,7 @@ typedef struct {
     void* object;
 } SVMErrorCallback;
 
-extern volatile Sint32 svm_init_level;
+volatile Sint32 svm_init_level = 0;
 
 extern Sint32 svm_exec_cnt[8];
 

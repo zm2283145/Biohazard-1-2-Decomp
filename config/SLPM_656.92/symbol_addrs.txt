@@ -1089,3 +1089,4 @@ Vu1Prog_LitFogViewBones = 0x001E8C90;
 Vu1Prog_LitFogView = 0x001EA400;
 Vu1Prog_Dir3BonesCull = 0x001EB540;
 Vu1Prog_Dir3Bones = 0x001EC180;
+D_0021FCC0 = 0x0021FCC0;

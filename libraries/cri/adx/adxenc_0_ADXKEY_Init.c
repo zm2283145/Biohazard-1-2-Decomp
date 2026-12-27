@@ -5,7 +5,7 @@
 #define ADXKEY_Init increment_adxb_key_module_reference_word_without_setup
 #define adxkey_init_cnt skg_init_count
 
-extern int adxkey_init_cnt;
+int adxkey_init_cnt = 0;
 
 /* Counts one more user of the library; returns 0. */
 // src: DW4 src/cri/adxenc.c ADXKEY_Init

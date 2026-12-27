@@ -10,7 +10,7 @@
 #include "collection_f2.h"
 
 char D_0056C030[] = "%sdm%03d.bin";       /* a path format */
-extern char D_0056C040[];
+const char D_0056C040[] = "";
 extern u16 gOptionsScenario[];
 extern s32 gOptionsWorkMemory[];        /* File 2's gOptions (Options) at 0x5C; include/options.h lacks File 2's
                                            layout */

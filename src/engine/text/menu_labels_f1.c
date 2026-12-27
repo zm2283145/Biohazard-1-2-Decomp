@@ -35,3 +35,12 @@ char **D_00217900[5] = {
     (char **)D_002178B0, (char **)D_002178C0, (char **)D_002178D0,
     (char **)D_002178E0, (char **)D_002178F0,
 };
+
+extern char D_00232C60[];
+extern char D_00232CA0[];
+extern char D_00232CC0[];
+
+/* The first of the menu label lists. */
+char *D_002178B0[4] = {
+    D_00232C60, D_00232CA0, D_00232CC0,
+};

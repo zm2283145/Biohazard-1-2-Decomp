@@ -322,23 +322,45 @@ def section_alignments(path):
     return dict(_elf_meta(p)[1])
 
 
-# The games' own link script raised each read-only object to 8 bytes (`ALIGNALL(8)` in the Metrowerks linker's language).
-# The compiler asks for only 4 when a string has 4 bytes or fewer, yet none of the 12,000 or so in the two games is at
-# another address than a multiple of 8. mwldps2 with that line gives the same layout.
-READ_ONLY_ALIGN = 8
+# The games' own link script raised objects to 8 bytes (`ALIGNALL(8)` in the Metrowerks linker's language): read-only
+# data everywhere, and all data in the overlays. The compiler asks for only 4 when an object has 4 bytes or fewer, or
+# holds nothing wider than a short, yet none of the 12,000 or so read-only objects in the two games is at another
+# address than a multiple of 8. mwldps2 with that line gives the same layout. The main program's .sdata does not follow
+# it: small variables there are packed 4 bytes apart.
+GAME_ALIGN = 8
+# In every overlay the read-only section, after the data, starts on a multiple of 128.
+READ_ONLY_START = 128
 
 
-def linked_alignment(path, section):
+def linked_alignment(path, section, overlay=False):
     """The alignment the games' linker gave `section` of a compiled object."""
     align = section_alignments(path).get(section, 1)
-    if align > 1 and section.startswith(".rodata") and b"MW MIPS C Compiler" in Path(path).read_bytes():
-        align = max(align, READ_ONLY_ALIGN)
+    raised = (".rodata", ".data", ".sdata") if overlay else (".rodata",)
+    if section.startswith(raised) and b"MW MIPS C Compiler" in Path(path).read_bytes():
+        align = max(align, GAME_ALIGN)
     return align
 
 
 def has_relocations(path, wanted):
     """Whether ELF32 LE object `path` has a non-empty `.rel<wanted>` section."""
     return any(n == ".rel" + wanted and sz > 0 for n, sz in sections(path))
+
+
+def undefined_symbols(path):
+    """The names an object takes from others."""
+    d = Path(path).read_bytes()
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum = struct.unpack_from("<HH", d, 0x2E)
+    shdrs = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+    out = set()
+    for sh in shdrs:
+        if sh[1] == 2:      # SHT_SYMTAB
+            strings = shdrs[sh[6]][4]
+            for k in range(1, sh[5] // 16):
+                st_name, _, _, _, _, st_shndx = struct.unpack_from("<IIIBBH", d, sh[4] + k * 16)
+                if st_name and not st_shndx:
+                    out.add(d[strings + st_name:d.index(b"\0", strings + st_name)].decode())
+    return out
 
 
 def relocation_symbols(path, wanted):
@@ -365,14 +387,16 @@ def relocation_symbols(path, wanted):
     return out
 
 
-def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms, exact=(), pads=None, end_align=0):
+def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms, exact=(), pads=None, end_align=0,
+                    overlay=False, named=None):
     """Carve live C intervals `tables` = [(c_obj, c_sec, addr, size), ...] out of `section_name` in `base_obj`,
     writing remaining assembly byte ranges and their R_MIPS_32 relocations to `out_obj`.
 
     With a `pads` list, a gap between two C objects is left out when it is what the linker makes by itself: zeros
     that end exactly where the next object's alignment (`linked_alignment`) puts it, with no symbol or relocation inside.
     `end_align` does the same for the zeros that round up the end of the program. Each is added to `pads` as
-    (address, size, alignment), and the caller's link script has to align there."""
+    (address, size, alignment), and the caller's link script has to align there. `overlay` goes to `linked_alignment`;
+    a label counts as a symbol when it is in `named` or a pointer in the data goes to it (every label without `named`)."""
     from bisect import bisect_right
 
     d = Path(base_obj).read_bytes()
@@ -426,18 +450,30 @@ def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs
 
     if pads is not None:
         used = [r_off for r_off, _ in rels]
+        pointed = {r_info >> 8 for _, r_info in rels}
+        str_off = shdrs[names.index(".strtab")][4]
+
+        def symbol_name(at):
+            return d[str_off + at:d.index(b"\0", str_off + at)].decode().removesuffix(".NON_MATCHING")
+
         sym_sh = shdrs[names.index(".symtab")]
         for k in range(1, sym_sh[5] // 16):
-            _, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + k * 16)
-            if st_shndx == data_idx and st_info >> 4:
+            st_name, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + k * 16)
+            if (st_shndx == data_idx and st_info >> 4
+                    and (named is None or k in pointed or symbol_name(st_name) in named)):
                 used.append(st_val)
         used.sort()
-        follows = {start: linked_alignment(c_obj, c_sec)
+        follows = {start: linked_alignment(c_obj, c_sec, overlay)
                    for (c_obj, c_sec, _), (start, _) in zip(live_pieces, cuts)}
         after = {end for _, end in cuts}
+        # where C data is followed by read-only C data: the start of an overlay's read-only section, if anything is
+        starts = {b[0] for (_, sec, _), (_, next_sec, _), b in zip(live_pieces, live_pieces[1:], cuts[1:])
+                  if overlay and not sec.startswith(".rodata") and next_sec.startswith(".rodata")}
         kept = []
         for start, end in gaps:
             align = follows.get(end, end_align if end == total else 0)
+            if end in starts and end - start == -(sub_vram + start) % READ_ONLY_START:
+                align = READ_ONLY_START
             at = bisect_right(used, start - 1)
             if (start in after and align > 1 and end - start == -(sub_vram + start) % align and not any(raw[start:end])
                     and not (at < len(used) and used[at] < end)):

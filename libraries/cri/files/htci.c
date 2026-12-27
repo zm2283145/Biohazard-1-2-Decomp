@@ -298,7 +298,7 @@ HtCiFile *htci_alloc(void)  {
 
 // src: DW4 src/cri/htci.c htci_free
 extern char D_0021ED18[];
-extern int htg_ci_dbg_out_lv;
+int htg_ci_dbg_out_lv = 0;
 void htCiStopTr(HtCiFile *h);
 void htci_free(HtCiFile *h);
 

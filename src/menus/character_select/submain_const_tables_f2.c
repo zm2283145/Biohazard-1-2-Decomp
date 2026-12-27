@@ -112,6 +112,8 @@ char D_0035F850[16] = "demo\\";
 
 char D_0035F860[24] = "%sPS2end02%02d.sfd";
 
+const char D_0035F878[] = "";
+
 char D_0035F880[16] = "PS2ending.sfd";
 
 char D_0035F890[16] = "PS2youdead.sfd";

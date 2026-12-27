@@ -18,6 +18,7 @@ point is marked PHASE2 below.
 Needs GNU binutils for MIPS on PATH (mips-linux-gnu-as/ld/objcopy, or set CROSS).
 """
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -875,6 +876,13 @@ ASM_GAME_TABLES = {}
 PROGRAM_ALIGN = 128
 
 
+@functools.cache
+def source_words():
+    """Every name the C of both games and the libraries mentions."""
+    return frozenset(w for top in ("src", "libraries") for pattern in ("*.c", "*.h") for f in (ROOT / top).rglob(pattern)
+                     for w in re.findall(r"[A-Za-z_]\w*", f.read_text(errors="replace")))
+
+
 def game_tables(tables):
     """Expand per-function rodata. A function may own multiple aligned switch or literal sections."""
     exact = {(obj, sec) for obj, sec, _ in tables}
@@ -900,7 +908,8 @@ def game_tables(tables):
     return result
 
 
-def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data", pads=None, end_align=0):
+def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data", pads=None, end_align=0,
+                     overlay=False, named=None):
     """Keep the original data object's bytes and relocations around live C data sections."""
     base_obj = assemble(src, b)
     sub_vram = vram + off
@@ -911,7 +920,7 @@ def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data",
     out_obj = b / "chunks" / f"{src.stem}_spliced.o"
     exact = {(obj, sec) for obj, sec, _ in live}
     return mwo_sections.splice_data_elf(base_obj, section, sub_tables, out_obj, sub_vram, vram, abs_syms, exact=exact,
-                                        pads=pads, end_align=end_align)
+                                        pads=pads, end_align=end_align, overlay=overlay, named=named)
 
 
 def verify_game_tables(link_map, tables):
@@ -1032,6 +1041,9 @@ def build_target(label, cfgp, quiet=False, report=None):
     noload_tables = [sub for entry in noload for sub in game_tables([entry])]
     spliced_tables = 0
     pads = []
+    # names the code uses: a label splat made that is in none of it is no object of its own
+    named = source_words().union(*(mwo_sections.undefined_symbols(objmap[s]) for *_, objs, _ in loads
+                                   for s, sec, _ in objs if sec == ".text"))
     ld = ["SECTIONS", "{"]
     if o.get("gp_value") is not None:
         ld.append(f"    _gp = {o['gp_value']:#x};")
@@ -1052,7 +1064,7 @@ def build_target(label, cfgp, quiet=False, report=None):
                     last = n_obj == len(objs) - 1 and name == loads[-1][0]
                     found = []
                     pieces = splice_game_data(s, live, sub_tables, b, vram, off, abs_syms, sec, found,
-                                              PROGRAM_ALIGN if last else 0)
+                                              PROGRAM_ALIGN if last else 0, not label.endswith(".main"), named)
                     aligned = {address + size - vram: align for address, size, align in found}
                     pads += found
             for obj, section, offset in pieces:

@@ -6,7 +6,7 @@
 
 Vec4f D_00735030 = { { 0.0f, 0.0f, 0.0f, 30.0f } };
 
-Vec4f **gEnemyDrawValues[66] = {
+Vec4f **gEnemyDrawValues[68] = {
     /*  0 */ D_00249CCC, (Vec4f **)D_00721230, D_00249CC0, D_002496F8,
     /*  4 */ gDefaultEnemyDraw, D_00249C70, D_0024A070, (Vec4f **)D_0073E250,
     /*  8 */ gDefaultEnemyDraw, gDefaultEnemyDraw, gDefaultEnemyDraw, gDefaultEnemyDraw,

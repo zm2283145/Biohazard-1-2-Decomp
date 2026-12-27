@@ -262,3 +262,14 @@ char **D_0021EAE0[8] = {
     D_0021D0B0, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
 };
+
+extern char D_00240960[];
+extern char D_00240980[];
+extern char D_002409A0[];
+extern char D_002409C0[];
+extern char D_00240870[];
+
+/* File 2's copy of the same message box. */
+char *D_0021DB90[8] = {
+    D_00240960, D_00240980, D_002409A0, D_002409C0, D_00240870,
+};

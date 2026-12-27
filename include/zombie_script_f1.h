@@ -85,8 +85,8 @@ extern s8 D_006E4C90[];
 extern s16 D_0023AD50[];
 extern u8 *D_0023AD58[2];
 extern ZombieMark *D_0023AD68[2];
-extern s16 *D_006E5160[6];
-extern s16 *D_006E5180[6];
+extern s16 *D_006E5160[8];
+extern s16 *D_006E5180[8];
 
 #endif
 

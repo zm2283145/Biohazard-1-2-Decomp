@@ -10,7 +10,7 @@ Vec4f *D_00249AE8[] = { &D_0071C560 };
 /* Type 45 */
 ShadowDef *D_00249AF8[] = { &D_0071C670 };
 ActorHitSphere *D_00249AFC[] = { D_0071C6B0 };
-Vec4f *D_00249B00[] = { &D_0071C700 };
+Vec4f *D_00249B00[] = { D_0071C700 };
 
 /* Alpha Hunter */
 ShadowDef *D_00249B04[] = { &D_0071C9A0 };

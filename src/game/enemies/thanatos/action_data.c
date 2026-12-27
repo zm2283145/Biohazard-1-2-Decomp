@@ -8,10 +8,7 @@ u16 D_00707B58[] = { 1, 3, 25, 23, 10, 17, 0xFFFF };
 
 /* Rotate the local Z step, replace its Y component, then set the two
    movement parameters at 0xD0 and 0xD4. */
-f32 D_00707B70 = 22.0f;
-f32 D_00707B74 = 32.0f;
-f32 D_00707B78 = -2.0f;
-f32 D_00707B7C = 0.25f;
+f32 D_00707B70[4] = { 22.0f, 32.0f, -2.0f, 0.25f };
 
 /* Animation bank for each of the five layers, by variation. */
 u8 D_00707B88[3][5] = {
@@ -53,7 +50,7 @@ s16 D_00707C60[] = {
 
 /* The motion ID is the final short. D_00709540, D_0070956A and
    D_0070958E name that field in rows 10, 17 and 23. */
-ThingMotion6 D_00709500[29] = {
+ThingMotion6 D_00709500[36] = {
     { 0, 0, 110 }, { 0, 0, 101 }, { 0, 0, 100 }, { 0, 0, 210 },
     { 0, 0, 211 }, { 0, 0, 202 }, { 0, 0, 112 }, { 0, 0, 120 },
     { 0, 0, 121 }, { 0, 0, 122 }, { 0, 0, 204 }, { 0, 0, 402 },

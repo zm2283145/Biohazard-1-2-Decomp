@@ -207,3 +207,5 @@ s32 UsbKb_SkipStep(s8 *step) {
     (*step)++;
     return 1;
 }
+
+KbStep D_00219080[4] = { UsbKb_WaitForKeyboard, UsbKb_SetLeds, UsbKb_Configure, UsbKb_FinishSetup };

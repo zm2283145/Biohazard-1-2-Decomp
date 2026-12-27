@@ -188,6 +188,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_PlayMotionSet0Events` | Motion events of the characters' motion set 0: the footsteps, sounds, attacks and effects of layer 0's motion, then of layer 1's, then the events sets 0 and 1 ... |
 | `Char_PlayMotionSet1Events` | Motion events of the characters' motion set 1: the footsteps, sounds, attacks and effects of layer 0's motion, then of layer 1's, then the events sets 0 and 1 ... |
 
+### [muzzles.c](muzzles.c)
+
 ### [scenario_footsteps_f2.c](scenario_footsteps_f2.c)
 
 **File 2 only.**

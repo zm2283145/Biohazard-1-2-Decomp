@@ -260,3 +260,14 @@ char D_002176C0[16] = "PsIIlibscf  2800";
 
 /* The disc library's version tag, without an ending zero. */
 char D_001E9E80[16] = "PsIIlibcdvd 2800";
+
+extern char D_00231C48[];
+extern char D_00231C50[];
+extern char D_00231C58[];
+extern char D_00231C60[];
+extern char D_00231C68[];
+
+/* The first piece of each scenario's name, for saves and the record page. */
+char *D_002167B0[8] = {
+    D_00231C48, D_00231C50, D_00231C58, D_00231C60, D_00231C68,
+};

@@ -70,11 +70,11 @@ s16 D_006E5140[] = {
 };
 
 /* Pattern 1 lives in MAIN along with the scenario and mark pointers. */
-s16 *D_006E5160[6] = {
+s16 *D_006E5160[8] = {
     D_006E5070, D_0023AD50, D_006E5090, D_006E50F0, D_006E5120, D_006E5140,
 };
 
-s16 *D_006E5180[6] = {
+s16 *D_006E5180[8] = {
     D_006E5070, D_0023AD50, D_006E50C0, D_006E50F0, D_006E5120, D_006E5140,
 };
 

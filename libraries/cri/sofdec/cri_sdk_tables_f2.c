@@ -2208,11 +2208,6 @@ unsigned int f2_D_0021DB60[4] = {
     (unsigned int)D_00240890, (unsigned int)D_0023EA40, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_0021DB90[8] = {
-    (unsigned int)D_00240960, (unsigned int)D_00240980, (unsigned int)D_002409A0, (unsigned int)D_002409C0,
-    (unsigned int)D_00240870, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
 unsigned int D_0021DC60[8] = {
     (unsigned int)D_0023EB48, (unsigned int)D_00240C78, (unsigned int)D_00240C80, (unsigned int)D_00240C88,
     (unsigned int)D_00240C90, 0x00000000U, 0x00000000U, 0x00000000U,
@@ -2480,9 +2475,9 @@ unsigned int D_0021FCA0[8] = {
     0x00000000U, 0x00000000U,
 };
 
-unsigned int D_0021FCC0[8] = {
-    (unsigned int)UsbKb_WaitForKeyboard, (unsigned int)UsbKb_SetLeds, (unsigned int)UsbKb_Configure,
-    (unsigned int)UsbKb_FinishSetup, 0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
+/* "PsIIlibusbkb2800" */
+unsigned int D_0021FCD0[4] = {
+    0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
 };
 
 unsigned int dat_0048AB00[6] = {

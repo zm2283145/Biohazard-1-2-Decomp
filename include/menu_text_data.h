@@ -28,7 +28,8 @@ extern u32 D_00232B20[], D_00232B30[], D_00232B80[], D_00232B90[], D_00232BA0[],
 extern char D_00232B70[];
 extern u32 D_00232BC0[], D_00232C30[], D_00232C40[];
 extern char D_00232630[];       /* empty string */
-extern u32 D_002178B0[], D_002178C0[], D_002178D0[], D_002178E0[], D_002178F0[];
+extern char *D_002178B0[];
+extern u32 D_002178C0[], D_002178D0[], D_002178E0[], D_002178F0[];
 #endif
 
 #endif
@@ -62,7 +63,8 @@ extern u32 D_00232B20[], D_00232B30[], D_00232B80[], D_00232B90[], D_00232BA0[],
 extern char D_00232B70[];
 extern u32 D_00232BC0[], D_00232C30[], D_00232C40[];
 extern char D_00232630[];       /* empty string */
-extern u32 D_002178B0[], D_002178C0[], D_002178D0[], D_002178E0[], D_002178F0[];
+extern char *D_002178B0[];
+extern u32 D_002178C0[], D_002178D0[], D_002178E0[], D_002178F0[];
 #endif
 
 #endif

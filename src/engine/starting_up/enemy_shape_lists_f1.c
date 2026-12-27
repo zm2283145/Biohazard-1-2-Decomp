@@ -3,7 +3,7 @@
 #include "enemy_shape_lists.h"
 
 /* The giant moth uses different hit spheres in the air and on the wall. */
-ShadowDef *D_0023AB50[] = { &D_006DAF40 };
+ShadowDef *D_0023AB50[2] = { &D_006DAF40 };
 ActorHitSphere *D_0023AB58[] = { D_006DAF80 };
 ActorHitSphere *D_0023AB5C[] = { D_006DAFB0 };
 Vec4f *D_0023AB60[] = { &D_006DB020, &D_006DB030 };

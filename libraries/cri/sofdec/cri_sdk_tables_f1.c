@@ -1306,11 +1306,6 @@ unsigned int gOverlayPaths[12] = {
     (unsigned int)D_00224330, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_002167B0[8] = {
-    (unsigned int)D_00231C48, (unsigned int)D_00231C50, (unsigned int)D_00231C58, (unsigned int)D_00231C60,
-    (unsigned int)D_00231C68, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
 unsigned int D_00216980[16] = {
     (unsigned int)D_80000000, 0x80000080U, 0x80008000U, 0x80800000U, 0x80008080U, 0x80808000U, 0x80008080U,
     0x80808080U, 0x80404040U, 0x80408047U, 0x8043807DU, 0x80115D00U, 0x80006663U, 0x00000000U, 0x00000000U,
@@ -1489,10 +1484,6 @@ unsigned int mc_act_jmp[12] = {
     (unsigned int)mc_act_save0, (unsigned int)mc_act_save, (unsigned int)mc_act_format,
     (unsigned int)mc_act_unformat, (unsigned int)mc_act_delete, (unsigned int)mc_act_remove,
     (unsigned int)mc_act_list, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_002178B0[4] = {
-    (unsigned int)D_00232C60, (unsigned int)D_00232CA0, (unsigned int)D_00232CC0, 0x00000000U,
 };
 
 unsigned int D_002178C0[4] = {
@@ -1691,11 +1682,6 @@ unsigned int D_00217FB0[4] = {
     (unsigned int)D_00233F00, (unsigned int)D_00232B18, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_00217FE0[8] = {
-    (unsigned int)D_00233FD0, (unsigned int)D_00233FF0, (unsigned int)D_00234010, (unsigned int)D_00234030,
-    (unsigned int)D_00233EE0, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
 unsigned int D_00218260[136] = {
     (unsigned int)D_002345E8, (unsigned int)D_002345F8, (unsigned int)D_00234608, (unsigned int)D_00234618,
     (unsigned int)D_00234628, (unsigned int)D_00234630, (unsigned int)D_00234640, (unsigned int)D_00234660,
@@ -1779,11 +1765,6 @@ unsigned int gLobbyPlayerPictureFiles[12] = {
     (unsigned int)D_00238C00, (unsigned int)D_00238C20, (unsigned int)D_00238C40, (unsigned int)D_00238C60,
     (unsigned int)D_00238C80, (unsigned int)D_00238CA0, (unsigned int)D_00238CC0, (unsigned int)D_00238CE0,
     (unsigned int)D_00238D00, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00219080[8] = {
-    (unsigned int)UsbKb_WaitForKeyboard, (unsigned int)UsbKb_SetLeds, (unsigned int)UsbKb_Configure,
-    (unsigned int)UsbKb_FinishSetup, 0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
 };
 
 unsigned int dat_0048AB00[6] = {
@@ -2950,4 +2931,9 @@ unsigned int encrypt_str[108] = {
 
 unsigned int INET_ATERMCS_LOCATION[2] = {
     0x00824B40U, 0x00824B70U,
+};
+
+/* "PsIIlibusbkb2800" */
+unsigned int D_00219090[4] = {
+    0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
 };

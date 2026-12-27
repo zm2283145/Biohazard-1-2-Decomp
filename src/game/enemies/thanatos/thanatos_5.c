@@ -221,17 +221,14 @@ typedef struct {
 } LeapView;
 
 extern u32 D_0048ADA0[];
-extern f32 D_00707B70[];
-extern f32 D_00707B74[];
-extern f32 D_00707B78[];
-extern f32 D_00707B7C[];
+extern f32 D_00707B70[4];
 void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
 void *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs, s32 counter);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
 /* Its entrance by a leap into the room. It waits out its timer (at once when bit 31 of D_0048ADA0 is set), shows
    itself with motion 0x11, marks its enemy set released, sets event flag 0x9F and aims at (4800, 0, 8700). Then it
-   leaps 22 ahead and 32 up, falling 2 a frame (D_00707B70 to D_00707B7C; the first values set are overwritten), lands
+   leaps 22 ahead and 32 up, falling 2 a frame (D_00707B70; the first values set are overwritten), lands
    on its floor with motion 0xF and effect 0x81, and picks its next action once the motion and a short wait are over.
    Meanwhile it sets event flag 0x42 after 6 frames and player flag 0x50 30 frames after that.
    File 2 keeps its goal and fall speed 0x1C further on, and leaves flag 0x50 alone in scenarios 0x15 to 0x17.
@@ -291,9 +288,9 @@ void Thanatos_LeapIntoRoom(Thing *t) {
         func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
         flvecApplyMat33(&out, &dir, &m);
         *(Vec3 *)v->vel = out;
-        v->vel[1] = D_00707B74[0];
-        v->accel[1] = D_00707B78[0];
-        v->accel[2] = D_00707B7C[0];
+        v->vel[1] = D_00707B70[1];
+        v->accel[1] = D_00707B70[2];
+        v->accel[2] = D_00707B70[3];
         break;
     case 3:
         tick_actor_animation_tracks_candidate(t, 1.0f);

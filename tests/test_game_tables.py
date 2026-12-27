@@ -96,6 +96,7 @@ D_00200028:
             aligns = {".rodata.f": 4, ".rodata.g": 16, ".data.f": 4}
             with patch.object(mwo_sections, "section_alignments", return_value=aligns):
                 self.assertEqual([mwo_sections.linked_alignment(game, s) for s in aligns], [8, 16, 4])
+                self.assertEqual(mwo_sections.linked_alignment(game, ".data.f", overlay=True), 8)
                 self.assertEqual(mwo_sections.linked_alignment(library, ".rodata.f"), 4)
 
     def test_linker_makes_only_the_zeros_alignment_explains(self):

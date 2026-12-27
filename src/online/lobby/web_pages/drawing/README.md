@@ -105,6 +105,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `TransReset` | Empties the list of draw callbacks |
 | `TransSet` | Adds a draw callback to the list (up to 0x80) unless it is there already |
 
+### [empty_strings.c](empty_strings.c)
+
 ### [one_line_of_text.c](one_line_of_text.c)
 
 | Function | What it does |

@@ -90,12 +90,12 @@ char *b64str = D_00719F80;
 char D_00714E18[16] = "PsIIlibhttps2810";
 
 /* Used by assemble_request. */
-unsigned int D_00714E40[44] = {
+unsigned int D_00714E40[45] = {
     0, (unsigned int)D_0071A050, 2, 1, (unsigned int)D_0071A048, 3, 2, (unsigned int)D_0071A040, 3, 3,
     (unsigned int)D_0071A038, 0, 4, (unsigned int)D_0071A030, 2, 5, (unsigned int)D_0071A028, 2, 6,
     (unsigned int)D_0071A020, 2, 7, (unsigned int)D_0071A018, 0, 8, (unsigned int)D_0071A008, 0, 9,
     (unsigned int)D_00719FF8, 0, 0xa, (unsigned int)D_00719FF0, 0, 0xb, (unsigned int)D_00719FE8, 0, 0xc,
-    (unsigned int)D_00719FE0, 0, 0xd, (unsigned int)D_00719FD8, 0, 0xe, (unsigned int)D_00719FD0,
+    (unsigned int)D_00719FE0, 0, 0xd, (unsigned int)D_00719FD8, 0, 0xe, (unsigned int)D_00719FD0, 0,
 };
 
 /* Used by OBJ_nid2ln, OBJ_nid2obj, OBJ_nid2sn. */
@@ -133,6 +133,9 @@ Asn1Object D_00717CC0 = { D_0071C5A0, D_0071C590, 111, 0, 0, 0 };
 
 /* Used by OBJ_new_nid. */
 unsigned int D_0071849C = 0x8c;
+
+/* The objects added at run time (OBJ_obj2nid): none at first. */
+void *added = 0;
 
 /* Used by ssl3_generate_master_secret. */
 unsigned int D_00718C20[5] = {

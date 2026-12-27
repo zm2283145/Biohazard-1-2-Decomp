@@ -105,6 +105,8 @@ unsigned int D_00718600[2] = { 0 };
 
 unsigned int D_00718608[2] = { 0 };
 
+unsigned int D_007186B0[2] = { 0 };
+
 unsigned int D_007186B8[2] = { 0 };
 
 unsigned int D_00718720[2] = { 0 };

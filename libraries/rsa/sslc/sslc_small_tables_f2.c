@@ -39,6 +39,9 @@ Asn1Object D_00706858 = { D_0070BBD8, D_0070BBD0, 64, 5, (unsigned char *)D_0070
 /* Used by OBJ_new_nid. */
 unsigned int D_0071849C = 0x8c;
 
+/* The objects added at run time (OBJ_obj2nid): none at first. */
+void *added = 0;
+
 /* Used by SSL_CIPHER_description. */
 unsigned int D_00719944 = (unsigned int)D_0070E470;
 
