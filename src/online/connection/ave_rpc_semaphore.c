@@ -31,6 +31,7 @@ void Ave_SifCallRpcSemaSignal(void) {
     SignalSema(Inet_rpc_sema[0]);
 }
 
+#ifndef VERSION_F1_US   /* in regional/network for the US and PAL builds */
 /* Ave_TcpClose: AVE TCP network module, TCP close.
    Asks the network library to close a TCP socket and returns its result.
    Both games. */
@@ -44,3 +45,4 @@ s16 Ave_TcpClose(s16 sock) {
     Ave_SifCallRpcSemaSignal();
     return r;
 }
+#endif

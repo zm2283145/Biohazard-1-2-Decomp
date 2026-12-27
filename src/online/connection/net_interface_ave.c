@@ -12,6 +12,17 @@
 
 extern char PppAtScript0[256];
 
+#ifdef VERSION_F1_US
+/* A device record as the US and PAL builds' wrapper gives it: 0x30C bytes, the device's id first. */
+typedef struct UsNetDevice {
+    s32 deviceId;
+    u8 unk4[0x308];
+} UsNetDevice;
+
+extern UsNetDevice gUsNetDevices[4];    /* US File 1: 0x343C90 */
+extern char gUsEmptyChat[];             /* US File 1: 0x236060 */
+#endif
+
 extern char PppAtScript1[256];
 
 extern u8 Initialized_flags[NET_STARTED_COUNT];
@@ -215,7 +226,9 @@ s32 CpInetDnsInitialize(char *domain, s32 primaryDns, s32 secondaryDns) {
     s32 result = Ave_DnsInit(domain, primaryDns, secondaryDns);
 
     switch (result) {
+#ifndef VERSION_F1_US   /* those builds' calls never give it */
     case AVE_ERR_RPC:
+#endif
     case -1:
         result = NET_DNS_ERROR;
         break;
@@ -236,7 +249,9 @@ s32 CpInetDnsDispose(void) {
     s32 result = Ave_DnsDisp();
 
     switch (result) {
+#ifndef VERSION_F1_US
     case AVE_ERR_RPC:
+#endif
     case -1:
         result = NET_DNS_ERROR;
         break;
@@ -259,9 +274,11 @@ s32 CpInetDnsLookUp(s16 id, s32 *addr) {
     s32 result = Ave_DnsLookUp(id, addr);
 
     switch (result) {
+#ifndef VERSION_F1_US
     case AVE_ERR_RPC:
         result = NET_DNS_ERROR;
         break;
+#endif
     case -1:
         result = NET_DNS_ERROR;
         break;
@@ -315,6 +332,14 @@ s32 CpInetPppGetDns(s32 *out) {
  */
 // src: MH2 0x00307FC0
 // src: MH1 0x00235CD0
+#ifdef VERSION_F1_US
+/* The US and PAL builds have no modem scripts: both are the same empty text. */
+s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char **chats) {
+    chats[0] = gUsEmptyChat;
+    chats[1] = gUsEmptyChat;
+    return 0;
+}
+#else
 s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char **chats) {
     switch (devType) {
     case NET_DEV_MODEM:
@@ -346,6 +371,7 @@ s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char
     }
     return 0;
 }
+#endif
 
 /*
  * CpInetPppIfDown: network layer, dial-up connection (PPP) if down.
@@ -483,6 +509,18 @@ s32 CpInetDevChanged(s32 *out) {
  */
 // src: MH2 0x00308B30
 // src: MH1 0x00236840
+#ifdef VERSION_F1_US
+/* The US and PAL builds read every device's record (up to four) and give the id of record number query. */
+s32 CpInetDevGetStatus(s32 query, s32 *deviceId) {
+    s16 result;
+
+    Inet_device_change_flag = 0;
+    Inet_device_change_num = 0;
+    result = Ave_DgGetDeviceInfo(gUsNetDevices, 4);
+    *deviceId = gUsNetDevices[query].deviceId;
+    return result;
+}
+#else
 s32 CpInetDevGetStatus(s32 query, s32 *deviceId) {
     s32 unk4;
     s32 unk8;
@@ -491,6 +529,7 @@ s32 CpInetDevGetStatus(s32 query, s32 *deviceId) {
     Inet_device_change_num = 0;
     return Ave_DgGetDeviceInfo(query, deviceId, &unk4, &unk8);
 }
+#endif
 
 /* Takes the socket layer's lock (a semaphore).
    Both games. */

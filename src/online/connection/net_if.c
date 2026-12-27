@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b52-030722 -O3,p -str readonly
 /* BOTH GAMES | online > connection > net_if.c */
 /* Thin CpInet calls over the AVE wrapper: TCP, PPP, Ethernet (NDG), the interface and DHCP.
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/sub_main/net_if.c. */
@@ -83,9 +84,26 @@ s32 CpInetNdgSetConfig(s32 *addrMask) {
  */
 // src: MH2 0x00308810
 // src: MH1 0x00236520
+#ifdef VERSION_F1_US
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size off
+/* In the US and PAL builds the wrapper's result is the value itself: *buf gets it, and a negative one is an error. */
+s32 CpInetNdgGetStatus(void *buf) {
+    s16 result = Ave_DgGetOption();
+
+    if (result < 0) {
+        return -1;
+    }
+    *(s32 *)buf = result;
+    return 0;
+}
+#pragma pop
+#else
 s32 CpInetNdgGetStatus(void *buf) {
     return -(Ave_DgGetOption(8, sizeof(s32), buf) != 4);
 }
+#endif
 
 /*
  * Reads the address and netmask DHCP got into the pair in addrMask;

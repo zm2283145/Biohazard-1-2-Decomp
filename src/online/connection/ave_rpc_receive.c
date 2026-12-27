@@ -12,6 +12,7 @@ void *memcpy();
 
 void FlushCache();
 
+#ifndef VERSION_F1_US   /* in regional/network for the US and PAL builds */
 /* Reads up to len bytes (at most 970 at a time) from a TCP socket into buf and returns the count.
    Both games. */
 // src: MH1 0x002343D0
@@ -49,3 +50,4 @@ int Ave_TcpRecv(s16 sock, void *buf, int len) {
     Ave_SifCallRpcSemaSignal();
     return len;
 }
+#endif

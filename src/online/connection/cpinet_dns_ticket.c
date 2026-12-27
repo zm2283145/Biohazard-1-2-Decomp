@@ -14,11 +14,18 @@ s16 Ave_DnsReleaseTicket(s16 id);
    Asks the network library for a DNS ticket; any failure is returned as -1.
    Both games. */
 // src: MH1 0x00235AD0
+#ifdef VERSION_F1_US
+s32 CpInetDnsGetTicket(char *name) {
+    s32 r = Ave_DnsGetTicket(name);
+#else
 s16 CpInetDnsGetTicket(char *name) {
     s16 r = Ave_DnsGetTicket(name);
+#endif
 
     switch (r) {
+#ifndef VERSION_F1_US
     case AVE_ERR_RPC:
+#endif
     case -1:
         r = -1;
         break;
@@ -30,11 +37,18 @@ s16 CpInetDnsGetTicket(char *name) {
    Gives a DNS ticket back to the network library; any failure is returned as -1.
    Both games. */
 // src: MH1 0x00235B20
+#ifdef VERSION_F1_US
+s32 CpInetDnsReleaseTicket(s16 id) {
+    s32 r = Ave_DnsReleaseTicket(id);
+#else
 s16 CpInetDnsReleaseTicket(s16 id) {
     s16 r = Ave_DnsReleaseTicket(id);
+#endif
 
     switch (r) {
+#ifndef VERSION_F1_US
     case AVE_ERR_RPC:
+#endif
     case -1:
         r = -1;
         break;

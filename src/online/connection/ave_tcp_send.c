@@ -14,6 +14,7 @@ extern AvePayload SifRpcWork_payload; /* SifRpcWork.data */
 
 void *memcpy();
 
+#ifndef VERSION_F1_US   /* in regional/network for the US and PAL builds */
 /* match: the pause between two parts of a long send is seven nops in the loop body; plain C has no way to ask for
    them. */
 #define AVE_WAIT() __asm__ volatile ("nop\n nop\n nop\n nop\n nop\n nop\n nop")
@@ -62,3 +63,4 @@ int Ave_TcpSend(s16 sock, u8 *buf, s16 len) {
     Ave_SifCallRpcSemaSignal();
     return r;
 }
+#endif

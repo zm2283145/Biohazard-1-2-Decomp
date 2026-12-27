@@ -11,7 +11,6 @@ extern s32 Inet_interface_status[4];
 
 extern s8 Initialized_flags[16];
 
-s16 Ave_TcpInitialize(s32 ifFlag, s32 ifKind);
 
 s16 Ave_GetOpt(s16 sock, s16 option, s16 len, void *dst);
 
@@ -32,6 +31,16 @@ s16 Ave_TcpStat(s16 sock, u16 *state, u16 *sendSpace, u16 *recvLen);
    original's own gap; not checked whether any caller can pass one).
    Both games. */
 // src: MH1 0x002354C0
+#ifdef VERSION_F1_US
+/* The US and PAL builds' wrapper takes no interface pair, so the device type and driver are not read. */
+int CpInetTcpInitialize(int devType, int driver) {
+    s16 r = Ave_TcpInitialize();
+
+    Initialized_flags[NET_STARTED_IF] = 1;
+    Inet_interface_status[0] = NET_IF_UP;
+    return r;
+}
+#else
 int CpInetTcpInitialize(int devType, int driver) {
     int r;
 
@@ -64,6 +73,7 @@ int CpInetTcpInitialize(int devType, int driver) {
     CpInetTcpDelayCloseReset();
     return r;
 }
+#endif
 
 /* CpInetPppInitialize: network layer, dial-up connection (PPP) initialize.
    Starts the PPP module and sets its initialised flag.

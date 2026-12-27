@@ -12,6 +12,41 @@ extern s32 Inet_interface_status[];
    Builds the AVE PPP start request from the dial-up settings in arg and starts the connection. Returns AVE's result.
    Both games. */
 // src: MH1 0x00235E40
+#ifdef VERSION_F1_US
+/* The US and PAL builds pass the settings to the wrapper one by one, and send no modem options. */
+int CpInetPppStart(NetDialArg *arg) {
+    s16 authFlag;
+    s16 lineMode;
+    int v;
+
+    switch (arg->cfg->auth->flag) {
+    default:
+        authFlag = 0;
+        break;
+    case 1:
+        authFlag = 1;
+        break;
+    }
+    switch (*arg->cfg->lineMode) {
+    case 0:
+        lineMode = 0;
+        break;
+    case 1:
+        lineMode = 1;
+        break;
+    case 2:
+        lineMode = 2;
+        break;
+    case 3:
+        lineMode = 4;
+        break;
+    }
+    v = Ave_PppStart(1, authFlag, arg->cfg->confText, arg->cfg->authName, arg->cfg->authKey,
+                     arg->cfg->auth->authText, arg->cfg->chat0, arg->isPppoe, arg->phyMode, lineMode);
+    Inet_interface_status[0] = NET_IF_CONNECTING;
+    return (s16)v;
+}
+#else
 int CpInetPppStart(NetDialArg *arg) {
     AveConfig st;
     char dummy[4];
@@ -117,3 +152,4 @@ int CpInetPppStart(NetDialArg *arg) {
     Inet_interface_status[0] = NET_IF_CONNECTING;
     return (s16)v;
 }
+#endif

@@ -14,6 +14,127 @@ void *memcpy(void *dst, void *src, u32 n);
 
 char *strcpy(char *dst, char *src);
 
+#ifdef VERSION_F1_US
+/* The US and PAL builds' forms (see ave_wrap.c). Ave_TcpStat is with the library's TCP calls in regional/network. */
+
+s16 Ave_PppStatus(AveInfo *out) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_PPP_STATUS, 32, 76);
+    *out = SifRpcRecv.data.pppStatus;
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_PppGetUsbDeviceId(s32 *out) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_PPP_GET_USB_DEVICE_ID, 32, 76);
+    *out = SifRpcRecv.data.usbDeviceId;
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpGetDns(char *domain, s32 *primaryDns, s32 *secondaryDns) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DHCP_GET_DNS, 32, 296);
+    payload = &SifRpcRecv.data;
+    strcpy(domain, payload->dns.domain);
+    *primaryDns = payload->dns.primaryDns;
+    *secondaryDns = payload->dns.secondaryDns;
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpGetGateway(s32 *out) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DHCP_GET_GATEWAY, 32, 36);
+    *out = SifRpcRecv.data.router;
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpGetIfInfo(s32 *address, s32 *netmask, s32 *broadcast) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DHCP_GET_IF_INFO, 32, 44);
+    payload = &SifRpcRecv.data;
+    *address = payload->ifAddr.address;
+    *netmask = payload->ifAddr.netmask;
+    *broadcast = payload->ifAddr.broadcast;
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DnsInit(char *domain, s32 primaryDns, s32 secondaryDns) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    if (domain != 0) {
+        strcpy(payload->dns.domain, domain);
+    } else {
+        payload->dns.domain[0] = 0;
+    }
+    payload->dns.primaryDns = primaryDns;
+    payload->dns.secondaryDns = secondaryDns;
+    AVE_US_CALL(AVE_FN_DNS_INIT, 296, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DgGetDeviceInfoNum(s32 *out) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DG_GET_DEVICE_INFO_NUM, 32, 32);
+    *out = SifRpcRecv.arg[0];
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+/* Here it sends nothing and copies nothing out: only the call's result comes back. */
+s16 Ave_DgGetOption(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DG_GET_OPTION, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpRequestNb(s32 address, s32 dhcpArg) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    payload->dhcp.address = address;
+    payload->dhcp.dhcpArg = dhcpArg;
+    AVE_US_CALL(AVE_FN_DHCP_REQUEST_NB, 40, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+#else
 /*
  * Reads option number option of TCP connection sock
  * (AVE_FN_GET_OPT). The result is the length of the option: when
@@ -302,3 +423,4 @@ s32 Ave_DhcpRequestNb(s32 address, s32 dhcpArg) {
     Ave_SifCallRpcSemaSignal();
     return r;
 }
+#endif

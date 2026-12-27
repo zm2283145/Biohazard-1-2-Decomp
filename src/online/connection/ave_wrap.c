@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b52-030722 -O3,p -str readonly
 /* BOTH GAMES | online > connection > ave_wrap.c */
 /* The wrapper around the AVE TCP IOP module: one RPC function per call.
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/sub_main/ave_wrap.c. */
@@ -37,6 +38,356 @@ s32 Ave_SifCallRpcEnd(void) {
     return (s16)!sceSifCheckStatRpc(&Ave_wrap_sif);
 }
 
+#ifdef VERSION_F1_US
+/* The US and PAL builds have an earlier form of this wrapper (see AVE_US_CALL in ave.h): what is sent and what comes
+   back are two buffers, every function reads the result from the reply itself, and none stops at an error before
+   copying the reply out. Ave_SetOpt and Ave_GetOpt are not in those builds; Ave_TcpOpen is with the rest of the
+   library's TCP calls in regional/network. */
+
+s16 Ave_TcpInitialize(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_TCP_INITIALIZE, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_TcpTerminate(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_TCP_TERMINATE, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_Ifconfig(s32 address, s32 netmask, s32 broadcast) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    payload->ifAddr.address = address;
+    payload->ifAddr.netmask = netmask;
+    payload->ifAddr.broadcast = broadcast;
+    AVE_US_CALL(AVE_FN_IFCONFIG, 44, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_Ifdown(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_IFDOWN, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_TcpAbort(s16 sock) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.data.tcpIo.sock = sock;
+    AVE_US_CALL(AVE_FN_TCP_ABORT, 34, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_TcpDelete(s16 sock) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.data.tcpIo.sock = sock;
+    AVE_US_CALL(AVE_FN_TCP_DELETE, 34, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_RouteAdd(s32 dest, s32 gateway) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    payload->route.dest = dest;
+    payload->route.gateway = gateway;
+    AVE_US_CALL(AVE_FN_ROUTE_ADD, 40, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_RouteDel(s32 dest, s32 gateway) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    payload->route.dest = dest;
+    payload->route.gateway = gateway;
+    AVE_US_CALL(AVE_FN_ROUTE_DEL, 40, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_PppInit(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_PPP_INIT, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_PppDisp(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_PPP_DISP, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+/* Starts the dial-up connection. Here the caller passes each setting by itself: the two flags, the five texts
+   (0x100 bytes each in what is sent) and the three argument words. */
+s16 Ave_PppStart(s16 unk0, s16 authFlag, char *confText, char *authName, char *authKey, char *authText, char *chat0,
+                 s16 isPppoe, s32 phyMode, s16 lineMode) {
+    AveUsConfigArgs *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.arg[0] = isPppoe;
+    SifRpcSend.arg[1] = phyMode;
+    SifRpcSend.arg[2] = lineMode;
+    payload = (AveUsConfigArgs *)&SifRpcSend.data;
+    payload->unk0 = unk0;
+    payload->authFlag = authFlag;
+    strcpy(payload->text[0], confText);
+    strcpy(payload->text[1], authName);
+    strcpy(payload->text[2], authKey);
+    strcpy(payload->text[3], authText);
+    strcpy(payload->text[4], chat0);
+    AVE_US_CALL(AVE_FN_PPP_START, 1316, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_PppFinish(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_PPP_FINISH, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_PppSetOption(s16 option, s16 len, void *src) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    payload->pppOpt.option = option;
+    payload->pppOpt.len = len;
+    memcpy(payload->pppOpt.data, src, len);
+    AVE_US_CALL(AVE_FN_PPP_SET_OPTION, 292, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_NdgInit(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_NDG_INIT, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_NdgDisp(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_NDG_DISP, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_NdgStart(s32 phyMode) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.arg[0] = phyMode;
+    AVE_US_CALL(AVE_FN_NDG_START, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_NdgPolling(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_NDG_POLLING, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_NdgFinish(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_NDG_FINISH, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpInit(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DHCP_INIT, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpDisp(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DHCP_DISP, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpTimer(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DHCP_TIMER, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DhcpReleaseNb(s32 address, s32 dhcpArg) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    payload->dhcp.address = address;
+    payload->dhcp.dhcpArg = dhcpArg;
+    AVE_US_CALL(AVE_FN_DHCP_RELEASE_NB, 40, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DnsDisp(void) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    AVE_US_CALL(AVE_FN_DNS_DISP, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DnsGetTicket(char *name) {
+    AvePayload *payload;
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    payload = &SifRpcSend.data;
+    strncpy(payload->dnsName, name, 0x200);
+    payload->dnsName[0x1FF] = 0;
+    AVE_US_CALL(AVE_FN_DNS_GET_TICKET, 544, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DnsReleaseTicket(s16 id) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.data.dnsLookUp.id = id;
+    AVE_US_CALL(AVE_FN_DNS_RELEASE_TICKET, 34, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+s16 Ave_DnsLookUp(s16 id, s32 *addr) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.data.dnsLookUp.id = id;
+    AVE_US_CALL(AVE_FN_DNS_LOOK_UP, 40, 40);
+    *addr = SifRpcRecv.data.dnsLookUp.addr;
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size off
+/* Copies the records of the network devices to dst: the result is their count, and each record is 0x30C bytes.
+   Returns -1 when count is over 4 or the call fails. */
+s16 Ave_DgGetDeviceInfo(void *dst, s32 count) {
+    AvePayload *payload;
+    s32 n;
+
+    Ave_SifCallRpcSemaWait();
+    if (count > 4) {
+        return -1;
+    }
+    SifRpcSend.data.devInfo.deviceId = count;
+    AVE_US_CALL(AVE_FN_DG_GET_DEVICE_INFO, 3156, 3156);
+    n = SifRpcRecv.result.len;
+    payload = &SifRpcRecv.data;
+    if (n < 0) {
+        return -1;
+    }
+    memcpy(dst, &payload->raw[4], n * 0x30C);
+    Ave_SifCallRpcSemaSignal();
+    return n;
+}
+#pragma pop
+
+s16 Ave_DgSelectDevice(s32 deviceId) {
+    s16 callResult;
+
+    Ave_SifCallRpcSemaWait();
+    SifRpcSend.arg[0] = deviceId;
+    AVE_US_CALL(AVE_FN_DG_SELECT_DEVICE, 32, 32);
+    callResult = SifRpcRecv.result.code;
+    Ave_SifCallRpcSemaSignal();
+    return callResult;
+}
+#else
 /*
  * Ave_TcpInitialize: AVE TCP network module, TCP initialize.
  * Brings the network interface up: sends ifFlag and ifKind in the first
@@ -629,3 +980,4 @@ s16 Ave_DgSelectDevice(s32 deviceId) {
     Ave_SifCallRpcSemaSignal();
     return callResult;
 }
+#endif
