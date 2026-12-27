@@ -1298,9 +1298,12 @@ typedef struct UsMember {
 typedef struct UsCnetMembers {
     u8 unk0[0x31F2];
     UsMember members[4];
+    UsMember annexMembers[4];
 } UsCnetMembers;
 
 #define US_MEMBERS (*(UsCnetMembers *)&CnetSys_w).members
+#define US_ANNEX_MEMBERS (*(UsCnetMembers *)&CnetSys_w).annexMembers
+void UsLobby_LeaveEverything(void);
 
 /* A player in the library's list of a game's players; the next one follows the data. */
 typedef struct UsPlayer {
@@ -1399,6 +1402,135 @@ int cnLBS_Get_RoomMemberList(int index, char *id, char *name, void *data) {
     strcpy(id, US_MEMBERS[(u16)index].id);
     strcpy(name, US_MEMBERS[(u16)index].name);
     memcpy(data, US_MEMBERS[(u16)index].data, 0xF0);
+    return 0;
+}
+
+/* Starts burst job 12 after noting the plaza, lobby and room to enter next; cb is the callback. Returns 0, or -1
+   while the job is running.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int LobbyReq_EnterLevels(int plaza, int lobby, int room, void (*cb)()) {
+    if (CnetSys_w.burst[12].state == 0) {
+        memset(US_MEMBERS, 0, 0x460);
+        UsLobby_SetEntering(0, plaza);
+        UsLobby_SetEntering(1, lobby);
+        UsLobby_SetEntering(2, room);
+        CnetSys_w.burst[12].cb = cb;
+        gUsGameState = 3;
+        CnetSys_w.burst[12].state = 1;
+        CnetSys_w.burst[12].run = (void (*)(int))UsLobby_LeaveEverything;
+        CnetSys_w.burst[12].x21 = 0;
+        return 0;
+    }
+    return -1;
+}
+
+extern s32 gUsGameHandle;                       /* 0x679358 */
+extern s32 gUsGameTime;                         /* 0x67935C, in frames */
+extern void (*gUsTimeDone)();                   /* 0x679368 */
+void UsFront_AskTimeLeft(int handle);           /* 0x59AB80 */
+
+/* Asks how long the room has left; cb is the callback. In a game the time is known, in seconds; otherwise the
+   front end is asked.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int Lobby_AskRoomTimeLeft(int unused, void (*cb)()) {
+    if (gUsInGame != 0) {
+        US(s8, 0x12A0) = 0;
+        US(u16, 0x2EBCC) = gUsGameTime / 30;
+        UsLobby_ReportResult((int)cb);
+    } else {
+        gUsTimeDone = cb;
+        UsFront_AskTimeLeft(gUsGameHandle);
+    }
+    return 0;
+}
+
+/* The message to the game being built, a part of the lobby client's work area (CnetSys_w + 0x37A10) that the
+   disc's code addresses by itself; its length so far is the halfword after it. */
+extern u8 gUsOutMessage[0xF0];                  /* 0x67B820 */
+
+int Snap_SendToGame(int connection, void *data, void (*cb)());     /* 0x1E3990 */
+void UsLobby_OnAnnexEntry(UsResult *result);
+
+/* Enters the annex: sends the game the message being built, with a 1 put at its end; cb is the callback. Returns
+   the request's slot, -1 when none is free. */
+int UsAnnex_RequestEntry(void (*cb)()) {
+    int slot;
+    int seq;
+
+    gUsOutMessage[US(u16, 0x37B00)] = 1;
+    slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    if (slot != -1) {
+        seq = __cnet_SendReq_AnnexEntry();
+        CnetSys_w.bg[slot].rcmd = seq;
+        CnetSys_w.bg[slot].cmd = Snap_SendToGame(US(s32, 0x35500), gUsOutMessage, UsLobby_OnAnnexEntry);
+        return slot;
+    }
+    return -1;
+}
+
+/* The library's answer to UsAnnex_RequestEntry: passed on as the Japanese server's answer would be, with a message
+   after a failure. */
+void UsLobby_OnAnnexEntry(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+        UsLobby_SetServerMessage(3);
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_AnnexEntry();
+    _cnet_Return_CallBack(0);
+}
+
+/* Leaves the annex: starts burst job 12 with the player placed in the second plaza, lobby 1 and room 1; cb is the
+   callback. Returns 0, or -1 while the job is running.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int Annex_RequestExit(void (*cb)()) {
+    if (CnetSys_w.burst[12].state == 0) {
+        memset(US_MEMBERS, 0, 0x460);
+        CnetSys_w.burst[12].cb = cb;
+        US(u8, 0x3BDA) = 2;
+        US(u8, 0x3BDB) = 1;
+        gUsGameState = 3;
+        CnetSys_w.burst[12].run = (void (*)(int))UsLobby_LeaveEverything;
+        US(u8, 0x3BDC) = 1;
+        CnetSys_w.burst[12].state = 1;
+        CnetSys_w.burst[12].x21 = 0;
+        return 0;
+    }
+    return -1;
+}
+
+extern s32 gUsAnnexGame;                        /* 0x8A6510 */
+void UsLobby_OnAnnexMembers();                  /* 0x589F10 */
+
+/* Clears both member lists and asks for the players of the annex's game; cb is the callback. Returns the request's
+   slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbse.c. */
+int Annex_RequestMemberList(void (*cb)()) {
+    int slot;
+    int seq;
+
+    memset(US_ANNEX_MEMBERS, 0, 0x460);
+    memset(US_MEMBERS, 0, 0x460);
+    slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    if (slot != -1) {
+        seq = __cnet_SendReq_AnnexMember();
+        CnetSys_w.bg[slot].rcmd = seq;
+        seq = Snap_RequestGamePlayers(US(s32, 0x35500), gUsAnnexGame, UsLobby_OnAnnexMembers);
+        gUsMemberCount = 0;
+        CnetSys_w.bg[slot].cmd = seq;
+        return slot;
+    }
+    return -1;
+}
+
+/* Copies a member of the annex out: the id, the name and the data. */
+int UsAnnex_GetMember(int index, char *id, char *name, void *data) {
+    strcpy(id, US_ANNEX_MEMBERS[(u16)index].id);
+    strcpy(name, US_ANNEX_MEMBERS[(u16)index].name);
+    memcpy(data, US_ANNEX_MEMBERS[(u16)index].data, 0xF0);
     return 0;
 }
 

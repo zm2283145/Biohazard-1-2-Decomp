@@ -50,6 +50,8 @@ netwk,0x587EE0,UsLobby_SetRoomProperty,regional/online/lobby_us_f1.c
 netwk,0x588120,UsLobby_OnRoomMembers,regional/online/lobby_us_f1.c
 netwk,0x5883B0,cnLBS_Read_RoomMemberList,regional/online/lobby_us_f1.c
 netwk,0x588490,cnLBS_Get_RoomMemberList,regional/online/lobby_us_f1.c
+netwk,0x588590,LobbyReq_EnterLevels,regional/online/lobby_us_f1.c
+netwk,0x5886C0,Lobby_AskRoomTimeLeft,regional/online/lobby_us_f1.c
 netwk,0x588730,UsAnnex_GetPlayerCount,regional/online/lobby_us_f1.c
 netwk,0x588750,UsLobby_OnPlazaList,regional/online/lobby_us_f1.c
 netwk,0x588830,__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
@@ -62,8 +64,13 @@ netwk,0x589250,__cnet_bgProg_ReadRoomRule,regional/online/lobby_us_f1.c
 netwk,0x5893A0,UsLobby_OnGameCreated,regional/online/lobby_us_f1.c
 netwk,0x589730,UsLobby_OnLeft,regional/online/lobby_us_f1.c
 netwk,0x589780,UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
+netwk,0x589CA0,UsAnnex_RequestEntry,regional/online/lobby_us_f1.c
+netwk,0x589D50,UsLobby_OnAnnexEntry,regional/online/lobby_us_f1.c
+netwk,0x589E20,Annex_RequestExit,regional/online/lobby_us_f1.c
 netwk,0x589EC0,Annex_RequestPlayerCount,regional/online/lobby_us_f1.c
 netwk,0x589EF0,UsAnnex_GetMemberCount,regional/online/lobby_us_f1.c
+netwk,0x58A250,Annex_RequestMemberList,regional/online/lobby_us_f1.c
+netwk,0x58A320,UsAnnex_GetMember,regional/online/lobby_us_f1.c
 netwk,0x58A400,cnLBS_Read_MatchEntryJoinUser,regional/online/lobby_us_f1.c
 netwk,0x58A4D0,UsLobby_CloseRoom,regional/online/lobby_us_f1.c
 netwk,0x58A590,UsLobby_OnRoomClosed,regional/online/lobby_us_f1.c
@@ -81,8 +88,12 @@ netwk,0x622270,.rodata.__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us
 netwk,0x622290,.rodata.UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
 netwk,0x585240,_cnet_Return_CallBack,
 netwk,0x588520,__cnet_SendReq_RoomMember,
+netwk,0x589DD0,__cnet_SendReq_AnnexEntry,
+netwk,0x589F10,UsLobby_OnAnnexMembers,
+netwk,0x58A3B0,__cnet_SendReq_AnnexMember,
 netwk,0x58A600,UsGame_ReadSettings,
 netwk,0x59A1C0,UsFront_CountChanged,
+netwk,0x59AB80,UsFront_AskTimeLeft,
 netwk,0x60C700,gUsWorldNames,
 netwk,0x60C718,gUsDummyPassword,
 netwk,0x60C720,gUsMessages,
@@ -96,9 +107,14 @@ netwk,0x679350,gUsInGame,
 netwk,0x679351,gUsGameState,
 netwk,0x679352,gUsRoomEntered,
 netwk,0x679354,gUsRoomFlags,
+netwk,0x679358,gUsGameHandle,
+netwk,0x67935C,gUsGameTime,
 netwk,0x679360,gUsRoomCountdown,
 netwk,0x679364,gUsLeaveDone,
+netwk,0x679368,gUsTimeDone,
+netwk,0x67B820,gUsOutMessage,
 netwk,0x67B912,gUsPlaceFlag,
+netwk,0x8A6510,gUsAnnexGame,
 main,0x1E1F1C,Snap_EnterWorld,
 main,0x1E231C,Snap_EnterGame,
 main,0x1E259C,Snap_LeaveWorld,
@@ -108,5 +124,6 @@ main,0x1E2B18,Snap_WatchGameValue,
 main,0x1E2D60,Snap_WatchWorldValue,
 main,0x1E2FA8,Snap_RequestGameList,
 main,0x1E35E0,Snap_RequestGamePlayers,
+main,0x1E3990,Snap_SendToGame,
 main,0x1E5E6C,Snap_RequestWorldList,
 main,0x35E2FC,gUsGameInfo,
