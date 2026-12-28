@@ -407,7 +407,7 @@ void RoomList_DrawRow(NetWidget *w) {
                 }
 #ifndef VERSION_F2
                 count = cnLbc_CheckInFloorOrder(1);
-                length = strlen(line->text) + 8;
+                length = strlen(line->text) + F1_US(8, 0x13);
                 width = line->size / 2 * length;
                 sprintf(buf, D_005FA4C0, count);
                 draw_lobby_text(line->x + width, line->y, line->align, buf);
@@ -501,11 +501,16 @@ void cnLBS_Get_RoomPasswordInfo(u16, u8 *);
    Both games. */
 void consume_room_browse_results(NET_RES(res)) {
     NET_RES_TAKE(res)
+#ifdef VERSION_F1_US    /* match: US File 1 reads the second byte where it is used */
+#define BROWSE_SUB res.unk1[0]
+#else
+#define BROWSE_SUB sub
     s8 sub = res.unk1[0];
+#endif
 
     if (gNetFront[0] != 6 && (u8)(u8)gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
         if (res.val == 2) {
-            switch ((s8)sub) {
+            switch ((s8)BROWSE_SUB) {
             case 10: {
                 s32 count;
 
@@ -538,13 +543,20 @@ void consume_room_browse_results(NET_RES(res)) {
             request_modal_close_by_id_or_all_marker(0x4C);
             progress_gauge_dismiss();
         } else {
+#ifdef VERSION_F1_US    /* US File 1 closes the notice and goes back to the first screen */
+            request_modal_close_by_id_or_all_marker(0x4C);
+            gNetFrontAwaitedRequest[0] = 0;
+            switch_front_subscreen(gNetFront, 0);
+#else
             gNetFrontAwaitedRequest[0] = 0;
             gNetFrontStep2[0] = 0;
             gNetFrontStep[0]++;
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+#endif
         }
     }
 }
+#undef BROWSE_SUB
 
 void place_room_config_field_frames();
 

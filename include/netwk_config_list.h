@@ -10,7 +10,7 @@
 typedef struct ConfigList {
     u8 used;                        /* 0x0: how many there are */
     u8 pad1[3];
-    char ids[4][NET_ID_LEN];        /* 0x4: each one's user id; empty for a new account */
+    char ids[4][NET_ID_LEN];        /* 0x4: each one's user id (16 bytes on US File 1 and File 2's US and PAL discs); empty for a new account */
     char names[4][20];              /* 0x24: each one's handle */
     u8 mini[4][240];                /* 0x74: each one's mini data (NetMiniData and more) */
 } ConfigList;

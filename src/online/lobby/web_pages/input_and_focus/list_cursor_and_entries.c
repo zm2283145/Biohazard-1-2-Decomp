@@ -27,9 +27,15 @@ void List_MoveCursor(u8 arg0) {
     u8 old;
     NetBrowserWork *base;
 
+#ifdef VERSION_F1_US    /* US File 1 reads the two pointers the other way round */
+    cur = &gBrowserSub->dlgCursor;
+    base = gBrowserWork;
+    pad = base->padPressed;
+#else
     base = gBrowserWork;
     pad = base->padPressed;
     cur = &gBrowserSub->dlgCursor;
+#endif
     old = *cur;
 
     if ((pad & BROWSER_PAD_LEFT) || (pad & BROWSER_PAD_UP)

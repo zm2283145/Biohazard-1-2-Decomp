@@ -39,7 +39,7 @@ s32 is_cancel_pressed(void);
 void Ncm_spr_kill_all_ex_BG(void);
 s32 Net_fade_execute(s16, s32, s16);
 int Net_fade_check(void);
-#define NETWORK_UP_ONCE BY_GAME(0xC7E, F2_WEST(0xC81, 0xE10))    /* its flag: the network has been brought up */
+#define NETWORK_UP_ONCE BY_GAME(F1_US(0xC7E, 0xE0E), F2_WEST(0xC81, 0xE10))    /* its flag: the network has been brought up */
 void Ncm_spr_BG_set(void);
 void Ncm_spr_TITLE_set(void);
 void Ncm_spr_MESS_SET(void);
@@ -524,7 +524,7 @@ s32 NetMenu_ChooseConnection(void) {
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        Ncm_mssage_disp_req(0x6C);
+        Ncm_mssage_disp_req(NET_MSG(0x6C));
         queue_net_item_kind2(7);
         Ncm_menu_disp_req(0xC);
         if (net_common_w.timer == 0) {
@@ -592,7 +592,7 @@ s32 NetMenu_ChooseConnection(void) {
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        Ncm_mssage_disp_req(0x74);
+        Ncm_mssage_disp_req(NET_MSG(0x74));
         Ncm_menu_disp_req(4);
         if (net_common_w.timer == 0) {
             switch (net_yesno_operation_move()) {
@@ -655,7 +655,7 @@ s32 NetMenu_ChooseConnection(void) {
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        Ncm_mssage_disp_req(0x77);
+        Ncm_mssage_disp_req(NET_MSG(0x77));
         if (net_common_w.timer == 0) {
             Ncm_spr_kill(0x400);
             net_common_w.step = 0x14;
@@ -733,7 +733,7 @@ s32 NetMenu_Run(void) {
                         net_common_w.cursor = cursor;
                         break;
                     case 2:
-                        if ((s8)settings[0x960] == 0) {
+                        if ((s8)settings[F1_US(0x960, 0xAF0)] == 0) {     /* the saved login */
                             continue;
                         }
                         play_cursor_sound();
@@ -764,6 +764,11 @@ s32 NetMenu_Run(void) {
             }
             Ncm_mssage_disp_req(net_common_w.cursor + 0x2D);
             if (is_confirm_pressed() != 0) {
+#ifdef VERSION_F1_US    /* US File 1 fades the music out unless the third entry is chosen */
+                if (net_common_w.cursor != 2) {
+                    configure_stream_channel_level_ramp(0, 0, 0xA);
+                }
+#endif
                 gBrowserKeepAccount = 0;
                 Ncm_spr_kill(0x200);
                 Ncm_spr_kill(2);
@@ -881,11 +886,16 @@ s32 NetMenu_EraseLogin(void) {
     case 3:
         Ncm_mssage_disp_req(0x36);
         Net_McWorkInit();
+#ifdef VERSION_F1_US    /* US File 1 keeps one 0x10-byte login at 0xAF0 and no password */
+        memcpy(keep_mmbb_id, settings + 0xAF0, 0xB);
+        memset(settings + 0xAF0, 0, 0x10);
+#else
         memcpy(keep_mmbb_id, settings + 0x960, 0xB);
         memcpy(keep_mmbb_password, settings + 0x96B, 9);
         memset(settings + 0x960, 0, 0xB);
         memset(settings + 0x96B, 0, 9);
-        memset(gLobbyRecord, 0, BY_GAME(0x9C, 0xA4));
+#endif
+        memset(gLobbyRecord, 0, BY_GAME(F1_US(0x9C, 0xA0), 0xA4));
         net_common_w.sub = 0;
         net_common_w.step++;
         Ncm_spr_set_diarog_m();
@@ -902,8 +912,12 @@ s32 NetMenu_EraseLogin(void) {
             break;
         case -1:
             net_common_w.step = 0x64;
+#ifdef VERSION_F1_US
+            memcpy(settings + 0xAF0, keep_mmbb_id, 0x10);
+#else
             memcpy(settings + 0x960, keep_mmbb_id, 0xB);
             memcpy(settings + 0x96B, keep_mmbb_password, 9);
+#endif
             break;
         }
         break;
@@ -1675,7 +1689,7 @@ s32 ms_net_patch_set(void) {
             Ncm_mssage_disp_req(0x51);
             queue_net_item_kind2(9);
         } else {
-            Ncm_mssage_disp_req(0x5B);
+            Ncm_mssage_disp_req(NET_MSG(0x5B));
         }
         r = func_00743F50((s8 *)&net_common_w.unk158[3], &net_common_w.wait,
                           gUpdatePatchWork, *(s32 *)net_common_w.unk84, 0x8000);
@@ -1702,7 +1716,7 @@ s32 ms_net_patch_set(void) {
             Ncm_mssage_disp_req(0x51);
             queue_net_item_kind2(9);
         } else {
-            Ncm_mssage_disp_req(0x5B);
+            Ncm_mssage_disp_req(NET_MSG(0x5B));
         }
         if (--net_common_w.timer <= 0) {
             net_common_w.unk158[1]++;
@@ -2247,7 +2261,11 @@ u32 LoginPad_Held(s8 pad) {
     if (pad != 0) {
         return 0;
     }
+#ifdef VERSION_F1_US    /* US File 1 goes by the buttons held */
+    return gPadInputPorts->cur | gPadInputPorts->pressed2;
+#else
     return gPadInputPorts->pressed | gPadInputPorts->pressed2;
+#endif
 }
 
 /* net_shot_ok_ck: check net shot ok.
@@ -2266,7 +2284,7 @@ s32 net_shot_ok_ck(s32 unused) {
    File 1 JP/US + File 2 only.
    Both games. */
 s32 net_shot_ng_ck(s32 unused) {
-    if (gPadInputPorts->pressed & 0x10) {
+    if (gPadInputPorts->pressed & NET_PAD_BACK) {
         Lobby_PlayCancelSound();
         return 1;
     }
@@ -2741,6 +2759,13 @@ void queue_net_item_kind2(u8 id) {
     case 9:
     case 10:
     case 11:
+#ifdef VERSION_F1_US    /* five more messages */
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+#endif
 #if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
     case 12:
     case 13:
@@ -2822,6 +2847,11 @@ void end_net_fade(void) {
 /* match: built at optimisation level 4 (File 2 keeps gNetCnfWork and the message count's address in the original's
    registers only at this level; File 1 is the same at 3 and 4). */
 #pragma optimization_level 4
+#ifdef VERSION_F1_US
+s32 SoftKeyboard_alive_check(void);
+void DispSoftkeyboard(s32);
+#endif
+
 /* Draws the network screens for one frame: steps the blink and cursor frames, then each screen part whose bit is set,
    in layers, with the messages queued this frame in between (Monster Hunter's net_connect_draw).
    File 1 JP/US + File 2 only.
@@ -2854,6 +2884,11 @@ void draw_net_screens(void) {
     if (NET_WORK.parts & 4) {
         disp_spr_sub(4);
     }
+#ifdef VERSION_F1_US    /* US File 1 has two more parts */
+    if (NET_WORK.parts & 0x8000000) {
+        disp_spr_sub(0x8000000);
+    }
+#endif
     if (NET_WORK.parts & 0x80) {
         disp_spr_sub(0x80);
     }
@@ -2894,6 +2929,11 @@ void draw_net_screens(void) {
     if (NET_WORK.parts & 0x1000) {
         disp_spr_sub(0x1000);
     }
+#ifdef VERSION_F1_US
+    if (NET_WORK.parts & 0x10000000) {
+        disp_spr_sub(0x10000000);
+    }
+#endif
     Render_ApplyState(0x63, 0x10000);
     if (NET_WORK.parts & 0x2000) {
         disp_spr_sub(0x2000);
@@ -2949,6 +2989,11 @@ void draw_net_screens(void) {
     func_1B5EE0(1);
     set_active_font_draw_order_second_entry(-0x32);
     func_1B5EE0(0);
+#ifdef VERSION_F1_US    /* US File 1 draws the soft keyboard here */
+    if (SoftKeyboard_alive_check() != 0) {
+        DispSoftkeyboard(0);
+    }
+#endif
     end_net_fade();
     Render_ApplyState(0x5F, 4);
     Render_ApplyState(0x60, 0);
@@ -3607,7 +3652,7 @@ void disp_spr_sub(s32 part) {
             if (NET_WORK.unk38[3] == 0) {
                 Ncm_mssage_disp_req(0x1B);
             } else {
-                Ncm_mssage_disp_req(0x89);
+                Ncm_mssage_disp_req(NET_MSG(0x89));
             }
         }
         break;
@@ -3702,8 +3747,8 @@ void disp_spr_sub(s32 part) {
     case 0x2000000:
         if (use_net_picture(6) != 0) {
             Sprites_DrawShifted(D_005E5070, 1, 0);
-            Ncm_mssage_disp_req(0x79);
-            Ncm_mssage_disp_req(0x7A);
+            Ncm_mssage_disp_req(NET_MSG(0x79));
+            Ncm_mssage_disp_req(NET_MSG(0x7A));
         }
         break;
     case 0x4000000:

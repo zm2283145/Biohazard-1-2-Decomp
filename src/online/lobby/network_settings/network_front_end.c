@@ -22,7 +22,7 @@ s32 func_00598B80(void);
 extern u8 CNFile[];
 extern u8 D_0068C5FC[], D_0068C600[], D_0068C602[];
 extern s32 D_0023C0B0;
-typedef struct { u8 unk0[0xC7E]; s8 unkC7E; } NetSaveFlag;
+typedef struct { u8 unk0[F1_US(0xC7E, 0xE0E)]; s8 unkC7E; } NetSaveFlag;  /* the byte is at 0xE0E on US File 1 */
 void Net_fade_kill(void);
 extern s32 gOptionsWorkMemory[];
 void *memset(void *, int, int);
@@ -460,7 +460,14 @@ s32 connect_to_network(void) {
         gNetCommonTimer[0] = D_0031F86D[0];
         switch (state) {
         case 2:
+#ifdef VERSION_F1_US    /* US File 1 stops the music and ends in a step of its own */
+            Ncm_spr_kill_all();
+            begin_immediate_text_list();
+            stop_music();
+            gNetCommonStep[0] = 10;
+#else
             gNetCommonStep[0]++;
+#endif
             break;
         case 4:
             gNetCommonSub[0] = 0;
@@ -469,10 +476,23 @@ s32 connect_to_network(void) {
         }
         result = 0;
         break;
+#ifdef VERSION_F1_US
+    case 10:
+        Ncm_spr_kill_all();
+        result = 1;
+        begin_immediate_text_list();
+        break;
+    case 2:
+        Ncm_spr_kill_all();
+        result = 1;
+        begin_immediate_text_list();
+        break;
+#else
     case 2:
         Ncm_spr_kill_all();
         result = 1;
         break;
+#endif
     case 3:
         if (func_00598B80() != 0) {
             gNetCommonStep[0]++;
@@ -481,6 +501,9 @@ s32 connect_to_network(void) {
     case 4:
         Ncm_spr_kill_all();
         result = -1;
+#ifdef VERSION_F1_US
+        begin_immediate_text_list();
+#endif
         break;
     }
     return result;
@@ -514,6 +537,9 @@ s32 open_portal_page(void) {
 
     switch (gNetCommonStep[0]) {
     case 0:
+#ifdef VERSION_F1_US    /* US File 1 clears the text list first */
+        begin_immediate_text_list();
+#endif
         gNetCommonStep[0]++;
         gNetCommonTimer[0] = 0xA;
     case 1:
@@ -912,6 +938,9 @@ void start_game_from_lobby(void) {
    game reads, releases the lobby's pictures and effects, and switches to the game's task. File 2's record is longer,
    and it applies the option flags itself.
    File 1 only. */
+#ifdef VERSION_F1_US
+void release_big_font(void);
+#endif
 void start_game_from_lobby(void) {
     u8 *p;
 
@@ -929,6 +958,9 @@ void start_game_from_lobby(void) {
     } else {
         p[1] &= ~2;
     }
+#ifdef VERSION_F1_US
+    release_big_font();     /* regional/text/big_font_us_f1.c */
+#endif
     clr_set_work();
     clear_frame_callbacks();
     D_003065C2[0] = 1;

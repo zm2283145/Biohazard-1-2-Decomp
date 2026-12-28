@@ -40,7 +40,7 @@ void FrontEnd_ResetToSecondScreen(void) {
     NetFront_ResetBackground((u8 *)gNetFront);
     gLobbyArea[0] = 0;
     gLobbyFloor[0] = 0;
-    memset(gLobbyList, 0, 0x1B30);
+    memset(gLobbyList, 0, F1_US(0x1B30, 0x87F0));   /* US File 1's list is longer */
     memset(gLobbySelection, 0, 0x20);
 }
 #endif
@@ -198,7 +198,7 @@ void PlazaMenu_RunSteps(NetFrontWork *w) {
         if (open_chat_line_on_key() != 0) {
             break;
         }
-        if (cursor_nav_byte((s8 *)&w->unk8D0[6], 2, 3) != 0) {
+        if (cursor_nav_byte((s8 *)&w->unk8D0[6], F1_US(2, 1), 3) != 0) {
             break;
         }
         if (input_pressed(PAD_OK) != 0) {
@@ -219,9 +219,11 @@ void PlazaMenu_RunSteps(NetFrontWork *w) {
         case 1:
             screen_obj_init_kind7(w);
             break;
+#ifndef VERSION_F1_US   /* US File 1's menu has two choices */
         case 2:
             FrontEnd_GoToScreen10(w);
             break;
+#endif
         }
         break;
     case 3:
@@ -270,6 +272,9 @@ void PlazaMenu_RunSteps(NetFrontWork *w) {
         start_request_timeout();
         w->awaitedRequest = 3;
         Lbs_StartPlazaBurst(0, 3, handle_plaza_list_answer);
+#ifdef VERSION_F1_US    /* US File 1 moves on to the waiting step itself */
+        w->step++;
+#endif
         break;
     case 10:
         wait_request_or_leave();
@@ -548,7 +553,11 @@ void Room_Make(NetFrontWork *w) {
 void Room_Make(NetFrontWork *w) {
     NetListView *v = (NetListView *)w;
     NetMiniData *d;
+#ifdef VERSION_F1_US    /* US File 1's room record has a 0x10-byte name (as in QuickEntry_MakeRoom) */
+    struct { char name[0x10]; char pass[9]; u8 pick[0x20]; } make;
+#else
     NetRoomMake make;
+#endif
     u32 attr;
     s32 i;
 
@@ -566,11 +575,32 @@ void Room_Make(NetFrontWork *w) {
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
 #ifdef VERSION_F1_US
-        d->unkD0 = 0;
+        d->unkD0 = 1;
         d->unkD2 = 0;
 #endif
         cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), handle_short_record_send_answer);
         break;
+#ifdef VERSION_F1_US    /* US File 1 sets the attributes first, and makes the room in the step after */
+    case 2:
+        w->step3 = 4;
+        start_request_timeout();
+        w->awaitedRequest = 0xD;
+        attr = D_003065A1[0] == 2 ? 0x20000 : 0x10000;
+        attr |= D_00306645[0] << 20;
+        cnLBS_Set_RoomProperty(attr | w->unk6, (int)RoomAttributes_OnResult);
+        break;
+    case 4:
+        w->step3 = 5;
+        start_request_timeout();
+        w->awaitedRequest = 0xB;
+        strcpy(make.name, (char *)D_005FFF52);
+        strcpy(make.pass, (char *)D_005FFF42);
+        for (i = 0; i < D_005FFF94[0]; i++) {
+            make.pick[i] = ((NetFoundRoom *)(gNetAreaList + i * 0x14A8))->unk9A;
+        }
+        create_slot_sm_arm(&make, RoomSettings_OnResult);
+        break;
+#else
     case 2:
         w->step3 = 3;
         start_request_timeout();
@@ -590,6 +620,7 @@ void Room_Make(NetFrontWork *w) {
         cnLBS_Set_RoomProperty(attr | w->unk6, (int)RoomAttributes_OnResult);
         w->step3 = 5;
         break;
+#endif
     case 6:
         Room_EnterScreen();
         break;
@@ -1534,7 +1565,7 @@ void acknowledge_room_error(NetFrontWork *w) {
                 w->step4 = 0;
                 break;
             case 1:
-                w->step = 1;
+                w->step = F1_US(1, 0);      /* US File 1 goes back to the first step from here */
                 w->step2 = 0;
                 w->step3 = 0;
                 w->step4 = 0;
@@ -1552,14 +1583,16 @@ void acknowledge_room_error(NetFrontWork *w) {
                 w->step4 = 0;
                 break;
             case 4:
-                w->step = BY_GAME(1, 0);
+                w->step = BY_GAME(F1_US(1, 0), 0);
                 w->step2 = 0;
                 w->step3 = 0;
                 w->step4 = 0;
                 w->unk444 = 0;
                 w->unk445 = 0;
                 w->unk94C = 1;
+#ifndef VERSION_F1_US
                 alloc_room_browser_rows();
+#endif
                 break;
             }
             w->unk440 = 0;

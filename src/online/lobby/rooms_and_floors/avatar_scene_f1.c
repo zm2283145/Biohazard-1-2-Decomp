@@ -7,6 +7,7 @@
    tests are in hit_geometry_f1.c), Avatar_SetMotion changes its motion, Avatar_HoldAction keeps an action going and
    Avatar_ShowTextLines shows its text. AvatarScene_MoveDebugCamera is a developer camera on
    the pad. */
+#include "netwk_ver.h"
 #include "common.h"
 #include "capcom/types_4.h"
 #include "object.h"
@@ -414,7 +415,7 @@ void AvatarScene_MoveDebugCamera(void) {
     }
     if (D_00306508[0] & 0x4000) {
         step = 5.0f;
-        if (D_00306500[0] == 0x10) {
+        if (D_00306500[0] == NET_PAD_BACK) {
             D_00306380[0] = 27.0f;
         }
         if (D_00306508[0] & 2) {

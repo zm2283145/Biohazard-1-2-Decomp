@@ -1,5 +1,6 @@
 /* BOTH GAMES | online > lobby > menus > online_front_end_short.c */
 /* NETWK.BIN: short functions of the online front end. */
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 extern s32 gScreenWorkMem[];
@@ -25,6 +26,9 @@ extern s8 D_0062EB91[];
 extern f32 D_0062EB98[];
 extern f32 D_0062EB9C[];
 
+#ifdef VERSION_F1_US
+void load_big_font(void);
+#endif
 /* Loads what the lobby needs: the font, its textures and the dictionary for the soft keyboard (File 2 loads an image
    in place of the font).
    Both games. */
@@ -33,6 +37,8 @@ void Lobby_LoadFontAndDictionary(void) {
 
 #ifdef VERSION_F2
     load_eighth_font_into_own_block();
+#elif defined(VERSION_F1_US)
+    load_big_font();
 #else
     load_font_and_start_text_list(7);
 #endif
@@ -62,7 +68,11 @@ void func_005402C0(void) {
     switch (gLobbyScreenStep[0]) {
     case 0:
         set_background_colour(0);
+#ifdef VERSION_F1_US    /* US File 1 calls a function of its main program that takes nothing (SLUS_207.65 0x1B4A60) */
+        load_big_font();
+#else
         load_font_and_start_text_list(7);
+#endif
         set_active_font_render_flag(1);
         w[0x41B]++;
         break;
@@ -75,8 +85,8 @@ void func_005402C0(void) {
         }
         w[0x41A] = 1;
         w[0x41B] = 0;
-        *(s32 *)(w + 0x53C) = 0xE10;
-        Lobby_GetTimeLimit(w + 0x540);
+        *(s32 *)(w + NFU(0x53C)) = 0xE10;
+        Lobby_GetTimeLimit(w + NFU(0x540));
         gBrowserLeaving = 0;
         break;
     }

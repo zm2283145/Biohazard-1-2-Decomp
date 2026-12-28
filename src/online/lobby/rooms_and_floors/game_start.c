@@ -385,8 +385,8 @@ void leave_lobby_for_game(NetFrontWork *w) {
         }
         break;
     case 3:
-#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
-        /* the US and PAL discs stay logged in */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+        /* US File 1 and File 2's US and PAL discs stay logged in */
         if (--w->countdown < 0) {
             w->step2 = 5;
         }
@@ -410,7 +410,9 @@ void leave_lobby_for_game(NetFrontWork *w) {
         Match_TakeRoomMembers((u8 *)w);
 #else
         Match_TakeRoomMembers((u8 *)w);
+#ifndef VERSION_F1_US
         func_00821B50(0);
+#endif
 #endif
         enter_lobby_screen_mode_4();
         break;
@@ -464,8 +466,8 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         }
         break;
     case 3:
-#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
-        /* the US and PAL discs stay logged in */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+        /* US File 1 and File 2's US and PAL discs stay logged in */
         if (--w->countdown < 0) {
             w->step2 = 5;
         }
@@ -489,7 +491,9 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         Match_TakeRoomMembers((u8 *)w);
 #else
         Match_TakeRoomMembers((u8 *)w);
+#ifndef VERSION_F1_US
         func_00821B50(0);
+#endif
 #endif
         enter_lobby_screen_mode_4();
         break;

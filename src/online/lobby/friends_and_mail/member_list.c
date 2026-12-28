@@ -56,17 +56,24 @@ void MemberList_FillFromChat(u8 *screen) {
     s32 found;
 
     clear_overlay_callback_pool();
-    memset(screen + BY_GAME(0x8D0, 0x8F8), 0, 0x20);
+    memset(screen + BY_GAME(NFU(0x8D0), 0x8F8), 0, 0x20);
     memset(D_006A72F0, 0, sizeof(D_006A72F0));
     memset(D_006A7330, 0, sizeof(D_006A7330));
-    list = (NetMemberPage *)(screen + BY_GAME(0x8D0, 0x8F8));
+    list = (NetMemberPage *)(screen + BY_GAME(NFU(0x8D0), 0x8F8));
     log = (ChatLogSenders *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
     list->count = 0;
     for (i = 0; i < 50; i++) {
+        /* US File 1 knows a friend by the handle, not the id. */
+#ifdef VERSION_F1_US
+#define CHAT_KEY(i) log->name[i]
+        if (log->name[i][0] != 0 && FriendList_IsNewName(log->name[i]) != 0) {
+#else
+#define CHAT_KEY(i) log->from[i]
         if (log->from[i][0] != 0 && log->name[i][0] != 0 && FriendList_IsNewName(log->from[i]) != 0) {
+#endif
             strcpy(D_006A7330[list->count].id, log->from[i]);
             strncpy(D_006A7330[list->count].handle, log->name[i], 0x10);
-            found = find_first_name_row(tmp_friend_data, 0x32, log->from[i]);
+            found = find_first_name_row(tmp_friend_data, 0x32, CHAT_KEY(i));
             if (found == -1) {
                 D_006A7330[list->count].state = 0;
             } else if (strncmp((char *)tmp_friend_data + found * NET_FRIEND_SIZE + NET_ID_LEN, log->name[i], 0x10) == 0) {
@@ -97,7 +104,7 @@ void MemberList_FillFromChat(u8 *screen) {
 s32 MemberPage_AddFriends(u8 *w) {
     s32 i;
     s32 added;
-    NetMemberPage *p = (NetMemberPage *)(w + BY_GAME(0x8D0, 0x8F8));
+    NetMemberPage *p = (NetMemberPage *)(w + BY_GAME(NFU(0x8D0), 0x8F8));
     NetMember *m;
     s32 r;
 
@@ -129,7 +136,7 @@ s32 MemberPage_AddFriends(u8 *w) {
                     }
                 }
             }
-            if (input_pressed(0x10) != 0) {
+            if (input_pressed(NET_PAD_BACK) != 0) {
                 p->step++;
                 p->sub = 0;
                 request_bank12_sound_by_event(2);
@@ -165,12 +172,12 @@ s32 MemberPage_AddFriends(u8 *w) {
             break;
         case 2:
             cursor_nav_byte(&w[0x43C], 1, 3);
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(NET_PAD_OK) != 0) {
                 p->sub++;
                 w[0x43F] = 1;
                 p->wait = 8;
                 request_bank12_sound_by_event(1);
-            } else if (input_pressed(0x10) != 0) {
+            } else if (input_pressed(NET_PAD_BACK) != 0) {
                 request_bank12_sound_by_event(2);
                 p->step = 0;
                 p->sub = 0;
@@ -203,6 +210,17 @@ s32 MemberPage_AddFriends(u8 *w) {
     case 2:
         added = 0;
         for (i = 0; i < p->count; i++) {
+#ifdef VERSION_F1_US    /* US File 1 counts by the handle, and keeps that pointer */
+            char *handle;
+
+            m = &D_006A7330[i];
+            if (m->state != 0 && FriendList_PutName(tmp_friend_data, m->id, handle = m->handle) != -1) {
+                added = 1;
+                if ((s8)w[0] == 0xE) {
+                    FriendList_CountName(tmp_friend_data, handle);
+                }
+            }
+#else
             m = &D_006A7330[i];
             if (m->state != 0 && FriendList_PutName(tmp_friend_data, m->id, m->handle) != -1) {
                 added = 1;
@@ -210,6 +228,7 @@ s32 MemberPage_AddFriends(u8 *w) {
                     FriendList_CountName(tmp_friend_data, m->id);
                 }
             }
+#endif
         }
         if (added != 0) {
             p->step = 3;

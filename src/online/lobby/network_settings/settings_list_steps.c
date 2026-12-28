@@ -4,6 +4,7 @@
    (or b22) at level 4, unlike settings_menu_steps.c beside it (3.0.3) and the rest of the overlay (3.0b52 -O3). The
    original writes `slt $at` before `lui $at`, which 3.0.3 never does, and matches only at level 4. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "ctrl.h" /* match: gMenuPad as the Ctrl struct it is (ctrl.h says why) */
 #include "netwk_yn.h"
 #include "capcom/yn.h"
@@ -60,10 +61,10 @@ s32 Yn_NetcnfMenuMove(void) {
         if (is_card_slot_lost() != 0) {
             return -2;
         }
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             return -1;
         }
-        if (gMenuPad.pressed & 0x20) {
+        if (gMenuPad.pressed & NET_PAD_OK) {
             switch (W->listDetail) {
             case 0:
                 W->step = 19;
@@ -157,9 +158,9 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 4:
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             go_to_settings_screen(14);
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             W->step++;
             request_net_menu_sound_0a();
             yn_mc_set_current((u8 *)W + 0x10D8, W->unk11);
@@ -216,9 +217,9 @@ s32 Yn_NetcnfMenuMove(void) {
         W->screen = 0x16;
         W->help = 0x1F;
         W->helpVariant = 0;
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             go_to_settings_screen(14);
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             W->proxyUse = 1 - W->proxyCursor;
             request_net_menu_sound_0a();
         } else if (gMenuPad.pressed & 8) {
@@ -249,9 +250,9 @@ s32 Yn_NetcnfMenuMove(void) {
         W->screen = 0x17;
         W->help = 0x20;
         W->helpVariant = W->menuCursor;
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             go_to_settings_screen(14);
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             request_net_menu_sound_0a();
             switch (W->menuCursor) {
             case 0:
@@ -294,11 +295,11 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 8:
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             W->step = 6;
             W->msg = 0;
             request_network_menu_sound_event_one();
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             if (W->unk1F != 0) {
                 W->step++;
                 request_net_menu_sound_0a();
@@ -350,7 +351,7 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 10:
-        if (gMenuPad.pressed & 0x20) {
+        if (gMenuPad.pressed & NET_PAD_OK) {
             W->step = 0;
             W->msg = 0;
             request_net_menu_sound_0a();
@@ -364,12 +365,12 @@ s32 Yn_NetcnfMenuMove(void) {
         break;
     case 12:
         W->numEditing = 2;
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             W->step = W->backStep;
             *W->numTarget = W->numBackup;
             W->numDigitPos = 0;
             request_network_menu_sound_event_one();
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             W->step = W->backStep;
             W->numDigitPos = 0;
             request_net_menu_sound_0a();
@@ -409,18 +410,18 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 13:
-        if ((gMenuPad.pressed & 0x20) || (gMenuPad.pressed & 0x10)) {
+        if ((gMenuPad.pressed & NET_PAD_OK) || (gMenuPad.pressed & NET_PAD_BACK)) {
             W->step = W->backStep;
             W->msg = 0;
             request_net_menu_sound_0a();
         }
         break;
     case 14:
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             W->step = W->backStep;
             W->msg = 0;
             request_network_menu_sound_event_one();
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             if (W->unk1F != 0) {
                 W->step = 0;
                 request_net_menu_sound_0a();
@@ -443,7 +444,7 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 15:
-        if (gMenuPad.pressed & 0x20) {
+        if (gMenuPad.pressed & NET_PAD_OK) {
             W->step = 0;
             W->msg = 0;
             request_net_menu_sound_0a();
@@ -451,11 +452,11 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 16:
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             W->step = 2;
             W->msg = 0;
             request_network_menu_sound_event_one();
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             if (W->unk1F != 0) {
                 W->step = 17;
                 W->msg = 11;
@@ -556,11 +557,11 @@ s32 Yn_NetcnfMenuMove(void) {
         }
         break;
     case 19:
-        if (gMenuPad.pressed & 0x10) {
+        if (gMenuPad.pressed & NET_PAD_BACK) {
             W->step = 1;
             W->msg = 0;
             request_network_menu_sound_event_one();
-        } else if (gMenuPad.pressed & 0x20) {
+        } else if (gMenuPad.pressed & NET_PAD_OK) {
             if (W->unk1F != 0) {
                 W->step = 0;
                 W->msg = 0;

@@ -95,6 +95,10 @@ void empty_network_screen_step(void) {
 /* Leaves the network screens for overlay 5 (mode 0) or 4 (mode 1) once func_0058E1D0 is 0; returns 1 when done.
    File 1 JP/US only.
    File 1 only. */
+#ifdef VERSION_F1_US
+void load_online_overlay(s32 which);
+#endif
+
 s32 Net_LoadOverlay(s32 mode) {
     s32 done = 0;
 
@@ -106,6 +110,14 @@ s32 Net_LoadOverlay(s32 mode) {
             gNetCommonFlags[0] = 0;
             load_overlay_5_and_record();
             break;
+#ifdef VERSION_F1_US    /* US File 1 has one loader for the two other programs */
+        case 1:
+            load_online_overlay(0);
+            break;
+        case 2:
+            load_online_overlay(1);
+            break;
+#else
         case 1:
             reset_net_screens(0);
             Net_work_init_all();
@@ -114,6 +126,7 @@ s32 Net_LoadOverlay(s32 mode) {
             break;
         case 2:
             break;
+#endif
         }
         done = 1;
     }

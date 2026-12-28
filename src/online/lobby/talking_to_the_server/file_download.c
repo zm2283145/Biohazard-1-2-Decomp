@@ -113,7 +113,11 @@ void Download_RunJob(int unused) {
         if (b->res == 1) {
             b->res = 0;
             if (gDlFileCount[0] == 0) {
+#ifdef VERSION_F1_US    /* US File 1 ends the job as an error when the list is empty */
+                b->x21 = 5;
+#else
                 b->x21 = 4;
+#endif
             } else {
                 b->x21++;
             }

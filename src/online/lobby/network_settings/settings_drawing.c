@@ -2320,8 +2320,12 @@ void yn_connect_font_sub(void) {
             yn_set_pal(0x80000080);
             strcpy(name, D_005FDD38);
         } else {
+#ifdef VERSION_F1_US    /* US File 1 prints the name as it is stored */
+            Yn_CopyForPrint(name, (u8 *)found, 0x2C);
+#else
             Yn_CopyForPrint(text, (u8 *)found, 0x2C);
             yn_utf8_to_sjis(name, text);
+#endif
         }
         sprintf(text, D_005FDD48, (i + 1) + gNetSettingsWork->listTop, name);
         yn_printf(0x2C, i * 0x1A + 0xCC, text);
@@ -2540,8 +2544,8 @@ void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
         yn_printf(x, y, line);
         yn_set_pal(0x80808080);
     } else {
-#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
-        Yn_CopyForPrint(text, src, len);     /* no conversion on the US and PAL discs */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+        Yn_CopyForPrint(text, src, len);     /* no conversion on US File 1 and File 2's US and PAL discs */
 #else
         Yn_CopyForPrint(line, src, len);
         yn_utf8_to_sjis(text, line);
@@ -2610,33 +2614,34 @@ void yn_dialog_font_sub(void) {
     case 48: case 49: case 50: case 53: case 54: case 55: case 56:
         print_message_lines();
         break;
+    /* US File 1 has five kinds of card text where the others have three. */
     case 8: case 31: case 46:
-        yn_dialog_font_memcard(F2_WEST(2, 3));
+        yn_dialog_font_memcard(F1_US(F2_WEST(2, 3), 4));
         break;
     case 9: case 10:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 1));
         break;
     case 11:
-        yn_dialog_font_memcard(F2_WEST(1, 2));
+        yn_dialog_font_memcard(F1_US(F2_WEST(1, 2), 3));
         break;
     /* match: each of these dialogs has its own case; one case for all compiles to 20 instructions fewer. */
     case 28: case 51:
-        yn_dialog_font_memcard(F2_WEST(0, 1));
+        yn_dialog_font_memcard(F1_US(F2_WEST(0, 1), 2));
         break;
     case 29:
-        yn_dialog_font_memcard(F2_WEST(0, 2));
+        yn_dialog_font_memcard(US_F1(2, 0));
         break;
     case 32:
-        yn_dialog_font_memcard(F2_WEST(0, 1));
+        yn_dialog_font_memcard(F1_US(F2_WEST(0, 1), 2));
         break;
     case 33:
-        yn_dialog_font_memcard(F2_WEST(0, 1));
+        yn_dialog_font_memcard(F1_US(F2_WEST(0, 1), 2));
         break;
     case 34:
-        yn_dialog_font_memcard(F2_WEST(0, 1));
+        yn_dialog_font_memcard(US_F1(1, 0));
         break;
     case 52:
-        yn_dialog_font_memcard(F2_WEST(0, 2));
+        yn_dialog_font_memcard(US_F1(2, 0));
         break;
     case 16: case 17: case 18: case 37: case 38: case 39: case 40: case 41:
         if (gNetSettingsWork->unk23 == 3) {
@@ -2767,12 +2772,16 @@ void yn_dialog_font_setting(void) {
     config = (NetcnfData *)e->config;
     if (e->state == 1) {
         sprintf(raw, D_005FDFB0, e->name, e->vendor);
-        Yn_CopyForPrint(text, (u8 *)raw, 0x2E);
+        Yn_CopyForPrint(text, (u8 *)raw, F1_US(0x2E, 0x2C));
     } else {
+#ifndef VERSION_F1_US   /* US File 1 leaves the colour alone here */
         yn_set_pal(0x80000080);
+#endif
         strcpy(text, D_005FDFD0);
     }
+#ifndef VERSION_F1_US
     yn_set_pal(0x80808080);
+#endif
     yn_printf(0x44, y, text);
     y += 0x19;
     if (config != 0 && e->state == 1) {
@@ -2834,11 +2843,15 @@ void yn_dialog_font_setting(void) {
         sprintf(text, D_005FE0B0, raw);
         yn_printf(0x44, y, text);
         if (config->dns2Address[0] == 0) {
+#ifdef VERSION_F1_US    /* US File 1 has one text for an empty second address */
+            strcpy(raw, D_005FB9F0);
+#else
             if (config->dns1Address[0] == 0) {
                 strcpy(raw, D_005FB9F0);
             } else {
                 strcpy(raw, D_005FDDC8);
             }
+#endif
         } else {
             yn_dialog_font_ip_sub((u8 *)raw, (u8 *)config->dns2Address);
         }
@@ -3080,7 +3093,11 @@ s32 run_soft_keyboard(void) {
         break;
     case 1:
         SoftKeyboard_exit();
+#ifdef VERSION_F1_US    /* US File 1 passes the two the other way round */
+        to_half_width(*(u8 **)((u8 *)gNetSettingsWork + 0x54), (u8 *)gNetSettingsWork + 0x58);
+#else
         to_half_width((u8 *)gNetSettingsWork + 0x58, *(u8 **)((u8 *)gNetSettingsWork + 0x54));
+#endif
         return 1;
     case -1:
         SoftKeyboard_exit();

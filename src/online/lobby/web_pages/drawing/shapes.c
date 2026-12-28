@@ -14,6 +14,7 @@
 #include "capcom/item_2.h"
 #include "capcom/scene_2.h"
 #include "capcom/em_2.h"
+#include "netwk_ver.h"
 #include "capcom/player.h"
 #include "capcom/save.h"
 #include "capcom/pad_2.h"
@@ -221,7 +222,7 @@ void Page_DrawWidget(u8 kind, f32 x, f32 y, f32 w, f32 h, s32 color) {
         Prim_DrawSprite(color, PageTex_Get(0), 240.0f + x, y, 16, 32, 112, 32, 129, 65);
         break;
     case PAGE_WIDGET_IMGBTN_3:
-        Prim_DrawSprite(color, PageTex_Get(0), x, y, 221, 30, 0, 192, 222, 223);
+        Prim_DrawSprite(color, PageTex_Get(0), x, y, F1_US(221, 222), 30, 0, 192, 222, 223);
         break;
     case PAGE_WIDGET_IMGBTN_4:
         Prim_DrawSprite(color, PageTex_Get(1), x, y, 221, 30, 0, 0, 221, 30);

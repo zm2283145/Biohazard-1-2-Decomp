@@ -58,8 +58,8 @@ u8 Html_MapKeyCode(u8 *key) {
     case 11:
         keyCode = 2;
         break;
-#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
-    case 9:                         /* the US and PAL discs give this key no code */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+    case 9:                         /* US File 1 and File 2's US and PAL discs give this key no code */
         break;
 #else
     case 9:

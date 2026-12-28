@@ -13,6 +13,9 @@
 /* Empties the browser's page, image, history and request lists and links their free nodes.
    File 1 JP/US + File 2 only.
    Both games. */
+#ifdef VERSION_F1_US
+extern s8 D_us_0067C230;
+#endif
 void BrowserCache_Init(void) {
     s32 i;
 
@@ -48,4 +51,7 @@ void BrowserCache_Init(void) {
     memset(BcCurrentPage, 0, sizeof(BcCurrentPage));
     Url_ClearBase();
     clear_form_query();
+#ifdef VERSION_F1_US
+    D_us_0067C230 = 0;
+#endif
 }

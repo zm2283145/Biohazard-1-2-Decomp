@@ -12,7 +12,7 @@ typedef struct {
     s8 step;
     u8 unk_0x10[6];
     s16 timer;                      /* 0x16 */
-    u8 unk_0x18[VER(0x4BF0, F2_WEST(0x4E38, 0x4092)) - 0x18];
+    u8 unk_0x18[VER(F1_US(0x4BF0, 0x3E2A), F2_WEST(0x4E38, 0x4092)) - 0x18];
     u8 level;                       /* 0x4BF0 / 0x4E38: the top information's level */
     u8 unk_level[3];
     char message[1];                /* 0x4BF4 / 0x4E3C */
@@ -94,7 +94,7 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
 #ifdef VERSION_F2
             ui_draw_set_size(0x14);
 #endif
-            draw_lobby_text(F2_US(0xD2, 0xA0), 0x160, 2, gPressCircleText);
+            draw_lobby_text(F1_US(F2_US(0xD2, 0xA0), 0xA0), 0x160, 2, gPressCircleText);
         }
         break;
     case 6:

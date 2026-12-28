@@ -28,8 +28,13 @@ typedef struct {
 typedef struct {
     u8 unk0;
     u8 id;                          /* the number Map_FindLabel looks for */
+#ifdef VERSION_F1_US
+    u8 unk2[0x26];
+    s8 label[0x30];                 /* stored inverted; US File 1 reads the one 0x20 bytes further on */
+#else
     u8 unk2[6];
     s8 label[0x50];                 /* stored inverted */
+#endif
 } MapLabel;
 
 #define MAP_LABEL_COUNT 127

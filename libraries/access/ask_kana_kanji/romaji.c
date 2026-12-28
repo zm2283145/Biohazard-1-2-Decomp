@@ -5,8 +5,7 @@
    Library: not Capcom's code; the game's data holds ACCESS's notice "ASK Copyright (C) ACCESS CO.,LTD.". */
 #include "common.h"
 
-extern u16 wdsbuf[];        /* the text widened to 16 bits */
-extern u8 mem[];            /* the next buffer: wdsbuf ends here */
+extern u16 wdsbuf[0x200];   /* the text widened to 16 bits */
 
 int func_005A3A40(u16 *src, int n, u16 *out, int *cnt);
 int row_cell_to_two_byte_code(int c);
@@ -34,7 +33,8 @@ int convert_command_text_to_external_two_byte_romanization(int *args) {
     }
     p = wdsbuf;
     n = 0;
-    while (!(!*src) && p < (u16 *)mem) {
+    /* The end of wdsbuf, not the buffer after it: on the US discs another variable lies in between. */
+    while (!(!*src) && p < &wdsbuf[0x200]) {
         u8 b = *src++;
 
         *p++ = b | flag;

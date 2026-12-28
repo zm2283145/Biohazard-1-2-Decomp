@@ -9,6 +9,7 @@
    Names: Capcom's, from Monster Hunter's symbol list, where the same functions come in the same order. The code was
    first written from Monster Hunter's decomp (mh1-xbox, MIT licence: LICENSES/borrowed-mh1.txt), src/main/sk/f_sk.c. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
 #include "sce.h"
@@ -316,23 +317,35 @@ void sk_backspace(s32 unused) {
             n = lpSKey->kanaPos;
             if (n != 0) {
                 t = s + n;
-                t[-2] = 0;
+                t[-F1_US(2, 1)] = 0;    /* US File 1 types single bytes */
                 strcat((char *)s, (char *)t);
-                lpSKey->kanaPos -= 2;
+                lpSKey->kanaPos -= F1_US(2, 1);
                 if (lpSKey->kanaPos == 0) {
                     sk_key_repeat(0, 0);
                 }
                 goto done;
             }
         } else {
+#ifdef VERSION_F1_US
+            s = (u8 *)lpSKey->text;
+            n = lpSKey->textPos;
+#else
             n = lpSKey->textPos;
             s = (u8 *)lpSKey->text;
+#endif
             if (n != 0) {
+#ifdef VERSION_F1_US
+                t = s + n;
+                t[-1] = 0;
+                strcat((char *)s, (char *)t);
+                lpSKey->textPos = lpSKey->textPos - 1;
+#else
                 len = sk_letlenB(s, n);
                 t = s + n;
                 t[-len] = 0;
                 strcat((char *)s, (char *)t);
                 lpSKey->textPos = lpSKey->textPos - len;
+#endif
                 if (lpSKey->textPos == 0) {
                     sk_key_repeat(0, 0);
                 }

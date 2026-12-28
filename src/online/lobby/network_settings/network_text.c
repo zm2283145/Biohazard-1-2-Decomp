@@ -2962,7 +2962,7 @@ void draw_help_page(s32 n) {
     s16 x;
     s32 font;
 
-    if (n == 0 || n >= BY_GAME(0x99, F2_WEST(0x9A, 0xAC))) {
+    if (n == 0 || n >= BY_GAME(F1_US(0x99, 0xAB), F2_WEST(0x9A, 0xAC))) {
         return;
     }
     at = D_005E5E90[n].x;
