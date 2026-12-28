@@ -156,7 +156,7 @@ s32 MatchPlayer_GetNamesByCode(s32 id, s32 code, void *name, void *second) {
     if ((u16)code == 0) {
         for (i = 0; i < 4; i++) {
             if (lbShop[i].coded == 0 && (s8)id == lbShop[i].id && lbShop[i].used != 0) {
-                memcpy(name, lbShop[i].name, 8);
+                memcpy(name, lbShop[i].name, MATCH_NAME_LEN);
                 memcpy(second, lbShop[i].second, 0x10);
                 return 1;
             }
@@ -164,7 +164,7 @@ s32 MatchPlayer_GetNamesByCode(s32 id, s32 code, void *name, void *second) {
     } else {
         for (i = 0; i < 4; i++) {
             if (lbShop[i].coded != 0 && (s8)code == lbShop[i].code && lbShop[i].used != 0) {
-                memcpy(name, lbShop[i].name, 8);
+                memcpy(name, lbShop[i].name, MATCH_NAME_LEN);
                 memcpy(second, lbShop[i].second, 0x10);
                 return 1;
             }

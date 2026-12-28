@@ -175,6 +175,9 @@ void init_title_task(Task *t) {
     load_online_overlay(1);
     load_start_sound_bank();
     memset(gBootInfo, 0, sizeof(gBootInfo));
+#elif defined(VERSION_F1_PAL)
+    load_start_sound_bank();
+    memset(gBootInfo, 0, sizeof(gBootInfo));
 #else
     load_netdnas_overlay();
     load_start_sound_bank();
@@ -405,6 +408,17 @@ static inline void DrawPicAt(s32 tex, Sprite2D *s, Sprite2D *src, u32 color) {
     draw_title_picture(tex, s);
 }
 
+#ifdef VERSION_F1_PAL
+/* The same, in the middle of the screen.
+   PAL File 1 only. */
+static inline void DrawPicCentred(s32 tex, Sprite2D *s, Sprite2D *src, u32 color) {
+    *s = *src;
+    s->color = color;
+    s->x = (0x280 - s->w) / 2;
+    draw_title_picture(tex, s);
+}
+#endif
+
 /* The title pictures: the logo (0), or the three title parts (1).
    Both games. */
 void draw_title_logo(TitleWork *w, s32 which) {
@@ -499,7 +513,11 @@ void draw_press_start(TitleWork *w) {
     w->pulsePhase = (w->pulsePhase + 0x300) & 0x7FFF;
     a = 255.0f * flSin(D_00239CB0 * (f32)(u32)(u16)w->pulsePhase / 65536.0f);
     a = (a << 24) | 0xFFFFFF;
+#ifdef VERSION_F1_PAL
+    DrawPicCentred(w->tex[D_0055807D[0]], &s, &gTitleSprites[13], a);
+#else
     DrawPicAt(w->tex[D_0055807D[0]], &s, &gTitleSprites[13], a);   /* D_00558184 */
+#endif
 }
 
 /* Stops the movie: wait 10 frames for it, 1 if none is running.
@@ -730,7 +748,7 @@ extern char D_0056C0D0[];
 /* Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro. It is sub 1
    in File 1 and sub 2 in File 2; both games compile this copy.
    Both games. */
-#ifdef VERSION_F2_PAL
+#if defined(VERSION_F2_PAL) || defined(VERSION_F1_PAL)
 /* A movie's length is in frames at 60 Hz; the 50 Hz picture shows fewer of them. */
 #define SHORTEN_AT_50_HZ(w)                     \
     if (gPictureAt50Hz[0] == 1) {               \
@@ -786,6 +804,7 @@ void run_attract_movies(TitleWork *w) {
             } else {
                 w->timer = 0x45F;
             }
+            SHORTEN_AT_50_HZ(w)
             conditionally_release_stream_start_wait(1);
 #endif
             w->step++;
@@ -964,6 +983,16 @@ s32 is_hdd_option_disabled();
 #define HIGHLIGHT_ENTRY(w) func_005403E0(w)
 #endif
 
+#ifdef VERSION_F1_PAL
+/* The PAL disc has no online play: the cursor passes over entry 1. */
+#define SKIP_ONLINE_ENTRY(w, step)              \
+    if ((w)->cursor == 1) {                     \
+        (w)->cursor step;                       \
+    }
+#else
+#define SKIP_ONLINE_ENTRY(w, step)
+#endif
+
 /* State 1, the main menu: moves the cursor with up and down and, when an entry is confirmed, keeps it as the
    chosen entry for state 2. Cancel, or 0x708 frames (30 seconds) without a button, send the title back to the intro.
    Both games. */
@@ -1063,9 +1092,11 @@ void run_main_menu(TitleWork *w) {
                 request_bank_twelve_sound_by_event(2);
                 HIGHLIGHT_ENTRY(w);
                 w->cursor++;
+                SKIP_ONLINE_ENTRY(w, ++)
             } else if (w->cursor > 0 && SEL_SETTLED(w) && (nav & 1)) {
                 HIGHLIGHT_ENTRY(w);
                 w->cursor--;
+                SKIP_ONLINE_ENTRY(w, --)
                 request_bank_twelve_sound_by_event(2);
             }
         }
@@ -1150,6 +1181,12 @@ void func_005403E0(TitleWork *w) {
 }
 
 
+#ifdef VERSION_F1_PAL
+void draw_menu_caption(void);   /* regional/menus/title_caption_f1.c */
+#endif
+
+#pragma push
+#pragma optimization_level 4
 /* The menu pictures: the frame opens, flashes, the entries appear; then the highlight.
    Both games. */
 void draw_main_menu_entries(TitleWork *w) {
@@ -1167,7 +1204,7 @@ void draw_main_menu_entries(TitleWork *w) {
             w->items[i] = gTitleSprites[j];
             if (i == 3) {
                 w->items[i].color = -1;
-                w->visible[i] = 1;
+                w->visible[i] = JP_PAL_F1(1, 0);
             } else {
                 w->items[i].color = 0xFF555555;
             }
@@ -1175,8 +1212,19 @@ void draw_main_menu_entries(TitleWork *w) {
         w->sel = w->cursor;
         w->blink = 0;
         for (i = 4; i < 10; i++) {
+#ifdef VERSION_F1_PAL
+            if (i == 5) {
+                w->items[i].color = 0;
+                w->visible[i] = 0;
+            } else {
+                w->items[i].color = 0xFF555555;
+                w->visible[i] = 1;
+            }
+            w->items[i].x = (s16)(0x280 - w->items[i].w) / 2;
+#else
             w->items[i].color = 0xFF555555;
             w->visible[i] = 1;
+#endif
         }
         w->step = 3;
         break;
@@ -1234,8 +1282,18 @@ void draw_main_menu_entries(TitleWork *w) {
             w->sel = w->cursor;
             w->blink = 0;
             for (i = 4; i < 10; i++) {
+#ifdef VERSION_F1_PAL
+                if (i == 5) {
+                    w->items[i].color = 0;
+                    w->visible[i] = 0;
+                } else {
+                    w->items[i].color = 0xFF555555;
+                    w->visible[i] = 1;
+                }
+#else
                 w->items[i].color = 0xFF555555;
                 w->visible[i] = 1;
+#endif
             }
         }
         break;
@@ -1266,12 +1324,20 @@ void draw_main_menu_entries(TitleWork *w) {
     for (i = 0; i < 10; i++) {
         if (w->visible[i] && w->itemTex[i] != 0) {
             if (i - 4 >= w->unk20C) {
+#ifdef VERSION_F1_PAL
+                break;
+#else
                 return;
+#endif
             }
             draw_title_picture(w->itemTex[i], &w->items[i]);
         }
     }
+#ifdef VERSION_F1_PAL
+    draw_menu_caption();
+#endif
 }
+#pragma pop
 
 void set_font_square_size(s32 size);
 void set_active_font_cursor_xy(s32 x, s32 y);
@@ -1525,16 +1591,22 @@ void draw_start_submenu(TitleWork *w) {
         w->itemTex[3] = w->tex[D_00558073[0]];
         w->items[3] = gTitleSprites[3];
         w->items[3].color = -1;
-        w->visible[3] = 1;
+        w->visible[3] = JP_PAL_F1(1, 0);
         w->itemTex[4] = w->tex[(&D_00558070[0])[10]];
         w->items[4] = gTitleSprites[10];
         w->items[4].color = 0xFF555555;
         w->visible[4] = 1;
+#ifdef VERSION_F1_PAL
+        w->items[4].x = (s16)(0x280 - w->items[4].w) / 2;
+#endif
         k = (D_00301D7F[0] & 1) ? 11 : 12;
         w->itemTex[5] = w->tex[(&D_00558070[0])[k]];
         w->items[5] = gTitleSprites[k];
         w->items[5].color = 0xFF555555;
         w->visible[5] = 1;
+#ifdef VERSION_F1_PAL
+        w->items[5].x = (s16)(0x280 - w->items[5].w) / 2;
+#endif
         w->sel = w->cursor;
         w->blink = 0;
         w->step = 1;
@@ -1567,6 +1639,9 @@ void draw_start_submenu(TitleWork *w) {
             draw_title_picture(w->itemTex[i], &w->items[i]);
         }
     }
+#ifdef VERSION_F1_PAL
+    draw_menu_caption();
+#endif
 }
 
 #ifdef VERSION_F2
@@ -1727,6 +1802,43 @@ void func_00550D00(void) {
 
 
 
+/* The PAL disc of File 1 draws the select screen's steps from render callbacks, which take no arguments; on the other
+   discs each step draws itself. Its back button there is 0x20. */
+#ifdef VERSION_F1_PAL
+/* The screens' text in the language set. */
+char **get_scenario_text_lines(s32 file);
+char **get_costume_names(void);
+char **get_character_text(void);
+char **get_suspended_game_question(void);
+char **get_difficulty_names(void);
+char **get_partner_choice_text(void);
+char **get_no_items_text(void);
+char *get_plain_yes_no_label_unchecked(s32 no);
+s32 measure_text_width(const char *s);
+void func_1B5090(const char *s);
+extern u16 gOptionsScenario[];         /* the scenario */
+extern u8 gSuspendedScenario[];        /* the scenario of the game the card holds (0: none) */
+s32 func_0034B080(u8 c);
+s32 McActResult(void);
+void draw_scenario_step(void);
+void draw_character_step(void);
+void draw_partner_step(void);
+void draw_difficulty_step(void);
+#define DRAW_STEP(call)
+#define LAST_BREAK return   /* match: the last case returns by itself */
+#define SELECT_BACK 0x20
+#define DRAW_TEXT(s) func_1B5090(s)
+#define CHARACTER_TEXT text
+#define COSTUME_NAMES get_costume_names()
+#else
+#define DRAW_STEP(call) call
+#define LAST_BREAK break
+#define SELECT_BACK PAD_BACK
+#define DRAW_TEXT(s) draw_text_at_cursor((u8 *)(s))
+#define CHARACTER_TEXT D_00558330
+#define COSTUME_NAMES D_00558318
+#endif
+
 /* --- the player select screen (select.tex) --- */
 
 
@@ -1829,9 +1941,16 @@ typedef struct {
     s16 blink;          /* 0x8568 */
     u8 unk856A[2];
     s32 saveTex;        /* 0x856C: save.tm2 */
+#ifdef VERSION_F1_PAL
+    s32 pal_unk8570;
+#endif
 } SelectWork;           /* 0x8570 */
 
 extern SelectWork *D_003065FC[];    /* (Options) */
+#ifdef VERSION_F1_PAL
+static void go_to_character_step(SelectWork *s);
+static void go_to_difficulty_step(SelectWork *s);
+#endif
 extern u32 gOptionsWorkMemory[];            /* (Options) work buffer */
 #ifdef VERSION_F2
 extern s32 D_00559540[27];
@@ -1875,6 +1994,10 @@ char *D_005581A0[68] = {
 };
 #endif      /* the prize pictures' names */
 extern char D_00560130[];           /* "%s%s" */
+#ifdef VERSION_F1_PAL
+extern char D_00556B90[];           /* the picture's path, from its file */
+char **get_prize_picture_files(void);
+#endif
 extern char D_00560140[];           /* "data\rom\tex\etc\prize\" */
 s32 sprintf(char *s, const char *fmt, ...);
 void release_assets_by_key_range(s32 base, s32 n);
@@ -1886,30 +2009,46 @@ void run_collection_menu_task(TitleWork *w);
 
 void request_launch_of_entry_one(TitleWork *w);
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US)
 extern u16 gOptionsScenario[];        /* the scenario */
 #endif
 
 /* Loads the 0x44 prize pictures (resource ids 0x2600 on).
    File 1 only. */
 void load_prize_pictures(void) {
+#ifdef VERSION_F1_PAL
+    char **files;
+#endif
     char name[0x100];
     u32 buf;
     s32 i;
     char *p;
 
-#ifdef VERSION_F1_US
-    gOptionsScenario[0] = 0xFFFF;   /* the US discs first say that no scenario is chosen */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+    gOptionsScenario[0] = 0xFFFF;   /* the US and PAL discs first say that no scenario is chosen */
 #endif
+#ifdef VERSION_F1_PAL
+    buf = gOptionsWorkMemory[0];
+    files = get_prize_picture_files();
+    i = 0;
+#else
     i = 0;
     buf = gOptionsWorkMemory[0];
+#endif
     p = name;
     do {
+#ifdef VERSION_F1_PAL
+        sprintf(name, D_00556B90, *files);
+#else
         sprintf(name, D_00560130, D_00560140, D_005581A0[i]);
+#endif
         if (gfx_decode_image_dispatch(p, (void *)buf, 0x10001, 0) != 0) {
             rescache_alloc_load_variantA(i + 0x2600, buf);
         }
         i++;
+#ifdef VERSION_F1_PAL
+        files++;
+#endif
     } while (i < 0x44);
 }
 
@@ -2105,7 +2244,17 @@ s32 func_0034B080(u8 c);
 /* The select screen: first the save data question, then the screens of the select itself.
    File 1 only. */
 void run_select_state_machine(TitleWork *w) {
+#ifdef VERSION_F1_PAL
+    char buf[16];
+    s32 y;
+    s32 i;
+    char **text;
+    SelectWork *s;
+
+    s = D_003065FC[0];
+#else
     SelectWork *s = D_003065FC[0];
+#endif
 #ifdef VERSION_F1_US
     s32 i;
     s32 y;
@@ -2133,7 +2282,7 @@ void run_select_state_machine(TitleWork *w) {
         AreaFade_ResetAndClearPause();
         if (D_00306659[0] == 3) {
             D_00306659[0] = 0;
-#ifndef VERSION_F1_US
+#if !defined(VERSION_F1_US) && !defined(VERSION_F1_PAL)
             if (!(gBootInfo[1] & 1)) {
                 gHasSuspendedGame[0] = 0;
                 gBootInfo[0x20] = 0;
@@ -2143,7 +2292,7 @@ void run_select_state_machine(TitleWork *w) {
         } else if (gBootInfo[1] & 1) {
             s->state = 6;
         } else {
-#ifndef VERSION_F1_US
+#if !defined(VERSION_F1_US) && !defined(VERSION_F1_PAL)
             gHasSuspendedGame[0] = 0;
 #endif
             AreaFade_Start(10);
@@ -2153,6 +2302,10 @@ void run_select_state_machine(TitleWork *w) {
         break;
     case 1:
         if (--s->timer == 0) {
+#ifdef VERSION_F1_PAL
+            s->pal_unk8570 = gOptions.language;
+            gHasSuspendedGame[0] = 0;
+#endif
             func_001C0940(3, 2);
             s->state++;
         }
@@ -2163,6 +2316,30 @@ void run_select_state_machine(TitleWork *w) {
         if (func_001C0C20() == 0) {
             s->state = 20;
             PatchLoadinDNAS_Init();
+        }
+#elif defined(VERSION_F1_PAL)
+        /* The PAL disc asks what the card held only once the save screen is done. */
+        if (func_001C0C20() == 0) {
+            if (McActResult() == 0) {
+                gOptionsScenario[0] = 0;
+                if (gSuspendedScenario[0] != 0) {
+                    gOptionsScenario[0] = gSuspendedScenario[0];
+                    gHasSuspendedGame[0] = 1;
+                    gBootInfo[0x22] = 1;
+                    s->state++;
+                    s->sel = 0;
+                } else {
+                    s->state = 5;
+                    s->sel = 0;
+                    AreaFade_Start(9);
+                    s->timer = 10;
+                }
+            } else {
+                s->state = 5;
+                s->sel = 0;
+                AreaFade_Start(9);
+                s->timer = 10;
+            }
         }
 #else
         if (func_001C0C20() == 0) {
@@ -2226,10 +2403,59 @@ void run_select_state_machine(TitleWork *w) {
             s->sel = 0;
         } else if (s->pressed & PAD_OK) {
             play_bank_sound_default(0, 0);
+#ifdef VERSION_F1_PAL
+            if (gBootInfo[0x22] == 1) {
+                if (s->sel == 1) {
+                    gBootInfo[0x20] = 0;
+                    gBootInfo[0x22] = 0;
+                } else {
+                    gBootInfo[0x20] = 1;
+                }
+            } else {
+                gBootInfo[0x20] = 0;
+                gBootInfo[0x22] = 0;
+            }
+            s->state = 5;
+            s->sel = 0;
+            AreaFade_Start(9);
+            s->timer = 10;
+#else
             func_001C0940(3, 4);
             s->state = 4;
+#endif
             break;
         }
+#ifdef VERSION_F1_PAL
+        y = 0x90;
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x14);
+        set_active_font_palette_index(0);
+        set_active_font_packed_rgba(0x80808080);
+        set_active_font_cursor_xy(0x64, y);
+        text = get_suspended_game_question();
+        for (i = 0; i < 5; i++) {
+            func_1B5090(text[i]);
+            y += 0x14;
+            set_active_font_cursor_xy(0x64, y);
+        }
+        set_active_font_cursor_xy(0x8C, y - 0x14);
+        if (s->sel == 0) {
+            set_active_font_packed_rgba(0x80000080);
+            strcpy(buf, get_plain_yes_no_label_unchecked(0));
+            func_1B5090(buf);
+            set_active_font_packed_rgba(0x80808080);
+            sprintf(buf, D_005606A8, get_plain_yes_no_label_unchecked(1));
+            func_1B5090(buf);
+        } else {
+            set_active_font_packed_rgba(0x80808080);
+            sprintf(buf, D_005606B0, get_plain_yes_no_label_unchecked(0));
+            func_1B5090(buf);
+            set_active_font_packed_rgba(0x80000080);
+            strcpy(buf, get_plain_yes_no_label_unchecked(1));
+            func_1B5090(buf);
+        }
+        break;
+#else
         set_active_font_draw_order(-2);
         set_font_square_size(0x14);
         set_active_font_palette_index(0);
@@ -2256,6 +2482,7 @@ void run_select_state_machine(TitleWork *w) {
             draw_text_at_cursor((u8 *)D_005606B8);
         }
         break;
+#endif
     case 4:
         if (func_001C0C20() == 0) {
             if (McActResult() == 0) {
@@ -2289,7 +2516,7 @@ void run_select_state_machine(TitleWork *w) {
                 gBootInfo[0x22] = 0;
                 gBootInfo[0x20] = 1;
                 w->unk70 = 1;
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
                 gBootInfo[3] = gOptionsScenario[0];
                 gBootInfo[6] = func_0034B080(gBootInfo[3]);
 #endif
@@ -2430,6 +2657,9 @@ void func_00542F70(TitleWork *w) {
 #ifdef VERSION_F2
     release_selection_textures(0x24);
 #else
+#ifdef VERSION_F1_PAL
+    clear_frame_callbacks();
+#endif
     release_selection_textures(0x1C);
 #endif
 }
@@ -2548,12 +2778,21 @@ typedef struct {
     u16 slot[8][4];         /* 0x58 */
 } SaveFileRec;
 typedef struct {
+#ifdef VERSION_F1_PAL       /* the PAL disc's save is shorter */
+    u8 pad0[0x4C8];
+    s32 itemBits[5][2];     /* 0x4C8: per file, a bit per item */
+    u8 pad4F0[0x66C - 0x4F0];
+    SaveFileRec file[5];    /* 0x66C */
+    u8 pad964[0x2340 - 0x964];
+    s32 fileBits[1];        /* 0x2340: a bit per file that exists */
+#else
     u8 pad0[0x51C];
     s32 itemBits[5][2];     /* 0x51C: per file, a bit per item */
     u8 pad544[0x23A4 - 0x544];
     SaveFileRec file[5];    /* 0x23A4 */
     u8 pad269C[0x4078 - 0x269C];
     s32 fileBits[1];        /* 0x4078: a bit per file that exists */
+#endif
 } SelectSave;
 #define SELECT_SAVE ((SelectSave *)gSystemSave)
 
@@ -2701,7 +2940,11 @@ void build_select_lists(TitleWork *w) {
                 if (k >= n) {
                     s->cur = 0;
                 } else {
+#ifdef VERSION_F1_PAL
+                    s->cur = k;
+#else
                     s->cur = func_0034B080(c);
+#endif
                 }
             }
         } else {
@@ -2742,11 +2985,15 @@ void build_select_lists(TitleWork *w) {
 void Vram_DeleteAllTextures(void);
 void step_scenario_wheel_turn(SelectWork *s, s32 dir);
 void fade_scenario_wheel_arrow(UiElem *e, s32 n);
+#ifndef VERSION_F1_PAL
 void go_to_character_step(SelectWork *s);
+#endif
 void hide_scenario_wheel_arrows(SelectWork *s);
 void show_scenario_wheel(SelectWork *s);
 void show_scenario_item_list(SelectWork *s);
+#ifndef VERSION_F1_PAL
 void draw_scenario_step(SelectWork *s);
+#endif
 
 extern s16 D_005593B0[35], D_00559400[35], D_00559450[35], D_005594A0[35];   /* wheel places */
 
@@ -2871,6 +3118,9 @@ void run_scenario_step(TitleWork *w, SelectWork *s) {
         s->timer2 = 0x14;
         AreaFade_Start(8);
         Vram_DeleteAllTextures();
+#ifdef VERSION_F1_PAL
+        register_unique_render_callback_up(draw_scenario_step);
+#endif
         break;
     case 1:
         if (s->timer2 != 0) {
@@ -2880,7 +3130,7 @@ void run_scenario_step(TitleWork *w, SelectWork *s) {
             show_scenario_item_list(s);
             request_bank_twelve_sound_by_event(2);
             break;
-        } else if (s->pressed & PAD_BACK) {
+        } else if (s->pressed & SELECT_BACK) {
             hide_scenario_wheel_arrows(s);
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
@@ -2965,6 +3215,9 @@ void run_scenario_step(TitleWork *w, SelectWork *s) {
         break;
     case 5:
         if (--s->timer2 == 0) {
+#ifdef VERSION_F1_PAL
+            unregister_render_callback(draw_scenario_step);
+#endif
             if (s->unk24 == 1) {
                 func_00542F70(w);
                 AreaFade_ResetAndClearPause();
@@ -2977,20 +3230,23 @@ void run_scenario_step(TitleWork *w, SelectWork *s) {
         }
         return;
     }
-    draw_scenario_step(s);
+    DRAW_STEP(draw_scenario_step(s));
     return;
 turn:
     hide_scenario_wheel_arrows(s);
     request_bank_twelve_sound_by_event(6);
     s->timer2 = 8;
     start_scenario_wheel_turn(s, s->sub);
-    draw_scenario_step(s);
+    DRAW_STEP(draw_scenario_step(s));
     s->sel = 2;
 }
 
 
 /* Puts the title menu in state 9 with no selection.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+static
+#endif
 void go_to_character_step(SelectWork *s) {
     s->state = 9;
     s->sel = 0;
@@ -3189,12 +3445,27 @@ extern char D_00560720[];       /* no items */
 extern char D_00560740[];       /* "%3d%%" (found) */
 extern char *D_00558410[];      /* debug: file names */
 
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
 void set_active_font_no_shadow(s32 a);
 #endif
 
 /* Draws the scenario wheel (the files), or the item list.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+void draw_scenario_step(void) {
+    /* match: this order of the locals */
+    s32 t;
+    UiElem tmp;
+    char buf[0x10];
+    UiElem *e;
+    char **lines;
+    s32 file;
+    SelectWork *s;
+    s32 i;
+    s32 y;
+
+    s = D_003065FC[0];
+#else
 void draw_scenario_step(SelectWork *s) {
     UiElem tmp;
     char buf[0x10];
@@ -3204,6 +3475,7 @@ void draw_scenario_step(SelectWork *s) {
     s32 t;
     s32 i;
     s32 y;
+#endif
 
     if (s->sel == 3) {
         s->elems[67].visible = 1;
@@ -3276,6 +3548,27 @@ void draw_scenario_step(SelectWork *s) {
             }
             return;
         }
+#elif defined(VERSION_F1_PAL)
+        if (s->sel == 3) {
+            if (s->itemCount[s->cur] == 0) {
+                set_font_square_size(0x14);
+                set_active_font_cursor_xy(0x90, 0xEA);
+                func_1B5090(get_no_items_text()[0]);
+            } else {
+                set_font_square_size(0x14);
+                for (i = s->scroll, y = 0x90; i < s->itemCount[s->cur]; y += 0x14, i++) {
+                    if (i - s->scroll > 11) {
+                        break;
+                    }
+                    set_active_font_cursor_xy(0x38, y);
+                    func_1B5090((char *)decode_event_list_text(s->file[s->cur], (u8)s->items[s->cur][i]));
+                }
+                set_active_font_cursor_xy(0x1F4, 0x6E);
+                sprintf(buf, D_00560740, s->unk83AC[s->file[s->cur]]);
+                func_1B5090((char *)buf);
+            }
+            return;
+        }
 #else
         if (s->sel == 3) {
             file = s->file[s->cur];
@@ -3302,11 +3595,20 @@ void draw_scenario_step(SelectWork *s) {
 #endif
         set_font_square_size(0x14);
         set_active_font_cursor_xy(0x54, 0x12A);
+#ifdef VERSION_F1_PAL
+        for (lines = get_scenario_text_lines(s->file[s->cur]); *lines != NULL;) {
+            func_1B5090(*lines++);
+#else
         for (lines = get_scenario_description_lines(s->file[s->cur]); *lines != NULL;) {
             draw_text_at_cursor((u8 *)*lines++);
+#endif
         }
         if (disabled_feature_query_zero(0) != 0) {
+#ifdef VERSION_F1_PAL
+            func_1B5090(D_00558410[s->file[s->cur]]);
+#else
             draw_text_at_cursor((u8 *)D_00558410[s->file[s->cur]]);
+#endif
         }
     }
 }
@@ -3337,6 +3639,9 @@ u32 D_00559640[20] = {
    Sprite2D_DrawTexRectScreen with its depth passed in.
    Both games. */
 void func_00548EB0(Sprite2D *s, s32 z) {
+#ifdef VERSION_F2_PAL
+    u64 *p;     /* match: PAL steps through the packet's words */
+#endif
     s32 ox;
     s32 oy;
     s32 x;
@@ -3362,6 +3667,23 @@ void func_00548EB0(Sprite2D *s, s32 z) {
         x += ox;
         y += oy;
         flPS2_Mem_move16_16A((u128 *)D_00559640, (u128 *)PS2_SPR(0x70000000), 3);
+#ifdef VERSION_F2_PAL
+        p = (u64 *)PS2_SPR(0x70000018);
+        p[0] = 0x535310;
+        p++;
+        p++;
+        c = convert_color_to_half_intensity(s->color, 0);
+        p[0] = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+                                       ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
+        p[1] = (s64)(s->u0 * 16 + 8) | ((s64)(s->v0 * 16 + 8) << 16);
+        p++;
+        p++;
+        p[0] = ((u64)(u32)z << 32) | ((s64)x | ((s64)y << 16));
+        p[1] = (s64)(s->u1 * 16 + 8) | ((s64)(s->v1 * 16 + 8) << 16);
+        p++;
+        p++;
+        p[0] = ((u64)(u32)z << 32) | ((s64)(x + w) | ((s64)(y + h) << 16));
+#else
         *(u64 *)PS2_SPR(0x70000018) = 0x535310;
         c = convert_color_to_half_intensity(s->color, 0);
         *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
@@ -3370,6 +3692,7 @@ void func_00548EB0(Sprite2D *s, s32 z) {
         *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)z << 32) | ((s64)x | ((s64)y << 16));
         *(u64 *)PS2_SPR(0x70000040) = (s64)(s->u1 * 16 + 8) | ((s64)(s->v1 * 16 + 8) << 16);
         *(u64 *)PS2_SPR(0x70000048) = ((u64)(u32)z << 32) | ((s64)(x + w) | ((s64)(y + h) << 16));
+#endif
         flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     }
 }
@@ -3427,6 +3750,137 @@ void func_0054C240(void) {
 
 /* Draws n of the select screen's pictures: blend mode by kind, mirrored (c) or flipped (d).
    Both games. */
+#ifdef VERSION_F2_PAL    /* match: the same with the sprite's fields through pointers */
+void draw_select_pictures(SelectWork *s, UiElem *e, s32 n) {
+    s32 i;
+    Sprite2D sp;
+    s16 *v0p;
+    Rect2D r;
+    Tri2D tri;
+    s32 tex;
+    s16 *yp;
+    u32 *cp;
+    s16 *wp;
+    s16 *u1p;
+    s16 *hp;
+    s16 *u0p;
+    s16 *v1p;
+
+    begin_render_pass_once();
+    flSetRenderState(0x5F, 5);
+    flSetRenderState(0x60, 0);
+    for (i = 0; i < n; i++, e++) {
+        if (e->visible == 0) {
+            continue;
+        }
+        tex = s->tex[e->page];
+        switch (e->b) {
+        case 0:
+            flSetRenderState(0x63, 0);
+            flSetRenderState(0x6C, 0);
+            set_blend_mode(4, 5);
+            break;
+        case 1:
+            flSetRenderState(0x63, 0);
+            flSetRenderState(0x6C, 0);
+            set_blend_mode(4, 1);
+            break;
+        case 2:
+            flSetRenderState(0x6C, 1);
+            flSetRenderState(0x63, 0x10000);
+            flSetRenderState(0x5E, 0x12);
+            break;
+        case 3:
+        case 4:
+            flSetRenderState(0x6C, 1);
+            flSetRenderState(0x63, 0x10000);
+            set_blend_mode(4, 5);
+            break;
+        }
+        if (tex != 0) {
+            flReloadTexture(1, &tex);
+            flSetRenderState(4, tex);
+            cp = &sp.color;
+            yp = &sp.y;
+            wp = &sp.w;
+            hp = &sp.h;
+            *cp = e->color;
+            sp.x = e->bx;
+            *yp = e->by;
+            *wp = e->bw;
+            *hp = e->bh;
+            if (sp.x < 0x280 && sp.x + *wp > 0 && *yp < 0x1E0 && *yp + *hp > 0) {
+                if (e->c == 1) {
+                    u1p = &sp.u1;
+                    u0p = &sp.u0;
+                    v0p = &sp.v0;
+                    v1p = &sp.v1;
+                    *u1p = e->u0;
+                    *u0p = *u1p + e->u1 - 1;
+                    *v0p = e->v0;
+                    *v1p = *v0p + e->v1 - 1;
+                } else {
+                    u1p = &sp.u1;
+                    u0p = &sp.u0;
+                    v0p = &sp.v0;
+                    v1p = &sp.v1;
+                    *u0p = e->u0;
+                    *v0p = e->v0;
+                    *u1p = *u0p + e->u1 - 1;
+                    *v1p = *v0p + e->v1 - 1;
+                }
+                if (e->d == 0) {
+                    switch (e->b) {
+                    case 2:
+                        func_00548EB0(&sp, -0x18);
+                        break;
+                    case 3:
+                        func_00548EB0(&sp, -0x20);
+                        break;
+                    case 4:
+                        func_00548EB0(&sp, -0x10);
+                        break;
+                    default:
+                        Sprite2D_DrawTexRectScreen(&sp);
+                        break;
+                    }
+                } else {
+                    s16 y;
+                    s16 u;
+                    s16 v;
+
+                    tri.color = *cp;
+                    tri.x0 = sp.x;
+                    tri.y0 = y = *yp;
+                    tri.u0 = u = *u0p;
+                    tri.v0 = v = *v1p;
+                    tri.x1 = sp.x + *wp;
+                    tri.y1 = y;
+                    tri.u1 = *u1p;
+                    tri.v1 = v;
+                    tri.x2 = sp.x;
+                    tri.y2 = y + *hp;
+                    tri.u2 = u;
+                    tri.v2 = *v0p;
+                    Sprite2D_DrawTexTriScreen(&tri);
+                    tri.x0 = sp.x + *wp;
+                    tri.y0 = *yp + *hp;
+                    tri.u0 = *u1p;
+                    tri.v0 = *v0p;
+                    Sprite2D_DrawTexTriScreen(&tri);
+                }
+            }
+        } else {
+            r.x0 = e->bx;
+            r.y0 = e->by;
+            r.x1 = r.x0 + e->bw;
+            r.y1 = r.y0 + e->bh;
+            r.color = e->color;
+            Sprite2D_DrawRectScreen(&r);
+        }
+    }
+}
+#else
 void draw_select_pictures(SelectWork *s, UiElem *e, s32 n) {
     Sprite2D sp;
     Tri2D tri;
@@ -3532,6 +3986,7 @@ void draw_select_pictures(SelectWork *s, UiElem *e, s32 n) {
         }
     }
 }
+#endif
 
 /* --- select step 9: the character (and costume) --- */
 
@@ -3547,7 +4002,9 @@ void start_character_wheel_turn(TitleWork *w, SelectWork *s);
 void step_character_wheel_turn(TitleWork *w, SelectWork *s);
 void reset_character_wheel(TitleWork *w, SelectWork *s);
 void fade_character_arrow(UiElem *e, s32 n);
+#ifndef VERSION_F1_PAL
 void draw_character_step(TitleWork *w, SelectWork *s);
+#endif
 
 /* Hides the arrows and the characters' highlights.
    Both games. */
@@ -3812,8 +4269,8 @@ void step_character_wheel_turn(TitleWork *w, SelectWork *s) {
     s32 n;
 #else
     s32 i;
-    UiElem *e;
     s32 last;
+    UiElem *e;
     s32 n;
 #endif
 
@@ -3935,6 +4392,11 @@ void run_character_step(TitleWork *w, SelectWork *s) {
             s->frames = 0;
             Vram_DeleteAllTextures();
         }
+#ifdef VERSION_F1_PAL
+        unregister_render_callback(draw_difficulty_step);
+        unregister_render_callback(draw_partner_step);
+        register_unique_render_callback_up(draw_character_step);
+#endif
         break;
     case 1:
         if (s->timer2 != 0) {
@@ -3991,7 +4453,7 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                         request_bank_twelve_sound_by_event(2);
                     }
                 }
-                if (s->pressed & PAD_BACK) {
+                if (s->pressed & SELECT_BACK) {
                     func_00545A70(s);
                     request_bank_twelve_sound_by_event(1);
                     s->unk24 = 1;
@@ -4018,11 +4480,15 @@ void run_character_step(TitleWork *w, SelectWork *s) {
         }
         break;
     case 2:
+#ifdef VERSION_F1_PAL
+        n = (s->extraCount != 0) ? 9 : 8;
+#else
         if (s->extraCount != 0) {
             n = 9;
         } else {
             n = 8;
         }
+#endif
         if (--s->timer == 0) {
             if (s->sub == 0) {
                 v = w->cursor - 1;
@@ -4069,6 +4535,25 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                 s->timer2 = 1;
                 s->sel = 5;
             }
+#ifdef VERSION_F1_PAL
+        }
+        if (s->unk24 != 1) {
+            for (e = &s->elems[128], i = 0; i < 128; i++, e++) {
+                switch (i) {
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                    e->visible = 1;
+                    break;
+                default:
+                    e->visible = 0;
+                    break;
+                }
+            }
+        }
+#else
         } else if (s->unk24 != 1) {
             for (e = &s->elems[128], i = 0; i < 128; i++, e++) {
                 switch (i) {
@@ -4085,6 +4570,7 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                 }
             }
         }
+#endif
         break;
     case 4:
         if (--s->timer2 == 0) {
@@ -4096,13 +4582,37 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                 Movie_Destroy();
                 s->timer2 = 10;
             }
+#ifdef VERSION_F1_PAL
+            s->sel++;
+        }
+        if (s->unk24 != 1) {
+            for (e = &s->elems[128], i = 0; i < 128; i++, e++) {
+                switch (i) {
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                    e->visible = 1;
+                    break;
+                default:
+                    e->visible = 0;
+                    break;
+                }
+            }
+        }
+#else
             s->sel++;
             return;
         }
+#endif
         break;
     case 5:
         if (--s->timer2 == 0) {
             if (s->unk24 == 1) {
+#ifdef VERSION_F1_PAL
+                unregister_render_callback(draw_character_step);
+#endif
                 go_to_scenario_step(s);
             } else {
                 if (w->cursor == 8) {
@@ -4133,12 +4643,35 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                 pair += gBootInfo[8] * 2;
                 gBootInfo[0x18] = pair[0];
                 gBootInfo[0x19] = pair[1];
-                draw_character_step(w, s);
+                DRAW_STEP(draw_character_step(w, s));
+#ifdef VERSION_F1_PAL
+                go_to_partner_step(s);
+            }
+            if (s->unk24 != 1) {
+                for (e = &s->elems[128], i = 0; i < 128; i++, e++) {
+                    switch (i) {
+                    case 18:
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                        e->visible = 1;
+                        break;
+                    default:
+                        e->visible = 0;
+                        break;
+                    }
+                }
+            }
+        }
+        break;
+#else
                 go_to_partner_step(s);
                 return;
             }
         }
         return;
+#endif
     case 6:
         if (s->pressed & 0x200) {
             s->sel = 1;
@@ -4155,9 +4688,9 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                 request_bank_twelve_sound_by_event(2);
             }
         }
-        break;
+        LAST_BREAK;
     }
-    draw_character_step(w, s);
+    DRAW_STEP(draw_character_step(w, s));
 }
 
 /* The character wheel at rest, the first character in front. Built at optimization level 4.
@@ -4274,6 +4807,27 @@ s32 strlen(const char *s);
 
 /* Draws the character screen (or the item list, sel 6).
    File 1 only. */
+#ifdef VERSION_F1_PAL
+void draw_character_step(void) {
+    /* match: this order of the locals */
+    s32 j;
+    s32 x;
+    char buf[16];
+    UiElem *e;
+    s32 size;
+    s32 many;
+    s32 n;
+    s32 i;
+    SelectWork *s;
+    s32 k;
+    TitleWork *w;
+    s32 y;
+    s16 *pos;
+    char **text;
+
+    s = D_003065FC[0];
+    w = gTitleWork;
+#else
 void draw_character_step(TitleWork *w, SelectWork *s) {
     char buf[16];
     UiElem *e;
@@ -4286,6 +4840,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
     s32 x;
     s32 y;
     s32 size;
+#endif
 
     if (s->sel == 6) {
         s->elems[189].visible = 1;
@@ -4337,6 +4892,24 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
             draw_text_at_cursor((u8 *)buf);
             set_active_font_no_shadow(1);
         }
+#elif defined(VERSION_F1_PAL)
+        if (s->itemCount[s->cur] == 0) {
+            set_font_square_size(0x14);
+            set_active_font_cursor_xy(0x90, 0xEA);
+            func_1B5090(get_no_items_text()[0]);
+        } else {
+            set_font_square_size(0x14);
+            for (i = s->scroll, y = 0x90; i < s->itemCount[s->cur]; y += 0x14, i++) {
+                if (i - s->scroll > 11) {
+                    break;
+                }
+                set_active_font_cursor_xy(0x38, y);
+                func_1B5090((char *)decode_event_list_text(s->file[s->cur], (u8)s->items[s->cur][i]));
+            }
+            set_active_font_cursor_xy(0x1F4, 0x6E);
+            sprintf(buf, D_00560740, s->unk83AC[s->file[s->cur]]);
+            func_1B5090((char *)buf);
+        }
 #else
         if (s->itemCount[s->cur] == 0) {
             set_font_square_size(0x14);
@@ -4358,12 +4931,24 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
 #endif
         return;
     }
+#ifdef VERSION_F1_PAL
+    for (i = 0, many = 0; i < 8; i++) {
+        if (s->costumes[i] > 1) {
+            many = 1;
+            break;
+        }
+    }
+    if (s->extraCount > 1) {
+        many = 1;
+    }
+#else
     for (i = 0, many = 0; i < 9; i++) {
         if (s->costumes[i] > 1) {
             many = 1;
             break;
         }
     }
+#endif
     e = &s->elems[153];
     pos = many == 0 ? D_00559520[0] : D_00559520[1];
     for (i = 0; i < 5; i++, e++, pos++) {
@@ -4373,7 +4958,11 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
             e->bx = *pos;
         }
     }
+#ifdef VERSION_F1_PAL
+    if ((s->unk24 != 1 && s->sel >= 3) || s->state != 9) {
+#else
     if (s->unk24 != 1 && s->sel >= 3) {
+#endif
         e = &s->elems[146];
         if (w->cursor != 8) {
             e->page = D_00558B28[0].page;
@@ -4431,29 +5020,32 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
         size = pos[2];
         pos += 3;
         set_font_square_size(size);
+#ifdef VERSION_F1_PAL
+        text = get_character_text();
+#endif
         if (w->cursor == 8) {
             if (i != 0) {
                 set_active_font_packed_rgba(0x80000000);
                 set_active_font_cursor_xy(x + 2, y + 2);
-                draw_text_at_cursor((u8 *)D_00558330[i + w->cursor * 5]);
+                DRAW_TEXT(CHARACTER_TEXT[i + w->cursor * 5]);
                 set_active_font_packed_rgba(0x80808080);
                 set_active_font_cursor_xy(x, y);
-                draw_text_at_cursor((u8 *)D_00558330[i + w->cursor * 5]);
+                DRAW_TEXT(CHARACTER_TEXT[i + w->cursor * 5]);
             } else {
                 set_active_font_packed_rgba(0x80000000);
                 set_active_font_cursor_xy(x + 2, y + 2);
-                draw_text_at_cursor((u8 *)get_alternate_character_name(s->extras[w->unkD[0]]));
+                DRAW_TEXT(get_alternate_character_name(s->extras[w->unkD[0]]));
                 set_active_font_packed_rgba(0x80808080);
                 set_active_font_cursor_xy(x, y);
-                draw_text_at_cursor((u8 *)get_alternate_character_name(s->extras[w->unkD[0]]));
+                DRAW_TEXT(get_alternate_character_name(s->extras[w->unkD[0]]));
             }
         } else {
             set_active_font_packed_rgba(0x80000000);
             set_active_font_cursor_xy(x + 2, y + 2);
-            draw_text_at_cursor((u8 *)D_00558330[i + w->cursor * 5]);
+            DRAW_TEXT(CHARACTER_TEXT[i + w->cursor * 5]);
             set_active_font_packed_rgba(0x80808080);
             set_active_font_cursor_xy(x, y);
-            draw_text_at_cursor((u8 *)D_00558330[i + w->cursor * 5]);
+            DRAW_TEXT(CHARACTER_TEXT[i + w->cursor * 5]);
         }
     }
     s->elems[221].visible = 1;
@@ -4477,7 +5069,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
                 x = (0x48 - x * 9) / 2;
                 set_active_font_cursor_xy(x + 0xB0, y);
                 set_font_square_size(0x12);
-                draw_text_at_cursor((u8 *)buf);
+                DRAW_TEXT(buf);
             }
         } else if (s->costumes[w->cursor] > 1) {
             draw_select_pictures(s, &s->elems[182], 2);
@@ -4492,7 +5084,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
                     k++;
                 }
             }
-            draw_text_at_cursor((u8 *)D_00558318[j]);
+            DRAW_TEXT(COSTUME_NAMES[j]);
         }
     }
 }
@@ -4505,8 +5097,20 @@ extern char *D_005595F0[];      /* debug menu texts */
 extern char D_00560810[], D_00560828[], D_00560830[], D_00560848[], D_00560850[], D_00560860[],
     D_00560868[], D_00560870[], D_00560880[], D_00560890[], D_00560898[], D_005608A0[], D_005608D0[],
     D_005608E0[];
+#ifdef VERSION_F1_PAL
+/* Puts the title menu in state 11 with no selection.
+   File 1 only. */
+static void go_to_difficulty_step(SelectWork *s) {
+    s->state = 11;
+    s->sel = 0;
+    s->sub = 0;
+}
+#else
 void go_to_difficulty_step(SelectWork *s);
+#endif
+#ifndef VERSION_F1_PAL
 void draw_partner_step(TitleWork *w, SelectWork *s);
+#endif
 void change_debug_number(TitleWork *w);
 
 typedef struct {
@@ -4563,13 +5167,13 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 s->sel++;
                 break;
             }
-            if (s->pressed & PAD_BACK) {
+            if (s->pressed & SELECT_BACK) {
                 s->sel = 3;
                 break;
             }
             break;
         case 2:
-            if (s->pressed & PAD_BACK) {
+            if (s->pressed & SELECT_BACK) {
                 go_to_character_step(s);
                 break;
             }
@@ -4706,7 +5310,7 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
             if (!(D_00301D7F[0] & 4)) {
                 s->back = 1;
                 go_to_character_step(s);
-                draw_partner_step(w, s);
+                DRAW_STEP(draw_partner_step(w, s));
                 return;
             }
             s->back = 0;
@@ -4726,6 +5330,11 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
             s->timer2 = 3;
             s->sel++;
         }
+#ifdef VERSION_F1_PAL
+        unregister_render_callback(draw_character_step);
+        unregister_render_callback(draw_difficulty_step);
+        register_unique_render_callback_up(draw_partner_step);
+#endif
         break;
     case 1:
         if (--s->timer2 == 0) {
@@ -4756,7 +5365,7 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
             s->anim[2] = 2;
             s->timer2 = 3;
             s->sel++;
-        } else if (s->pressed & PAD_BACK) {
+        } else if (s->pressed & SELECT_BACK) {
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
             s->anim[4] = 2;
@@ -4796,13 +5405,14 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
         }
         break;
     }
-    draw_partner_step(w, s);
+    DRAW_STEP(draw_partner_step(w, s));
     }
 }
 
 
 
 
+#ifndef VERSION_F1_PAL
 /* Puts the title menu in state 11 with no selection.
    File 1 only. */
 void go_to_difficulty_step(SelectWork *s) {
@@ -4810,12 +5420,15 @@ void go_to_difficulty_step(SelectWork *s) {
     s->sel = 0;
     s->sub = 0;
 }
+#endif
 
 /* --- select step 11: the difficulty (gBootInfo[2]) --- */
 
 extern char *D_00559630[];      /* debug: names for gBootInfo[2], the difficulty */
 extern char D_00560930[], D_00560940[], D_00560950[], D_00560970[];
+#ifndef VERSION_F1_PAL
 void draw_difficulty_step(TitleWork *w, SelectWork *s);
+#endif
 
 /* Leaves the select screen with the choices made. */
 #define SELECT_ANIM_OUT(s, w, a, next)  \
@@ -4860,7 +5473,7 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
                     w->cursor = (w->cursor - 1) & 3;
                 }
             }
-            if (w->pressed & PAD_BACK) {
+            if (w->pressed & SELECT_BACK) {
                 go_to_partner_step(s);
                 return;
             }
@@ -4914,6 +5527,10 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
         s->anim[0] = 1;
         s->timer2 = 3;
         s->sel++;
+#ifdef VERSION_F1_PAL
+        unregister_render_callback(draw_partner_step);
+        register_unique_render_callback_up(draw_difficulty_step);
+#endif
         break;
     case 1:
         if (--s->timer2 == 0) {
@@ -4971,7 +5588,7 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
                 SELECT_ANIM_OUT(s, w, 6, s->sel + 1);
                 break;
             }
-        } else if (s->pressed & PAD_BACK) {
+        } else if (s->pressed & SELECT_BACK) {
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
             switch (w->unkD[2]) {
@@ -5021,7 +5638,16 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
                 s->back = 1;
                 go_to_partner_step(s);
             } else {
+#ifdef VERSION_F1_PAL
+                unregister_render_callback(draw_difficulty_step);
+#endif
                 gBootInfo[2] = w->unkD[1];
+#ifdef VERSION_F1_PAL
+                /* with VERY HARD but not HARD to choose, the third row is VERY HARD */
+                if (w->unkD[1] == 2 && w->unkD[2] == 3 && (*(u8 *)D_00301D83 & 8)) {
+                    gBootInfo[2]++;
+                }
+#endif
                 s->timer2 = 0x14;
                 AreaFade_Start(7);
                 s->sel++;
@@ -5045,7 +5671,7 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
         }
         break;
     }
-    draw_difficulty_step(w, s);
+    DRAW_STEP(draw_difficulty_step(w, s));
 }
 #pragma optimization_level reset
 
@@ -5084,6 +5710,25 @@ static inline void SelectOpen(SelectWork *s, s32 n) {
 #pragma optimize_for_size on
 /* Draws the partner screen.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+void draw_partner_step(void) {
+    /* match: this order of the locals */
+    s32 x;
+    s32 i;
+    s32 *an;
+    UiElem *e;
+    char **text;
+    SelectWork *s;
+    TitleWork *w;
+    s32 len;
+    s32 *page;
+    UiElem tmp;
+    u32 *color;
+    s16 *bw;
+
+    s = D_003065FC[0];
+    w = gTitleWork;
+#else
 void draw_partner_step(TitleWork *w, SelectWork *s) {
 #ifdef VERSION_F1_US
     /* match: the disc's code needs this order of the locals */
@@ -5106,6 +5751,7 @@ void draw_partner_step(TitleWork *w, SelectWork *s) {
     s32 i;
     u32 *color;
     s32 *an;
+#endif
 #endif
 
     for (i = 0; i < 5; i++) {
@@ -5181,6 +5827,23 @@ void draw_partner_step(TitleWork *w, SelectWork *s) {
         }
         draw_select_pictures(s, &tmp, 1);
     }
+#ifdef VERSION_F1_PAL
+    text = get_partner_choice_text();
+    if (s->sel == 3) {
+        set_active_font_draw_order(-2);
+        set_active_font_palette_index(0);
+        set_font_square_size(0x18);
+        set_active_font_packed_rgba(0x80808080);
+        len = measure_text_width(text[0]);
+        x = (0x100 - len * 12) / 2;
+        set_active_font_cursor_xy(x + 0x38, 0xB6);
+        func_1B5090(text[0]);
+        len = measure_text_width(text[1]);
+        x = (0x100 - len * 12) / 2;
+        set_active_font_cursor_xy(x + 0x38, 0xE6);
+        func_1B5090(text[1]);
+    }
+#else
     if (s->sel == 3) {
         set_active_font_draw_order(-2);
         set_active_font_palette_index(0);
@@ -5195,6 +5858,7 @@ void draw_partner_step(TitleWork *w, SelectWork *s) {
         set_active_font_cursor_xy(x + 0x38, 0xE6);
         draw_text_at_cursor((u8 *)D_0023A440[1]);
     }
+#endif
 }
 #pragma pop
 
@@ -5202,7 +5866,13 @@ void draw_partner_step(TitleWork *w, SelectWork *s) {
    opening loop is written out. */
 /* Draws the difficulty screen.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+void draw_difficulty_step(void) {
+    SelectWork *s = D_003065FC[0];
+    TitleWork *w = gTitleWork;
+#else
 void draw_difficulty_step(TitleWork *w, SelectWork *s) {
+#endif
     UiElem tmp;
     UiElem *e;
     s32 y;
@@ -5214,6 +5884,9 @@ void draw_difficulty_step(TitleWork *w, SelectWork *s) {
     s16 *bw;
     s32 len;
     s32 *an;
+#ifdef VERSION_F1_PAL
+    char **names;
+#endif
 
     for (i = 0; i < 8; i++) {
         an = &s->anim[i];
@@ -5286,16 +5959,30 @@ void draw_difficulty_step(TitleWork *w, SelectWork *s) {
         tmp.by = s->elems[275 + w->unkD[1] * 2].by;
         draw_select_pictures(s, &tmp, 1);
     }
+#ifdef VERSION_F1_PAL
+    names = get_difficulty_names();
+#endif
     if (s->sel == 5) {
         set_active_font_draw_order(-2);
         set_active_font_palette_index(0);
         set_font_square_size(0x18);
         set_active_font_packed_rgba(0x80808080);
         for (y = 0xB0, i = 0; i < w->unkD[2]; y += 0x30, i++) {
+#ifdef VERSION_F1_PAL
+            if (i == w->unkD[2] - 1 && w->unkD[2] == 3 && (*(u8 *)D_00301D83 & 8)) {
+                i++;
+            }
+            len = measure_text_width(names[i]);
+#else
             len = strlen(D_00559620[i]);
+#endif
             x = (0x100 - len * 12) / 2;
             set_active_font_cursor_xy(x + 0x38, y + 6);
+#ifdef VERSION_F1_PAL
+            func_1B5090(names[i]);
+#else
             draw_text_at_cursor((u8 *)D_00559620[i]);
+#endif
         }
     }
 }
@@ -5317,7 +6004,7 @@ void start_chosen_game(TitleWork *w) {
 #ifdef VERSION_F2_PAL
         free_image_buffer();
 #endif
-#if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
         D_003065C2[0] = 0;
         D_0023BB98 = 0;
 #else
@@ -5339,6 +6026,13 @@ void start_chosen_game(TitleWork *w) {
     }
 }
 
+/* How far the picture can be moved each way. */
+#ifdef VERSION_F1_PAL
+#define ADJUST_MAX 16
+#else
+#define ADJUST_MAX 10
+#endif
+
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -5359,7 +6053,12 @@ typedef struct {
     u8 brightness;      /* 0x11 */
     s8 adjustX;         /* 0x12 */
     s8 adjustY;         /* 0x13 */
+#ifdef VERSION_F1_PAL
+    s8 language;        /* 0x14 */
+    u8 unk15[3];
+#else
     u8 unk14[4];
+#endif
     s32 tex2;           /* 0x18: copies of the title's textures 2 and 3 */
     s32 tex3;           /* 0x1C */
     s32 unk20;          /* 0x20: the sliding puzzle's picture */
@@ -5379,7 +6078,11 @@ typedef struct {
     s32 grid[5][5];     /* 0xD4: per cell, its tile (-1: the hole) */
     s16 u;              /* 0x138: the picture's corner in the texture */
     s16 v;              /* 0x13A */
+#ifdef VERSION_F1_PAL
+    u8 unk13C[0x190 - 0x13C];
+#else
     u8 unk13C[0x188 - 0x13C];
+#endif
 #ifdef VERSION_F2
     u8 f2_unk188[0x198 - 0x190];    /* File 2's offsets from here */
     s32 hits0;                      /* 0x198: get_hits_per_100_shots(0), here func_350660 */
@@ -5401,8 +6104,11 @@ extern u8 gSavedOptions[];
 void func_0054A0C0(void) {
 #ifdef VERSION_F2
     memcpy(gSavedOptions, (u8 *)gDemoWork + 0x14, 0x10);
-#elif defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
-    /* US File 1 v2.00 and the PAL disc keep 8 bytes of options. */
+#elif defined(VERSION_F1_PAL)
+    /* The PAL disc's options end with the language. */
+    memcpy(gSavedOptions, (u8 *)gDemoWork + 0xC, 9);
+#elif defined(VERSION_F1_US_200)
+    /* US File 1 v2.00 keeps 8 bytes of options. */
     memcpy(gSavedOptions, (u8 *)gDemoWork + 0xC, 8);
 #else
     memcpy(gSavedOptions, (u8 *)gDemoWork + 0xC, 0x10);
@@ -5786,6 +6492,9 @@ void func_005498E0(void) {
     gDemoWork->adjustX = gOptions.adjustX;
     gDemoWork->adjustY = gOptions.adjustY;
     gDemoWork->brightness = gOptions.brightness;
+#ifdef VERSION_F1_PAL
+    gDemoWork->language = gOptions.language;
+#endif
     if (gDemoWork->unk2C > 5) {
         gDemoWork->unk2C = 0;
     }
@@ -5797,10 +6506,10 @@ void func_005498E0(void) {
     if (gDemoWork->seVol > 7) {
         gDemoWork->seVol = 7;
     }
-    if (gDemoWork->adjustX < -10 || gDemoWork->adjustX > 10) {
+    if (gDemoWork->adjustX < -ADJUST_MAX || gDemoWork->adjustX > ADJUST_MAX) {
         gDemoWork->adjustX = 0;
     }
-    if (gDemoWork->adjustY < -10 || gDemoWork->adjustY > 10) {
+    if (gDemoWork->adjustY < -ADJUST_MAX || gDemoWork->adjustY > ADJUST_MAX) {
         gDemoWork->adjustY = 0;
     }
     if (gDemoWork->brightness < 0x38 || gDemoWork->brightness > 0xA4) {
@@ -5823,6 +6532,9 @@ void func_00549A50(void) {
     gOptions.adjustX = d->adjustX;
     gOptions.adjustY = d->adjustY;
     gOptions.brightness = d->brightness;
+#ifdef VERSION_F1_PAL
+    gOptions.language = d->language;
+#endif
 }
 
 s32 load_special_item_message_table(u32 addr);
@@ -6257,11 +6969,11 @@ void func_0054BFF0(void *items, s32 n, u32 color);
 void func_0054D050(void) {
 #if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
     /* match: the disc's code needs this order of the locals */
-    Sprite2D *q;
     s32 id;
     s32 tex;
     s32 i;
     s16 u;
+    Sprite2D *q;
     s32 j;
     s32 x;
     s32 y;
@@ -6271,11 +6983,11 @@ void func_0054D050(void) {
 #else
     Sprite2D *q;
     s32 id;
-    s32 x;
-    s32 i;
     s16 u;
+    s32 i;
     s32 j;
     s32 tex;
+    s32 x;
     s32 y;
     s32 size;
     s16 v;

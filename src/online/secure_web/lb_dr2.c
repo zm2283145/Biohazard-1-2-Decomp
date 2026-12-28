@@ -48,9 +48,11 @@ void http_test_06(CpHttp *http) {
         http->buf[size] = 0;
         http->len = size;
         if (http->convert != 0) {
+#ifndef VERSION_F2_PAL    /* no Japanese pages */
             if (is_sjis(http, http->buf, size) == 0) {
                 KanjiEuc2SjisEx(http->buf);
             }
+#endif
             http->len = strlen((char *)http->buf);
         }
     } else {

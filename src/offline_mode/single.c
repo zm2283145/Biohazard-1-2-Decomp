@@ -429,6 +429,9 @@ void flush_and_reset_single_peer_accumulators(void) {
     Msg m;
     MsgQueue *q;
     s32 i;
+#ifdef VERSION_F2_PAL
+    u8 *p;
+#endif
 
     for (i = 0; i < 4; i++) {
         q = &D_0083B930[i];
@@ -441,11 +444,22 @@ void flush_and_reset_single_peer_accumulators(void) {
             }
             break;
         }
+#ifdef VERSION_F2_PAL
+        p = (u8 *)&m;
+        m.type = 0;
+        m.len = (u8)q->count + 4;
+        p++;
+        p++;
+        *p++ = i;
+        *p++ = 0;
+        memcpy(p, q->buf, q->count);
+#else
         m.type = 0;
         m.len = (u8)q->count + 4;
         m.idx = i;
         m.unk3 = 0;
         memcpy(m.data, q->buf, q->count);
+#endif
         wrap_and_append_single_outgoing_message(q->id, &m, 0, 4);
         if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
             draw_debug_text_colored(q->id % 4 * 6 + 0xD, q->id / 4 + 0xC, 0xFFFF0000, D_0083B188, q->id);
@@ -894,6 +908,14 @@ void emit_single_room_owner_deltas(void) {
         b = rb;
         for (j = 0; j < 4; j++, a++, b++) {
             if (*a != *b) {
+#ifdef VERSION_F2_PAL
+                *out++ = i;
+                n++;
+                *out++ = rb[0];
+                *out++ = rb[1];
+                *out++ = rb[2];
+                *out++ = rb[3];
+#else
                 out[0] = i;
                 n++;
                 out[1] = rb[0];
@@ -901,6 +923,7 @@ void emit_single_room_owner_deltas(void) {
                 out[3] = rb[2];
                 out[4] = rb[3];
                 out += 5;
+#endif
                 memcpy(ra, rb, 4);
                 break;
             }
@@ -1431,7 +1454,11 @@ void decrement_room_grid_object_capacity(u8 item);
 /* The first byte of gPlayers's element unk1E2, which the original reaches through its own symbol D_00476FB2. */
 typedef struct {
     u8 v;
+#ifdef VERSION_F1_PAL
+    u8 pad[0x10EF];
+#else
     u8 pad[0x10DF];
+#endif
 } DrawObjByte;
 extern DrawObjByte D_00476FB2[];
 
@@ -1511,11 +1538,19 @@ void apply_single_received_owner_deltas(u8 *data) {
     for (i = 0; i < n; i++) {
         u8 *f = D_0083BD60[p[0]];
 
+#ifdef VERSION_F2_PAL
+        p++;
+        *f++ = *p++;
+        *f++ = *p++;
+        *f++ = *p++;
+        *f++ = *p++;
+#else
         f[0] = p[1];
         f[1] = p[2];
         f[2] = p[3];
         f[3] = p[4];
         p += 5;
+#endif
     }
 }
 

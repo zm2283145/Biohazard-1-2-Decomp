@@ -333,6 +333,38 @@ void MovieSubtitles_RunFrame(void) {
 }
 #endif
 
+#ifdef VERSION_F2_PAL
+extern u8 gOptionsPictureRate[], D_0034363F[];
+
+/* Once a frame: counts frames (two at 30 fps) and runs the notice's timer, a second time when PAL plays at
+   60 Hz.
+   PAL File 2 only. */
+void MovieSubtitles_Tick(void) {
+    u8 *note;
+
+    note = gCollectionWork->unk22C0;
+    gCollectionWork->unk22E0 += 1 << gOptions.halfRate;
+    MovieSubtitles_RunFrame();
+    if (*(s16 *)(note + 8) != 0) {
+        --*(s16 *)(note + 8);
+        if (*(s16 *)(note + 8) <= 0) {
+            *(s16 *)(note + 8) = 0;
+            *(s32 *)(note + 0x10) = 0;
+        }
+    }
+    if (gOptionsPictureRate[0] == 1 && D_0034363F[0] == 4) {
+        gCollectionWork->unk22E0 += 1 << gOptions.halfRate;
+        MovieSubtitles_RunFrame();
+        if (*(s16 *)(note + 8) != 0) {
+            --*(s16 *)(note + 8);
+            if (*(s16 *)(note + 8) <= 0) {
+                *(s16 *)(note + 8) = 0;
+                *(s32 *)(note + 0x10) = 0;
+            }
+        }
+    }
+}
+#else
 /* Once a frame: counts frames (two at 30 fps) and runs the notice's timer.
    File 2 only. */
 void MovieSubtitles_Tick(void) {
@@ -352,6 +384,7 @@ void MovieSubtitles_Tick(void) {
         }
     }
 }
+#endif
 
 /* The message box (its 15 pieces) and its three lines, one of two sets of lines by the box's kind.
    File 2 only. */

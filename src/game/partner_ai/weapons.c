@@ -793,6 +793,16 @@ u8 get_single_inventory_priority_byte(DrawObjFull *obj, u8 slot) {
    weapons that can be loaded (find_compatible_partner_id) into *item, 1; else 0.
    Both games. */
 s32 func_008356E0(DrawObjFull *obj, u8 *item) {
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    /* match: this order sets the registers. */
+    s32 i;
+    s32 n;
+    u8 best = 0;
+    u8 rank = 0xFF;
+    f32 dist = 10000;
+    u8 c;
+    u8 slots[8];
+#else
     u8 rank = 0xFF;
     u8 slots[8];
     s32 i;
@@ -800,6 +810,7 @@ s32 func_008356E0(DrawObjFull *obj, u8 *item) {
     u8 best = 0;
     f32 dist = 10000;
     u8 c;
+#endif
 
     if ((u8)obj->dangerEnemy != 0xFF) {
         dist = gPlayerRelations[obj->kind][(u8)obj->dangerEnemy].dist;

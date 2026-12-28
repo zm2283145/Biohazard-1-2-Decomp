@@ -174,8 +174,10 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     SglPlace *p;
     s32 off;
     SglPlace *base;
+#ifndef VERSION_F2_PAL
     u8 *rv;
     s32 *np;
+#endif
     u8 *wt;
     s32 j;
     u8 *wts;
@@ -199,8 +201,13 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     total = 0;
     base = gPartnerRooms[room].places;
     i = 0;
+#ifdef VERSION_F2_PAL
+#define rv (&D_0048AC10.roomVariant[room])
+#define np (&gPartnerRooms[room].nplaces)
+#else
     rv = &D_0048AC10.roomVariant[room];
     np = &gPartnerRooms[room].nplaces;
+#endif
     for (p = base; i < *np; i++, p++) {
         if (p->used != 0) {
             wt = (u8 *)(off + (s32)p + 0x20);
@@ -247,6 +254,8 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     }
     return pick;
 }
+#undef rv
+#undef np
 
 /* Place `place` of room id's: its point.
    Both games. */
@@ -271,7 +280,9 @@ s8 sort_nearest_active_room_nodes(f32 *pos, s8 who, s32 room, s32 flags) {
     f32 d[0x80];
     s32 out;
     f32 t;
+#ifndef VERSION_F2_PAL
     SglPlace **pl;
+#endif
 #ifdef VERSION_F2
     s32 byHeight;
 #endif
@@ -321,7 +332,11 @@ s8 sort_nearest_active_room_nodes(f32 *pos, s8 who, s32 room, s32 flags) {
         }
     }
     if (flags & 1) {
+#ifdef VERSION_F2_PAL
+#define pl (&gPartnerRooms[room].places)
+#else
         pl = &gPartnerRooms[room].places;
+#endif
         for (i = 0; i < cnt; i++) {
             if (test_nav_segment_collision(pos, (*pl)[idx[i]].pos, (u16 *)&out) == 0) {
                 best = idx[i];
@@ -333,6 +348,7 @@ s8 sort_nearest_active_room_nodes(f32 *pos, s8 who, s32 room, s32 flags) {
     }
     return best;
 }
+#undef pl
 
 #pragma pop
 

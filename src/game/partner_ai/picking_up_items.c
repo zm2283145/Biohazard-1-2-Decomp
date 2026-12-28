@@ -179,6 +179,13 @@ s32 classify_item_capacity_or_combine(DrawObjFull *obj, u8 item, u8 *at) {
 /* match: only -O4 keeps this function's local array addresses as the original does. */
 #pragma push
 #pragma optimization_level 4
+/* How many carried items the plan looks at. */
+#ifdef NETFRONT_REGIONAL
+#define CARRIED_ITEMS 8
+#else
+#define CARRIED_ITEMS 9
+#endif
+
 /* With no room for item: which of the partner's items to give up for it. Items it must keep
    (ItemSlot_GetInfo's byte 0x15) go into keep first; the rest fill the room left in the order its
    character's rules (D_00839D20, rule 0 the weakest weapon) pick. 1 nothing to give up, 2 give up
@@ -218,7 +225,7 @@ s32 plan_single_inventory_keep_or_replace(DrawObjFull *obj, u8 item, u8 *at) {
     }
 #ifdef VERSION_F2
     room = obj->character == 6 ? 8 : 4;
-    count = flatten_single_actor_carried_item_ids(obj, items, 9);
+    count = flatten_single_actor_carried_item_ids(obj, items, CARRIED_ITEMS);
     memset(keep, 0, 9);
 #else
     memset(drop, 0, 9);

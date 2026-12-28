@@ -448,7 +448,11 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
 s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 how) {
     s32 room;
     s32 id;
+#ifdef NETFRONT_REGIONAL
+    s32 type = 0;
+#else
     s32 type;
+#endif
     s32 at;
     SglLink *l;
     s32 dest;

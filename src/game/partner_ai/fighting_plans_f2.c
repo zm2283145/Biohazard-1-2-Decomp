@@ -62,13 +62,20 @@ Zone *find_nearest_kind7_zone(f32 *pos) {
     Vec3 at;
     Vec3 best;
     f32 d;
+#ifndef VERSION_F2_PAL
     f32 *py;
     f32 *pz;
+#endif
 
     best = *(Vec3 *)pos;
     z = gZoneList;
+#ifdef VERSION_F2_PAL
+#define py (&at.y)
+#define pz (&at.z)
+#else
     py = &at.y;     /* match: the original writes the centre's y and z through two pointers it sets up here */
     pz = &at.z;
+#endif
     while (z != NULL) {
         if (z->on == 0) {
             z = z->next;
@@ -102,3 +109,5 @@ Zone *find_nearest_kind7_zone(f32 *pos) {
     *(Vec3 *)pos = best;
     return found;
 }
+#undef py
+#undef pz

@@ -219,7 +219,12 @@ extern s32 D_0023BCC8;
 extern u8 D_0023BCC0;            /* the glow pass (0-7) */
 extern DrawObj *gEnemyList;     /* (GAME.BIN) objects of 0xD90 bytes in use */
 extern DrawObj *gNpcList;     /* (GAME.BIN) objects of 0x1170 bytes in use */
-extern u8 gPlayers[8][0x10E0];
+#ifdef VERSION_F1_PAL
+#define PLAYER_SIZE 0x10F0
+#else
+#define PLAYER_SIZE 0x10E0
+#endif
+extern u8 gPlayers[8][PLAYER_SIZE];
 extern s8 D_0048BF88[];
 extern u8 *D_00360104[];        /* [0]: 16 objects of 0x11A0 bytes */
 
@@ -245,6 +250,13 @@ void func_003419D0(void);
 void Brightness_DrawTint(void);
 void Backdrop_DrawBarsAndFade(void);
 
+/* Where the skinning work area starts in the options' work memory. PAL File 1 has it 1 MB higher. */
+#ifdef VERSION_F1_PAL
+#define SKIN_WORK_AREA 0x3BF000
+#else
+#define SKIN_WORK_AREA 0x2BF000
+#endif
+
 void func_00341B80(void) {
     s8 i;
     DrawObj *enemy;
@@ -254,7 +266,7 @@ void func_00341B80(void) {
 
     begin_render_pass_once();
     /* match: the second offset is added to a byte pointer, so the two constants are not folded into one */
-    area = gOptions.workMemory + 0x2BF000;
+    area = gOptions.workMemory + SKIN_WORK_AREA;
     D_0023BCC4 = (u32)((u8 *)area + 0x10000);
     D_0023BCC8 = 0;
     memset((void *)D_0023BCC4, 0, 0x6000);
@@ -275,7 +287,7 @@ void func_00341B80(void) {
         enemy = gEnemyList;
         npc = gNpcList;
         p = gPlayers[0];
-        for (i = 0; i < 8; i++, p += 0x10E0) {
+        for (i = 0; i < 8; i++, p += PLAYER_SIZE) {
             draw_object_shadow(p);
         }
         while (npc != NULL) {
@@ -445,7 +457,7 @@ s32 Model_GetSkinWorkArea(u8 n) {
     if (n >= 8) {
         return 0;
     }
-    return gOptions.workMemory + 0x2BF000 + (n << 13);
+    return gOptions.workMemory + SKIN_WORK_AREA + (n << 13);
 }
 
 void set_model_render_defaults(void);
@@ -668,7 +680,12 @@ void Character_QueueHeldItemParts(s8 *held, void *tbl, void *obj) {
 }
 #pragma pop
 
-#define OBJ_COLOR(o) ((o)->color[2] | ((o)->color[1] << 8 | ((o)->color[3] << 24 | (o)->color[0] << 16)))
+#ifdef VERSION_F1_PAL       /* the colour sits 8 bytes further on */
+#define COLOR(o) ((o)->color + 8)
+#else
+#define COLOR(o) ((o)->color)
+#endif
+#define OBJ_COLOR(o) (COLOR(o)[2] | (COLOR(o)[1] << 8 | (COLOR(o)[3] << 24 | COLOR(o)[0] << 16)))
 
 /* Draws one object by its kind: players, NPCs and enemies through their model parts (with their lights), the
    room and items through their own routines, and objects with their own model (type 10) through
@@ -810,10 +827,15 @@ void draw_room_parts(void *obj) {
     reset_texture_matrix();
     for (g = 0; g < r->nGroups; g++) {
         scan_sixty_four_auxiliary_lights((f32 *)&D_00470090.groupPos[g], D_00470090.groupArg[g]);
+#ifdef VERSION_F2_PAL
+        for (j = 0; j < r->groupCount[g]; j++) {
+            part = r->groupFirst[g] + j;
+#else
         first = &r->groupFirst[g];
         count = &r->groupCount[g];
         for (j = 0; j < *count; j++) {
             part = *first + j;
+#endif
             if (!(r->partFlags[part] & 1) || (r->partFlags[part] & 0x80)) {
                 continue;
             }
@@ -1566,6 +1588,9 @@ void open_shadow_packet(void) {
    then draws the shadow buffer (the texture at D_003065E6) as a sprite over the frame buffer on screen, blended
    by alpha, with dithering in 16-bit modes; then puts the Z buffer and the depth test back.
    Both games. */
+#ifdef VERSION_F2_PAL
+extern u8 D_0034363E[];     /* not 0: the picture is always drawn into the second buffer */
+#endif
 void func_00348880(u32 alpha) {
     s32 w;
     s32 psm;
@@ -1609,11 +1634,23 @@ void func_00348880(u32 alpha) {
     PutGsReg(0xC0C0C0, 1);
     PutGsReg(xy0, 4);
     PutGsReg(xy1, 4);
+#ifdef VERSION_F2_PAL
+    if (D_0034363E[0] == 0) {
+        if (flPs2State.dispBuffer == 0) {
+            fbp = flPs2State.fbp[0];
+        } else {
+            fbp = flPs2State.fbp[1];
+        }
+    } else {
+        fbp = flPs2State.fbp[1];
+    }
+#else
     if (flPs2State.dispBuffer == 0) {
         fbp = flPs2State.fbp[0];
     } else {
         fbp = flPs2State.fbp[1];
     }
+#endif
     tbw = w / 64;
     PutGsReg((fbp >> 5) | (tbw << 16) | ((u64)psm << 24), 0x4C);     /* FRAME_1 */
     PutGsReg(0x156, 0);                 /* PRIM: a textured, blended sprite */
@@ -1676,8 +1713,13 @@ void compute_shadow_normals(void *obj) {
     s32 k;
     s32 n;
     s32 base;
+#ifdef VERSION_F2_PAL
+    ShadowPoint *points;
+    ShadowPart *part;
+#else
     u16 *nstrips;
     ShadowPoint *points;
+#endif
     ShadowPoint *a;
     ShadowPoint *b;
 
@@ -1689,10 +1731,17 @@ void compute_shadow_normals(void *obj) {
     }
 #endif
     for (i = 0; i < 19; i++) {
+#ifdef VERSION_F2_PAL
+        part = &parts[i];
+        if (part->nstrips != 0) {
+            base = part->first;
+            for (j = 0; j < part->nstrips; base += 0xD, j++) {
+#else
         nstrips = &parts[i].nstrips;
         if (*nstrips != 0) {
             base = parts[i].first;
             for (j = 0; j < *nstrips; base += 0xD, j++) {
+#endif
                 n = 0;
                 for (k = 0; k < 4; k++) {
                     n++;
@@ -1750,6 +1799,9 @@ s32 draw_drop_shadow(DrawObjFull *o) {
     ShadowPart *parts;
     f32 h;
     ShadowPoint *points;
+#ifdef VERSION_F2_PAL
+    ShadowPart *part;
+#endif
     ShadowModel **model;
 
     parts = (*(ShadowModel **)&o->model)->parts;
@@ -1776,12 +1828,20 @@ s32 draw_drop_shadow(DrawObjFull *o) {
     D_0023BCDC = 1.0f / h;
     sceVu0DropShadowMatrix(D_0035C880, D_0035C8C0, 0.0f, D_0023BCDC, 0.0f, 0);
     for (i = 0; i < 19; i++) {
+#ifdef VERSION_F2_PAL
+        part = &parts[i];
+        if (part->nstrips != 0) {
+            k = part->first;
+            flmatCopy((Mat44 *)D_0035D310, (Mat44 *)(*model)->bone[part->bone]);
+            for (j = 0; j < part->nstrips; j++) {
+#else
         u16 *n = &parts[i].nstrips;
 
         if (*n != 0) {
             k = parts[i].first;
             flmatCopy((Mat44 *)D_0035D310, (Mat44 *)(*model)->bone[parts[i].bone]);
             for (j = 0; j < *n; j++) {
+#endif
                 func_00347D60(&points[k]);
                 k += 13;
             }

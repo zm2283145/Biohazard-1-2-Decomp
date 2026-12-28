@@ -78,10 +78,16 @@ void dispatch_received_gameplay_message(s32 n, u8 *m) {
 #endif
                 break;
             case 6:
+#ifdef VERSION_F2_PAL
+                D_0023BB28 = m[4];
+                D_0023BBA0 = *(u16 *)&m[6];
+                gGame.unkC5 = 1;
+#else
                 if (from != gGame.playerNo) {
                     D_0023BB28 = m[4];
                     gGame.unkC5 = 1;
                 }
+#endif
                 break;
             case 7:
                 if (gGame.step == 3) {

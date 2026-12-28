@@ -17,11 +17,21 @@ extern Movie gMovieWork;
 extern Movie *gMovie;       /* the player in use */
 extern u8 gOptionsMovieKind[];         /* movie kind (File 1's gOptionsMovieKind) */
 extern char D_0035F720[], D_0035F890[], D_0035F8A0[], D_0035F8B0[], D_0035F8E0[];
+#ifdef VERSION_F2_PAL
+extern u8 gOptionsPictureRate[];    /* 1: the player chose the 60 Hz picture */
+extern u8 gOptionsLanguage[];
+extern u8 D_0034363F[];
+extern s32 D_007C4FE8;
+extern s32 gRestartFrames;
+extern char gMovieFileName[];
+s32 is_overlay_loaded(s32 n, s32 a);
+#endif
 
 char D_0035F8C8[] = "PS2ys.sfd";
 char D_0035F938[] = "PS2opening.sfd";
 
 s32 lookup_sound_archive_name(const char *name);
+s32 sprintf(char *buf, const char *fmt, ...);
 s32 disabled_feature_query_zero(s32 slot);
 void start_named_AFS_member(s32 a, const char *name);
 void pause_ADXT_channel(s32 n);
@@ -51,7 +61,11 @@ void play_game_over_movie(void) {
     s32 fid;
 
     if (disabled_feature_query_zero(0xE) == 0) {
+#ifdef VERSION_F2_PAL
+        gOptionsMovieKind[0] = 2;
+#else
         gOptionsMovieKind[0] = 0;
+#endif
         gMovie = &gMovieWork;
         if (gMovie->ply == NULL) {
             create_movie_player(0x200, 0x140);
@@ -59,7 +73,12 @@ void play_game_over_movie(void) {
                 return;
             }
         }
+#ifdef VERSION_F2_PAL    /* one film per language */
+        sprintf(gMovieFileName, D_0035F890, gOptionsLanguage[0]);
+        fid = lookup_sound_archive_name(gMovieFileName);
+#else
         fid = lookup_sound_archive_name(D_0035F890);
+#endif
         if (fid == -1) {
             Movie_Destroy();
         } else {
@@ -80,7 +99,11 @@ void play_continue_movie(void) {
     s32 fid;
 
     if (disabled_feature_query_zero(0xE) == 0) {
+#ifdef VERSION_F2_PAL
+        gOptionsMovieKind[0] = 2;
+#else
         gOptionsMovieKind[0] = 0;
+#endif
         gMovie = &gMovieWork;
         if (gMovie->ply == NULL) {
             create_movie_player(0x200, 0x140);
@@ -88,7 +111,12 @@ void play_continue_movie(void) {
                 return;
             }
         }
+#ifdef VERSION_F2_PAL    /* one film per language */
+        sprintf(gMovieFileName, D_0035F720, gOptionsLanguage[0]);
+        fid = lookup_sound_archive_name(gMovieFileName);
+#else
         fid = lookup_sound_archive_name(D_0035F720);
+#endif
         if (fid == -1) {
             Movie_Destroy();
         } else {
@@ -107,6 +135,9 @@ void play_continue_movie(void) {
    File 2 only. */
 void play_survivor_movie(void) {
     s32 fid;
+#ifdef VERSION_F2_PAL
+    char name[0x30];
+#endif
 
     if (disabled_feature_query_zero(0xE) == 0) {
         gOptionsMovieKind[0] = 2;
@@ -117,7 +148,12 @@ void play_survivor_movie(void) {
                 return;
             }
         }
+#ifdef VERSION_F2_PAL    /* one film per language */
+        sprintf(name, D_0035F8C8, gOptionsLanguage[0]);
+        fid = lookup_sound_archive_name(name);
+#else
         fid = lookup_sound_archive_name(D_0035F8C8);
+#endif
         if (fid == -1) {
             Movie_Destroy();
         } else {
@@ -162,7 +198,6 @@ extern char gMovieFileName[];
 extern u16 gOptionsScenario[];        /* the stage */
 extern s32 D_00249690;
 s32 get_stage_list_value(char *name);
-s32 sprintf(char *buf, const char *fmt, ...);
 extern s32 D_0024B044;
 
 /* Starts the title movie: PS2title1_jpn.sfd, then PS2title2_jpn.sfd five times, without looping.
@@ -280,14 +315,24 @@ void func_0034D220(void) {
     }
     gMovie = &gMovieWork;
     if (gMovie->ply == NULL) {
+#ifdef VERSION_F2_PAL
+        create_movie_player(0x180, 0xF0);
+#else
         create_movie_player(0x200, 0x140);
+#endif
         if (gMovie->ply == NULL) {
             return;
         }
     }
+#ifdef VERSION_F2_PAL
+    if (resumed) {
+        goto end;
+    }
+#else
     if (resumed) {
         return;
     }
+#endif
     gMovie->unk91 = 1;
     queued = 0;
     replaced = 0;
@@ -327,6 +372,13 @@ again:
     mwPlyReleaseSeamless(gMovie->ply);
     gMovie->unk91 = 0;
     set_background_colour(0);
+#ifdef VERSION_F2_PAL
+end:
+    if (is_overlay_loaded(2, 0) && gOptionsPictureRate[0] == 1 && D_0034363F[0] == 4 && D_007C4FE8 == 0) {
+        D_007C4FE8 = 1;
+    }
+    gRestartFrames = 1;
+#endif
 }
 
 extern char D_0035F860[], D_0035F880[];

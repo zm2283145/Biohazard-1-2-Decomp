@@ -44,6 +44,12 @@ extern struct sceHTTPHeaderList *D_0023C24C;
 extern struct sceHTTPHeaderList *D_0023C250;
 extern struct sceHTTPHeaderList *D_0023C254;
 extern struct sceHTTPHeaderList *D_0023C258;
+#ifdef VERSION_F2_PAL
+extern struct sceHTTPHeaderList *gHttpLanguageHeader;
+extern char *gHttpLanguages[];             /* by language: the value of Accept-Language */
+extern char gHttpAcceptLanguage[];
+extern unsigned char gAppLanguage;
+#endif
 const char D_00719AF0[1024] = {
     0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x42, 0x45, 0x47, 0x49, 0x4E, 0x20, 0x43, 0x45, 0x52, 0x54, 0x49,
     0x46, 0x49, 0x43, 0x41, 0x54, 0x45, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x0D, 0x0A, 0x4D, 0x49, 0x49,
@@ -230,6 +236,9 @@ int HttpTaskInitialize(void) {
     D_0023C254 = 0;
     D_0023C24C = 0;
     D_0023C250 = 0;
+#ifdef VERSION_F2_PAL
+    gHttpLanguageHeader = 0;
+#endif
     memset(&gBrowserWork->http[0], 0, sizeof(CpHttp));
     CpInetHttpInitialize();
     Browser_InitHeap();
@@ -330,10 +339,18 @@ void http_test_09(CpHttp *http) {
     if (D_0023C250 != 0) {
         sceHTTPFreeHeaderList(D_0023C250);
     }
+#ifdef VERSION_F2_PAL
+    if (gHttpLanguageHeader != 0) {
+        sceHTTPFreeHeaderList(gHttpLanguageHeader);
+    }
+#endif
     D_0023C258 = 0;
     D_0023C254 = 0;
     D_0023C24C = 0;
     D_0023C250 = 0;
+#ifdef VERSION_F2_PAL
+    gHttpLanguageHeader = 0;
+#endif
     if (http->headers != 0) {
         sceHTTPFreeHeaderList(http->headers);
     }
@@ -455,10 +472,18 @@ void http_test_11(CpHttp *http) {
         if (D_0023C250 != 0) {
             sceHTTPFreeHeaderList(D_0023C250);
         }
+#ifdef VERSION_F2_PAL
+        if (gHttpLanguageHeader != 0) {
+            sceHTTPFreeHeaderList(gHttpLanguageHeader);
+        }
+#endif
         D_0023C258 = 0;
         D_0023C254 = 0;
         D_0023C24C = 0;
         D_0023C250 = 0;
+#ifdef VERSION_F2_PAL
+        gHttpLanguageHeader = 0;
+#endif
         if (http->headers != 0) {
             sceHTTPFreeHeaderList(http->headers);
         }
@@ -498,7 +523,11 @@ void http_test_00(CpHttp *http) {
     }
     switch ((unsigned char)BsUrlSchemeGet(http->url)) {
     case 1:
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
+        strncpy(path, http->url + 7, 0xFF);         /* one more slash */
+#else
         strncpy(path, http->url + 6, 0xFF);
+#endif
         path[0xFF] = 0;
         SlashToBackslash(path);
         size = flFileLength(path);
@@ -512,9 +541,11 @@ void http_test_00(CpHttp *http) {
             http->buf[size] = 0;
             http->len = size;
             if (http->convert) {
+#ifndef VERSION_F2_PAL    /* no Japanese pages */
                 if (!is_sjis(http, http->buf, size)) {
                     euc_string_to_sjis_in_place(http->buf);
                 }
+#endif
                 http->len = strlen((char *)http->buf);
             }
             http->state = 0xA;
@@ -540,9 +571,11 @@ void http_test_00(CpHttp *http) {
                 http->buf[size] = 0;
                 http->len = size;
                 if (http->convert) {
+#ifndef VERSION_F2_PAL    /* no Japanese pages */
                     if (!is_sjis(http, http->buf, size)) {
                         euc_string_to_sjis_in_place(http->buf);
                     }
+#endif
                     http->len = strlen((char *)http->buf);
                 }
                 http->state = 0xA;
@@ -904,6 +937,16 @@ void http_test_03(CpHttp *http) {
         http->step++;
         break;
     case 1:
+#ifdef VERSION_F2_PAL
+        if ((gHttpLanguageHeader = sceHTTPAddHeaderList(0, gHttpAcceptLanguage, gHttpLanguages[gAppLanguage])) == 0) {
+            CP_HTTP_END(http, 3, 2, 0xB);
+            return;
+        }
+        if (sceHTTPSetOption(http->client, 5, gHttpLanguageHeader, 2) < 0) {
+            CP_HTTP_END(http, 3, 2, 0xB);
+            return;
+        }
+#endif
         if (http->referer != 0) {
             if ((http->headers = sceHTTPAddHeaderList(0, D_0071FBB0, http->referer)) == 0) {
                 CP_HTTP_END(http, 3, 2, 0xB);

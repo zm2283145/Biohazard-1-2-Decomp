@@ -1776,8 +1776,13 @@ void unlock_collection_entry(struct EntryRecord *r);
 #pragma push
 #pragma optimization_level 4
 void func_0034F0B0(u8 block) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)  /* match: this order sets the registers. */
+    s32 i;
+    DrawObjFull *p;
+#else
     DrawObjFull *p;
     s32 i;
+#endif
     GameState *g = &gGame;
     SystemSave *save = &gSystemSave;
     ScoreRecords *rec = &gScoreRecords;
@@ -2047,6 +2052,9 @@ s32 func_0034FDF0(u8 k) {
     if (!(flFraction(total) < 0.5f)) {
         score++;
     }
+#ifdef VERSION_F2_PAL
+    score = FROM_0_TO(score, 99999999);
+#endif
     return score;
 }
 
@@ -2103,6 +2111,9 @@ s32 func_003501F0(u8 k) {
     if (!(flFraction(total) < 0.5f)) {
         score++;
     }
+#ifdef VERSION_F2_PAL
+    score = FROM_0_TO(score, 99999999);
+#endif
     return score;
 }
 
@@ -2459,6 +2470,12 @@ typedef struct {
 
 #define REC(at, member) (save->player1[at].member | save->player0.stage[at].member)
 
+#ifdef VERSION_F2_PAL
+#define MY_CHARACTER gPlayers[gGame.playerNo].unkB98
+#else
+#define MY_CHARACTER (*(u8 *)(u32)&gPlayers[gGame.playerNo].unkB98)
+#endif
+
 /* Goes through every unlock list's entries (D_0035DA40: a mode word, then a condition per word: kind, a, b in its
    bytes; kind 0xFF ends) and sets the save's fresh bit of each whose conditions hold (mode 0: all of them, else any),
    noting the entry's kind in D_0038AE28 when the bit is new.
@@ -2668,7 +2685,7 @@ void func_003512D0(SystemSave *sys) {
                     }
                     break;
                 case 16:
-                    if (a == *(u8 *)(u32)&gPlayers[gGame.playerNo].unkB98 && gScoreRecords.unk46 != 0) {
+                    if (a == MY_CHARACTER && gScoreRecords.unk46 != 0) {
                         ok = 1;
                     }
                     break;
@@ -2678,7 +2695,7 @@ void func_003512D0(SystemSave *sys) {
                     }
                     break;
                 case 18:
-                    if (a == *(u8 *)(u32)&gPlayers[gGame.playerNo].unkB98 && gBootInfo.file == b &&
+                    if (a == MY_CHARACTER && gBootInfo.file == b &&
                         gScoreRecords.unk46 != 0) {
                         ok = 1;
                     }

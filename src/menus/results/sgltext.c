@@ -276,6 +276,31 @@ SglSprite D_0083A880[2] = {
     { 113, 0, 0, 432, 396, 160, 32 },
     { 16, 0, 0, 455, 401, 112, 24 },
 };
+#ifdef VERSION_F1_PAL   /* the texts and pictures come in the chosen language */
+extern u8 gOptionsLanguage[];
+extern char *D_00206A50[];              /* per language, the letters its file names end with */
+/* A sprite as three pairs of halfwords (picture, place, size), the way it is copied. */
+typedef struct {
+    SglPos p[3];
+} SpritePairs;
+extern SpritePairs D_0072B320;          /* the note's title */
+extern SglSprite D_0072B32C[];
+extern s32 D_0072B340[];                /* per language, the title's width on the screen */
+extern s32 D_0072B360[];                /* and in its picture */
+#define NOTE_TITLE 0
+#define CURSOR_SPRITES 5
+#define TEXT_LENGTH(s) measure_text_width(s)
+s32 measure_text_width(const char *s);
+char **get_results_page_text(s32 n);
+s32 load_event_list_text(void *to);
+s32 load_nwfact_text(void *to);
+u8 *func_006AF580(void);
+void func_006AF590(void);
+void func_006AFDE0(s32 n);
+#else
+#define CURSOR_SPRITES 2
+#define TEXT_LENGTH(s) strlen(s)
+#endif
 extern Entry358F00 D_00358F00[];        /* ends with id 999 */
 
 extern u8 *gOptionsWorkMemory[];            /* (Options) work buffer */
@@ -526,6 +551,9 @@ SglSprite D_0083AF0C[21] __attribute__((aligned(4))) = {
 /* Loads the screen's six pictures (result.tex).
    File 1 only. */
 void load_result_texture_six_views(void) {
+#ifdef VERSION_F1_PAL
+    char name[0x100];
+#endif
     u8 *buf;
     u8 *unpacked;
     u32 *t;
@@ -534,18 +562,28 @@ void load_result_texture_six_views(void) {
     set_current_asset_registry_key(0x2600);
     buf = gOptionsWorkMemory[0];
     unpacked = (u8 *)((u32)buf + 0x100000);     /* match: integer arithmetic */
+#ifdef VERSION_F1_PAL
+    sprintf(name, D_0083B600, D_00206A50[gOptionsLanguage[0]]);
+    if (gfx_decode_image_dispatch(name, buf, 1, 0) != 0) {
+#else
     if (gfx_decode_image_dispatch(D_0083B600, buf, 1, 0) != 0) {
+#endif
         lz_decompress_halfwords(buf, unpacked);
         for (t = gSglText->tex, i = 0; i < 6; i++, t++) {
             rescache_alloc_load_variantA(i + 0x2600, (u32)(unpacked + D_0083B010[i]));
             *t = rescache_lookup_current(i + 0x2600);
         }
+#ifdef VERSION_F1_PAL
+        func_006AF590();
+        func_006AFDE0(-1);
+#else
         D_0048C00E[0] = 0;
         D_0048C00C[0] = 0;
         D_0048C00D[0] = 0;
         D_0048BF88[0] = 0;
         D_0048C02A[0] = 0;
         load_item_message_files(0);
+#endif
     }
 }
 
@@ -556,6 +594,16 @@ void init_single_text_screen(void) {
 
     gSglText = D_003065F4[0];
     memset(gSglText, 0, sizeof(SglText));
+#ifdef VERSION_F1_PAL
+    gSglText->text = (void *)D_003065FC[0];
+    n = load_event_list_text(gSglText->text);
+    gSglText->notes = (void *)((u8 *)gSglText->text + n);
+    load_nwfact_text(gSglText->notes);
+    func_001D6CF0();
+    load_result_texture_six_views();
+    gSglText->unk90 = func_006AF580();
+    func_0034BBC0(0);
+#else
     load_result_texture_six_views();
     gSglText->text = (void *)D_003065FC[0];
     n = gfx_decode_image_dispatch(D_0083B630, gSglText->text, 1, 0);
@@ -565,6 +613,7 @@ void init_single_text_screen(void) {
     gfx_decode_image_dispatch(D_0083B690, gSglText->notes, 1, 0);
     func_001D6CF0();
     func_0034BBC0(1);
+#endif
 }
 
 /* Draws the results screen: its pictures, the share of items found, the five items from the top one
@@ -581,6 +630,9 @@ void draw_single_item_list_page(void) {
     s32 k;              /* an item, then a fact's index */
     char *line;
     s32 chapter;
+#ifdef VERSION_F1_PAL
+    char **texts;
+#endif
 
     /* match: this declaration order. */
     flSetRenderState(0x6C, 0);
@@ -598,7 +650,12 @@ void draw_single_item_list_page(void) {
     set_active_font_packed_rgba(0x80808080);
     set_font_square_size(0x14);
     set_active_font_palette_index(0);
+#ifdef VERSION_F1_PAL
+    texts = get_results_page_text(0);
+    sprintf(buf, D_0083B760, texts[10], func_0034D570());
+#else
     sprintf(buf, D_0083B760, func_0034D570());
+#endif
     set_active_font_cursor_xy(D_0083AEC0[0].x, D_0083AEC0[0].y);
     draw_text_at_cursor(buf);
     set_font_square_size(0x12);
@@ -663,6 +720,10 @@ void draw_results_note(void) {
     s32 y;
     char *s;
     s32 n;
+#ifdef VERSION_F1_PAL
+    SglSprite title;
+    s32 v;      /* its width, then its place */
+#endif
 
     flSetRenderState(0x6C, 0);
     draw_single_sprites(D_0083ABB8, 1, 0x30000060, 0);
@@ -670,7 +731,19 @@ void draw_results_note(void) {
     draw_menu_backdrop_and_border();
     flSetRenderState(0x6C, 0);
     draw_single_sprites(D_0083ABB8, 1, 0, 0);
+#ifdef VERSION_F1_PAL
+    draw_single_sprites(D_0083AF0C, 0x13, 0xFFFFFFFF, 0);
+    D_0083A2A0[NOTE_TITLE].w = D_0072B360[gOptionsLanguage[0]];
+    *(SpritePairs *)&title = D_0072B320;
+    v = D_0072B340[gOptionsLanguage[0]];
+    title.w = v;
+    v = (0x280 - v) / 2;
+    title.x = v;
+    draw_single_sprites(&title, 1, 0xFFFFFFFF, 0);
+    draw_single_sprites(D_0072B32C, 1, 0xFFFFFFFF, 0);
+#else
     draw_single_sprites(D_0083AF0C, 0x15, 0xFFFFFFFF, 0);
+#endif
     set_active_font_draw_order(-2);
     set_active_font_packed_rgba(0x80808080);
     set_font_square_size(0x14);
@@ -679,7 +752,7 @@ void draw_results_note(void) {
     for (s = get_results_note_text(gSglText->note), n = 0; *s != 0; s++) {
         if (*s == '\n') {
             line[n] = 0;
-            set_active_font_cursor_xy(Centred(strlen(line)), y);
+            set_active_font_cursor_xy(Centred(TEXT_LENGTH(line)), y);
             draw_text_at_cursor(line);
             y += 0x18;
             n = 0;
@@ -729,8 +802,20 @@ void draw_single_sprites(SglSprite *s, s32 n, u32 color, s32 opaque) {
     for (i = 0; i < n; i++, s++) {
         if (s->kind == 0) {
             d = &D_0083A2A0[s->id];
+#ifdef VERSION_F1_PAL
+            qp = &q;
+            if (s->id == 1) {   /* the title is wider in one language */
+                if (gOptionsLanguage[0] == 1) {
+                    d->w = 0xC8;
+                } else {
+                    d->w = 0xC0;
+                }
+            }
+            tex = gSglText->tex[d->tex];
+#else
             tex = gSglText->tex[d->tex];
             qp = &q;   /* match: the local's address is taken here, as the matching code has it; not retried without */
+#endif
             if (tex != 0) {
                 if (opaque == 0) {
                     set_blend_mode(4, 5);
@@ -851,6 +936,6 @@ void draw_animated_cursor(void) {
     pic.w = 0x20;
     pic.h = 0x20;
     draw_single_sprites_one_picture(D_0083A898, &pic, 1, 0xFF804000, 0);
-    draw_single_sprites(D_0083A880, 2, 0xFFFFFFFF, 0);
+    draw_single_sprites(D_0083A880, CURSOR_SPRITES, 0xFFFFFFFF, 0);
     gSglText->anim = (gSglText->anim + 1) & 0x1F;
 }

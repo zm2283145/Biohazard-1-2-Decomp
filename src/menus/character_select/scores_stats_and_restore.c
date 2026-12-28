@@ -1,8 +1,24 @@
 /* BOTH GAMES | menus > character select > scores_stats_and_restore.c */
 #include "common.h"
+#ifdef VERSION_F1_PAL
+#include "pal_save.h"
+#endif
 #include "world_state.h"
 #include "object.h"
 #include "syssave.h"
+#ifdef VERSION_F1_PAL
+/* The PAL disc's save has its own, shorter layout. */
+#define SystemSave PalSave
+#define DESCRIPTIONS unk20
+#define MONEY money
+#define SINGLE_FILE 0       /* the file with the records of single play: the only one here */
+#define SLOT 0
+#else
+#define DESCRIPTIONS unk24
+#define MONEY unk41B4
+#define SINGLE_FILE 1
+#define SLOT slot
+#endif
 #include "recordlog.h"
 #include "game.h"
 
@@ -501,24 +517,35 @@ void func_0034D9C0(void);
 #pragma optimization_level 4
 void func_0034BBC0(u8 file) {
     SystemSave *save = &gSystemSave;
+#ifndef VERSION_F1_PAL
     DrawObjFull *me;
     DrawObjFull *p;
+#endif
     GameState *g = &gGame;
+#ifndef VERSION_F1_PAL
     s32 slot;
+#endif
     SystemSave *sv = &gSystemSave;
     ItemRecords *rec = &gScoreRecords;
+    SaveRecord *r;
     u16 scn;
     s32 i;
     s32 n;
     u32 *time;
+#ifndef VERSION_F1_PAL
     ClearRun *run;
-    SaveRecord *r;
+#endif
 
     gScoreRecords.unk55 = 0;
     gScoreRecords.unk56 = 0;
     gScoreRecords.unk58 = 0;
+#ifndef VERSION_F1_PAL
     me = &gPlayers[gGame.playerNo];
+#endif
     scn = D_002F88B6[0];
+#ifdef VERSION_F1_PAL      /* no network play: one score, and no runs of cleared scenarios */
+    rec->total = func_0034CAD0(scn);
+#else
     if (file == 0) {
         slot = D_008B90A3[0];
     } else {
@@ -561,6 +588,7 @@ void func_0034BBC0(u8 file) {
     } else {
         rec->total = func_0034CAD0(scn);
     }
+#endif
     save->file[file].unk0 += g->playFrames;
     save->file[file].unk0 = AT_MOST(save->file[file].unk0, 0x405F76F8);
     save->file[file].unk4 += rec->unk0;
@@ -596,19 +624,19 @@ void func_0034BBC0(u8 file) {
             FROM_0_TO(save->file[file].unk1CD0[gPlayers[gGame.playerNo].unkB98], 9999);
     }
     for (i = 0; i < D_0048AC10.fileCount; i++) {
-        gSystemSave.unk24[0][D_0048AC10.files[i] / 32] |= 1 << (D_0048AC10.files[i] % 32);
+        gSystemSave.DESCRIPTIONS[0][D_0048AC10.files[i] / 32] |= 1 << (D_0048AC10.files[i] % 32);
     }
     gSystemSave.itemBits[scn][0] |= rec->found[0];
     gSystemSave.itemBits[scn][1] |= rec->found[1];
     gSystemSave.itemCount[scn] = D_003896A4[0];
     gSystemSave.value += rec->total;
     gSystemSave.value = AT_MOST(gSystemSave.value, 0x3B9AC9FF);
-    gSystemSave.unk41B4 += rec->total;
-    gSystemSave.unk41B4 = AT_MOST(gSystemSave.unk41B4, 0x3B9AC9FF);
+    gSystemSave.MONEY += rec->total;
+    gSystemSave.MONEY = AT_MOST(gSystemSave.MONEY, 0x3B9AC9FF);
     r = &save->file[file].record[scn];
     r->unk0++;
     r->unk0 = FROM_0_TO(r->unk0, 9999);
-    if (file == 1) {
+    if (file == SINGLE_FILE) {
         time = &sv->file[file].unk0;
         for (i = 1; i <= 4; i++) {
             if (*time >= D_00359B20[i]) {
@@ -619,11 +647,13 @@ void func_0034BBC0(u8 file) {
             }
         }
     }
+#ifndef VERSION_F1_PAL
     if (file == 0 && get_session_mode_byte() == 1) {
         func_822D60(0);
     }
+#endif
     if (rec->unk46 != 0) {
-        if (file == 1) {
+        if (file == SINGLE_FILE) {
             if (scn > 0) {
                 save->file[file ^ 1].unk1CC8[scn >> 5] |= 1 << (scn % 32);
                 save->file[file].unk1CC8[scn >> 5] |= 1 << (scn % 32);
@@ -631,13 +661,13 @@ void func_0034BBC0(u8 file) {
         } else {
             if (scn > 0) {
                 save->file[file].unk1CC8[scn >> 5] |= 1 << (scn % 32);
-                if (!(save->file[1].unk1CC8[scn >> 5] & (1 << (scn % 32)))) {
+                if (!(save->file[SINGLE_FILE].unk1CC8[scn >> 5] & (1 << (scn % 32)))) {
                     rec->unk58 |= 1 << (scn + 4);
                 }
                 save->file[file ^ 1].unk1CC8[scn >> 5] |= 1 << (scn % 32);
             }
         }
-        if (file == 1) {
+        if (file == SINGLE_FILE) {
             if (scn < 4) {
                 n = scn + 1;
                 if (!(save->file[file].unk1CC8[n >> 5] & (1 << (n % 32)))) {
@@ -660,20 +690,22 @@ void func_0034BBC0(u8 file) {
         }
         r->unk2++;
         r->unk2 = FROM_0_TO(r->unk2, 9999);
-        if (r->unk4[gGame.difficulty % 4][slot] != 0) {
-            if (g->playFrames < r->unk4[gGame.difficulty % 4][slot]) {
-                r->unk4[gGame.difficulty % 4][slot] = g->playFrames;
-                r->unk4[gGame.difficulty % 4][slot] = AT_MOST(r->unk4[gGame.difficulty % 4][slot], 0x405F76F8);
+        if (r->unk4[gGame.difficulty % 4][SLOT] != 0) {
+            if (g->playFrames < r->unk4[gGame.difficulty % 4][SLOT]) {
+                r->unk4[gGame.difficulty % 4][SLOT] = g->playFrames;
+                r->unk4[gGame.difficulty % 4][SLOT] = AT_MOST(r->unk4[gGame.difficulty % 4][SLOT], 0x405F76F8);
                 rec->unk56 = 1;
             }
         } else {
-            r->unk4[gGame.difficulty % 4][slot] = g->playFrames;
-            r->unk4[gGame.difficulty % 4][slot] = AT_MOST(r->unk4[gGame.difficulty % 4][slot], 0x405F76F8);
+            r->unk4[gGame.difficulty % 4][SLOT] = g->playFrames;
+            r->unk4[gGame.difficulty % 4][SLOT] = AT_MOST(r->unk4[gGame.difficulty % 4][SLOT], 0x405F76F8);
             rec->unk56 = 1;
         }
+#ifndef VERSION_F1_PAL
         if (file == 0 && get_session_mode_byte() == 1) {
             func_822D60(g->playFrames);
         }
+#endif
         if (gPlayers[gGame.playerNo].unkBB4 != 0) {
             r->count[8][gGame.difficulty % 4]++;
             r->count[8][gGame.difficulty % 4] = FROM_0_TO(r->count[8][gGame.difficulty % 4], 9999);
@@ -685,8 +717,8 @@ void func_0034BBC0(u8 file) {
     } else {
         rec->unk44 = rec->unk45 = 1;
     }
-    if (r->unk24[gGame.difficulty % 4][slot] < rec->total) {
-        r->unk24[gGame.difficulty % 4][slot] = rec->total;
+    if (r->unk24[gGame.difficulty % 4][SLOT] < rec->total) {
+        r->unk24[gGame.difficulty % 4][SLOT] = rec->total;
         rec->unk55 = 1;
     }
     copy_record_log();
@@ -705,6 +737,12 @@ s32 func_0034CA70(void) {
     }
     return gSystemSave.file[1].record[D_002F88B6[0]].unk2 != 1;
 }
+#endif
+
+#ifdef VERSION_F1_PAL
+#define SCORE_NETWORK 0
+#else
+#define SCORE_NETWORK 1     /* get_play_time_factor's mode for this score */
 #endif
 
 /* The other score: calc_scenario_score's sum scaled by D_00359B50, D_00359B70, the flags, the time factor
@@ -754,7 +792,7 @@ s32 func_0034CAD0(u8 k) {
     }
     group = D_00359B70[down];
     share = D_00359B40[flags];
-    time = get_play_time_factor(1, k);
+    time = get_play_time_factor(SCORE_NETWORK, k);
     rate = (gGame.unkC6 & 1) ? D_00239CF0 : 1.0f;
     total = rate * (share * (time * (scale * (group * (extra + (points + facts))))));
     score = total;
@@ -1057,7 +1095,7 @@ f32 get_play_time_factor(u8 mode, u8 k) {
     D_003896A7[0] = 0;
     if (D_00389696[0] != 0) {
         D_003896A7[0]++;
-        if (mode == 1) {
+        if (mode == SCORE_NETWORK) {
             p = D_00359DB0[k];
         } else if (gFilesFromHddOption[0] != 0) {
             p = D_00359DF0[k];
@@ -1069,7 +1107,7 @@ f32 get_play_time_factor(u8 mode, u8 k) {
             D_003896A7[0]++;
         }
     }
-    return mode == 1 ? D_00359D70[D_003896A7[0]] : D_00359D90[D_003896A7[0]];
+    return mode == SCORE_NETWORK ? D_00359D70[D_003896A7[0]] : D_00359D90[D_003896A7[0]];
 }
 
 #ifndef VERSION_F2
@@ -1108,7 +1146,9 @@ void func_0034D9C0(void) {
     u8 all;
     s32 i;
     SaveRecord *r0;
+#ifndef VERSION_F1_PAL
     SaveRecord *r1;
+#endif
     s32 j;
     s32 w;
     u16 any;
@@ -1118,13 +1158,18 @@ void func_0034D9C0(void) {
 
     memset(D_0035D370, 0, 0x74);
     D_0035D370[0] = 1;
+#ifdef VERSION_F1_PAL
+    D_0035D370[1] = 0;
+    D_0035D370[2] = 0;
+#else
     D_0035D370[1] = gSystemSave.unk4[0x19];
     D_0035D370[2] = gSystemSave.unk4[0x1A];
+#endif
     for (j = 0; j < 11; j++) {
         q = D_00359E90[j];
         ok = 1;
         for (; (w = *q) != 0xFFFF; q++) {
-            if (!(gSystemSave.unk24[0][(u16)w / 32] & (1 << (w % 32)))) {
+            if (!(gSystemSave.DESCRIPTIONS[0][(u16)w / 32] & (1 << (w % 32)))) {
                 ok = 0;
                 break;
             }
@@ -1135,7 +1180,7 @@ void func_0034D9C0(void) {
     for (j = 0; j <= 12; j++) {
         ok = 1;
         for (i = 1; i <= 20; i++) {
-            if (!(gSystemSave.unk24[0][(i + j * 20 - 1) / 32] & (1 << ((i + j * 20 - 1) % 32)))) {
+            if (!(gSystemSave.DESCRIPTIONS[0][(i + j * 20 - 1) / 32] & (1 << ((i + j * 20 - 1) % 32)))) {
                 ok = 0;
                 all = 0;
                 break;
@@ -1150,19 +1195,31 @@ void func_0034D9C0(void) {
     for (i = 0; i < 5; i++) {
         r0 = &gSystemSave.file[0].record[i];
         w = anyC = anyD = full = anyB = 0;
+#ifndef VERSION_F1_PAL
         r1 = &gSystemSave.file[1].record[i];
+#endif
         for (j = 0; j < 9; j++) {
+#ifdef VERSION_F1_PAL
+            any = r0->count[j][0] | r0->count[j][1] | r0->count[j][2] | r0->count[j][3];
+#else
             any = r0->count[j][0] | r0->count[j][1] | r0->count[j][2] | r0->count[j][3] | r1->count[j][0] |
                   r1->count[j][1] | r1->count[j][2] | r1->count[j][3];
+#endif
             if (any != 0 && j < 8) {
                 D_0035D370[0x1B + n] = 1;
                 full++;
                 perSlot[j]++;
             }
             w = (u16)(w | any);
+#ifdef VERSION_F1_PAL
+            anyC |= r0->count[j][2];
+            anyD |= r0->count[j][3];
+            anyB |= r0->count[j][1];
+#else
             anyC |= r0->count[j][2] | r1->count[j][2];
             anyD |= r0->count[j][3] | r1->count[j][3];
             anyB |= r0->count[j][1] | r1->count[j][1];
+#endif
             if (j < 8) {
                 n++;
             }
@@ -1224,10 +1281,16 @@ void func_0034D9C0(void) {
         }
     }
     if (D_00389698[1] & 0x800) {
-        D_0035D370[0x6A + D_00477968[gGamePlayerNo[0] * 0x10E0]] = 1;
+        D_0035D370[0x6A + D_00477968[gGamePlayerNo[0] * sizeof(DrawObjFull)]] = 1;
     }
     add_found_documents_to_save();
 }
+#endif
+
+#ifdef VERSION_F1_PAL
+#define FOUND found
+#else
+#define FOUND unk4094
 #endif
 
 /* Finds the documents the items got show, flags in D_003896A8 the ones new to the system save, and
@@ -1237,17 +1300,27 @@ void add_found_documents_to_save(void) {
     u8 *q;
     s32 i = 0;
     u8 **p = D_00359EF0;
+#ifdef VERSION_F1_PAL
+    u32 now[8];
+    u32 fresh[8];
+#else
     u32 *now;
     u32 *fresh;
+#endif
     u8 found;
     s32 j;
 
+#ifdef VERSION_F1_PAL
+    memset(now, 0, sizeof(now));
+    memset(fresh, 0, sizeof(fresh));
+#else
     now = (u32 *)gOptionsWorkMemory[0];
     fresh = (u32 *)(gOptionsWorkMemory[0] + 0x2000);
     memset(now, 0, 0x100);
     memset(fresh, 0, 0x100);
+#endif
     while ((q = *p) != NULL) {
-        if (gSystemSave.unk4094[i >> 5] & (1 << (i & 0x1F))) {
+        if (gSystemSave.FOUND[i >> 5] & (1 << (i & 0x1F))) {
             p++;
             i++;
             continue;
@@ -1265,16 +1338,30 @@ void add_found_documents_to_save(void) {
         p++;
         i++;
     }
+#ifdef VERSION_F1_PAL
+    for (j = 7; j >= 0; j--) {
+#else
     for (j = 0; j < 8; j++) {
-        fresh[j] = now[j] & (gSystemSave.unk4094[j] ^ now[j]);
+#endif
+#ifdef VERSION_F1_PAL
+        u32 bits = now[j];
+
+        fresh[j] = bits & (gSystemSave.FOUND[j] ^ bits);
+#else
+        fresh[j] = now[j] & (gSystemSave.FOUND[j] ^ now[j]);
+#endif
     }
     for (i = 0; i < 256; i++) {
         if (fresh[i >> 5] & (1 << (i & 0x1F))) {
             D_003896A8[0] |= (u16)(1 << D_0035A1C0[i]);
         }
     }
+#ifdef VERSION_F1_PAL
+    for (i = 7; i >= 0; i--) {
+#else
     for (i = 0; i < 8; i++) {
-        gSystemSave.unk4094[i] |= now[i];
+#endif
+        gSystemSave.FOUND[i] |= now[i];
     }
 }
 #endif
@@ -1356,7 +1443,11 @@ void restore_saved_world(void) {
     memcpy(D_0048BBC0, gSuspendedGame.unkF28, 0x20);
     memcpy(gEventFlagOwners, gSuspendedGame.unk1278, 0x200);
 #else
+#ifdef VERSION_F1_PAL
+    memcpy(D_0048BBC0, gSuspendedGame.unkF28, 0x20);
+#else
     memcpy(D_0048BBC0, gSuspendedGame.unkF28, 0x40);
+#endif
 #endif
     D_0048BDE0[0] = gSuspendedGame.unkF48;
     memcpy(D_0048BDE2, gSuspendedGame.unkF4A, 0x20);
@@ -1454,7 +1545,11 @@ extern u8 D_0035D3F0[];
 extern u8 D_0035D430[];
 #else
 #define ROOM_WAITS 8
+#ifdef VERSION_F1_PAL
+#define LATE(x) ((x) + 0x10)    /* PAL File 1's sit 0x10 higher */
+#else
 #define LATE(x) (x)
+#endif
 #endif
 
 /* Per room (0x80 of them) in GAME.BIN's room data, 0x2F00 in. */
@@ -1557,10 +1652,16 @@ void func_0034F050(void) {
         }
     }
     for (i = 0; i < 128; i++) {
+#ifndef VERSION_F2_PAL
         u16 *bits = &g->unk117A[i];      /* match: indexed in the loop, the address isn't kept */
+#endif
 
         for (j = 0; j < 16; j++) {
+#ifdef VERSION_F2_PAL
+            if (g->unk117A[i] & (1 << j)) {
+#else
             if (*bits & (1 << j)) {
+#endif
                 D_00470090.room[i].unk0[j] = 500;
             }
         }
@@ -1662,7 +1763,11 @@ void capture_game_state(void) {
             if (D_00470090.room[i].unk0[j] <= 500) {
                 /* match: the bit word's address goes through a number, so it is worked out once per room, after
                    the room's timers' address */
+#ifdef VERSION_F2_PAL
+                g->unk117A[i] |= (u16)(1 << j);
+#else
                 *(u16 *)(u32)&g->unk117A[i] |= (u16)(1 << j);
+#endif
             }
         }
         for (j = 0; j < ROOM_WAITS; j++) {
@@ -1676,11 +1781,15 @@ void capture_game_state(void) {
         }
     }
     memcpy(gSuspendedGame.unk167C, &gScoreRecords, sizeof(gSuspendedGame.unk167C));
+#ifdef VERSION_F2_PAL
+    for (o = gPlayers, p = gSuspendedGame.player, i = 0; i < 3; i++, p++, o++) {
+#else
     o = gPlayers;
     p = gSuspendedGame.player;
     i = 0;
     goto next;
 again:
+#endif
         p->pos = *(Vec3 *)o->pos;
         p->unkC = *(Angles *)&o->unk90;
         p->unk14 = o->room;
@@ -1730,6 +1839,9 @@ again:
         p->unk104 = o->unk10A0;
 #endif
         p->unk108 = o->unk1034;
+#ifdef VERSION_F2_PAL
+    }
+#else
     i++;
     p++;
     o++;
@@ -1737,6 +1849,7 @@ next:
     if (i < 3) {
         goto again;
     }
+#endif
     for (t = D_003614F0, st = gSuspendedGame.thing, i = 0; i < 64; i++, t++, st++) {
         if (t->unk0 != 0) {
             st->unk0 = t->unk4;
