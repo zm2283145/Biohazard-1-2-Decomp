@@ -1907,3 +1907,10 @@ void Task_StepCamHeightCurve(void *taskIn) {
 }
 #endif
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u8 D_006D54F0[8] = {
+    0x10, 0, 0, 0, 0x97, 3, 0x97, 3,
+};

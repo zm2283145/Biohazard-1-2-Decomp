@@ -52,7 +52,6 @@ typedef struct {
     u8 unkC;
 } CardMsgWork;
 
-extern SubtitleAdd D_00568950[];
 SpriteBox D_00568AE0[15] = {
     { 68, 312, 32, 32, 0xFFFFFFFFU, 64, 192, 32, 32 },
     { 540, 312, 32, 32, 0xFFFFFFFFU, 96, 192, 32, 32 },
@@ -95,6 +94,11 @@ char *localize_file_name(char *name);
 #define SUB_ENTRY *entry
 #define LOCAL_NAME(name) (name)
 #endif
+
+SubtitleAdd D_00568950[1] = {
+    { 23, 0, -1 },
+};
+
 void func_0054E9F0(s32 *out) {
     char path[0x100];
 

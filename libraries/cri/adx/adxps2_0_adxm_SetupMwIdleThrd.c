@@ -26,6 +26,8 @@ void adxm_usridle_thrd(void *arg);
 
 int adxm_main_prio_def = 0;
 
+unsigned int adxm_cur_prio[2] = { 0 };
+
 /* Creates the middleware idle thread with a 0x2000-byte stack, starts it, gives it its own priority and suspends it. */
 // src: DW4 src/cri/adxps2.c adxm_SetupMwIdleThrd
 void adxm_SetupMwIdleThrd(void) {

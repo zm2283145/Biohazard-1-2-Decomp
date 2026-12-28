@@ -391,3 +391,12 @@ void tick_related_actor_facing_alternate(DrawObjFull *o) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifndef VERSION_F2
+u8 D_006D5818[8] = {
+    0x10, 0, 0, 0, 0x0C, 3, 0x0C, 3,
+};
+#endif

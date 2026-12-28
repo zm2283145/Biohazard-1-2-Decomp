@@ -11,7 +11,6 @@
 extern volatile int adxm_border_request;
 extern volatile long long adxm_usridle_exit_request;
 extern volatile long long adxm_usridle_exited;
-extern volatile int adxm_mwidleproc_exec_flag;
 extern volatile long long adxm_mwidle_loop;
 extern volatile long long adxm_mwidle_exit;
 extern volatile int adxm_id_usridle;
@@ -26,6 +25,10 @@ volatile int adxm_usridle_busy = 0;
 volatile long long adxm_mwidle_cnt = 0;
 
 volatile long long adxm_usridle_count = 0;
+
+volatile int adxm_goto_border_flag = 0;
+
+volatile int adxm_mwidleproc_exec_flag = 0;
 
 /* The user idle thread: runs the user idle servers, and sleeps when they have nothing to do or another thread waits
    for the end of a step. */

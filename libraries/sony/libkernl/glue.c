@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > glue.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/glue.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -36,7 +36,7 @@ extern struct stat {
 #define STDIN 0
 #define STDOUT 1
 
-extern int ttyinit;
+int ttyinit = 0;
 
 // src: DW4 src/sony/libkernl/glue.c sceResetttyinit
 void sceResetttyinit(void)  {

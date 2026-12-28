@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > not identified > glue.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/glue.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -8,6 +8,18 @@
 extern int *__errno(void);
 
 extern void *EndOfHeap(void);
+
+#ifdef VERSION_F2
+extern unsigned char D_008B9180[];
+#else
+extern unsigned char D_8B9180[];
+#endif
+
+#ifdef VERSION_F2
+unsigned int D_001EC2B4 = (unsigned int)D_008B9180;
+#else
+unsigned int D_001EC2B4 = (unsigned int)D_8B9180;
+#endif
 
 // src: SOCOM2 src/lib/sdk/glue.c sbrk
 void *sbrk(int incr)  {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > sceurl_escapen.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (sceurl.c). URL percent-encoding and decoding. */
 
@@ -15,7 +15,10 @@ extern char g_urlCharClass[256];
 int url_escaped_len_n(const unsigned char *s, int n);
 
 /* a static of sceURLLibEscapeN in the donor; it stays in the game's data */
-extern const char *D_00715104;
+
+extern unsigned char D_0071A340[];
+
+const char *D_00715104 = (const char *)D_0071A340;
 
 // src: OPENBN src/http/sceurl.c sceURLLibEscapeN
 char *sceURLLibEscapeN(const unsigned char *s, int n) {

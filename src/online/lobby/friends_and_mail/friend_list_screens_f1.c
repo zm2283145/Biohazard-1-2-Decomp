@@ -59,6 +59,45 @@ s16 D_005E9C20[8] = {
 
 char D_005FA340[16] = "%2d";
 
+extern u8 D_005F12C8[];
+extern u8 D_005F12D0[];
+extern u8 D_005F12D8[];
+extern u8 D_005F12E0[];
+extern u8 D_005F12E8[];
+extern u8 D_005F12F0[];
+extern u8 D_005F1300[];
+extern u8 D_005F1310[];
+extern u8 D_005F1318[];
+extern u8 D_00640035[];
+extern u8 D_00640070[];
+extern u8 D_00640098[];
+extern u8 D_006400D8[];
+extern u8 D_00640100[];
+extern u8 D_006401D8[];
+
+u32 D_005DDC50[12] = {
+    0x00001000U, 0x00440030U, (u32)D_005F12C8, 0x00001000U, 0x004400F8U, (u32)D_005F12D0, 0x00001001U, 0x006C0030U,
+    (u32)D_005F12D8, 0x00001402U, 0x00460064U, (u32)D_005F12E0,
+};
+
+u32 D_005DDC80[4] = {
+    0x00001402U, 0x00880046U, (u32)D_005F12E0, 0x00000000U,
+};
+
+u32 D_005DDC90[12] = {
+    0x00151000U, (u32)D_00640035, (u32)D_005F12E8, 0x00151000U, (u32)D_00640070, (u32)D_005F12C8, 0x00151000U,
+    (u32)D_006400D8, (u32)D_005F12D0, 0x00151001U, (u32)D_006401D8, (u32)D_005F12F0,
+};
+
+u32 D_005DDCC0[8] = {
+    0x00001002U, 0x004001C8U, (u32)D_005F1300, 0x00001002U, 0x004001C8U, (u32)D_005F1310, 0x00000000U, 0x00000000U,
+};
+
+u32 D_005DDCE0[14] = {
+    0x00001000U, (u32)D_00640098, (u32)D_005F1318, 0x00001001U, (u32)D_00640100, (u32)D_005F12D0, 0x00001001U,
+    0x006C003CU, (u32)D_005F12D8, 0x00000000U, 0x00000000U, 0x00000000U, (u32)D_005DDC50, (u32)D_005DDC90,
+};
+
 /* Makes the widget that draws the message list (MailList_DrawTexts) for a channel.
    File 1 JP/US only.
    File 1 only. */
@@ -406,4 +445,14 @@ char D_005FA7D8[] = "%s%2d%s";
 
 char D_005FA7E0[16] = {
     37, 100, 0, 0, 0, 0, 0, 0, 37, 52, 100, 37, 115, 0, 0, 0,
+};
+
+extern u32 D_005DDCE0[];
+extern u8 D_005DDCF8[];
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+void *D_005DDD18[2] = {
+    (void *)D_005DDCE0, (void *)D_005DDCF8,
 };

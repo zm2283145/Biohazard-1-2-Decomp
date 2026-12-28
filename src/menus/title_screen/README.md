@@ -16,25 +16,9 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [demo_param_tables_f1.c](demo_param_tables_f1.c)
-
-**File 1 only.**
-
-### [demo_param_tables_f2.c](demo_param_tables_f2.c)
-
-**File 2 only.**
-
 ### [demo_sound_tables_f1.c](demo_sound_tables_f1.c)
 
 **File 1 only.**
-
-### [demo_sound_tables_f2.c](demo_sound_tables_f2.c)
-
-**File 2 only.**
-
-### [menu_pictures_f2.c](menu_pictures_f2.c)
-
-**File 2 only.**
 
 ### [objmot_f2.c](objmot_f2.c)
 
@@ -125,14 +109,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `clamp_color` | Adds a value to a colour component and clamps the result to 0 to 255 |
 | `publish_secondary_scene_color` | As GAME's publish_scene_secondary_color_adjusted (mode 2), with all three lights always handed over unmoved |
-
-### [select_layout_f1.c](select_layout_f1.c)
-
-**File 1 only.**
-
-### [select_layout_f2.c](select_layout_f2.c)
-
-**File 2 only.**
 
 ### [stubs_f2.c](stubs_f2.c)
 
@@ -274,13 +250,3 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0055B870` | Fades element 0x18 or 0x19 (the character wheel's arrows) in, holds it and fades it out again, over and over; File 2's twin of CharWheel_FadeArrow (whose ... |
 | `func_0055D3C0` | Moves cursor cur back by step on pad bit 1 and forward on bit 2, within 0 to n - 1, and sounds when it moved; the same code as File 1's Title_MoveListCursor |
 | `func_0055D4B0` | Moves cursor cur back by step on pad bit 4 and forward on bit 8, within 0 to n - 1, and sounds when it moved |
-
-### [title_tables_f1.c](title_tables_f1.c)
-
-**File 1 only.**
-
-### [title_tables_f2.c](title_tables_f2.c)
-
-**File 2 only.**
-
-Made by `tools/signs.py`.

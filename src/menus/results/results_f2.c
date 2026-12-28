@@ -869,3 +869,10 @@ SglSprite D_007EEAC0[12] = {
 const char D_007F26D8[] = "";
 
 char gResultsNumberSpaceFmt[] = "%d ";
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gResultsPercentFmt[] = "%d%%";
+
+char gResultsNumberFmt[] = "%d";

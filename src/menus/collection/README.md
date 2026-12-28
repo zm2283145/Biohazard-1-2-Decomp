@@ -184,10 +184,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0054DC70` | The same as the row text copy for the second list, for the first list |
 | `UnlockList_Build` | Lists the unlocked items of the second screen, keeping the picked one in view |
 
-### [costume_caption_tables_f1.c](costume_caption_tables_f1.c)
-
-**File 1 only.**
-
 ### [demo_ptr_tables_f1.c](demo_ptr_tables_f1.c)
 
 **File 1 only.**
@@ -195,10 +191,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [demo_ptr_tables_f2.c](demo_ptr_tables_f2.c)
 
 **File 2 only.**
-
-### [demo_table_data_f1.c](demo_table_data_f1.c)
-
-**File 1 only.**
 
 ### [demo_table_data_f2.c](demo_table_data_f2.c)
 
@@ -214,10 +206,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Collection_IsFlagSet` | Tells whether bit n of a row of the second flag table is set |
 | `Collection_SetFlagBit` | Sets bit n of a row of the second flag table |
 | `Collection_ClearFlag` | Clears bit n of a row of the second flag table |
-
-### [gallery_caption_tables_f1.c](gallery_caption_tables_f1.c)
-
-**File 1 only.**
 
 ### [lists_f2.c](lists_f2.c)
 
@@ -351,14 +339,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Shop_LeaveStep` | The leaving prompt: yes fades out and leaves the shop, no goes back |
 | `Shop_ApplyAndLeave` | Leaving the shop: applies the bought items (rows 1 and 4), saves if anything changed, then fades out |
 | `Shop_DrawPictures` |  |
-
-### [record_tables_f1.c](record_tables_f1.c)
-
-**File 1 only.**
-
-### [record_tables_f2.c](record_tables_f2.c)
-
-**File 2 only.**
 
 ### [wheel_pictures_f2.c](wheel_pictures_f2.c)
 

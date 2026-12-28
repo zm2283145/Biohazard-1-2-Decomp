@@ -311,10 +311,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [surface_vectors_f1.c](surface_vectors_f1.c)
-
-**File 1 only.**
-
 ### [surface_vectors_f2.c](surface_vectors_f2.c)
 
 **File 2 only.**

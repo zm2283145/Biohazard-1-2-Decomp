@@ -403,3 +403,8 @@ void func_005C04F0(NetWidget *w) {
     }
 }
 #pragma pop
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gPointsFormat[] = "%9dpts";

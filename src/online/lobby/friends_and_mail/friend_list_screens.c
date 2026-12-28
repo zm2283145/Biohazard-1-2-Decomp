@@ -168,6 +168,14 @@ char D_005F12E0[16] =
 char D_005F12F0[16] = "\203v\203\214\203C\211\361\220\224";
 #endif
 
+#ifdef VERSION_F2
+char D_005EF8D0[8] = "DUMMY";
+
+u8 D_005F12E8[8] = {
+    0x4E, 0x6F, 0x2E, 0, 0, 0, 0, 0,
+};
+#endif
+
 /* Shows the mark beside a row (one of two pictures by the row's flag) when the list has that row, otherwise hides
    it.
    Both games. */

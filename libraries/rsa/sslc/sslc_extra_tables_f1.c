@@ -7,8 +7,6 @@ extern unsigned int D_007153A8[];
 extern unsigned int D_007186B0[];
 extern unsigned int D_007186B8[];
 extern unsigned int D_00718B60[];
-extern unsigned char D_007191B0[];
-extern unsigned int D_00719208[];
 extern unsigned char D_007199C8[];
 extern unsigned int D_00719AB0[];
 extern unsigned int D_00719AB8[];
@@ -37,14 +35,10 @@ extern unsigned char ssl2_put_cipher_by_char[];
 extern unsigned char ssl2_read[];
 extern unsigned char ssl2_shutdown[];
 extern unsigned char ssl2_write[];
-extern unsigned char ssl3_clear[];
 extern unsigned char ssl3_ctrl[];
 extern unsigned char ssl3_ctx_ctrl[];
-extern unsigned char ssl3_default_timeout[];
-extern unsigned char ssl3_free[];
 extern unsigned char ssl3_get_cipher[];
 extern unsigned char ssl3_get_cipher_by_char[];
-extern unsigned char ssl3_new[];
 extern unsigned char ssl3_num_ciphers[];
 extern unsigned char ssl3_peek[];
 extern unsigned char ssl3_pending[];
@@ -83,25 +77,14 @@ unsigned int SSLv23_data[24] = {
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_00718B60[24] = {
+unsigned int D_00718B60[23] = {
     0x00000002U, (unsigned int)ssl2_new, (unsigned int)ssl2_clear, (unsigned int)ssl2_free,
     (unsigned int)ssl_undefined_function, (unsigned int)ssl_undefined_function, (unsigned int)ssl2_read,
     (unsigned int)ssl2_peek, (unsigned int)ssl2_write, (unsigned int)ssl2_shutdown, (unsigned int)ssl_ok,
-    (unsigned int)ssl_ok, (unsigned int)ssl2_ctrl, (unsigned int)ssl2_ctx_ctrl,
-    (unsigned int)ssl2_get_cipher_by_char, (unsigned int)ssl2_put_cipher_by_char,
-    (unsigned int)ssl2_pending, (unsigned int)ssl2_num_ciphers, (unsigned int)ssl2_get_cipher,
-    (unsigned int)ssl_bad_method, (unsigned int)ssl2_default_timeout, 0x00000000U, 0x00000000U, 0x00000001U,
-};
-
-unsigned int D_00719208[24] = {
-    0x00000300U, (unsigned int)ssl3_new, (unsigned int)ssl3_clear, (unsigned int)ssl3_free,
-    (unsigned int)ssl_undefined_function, (unsigned int)ssl_undefined_function, (unsigned int)ssl3_read,
-    (unsigned int)ssl3_peek, (unsigned int)ssl3_write, (unsigned int)ssl3_shutdown,
-    (unsigned int)ssl3_renegotiate, (unsigned int)ssl3_renegotiate_check, (unsigned int)ssl3_ctrl,
-    (unsigned int)ssl3_ctx_ctrl, (unsigned int)ssl3_get_cipher_by_char,
-    (unsigned int)ssl3_put_cipher_by_char, (unsigned int)ssl3_pending, (unsigned int)ssl3_num_ciphers,
-    (unsigned int)ssl3_get_cipher, (unsigned int)ssl_bad_method, (unsigned int)ssl3_default_timeout,
-    (unsigned int)D_007191B0, 0x00000000U, 0x00000001U,
+    (unsigned int)ssl_ok, (unsigned int)ssl2_ctrl, (unsigned int)ssl2_ctx_ctrl, (unsigned int)ssl2_get_cipher_by_char,
+    (unsigned int)ssl2_put_cipher_by_char, (unsigned int)ssl2_pending, (unsigned int)ssl2_num_ciphers,
+    (unsigned int)ssl2_get_cipher, (unsigned int)ssl_bad_method, (unsigned int)ssl2_default_timeout, 0x00000000U,
+    0x00000000U,
 };
 
 unsigned int TLSv1_data[24] = {
@@ -120,3 +103,9 @@ unsigned int D_00719AB0[2] = { 0 };
 unsigned int D_00719AB8[2] = { 0 };
 
 unsigned int D_0071B500[4] = { 0 };
+
+/* Set until the first SSL 2 cipher lookup (s2_lib_cipher.c) has sorted its list. */
+int D_00718BBC = 1;
+
+/* The same for SSL 3 (s3_lib_get_cipher_by_char.c). */
+int D_00719264 = 1;

@@ -699,6 +699,20 @@ KnockDef D_006E4C78[2] __attribute__((aligned(8))) = {
 };
 #endif
 
+#ifdef VERSION_F2
+u32 D_00720C20[20] = {
+    0x00000000U, 0xC0A00000U, 0x00000000U, 0x41C80000U, 0x00000015U, 0x00000000U, 0xC1200000U, 0x41200000U,
+    0x42000000U, 0x0000000AU, 0x00000000U, 0xC28C0000U, 0x40A00000U, 0x41F00000U, 0x00000003U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0xBF800000U, 0x00000000U,
+};
+
+u32 D_00720C70[20] = {
+    0x00000000U, 0xC0A00000U, 0x00000000U, 0x41C80000U, 0x0000000EU, 0x00000000U, 0xC1200000U, 0x41200000U,
+    0x42000000U, 0x00000008U, 0x00000000U, 0xC28C0000U, 0x40A00000U, 0x41F00000U, 0x00000003U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0xBF800000U, 0x00000000U,
+};
+#endif
+
 /* Puts pos on point c of the link out of room `to`'s route record for neighbour b (coming from a, or any when a is
    -1), moved up to 70 units in a random direction across the floor. Returns 1 when that is the link's last point,
    0 when not, and -1 when there is no such point.

@@ -4,7 +4,7 @@
 #include "licker_steps.h"
 
 /* Actions. */
-EnemyStep D_0071D860[6] = {
+EnemyStep gLickerActions[6] = {
     func_005F8440,
     Licker_RunMovingAction,
     (EnemyStep)Licker_RunAttackAction,

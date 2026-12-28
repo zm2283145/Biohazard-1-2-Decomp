@@ -209,3 +209,10 @@ s32 tagAct_192(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->fontAttr.size, sizeof(gHtml->fontAttr.size));
     return 0;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char lit_1389_006677C0[] = "3";
+#endif

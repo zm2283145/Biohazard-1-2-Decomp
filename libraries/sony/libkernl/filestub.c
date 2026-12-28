@@ -259,6 +259,15 @@ unsigned int _fs_rcv_bufdbl[2] = {
 };
 #endif
 
+#ifdef VERSION_F2
+volatile int _sceFs_q[32] = {
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1,
+};
+
+int _fs_semid = -1;
+#endif
+
 // src: DW4 src/sony/libkernl/filestub.c new_iob
 _sceFsIob *new_iob(void)  {
     _sceFsIob *io;

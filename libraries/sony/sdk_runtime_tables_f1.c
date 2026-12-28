@@ -11,12 +11,6 @@ extern unsigned char D_001EBD14[];
 extern unsigned int D_001ED970[];
 extern unsigned int D_001ED980[];
 extern unsigned int D_001EDEC0[];
-extern unsigned int D_001EF850[];
-extern unsigned int D_001F0200[];
-extern unsigned int D_001F29E8[];
-extern unsigned int D_001F29F0[];
-extern unsigned int D_001F29F8[];
-extern unsigned int D_00211828[];
 extern unsigned int D_00211F60[];
 extern unsigned int D_00211F90[];
 extern unsigned int D_00211F98[];
@@ -27,7 +21,6 @@ extern unsigned char D_0021B848[];
 extern unsigned char D_0021BF38[];
 extern unsigned char D_0021C108[];
 extern unsigned int D_00222460[];
-extern unsigned char D_8B9180[];
 extern unsigned char SFMEM_AddRead[];
 extern unsigned char SFMEM_Create[];
 extern unsigned char SFMEM_Destroy[];
@@ -58,13 +51,8 @@ extern unsigned int _sceCd_rd_intr_data[];
 extern unsigned int _sceSifInitCheck[];
 extern unsigned int _scmd_dr_bind[];
 extern unsigned int adx_decode_output_mono_flag[];
-extern unsigned int adxf_ldpt_buf[];
-extern unsigned int adxm_cur_prio[];
-extern unsigned int adxm_fs_busy[];
 extern unsigned int adxm_init_ex[];
-extern unsigned int adxm_lock_level[];
 extern unsigned int adxm_safe_cnt[];
-extern unsigned int adxm_save_tprm[];
 extern unsigned int adxm_vsync_cnt[];
 extern unsigned int adxm_vsyncproc_exec_flag[];
 extern unsigned int adxps2_build[];
@@ -101,10 +89,8 @@ extern unsigned int sfmps_short_writes[];
 extern unsigned char sfsup_AddWrite[];
 extern unsigned char sfsup_ExecServer[];
 extern unsigned int sfx_init_cnt[];
-extern unsigned int sfx_libwork[];
 extern unsigned int sjx_dtx[];
 extern unsigned int topId[];
-extern unsigned int ttyinit[];
 extern unsigned int wav_fmt_chunk[];
 
 unsigned int _sceCd_ncmd_semid[2] = {
@@ -189,10 +175,6 @@ unsigned int __malloc_lock_owner[6] = {
     0xFFFFFFFFU, 0x00000000U, 0x49497350U, 0x6762696CU, 0x68706172U, 0x30303832U,
 };
 
-unsigned int ttyinit[2] = {
-    0x00000000U, (unsigned int)D_8B9180,
-};
-
 unsigned int topId[2] = { 0 };
 
 unsigned int _cmd_init_check[2] = { 0 };
@@ -231,11 +213,11 @@ unsigned int wav_fmt_chunk[2] = {
 
 unsigned int adx_decode_output_mono_flag[2] = { 0 };
 
-unsigned int adxf_ldpt_buf[38] = { 0 };
+unsigned int adxf_ldpt_buf = 0;
 
-unsigned int D_001EF850[620] = { 0 };
+unsigned int adxf_ldpt_rdsct = 0;
 
-unsigned int D_001F0200[1476] = { 0 };
+unsigned int D_001EF7C0[2132] = { 0 };
 
 unsigned int adxt_fssvr_enter_cnt[2] = { 0 };
 
@@ -255,25 +237,17 @@ unsigned int adxps2_build[2] __attribute__((aligned(16))) = {
 
 unsigned int adxm_init_ex[2] = { 0 };
 
-unsigned int adxm_save_tprm[2] = { 0 };
+unsigned int adxm_save_tprm[8] = { 0 };
 
-unsigned int D_001F29E8[2] = { 0 };
-
-unsigned int D_001F29F0[2] = { 0 };
-
-unsigned int D_001F29F8[2] = { 0 };
-
-unsigned int adxm_lock_level[2] = { 0 };
+unsigned int adxm_lock_level = 0;
 
 unsigned int adxm_vsyncproc_exec_flag[2] = { 0 };
 
-unsigned int adxm_fs_busy[2] = { 0 };
+unsigned int adxm_fs_busy = 0;
 
 unsigned int adxm_safe_cnt[2] = { 0 };
 
 unsigned int adxm_vsync_cnt[2] = { 0 };
-
-unsigned int adxm_cur_prio[2] = { 0 };
 
 unsigned int sfa_init_cnt[2] = { 0 };
 
@@ -328,9 +302,7 @@ unsigned int sfmps_short_writes[2] = { 0 };
 
 unsigned int sfx_init_cnt[2] = { 0 };
 
-unsigned int sfx_libwork[2] = { 0 };
-
-unsigned int D_00211828[296] = { 0 };
+unsigned int sfx_libwork[298] = { 0 };
 
 char D_00211F50[16] = "PsIIlibpad2 2800";
 

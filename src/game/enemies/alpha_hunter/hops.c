@@ -58,6 +58,13 @@ void (*D_006DAE20[11])(Enemy *t) = {
 };
 #endif
 
+#ifdef VERSION_F2
+/* The hidden and appearance steps copy just XYZ before rotating these. */
+Vec3 D_006DAF18 = { 0.0f, 0.0f, 10.0f };
+#else
+Vec3 D_006DAF18 = { 0.0f, 0.0f, 10.0f };
+#endif
+
 #ifdef VERSION_F1
 /* match: a u8 second argument, so the 4 and 2 passed to it load as 64-bit constants as in the original. */
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 sub);

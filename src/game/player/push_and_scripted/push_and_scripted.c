@@ -260,6 +260,12 @@ char D_00752E80[48] = "%08x : Box03A: nboEndOshi      PLID %02d %s\n";
 char D_00752F60[48] = "%08x : Box06A: nboEndOshi      PLID %02d %s\n";
 #endif
 
+#ifdef VERSION_F2
+u8 D_006DC388[16] = {
+    0x10, 0, 0, 0, 0x1A, 2, 0x1A, 2, 0x10, 0, 0, 0, 0x1B, 2, 0x1B, 2,
+};
+#endif
+
 /* Returns 0.
    File 1 only. */
 s32 func_005F7770(void) {

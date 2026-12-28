@@ -3,7 +3,7 @@
 /* Each frame runs all 16 slots, including the five empty ones before the skip check. */
 #include "message_frame_steps.h"
 
-void (*D_0071AC20[16])(void) = {
+void (*D_006D8A70[16])(void) = {
     Msg_RunSectionMoves,
     Msg_RunSetMoves,
     func_005C2DA0,

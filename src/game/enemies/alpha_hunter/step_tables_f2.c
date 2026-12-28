@@ -4,7 +4,7 @@
 #include "alpha_hunter_steps.h"
 
 /* Actions. */
-EnemyStep D_0071CE80[11] = {
+EnemyStep D_006DAE20[11] = {
     AlphaHunter_InitF2,
     AlphaHunter_RunMoveActionF2,
     (EnemyStep)AlphaHunter_RunTurnActionF2,

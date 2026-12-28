@@ -127,9 +127,3 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `apply_eight_text_bank_auxiliary_bit_commands_except_selector_two_candidate` | Goes through row n of the table the room's messages start with: eight script flags, each switched on (bit 15 set), off, or left (0xFFFF) |
 | `set_or_clear_auxiliary_spk_bit` | Switches script flag n on or off |
-
-### [update_slots_f2.c](update_slots_f2.c)
-
-**File 2 only.**
-
-Made by `tools/signs.py`.

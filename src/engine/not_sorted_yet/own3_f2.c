@@ -657,3 +657,7 @@ s32 card_confirm_msg47_with_list(SaveScreenWork *w) {
     }
     return 1;
 }
+
+char D_00243830[16] = {
+    32, 32, 0, 0, 0, 0, 0, 0, -127, 64, 0, 0, 0, 0, 0, 0,
+};

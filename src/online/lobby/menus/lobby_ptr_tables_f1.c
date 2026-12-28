@@ -3,58 +3,37 @@
 #include "common.h"
 #include "src/online/lobby/menus/lobby_ptr_tables_f1.h"
 
-u32 D_005DDC50[16] = {
-    0x00001000U, 0x00440030U, (u32)D_005F12C8, 0x00001000U, 0x004400F8U, (u32)D_005F12D0, 0x00001001U,
-    0x006C0030U, (u32)D_005F12D8, 0x00001402U, 0x00460064U, (u32)D_005F12E0, 0x00001402U, 0x00880046U,
-    (u32)D_005F12E0, 0x00000000U,
-};
-
-u32 D_005DDC90[20] = {
-    0x00151000U, (u32)D_00640035, (u32)D_005F12E8, 0x00151000U, (u32)D_00640070, (u32)D_005F12C8,
-    0x00151000U, (u32)D_006400D8, (u32)D_005F12D0, 0x00151001U, (u32)D_006401D8, (u32)D_005F12F0,
-    0x00001002U, 0x004001C8U, (u32)D_005F1300, 0x00001002U, 0x004001C8U, (u32)D_005F1310, 0x00000000U,
-    0x00000000U,
-};
-
-u32 D_005DDCE0[16] = {
-    0x00001000U, (u32)D_00640098, (u32)D_005F1318, 0x00001001U, (u32)D_00640100, (u32)D_005F12D0,
-    0x00001001U, 0x006C003CU, (u32)D_005F12D8, 0x00000000U, 0x00000000U, 0x00000000U, (u32)D_005DDC50,
-    (u32)D_005DDC90, (u32)D_005DDCE0, (u32)D_005DDCF8,
-};
-
-u32 board_tbl[100] = {
+u32 board_tbl[120] = {
     (u32)moji_tbl_hira, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484880U, (u32)moji_tbl_kata,
-    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484800U, (u32)moji_tbl_abn, (u32)D_005DF4B0,
-    (u32)D_005DF7B0, 0x00000000U, 0x00484800U, (u32)moji_tbl_mark, (u32)D_005DF4B0, (u32)D_005DF7B0,
-    0x00000000U, 0x00484880U, (u32)moji_tbl_free, 0x00000000U, 0x00000000U, 0x00000000U, 0x000C1880U,
-    (u32)moji_tbl_illust, 0x00000000U, 0x00000000U, 0x00000000U, 0x000C1880U, (u32)moji_tbl_kata_h,
-    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)moji_tbl_abn_h, (u32)D_005DF4B0,
-    (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)moji_tbl_hira_s, (u32)D_005DF4B0, (u32)D_005DF7B0,
-    0x00000000U, 0x00484880U, (u32)moji_tbl_kata_s, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U,
-    0x00484800U, (u32)moji_tbl_abn_s, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484800U,
-    (u32)moji_tbl_mark, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484880U, (u32)moji_tbl_free,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x000C1880U, (u32)moji_tbl_illust, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x000C1880U, (u32)moji_tbl_kata_sh, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U,
-    0x00484801U, (u32)moji_tbl_abn_sh, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U,
-    (u32)D_005E0C70, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0D90,
-    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005DFBF0, (u32)D_005DF4B0,
-    (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0070, (u32)D_005DF4B0, (u32)D_005DF7B0,
-    0x00000000U, 0x00484801U,
+    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484800U, (u32)moji_tbl_abn, (u32)D_005DF4B0, (u32)D_005DF7B0,
+    0x00000000U, 0x00484800U, (u32)moji_tbl_mark, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484880U,
+    (u32)moji_tbl_free, 0x00000000U, 0x00000000U, 0x00000000U, 0x000C1880U, (u32)moji_tbl_illust, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x000C1880U, (u32)moji_tbl_kata_h, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U,
+    0x00484801U, (u32)moji_tbl_abn_h, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U,
+    (u32)moji_tbl_hira_s, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484880U, (u32)moji_tbl_kata_s,
+    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484800U, (u32)moji_tbl_abn_s, (u32)D_005DF4B0, (u32)D_005DF7B0,
+    0x00000000U, 0x00484800U, (u32)moji_tbl_mark, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484880U,
+    (u32)moji_tbl_free, 0x00000000U, 0x00000000U, 0x00000000U, 0x000C1880U, (u32)moji_tbl_illust, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x000C1880U, (u32)moji_tbl_kata_sh, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U,
+    0x00484801U, (u32)moji_tbl_abn_sh, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0C70,
+    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0D90, (u32)D_005DF4B0, (u32)D_005DF7B0,
+    0x00000000U, 0x00484801U, (u32)D_005DFBF0, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U,
+    (u32)D_005E0070, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E07F0, (u32)D_005DF4B0,
+    (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0B50, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U,
+    0x00484801U, (u32)D_005E04F0, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0910,
+    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U,
 };
 
-u32 D_005E1080[20] = {
-    (u32)D_005E07F0, (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0B50,
-    (u32)D_005DF4B0, (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E04F0, (u32)D_005DF4B0,
-    (u32)D_005DF7B0, 0x00000000U, 0x00484801U, (u32)D_005E0910, (u32)D_005DF4B0, (u32)D_005DF7B0,
-    0x00000000U, 0x00484801U,
+u32 gBrowserLobbySteps[8] = {
+    (u32)Page_RequestStep, (u32)Browser_WaitForPage, (u32)Page_ParseStep, (u32)BsBody03_PrsSrc,
+    (u32)lay_out_arrived_page, (u32)run_shown_page, (u32)wait_for_cancel_then_show_page,
+    (u32)wait_for_cancel_then_go_in_history,
 };
 
-u32 gBrowserLobbySteps[16] = {
-    (u32)Page_RequestStep, (u32)Browser_WaitForPage, (u32)Page_ParseStep, (u32)BsBody03_PrsSrc, (u32)lay_out_arrived_page,
-    (u32)run_shown_page, (u32)wait_for_cancel_then_show_page, (u32)wait_for_cancel_then_go_in_history,
-    (u32)end_wait_and_reset_browser, (u32)end_wait_and_request_url,
-    (u32)end_wait_and_reload_page, (u32)wait_for_cancel_then_quit_one, (u32)wait_for_cancel_then_quit_two,
-    (u32)wait_for_answer_then_show_error, (u32)wait_for_cancel_then_show_error, (u32)Page_WaitPostThenLeave,
+u32 D_005E19C0[8] = {
+    (u32)end_wait_and_reset_browser, (u32)end_wait_and_request_url, (u32)end_wait_and_reload_page,
+    (u32)wait_for_cancel_then_quit_one, (u32)wait_for_cancel_then_quit_two, (u32)wait_for_answer_then_show_error,
+    (u32)wait_for_cancel_then_show_error, (u32)Page_WaitPostThenLeave,
 };
 
 u32 D_005E69E0[44] = {

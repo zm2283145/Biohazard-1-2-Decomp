@@ -9,10 +9,10 @@ s8 D_00838D60[32] = {
     4, 6, 15, 5, 0, 0, 0, 0,
 };
 
-char D_007F26F0[24] = "%s %c  %02d:%02d:%02d";
+char gResultsTimeFmt[24] = "%s %c  %02d:%02d:%02d";
 
-char D_007F2710[16] = "%1d       ";
+char gResultsNumberPaddedFmt[16] = "%1d       ";
 
-char D_007F2740[16] = "%8d pts.";
+char gResultsPointsFmt[16] = "%8d pts.";
 
-char D_007F2750[16] = " ";
+char gResultsSpaceStr[16] = " ";

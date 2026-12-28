@@ -978,3 +978,10 @@ char gTagColour7[16] = {
 #ifdef VERSION_F2
 char gTagSaveSize[] = "%a";
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifndef VERSION_F2
+char gTagSaveSize[] = "%a";
+#endif

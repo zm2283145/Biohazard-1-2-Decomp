@@ -4,7 +4,7 @@
 #include "scissortail_steps.h"
 
 /* Actions. */
-EnemyStep D_0071F660[6] = {
+EnemyStep D_006DE5C0[6] = {
     func_00629DC0,
     func_0062A270,
     dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,

@@ -12,6 +12,10 @@ extern int adxt_time_resync_cnt;
 int adxt_time_resync_cnt = 0;
 #endif
 
+#ifdef VERSION_F2
+int adxt_time_adjust_cnt = 0;
+#endif
+
 /* Counts a correction of the time, as a place for a breakpoint. */
 // src: DW4 src/cri/adxt.c adxt_time_adjust_trap
 void adxt_time_adjust_trap(void) {

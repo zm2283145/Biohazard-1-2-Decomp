@@ -4696,6 +4696,7 @@ D_0048AEA8 = 0x00490108;
 D_0048C00E = 0x0049134E;
 D_006DEC90 = 0x0071FB40;
 D_00720BD3 = 0x00720BE4;
+D_00720C20 = 0x00720C20;
 // src: BEHAVIOUR function: Starts a severed arms motion, or moves it on when it is already playing. (C name func_006BBF30; called by func_006BAF40, func_006BB1C0; src/both_games/game/enemies/severed_arms/severed_arms_
 SeveredArms_SetMotion = 0x006CBD70; // type:func
 // src: BEHAVIOUR plays motion 5 at triple speed, three cycles
@@ -6455,6 +6456,7 @@ D_0038968C = 0x0038AE0C;
 GiantBee_Init = 0x006A5C40; // type:func
 D_0023BFA0 = 0x0024B218;
 D_006E0450 = 0x007211B0;
+D_00720C70 = 0x00720C70;
 D_006DFD48 = 0x00720CE8;
 D_006F4C84 = 0x00735044;
 D_00239E7C = 0x00249314;

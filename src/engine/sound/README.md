@@ -167,14 +167,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `lookup_room_part_name` | Looks a file name up in the table of 1397 names at gRoomPartNames (the movie player's lookup) |
 | `func_001B7FF0` | Plays sound 4 of bank 0 with default settings |
 
-### [sebank_tables_f1.c](sebank_tables_f1.c)
-
-**File 1 only.**
-
-### [sebank_tables_f2.c](sebank_tables_f2.c)
-
-**File 2 only.**
-
 ### [sound_p.c](sound_p.c)
 
 | Function | What it does |

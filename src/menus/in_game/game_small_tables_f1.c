@@ -30,9 +30,6 @@ s32 D_006DAE00[4] = {
     8, 5, 9, 6,
 };
 
-/* Used by AlphaHunter_RiseAndDropIn. */
-Vec3 D_006DAF18 = { 0.0f, 0.0f, 10.0f };
-
 f32 D_006DCFB0[4] = {
     0.0f, 0.0f, 0.0f, 200.0f,
 };

@@ -132,6 +132,10 @@ FadeArea gFadeAreas[10] = {
 };
 #endif
 
+u32 gFadeColours[2] = {
+    0xFF000000U, 0xFFFFFFFFU,
+};
+
 /* Steps the full-screen fade's level down (the cover fades away) or up (the picture fades to the colour) each frame and
    updates its alpha. At the top it stops with the cover opaque (state 2); at the bottom it goes idle.
    Both games. */

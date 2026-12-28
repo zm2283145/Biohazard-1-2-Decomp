@@ -316,3 +316,20 @@ u8 D_006DC490[16] = {
     32, 0, 0, 40, 45, 33, 45, 129, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+u8 D_006DC4E8[8] = {
+    0x20, 0, 0, 0, 0x2D, 1, 0x2D, 1,
+};
+#endif
+
+#ifdef VERSION_F2
+/* match: this comes after the code. With its size known before it, the compiler reaches it through $gp, which the
+   original does not. */
+u8 D_006DC4E0[8] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1,
+};
+#endif

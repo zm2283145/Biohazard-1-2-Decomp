@@ -3,11 +3,11 @@
 #include "common.h"
 #include "src/menus/in_game/game_extra_tables_f1.h"
 
-u32 D_006D5480[4] = {
+u32 jtbl_006D5480[4] = {
     (u32)func_005488D0, (u32)func_00548970, (u32)Effect_UpdateRoomMotionTrack, (u32)Effect_FreePartsAndSlotD,
 };
 
-u32 D_006DED10[228] = {
+u32 jtbl_006DED10[228] = {
     (u32)Char_StepStand, (u32)Char_StepTurn, (u32)Char_StepTurn, (u32)Char_StepWalk, (u32)Char_StepWalk,
     (u32)Char_StepWalk, (u32)Char_StepRun, (u32)Char_StepRun, (u32)Char_StepRun,
     (u32)actor_action_one_states_09_0a_0b, (u32)actor_action_one_states_09_0a_0b,

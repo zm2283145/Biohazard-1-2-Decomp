@@ -982,3 +982,24 @@ char gLinkButtonOk[32] = "mmbb://BUTTON_OK";
 char gLinkBackToMenu[24] = "mmbb://BACK_TO_MENU";
 
 char gAnchorMark[] = "#";
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gUserIdField[] = "user-id";
+
+#ifdef VERSION_F2
+char gQueryEquals[] = "=";
+
+char gSchemeFile[] = "file://";
+
+char gUrlFieldName[] = "URL";
+#endif
+
+#ifdef VERSION_F2
+/* match: these come after the code. With their size known before it, the compiler reaches them through $gp, which the
+   original does not. */
+char gQueryMark[8] = "?";
+
+char gQueryAnd[8] = "&";
+#endif

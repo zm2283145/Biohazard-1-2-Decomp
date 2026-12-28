@@ -37,6 +37,10 @@ extern int AdxGainDataMax;
 char f2_D_00223688[8] = "(c)CRI";
 #endif
 
+#ifdef VERSION_F2
+int AdxGainDataMax = 4096;
+#endif
+
 /* The gain that fits the block's largest residual into 3 bits and a sign, from 1 to AdxGainDataMax, and the factor
    that scales that residual to 32767. */
 // src: DW4 src/cri/adxenc.c pflt_calc_gain

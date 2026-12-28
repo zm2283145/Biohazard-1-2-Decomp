@@ -3068,3 +3068,12 @@ void Effect_SpawnContactStyle(Obj250L *src, Mat44 *m, f32 *pos, s32 style) {
         }
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+u8 D_006FBAD8[8] = {
+    0x10, 0, 0, 0, 0xDE, 2, 0xDE, 2,
+};
+#endif

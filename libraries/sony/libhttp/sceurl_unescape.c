@@ -10,11 +10,12 @@
 extern char g_urlCharClass[256];
 
 /* the donor's static `hex`, a pointer to "0123456789ABCDEF" that stays in the game's data */
-extern const char *D_00715100;
 
 int url_encoded_len(const unsigned char *s);
 
 char D_0071A340[32] = "0123456789ABCDEF";
+
+const char *D_00715100 = (const char *)D_0071A340;
 
 static __inline__ int url_ishex(int c) {
     int ok = 0;

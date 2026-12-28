@@ -7,7 +7,6 @@
 
 extern u8 D_00292B80[];         /* socket buffer */
 extern s32 gPadOpenMode;          /* which controllers to open: -1 port 1 only, 0 every port of a multitap... */
-extern PadVec D_00239F10;
 extern s32 gPadSlotsPerPort;          /* slots per port */
 extern u8 D_0023BADC;
 extern u8 gFixedAnalogSwitch;
@@ -26,6 +25,12 @@ extern PadCfg gPadConfigs[1];
 void flPADWorkClear(void);
 void flPADConfigSet(PadCfg *cfg, s32 i);
 s32 is_pad_connected(s32 n);
+
+s32 gPadOpenMode = -1;
+
+PadVec D_00239F10 = {
+    1, 1, 1, 0,
+};
 
 /* PADDeviceInit: controller device set up.
    Starts the controller libraries; returns 0 when either fails.

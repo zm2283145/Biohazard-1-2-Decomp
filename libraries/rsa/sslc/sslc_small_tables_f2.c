@@ -2,32 +2,10 @@
 /* FILE 2 ONLY | libraries > rsa > sslc > sslc_small_tables_f2.c */
 /* NETHTTP.BIN: the object names, month names and strings of the HTTPS library that no function defines. */
 
-/* One ASN.1 object: its short and long names, its number and its encoding. */
-typedef struct {
-    char *sn;
-    char *ln;
-    int nid;
-    int length;
-    unsigned char *data;
-    int flags;
-} Asn1Object;
-
 extern char D_0070BBD0[];
 extern char D_0070BBE0[];
-extern char D_0070609D[];
-extern char D_00706136[];
-extern char D_0070BBD8[];
-extern char D_0070BBF0[];
-extern char D_0070BF28[];
-extern char D_0070BF30[];
 
 char D_00703E18[16] = "PsIIlibhttps2810";
-
-Asn1Object D_00706540 = { D_0070BF30, D_0070BF28, 31, 5, (unsigned char *)D_0070609D, 0 };
-
-Asn1Object D_00706840 = { D_0070BBF0, D_0070BBE0, 63, 0, 0, 0 };
-
-Asn1Object D_00706858 = { D_0070BBD8, D_0070BBD0, 64, 5, (unsigned char *)D_00706136, 0 };
 
 /* Used by OBJ_new_nid. */
 unsigned int D_0071849C = 0x8c;

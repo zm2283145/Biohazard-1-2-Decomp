@@ -18,7 +18,6 @@ enum SjxRpc {
     SJX_RPC_START = 3
 };
 
-extern int sjx_init_cnt;
 int sjx_iopheap = 0;
 extern DtxObj *sjx_dtx;
 extern int sjx_wklen;
@@ -33,6 +32,8 @@ unsigned int sjx_iopwk = 0;
 char D_0021F778[48] = "E0100301: SJX_Init can't allocate IOP Heap\n";
 
 char D_0021F7A8[40] = "E0100302: SJX_Init can't create DTX\n";
+
+int sjx_init_cnt = 0;
 
 /* Sets up the exchange at the first use: its buffers on both sides, the transfer between them and the IOP's part. It
    hangs when the IOP has no memory or the transfer cannot be made. */

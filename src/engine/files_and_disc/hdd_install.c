@@ -597,6 +597,12 @@ unsigned int D_00240C90[2] = {
 char gGamePartitionName[24] = "PP.SLPM-65428..NETBIO";
 #endif
 
+#ifdef VERSION_F2
+unsigned char D_00249448[8] = {
+    0, 0, 0, 2, 0xFF, 0, 0, 0,
+};
+#endif
+
 /* Notes the size of each of the game's files on the disc and, when the HDD partition mounts, on it:
    gHddPartitionState becomes 2 when one differs.
    Both games. */

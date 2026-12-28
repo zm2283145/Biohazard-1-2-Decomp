@@ -25,12 +25,13 @@ struct DtrObj {
     int total;              /* 0x3c */
 };
 
-extern int dtr_init_cnt;
 DtrObj dtr_obj[32] = {0};
 
 char D_0021E560[24] = "\104\124\122\137\111\156\151\164\072\040\151\156\040\050\045\144\051\012";
 
 char D_0021E578[16] = "DTR_Init: out\n";
+
+int dtr_init_cnt = 0;
 
 /* The handle's state: 1 while it is copying, 0 when stopped. */
 // src: DW4 src/cri/dtr.c DTR_GetStat

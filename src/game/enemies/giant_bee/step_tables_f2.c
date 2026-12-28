@@ -4,7 +4,7 @@
 #include "giant_bee_steps.h"
 
 /* Actions. */
-EnemyStep D_0073CCE0[11] = {
+EnemyStep gGiantBeeActionsF2[11] = {
     GiantBee_Init,
     GiantBee_Move,
     GiantBee_Attack,

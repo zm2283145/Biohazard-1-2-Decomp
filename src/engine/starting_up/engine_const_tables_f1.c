@@ -195,8 +195,6 @@ char D_00234A40[16] = "\203\215\203\223\203p\203\212";
 
 char D_00234A50[16] = "\203`\203\223\203`\203N\203\212\203\223";
 
-char D_00234CF0[32] = "Ethernet (Network Adaptor)";
-
 char D_00238C00[32] = "data/rom/netwk/player_03.tm2";
 
 char D_00238C20[32] = "data/rom/netwk/player_04.tm2";

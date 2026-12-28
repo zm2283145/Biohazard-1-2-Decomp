@@ -3,11 +3,11 @@
 #include "common.h"
 #include "src/menus/in_game/game_ptr_tables_f1.h"
 
-u32 D_006D4F10[4] = {
+u32 jtbl_006D4F10[4] = {
     (u32)Effect_StartColourParticle, (u32)integrate_local_effect_motion, (u32)tick_effect_fade_after_delay, 0x00000000U,
 };
 
-u32 D_006D5DB0[8] = {
+u32 jtbl_006D5DB0[8] = {
     (u32)InteractionJob_Start, (u32)InteractionJob_ClaimItemSlot, (u32)InteractionJob_QueueMarker, (u32)func_005719B0,
     (u32)InteractionJob_WaitForClaim, (u32)InteractionJob_ResumeOrCancel, 0x00000000U, 0x00000000U,
 };
@@ -21,7 +21,7 @@ u32 D_006D6010[44] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0xFFFF0064U,
 };
 
-u32 D_006DDB30[264] = {
+u32 gActionOneStepChecks[264] = {
     (u32)Char_CheckStandActions, (u32)Char_ChooseActionTurningOnSpot,
     (u32)Char_ChooseActionTurningOnSpot, (u32)Char_ChooseActionWalking,
     (u32)Char_ChooseActionTurningWalking,
@@ -180,7 +180,7 @@ u32 D_00707E80[4] = {
     (u32)D_00707E50, (u32)D_00707E60, (u32)D_00707E70, 0x00000000U,
 };
 
-u32 D_00709270[4] = {
+u32 jtbl_00709270[4] = {
     (u32)func_006D3370, (u32)func_006D3370, (u32)func_006D3370, (u32)func_006D3370,
 };
 

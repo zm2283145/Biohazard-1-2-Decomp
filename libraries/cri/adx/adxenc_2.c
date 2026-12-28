@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxenc_2.c */
 /* CRI ADX encoder (ADXSJE): encoding blocks, the header and the server step.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxenc.c. */
@@ -113,6 +113,18 @@ void pflt_set_rsig_q(PredictFilt *f, int i, signed char v);
 int adxsje_output_header(AdxEnc *e, SfdSj *sj);
 void pflt_calc_coef(PredictFilt *f, int cof, int sfreq);
 int adxsje_write_end_code(AdxEnc *e);
+
+#ifdef VERSION_F2
+extern char f2_D_00223688[];
+#endif
+
+#ifdef VERSION_F2
+char *cri_str = f2_D_00223688;
+#else
+char D_0021CA88[8] = "(c)CRI";
+
+char *cri_str = (char *)D_0021CA88;
+#endif
 
 /* The last two decoded samples, the newest first. */
 // src: DW4 src/cri/adxenc.c iirflt_get_delay

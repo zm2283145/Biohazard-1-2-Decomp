@@ -89,6 +89,13 @@ unsigned int D_007191B0[22] = {
     0x00000000U, 0x00000000U, 0x00000004U, (unsigned int)ssl3_alert_code, 0x00000000U,
 };
 
+SSL_METHOD D_00719208 = {
+    768, ssl3_new, ssl3_clear, ssl3_free, ssl_undefined_function, ssl_undefined_function, ssl3_read, ssl3_peek,
+    ssl3_write, ssl3_shutdown, ssl3_renegotiate, ssl3_renegotiate_check, ssl3_ctrl, ssl3_ctx_ctrl,
+    ssl3_get_cipher_by_char, ssl3_put_cipher_by_char, ssl3_pending, ssl3_num_ciphers, ssl3_get_cipher,
+    (struct ssl_method_st *(*)())ssl_bad_method, ssl3_default_timeout, (struct ssl3_enc_method *)D_007191B0, 0,
+};
+
 // src: OPENBN ref/sslc-2.1.0/ssl/s3_lib.c ssl3_default_timeout
 long ssl3_default_timeout() {
     /* 2 hours, the 24 hours mentioned in the SSLv3 spec

@@ -3,11 +3,11 @@
 #include "common.h"
 #include "src/menus/in_game/game_extra_tables_f2.h"
 
-u32 D_00715B90[4] = {
+u32 jtbl_006D53B8[4] = {
     (u32)Effect_StartWithNoMotion, (u32)Effect_UpdateParentJointParts, (u32)Effect_FreePartsAndSlotAF2, 0x00000000U,
 };
 
-u32 D_00715C50[4] = {
+u32 jtbl_006D5480[4] = {
     (u32)func_005488D0, (u32)func_00548970, (u32)Effect_UpdateRoomMotionTrack, (u32)Effect_FreePartsAndSlotCF2,
 };
 

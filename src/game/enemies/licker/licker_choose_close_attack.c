@@ -10,6 +10,8 @@
 extern Vec3 D_0071D9C0;
 #endif
 
+Vec3 D_006DBD50 = { 0.0f, 50.0f, 45.0f };
+
 /* Pitches rot[0] to match the floor slope ahead while walking on the ground.
    File 2 does it only in scenario 0xF.
    Both games. */

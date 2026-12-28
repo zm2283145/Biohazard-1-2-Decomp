@@ -1,6 +1,153 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > placement > placement_create_f2.c */
 #include "common.h"
+
+#include "enemy_types.h"
+
+extern unsigned char func_00569650[];
+extern unsigned char func_00579560[];
+extern unsigned char func_0057E750[];
+extern unsigned char func_005B5760[];
+extern unsigned char func_005D4540[];
+extern unsigned char func_005E4B60[];
+extern unsigned char func_0060FB40[];
+extern unsigned char func_00629A80[];
+extern unsigned char func_006541C0[];
+extern unsigned char func_006985B0[];
+extern unsigned char func_006A58C0[];
+extern unsigned char func_006CE5B0[];
+extern unsigned char func_006F0950[];
+extern unsigned char func_006F2B70[];
+extern unsigned char func_00703AB0[];
+extern unsigned char func_0070B4E0[];
+void AlphaHunter_Update();
+void Dog_Update();
+void Enemy_RunActionAndRestorePos();
+void Enemy_RunActionByParity();
+void Enemy_RunActionTableAndTell();
+void Enemy_RunFrameByAction();
+void Enemy_RunFrameByActionWithMessage();
+void Enemy_RunFrameFlagged();
+void Enemy_RunFrameSavingPlace();
+void Enemy_RunFrameUnhittable();
+void GMutant_Update();
+void QueenLeech_Update();
+void RegisLicker_Update();
+void RustedRods_Update();
+void SeveredArms_Update();
+void StaticProp_InitZoneAndQueue();
+void TentacleTip_Update();
+void Zombie_Update();
+void func_00561940();
+void func_0058B640();
+void func_005F8070();
+void func_0060FFA0();
+void func_00653730();
+void func_006ACB10();
+void run_enemy_action_handler();
+void tick_actor_6ffca0_saved_pose_primary();
+void update_actor_frame();
+
+/* 104 entries in both games. The types after 65 are unused here and stay zero. */
+s16 D_006D7040[104] = {
+    [ENEMY_LICKER] = 1,
+    [ENEMY_ZOMBIE] = 2,
+    [ENEMY_DOG] = 3,
+    [ENEMY_RAT] = 4,
+    [ENEMY_CROW] = 5,
+    [ENEMY_GIANT_BEE] = 6,
+    [ENEMY_GIANT_SPIDER] = 7,
+    [11] = 8,
+    [12] = 9,
+    [13] = 10,
+    [14] = 11,
+    [15] = 12,
+    [16] = 13,
+    [18] = 14,
+    [ENEMY_QUEEN_LEECH] = 15,
+    [ENEMY_REGIS_LICKER] = 16,
+    [ENEMY_ALPHA_HUNTER] = 17,
+    [ENEMY_GAMMA_HUNTER] = 18,
+    [ENEMY_G_MUTANT] = 19,
+    [30] = 20,
+    [32] = 21,
+    [33] = 22,
+    [34] = 23,
+    [35] = 24,
+    [ENEMY_SCISSORTAIL] = 25,
+    [41] = 26,
+    [42] = 27,
+    [ENEMY_THANATOS] = 28,
+    [44] = 29,
+    [45] = 30,
+    [46] = 31,
+    [48] = 32,
+    [49] = 33,
+    [51] = 34,
+    [54] = 35,
+    [ENEMY_TENTACLE_TIP] = 36,
+    [ENEMY_RUSTED_RODS] = 37,
+    [57] = 38,
+    [58] = 39,
+    [ENEMY_SEVERED_ARMS] = 40,
+    [60] = 41,
+    [ENEMY_TYPEWRITER] = 42,
+    [62] = 43,
+    [63] = 44,
+    [64] = 45,
+    [65] = 46,
+};
+
+void *D_006D7110[47] = {
+    /* Default */               (void *)func_0060FFA0,
+    /* Licker */                func_005F8070,
+    /* Zombie */                Zombie_Update,
+    /* Dog */                   Dog_Update,
+    /* Rat */                   Enemy_RunActionByParity,
+    /* Crow */                  func_005B5760,
+    /* Giant bee */             func_006A58C0,
+    /* Giant spider */          func_006ACB10,
+    /* Type 11 */               func_0060FB40,
+    /* Type 12 */               func_00569650,
+    /* Type 13 */               func_00561940,
+    /* Type 14 */               func_0060FB40,
+    /* Type 15 */               Enemy_RunFrameUnhittable,
+    /* Type 16 */               func_0058B640,
+    /* Type 18 */               func_006541C0,
+    /* Queen leech */           QueenLeech_Update,
+    /* Regis licker */          RegisLicker_Update,
+    /* Alpha hunter */          AlphaHunter_Update,
+    /* Gamma hunter */          func_0057E750,
+    /* G mutant */              GMutant_Update,
+    /* Type 30 */               (void *)update_actor_frame,
+    /* Type 32 */               func_005D4540,
+    /* Type 33 */               func_006985B0,
+    /* Type 34 */               Enemy_RunFrameByAction,
+    /* Type 35 */               func_00579560,
+    /* Scissortail */           func_00629A80,
+    /* Type 41 */               func_00703AB0,
+    /* Type 42 */               Enemy_RunFrameUnhittable,
+    /* Thanatos */              func_006CE5B0,
+    /* Type 44 */               func_0070B4E0,
+    /* Type 45 */               func_005E4B60,
+    /* Type 46 */               Enemy_RunFrameFlagged,
+    /* Type 48 */               func_006F0950,
+    /* Type 49 */               func_006F2B70,
+    /* Type 51 */               Enemy_RunActionTableAndTell,
+    /* Type 54 */               run_enemy_action_handler,
+    /* Tentacle tip */          TentacleTip_Update,
+    /* Rusted rods */           RustedRods_Update,
+    /* Type 57 */               (void *)Enemy_RunFrameByActionWithMessage,
+    /* Type 58 */               Enemy_RunActionAndRestorePos,
+    /* Severed arms */          SeveredArms_Update,
+    /* Type 60 */               tick_actor_6ffca0_saved_pose_primary,
+    /* Typewriter */            StaticProp_InitZoneAndQueue,
+    /* Type 62 */               (void *)Enemy_RunFrameSavingPlace,
+    /* Type 63 */               func_00653730,
+    /* Type 64 */               func_006541C0,
+    /* Type 65 */               Dog_Update,
+};
+
 /* File 2: creating the enemies of the room the players have entered. */
 
 #ifdef VERSION_F2

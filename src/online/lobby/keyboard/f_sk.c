@@ -300,6 +300,12 @@ SkKeySize key_size_tbl[4] = {
 char D_005F16A0[16] = "\201\100";
 #endif
 
+#ifndef VERSION_F2
+u8 D_005F2B68[8] = {
+    0x8F, 0x89, 0x82, 0xDF, 0x82, 0xDC, 0x82, 0xB5,
+};
+#endif
+
 /* sk_init_mode: soft keyboard, set up mode.
    Sets the input mode (SK_INPUT_*; modes 0 to 3, 5 and 14 are known only by the board they start on): the boards it
    bars, the board it starts on and what the text accepts (modeFlags, KBD_ACCEPT_*), then shows the palette.

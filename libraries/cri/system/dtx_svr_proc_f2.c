@@ -53,7 +53,6 @@ typedef struct _sif_queue_data {
 	struct _sif_queue_data	*next;
 } sceSifQueueData;
 
-extern volatile int dtx_proc_init_flag;
 extern int dtx_rpc_id;
 
 extern int GetThreadId(void);
@@ -68,6 +67,8 @@ sceSifServeData dtx_sd = {
 };
 
 unsigned int dtx_svrbuf[64] = { 0 };
+
+volatile int dtx_proc_init_flag = 0;
 
 /* Registers the DTX call server and answers calls for ever. */
 // src: DECOMPME wZhJw.c dtx_svr_proc
