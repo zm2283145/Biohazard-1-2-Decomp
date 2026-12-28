@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_mps2_0_adxm_goto_mwidle_border.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_mps2.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -47,4 +47,10 @@ void adxm_goto_mwidle_border()  {
 
 #if defined(TARGET_PS2)
 #else
+#endif
+
+#ifndef VERSION_F2
+unsigned int __tbl_D_001F29F8_f1_0[2] __asm__("D_001F29F8") __attribute__((section(".data.D_001F29F8"))) = {
+    0x00000000U, 0x00000000U,
+};
 #endif

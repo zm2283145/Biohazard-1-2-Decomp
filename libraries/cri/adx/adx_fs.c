@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_fs.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_fs.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -35,9 +35,7 @@ typedef struct {
     Uint16 file_sizes[0];
 } ADXF_PTINFO_SMALL;
 
-extern void* adxf_ldpt_buf;
 
-extern Sint32 adxf_ldpt_rdsct;
 
 Sint32 ADXF_CALC_BYTE2SCT(Sint32 bytes);
 
@@ -49,6 +47,10 @@ void adxf_SetCmdHstry(Sint32 cmdid, Sint32 fg, intptr_t prm_0, intptr_t prm_1, i
 #if defined(TARGET_PS2)
 #else
 #endif
+
+void *adxf_ldpt_buf = 0;
+
+Sint32 adxf_ldpt_rdsct = 0;
 
 // src: SF3 src/anniversary/cri/libadxe/adx_fs.c adxf_CloseLdptnwHn
 void adxf_CloseLdptnwHn()  {

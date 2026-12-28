@@ -6,6 +6,14 @@
 #include "common.h"
 #include "enemy_type_18_tilt_f2_names.h"
 
+Vec3 D_007202A8 = {
+    0.0f, 100.0f, 0.0f,
+};
+
+Vec3 D_007202B8 = {
+    0.0f, 100.0f, 0.0f,
+};
+
 /* Enemy type 18: tilts it to the floor under its front and its back, whose distance goes by its span; level while it
    does action 5 or has no floor, and as it is during the start of a lunge.
    Runs when Enemy18_Update calls it.

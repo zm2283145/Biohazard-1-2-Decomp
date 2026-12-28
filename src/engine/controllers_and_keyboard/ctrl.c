@@ -50,6 +50,10 @@ BtnMapWord D_002168C0[6] = {
     {16, {0x20, 0, 0, 0, 0, 1, 0, 0}},     {32, {0, 1, 0, 0, 0x10, 0, 0, 0}}, {32, {0x10, 0, 0, 0, 0, 1, 0, 0}},
 };
 
+#ifndef VERSION_F2
+f32 D_00239CA4 = 182.04445f;
+#endif
+
 /* Radians to the game's angle units (0x10000 a turn).
    Both games. */
 // src: MH1 0x00173320

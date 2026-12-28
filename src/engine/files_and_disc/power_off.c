@@ -37,6 +37,8 @@ char gDev9xDevice[16] = "dev9x:\0\0"
 
 s32 gPowerOffThread = -1;
 
+s32 gPowerOffSema = -1;
+
 /* Starts the thread that waits for the console's power-off (PowerOffThread, woken through the semaphore by the
    CD/DVD library's power-off callback).
    Both games. */

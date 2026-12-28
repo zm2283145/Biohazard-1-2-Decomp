@@ -36,6 +36,11 @@ void (*D_0071CFC0[4])() = {
     AlphaHunter_ComeThroughDoor,
 };
 
+/* The hidden and appearance steps copy just XYZ before rotating these. */
+Vec3 gHunterDoorWaitOffset = { 0.0f, 0.0f, -25.0f };
+
+Vec3 gHunterDoorStep = { 0.0f, 0.0f, 4.0f };
+
 /* Action 7 (coming in), step 3, in File 2: the hunter comes into the room by the door of its enemy set. What the
    player sees: the hunter waiting at a door, the door opening, and the hunter walking through. All the while walls do
    not stop it, it keeps the floor, nothing can hit it and its motion's move is unscaled (move switches 0xF), and

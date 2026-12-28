@@ -27,8 +27,6 @@
 extern u8 D_00360000[];
 extern u8 D_00360001[];
 extern u8 D_00360002[];
-extern char D_0070A1E0[];
-extern char D_0070A210[];
 extern u8 *gMsgData;
 extern u8 gMsgPlayerAcks[];
 extern u8 D_0048BFC2[];
@@ -47,6 +45,10 @@ void flReleaseMotionSetHandle(u16 h);
 void release_all_char_motion_families(void);
 void release_all_motion_handles(void *p);
 extern s32 *D_0023BE88;
+
+char D_0070A1E0[48] = "data/edit/eve/r%03d/dm%02d%02d%c.bin";
+
+char D_0070A210[32] = "dm%02d%02d%c.bin";
 
 /* Releases the NPC and thing models and motions of the last message and clears the pools and effects before the next
    one loads.

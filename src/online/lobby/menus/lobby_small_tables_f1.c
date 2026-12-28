@@ -19,17 +19,6 @@ void apis_dicname();
 void convert_command_text_to_external_two_byte_romanization();
 void func_005A4990();
 
-extern char D_005F2B40[];
-extern char D_005F2B48[];
-extern char D_005F2B50[];
-extern char D_005F8150[];
-extern char D_005F8170[];
-
-/* Used by set_num. */
-void *D_005E7A28[2] = {
-    D_005F8150, D_005F8170,
-};
-
 void (*D_005E8360[63])() = {
     api_none, api_none, api_none, api_none, api_none, api_none, api_none, api_none, api_none, api_none,
     api_none, api_none, api_none, api_none, convert_command_text_to_external_two_byte_romanization,
@@ -52,6 +41,3 @@ u32 D_005E95F0[72] = {
 char D_005FE138[] = "1";
 
 /* Used by draw_message_box_text, from the second entry. */
-char *D_005DF1F8[3] = {
-    D_005F2B40, D_005F2B48, D_005F2B50,
-};

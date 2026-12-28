@@ -841,10 +841,10 @@ void func_00821B50(int host) {
     char ip[0x20];
     int i;
 
+    D_0048C029[0] = 0;
 #ifdef VERSION_F2_PAL
     gSessionEndKind[0] = 0;
 #endif
-    D_0048C029[0] = 0;
     CngNetAQInit(gAqHandle);
     if (D_0023C270 == 0) {
         configure_network_backend();

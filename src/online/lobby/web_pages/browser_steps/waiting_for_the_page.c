@@ -151,3 +151,8 @@ void BsBody03_PrsSrc(void) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gOwnPagePrefix[] = "lbs://";

@@ -47,6 +47,20 @@ s32 module_loadhigh();
 
 int sceSifSearchModuleByName();
 
+#ifdef VERSION_F2
+u32 INET_OSTMDM_A_LOCATION[2] = {
+    0x007D7280U, 0x007D72B0U,
+};
+
+u32 INET_AVEPPP_LOCATION[4] = {
+    0x007D72E0U, 0x007D7310U, 0x007D7340U, 0x007D7370U,
+};
+#else
+u32 INET_OSTMDM_A_LOCATION[4] = {
+    0x00824900U, 0x00824930U, 0x00824960U, 0x00824990U,
+};
+#endif
+
 /* Sets up the network devices at start-up: resets all network settings, loads the AVE TCP module, copies Sony's
    device list into the device table when its module is loaded, loads the USB device searcher, binds its RPC
    server and reads the device list. Waits for each step. Returns 0.

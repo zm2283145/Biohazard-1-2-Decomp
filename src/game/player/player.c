@@ -1666,6 +1666,994 @@ Vec3 gGuardAheadDir __attribute__((aligned(8))) = {
 };
 #endif
 
+#ifndef VERSION_F2
+extern u8 Char_AlignAction30ToGoal[];
+extern u8 Char_AlignAndHoldForPickupConfirm[];
+extern u8 Char_ClimbToDoorLevelThenPlayAction[];
+extern u8 Char_FallDownLieAndGetUp[];
+extern u8 Char_PlayShortMotionThenStand[];
+extern u8 Char_PushTogether[];
+extern u8 Char_ShoulderPartner[];
+extern u8 Char_SlideIntoSpotThenEndState[];
+extern u8 Char_StepBeingRevived[];
+extern u8 Char_StepCombineItems[];
+extern u8 Char_StepCrawlUnder[];
+extern u8 Char_StepDoorAlign[];
+extern u8 Char_StepDoorMotion[];
+extern u8 Char_StepDoorWalkOn[];
+extern u8 Char_StepGetRevived[];
+extern u8 Char_StepProbeWalkTo[];
+extern u8 Char_StepReleasePair[];
+extern u8 Char_StepReload[];
+extern u8 Char_StepScriptedPickUp[];
+extern u8 Char_StepSideRoll[];
+extern u8 Char_StepSinkToDeath[];
+extern u8 Char_StepStand[];
+extern u8 Char_UseHandItemAtDoorSpot[];
+extern u8 Char_WaitByGoalThenTurnAway[];
+extern u8 Char_WalkOnThroughDoorway[];
+extern u8 Char_WalkThroughDoorAndLeave[];
+extern u8 Char_WalkThroughDoorForActions42And65[];
+extern u8 Char_WalkToDoorSpotThenPlayMotion[];
+extern u8 Char_WalkToSpotThenHoldMotionWithFlag[];
+extern u8 Char_WalkToSpotThenPlayDoorEntry[];
+extern u8 Char_WalkToSpotThenPlayThreeMotions[];
+extern u8 Char_WalkToSpotThenSlideForActions13And47[];
+extern u8 Char_WalkToSpotThenSlideWithDoorMotion[];
+extern u8 Char_WalkToSpotThenSlideWithMotion[];
+extern u8 actor_action_one_state0c_secondary_noop[];
+extern u8 actor_action_one_state0f_motion205d[];
+extern u8 actor_action_one_state10_motion205e[];
+extern u8 actor_action_one_state18_align[];
+extern u8 actor_action_one_state19_secondary_noop[];
+extern u8 actor_action_one_state1b_root_distance[];
+extern u8 actor_action_one_state1c_motion204c[];
+extern u8 actor_action_one_state1d_motion_three[];
+extern u8 actor_action_one_state1e_motion_three[];
+extern u8 actor_action_one_state1f_secondary_noop[];
+extern u8 actor_action_one_state20_motion204d[];
+extern u8 actor_action_one_state24_request_wait_and_motion_candidate[];
+extern u8 actor_action_one_state25_completion[];
+extern u8 actor_action_one_state2d_snap[];
+extern u8 actor_action_one_state30_clear_actor_active1_candidate[];
+extern u8 actor_action_one_state31_motion2017[];
+extern u8 actor_action_one_state32_noop[];
+extern u8 actor_action_one_state34_motion205f_hold[];
+extern u8 actor_action_one_state36_align[];
+extern u8 actor_action_one_state37_disable[];
+extern u8 actor_action_one_state39_anchor[];
+extern u8 actor_action_one_state46_motion2018[];
+extern u8 actor_action_one_state4a_motion1010_hold[];
+extern u8 actor_action_one_state56_align_mode0[];
+extern u8 actor_action_one_state57_align_mode3[];
+extern u8 actor_action_one_state58_vertical[];
+extern u8 actor_action_one_state59_motion101a[];
+extern u8 actor_action_one_state5a_halfturn[];
+extern u8 actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate[];
+extern u8 actor_action_one_state62_class[];
+extern u8 actor_action_one_states21_22_motion[];
+extern u8 actor_action_one_states45_5c_consume[];
+extern u8 actor_action_one_states48_49_direct[];
+extern u8 actor_action_one_states4b_4c_turn[];
+extern u8 actor_action_one_states4d_4e_4f[];
+extern u8 actor_action_one_states50_51_52[];
+extern u8 actor_action_one_states53_54_55[];
+extern u8 actor_action_one_states_09_0a_0b[];
+extern u8 actor_motion02fe_phase_sequence[];
+extern u8 actor_phase_sequence_motion02fc[];
+extern u8 actor_phase_sequence_motion02fd[];
+extern u8 align_actor_then_play_descriptor2d3[];
+extern u8 align_actor_to_saved_goal[];
+extern u8 align_scripted_target_wait_then_move[];
+extern u8 align_state64_play_two_descriptors_turn[];
+extern u8 align_states71_72[];
+extern u8 align_states8e_8f[];
+extern u8 align_then_play_descriptor399[];
+extern u8 clear_interaction_flags_play_ab9_pair[];
+extern u8 complete_interaction_and_wait_timed[];
+extern u8 delay_action3d_motion[];
+extern u8 delay_resource_release[];
+extern u8 finish_interaction_then_loop_ab9_pair[];
+extern u8 finish_shared_room_object_descriptor21b[];
+extern u8 func_005FABC0[];
+extern u8 func_005FBF80[];
+extern u8 func_0063F5D0[];
+extern u8 func_0063FC40[];
+extern u8 hold_action30_descriptor7092c8[];
+extern u8 hold_action30_descriptor7092d8[];
+extern u8 hold_visual1e_secondary_descriptor[];
+extern u8 initialize_action2a_motion[];
+extern u8 initialize_action2a_motion_transition[];
+extern u8 initialize_action3b_then_play[];
+extern u8 initialize_numeric_action27_contact[];
+extern u8 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion[];
+extern u8 initialize_resource_flag[];
+extern u8 initialize_visual31_and_loop[];
+extern u8 initialize_visual_state2d[];
+extern u8 loop_ab9_pair_descriptor_plus_three[];
+extern u8 play_ab9_pair_descriptor_plus_four[];
+extern u8 play_action2a_descriptor709268[];
+extern u8 play_action2a_descriptor709270[];
+extern u8 play_action30_descriptor709288[];
+extern u8 play_action30_descriptor709298[];
+extern u8 play_ba0_ba4_flagged_action30[];
+extern u8 play_ba0_ba4_flagged_action30_c5[];
+extern u8 play_ba0_flagged_action30[];
+extern u8 play_d2_d3_recovery_motion[];
+extern u8 play_d4_d5_two_stage_motion[];
+extern u8 play_descriptor2e3_turn_half_circle[];
+extern u8 play_descriptor_2d6_with_task[];
+extern u8 play_descriptor_2dd_then_state_74[];
+extern u8 play_descriptor_2e1_then_return[];
+extern u8 play_descriptors39c_39e_clear_mask2[];
+extern u8 play_hidden_flag_action30[];
+extern u8 play_numeric_action2a_descriptor[];
+extern u8 play_paired_related_actor_motion[];
+extern u8 play_resource_flagged_descriptor2d5[];
+extern u8 play_resource_release_descriptors2d7_26e[];
+extern u8 play_side_motion_and_classify_collision[];
+extern u8 play_single_descriptor10_transition[];
+extern u8 play_visual33_exit_descriptors[];
+extern u8 play_visual34_descriptor16d[];
+extern u8 play_visual34_descriptor16e[];
+extern u8 play_visual36_descriptors125_126[];
+extern u8 play_visual37_descriptorf6[];
+extern u8 play_visual3f_motion2034_and_emit_sound[];
+extern u8 play_visual_42_then_return[];
+extern u8 request_room_object_sound[];
+extern u8 send_object_action4_play_descriptor21d[];
+extern u8 snap_saved_target_and_loop_descriptor2d4[];
+extern u8 steer_by_state_75_76[];
+extern u8 steer_states77_78_79[];
+extern u8 steer_states7a_7b_7c[];
+extern u8 validate_room_object[];
+extern u8 validate_room_object_play_descriptor21c[];
+
+s32 Char_CheckNothingInStep19();
+
+s32 Char_CheckObstacleInStep3A();
+
+s32 Char_CheckStandActions();
+
+s32 Char_CheckStep1AConfirm();
+
+s32 Char_CheckStep1DConfirm();
+
+s32 Char_CheckStep2CInterrupt();
+
+s32 Char_CheckStepEndButton();
+
+s32 Char_CheckZonesInStep16();
+
+s32 Char_CheckZonesInStep39();
+
+s32 Char_ChooseActionBackingAway();
+
+s32 Char_ChooseActionQuickTurning();
+
+s32 Char_ChooseActionReadyBackingAway();
+
+s32 Char_ChooseActionReadyRunning();
+
+s32 Char_ChooseActionReadyTurnBackAway();
+
+s32 Char_ChooseActionReadyTurningOnSpot();
+
+s32 Char_ChooseActionReadyTurningRunning();
+
+s32 Char_ChooseActionReadyTurningWalking();
+
+s32 Char_ChooseActionReadyWalking();
+
+s32 Char_ChooseActionRunning();
+
+s32 Char_ChooseActionStep0C();
+
+s32 Char_ChooseActionSteps0D0E();
+
+s32 Char_ChooseActionSteps0F1034();
+
+s32 Char_ChooseActionStopping();
+
+s32 Char_ChooseActionTurningBackingAway();
+
+s32 Char_ChooseActionTurningOnSpot();
+
+s32 Char_ChooseActionTurningRunning();
+
+s32 Char_ChooseActionTurningWalking();
+
+s32 Char_ChooseActionWalking();
+
+s32 Char_JoinSharedObjectPush();
+
+s32 Char_StepAlwaysZero();
+
+s32 Char_TryZoneOrIdleAction();
+
+s32 Char_WaitForServerAnswer();
+
+s32 actor_action_one_ce2_f80_transition();
+
+s32 actor_category_zero_transition_predicate_candidate_005F7CA0();
+
+s32 actor_category_zero_transition_predicate_candidate_005F7CE0();
+
+s32 actor_category_zero_transition_predicate_candidate_005F7D20();
+
+s32 actor_category_zero_transition_predicate_candidate_005F7E80();
+
+s32 arbitrate_shared_object();
+
+s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window();
+
+s32 consume_control_requests_then_choose_d0_d1_or_primary_three_state14();
+
+s32 coordinate_phase_two_against_eight_roster_actor_states_c4_c5_c8_c9();
+
+s32 enter_primary_one_state_bc();
+
+s32 enter_primary_one_state_cd_when_f7c_bit4_is_set();
+
+s32 enter_primary_one_state_cd_when_f7c_bit8_is_set();
+
+s32 func_0054E960();
+
+s32 func_0054E970();
+
+s32 func_0054E980();
+
+s32 func_00558920();
+
+s32 func_00558A40();
+
+s32 func_00558A50();
+
+s32 func_00558BE0();
+
+s32 func_00558BF0();
+
+s32 func_00558C00();
+
+s32 func_00558C10();
+
+s32 func_00558D00();
+
+s32 func_00558E50();
+
+s32 func_00558E60();
+
+s32 func_00559000();
+
+s32 func_00559010();
+
+s32 func_005F5520();
+
+s32 func_005F5530();
+
+s32 func_005F55C0();
+
+s32 func_005F55D0();
+
+s32 func_005F55E0();
+
+s32 func_005F55F0();
+
+s32 func_005F5600();
+
+s32 func_005F5CF0();
+
+s32 func_005F5D00();
+
+s32 func_005F5D10();
+
+s32 func_005F5D60();
+
+s32 func_005F5FE0();
+
+s32 func_005F6040();
+
+s32 func_005F60A0();
+
+s32 func_005F60B0();
+
+s32 func_005F60C0();
+
+s32 func_005F61B0();
+
+s32 func_005F7770();
+
+s32 func_005F7780();
+
+s32 func_005F7D60();
+
+s32 func_0068F680();
+
+s32 interrupt_metric_state_to_bc();
+
+s32 interrupt_on_early_roster_c3_else_consume_metric_with_old_zero_timeout();
+
+s32 interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units();
+
+s32 preempt_actor_category_zero_control();
+
+s32 preempt_actor_control_chain();
+
+s32 preempt_actor_control_chain_or_select();
+
+s32 preempt_actor_control_chain_or_select_secondary74_when_f80_bit1_clear_candidate();
+
+s32 preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate();
+
+s32 preempt_actor_reduced_control_chain_or_select_secondary74_when_f80_bit2_clear_candidate();
+
+s32 return_zero_o2_terminal_adapter();
+
+s32 roll_gauge_boost_or_reset();
+
+s32 route_actor_by_stick();
+
+s32 route_actor_f78_flag_to_d10_mode_and_optional_secondary6e_candidate();
+
+s32 route_control_request();
+
+s32 route_related_actor_release();
+
+s32 route_room_object_request_count_and_direction_states_candidate();
+
+s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate();
+
+s32 seed_actor_cdd_and_edge_timer();
+
+s32 select_actor_secondary81_from_f7c_bit4_candidate();
+
+s32 select_actor_secondary81_from_f7c_bit8_candidate();
+
+s32 select_actor_secondary8a_from_second_f80_bit1_clear_adapter_candidate();
+
+s32 select_actor_secondary8a_when_f80_bit1_clear_candidate();
+
+s32 tick_actor_cdd_metric_and_enter_d8();
+
+s32 tick_actor_cdd_metric_and_enter_d9();
+
+s32 wait_for_item_action_confirmation();
+void Char_PrioritizeControls();
+void Char_SteerPair();
+void Char_StepCddEdgeAction();
+void Char_StepClip101CRelease();
+void Char_StepRun(Character *o);
+void Char_StepTurn(Character *o);
+void Char_StepTurnRound(Character *o);
+void Char_StepWalk(Character *o);
+#endif
+
+#ifdef VERSION_F2
+void *D_006DB890[4] = {
+    (void *)0x249bc0, (void *)0x249bc8, (void *)0x249bcc, (void *)0x249bd0,
+};
+
+u32 D_00728780[20] = {
+    0x01F401F4U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x01F401F4U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x01F401F4U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_007287D0[20] = {
+    0x80028002U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x80028002U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00500050U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00500050U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728820[20] = {
+    0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00500050U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728870[20] = {
+    0x80038003U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x80038003U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00820082U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00820082U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_007288C0[20] = {
+    0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728910[20] = {
+    0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728960[20] = {
+    0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_007289B0[20] = {
+    0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728A00[20] = {
+    0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+s16 D_006E7210[4][13] = {
+    { 500, 500, -32768, -32767, 546, 546, 500, -32768, 436, 500, -32767, 436, 256 },
+    { 500, 500, -32768, -32767, 546, 546, 500, -32768, 436, 500, -32767, 436, 256 },
+    { 500, 500, -32768, -32768, 436, 436, 500, -32768, 436, 500, -32767, 436, 256 },
+    { 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256 },
+};
+
+s16 D_006E7280[4][8] = {
+    { 292, 303, 546, 546, 546, 546, 546, 546 },
+    { 436, 436, 436, 436, 436, 445, 445, 445 },
+    { 145, 120, 120, 110, 125, 130, 130, 120 },
+    { 220, 200, 220, 170, 210, 200, 190, 200 },
+};
+
+s16 *D_006E72E0[12] = {
+    (s16 *)D_00728780, (s16 *)D_007287D0, (s16 *)D_00728820, (s16 *)D_00728870, (s16 *)D_007288C0, (s16 *)D_00728910,
+    (s16 *)D_00728960, (s16 *)D_007289B0, (s16 *)D_00728A00, NULL, NULL, NULL,
+};
+
+u32 D_00728B30[20] = {
+    0x01F401F4U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x01F401F4U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x01F401F4U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00EA00EAU,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728B80[20] = {
+    0x80008000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x80008000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x016C016CU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00500050U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728BD0[20] = {
+    0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00500050U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728C20[20] = {
+    0x80018001U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x80018001U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x01A401A4U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00600060U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728C70[20] = {
+    0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00400040U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00400040U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728CC0[20] = {
+    0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00790079U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00790079U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728D10[20] = {
+    0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00800080U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00800080U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728D60[20] = {
+    0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_00728DB0[20] = {
+    0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00A000A0U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00A000A0U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+s16 D_006E7630[2][8] = {
+    { 364, 364, 364, 364, 364, 364, 364, 364 },
+    { 420, 420, 420, 420, 420, 420, 420, 420 },
+};
+
+s16 *D_006E7690[12] = {
+    (s16 *)D_00728B30, (s16 *)D_00728B80, (s16 *)D_00728BD0, (s16 *)D_00728C20, (s16 *)D_00728C70, (s16 *)D_00728CC0,
+    (s16 *)D_00728D10, (s16 *)D_00728D60, (s16 *)D_00728DB0, NULL, NULL, NULL,
+};
+
+s16 D_006E76C0[16] = {
+    200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 0, 0, 0, 0, 0, 0,
+};
+
+f32 D_006E76F0[2][4][6] = {
+    {
+        { 30.0f, 30.0f, 30.0f, 30.0f, 30.0f, 30.0f },
+        { 30.0f, 30.0f, 30.0f, 30.0f, 30.0f, 30.0f },
+        { 40.0f, 40.0f, 40.0f, 36.0f, 36.0f, 40.0f },
+        { 34.0f, 34.0f, 34.0f, 34.0f, 34.0f, 34.0f },
+    },
+    {
+        { 20.0f, 20.0f, 30.0f, 30.0f, 30.0f, 30.0f },
+        { 20.0f, 20.0f, 30.0f, 30.0f, 30.0f, 30.0f },
+        { 38.0f, 38.0f, 40.0f, 36.0f, 36.0f, 40.0f },
+        { 38.0f, 38.0f, 38.0f, 38.0f, 38.0f, 38.0f },
+    },
+};
+#else
+void (*gActionOneStepChecks[264])(Character *o) = {
+    (void (*)(Character *o))Char_CheckStandActions, (void (*)(Character *o))Char_ChooseActionTurningOnSpot,
+    (void (*)(Character *o))Char_ChooseActionTurningOnSpot, (void (*)(Character *o))Char_ChooseActionWalking,
+    (void (*)(Character *o))Char_ChooseActionTurningWalking, (void (*)(Character *o))Char_ChooseActionTurningWalking,
+    (void (*)(Character *o))Char_ChooseActionRunning, (void (*)(Character *o))Char_ChooseActionTurningRunning,
+    (void (*)(Character *o))Char_ChooseActionTurningRunning, (void (*)(Character *o))Char_ChooseActionBackingAway,
+    (void (*)(Character *o))Char_ChooseActionTurningBackingAway,
+    (void (*)(Character *o))Char_ChooseActionTurningBackingAway, (void (*)(Character *o))Char_ChooseActionStep0C,
+    (void (*)(Character *o))Char_ChooseActionSteps0D0E, (void (*)(Character *o))Char_ChooseActionSteps0D0E,
+    (void (*)(Character *o))Char_ChooseActionSteps0F1034, (void (*)(Character *o))Char_ChooseActionSteps0F1034,
+    (void (*)(Character *o))route_actor_by_stick, (void (*)(Character *o))func_0068F680,
+    (void (*)(Character *o))actor_action_one_ce2_f80_transition,
+    (void (*)(Character *o))actor_action_one_ce2_f80_transition,
+    (void (*)(Character *o))Char_ChooseActionQuickTurning, (void (*)(Character *o))Char_CheckZonesInStep16,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_CheckNothingInStep19, (void (*)(Character *o))Char_CheckStep1AConfirm,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_TryZoneOrIdleAction,
+    (void (*)(Character *o))Char_CheckStep1DConfirm, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_TryZoneOrIdleAction,
+    (void (*)(Character *o))Char_TryZoneOrIdleAction, (void (*)(Character *o))Char_TryZoneOrIdleAction,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))wait_for_item_action_confirmation,
+    (void (*)(Character *o))Char_TryZoneOrIdleAction, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_CheckStep2CInterrupt,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_TryZoneOrIdleAction, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_TryZoneOrIdleAction, (void (*)(Character *o))Char_ChooseActionStopping,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_ChooseActionSteps0F1034,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_WaitForServerAnswer,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_TryZoneOrIdleAction,
+    (void (*)(Character *o))Char_CheckZonesInStep39, (void (*)(Character *o))Char_CheckObstacleInStep3A,
+    (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))actor_category_zero_transition_predicate_candidate_005F7E80,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_CheckStepEndButton,
+    (void (*)(Character *o))Char_CheckStepEndButton, (void (*)(Character *o))Char_CheckStepEndButton,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_CheckStandActions,
+    (void (*)(Character *o))actor_action_one_ce2_f80_transition, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_PrioritizeControls,
+    (void (*)(Character *o))Char_ChooseActionReadyTurningOnSpot,
+    (void (*)(Character *o))Char_ChooseActionReadyTurningOnSpot,
+    (void (*)(Character *o))Char_ChooseActionReadyWalking,
+    (void (*)(Character *o))Char_ChooseActionReadyTurningWalking,
+    (void (*)(Character *o))Char_ChooseActionReadyTurningWalking,
+    (void (*)(Character *o))Char_ChooseActionReadyRunning,
+    (void (*)(Character *o))Char_ChooseActionReadyTurningRunning,
+    (void (*)(Character *o))Char_ChooseActionReadyTurningRunning,
+    (void (*)(Character *o))Char_ChooseActionReadyBackingAway,
+    (void (*)(Character *o))Char_ChooseActionReadyTurnBackAway,
+    (void (*)(Character *o))Char_ChooseActionReadyTurnBackAway, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepClip101CRelease,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))actor_category_zero_transition_predicate_candidate_005F7CE0,
+    (void (*)(Character *o))func_005F7D60, (void (*)(Character *o))actor_action_one_ce2_f80_transition,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))func_005F5520, (void (*)(Character *o))func_005F5530,
+    (void (*)(Character *o))route_actor_f78_flag_to_d10_mode_and_optional_secondary6e_candidate,
+    (void (*)(Character *o))func_005F55C0, (void (*)(Character *o))func_005F55D0,
+    (void (*)(Character *o))func_005F55E0, (void (*)(Character *o))func_005F5600,
+    (void (*)(Character *o))func_005F5600, (void (*)(Character *o))func_005F5600,
+    (void (*)(Character *o))preempt_actor_category_zero_control, (void (*)(Character *o))preempt_actor_control_chain,
+    (void (*)(Character *o))preempt_actor_control_chain,
+    (void (*)(Character *o))preempt_actor_control_chain_or_select_secondary74_when_f80_bit1_clear_candidate,
+    (void (*)(Character *o))preempt_actor_control_chain_or_select,
+    (void (*)(Character *o))preempt_actor_control_chain_or_select,
+    (void (*)(Character *o))preempt_actor_reduced_control_chain_or_select_secondary74_when_f80_bit2_clear_candidate,
+    (void (*)(Character *o))preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate,
+    (void (*)(Character *o))preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate,
+    (void (*)(Character *o))func_005F5CF0, (void (*)(Character *o))func_005F5D00,
+    (void (*)(Character *o))seed_actor_cdd_and_edge_timer, (void (*)(Character *o))func_005F5D60,
+    (void (*)(Character *o))Char_StepCddEdgeAction,
+    (void (*)(Character *o))select_actor_secondary81_from_f7c_bit8_candidate,
+    (void (*)(Character *o))select_actor_secondary81_from_f7c_bit4_candidate,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))func_005F5FE0,
+    (void (*)(Character *o))select_actor_secondary8a_when_f80_bit1_clear_candidate,
+    (void (*)(Character *o))func_005F6040,
+    (void (*)(Character *o))select_actor_secondary8a_from_second_f80_bit1_clear_adapter_candidate,
+    (void (*)(Character *o))func_005F60A0, (void (*)(Character *o))func_005F60B0,
+    (void (*)(Character *o))func_005F60C0, (void (*)(Character *o))func_005F60C0,
+    (void (*)(Character *o))route_control_request, (void (*)(Character *o))route_control_request,
+    (void (*)(Character *o))func_005F61B0, (void (*)(Character *o))func_005F61B0,
+    (void (*)(Character *o))func_005F61B0, (void (*)(Character *o))func_005F61B0,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_SteerPair, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))Char_SteerPair, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))Char_SteerPair, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))Char_SteerPair, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))Char_SteerPair, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))Char_SteerPair, (void (*)(Character *o))route_related_actor_release,
+    (void (*)(Character *o))route_related_actor_release, (void (*)(Character *o))route_related_actor_release,
+    (void (*)(Character *o))route_related_actor_release, (void (*)(Character *o))route_related_actor_release,
+    (void (*)(Character *o))route_related_actor_release, (void (*)(Character *o))route_related_actor_release,
+    (void (*)(Character *o))route_related_actor_release, (void (*)(Character *o))route_related_actor_release,
+    (void (*)(Character *o))route_related_actor_release, (void (*)(Character *o))route_related_actor_release,
+    (void (*)(Character *o))route_room_object_request_count_and_direction_states_candidate,
+    (void (*)(Character *o))route_shared_room_object_flag_owner_and_phase3_direction_candidate,
+    (void (*)(Character *o))func_005F7770, (void (*)(Character *o))func_005F7780,
+    (void (*)(Character *o))arbitrate_shared_object, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_JoinSharedObjectPush, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))roll_gauge_boost_or_reset,
+    (void (*)(Character *o))actor_category_zero_transition_predicate_candidate_005F7CA0,
+    (void (*)(Character *o))actor_category_zero_transition_predicate_candidate_005F7D20,
+    (void (*)(Character *o))func_00558920, (void (*)(Character *o))interrupt_metric_state_to_bc,
+    (void (*)(Character *o))enter_primary_one_state_bc, (void (*)(Character *o))func_00558A40,
+    (void (*)(Character *o))func_00558A50,
+    (void (*)(Character *o))choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window,
+    (void (*)(Character *o))func_00558BE0, (void (*)(Character *o))func_00558BF0,
+    (void (*)(Character *o))func_00558C00, (void (*)(Character *o))func_00558C10,
+    (void (*)(Character *o))coordinate_phase_two_against_eight_roster_actor_states_c4_c5_c8_c9,
+    (void (*)(Character *o))func_00558D00,
+    (void (*)(Character *o))interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units,
+    (void (*)(Character *o))func_00558E50, (void (*)(Character *o))func_00558E60,
+    (void (*)(Character *o))interrupt_on_early_roster_c3_else_consume_metric_with_old_zero_timeout,
+    (void (*)(Character *o))func_00559000, (void (*)(Character *o))func_00559010,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))consume_control_requests_then_choose_d0_d1_or_primary_three_state14,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))enter_primary_one_state_cd_when_f7c_bit8_is_set,
+    (void (*)(Character *o))enter_primary_one_state_cd_when_f7c_bit4_is_set,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))tick_actor_cdd_metric_and_enter_d8,
+    (void (*)(Character *o))tick_actor_cdd_metric_and_enter_d9, (void (*)(Character *o))func_0054E960,
+    (void (*)(Character *o))func_0054E970, (void (*)(Character *o))Char_StepAlwaysZero,
+    (void (*)(Character *o))Char_StepAlwaysZero, (void (*)(Character *o))Char_SteerPair,
+    (void (*)(Character *o))func_005F5D10, (void (*)(Character *o))func_0054E980,
+    (void (*)(Character *o))func_005F55F0, (void (*)(Character *o))return_zero_o2_terminal_adapter, NULL, NULL,
+    (void (*)(Character *o))0x140001, (void (*)(Character *o))0xff1cff11, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, (void (*)(Character *o))0xc1200000,
+    (void (*)(Character *o))0x41200000, (void (*)(Character *o))0x41f00000, (void (*)(Character *o))0x5, NULL,
+    (void (*)(Character *o))0xc1200000, NULL, (void (*)(Character *o))0x41f00000, (void (*)(Character *o))0x13, NULL,
+    NULL, NULL, (void (*)(Character *o))0xbf800000, NULL, NULL, NULL, NULL, NULL, (void (*)(Character *o))0x428c0000,
+};
+
+CharStep jtbl_006DED10[228] = {
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepTurn,
+    (void (*)(Character *o))Char_StepTurn, (void (*)(Character *o))Char_StepWalk,
+    (void (*)(Character *o))Char_StepWalk, (void (*)(Character *o))Char_StepWalk,
+    (void (*)(Character *o))Char_StepRun, (void (*)(Character *o))Char_StepRun, (void (*)(Character *o))Char_StepRun,
+    (void (*)(Character *o))actor_action_one_states_09_0a_0b,
+    (void (*)(Character *o))actor_action_one_states_09_0a_0b,
+    (void (*)(Character *o))actor_action_one_states_09_0a_0b,
+    (void (*)(Character *o))actor_action_one_state0c_secondary_noop,
+    (void (*)(Character *o))actor_action_one_state0c_secondary_noop,
+    (void (*)(Character *o))actor_action_one_state0c_secondary_noop,
+    (void (*)(Character *o))actor_action_one_state0f_motion205d,
+    (void (*)(Character *o))actor_action_one_state10_motion205e,
+    (void (*)(Character *o))hold_visual1e_secondary_descriptor,
+    (void (*)(Character *o))Char_WalkToSpotThenPlayThreeMotions,
+    (void (*)(Character *o))Char_WalkToSpotThenSlideForActions13And47,
+    (void (*)(Character *o))Char_WalkToSpotThenSlideWithDoorMotion, (void (*)(Character *o))Char_StepTurnRound,
+    (void (*)(Character *o))Char_StepPickUp, (void (*)(Character *o))Char_StepDoor,
+    (void (*)(Character *o))actor_action_one_state18_align,
+    (void (*)(Character *o))actor_action_one_state19_secondary_noop,
+    (void (*)(Character *o))Char_AlignAndHoldForPickupConfirm,
+    (void (*)(Character *o))actor_action_one_state1b_root_distance,
+    (void (*)(Character *o))actor_action_one_state1c_motion204c,
+    (void (*)(Character *o))actor_action_one_state1d_motion_three,
+    (void (*)(Character *o))actor_action_one_state1e_motion_three,
+    (void (*)(Character *o))actor_action_one_state1f_secondary_noop,
+    (void (*)(Character *o))actor_action_one_state20_motion204d,
+    (void (*)(Character *o))actor_action_one_states21_22_motion,
+    (void (*)(Character *o))actor_action_one_states21_22_motion,
+    (void (*)(Character *o))initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,
+    (void (*)(Character *o))actor_action_one_state24_request_wait_and_motion_candidate,
+    (void (*)(Character *o))actor_action_one_state25_completion, (void (*)(Character *o))Char_StepDoorMotion,
+    (void (*)(Character *o))Char_StepDoorMotion, (void (*)(Character *o))Char_StepDoorMotion,
+    (void (*)(Character *o))Char_StepDoorMotion, (void (*)(Character *o))Char_StepDoorWalkOn,
+    (void (*)(Character *o))func_0063F5D0, (void (*)(Character *o))Char_WalkOnThroughDoorway,
+    (void (*)(Character *o))actor_action_one_state2d_snap, (void (*)(Character *o))Char_StepScriptedPickUp,
+    (void (*)(Character *o))Char_StepTakeInHand,
+    (void (*)(Character *o))actor_action_one_state30_clear_actor_active1_candidate,
+    (void (*)(Character *o))actor_action_one_state31_motion2017,
+    (void (*)(Character *o))actor_action_one_state32_noop, (void (*)(Character *o))Char_StepDoorAlign,
+    (void (*)(Character *o))actor_action_one_state34_motion205f_hold,
+    (void (*)(Character *o))Char_ClimbToDoorLevelThenPlayAction,
+    (void (*)(Character *o))actor_action_one_state36_align, (void (*)(Character *o))actor_action_one_state37_disable,
+    (void (*)(Character *o))Char_StepReload, (void (*)(Character *o))actor_action_one_state39_anchor,
+    (void (*)(Character *o))Char_StepProbeWalkTo, (void (*)(Character *o))Char_WalkToSpotThenSlideWithDoorMotion,
+    (void (*)(Character *o))play_visual_42_then_return, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepReload, (void (*)(Character *o))Char_StepReload,
+    (void (*)(Character *o))Char_StepCombineItems, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_WalkThroughDoorForActions42And65, (void (*)(Character *o))Char_StepCrawlUnder,
+    (void (*)(Character *o))func_0063FC40, (void (*)(Character *o))actor_action_one_states45_5c_consume,
+    (void (*)(Character *o))actor_action_one_state46_motion2018,
+    (void (*)(Character *o))Char_WalkToSpotThenSlideForActions13And47,
+    (void (*)(Character *o))actor_action_one_states48_49_direct,
+    (void (*)(Character *o))actor_action_one_states48_49_direct,
+    (void (*)(Character *o))actor_action_one_state4a_motion1010_hold,
+    (void (*)(Character *o))actor_action_one_states4b_4c_turn,
+    (void (*)(Character *o))actor_action_one_states4b_4c_turn,
+    (void (*)(Character *o))actor_action_one_states4d_4e_4f, (void (*)(Character *o))actor_action_one_states4d_4e_4f,
+    (void (*)(Character *o))actor_action_one_states4d_4e_4f, (void (*)(Character *o))actor_action_one_states50_51_52,
+    (void (*)(Character *o))actor_action_one_states50_51_52, (void (*)(Character *o))actor_action_one_states50_51_52,
+    (void (*)(Character *o))actor_action_one_states53_54_55, (void (*)(Character *o))actor_action_one_states53_54_55,
+    (void (*)(Character *o))actor_action_one_states53_54_55,
+    (void (*)(Character *o))actor_action_one_state56_align_mode0,
+    (void (*)(Character *o))actor_action_one_state57_align_mode3,
+    (void (*)(Character *o))actor_action_one_state58_vertical,
+    (void (*)(Character *o))actor_action_one_state59_motion101a,
+    (void (*)(Character *o))actor_action_one_state5a_halfturn, (void (*)(Character *o))func_0063FC40,
+    (void (*)(Character *o))actor_action_one_states45_5c_consume, (void (*)(Character *o))Char_StepDoorAlign,
+    (void (*)(Character *o))Char_ClimbToDoorLevelThenPlayAction,
+    (void (*)(Character *o))actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,
+    (void (*)(Character *o))Char_FallDownLieAndGetUp, (void (*)(Character *o))align_scripted_target_wait_then_move,
+    (void (*)(Character *o))actor_action_one_state62_class,
+    (void (*)(Character *o))Char_ClimbToDoorLevelThenPlayAction,
+    (void (*)(Character *o))align_state64_play_two_descriptors_turn,
+    (void (*)(Character *o))Char_WalkThroughDoorForActions42And65, (void (*)(Character *o))Char_StepCrawlUnder,
+    (void (*)(Character *o))Char_WalkThroughDoorAndLeave, (void (*)(Character *o))Char_WalkOnThroughDoorway,
+    (void (*)(Character *o))Char_StepDoorMotion, (void (*)(Character *o))Char_StepDoorMotion,
+    (void (*)(Character *o))align_actor_then_play_descriptor2d3,
+    (void (*)(Character *o))play_resource_flagged_descriptor2d5, (void (*)(Character *o))initialize_resource_flag,
+    (void (*)(Character *o))play_resource_release_descriptors2d7_26e,
+    (void (*)(Character *o))play_descriptor_2d6_with_task,
+    (void (*)(Character *o))snap_saved_target_and_loop_descriptor2d4, (void (*)(Character *o))align_states71_72,
+    (void (*)(Character *o))align_states71_72, (void (*)(Character *o))align_states71_72,
+    (void (*)(Character *o))initialize_visual_state2d, (void (*)(Character *o))steer_by_state_75_76,
+    (void (*)(Character *o))steer_by_state_75_76, (void (*)(Character *o))steer_states77_78_79,
+    (void (*)(Character *o))steer_states77_78_79, (void (*)(Character *o))steer_states77_78_79,
+    (void (*)(Character *o))steer_states7a_7b_7c, (void (*)(Character *o))steer_states7a_7b_7c,
+    (void (*)(Character *o))steer_states7a_7b_7c, (void (*)(Character *o))play_descriptor_2dd_then_state_74,
+    (void (*)(Character *o))play_descriptor_2e1_then_return, (void (*)(Character *o))align_then_play_descriptor399,
+    (void (*)(Character *o))play_descriptors39c_39e_clear_mask2, (void (*)(Character *o))initialize_visual31_and_loop,
+    (void (*)(Character *o))play_side_motion_and_classify_collision,
+    (void (*)(Character *o))play_side_motion_and_classify_collision, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_WalkToSpotThenPlayDoorEntry,
+    (void (*)(Character *o))finish_interaction_then_loop_ab9_pair,
+    (void (*)(Character *o))clear_interaction_flags_play_ab9_pair,
+    (void (*)(Character *o))loop_ab9_pair_descriptor_plus_three,
+    (void (*)(Character *o))play_ab9_pair_descriptor_plus_four, (void (*)(Character *o))func_005FABC0,
+    (void (*)(Character *o))align_states8e_8f, (void (*)(Character *o))align_states8e_8f,
+    (void (*)(Character *o))complete_interaction_and_wait_timed,
+    (void (*)(Character *o))complete_interaction_and_wait_timed,
+    (void (*)(Character *o))play_visual33_exit_descriptors, (void (*)(Character *o))play_visual33_exit_descriptors,
+    (void (*)(Character *o))play_visual33_exit_descriptors, (void (*)(Character *o))play_visual33_exit_descriptors,
+    (void (*)(Character *o))play_visual34_descriptor16d, (void (*)(Character *o))play_visual34_descriptor16e,
+    (void (*)(Character *o))func_005FBF80, (void (*)(Character *o))func_005FBF80,
+    (void (*)(Character *o))func_005FBF80, (void (*)(Character *o))func_005FBF80,
+    (void (*)(Character *o))func_005FBF80, (void (*)(Character *o))func_005FBF80,
+    (void (*)(Character *o))func_005FBF80, (void (*)(Character *o))func_005FBF80,
+    (void (*)(Character *o))func_005FBF80, (void (*)(Character *o))Char_ShoulderPartner,
+    (void (*)(Character *o))Char_StepReleasePair, (void (*)(Character *o))Char_StepBeingRevived,
+    (void (*)(Character *o))Char_StepBeingRevived, (void (*)(Character *o))Char_StepBeingRevived,
+    (void (*)(Character *o))Char_StepBeingRevived, (void (*)(Character *o))Char_StepBeingRevived,
+    (void (*)(Character *o))Char_StepBeingRevived, (void (*)(Character *o))Char_StepBeingRevived,
+    (void (*)(Character *o))Char_StepBeingRevived, (void (*)(Character *o))Char_StepBeingRevived,
+    (void (*)(Character *o))Char_StepBeingRevived, (void (*)(Character *o))Char_StepGetRevived,
+    (void (*)(Character *o))validate_room_object, (void (*)(Character *o))validate_room_object_play_descriptor21c,
+    (void (*)(Character *o))request_room_object_sound, (void (*)(Character *o))send_object_action4_play_descriptor21d,
+    (void (*)(Character *o))Char_PushTogether, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))finish_shared_room_object_descriptor21b, (void (*)(Character *o))Char_StepReleasePair,
+    (void (*)(Character *o))play_visual36_descriptors125_126, (void (*)(Character *o))play_visual37_descriptorf6,
+    (void (*)(Character *o))play_visual3f_motion2034_and_emit_sound,
+    (void (*)(Character *o))play_numeric_action2a_descriptor, (void (*)(Character *o))initialize_action2a_motion,
+    (void (*)(Character *o))initialize_action2a_motion_transition,
+    (void (*)(Character *o))play_action2a_descriptor709268, (void (*)(Character *o))play_action2a_descriptor709270,
+    (void (*)(Character *o))Char_SlideIntoSpotThenEndState, (void (*)(Character *o))play_action30_descriptor709288,
+    (void (*)(Character *o))play_hidden_flag_action30, (void (*)(Character *o))play_action30_descriptor709298,
+    (void (*)(Character *o))Char_AlignAction30ToGoal, (void (*)(Character *o))Char_WaitByGoalThenTurnAway,
+    (void (*)(Character *o))delay_action3d_motion, (void (*)(Character *o))hold_action30_descriptor7092c8,
+    (void (*)(Character *o))play_ba0_flagged_action30, (void (*)(Character *o))play_ba0_ba4_flagged_action30,
+    (void (*)(Character *o))hold_action30_descriptor7092d8, (void (*)(Character *o))play_ba0_ba4_flagged_action30_c5,
+    (void (*)(Character *o))Char_StepSinkToDeath, (void (*)(Character *o))play_paired_related_actor_motion,
+    (void (*)(Character *o))initialize_action3b_then_play,
+    (void (*)(Character *o))initialize_numeric_action27_contact, (void (*)(Character *o))align_actor_to_saved_goal,
+    (void (*)(Character *o))align_actor_to_saved_goal, (void (*)(Character *o))Char_StepSideRoll,
+    (void (*)(Character *o))Char_StepSideRoll, (void (*)(Character *o))play_d2_d3_recovery_motion,
+    (void (*)(Character *o))play_d2_d3_recovery_motion, (void (*)(Character *o))play_d4_d5_two_stage_motion,
+    (void (*)(Character *o))play_d4_d5_two_stage_motion, (void (*)(Character *o))play_single_descriptor10_transition,
+    (void (*)(Character *o))actor_phase_sequence_motion02fc, (void (*)(Character *o))actor_phase_sequence_motion02fd,
+    (void (*)(Character *o))actor_motion02fe_phase_sequence,
+    (void (*)(Character *o))Char_WalkToSpotThenSlideWithMotion, (void (*)(Character *o))Char_PlayShortMotionThenStand,
+    (void (*)(Character *o))Char_WalkToDoorSpotThenPlayMotion, (void (*)(Character *o))Char_StepReleasePair,
+    (void (*)(Character *o))play_descriptor2e3_turn_half_circle,
+    (void (*)(Character *o))Char_WalkToSpotThenHoldMotionWithFlag, (void (*)(Character *o))delay_resource_release,
+    (void (*)(Character *o))Char_UseHandItemAtDoorSpot, NULL, NULL,
+};
+#endif
+
+#ifndef VERSION_F2
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F1;
+
+typedef struct {
+    s8 bank;
+    u8 pad1[7];
+    s16 frame1;
+    s16 frame0;
+} CategoryMot12F1;
+#endif
+
+#ifndef VERSION_F2
+CategoryMot8F1 D_006DDF50[92] = {
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 100, { 0, 100, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 105, { 0, 105, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 106, 106 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 110, { 0, 110, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 200, 200 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -55, { 0, 201, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 203, 203 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -52, { 0, 204, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 205, 205 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -46, { 0, 210, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 207, 207 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -47, { 0, 209, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 213, 213 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -42, { 0, 214, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 215, 215 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -39, { 0, 217, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 304, 304 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 52, { 1, 52, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 44, { 1, 44, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 301, 301 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 46, { 1, 46, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 309, 309 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 54, { 1, 54, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 415, 415 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -96, { 1, 160, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 417, 417 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -112, { 1, 144, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 401, 401 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -110, { 1, 146, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 403, 403 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -108, { 1, 148, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 405, 405 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -106, { 1, 150, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 413, 413 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -100, { 1, 156, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 414, 414 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -105, { 1, 151, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 408, 408 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -103, { 1, 153, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 410, 410 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -101, { 1, 155, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 410, 410 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -48, { 0, 208, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 211, 211 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 49, { 1, 49, 1 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 1, { 0, 30, 0 }, 2822, 5907 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 16840 },
+    { 15, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 160, 65 }, 4, 0 },
+    { 0, { 0, 0, 0 }, 0, -15888 },
+    { 0, { 0, 0, 0 }, 0, 16880 },
+    { 16, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 128, 191 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 16968 },
+    { 0, { 0, 32, 65 }, 0, 16968 },
+};
+
+CategoryMot12F1 D_006DE230[49] = {
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 103, 103 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 104, 104 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 150, 150 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 151, 151 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 152, 152 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 153, 153 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 154, 154 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 155, 155 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 156, 156 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 157, 157 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 158, 158 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 159, 159 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 160, 160 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 161, 161 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 200, 200 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 201, 201 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 103, 103 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 104, 104 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 250, 250 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 251, 251 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 252, 252 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 253, 252 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 253, 253 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 350, 350 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 351, 351 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 300, 300 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 301, 301 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 302, 302 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 303, 303 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 304, 304 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 305, 305 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 306, 306 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 305, 305 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 306, 306 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 307, 307 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 308, 308 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 309, 309 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 310, 310 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 311, 311 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 312, 312 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 313, 313 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 314, 314 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 315, 315 },
+};
+#endif
+
+#ifdef VERSION_F2
+StepSet gWalkStepSets[4] = {
+    { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 } },
+    { { 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85 } },
+    { { 116, 117, 118, 119, 120, 121, 119, 120, 121, 122, 123, 124 } },
+    { { 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85 } },
+};
+#endif
+
 /* Where o's bone b is (its position when it has no skeleton).
    File 1 only. */
 void Char_GetBonePos(DrawObjFull *o, u8 b, f32 *out) {

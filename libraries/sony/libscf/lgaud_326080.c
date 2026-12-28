@@ -18,6 +18,10 @@ extern signed char D_004914A8;
 
 char D_002323A8[16] = "rom0:ROMVER";
 
+unsigned int gConfig[8] = {
+    0x0000021CU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
 // src: SYPHON src/lib/lgaud/lgaud_326080.c GetRomName
 signed char *GetRomName(void)  {
     int temp_v0;

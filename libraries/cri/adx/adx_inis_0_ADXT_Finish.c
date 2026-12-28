@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_inis_0_ADXT_Finish.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_inis.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -28,6 +28,8 @@ extern Sint32 adxt_init_cnt;
 extern Sint32 adxt_svr_main_id;
 
 extern Sint32 adxt_svr_fs_id;
+
+Sint32 dtx_send_sw = 1;
 
 // src: SF3 src/anniversary/cri/libadxe/adx_inis.c ADXT_Finish
 void ADXT_Finish()  {

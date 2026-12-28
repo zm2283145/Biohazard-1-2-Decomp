@@ -50,6 +50,19 @@ StateTable D_006D57B0 = {
     },
 };
 
+typedef struct {
+    s8 bank;
+    u8 pad1[7];
+    s16 frame1;
+    s16 frame0;
+} CategoryMot12F1;
+
+CategoryMot12F1 D_006D5780[3] = {
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 102, 102 },
+};
+
 /* Runs the actor's action from a table of five.
    File 1 only. */
 void dispatch_five_linked_actor_visibility_sequence_states(DrawObjFull *o) {

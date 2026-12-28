@@ -110,7 +110,6 @@ extern s8 D_007530B0[][16];
 
 void Actor_SetAction();
 
-extern Vec3 D_0071C3B0[];
 extern s16 D_249AC8[4];
 typedef struct {
     Vec3 v;
@@ -223,6 +222,215 @@ void (*D_0071F680[13])(Enemy *) = {
     (void (*)(Enemy *))tick_variant_motion_hold, (void (*)(Enemy *))func_0062AAB0, (void (*)(Enemy *))func_0062AC70,
     (void (*)(Enemy *))tick_motion_turn_10, (void (*)(Enemy *))func_0062AF50, (void (*)(Enemy *))func_0062B160,
     (void (*)(Enemy *))Scissortail_StepSurfaceTurn, (void (*)(Enemy *))func_0062B5F0,
+};
+
+extern ThingMotion6 D_00707E90[];
+extern ThingMotion6 D_0071A0A0[];
+extern ThingMotion6 D_0073C520[];
+extern ThingMotion6 D_0073CB50[];
+extern ThingMotion6 f2_D_00720770[];
+extern u32 D_0074E9A0[];
+extern unsigned char D_00717CB0[];
+extern unsigned char D_0071C730[];
+extern unsigned char D_0071C7F0[];
+extern unsigned char D_0071D690[];
+extern unsigned char D_0071D7B0[];
+extern unsigned char D_0071DAA0[];
+extern unsigned char D_0071DBC0[];
+extern unsigned char D_0071E150[];
+extern unsigned char D_0071E470[];
+extern unsigned char D_0071F930[];
+extern unsigned char D_00720A50[];
+extern unsigned char D_00720D00[];
+extern unsigned char D_0073CE20[];
+extern unsigned char D_0073CF70[];
+extern unsigned char D_0073E260[];
+extern unsigned char D_00740D30[];
+extern unsigned char D_0074EA00[];
+extern unsigned char D_0074EAC0[];
+void Enemy32_StepWalkToSpot();
+void func_005D4F40();
+void func_005D50A0();
+void func_005D5220();
+void func_005D52A0();
+void func_005D5340();
+void func_005D5510();
+void func_005D5590();
+void func_005D5770();
+void func_005D5890();
+void func_005D5920();
+void func_005D5DC0();
+void func_005D6240();
+void func_005D6320();
+void func_005D6450();
+void func_005D6720();
+void func_005D67B0();
+void func_005D6840();
+void func_005D6BB0();
+
+u32 D_00717990[4] = {
+    0x00000010U, 0x03980398U, 0x00000010U, 0x037E037EU,
+};
+
+Vec3 D_0071C3B0[4] = {
+    { 9187.0f, 150.0f, 7700.0f },
+    { 8605.0f, 150.0f, 7160.0f },
+    { 8010.0f, 150.0f, 7160.0f },
+    { 6713.0f, 150.0f, 7750.0f },
+};
+
+void (*D_0071C400[20])(Enemy *) = {
+    (void (*)(Enemy *))func_005D4F40, (void (*)(Enemy *))func_005D50A0, (void (*)(Enemy *))func_005D5220,
+    (void (*)(Enemy *))func_005D52A0, (void (*)(Enemy *))func_005D5340, (void (*)(Enemy *))func_005D5510,
+    (void (*)(Enemy *))func_005D5590, (void (*)(Enemy *))func_005D5770, (void (*)(Enemy *))func_005D5890,
+    (void (*)(Enemy *))func_005D5920, (void (*)(Enemy *))func_005D5DC0, (void (*)(Enemy *))Enemy32_StepWalkToSpot,
+    (void (*)(Enemy *))func_005D6240, (void (*)(Enemy *))func_005D6320, (void (*)(Enemy *))func_005D6450,
+    (void (*)(Enemy *))func_005D6720, (void (*)(Enemy *))func_005D67B0, (void (*)(Enemy *))func_005D6840,
+    (void (*)(Enemy *))func_005D6BB0, NULL,
+};
+
+/* Indexed by enemy type. The caller knows whether the motion records have 6, 8 or 12 bytes. */
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F2;
+
+CategoryMot8F2 D_0071F1D0[60] = {
+    { 2, { 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0 }, 105, 105 },
+    { 2, { 0, 0, 0 }, 106, 106 },
+    { 2, { 0, 0, 0 }, 110, 110 },
+    { 2, { 0, 0, 0 }, 200, 200 },
+    { 2, { 0, 0, 0 }, 201, 201 },
+    { 2, { 0, 0, 0 }, 204, 204 },
+    { 2, { 0, 0, 0 }, 205, 205 },
+    { 2, { 0, 0, 0 }, 210, 210 },
+    { 2, { 0, 0, 0 }, 209, 209 },
+    { 2, { 0, 0, 0 }, 213, 213 },
+    { 2, { 0, 0, 0 }, 214, 214 },
+    { 2, { 0, 0, 0 }, 215, 215 },
+    { 2, { 0, 0, 0 }, 217, 217 },
+    { 2, { 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0 }, 300, 300 },
+    { 2, { 0, 0, 0 }, 301, 301 },
+    { 2, { 0, 0, 0 }, 302, 302 },
+    { 2, { 0, 0, 0 }, 309, 309 },
+    { 2, { 0, 0, 0 }, 310, 310 },
+    { 2, { 0, 0, 0 }, 415, 415 },
+    { 2, { 0, 0, 0 }, 417, 417 },
+    { 2, { 0, 0, 0 }, 400, 400 },
+    { 2, { 0, 0, 0 }, 401, 401 },
+    { 2, { 0, 0, 0 }, 402, 402 },
+    { 2, { 0, 0, 0 }, 403, 403 },
+    { 2, { 0, 0, 0 }, 404, 404 },
+    { 2, { 0, 0, 0 }, 405, 405 },
+    { 2, { 0, 0, 0 }, 406, 406 },
+    { 2, { 0, 0, 0 }, 413, 413 },
+    { 2, { 0, 0, 0 }, 407, 407 },
+    { 2, { 0, 0, 0 }, 408, 408 },
+    { 2, { 0, 0, 0 }, 409, 409 },
+    { 2, { 0, 0, 0 }, 410, 410 },
+    { 2, { 0, 0, 0 }, 411, 411 },
+    { 2, { 0, 0, 0 }, 410, 410 },
+    { 2, { 0, 0, 0 }, 418, 418 },
+    { 2, { 0, 0, 0 }, 419, 419 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 1, { 0, 30, 0 }, 2822, 5907 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 16840 },
+    { 15, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 160, 65 }, 4, 0 },
+    { 0, { 0, 0, 0 }, 0, -15888 },
+    { 0, { 0, 0, 0 }, 0, 16880 },
+    { 16, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 128, 191 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 16968 },
+    { 0, { 0, 32, 65 }, 0, 16968 },
+};
+
+CategoryMot8F2 D_0071F3B0[50] = {
+    { 2, { 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0 }, 103, 103 },
+    { 2, { 0, 0, 0 }, 104, 104 },
+    { 2, { 0, 0, 0 }, 150, 150 },
+    { 2, { 0, 0, 0 }, 151, 151 },
+    { 2, { 0, 0, 0 }, 152, 152 },
+    { 2, { 0, 0, 0 }, 153, 153 },
+    { 2, { 0, 0, 0 }, 154, 154 },
+    { 2, { 0, 0, 0 }, 155, 155 },
+    { 2, { 0, 0, 0 }, 156, 156 },
+    { 2, { 0, 0, 0 }, 157, 157 },
+    { 2, { 0, 0, 0 }, 158, 158 },
+    { 2, { 0, 0, 0 }, 159, 159 },
+    { 2, { 0, 0, 0 }, 160, 160 },
+    { 2, { 0, 0, 0 }, 161, 161 },
+    { 2, { 0, 0, 0 }, 200, 200 },
+    { 2, { 0, 0, 0 }, 201, 201 },
+    { 2, { 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0 }, 103, 103 },
+    { 2, { 0, 0, 0 }, 104, 104 },
+    { 2, { 0, 0, 0 }, 250, 250 },
+    { 2, { 0, 0, 0 }, 251, 251 },
+    { 2, { 0, 0, 0 }, 252, 252 },
+    { 2, { 0, 0, 0 }, 253, 252 },
+    { 2, { 0, 0, 0 }, 253, 253 },
+    { 2, { 0, 0, 0 }, 350, 350 },
+    { 2, { 0, 0, 0 }, 351, 351 },
+    { 2, { 0, 0, 0 }, 300, 300 },
+    { 2, { 0, 0, 0 }, 301, 301 },
+    { 2, { 0, 0, 0 }, 302, 302 },
+    { 2, { 0, 0, 0 }, 303, 303 },
+    { 2, { 0, 0, 0 }, 304, 304 },
+    { 2, { 0, 0, 0 }, 305, 305 },
+    { 2, { 0, 0, 0 }, 306, 306 },
+    { 2, { 0, 0, 0 }, 305, 305 },
+    { 2, { 0, 0, 0 }, 306, 306 },
+    { 2, { 0, 0, 0 }, 307, 307 },
+    { 2, { 0, 0, 0 }, 308, 308 },
+    { 2, { 0, 0, 0 }, 309, 309 },
+    { 2, { 0, 0, 0 }, 310, 310 },
+    { 2, { 0, 0, 0 }, 311, 311 },
+    { 2, { 0, 0, 0 }, 312, 312 },
+    { 2, { 0, 0, 0 }, 313, 313 },
+    { 2, { 0, 0, 0 }, 314, 314 },
+    { 2, { 0, 0, 0 }, 315, 315 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+};
+
+void *gEnemyMotionTables[66] = {
+    /*  0 */ D_0071F3B0,    D_00720D00,    D_0071F1D0,    NULL,
+    /*  4 */ NULL,          D_0071E150,    D_0073CE20,    D_0073E260,
+    /*  8 */ NULL,          NULL,          NULL,          NULL,
+    /* 12 */ NULL,          NULL,          NULL,          NULL,
+    /* 16 */ D_0071DBC0,    NULL,          D_00720A50,    D_0073CB50,
+    /* 20 */ D_0071D7B0,    NULL,          D_0071C7F0,    D_0071D0A0,
+    /* 24 */ NULL,          NULL,          D_0073CF70,    NULL,
+    /* 28 */ NULL,          f2_D_00720770, D_0071DAA0,    NULL,
+    /* 32 */ D_0071E470,    D_0073C520,    NULL,          NULL,
+    /* 36 */ D_0071F930,    NULL,          NULL,          NULL,
+    /* 40 */ NULL,          D_0071A0A0,    NULL,          D_00707E90,
+    /* 44 */ D_00750970,    D_0071C730,    D_0074EA00,    NULL,
+    /* 48 */ D_0074E9A0,    D_0074EAC0,    NULL,          NULL,
+    /* 52 */ NULL,          NULL,          NULL,          D_0071D690,
+    /* 56 */ D_00717CB0,    NULL,          NULL,          D_00740D30,
+    /* 60 */ NULL,          NULL,          NULL,          NULL,
+    /* 64 */ D_00720A50,    D_0071F1D0,
 };
 
 /* Starts action 2 of a character: substate 9 with the gun raised or lowered for our own character or an NPC whose

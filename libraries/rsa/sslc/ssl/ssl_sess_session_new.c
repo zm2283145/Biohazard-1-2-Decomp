@@ -86,6 +86,11 @@ extern STACK *ssl_session_meth;
 
 char D_0071F570[32] = "99991231235959.9Z";
 
+char D_0071F540[48] =
+    "(NONE)\0\0"
+    "TLSv1/SSLv3\0\0\0\0\0"
+    "./ssl/../ssl/ssl_sess.c";
+
 SSL_SESSION *SSL_SESSION_new() {
     SSL_SESSION *ss;
 

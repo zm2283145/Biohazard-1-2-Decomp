@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > libmc2 > func_002B7360_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002B7360.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -98,3 +98,15 @@ int _sceMcFatGetInfo(int idx, MC2Info *info) {
     }
     return 0;
 }
+
+unsigned int __tbl_D_00211F98_f1_0[52] __asm__("D_00211F98") __attribute__((section(".data.D_00211F98"))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};

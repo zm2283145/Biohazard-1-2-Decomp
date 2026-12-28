@@ -31,7 +31,6 @@
 
 extern u8 gNpcPool[][0x1180];
 extern ActorD gPlayers[];
-extern u8 D_00737A90[];
 extern u8 gFrameStep;
 void Enemy_ForgetTargets();               /* match: no parameters listed, as Enemy_FollowPendingTargetF2 passes one
                                              more */
@@ -144,6 +143,11 @@ void (*D_0071EA20[23])(ActorD *) = {
     (void (*)(ActorD *))func_0061F8B0, (void (*)(ActorD *))func_0061C440, (void (*)(ActorD *))Char_HeldInJaws,
     (void (*)(ActorD *))Char_HeldInLeapingJaws, (void (*)(ActorD *))Char_ReturnToStanding,
     (void (*)(ActorD *))Char_HeldAndTakenAway,
+};
+
+u8 D_00737A90[64] = {
+    0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
 /* File 2's copy of Enemy_FollowPendingTarget.

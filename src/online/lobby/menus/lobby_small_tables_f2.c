@@ -19,14 +19,6 @@ void convert_command_text_to_external_two_byte_romanization();
 void func_005A4990();
 void softkbd_stub_minus_one();
 
-extern char D_005F8150[];
-extern char D_005F8170[];
-
-/* Used by set_num. */
-void *D_005E7A28[2] = {
-    D_005F8150, D_005F8170,
-};
-
 void (*D_005E6E70[63])() = {
     softkbd_stub_minus_one, softkbd_stub_minus_one, softkbd_stub_minus_one, softkbd_stub_minus_one,
     softkbd_stub_minus_one, softkbd_stub_minus_one, softkbd_stub_minus_one, softkbd_stub_minus_one,
@@ -43,7 +35,3 @@ void (*D_005E6E70[63])() = {
     softkbd_stub_minus_one, softkbd_stub_minus_one, softkbd_stub_minus_one, softkbd_stub_minus_one,
     softkbd_stub_minus_one, softkbd_stub_minus_one,
 };
-
-char D_00640035[] = "ID:";
-
-char f2_D_005F31E0[] = "BOTTOM";

@@ -189,6 +189,33 @@ Vec3 D_006D7DB0[4] = {
 };
 #endif
 
+#ifdef VERSION_F2
+Vec3 D_006D7DB0[4] = {
+    { -60.0f, 0.0f, 0.0f },
+    { -40.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f },
+};
+#endif
+
+BreathKey D_006D75A0[6] = {
+    { 7.0f, 0.0f },
+    { 6.0f, 5.0f },
+    { 7.0f, 10.0f },
+    { 7.0f, 150.0f },
+    { 0.0f, -1.0f },
+    { 0.0f, 0.0f },
+};
+
+BreathKey D_006D75D0[6] = {
+    { 6.6f, 0.0f },
+    { 5.5f, 5.0f },
+    { 6.6f, 10.0f },
+    { 6.6f, 150.0f },
+    { 0.0f, -1.0f },
+    { 0.0f, 0.0f },
+};
+
 /* Shows vol lines of the text table ch, for file frames, with priority 0. */
 // src: MH1 0x001009B0
 

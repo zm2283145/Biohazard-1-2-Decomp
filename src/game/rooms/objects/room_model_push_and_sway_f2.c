@@ -6,6 +6,10 @@
 #include "common.h"
 #include "room_model_push_and_sway_f2.h"
 
+f32 D_00729410[8] = {
+    1.0f, 1.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.7f, 0.7f,
+};
+
 /* Updates the model of a thing: starts it moving when a push begins, with its place in the grid and the message for the
    others, and keeps the thing where the model is.
    Runs as entries 0, 1, 2 and 3 of the table that Grid_CreateActor reads.

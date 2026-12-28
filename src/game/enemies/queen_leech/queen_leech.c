@@ -125,6 +125,161 @@ void (*jtbl_006FB8C0[7])(Enemy *) = {
     (void (*)(Enemy *))QueenLeech_Flinch, (void (*)(Enemy *))QueenLeech_Flinch, (void (*)(Enemy *))QueenLeech_Flinch,
 };
 
+u32 D_006FBAB0[8] = {
+    0x000000CAU, 0x00CB0000U, 0x00000000U, 0x000000D2U, 0x00D30000U, 0x00000000U, 0x000000D4U, 0x00C90000U,
+};
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 frame;
+} ThingMotion6;
+
+/* Queen Leech, type 19. */
+ThingMotion6 D_006FBA70[10] = {
+    { 0, 0, 100 }, { 0, 0, 101 }, { 0, 0, 102 }, { 0, 0, 103 },
+    { 0, 0, 104 }, { 0, 0, 110 }, { 0, 0, 111 }, { 0, 0, 112 },
+    { 0, 0, 200 }, { 0, 0, 201 },
+};
+
+#ifndef VERSION_F2
+extern Vec4f *D_0023AC00[];
+extern Vec4f*D_006DE9A0[];
+extern unsigned char D_0023A7E0[];
+extern unsigned char D_0023A7E4[];
+extern unsigned char D_0023A848[];
+extern unsigned char D_0023A920[];
+extern unsigned char D_0023AAD8[];
+extern unsigned char D_0023AB18[];
+extern unsigned char D_0023AB28[];
+extern unsigned char D_0023AB60[];
+extern unsigned char D_0023AB70[];
+extern unsigned char D_0023AC28[];
+extern unsigned char D_0023AC40[];
+extern unsigned char D_0023AC44[];
+extern unsigned char D_0023AC70[];
+extern unsigned char D_0023AC88[];
+extern unsigned char D_0023ACA0[];
+extern unsigned char D_0023ACAC[];
+extern unsigned char D_0023ACD4[];
+extern unsigned char D_0023AFD4[];
+extern unsigned char D_0023B008[];
+extern unsigned char D_0023B014[];
+extern unsigned char D_0023B098[];
+extern unsigned char D_0023B0C8[];
+extern unsigned char D_0023B0F0[];
+extern unsigned char D_006DF6E0[];
+extern unsigned char D_006E04D0[];
+extern unsigned char D_00707E80[];
+#endif
+extern unsigned char gDefaultEnemyDraw[];
+#ifdef VERSION_F2
+extern Vec4f *D_0023AC00[];
+extern unsigned char D_002496F8[];
+extern unsigned char D_00249700[];
+extern unsigned char D_00249AE8[];
+extern unsigned char D_00249B00[];
+extern unsigned char D_00249B10[];
+extern unsigned char D_0023AB70[];
+extern unsigned char D_0023AC28[];
+extern unsigned char D_0023AC40[];
+extern unsigned char D_00249C3C[];
+extern unsigned char D_00249C70[];
+extern unsigned char D_00249CA8[];
+extern unsigned char D_00249CC0[];
+extern unsigned char D_00249CCC[];
+extern unsigned char D_00249D08[];
+extern unsigned char D_0024A008[];
+extern unsigned char D_0024A070[];
+extern unsigned char D_0024A078[];
+extern unsigned char D_0024A3FC[];
+extern unsigned char D_0024A608[];
+extern unsigned char D_0071A090[];
+extern unsigned char D_0071F920[];
+extern unsigned char D_00720A40[];
+extern unsigned char D_006E04D0[];
+extern unsigned char D_0073C500[];
+extern unsigned char D_0073E250[];
+extern unsigned char D_0074CC00[];
+#endif
+
+#ifdef VERSION_F2
+Vec4f **gEnemyDrawValues[68] = {
+    (Vec4f **)D_00249CCC, (Vec4f **)D_006E04D0, (Vec4f **)D_00249CC0, (Vec4f **)D_002496F8,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00249C70, (Vec4f **)D_0024A070, (Vec4f **)D_0073E250,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00249700, (Vec4f **)D_00249AE8, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00249C3C, (Vec4f **)D_006E04D0, (Vec4f **)D_00720A40,
+    (Vec4f **)D_0024A008, (Vec4f **)D_0023AC28, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00249B10,
+    (Vec4f **)D_0023AB70, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0024A078,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00249D08, (Vec4f **)D_0023AC40,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00249CA8, (Vec4f **)D_0073C500, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0071F920, (Vec4f **)D_006E04D0, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0071A090, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)D_0074CC00, (Vec4f **)D_0024A608, (Vec4f **)D_00249B00, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0024A3FC, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, D_0023AC00, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00720A40,
+    (Vec4f **)D_00249CC0, NULL, NULL,
+};
+#else
+Vec4f **gEnemyDrawValues[64] = {
+    (Vec4f **)D_0023ACAC, (Vec4f **)D_006E04D0, (Vec4f **)D_0023ACA0, (Vec4f **)D_0023A7E0,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0023AC70, (Vec4f **)D_0023B098, (Vec4f **)D_0023B0F0,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0023AB60, (Vec4f **)D_0023A848, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)D_0023A7E4, (Vec4f **)D_0023AAD8, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)D_0023AC44, (Vec4f **)D_006E04D0, (Vec4f **)D_006DF6E0, (Vec4f **)D_0023B008, (Vec4f **)D_0023AC28,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0023AB28, (Vec4f **)D_0023AB70, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0023B0C8, (Vec4f **)D_0023B014, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)D_0023ACD4, (Vec4f **)D_0023AC40, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_0023AC88,
+    (Vec4f **)D_0023AFD4, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_006DE9A0,
+    (Vec4f **)D_006E04D0, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)D_0023A920, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)D_00707E80, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)D_0023AB18, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, D_0023AC00,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw,
+    (Vec4f **)gDefaultEnemyDraw, (Vec4f **)gDefaultEnemyDraw, NULL, NULL, NULL,
+};
+#endif
+
+f32 gEnemySpeeds[32][3] = {
+    { 0.3f, 0.3f, 0.3f },
+    { 0.5f, 0.5f, 0.5f },
+    { 0.8f, 0.8f, 0.8f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.2f, 1.2f, 1.2f },
+    { 1.4f, 1.4f, 1.4f },
+    { 1.6f, 1.6f, 1.6f },
+    { 1.8f, 1.8f, 1.8f },
+    { 0.7f, 0.7f, 1.0f },
+    { 0.75f, 0.75f, 1.0f },
+    { 0.8f, 0.8f, 1.0f },
+    { 0.85f, 0.85f, 1.0f },
+    { 0.9f, 0.9f, 1.0f },
+    { 0.95f, 0.95f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.05f, 1.05f, 1.0f },
+    { 1.1f, 1.1f, 1.0f },
+    { 1.15f, 1.15f, 1.0f },
+    { 1.2f, 1.2f, 1.0f },
+    { 1.25f, 1.25f, 1.0f },
+    { 1.3f, 1.3f, 1.0f },
+    { 1.35f, 1.35f, 1.0f },
+    { 1.4f, 1.4f, 1.0f },
+    { 1.45f, 1.45f, 1.0f },
+    { 1.5f, 1.5f, 1.0f },
+    { 1.55f, 1.55f, 1.0f },
+    { 0.3f, 0.3f, 1.0f },
+    { 0.4f, 0.4f, 1.0f },
+    { 0.5f, 0.5f, 1.0f },
+    { 0.6f, 0.6f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+};
+
 /* Runs the queen leech for one frame: its current action, the delay before its next sound and the swaying of its
    eight pairs of joints.
    Both games. */

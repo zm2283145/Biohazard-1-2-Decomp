@@ -47,7 +47,8 @@ CATEGORIES = {**KINDS, **{k: v[0] for k, v in SUBSYSTEMS.items()},
               **{"module_" + k: v for k, v in MODULES.items()},
               "cri": "CRI ADX and Sofdec", "https": "HTTPS and crypto", "dnas": "Sony DNAS",
               "items": "Items", "reuse": "Library code reused by another overlay", "hand": "Handwritten assembly",
-              "shared": "Shared source", "overlays": "All overlays", "alignment": "Alignment made by the linker"}
+              "shared": "Shared source", "overlays": "All overlays", "alignment": "Alignment made by the linker",
+              "cross_program": "Cross-program and main-pooled data", "unused_data": "Unused retail data"}
 
 
 def classify(module, path, name):
@@ -119,25 +120,34 @@ def report(units):
 
 DATA_SECTIONS = (".rodata", ".data", ".sdata")
 ALIGNMENT = "linker/alignment"       # the unit of the zeros the linker puts between C objects
+CROSS_PROGRAM = "cross_program/"     # data owned or read across program boundaries (main-pooled or exported tables)
+UNUSED_DATA = "unused_data/"         # retail data sections that no code or live table references anywhere on the disc
 
 
 def linked_without_code(name):
-    """Data that is fully linked although no C function owns it: the linker's own alignment and VU1 microcode built
-    from its source. Other data-only files still need a C function that uses the data (docs/BYTEMATCH.md)."""
-    return name == ALIGNMENT or name.startswith("src/") and name.endswith(".vu")
+    """Data that is fully linked although no same-module C function owns it: linker alignment, VU1 microcode built
+    from its source, verified cross-program/main-pooled data, and verified unused retail data (docs/BYTEMATCH.md)."""
+    return (name == ALIGNMENT
+            or (name.startswith("src/") and name.endswith(".vu"))
+            or name.startswith((CROSS_PROGRAM, UNUSED_DATA)))
+
+
+def is_valid_source_file(source):
+    return (isinstance(source, str) and ".." not in source
+            and source.startswith(("src/", "libraries/")) and source.endswith((".c", ".vu"))
+            and (folders.ROOT / source).is_file())
 
 
 def is_data_only_source(module, source, code_sources):
-    if (not isinstance(source, str) or source in code_sources or ".." in source
-            or not source.startswith(("src/", "libraries/")) or not source.endswith((".c", ".vu"))):
+    if not is_valid_source_file(source) or source in code_sources:
         return False
     p = folders.ROOT / source
-    return (p.is_file() and folders.program_of(source) == module
+    return (folders.program_of(source) == module
             and (source.endswith(".vu") or not csource.parse(source, p.read_text(errors='replace')).functions))
 
 
-def section_sizes(module, rows, tables, data_ranges):
-    """Map each C source to its verified live {.rodata, .data, .sdata} byte counts."""
+def section_sizes(module, rows, tables, data_ranges, *, complete_sources=None):
+    """Map each C source or verified data bucket to its live {.rodata, .data, .sdata} byte counts."""
     code_sources = {r["source"] for r in rows if r["source"]}
     func_sources = {r["name"]: r["source"] for r in rows if r["status"] in CREDIT and r["source"]}
     matched_sources = set(func_sources.values())
@@ -167,12 +177,38 @@ def section_sizes(module, rows, tables, data_ranges):
             name = table["name"]
             if not isinstance(name, str) or name not in func_sources:
                 raise ValueError("invalid live rodata owner")
-            source, kind = func_sources[name], ".rodata"
+            unit_key, kind = func_sources[name], ".rodata"
         elif keys == {"source", "section", "address", "size"}:
             source, kind = table["source"], table["section"]
             if (not isinstance(source, str) or kind not in DATA_SECTIONS
                     or (source not in matched_sources and not is_data_only_source(module, source, code_sources))):
                 raise ValueError("invalid live data section owner or kind")
+            unit_key = source
+        elif keys == {"source", "section", "address", "size", "cross_module"}:
+            source, kind, cross_mod = table["source"], table["section"], table["cross_module"]
+            if (module != "main" or not is_valid_source_file(source) or not source.endswith(".c")
+                    or kind not in DATA_SECTIONS or not isinstance(cross_mod, str)
+                    or cross_mod not in MODULES or cross_mod == "main" or cross_mod in UNTRACKED
+                    or folders.program_of(source) != cross_mod
+                    or complete_sources is None or (cross_mod, source) not in complete_sources):
+                raise ValueError("invalid main-pooled cross-program data section")
+            unit_key = CROSS_PROGRAM + source
+        elif keys == {"source", "section", "address", "size", "cross_module", "reader"}:
+            source, kind = table["source"], table["section"]
+            cross_mod, reader = table["cross_module"], table["reader"]
+            if (module in UNTRACKED or kind not in DATA_SECTIONS
+                    or not is_data_only_source(module, source, code_sources) or not source.endswith(".c")
+                    or not isinstance(cross_mod, str) or not isinstance(reader, str)
+                    or cross_mod not in MODULES or cross_mod == module or (cross_mod in UNTRACKED and not reader.startswith("src/"))
+                    or complete_sources is None or (cross_mod, reader) not in complete_sources):
+                raise ValueError("invalid cross-program exported data section")
+            unit_key = CROSS_PROGRAM + source
+        elif keys == {"source", "section", "address", "size", "unused"}:
+            source, kind = table["source"], table["section"]
+            if (module in UNTRACKED or table["unused"] is not True or kind not in DATA_SECTIONS
+                    or not is_data_only_source(module, source, code_sources) or not source.endswith(".c")):
+                raise ValueError("invalid unused data section")
+            unit_key = UNUSED_DATA + source
         else:
             raise ValueError("unexpected live data section metadata")
         address, length = table["address"], table["size"]
@@ -180,12 +216,13 @@ def section_sizes(module, rows, tables, data_ranges):
                 or address < end
                 or not any(lo <= address < address + length <= hi for lo, hi in data_ranges)):
             raise ValueError("invalid or overlapping live data section")
-        sizes[source][kind] += length
+        sizes[unit_key][kind] += length
         end, previous = address + length, table
     return sizes
 
 
-def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None, data_start=None, data_ranges=None):
+def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None, data_start=None, data_ranges=None,
+              complete_sources=None):
     """Keep all of a source's functions together, including omitted functions with known definitions."""
     if module not in MODULES:
         raise ValueError(f"unknown module: {module}")
@@ -198,7 +235,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
             data_ranges = [(data_start, data_start + data_size)] if data_size else []
         if sum(hi - lo for lo, hi in data_ranges) != data_size:
             raise ValueError("data ranges disagree with total data size")
-    linked = section_sizes(module, rows, tables, data_ranges) if tables is not None else {}
+    linked = section_sizes(module, rows, tables, data_ranges, complete_sources=complete_sources) if tables is not None else {}
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
@@ -222,8 +259,14 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
     units = []
     for key, members in sorted(groups.items()):
         data_only = bool(not members and key in linked and linked[key])
-        source = "" if key == ALIGNMENT else key if data_only else (members[0]["source"] if members else "")
+        raw_source = (key[len(CROSS_PROGRAM):] if key.startswith(CROSS_PROGRAM)
+                      else key[len(UNUSED_DATA):] if key.startswith(UNUSED_DATA) else key)
+        source = "" if key == ALIGNMENT else raw_source if data_only else (members[0]["source"] if members else "")
         tags = {"module_" + module}
+        if key.startswith(CROSS_PROGRAM):
+            tags.add("cross_program")
+        elif key.startswith(UNUSED_DATA):
+            tags.add("unused_data")
         if module != "main":
             tags.add("overlays")
         if source and folders.owner(source) == folders.BOTH:

@@ -97,6 +97,43 @@ void (*jtbl_006FC4E0[3])(Enemy *) = {
     (void (*)(Enemy *))Neptune_Flinch, (void (*)(Enemy *))Neptune_Flinch, (void (*)(Enemy *))Neptune_Flinch,
 };
 
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 frame;
+} ThingMotion6;
+
+/* Neptune, type 26. */
+ThingMotion6 D_006FC5D0[16] = {
+    { 0, 0, 100 }, { 0, 0, 100 }, { 0, 0, 111 }, { 0, 0, 112 },
+    { 0, 0, 200 }, { 0, 0, 201 }, { 0, 0, 210 }, { 0, 0, 214 },
+    { 0, 0, 212 }, { 0, 0, 213 }, { 0, 0, 214 }, { 0, 0, 300 },
+    { 0, 0, 301 }, { 0, 0, 302 }, { 0, 0, 310 }, { 0, 0, 311 },
+};
+
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_006FC530[] = {
+    { { 0.0f, -10.0f,   0.0f },  60.0f, 27 },
+    { { 0.0f,   0.0f, -40.0f }, 100.0f,  4 },
+    { { 0.0f,   0.0f,   0.0f },  60.0f, 17 },
+    { { 0.0f,   0.0f,   0.0f },  -1.0f,  0 },
+};
+
+ActorHitSphere D_006FC580[] = {
+    { { 0.0f, 0.0f, 0.0f },  0.0f, 0 },
+    { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },
+};
+
+/* D_006F4CE8 selects the drawing values by variant. */
+Vec4f D_006FC5B0 = { { 0.0f, 0.0f, 200.0f,  50.0f } };
+
+Vec4f D_006FC5C0 = { { 0.0f, 0.0f, 110.0f, 120.0f } };
+
 /* Runs the shark for one frame: clears its per-frame flags and speed, keeps its last position, picks its target,
    reacts to a hit, runs the handler for its action and counts down its two cooldowns.
    File 1 only. */

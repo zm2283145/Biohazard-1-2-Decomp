@@ -205,6 +205,14 @@ u8 D_006D5950[16] = {
 };
 #endif
 
+#ifndef VERSION_F2
+u8 D_006D57D0[72] = {
+    0x10, 0, 0, 0, 4, 3, 4, 3, 0x10, 0, 0, 0, 2, 3, 2, 3, 0x10, 0, 0, 0, 3, 3, 3, 3, 0x10, 0, 0, 0, 5, 3, 5, 3, 0x10,
+    0, 0, 0, 6, 3, 6, 3, 0x10, 0, 0, 0, 9, 3, 9, 3, 0x10, 0, 0, 0, 0x0A, 3, 0x0A, 3, 0x10, 0, 0, 0, 7, 3, 7, 3, 0x10,
+    0, 0, 0, 8, 3, 8, 3,
+};
+#endif
+
 /* Updates the objects in use among the 16 at D_00360104, when GameState.unk28 is set.
    Both games. */
 void service_active_category_ten_model_records_in_fixed_sixteen_slot_bank(void) {

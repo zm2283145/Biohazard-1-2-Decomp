@@ -207,6 +207,20 @@ u8 D_00750240[16][4] = {
     { 6, 0, 0, 0 },
 };
 
+void func_005D7F70();
+void func_005D80E0();
+void func_005D8370();
+void func_005D8620();
+void func_005D89C0();
+void func_005D8BC0();
+void hold_actor_hidden_until_scene_ready(ActorD *a);
+
+void (*jtbl_0071C470[8])(ActorD *a) = {
+    (void (*)(ActorD *a))hold_actor_hidden_until_scene_ready, (void (*)(ActorD *a))func_005D7F70,
+    (void (*)(ActorD *a))func_005D80E0, (void (*)(ActorD *a))func_005D8370, (void (*)(ActorD *a))func_005D8620,
+    (void (*)(ActorD *a))func_005D89C0, (void (*)(ActorD *a))func_005D8BC0, NULL,
+};
+
 /* Runs the handler for the actor's current step; on the first tick it first sets the actor's alpha (0xCE7) to full and
    its 0x115 flag.
    File 2 only. */
@@ -1089,3 +1103,10 @@ void func_0070FDC0(ActorF2 *a, u8 id) {
         found->act[1] = 0;
     }
 }
+
+#undef jtbl_0071F6D0
+extern u8 play_reaction_motion20_until_completion_then_select_health_dependent_recovery[];
+extern u8 Scissortail_LaunchOffWall[];
+extern u8 Scissortail_KnockbackAndFall[];
+extern u8 Scissortail_StepBackAndFall[];
+void (*jtbl_0071F6D0[6])() = { (void (*)())play_category_motion_then_follow_up, (void (*)())play_reaction_motion20_until_completion_then_select_health_dependent_recovery, (void (*)())play_reaction_then_enter_action_4, (void (*)())Scissortail_LaunchOffWall, (void (*)())Scissortail_KnockbackAndFall, (void (*)())Scissortail_StepBackAndFall };

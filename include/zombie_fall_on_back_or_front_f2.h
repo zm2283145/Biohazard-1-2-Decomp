@@ -16,7 +16,7 @@ typedef struct {
 } FallFrames;
 
 /* The table of them, which is copied by quadwords. */
-typedef union { u128 whole[2]; FallFrames f; } FallTable;
+typedef struct { FallFrames f; } FallTable;
 
 extern FallTable D_00726C00;    /* the frames at which it touches the floor, for each fall */
 

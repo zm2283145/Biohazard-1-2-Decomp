@@ -7,6 +7,17 @@
 #include "enums/actor_type.h"
 #include "enemies_take_hits_f2.h"
 
+void Enemy_NoHitEffect();
+void Enemy_ShowHitEffect();
+
+void (*gHitEffects[22])() = {
+    Enemy_NoHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect,
+    Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect,
+    Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect,
+    Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect, Enemy_ShowHitEffect,
+    Enemy_ShowHitEffect, Enemy_ShowHitEffect,
+};
+
 /* Applies incoming hit damage, sound, and enemy-set death state to a dog; goes to its death or a hurt step, or is only
    pushed.
    Runs when Dog_Update calls it.

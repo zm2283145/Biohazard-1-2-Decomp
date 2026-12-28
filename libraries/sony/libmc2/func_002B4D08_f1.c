@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > libmc2 > func_002B4D08_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002B4D08.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -10,7 +10,7 @@
 
 typedef struct { int status; void* func; void* stack; int stack_size; void* gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; int pad[15]; } TP2B4D08;
 typedef struct { int x0; int x4; int x8; } T2B4D08;
-extern int D_00211F90;
+extern int D_00211F90[];
 extern int D_0025BA04;
 extern T2B4D08 D_0025BF20;
 extern char D_0025BF40[];
@@ -29,9 +29,9 @@ int sceMc2Init(int mode) {
     TP2B4D08 tp;
     SemaParam sp;
 
-    if (D_00211F90 == 1) return 0;
+    if (D_00211F90[0] == 1) return 0;
     if (mode != 0) return 0x81010016;
-    D_00211F90 = 1;
+    D_00211F90[0] = 1;
     D_0025BF20.x0 = -1;
     D_0025BF20.x4 = -1;
     D_0025BF20.x8 = -1;
@@ -63,3 +63,7 @@ int sceMc2Init(int mode) {
     StartThread(D_0025BF20.x0, 0);
     return 0;
 }
+
+int D_00211F90[2] = {
+    0, 0,
+};

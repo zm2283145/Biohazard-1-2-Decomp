@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_0_ADXM_SetupThrdEx.c */
 /* CRI ADX on the PS2: setting up the threads.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -74,3 +74,13 @@ void ADXM_SetupThrdEx(AdxmThreadPrmEx *tprm) {
     }
     adxm_init_level++;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_adxm_init_ex_f2_0[2] __asm__("adxm_init_ex") __attribute__((section(".data.adxm_init_ex"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_adxm_init_ex_f1_0[2] __asm__("adxm_init_ex") __attribute__((section(".data.adxm_init_ex"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

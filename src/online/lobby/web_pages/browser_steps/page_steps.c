@@ -38,7 +38,7 @@ extern void (*normal_browser_jmp_383[4])();     /* the modes' frames */
 extern void (*gBrowserStartSteps[2])();            /* the start's steps */
 #define gMmbbData ((MmbbData *)gBrowserAccount)
 char *strcpy(char *, const char *);
-extern void (*gBrowserLobbySteps[8])(void);
+extern void (*gBrowserLobbySteps[])(void);
 
 void To_ReqCancelWait(s32);
 
@@ -110,6 +110,43 @@ void (*jtbl_005E1980[8])() = {
     func_00561A20, func_00561A70, func_00561B10, func_00561B50,
     func_00561BB0,
     NULL, NULL, NULL,
+};
+#endif
+
+void Browser_WaitForPage();
+void BsBody03_PrsSrc();
+void Page_ParseStep(void);
+void Page_RequestStep(void);
+void lay_out_arrived_page();
+void run_shown_page(void);
+void wait_for_cancel_then_go_in_history();
+void wait_for_cancel_then_show_page();
+#ifdef VERSION_F2
+void Browser_AddressAction();
+void Page_WaitPostThenLeave();
+void end_wait_and_reload_page();
+void end_wait_and_reset_browser();
+void wait_for_answer_then_show_error();
+void wait_for_cancel_then_quit_one();
+void wait_for_cancel_then_quit_two();
+void wait_for_cancel_then_show_error();
+#endif
+
+#ifdef VERSION_F2
+void (*gBrowserLobbySteps[16])(void) = {
+    (void (*)(void))Page_RequestStep, (void (*)(void))Browser_WaitForPage, (void (*)(void))Page_ParseStep,
+    (void (*)(void))BsBody03_PrsSrc, (void (*)(void))lay_out_arrived_page, (void (*)(void))run_shown_page,
+    (void (*)(void))wait_for_cancel_then_show_page, (void (*)(void))wait_for_cancel_then_go_in_history,
+    (void (*)(void))end_wait_and_reset_browser, (void (*)(void))Browser_AddressAction,
+    (void (*)(void))end_wait_and_reload_page, (void (*)(void))wait_for_cancel_then_quit_one,
+    (void (*)(void))wait_for_cancel_then_quit_two, (void (*)(void))wait_for_answer_then_show_error,
+    (void (*)(void))wait_for_cancel_then_show_error, (void (*)(void))Page_WaitPostThenLeave,
+};
+#else
+void (*gBrowserLobbySteps[8])(void) = {
+    (void (*)(void))Page_RequestStep, (void (*)(void))Browser_WaitForPage, (void (*)(void))Page_ParseStep,
+    (void (*)(void))BsBody03_PrsSrc, (void (*)(void))lay_out_arrived_page, (void (*)(void))run_shown_page,
+    (void (*)(void))wait_for_cancel_then_show_page, (void (*)(void))wait_for_cancel_then_go_in_history,
 };
 #endif
 

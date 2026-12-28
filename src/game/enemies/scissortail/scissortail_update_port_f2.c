@@ -8,6 +8,26 @@
 #include "scissortail_update_f2_names.h"
 #endif
 
+void dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback();
+void dispatch_step_62C6B0();
+void dispatch_step_62CF20();
+void dispatch_step_62D530();
+void func_00629DC0();
+void func_0062A270();
+
+/* Actions. */
+void (*D_006DE5C0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))func_00629DC0, (void (*)(Enemy *t))func_0062A270,
+    (void (*)(Enemy *t))dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,
+    (void (*)(Enemy *t))dispatch_step_62C6B0, (void (*)(Enemy *t))dispatch_step_62CF20,
+    (void (*)(Enemy *t))dispatch_step_62D530,
+};
+
+KnockDef D_006DE6A8[2] = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+
 /* The scissortail's frame: runs once a frame for each scissortail in the room. In order: it keeps its old position and
    angles, measures its target, lets its knock-down count fade, answers a hit (and, online, tells the others, message
    2), marks itself skipped by aim while dead or hidden, runs the function of its current action, moves by its

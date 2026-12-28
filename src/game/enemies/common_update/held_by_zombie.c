@@ -21,6 +21,34 @@ s16 func_00346C50(const f32 *a, const f32 *b);
 
 #define FLOOR_MOTIONS VER(7, 5)     /* of VER_LABEL(D_006DD2D0, D_0071E650), for each motion group */
 
+#ifdef VERSION_F2
+MotRef gZombieFrontMotions[12] = {
+    { { 0x60, 4, 3, 3 } }, { { 0x60, 4, 19, 19 } },
+    { { 0x60, 4, 18, 18 } }, { { 0x60, 4, 4, 4 } },
+    { { 0x60, 4, 5, 5 } }, { { 0x60, 6, 6, 6 } },
+    { { 0x60, 4, 53, 53 } }, { { 0x60, 4, 69, 69 } },
+    { { 0x60, 4, 68, 68 } }, { { 0x60, 4, 54, 54 } },
+    { { 0x60, 4, 55, 55 } }, { { 0x60, 6, 56, 56 } },
+};
+
+MotRef gZombieBehindMotions[12] = {
+    { { 0x60, 5, 10, 10 } }, { { 0x60, 5, 21, 21 } },
+    { { 0x60, 5, 20, 20 } }, { { 0x60, 5, 11, 11 } },
+    { { 0x60, 5, 12, 12 } }, { { 0x60, 6, 13, 13 } },
+    { { 0x60, 5, 60, 60 } }, { { 0x60, 5, 71, 71 } },
+    { { 0x60, 5, 70, 70 } }, { { 0x60, 5, 61, 61 } },
+    { { 0x60, 5, 62, 62 } }, { { 0x60, 6, 63, 63 } },
+};
+
+MotRef gZombieFloorMotions[10] = {
+    { { 0x60, 6, 23, 23 } }, { { 0x60, 6, 22, 22 } },
+    { { 0x60, 6, 7, 7 } }, { { 0x60, 6, 8, 8 } },
+    { { 0x60, 6, 9, 9 } }, { { 0x60, 6, 73, 73 } },
+    { { 0x60, 6, 72, 72 } }, { { 0x60, 6, 57, 57 } },
+    { { 0x60, 6, 58, 58 } }, { { 0x60, 6, 59, 59 } },
+};
+#endif
+
 /* Picks a number by whether the zombie holds the character from the front or from behind.
    Both games. */
 static inline u8 by_side(DrawObjFull *o, u8 front, u8 behind) {

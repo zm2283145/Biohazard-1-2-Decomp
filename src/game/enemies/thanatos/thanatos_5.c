@@ -150,6 +150,98 @@ void (*jtbl_00707B38[3])(Enemy *t) = {
 };
 #endif
 
+#ifdef VERSION_F2
+void func_006D0360();
+void func_006D12F0();
+void func_006D3320();
+void func_006D5890();
+void func_006DA2B0();
+void func_006DB4C0();
+void func_006DC4F0();
+void Thanatos_StepDieB();
+#endif
+
+#ifdef VERSION_F2
+void (*D_00709210[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006DA2B0, (void (*)(Enemy *t))func_006D0360, (void (*)(Enemy *t))func_006D12F0,
+    (void (*)(Enemy *t))func_006D3320, (void (*)(Enemy *t))Thanatos_StepDieB, (void (*)(Enemy *t))func_006DB4C0,
+    (void (*)(Enemy *t))func_006DC4F0, (void (*)(Enemy *t))func_006D5890,
+};
+#endif
+
+#ifndef VERSION_F2
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+#endif
+
+extern unsigned char D_00707C70[];
+extern unsigned char D_00707CB0[];
+extern unsigned char D_00707CF0[];
+extern unsigned char D_00707D30[];
+
+void *D_00707D70[4] = {
+    (void *)D_00707C70, (void *)D_00707CB0, (void *)D_00707CF0, (void *)D_00707D30,
+};
+
+#ifndef VERSION_F2
+/* MAIN holds the two hit list pointers at 0x23B318 in File 1 and
+   0x24A320 in File 2. The first list has three spheres, the second five. */
+ActorHitSphere D_00707D80[] = {
+    { { 0.0f, 50.0f, 0.0f }, 50.0f,  1 },
+    { { 0.0f,  0.0f, 0.0f }, 50.0f,  2 },
+    { { 0.0f,  0.0f, 0.0f }, 40.0f, 18 },
+    { { 0.0f,  0.0f, 0.0f }, -1.0f,  0 },
+};
+
+ActorHitSphere D_00707DD0[] = {
+    { { 0.0f,  50.0f, 0.0f }, 50.0f,  1 },
+    { { 0.0f,   0.0f, 0.0f }, 50.0f, 14 },
+    { { 0.0f, -20.0f, 0.0f }, 50.0f,  2 },
+    { { 0.0f,   0.0f, 0.0f }, 30.0f, 20 },
+    { { 0.0f,   0.0f, 0.0f }, 45.0f, 17 },
+    { { 0.0f,   0.0f, 0.0f }, -1.0f,  0 },
+};
+
+u32 D_00707E50[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42480000U,
+};
+
+u32 D_00707E60[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42A00000U,
+};
+
+u32 D_00707E70[4] = {
+    0x00000000U, 0x00000000U, 0x41A00000U, 0x42A00000U,
+};
+
+u32 D_00707E80[4] = {
+    (u32)D_00707E50, (u32)D_00707E60, (u32)D_00707E70, 0x00000000U,
+};
+#endif
+
+unsigned char D_00707C70[56] = {
+    1, 0, 0x28, 0, 0, 0xFF, 0x12, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+unsigned char D_00707CB0[56] = {
+    1, 0, 0x28, 0, 0, 0xFF, 0x12, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+unsigned char D_00707CF0[56] = {
+    1, 0, 0x32, 0, 0, 0xFF, 0x32, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+unsigned char D_00707D30[56] = {
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* match: the divisor is read first.
    File 1 only. */
 static inline s16 S16Val(s16 v) {

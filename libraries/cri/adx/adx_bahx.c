@@ -27,7 +27,10 @@ void (*ac3setsjifunc)(Sint32, SJ) = 0;
 void (*ahxsetsjifunc)(Sint32, SJ) __attribute__((aligned(8))) = 0;
 #endif
 
-void (*ahxtermsupplyfunc)(Sint32) = 0;
+void (*ahxtermsupplyfunc)(Sint32) __attribute__((section(".data.ahxtermsupplyfunc"))) = 0;
+#ifndef VERSION_F2
+void (*ahxexecfunc)(ADXB) __attribute__((section(".data.ahxtermsupplyfunc"))) = 0;
+#endif
 
 void (*ac3termsupplyfunc)(Sint32) = 0;
 

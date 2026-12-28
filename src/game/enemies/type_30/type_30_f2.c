@@ -22,6 +22,20 @@ KnockDef D_0071CB80[2] = {
     {-6000, -3750, 6},
 };
 
+void Enemy30_Attack();
+void Enemy30_Die();
+void dispatch_actor_60bd20_primary_one_target();
+void dispatch_actor_60bd20_primary_three();
+void initialize_actor_60bd20();
+void update_target_approach_state(ActorD *a);
+
+/* Actions. */
+void (*gEnemy30ActionsF2[6])(ActorD *a) = {
+    (void (*)(ActorD *a))initialize_actor_60bd20, (void (*)(ActorD *a))dispatch_actor_60bd20_primary_one_target,
+    (void (*)(ActorD *a))Enemy30_Attack, (void (*)(ActorD *a))dispatch_actor_60bd20_primary_three,
+    (void (*)(ActorD *a))Enemy30_Die, (void (*)(ActorD *a))update_target_approach_state,
+};
+
 /* Is event flag n set? (The word is read into a local first: that is the original's operand order.)
    File 2 only. */
 static inline s32 FlagTest(u32 *flags, s32 n) {

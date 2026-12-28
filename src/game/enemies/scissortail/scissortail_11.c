@@ -128,6 +128,12 @@ KnockDef D_006DE6A8[2] __attribute__((aligned(8))) = {
 };
 #endif
 
+#ifndef VERSION_F2
+Vec4f D_006DE980 = { { 0.0f, 100.0f,  0.0f, 95.0f } };
+
+Vec4f D_006DE990 = { { 0.0f,   0.0f, 20.0f, 65.0f } };
+#endif
+
 #ifdef VERSION_F1
 /* The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and keeps it above the floor. Outside scenario 6 a live one of variant 0 also has bones
@@ -1122,4 +1128,14 @@ f32 D_006E6D30[13][8] = {
 #endif
     [11] = { 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f },
 };
+#endif
+
+#ifndef VERSION_F2
+#undef D_006DE9A8
+u32 D_006DE9A8 = (u32)&D_006DE980;
+#endif
+
+#ifndef VERSION_F2
+#undef D_006DE9AC
+u32 D_006DE9AC = (u32)&D_006DE990;
 #endif

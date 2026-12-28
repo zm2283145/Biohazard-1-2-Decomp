@@ -18,6 +18,20 @@ void activate_actor_animation_track_banks(ActorF2 *a);
 void SeveredArms_SetMotion();
 s16 Enemy_RandomWaitFrames();
 
+void SeveredArms_LetGoStep();
+void SeveredArms_WaitForHoldStep(ActorF2 *a);
+void begin_actor_6edec0_interaction_wait();
+void tick_actor_6edec0_interaction_entry();
+void tick_actor_6edec0_interaction_repeat();
+
+/* Holding a victim. */
+void (*gSeveredArmsGrabPiecesF2[6])(ActorF2 *) = {
+    (void (*)(ActorF2 *))begin_actor_6edec0_interaction_wait, (void (*)(ActorF2 *))SeveredArms_WaitForHoldStep,
+    (void (*)(ActorF2 *))tick_actor_6edec0_interaction_entry,
+    (void (*)(ActorF2 *))tick_actor_6edec0_interaction_repeat, (void (*)(ActorF2 *))SeveredArms_LetGoStep,
+    (void (*)(ActorF2 *))SeveredArms_LetGoStep,
+};
+
 /* Runs the handler for the current phase of the action. In phases 2 to 4 it first drops to state 3 when the target has
    left state 0xB0 (byte 0x54B).
    File 2 only. */

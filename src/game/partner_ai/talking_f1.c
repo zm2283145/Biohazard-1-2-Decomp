@@ -17,6 +17,31 @@
 /* match: built at optimization level 4 while the rest of the file is at level 3. */
 #pragma push
 #pragma optimization_level 4
+
+s8 gAdLibDelay[16][3] = {
+    { 10, 1, 50 },
+    { 20, 1, 50 },
+    { 10, 3, 50 },
+    { 1, 11, 0 },
+    { 1, 1, 20 },
+    { 27, 9, 2 },
+    { 27, 9, 0 },
+    { 27, 9, 0 },
+    { 27, 9, 4 },
+    { 1, 11, 0 },
+    { 27, 11, 0 },
+    { 27, 3, 0 },
+    { 5, 11, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
+
+s8 *gAdLibChance[16] = {
+    (s8 *)0x23b918, (s8 *)0x23b920, (s8 *)0x23b928, (s8 *)0x23b930, (s8 *)0x23b938, (s8 *)0x23b940, (s8 *)0x23b948,
+    (s8 *)0x23b950, (s8 *)0x23b958, (s8 *)0x23b960, (s8 *)0x23b968, (s8 *)0x23b970, NULL, NULL, NULL, NULL,
+};
+
 /* Queues the ad-lib for a situation, by the chance (in 100) for the partner's character.
    File 1 only. */
 void Partner_QueueAdLib(DrawObjFull *obj, u32 what) {

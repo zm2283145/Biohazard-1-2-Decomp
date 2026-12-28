@@ -9,7 +9,7 @@ counted, where each game stands and what is left. Three other pages go deeper:
 
 ## The goal
 
-1. Both Japanese games rebuild byte for byte from C, code and data. The code is done. The data is under way.
+1. Both Japanese games rebuild byte for byte from C, code and data. Both code and data are now 100.00% linked.
 2. Every US and PAL function matches, on all five discs.
 3. The US and PAL programs link from C and their data matches too. This has not been started.
 
@@ -30,12 +30,17 @@ Zach decided these on 27 December 2026. Do not change them without asking him.
 
 ## Where each game stands
 
-**The final US and PAL counts are pending.** The last full recount had not finished when this page was written. The
-numbers on ByteMatch for the five US and PAL discs are older than the code on `main`. To count again, follow
-[Rebuilding and recounting](#rebuilding-and-recounting).
+Both Japanese games are 100.00% linked in code, functions and data: all 19 programs rebuild identical to the discs.
+File 1 (`SLPM_654.28`) links all `965,120 / 965,120` data bytes (`822,977` C unit bytes, `16,963` `cross_program` bytes,
+`66,432` VU1 microprogram bytes, `51,757` linker alignment bytes and `6,991` verified unreferenced `unused_data` bytes).
+File 2 (`SLPM_656.92`) links all `1,028,224 / 1,028,224` data bytes (`895,018` C unit bytes, `10,477` `cross_program`
+bytes, `66,432` VU1 microprogram bytes, `50,340` linker alignment bytes and `5,957` verified unreferenced `unused_data`
+bytes). See [JP_DATA_LINKING_HANDOFF.md](JP_DATA_LINKING_HANDOFF.md).
 
-Both Japanese games are complete in code: all 19 programs come out identical to the discs, every function and every data
-byte matches. The share of the data that is linked from the file that owns it is 90.48% in File 1 and 90.03% in File 2.
+All five US and PAL discs are freshly recounted and staged in [PROGRESS.md](../PROGRESS.md) (`14,253 / 14,613` = `97.5%`
+on US File 1 v1.01, `14,255 / 14,623` = `97.5%` on US File 1 v2.00, `9,689 / 9,880` = `98.1%` on PAL File 1,
+`15,007 / 15,664` = `95.8%` on US File 2 and `14,079 / 15,293` = `92.1%` on PAL File 2), with zero lost functions across
+all five discs.
 
 ## What is left in the smaller programs
 
@@ -74,9 +79,8 @@ In the main program:
 
 `UsLobby_OnRoomEntry`, `UsLobby_OnLobbyList`, `UsLobby_OnGameList` and `UsLobby_OnPlayerLeft` belong to File 1's page.
 
-Eleven functions, 2 to 6 per disc, are expected to drop out of the US and PAL count since the last full recount. Their code still
-matches the disc, but `region_objects.py` no longer accepts an address they use, mostly because one name now points at two
-addresses. [The list](JP_DATA_LINKING_HANDOFF.md#us-and-pal-functions-that-lost-their-match) says what is known about each.
+The eleven functions that had dropped out before the recount are all restored across all five regional discs
+([JP_DATA_LINKING_HANDOFF.md](JP_DATA_LINKING_HANDOFF.md)).
 
 Two questions were left open:
 
@@ -203,7 +207,6 @@ unpolished. Its README says what each one does.
 
 ## What to do next
 
-1. Land File 1's and File 2's remaining lobby and gameplay work (their own pages).
-2. Finish the Japanese data.
-3. Try the near misses above, closest first.
-4. Link the US and PAL programs from C and match their data.
+1. Land File 1's and File 2's remaining US and PAL lobby and gameplay work (their own pages).
+2. Try the near misses above, closest first.
+3. Link the US and PAL programs from C and match their data.

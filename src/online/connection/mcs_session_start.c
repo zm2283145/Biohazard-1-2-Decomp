@@ -8,7 +8,6 @@
 #include "capcom/types_4.h"
 #include "capcom/mcsls.h"
 
-extern f32 D_00239C90;
 void CCnNetMsg_CnWriteU16(CCnNetMsg *m, u16 v);
 void CCnNetMsg_Construct(void *dst, void *src);
 void mcsls_send_command_app_data(u8 *data, int n, int tag);
@@ -57,6 +56,8 @@ int mcsls_app_que_send(void);
     } while (0)
 
 int CCnNetMsg_CnWrite();
+
+f32 D_00239C90 = 0.06666667f;
 
 /* Once the start hold is released (mcsls_run_game_move, called straight after mcsls_init), tells the others once
    (sync flag 2), then waits until every live player has said the same.
@@ -585,3 +586,10 @@ void mcsls_recv(void) {
     }
 }
 
+#ifdef VERSION_F2
+f32 gStallLimitSeconds = 31.0f;
+#endif
+
+#ifdef VERSION_F2
+s32 D_0024955C = 450;
+#endif

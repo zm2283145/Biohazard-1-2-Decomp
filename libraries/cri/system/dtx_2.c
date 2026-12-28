@@ -19,7 +19,6 @@
 #include "cri/string_5.h"
 #define DTX_MAX_OBJ 8
 
-extern Sint32 dtx_rpc_id;
 
 extern intptr_t dtx_rpc_rcv_buf[64];
 
@@ -62,6 +61,8 @@ sceSifClientData dtx_cd = {
     0,
     0,
 };
+
+Sint32 dtx_rpc_id = -1879047680;
 
 // src: SF3 src/anniversary/cri/libadxe/dtx.c DTX_Create
 DTX DTX_Create(Sint32 id, void* eewk, void* iopwk, Sint32 wklen)  {

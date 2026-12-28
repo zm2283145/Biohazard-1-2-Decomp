@@ -2737,6 +2737,27 @@ u32 D_005E6A90[4] = {
 };
 #endif
 
+#ifdef VERSION_F2
+char D_005F7F90[16] = "\201\223";
+#endif
+
+NcmPage D_005E69E0[14] = {
+    { -1, 170, 20, 0, 3, 22 },
+    { -1, 170, 20, 0, 3, 22 },
+    { -1, 148, 20, 0, 3, 22 },
+    { -1, 170, 20, 0, 3, 22 },
+    { -1, 126, 20, 0, 3, 22 },
+    { -1, 126, 20, 0, 3, 22 },
+    { -1, 192, 20, 0, 3, 22 },
+    { -1, 170, 20, 0, 3, 22 },
+    { -1, 170, 20, 0, 3, 22 },
+    { -1, 126, 20, 0, 3, 22 },
+    { -1, 192, 20, 0, 3, 22 },
+    { -1, 192, 20, 0, 3, 22 },
+    { -1, 214, 20, 0, 3, 22 },
+    { -1, 192, 20, 0, 3, 22 },
+};
+
 /* Where a page's text goes. */
 
 /* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end.
@@ -3016,3 +3037,18 @@ void draw_short_help_page(s32 n) {
         y += spacing;
     }
 }
+
+extern u8 D_005F7F78[];
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char *D_005E6A88[2] = {
+    (char *)f2_D_005F6BA0, (char *)D_005F7F78,
+};
+#else
+char *D_005E6A88[2] = {
+    (char *)D_005F7F70, (char *)D_005F7F78,
+};
+#endif

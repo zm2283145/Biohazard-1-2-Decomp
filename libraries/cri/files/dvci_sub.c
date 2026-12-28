@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > dvci_sub.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/dvci_sub.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -23,7 +23,6 @@ extern DVG_FLIST_TBL dvg_flist_tbl;
 
 extern Sint32 dvg_ci_dbg_out_lv;
 
-extern Char8 dvg_fpath[128];
 
 #if defined(TARGET_PS2)
 #endif
@@ -37,6 +36,8 @@ Sint32 dvci_stricmp(const Char8* a, const Char8* b);
 #endif
 
 const char D_0021E900[] = "HST:";
+
+unsigned int dvg_fpath[32] = { 0 };
 
 // src: SF3 src/anniversary/cri/libadxe/dvci_sub.c load_flist
 Sint32 load_flist(Char8* flist, Sint8* buf)  {

@@ -433,7 +433,7 @@ def choose_layouts(japanese, regional, base, text, data, fallback=(), cross_game
     cur_by_name = {f.name: f for f in current}
 
     for allow_new_names, pools in ((False, (japanese, regional, *fallback, *cross_game)),
-                                   (True, cross_game)):
+                                   (True, (regional, *fallback, *cross_game))):
         for var in pools:
             extra_cands = [
                 f for f in var
@@ -656,6 +656,8 @@ def placements(functions, base, text, data=b"", unique_out=None):
                 continue
             agree = [c for c in choices if all(unique.get(s, a) == a for s, a in c[1].items())
                      and (any(unique.get(s) == a for s, a in c[1].items()) or called[f.name] == {c[0]})]
+            if len(agree) > 1 and len(called[f.name]) == 1:
+                agree = [c for c in agree if c[0] in called[f.name]]
             if len(agree) == 1 and entry(f, agree[0][0]):
                 more[f.name] = agree[0]
         if not more:
@@ -1300,8 +1302,10 @@ def stage_objects(selected, directory):
     for obj, kept in kept_in_obj.items():
         if obj in need_stage or not obj.is_file():
             continue
-        all_text = {nm[6:] for nm, _ in mwo_sections.sections(obj) if nm.startswith(".text.")}
-        if all_text - kept:
+        sec_list = [nm for nm, _ in mwo_sections.sections(obj)]
+        all_text = {nm[6:] for nm in sec_list if nm.startswith(".text.")}
+        has_data = any(nm.startswith((".data.", ".sdata.")) for nm in sec_list)
+        if (all_text - kept) or has_data:
             need_stage.add(obj)
     if not need_stage:
         return selected

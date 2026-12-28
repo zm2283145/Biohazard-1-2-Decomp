@@ -25,6 +25,12 @@
 
 #endif
 
+MotRef gHeldAtBoneMotions[8] = {
+    { { 0x60, 0, 4, 4 } }, { { 0x60, 0, 1, 1 } },
+    { { 0x60, 0, 2, 2 } }, { { 0x60, 0, 3, 3 } },
+    { { 0x60, 0, 54, 54 } }, { { 0x60, 0, 51, 51 } },
+    { { 0x60, 0, 52, 52 } }, { { 0x60, 0, 53, 53 } },
+};
 
 /* Action 5, step 4: the character is drawn under bone HOLD_BONE of the enemy over a few frames, blending in by how far
    it was, and hurt there; when the enemy says so or is hurt it is let go, gets up, or lies down and dies.

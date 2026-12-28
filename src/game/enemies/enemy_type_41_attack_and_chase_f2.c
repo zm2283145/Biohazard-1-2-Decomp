@@ -22,6 +22,26 @@ s16 D_007501E0[8] = {
     364, 546, 364, 728, 728, 0, 0, 0,
 };
 
+void func_006FE170();
+void func_006FE5E0();
+void func_006FE870();
+void func_006FE890();
+void func_006FF070();
+void func_006FF230();
+void func_006FF6E0();
+void func_00700190();
+void func_00701870();
+void func_00701A70();
+void func_00701BC0();
+void func_007027C0();
+
+void (*D_0074FF30[12])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_006FE170, (void (*)(ActorF2 *))func_006FE890, (void (*)(ActorF2 *))func_006FF230,
+    (void (*)(ActorF2 *))func_00701A70, (void (*)(ActorF2 *))func_00701BC0, (void (*)(ActorF2 *))func_006FF070,
+    (void (*)(ActorF2 *))func_006FF6E0, (void (*)(ActorF2 *))func_00700190, (void (*)(ActorF2 *))func_00701870,
+    (void (*)(ActorF2 *))func_006FE870, (void (*)(ActorF2 *))func_007027C0, (void (*)(ActorF2 *))func_006FE5E0,
+};
+
 /* Runs one frame: its target and how far it is, a hit it takes, the action, its movement and its head, and what the
    others are told.
    Runs when Enemy41_UpdateB calls it.

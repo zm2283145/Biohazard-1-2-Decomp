@@ -49,7 +49,7 @@ typedef struct {
 } PressAlongArgs;
 
 extern RoomModelMats D_00470090;
-extern Vec3 gZoneKind14Offset;
+extern Vec3 gZoneKind14Offset[2];
 extern char D_00755920[];
 extern u8 D_00491290[];
 extern u16 D_007510D0[][4];
@@ -137,7 +137,7 @@ typedef struct {
 } PressAlongArgs;
 
 extern RoomModelMats D_00470090;
-extern Vec3 gZoneKind14Offset;
+extern Vec3 gZoneKind14Offset[2];
 extern char D_00755920[];
 extern u8 D_00491290[];
 extern u16 D_007510D0[][4];

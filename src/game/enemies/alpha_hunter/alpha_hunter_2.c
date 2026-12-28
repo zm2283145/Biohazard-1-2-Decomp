@@ -700,3 +700,20 @@ void AlphaHunter_WaitForEventFlag(Thing *t) {
     }
 }
 #endif
+
+#ifndef VERSION_F2
+#undef D_006DB930
+u32 D_006DB930[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x41A00000U,
+};
+#endif
+
+#ifndef VERSION_F2
+#undef D_006DE970
+Vec4f D_006DE970 = { { 0.0f,  90.0f,  0.0f, 85.0f } };
+#endif
+
+#ifndef VERSION_F2
+#undef D_006DE9A0
+u32 D_006DE9A0 = (u32)&D_006DE970;
+#endif

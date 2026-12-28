@@ -8,7 +8,7 @@
 
 extern void *memcpy(void *, const void *, unsigned int);
 
-extern int D_007199B8;
+extern int D_007199B8[];
 
 extern PalClientMethod D_00720910;
 
@@ -24,11 +24,15 @@ char D_0071F7A8[40] = "TLSv1 part of SSL-C 2.1.0 06-Mar-2001";
 
 // src: PES6 src/overlays/https/func_00BC7270.c func_00BC7270
 SSL_METHOD *TLSv1_client_method(void) {
-    if (D_007199B8) {
-        D_007199B8 = 0;
+    if (D_007199B8[0]) {
+        D_007199B8[0] = 0;
         memcpy((char *)&D_00720910, (char *)tlsv1_base_method(), sizeof(PalClientMethod));
         D_00720910.base.ssl_connect = ssl3_connect;
         D_00720910.base.get_ssl_method = tls1_get_client_method;
     }
     return &D_00720910.base;
 }
+
+int D_007199B8[4] = {
+    1, 0, (int)D_0071F7A8, 0,
+};

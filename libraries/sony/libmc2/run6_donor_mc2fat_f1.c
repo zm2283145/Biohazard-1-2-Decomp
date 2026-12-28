@@ -154,6 +154,8 @@ const char D_00223470[] = " 1.2.0.0";
 
 const char D_00223480[] = "libmc2: Fatal Error [%08x]\n";
 
+const char D_00223450[] = "Sony PS2 Memory Card Format";
+
 static __inline__ int bcd_to_int(unsigned int v) {
     int tens = (v >> 4) * 10;
     return tens + (v & 15);

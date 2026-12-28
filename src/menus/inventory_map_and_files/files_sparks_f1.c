@@ -84,10 +84,6 @@ extern u8 gGamePlayerNo[];
 extern SparkGatePlayer D_00477974[];
 extern f32 D_00239D30;
 extern u8 D_00720BCD[];
-extern FileBgSprite D_006FF9F0;
-extern FileBgSprite D_006FFA14;
-extern s32 D_006FFA38[9];
-extern s32 D_006FFA5C[9];
 extern FileBgSprite D_006FFAEC;
 extern s16 D_006FEBB0[][2];
 extern s16 D_006FF150[][2];
@@ -128,6 +124,13 @@ FileBgSprite D_006FF8F0[7] = {
     { 116, 270, 64, 64, 0, 0, 64, 64, -256, -2130706433, 4, 1, 0, 0, 0, 0, 3, 0, NULL },
     { 180, 285, 280, 39, 0, 0, 64, 64, -256, -2130706433, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
     { 460, 270, 64, 64, 0, 0, 64, 64, -256, -2130706433, 4, 1, 1, 0, 0, 0, 3, 0, NULL },
+};
+
+FileBgSprite D_006FF9F0[4] = {
+    { 7, 7, 98, 98, 0, 0, 16, 16, -256, -2130706433, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
+    { 560, 208, 48, 48, 0, 0, 16, 16, -256, 422576128, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
+    { 116, 270, 48, 48, 0, 0, 32, 32, -256, -16760704, 6, 13, 0, 0, 0, 0, 3, 0, NULL },
+    { 7, 7, 98, 16, 0, 0, 16, 16, -256, 427819008, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
 };
 
 s32 D_006FFA80[36] = {
@@ -480,7 +483,7 @@ void func_006AA210(s32 onlySpark) {
     }
 
     slot = 0;
-    spr = D_006FF9F0;
+    spr = D_006FF9F0[0];
     py = &spr.y;
     spr.x += D_006FEBB0[0][0];
     *py += D_006FEBB0[0][1];
@@ -496,7 +499,7 @@ void func_006AA210(s32 onlySpark) {
     while (slot < 4) {
         player = D_0023BFBC->players[slot];
         if (player != 0xFF) {
-            spr = D_006FF9F0;
+            spr = D_006FF9F0[0];
             spr.x += D_006FEBB0[slot][0];
             *py += D_006FEBB0[slot][1];
             if (D_0023BFBC->unk3109[player] == 8) {
@@ -516,7 +519,7 @@ void func_006AA210(s32 onlySpark) {
     }
 
     if (D_00720B81[0] == 0) {
-        append_background_sprite(&D_006FFA14);
+        append_background_sprite(&D_006FF9F0[1]);
     }
 
     for (slot = 0; slot < 4; slot++) {
@@ -558,7 +561,7 @@ special_slot:
         cy = D_0023B21A;
     }
 draw_cur:
-    spr = *(FileBgSprite *)D_006FFA38;
+    spr = D_006FF9F0[2];
     spr.uvSlots = (void **)&bg->slots[0];
     spr.x = cx;
     *py = cy;
@@ -569,7 +572,7 @@ skip_cursor:
     if (D_00720BA0[0] != 0) {
         list = D_006FE520[D_00720BA1[0]];
         if (list != NULL) {
-            spr = *(FileBgSprite *)D_006FFA5C;
+            spr = D_006FF9F0[3];
             for (k = 0, puv = &spr.uvSlots; *list != 0xFF; list++, k++) {
                 ry = D_006FED50[k][1] + 3;
                 rx = D_006FED50[k][0] + 7;
@@ -583,7 +586,7 @@ skip_cursor:
                     *py = ry;
                     append_background_sprite(&spr);
                     write_background_scroll_uv(bg, bg->slots[bg->uvSlot]);
-                    spr = *(FileBgSprite *)D_006FFA5C;
+                    spr = D_006FF9F0[3];
                 }
             }
         }

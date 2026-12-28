@@ -55,3 +55,7 @@ void Shot_StepDropBelowFloor(LaunchPoseWork *e) {
         break;
     }
 }
+
+#ifndef VERSION_F2
+Vec3 D_006D5628 = { 0.0f, 2.0f, 15.0f };
+#endif

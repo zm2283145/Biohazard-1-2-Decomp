@@ -2807,3 +2807,11 @@ void func_006CCDE0(s32 room) {
     gScriptPlayerNo = 1;
     interpret_context_filtered_room_script(D_00708478[0][0]);
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u8 D_00708478[2][4] = {
+    { 1, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+};

@@ -1476,3 +1476,13 @@ void (*D_00708230[24])(Enemy *) = {
     (void (*)(Enemy *))spawn_job_effects, (void (*)(Enemy *))Job_PlaySoundWhenFlagSet, (void (*)(Enemy *))Job_Clear,
     NULL, NULL,
 };
+
+LiftStop D_007082F0[7] = {
+    { 36, 0, 2 },
+    { 36, 0, 2 },
+    { 76, 0, 3 },
+    { 36, 0, 2 },
+    { 78, 0, 7 },
+    { 36, 0, 2 },
+    { 94, 0, 2 },
+};

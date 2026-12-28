@@ -114,3 +114,8 @@ void FriendPicker_DrawRows(NetWidget *w) {
         }
     }
 }
+
+#undef D_005EF8F0
+u32 D_005EF8F0[2] = {
+    0xD491F38FU, 0x00000000U,
+};

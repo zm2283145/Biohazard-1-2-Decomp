@@ -198,8 +198,9 @@ void draw_ui_sprites(UiSprite *s, s32 n, u32 color);
 
 extern u8 *D_006FE520[];        /* per action menu: its action list, ended by 0xFF */
 extern s16 D_006FED50[][2];     /* the position of each action's row (x, y) */
-extern UiSprite D_006FED70;     /* the row's background */
-extern u8 D_006FED7C[];         /* a UiSprite: the highlight over the chosen row */
+extern UiSprite D_006FED70[2];
+/* the row's background */
+/* a UiSprite: the highlight over the chosen row */
 extern u8 D_00720B82[];         /* the chosen row */
 extern u8 D_00720BA0[];         /* the popup is open */
 extern u8 D_00720BA1[];         /* which action menu */
@@ -1031,10 +1032,10 @@ void draw_item_action_buttons(void) {
     if (((UiTail *)D_0023BFBC)->unk3038 < 5) {
         set_font_square_size(0x10);
         set_active_font_packed_rgba(0x80808080);
-        row = D_006FED70;
+        row = D_006FED70[0];
         i = 0;
         /* match: declared as bytes, the highlight is copied by halfwords as in the original. */
-    highlight = *(UiSprite *)D_006FED7C;
+    highlight = *&D_006FED70[1];
         rowX = &row.x;
         rowY = &row.y;
         highlightX = &highlight.x;
@@ -1218,3 +1219,8 @@ s32 open_file_by_number(s32 n) {
 #endif
     return 1;
 }
+
+UiSprite D_006FED70[2] = {
+    { 10, 0, 0, 396, 96, 112, 24 },
+    { 9, 0, 0, 396, 96, 112, 24 },
+};

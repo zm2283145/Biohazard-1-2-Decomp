@@ -876,3 +876,20 @@ char gResultsNumberSpaceFmt[] = "%d ";
 char gResultsPercentFmt[] = "%d%%";
 
 char gResultsNumberFmt[] = "%d";
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gResultsPercentFullWidthFmt[] = "%d\201\223";
+
+char gResultsTimeFmt[24] = "%s %c  %02d:%02d:%02d";
+
+char gResultsNumberPaddedFmt[16] = "%1d       ";
+
+char gResultsSlashStr[24] = {
+    47, 0, 0, 0, 0, 0, 0, 0, 32, 32, 32, 32, 37, 49, 100, -112, 108, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char gResultsPointsFmt[16] = "%8d pts.";
+
+char gResultsSpaceStr[16] = " ";

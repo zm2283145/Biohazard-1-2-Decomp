@@ -540,6 +540,24 @@ u8 D_0071AAB0[20] = {
 };
 #endif
 
+#ifndef VERSION_F2
+f32 gCharacterScales[8][3] = {
+    { 1.05f, 1.05f, 1.05f },
+    { 1.1f, 1.1f, 1.1f },
+    { 1.01f, 1.01f, 1.01f },
+    { 1.02f, 1.02f, 1.02f },
+    { 1.06f, 1.06f, 1.06f },
+    { 1.02f, 1.02f, 1.02f },
+    { 0.95f, 0.95f, 0.95f },
+    { 1.01f, 1.01f, 1.01f },
+};
+
+f32 D_006E6D10[8] = {
+    0.0f, -5.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f,
+};
+#endif
+
 /* Resets an active actor's progress and temporary modifiers from its category table and, offline, its AI state.
    File 1 only. */
 void reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_table_candidate(DrawObjFull *obj) {

@@ -118,6 +118,58 @@ AxisVec D_006D6200 = {
     { 0.0f, -1.0f, 0.0f },
 };
 
+#ifndef VERSION_F2
+extern u8 D_006D5780[];
+extern u8 D_006D5BB0[];
+extern u8 D_006D6430[];
+extern u8 D_006D7EA0[];
+extern u8 D_006DA9D0[];
+extern u8 D_006DA9E0[];
+extern u8 D_006DB040[];
+extern u8 D_006DB940[];
+extern u8 D_006DBAA0[];
+extern u8 D_006DBE30[];
+extern u8 D_006DBF30[];
+extern u8 D_006DC5C0[];
+extern u8 D_006DCFC0[];
+extern u8 D_006DDF50[];
+extern u8 D_006DE230[];
+extern u8 D_006DE9B0[];
+extern u8 D_006DF5E0[];
+extern u8 D_006DF6F0[];
+extern u8 D_006DFD60[];
+extern u8 D_006FB6E0[];
+extern u8 D_006FBA70[];
+extern u8 D_006FBC20[];
+extern u8 D_006FC350[];
+extern u8 D_006FC5D0[];
+extern u8 D_006FD2D0[];
+extern u8 D_006FFF30[];
+extern u8 D_00707E90[];
+#endif
+
+#ifndef VERSION_F2
+/* Indexed by enemy type. The caller knows whether the motion records have 6, 8 or 12 bytes. */
+void *gEnemyMotionTables[61] = {
+    /*  0 */ D_006DE230,    D_006DFD60,    D_006DDF50,    D_006DFD60,
+    /*  4 */ D_006DFD60,    D_006DC5C0,    D_006FC350,    D_006FD2D0,
+    /*  8 */ D_006DFD60,    D_006DB040,    D_006D6430,    D_006DFD60,
+    /* 12 */ D_006DFD60,    D_006DFD60,    D_006DFD60,    D_006DFD60,
+    /* 16 */ D_006DBF30,    D_006DFD60,    D_006DF6F0,    D_006FBA70,
+    /* 20 */ D_006DBAA0,    D_006DFD60,    D_006DA9E0,    D_006DB280,
+    /* 24 */ D_006DFD60,    D_006DFD60,    D_006FC5D0,    D_006FBC20,
+    /* 28 */ D_006DFD60,    D_006DF5E0,    D_006DBE30,    D_006DFD60,
+    /* 32 */ D_006DCFC0,    D_006FB6E0,    D_006DFD60,    D_006DFD60,
+    /* 36 */ D_006DE9B0,    D_006DFD60,    D_006D5780,    D_006DFD60,
+    /* 40 */ D_006DFD60,    D_006D7EA0,    D_006DFD60,    D_00707E90,
+    /* 44 */ D_00707E90,    D_006DA9D0,    D_006DFD60,    D_006DFD60,
+    /* 48 */ D_006DFD60,    D_006DFD60,    D_006DFD60,    D_006DFD60,
+    /* 52 */ D_006DFD60,    D_006DFD60,    D_006DFD60,    D_006DB940,
+    /* 56 */ D_006D5BB0,    D_006DFD60,    D_006DFD60,    D_006FFF30,
+    /* 60 */ D_006DFD60,
+};
+#endif
+
 /* In an online game, tells the other players about an enemy (event se; 0 means none) when its message has something
    new.
    Both games. */

@@ -311,7 +311,7 @@ address,size,name,source
 0x5cc9e0,64,func_006F6510,src/game/player/player_32_f2.c
 0x5cca20,160,func_006F6550,src/game/player/player_37_f2.c
 0x5ccac0,564,Enemy49_StepFadeAndReturn,src/game/enemies/enemy_lunge_and_come_back_f2.c
-0x5ccd00,32,,
+0x5ccd00,32,func_006F6830,src/game/player/player_32_f2.c
 0x5ccd20,228,func_006F6850,src/game/player/player_37_f2.c
 0x5cce10,568,Crow_WaitReleaseTakeOff2,src/game/enemies/crow/crow_second_copies_f2.c
 0x5cd050,84,func_006F6B80,src/game/player/player_32_f2.c
@@ -4717,9 +4717,9 @@ address,size,name,source
 0x7513f0,100,Enemy_RunVariantHandler,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x751460,188,Actor_DieFromFlaggedWeapon,src/game/enemies/enemy_hits_and_checks_f2.c
 0x751520,124,Actor_KillOnEventFlag,src/menus/inventory_map_and_files/files_and_map_f2.c
-0x7515a0,48,,
+0x7515a0,40,Enemy58_RunBreakAction,src/game/enemies/type_58/type_58_run_actions_f2.c
 0x7515d0,480,Enemy58_BreakWithLightB,src/game/enemies/type_58/enemy58_break_with_light_f2.c
-0x7517b0,48,,
+0x7517b0,40,Enemy58_RunBrokenAction,src/game/enemies/type_58/type_58_run_actions_f2.c
 0x7517e0,44,Enemy58_HideOnceBroken,src/game/enemies/type_58/type_58_run_actions_f2.c
 0x751810,8,func_006B5390,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x751820,16,,

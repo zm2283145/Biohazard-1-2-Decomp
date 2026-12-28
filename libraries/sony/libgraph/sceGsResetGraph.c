@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libgraph > sceGsResetGraph.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libgraph/sceGsResetGraph.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -18,7 +18,7 @@ int GsPutIMR(unsigned long long imr);
 
 void SetGsCrt(short interlace, short omode, short ffmode);
 
-extern GsGParam gp;
+extern short gp[4];
 
 // src: DW4 src/sony/libgraph/sceGsResetGraph.c sceGsResetGraph
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode)  {
@@ -57,5 +57,7 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmode)  {
 
 // src: DW4 src/sony/libgraph/sceGsResetGraph.c sceGsGetGParam
 GsGParam *sceGsGetGParam(void)  {
-    return &gp;
+    return (GsGParam *)gp;
 }
+
+short gp[4] __attribute__((section(".sdata.gp"))) = { 1, 2, 1, 3 };

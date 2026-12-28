@@ -90,7 +90,7 @@ void Zone_StartInteractionForCharacter(ProxyCmd *c) {
         o->standHeading = c->yaw;
         o->doorModel = c->pose;
         o->doorAction = 0x13;
-        flvecApplyMat33(offset, &D_00719760.x, mat);
+        flvecApplyMat33(offset, &D_00719760[0].x, mat);
         func_003404F0(o->standPos, zonePos, offset);
         PUT_ZONE_FLAG(c->mode1, c->id1);
         PUT_ZONE_FLAG(c->mode2, c->id2);
@@ -104,7 +104,7 @@ void Zone_StartInteractionForCharacter(ProxyCmd *c) {
         o->standHeading = c->yaw;
         o->doorModel = c->pose;
         o->doorAction = 0x13;
-        flvecApplyMat33(offset, &D_00719780.x, mat);
+        flvecApplyMat33(offset, &D_00719780[0].x, mat);
         func_003404F0(o->standPos, zonePos, offset);
         PUT_ZONE_FLAG(c->mode1, c->id1);
         PUT_ZONE_FLAG(c->mode2, c->id2);
@@ -389,5 +389,23 @@ Vec3 D_006D7880[4] = {
 
 Vec3 D_006D78B0 = {
     -60.0f, 0.0f, 25.0f,
+};
+#endif
+
+#ifdef VERSION_F2
+Vec3 gZoneKind14Offset[2] = {
+    { -45.0f, 0.0f, -50.0f },
+    { -45.0f, 0.0f, -50.0f },
+};
+
+Vec3 gZoneKind13Offset[2] = {
+    { 0.0f, 0.0f, -50.0f },
+    { 0.0f, 0.0f, -50.0f },
+};
+#endif
+
+#ifndef VERSION_F2
+Vec3 D_006D7860 = {
+    0.0f, 0.0f, -50.0f,
 };
 #endif

@@ -38,6 +38,21 @@ s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(u
 /* match: opt_propagation off; with it on, the stores use $zero instead of the masked u8. */
 #pragma push
 #pragma opt_propagation off
+
+void Zombie_HoldAtPlace();
+void Zombie_PlacedGrabHold();
+void Zombie_PlacedGrabStart();
+void Zombie_PlacedGrabWait();
+void func_0067BB30(ActorF2 *a);
+void func_0067BBD0();
+
+/* Zombie_PlacedGrab */
+void (*gZombiePlacedGrabPieces[6])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Zombie_PlacedGrabStart, (void (*)(ActorF2 *))Zombie_PlacedGrabWait,
+    (void (*)(ActorF2 *))Zombie_PlacedGrabHold, (void (*)(ActorF2 *))Zombie_HoldAtPlace,
+    (void (*)(ActorF2 *))func_0067BB30, (void (*)(ActorF2 *))func_0067BBD0,
+};
+
 void func_005E9C10(Thing *t) {
     u8 z = 0;
 

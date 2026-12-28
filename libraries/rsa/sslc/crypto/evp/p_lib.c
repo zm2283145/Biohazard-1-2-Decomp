@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > evp > p_lib.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (p_lib.c).
    Key accessors that are macros in SSLeay: adding a reference, the key's base type, the size of its first RSA value
@@ -72,3 +72,13 @@ EVP_PKEY *pkey;
 }
 
 void EVP_PKEY_free_it();
+
+#ifdef VERSION_F2
+unsigned int __tbl_D_0071D260_f2_0[6] __asm__("D_0071D260") __attribute__((section(".data.D_0071D260"))) = {
+    0x76652F2EU, 0x2E2E2F70U, 0x7076652FU, 0x6C5F702FU, 0x632E6269U, 0x00000000U,
+};
+#else
+unsigned int __tbl_D_0071D260_f1_0[6] __asm__("D_0071D260") __attribute__((section(".data.D_0071D260"))) = {
+    0x76652F2EU, 0x2E2E2F70U, 0x7076652FU, 0x6C5F702FU, 0x632E6269U, 0x00000000U,
+};
+#endif

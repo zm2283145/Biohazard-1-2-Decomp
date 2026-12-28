@@ -14,6 +14,26 @@ f32 D_007501C0[4] = {
     2.0f,
 };
 
+void func_00703ED0();
+void func_007043D0();
+void func_007046A0();
+void func_007046C0();
+void func_00704EA0();
+void func_00705060();
+void func_00705610();
+void func_00705F50();
+void func_00707A70();
+void func_00707EC0();
+void func_00708010();
+void func_00708DA0();
+
+void (*D_00750110[12])(ActorF2 *) = {
+    (void (*)(ActorF2 *))func_00703ED0, (void (*)(ActorF2 *))func_007046C0, (void (*)(ActorF2 *))func_00705060,
+    (void (*)(ActorF2 *))func_00707EC0, (void (*)(ActorF2 *))func_00708010, (void (*)(ActorF2 *))func_00704EA0,
+    (void (*)(ActorF2 *))func_00705610, (void (*)(ActorF2 *))func_00705F50, (void (*)(ActorF2 *))func_00707A70,
+    (void (*)(ActorF2 *))func_007046A0, (void (*)(ActorF2 *))func_00708DA0, (void (*)(ActorF2 *))func_007043D0,
+};
+
 /* Whether this is one of the last three scenarios.
    File 2 only. */
 static inline s32 last_scenarios(void) {

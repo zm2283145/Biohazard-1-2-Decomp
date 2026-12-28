@@ -71,6 +71,12 @@ char D_0021A810[16] =
     "....\0\0\0\0"
     "all";
 
+#ifndef VERSION_F2
+int _bind_check = -1;
+
+char *_lfwildcard = D_0021A810;
+#endif
+
 /* Nonzero when loadfile's version differs from libkernl's and neither is the wildcard. */
 // src: DW4 src/sony/libkernl/eeloadfile.c _lf_version
 int _lf_version(void)  {

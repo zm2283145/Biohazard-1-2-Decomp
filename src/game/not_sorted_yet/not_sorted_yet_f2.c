@@ -219,8 +219,8 @@ void *D_00750440[8] = {
 };
 
 /* Underbelly */
-void *D_00750ED0[3] = {
-    (void *)start_room_scenario_sound, (void *)func_00713770, (void *)func_00713A40,
+void *D_00750ED0[4] = {
+    (void *)start_room_scenario_sound, (void *)func_00713770, (void *)func_00713A40, NULL,
 };
 
 /* Sets up a route for step 0: the usual way for variant 0, another way for variant 1. Returns its result, 0 for any
@@ -1063,3 +1063,14 @@ void f2_func_00601D10(DrawObjFull *o) {
     Char_SaveStart(o);
     serialize_actor_state_message_candidate(o, 1);
 }
+
+#undef D_0071A2E0
+extern u8 variant_f_motion0_boundary_count[];
+extern u8 variant_f_motion1_countdown[];
+extern u8 tick_variant_f_turn_wait[];
+extern u8 func_005B5380[];
+extern u8 tick_variant_f_turn[];
+extern u8 tick_variant_f_turn_2[];
+extern u8 tick_variant_f_turn_3[];
+extern u8 TentacleTip_GlideToSentPose[];
+void (*D_0071A2E0[8])() = { (void (*)())variant_f_motion0_boundary_count, (void (*)())variant_f_motion1_countdown, (void (*)())tick_variant_f_turn_wait, (void (*)())func_005B5380, (void (*)())tick_variant_f_turn, (void (*)())tick_variant_f_turn_2, (void (*)())tick_variant_f_turn_3, (void (*)())TentacleTip_GlideToSentPose };

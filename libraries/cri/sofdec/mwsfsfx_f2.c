@@ -14,7 +14,6 @@
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char D_00228620[];
 
 void *MWSFSFX_GetSfxHn(MwsfdPly *ply);
 void mwsfsfx_CnvFrmInfToSfx(MwsfdPly *ply, MwsfdFrm *frm, SfxFrame *prm);
@@ -36,6 +35,8 @@ char D_002287E8[48] = "E202285: MWSFD_MakeTblZ32: handle is invalid.";
 char D_00228818[48] = "E202286: MWSFD_MakeTblZ32: getfrm is failed.";
 
 char D_00228958[48] = "E304161: MWSFD_GetMaxAlpha: handle is invalid.";
+
+char D_00228620[56] = "E2011918: mwPlyFxSetOutZscale: handle is invalid.";
 
 /* The composition mode of the movie's frames. 0, after an error report, when the player handle is not valid. */
 // src: DW4 src/cri/mwsfsfx.c mwPlyFxGetCompoMode

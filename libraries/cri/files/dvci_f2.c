@@ -66,3 +66,24 @@ Sint32 dvCiGetStat(DVG_CI handl)  {
 
     return handl->stat;
 }
+
+void dvCiEntryErrFunc();
+void dvCiGetFileSize();
+void dvCiOpen();
+void dvCiClose();
+void dvCiSeek();
+void dvCiTell();
+void dvCiReqRd();
+void dvCiStopTr();
+void dvCiGetSctLen();
+void dvCiGetNumTr();
+void dvCiIsExistFile();
+void dvCiOptFn1();
+unsigned int dvci_vtbl[26] = {
+    (unsigned int)dvCiExecServer, (unsigned int)dvCiEntryErrFunc, (unsigned int)dvCiGetFileSize,
+    0x00000000U, (unsigned int)dvCiOpen, (unsigned int)dvCiClose, (unsigned int)dvCiSeek,
+    (unsigned int)dvCiTell, (unsigned int)dvCiReqRd, 0x00000000U, (unsigned int)dvCiStopTr,
+    (unsigned int)dvCiGetStat, (unsigned int)dvCiGetSctLen, 0x00000000U, (unsigned int)dvCiGetNumTr,
+    0x00000000U, (unsigned int)dvCiIsExistFile, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)dvCiOptFn1, 0x00000000U,
+};

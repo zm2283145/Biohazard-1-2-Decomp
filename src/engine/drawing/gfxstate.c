@@ -49,6 +49,16 @@ s32 flPS2SendRenderState_ZBUF(u32 flags, u32 context);
 s32 Render_GetClearColour(s32 cmd);
 s32 Render_GetState(u8 cmd);
 
+#ifdef VERSION_F2
+u32 filter_mode_265[2] = {
+    0x00010000U, 0x00000000U,
+};
+#else
+unsigned int filter_mode_265[2] = {
+    0x00010000U, 0x00000000U,
+};
+#endif
+
 /* Applies render state command cmd with value arg to the renderer's state and draw packets.
    Both games. */
 s32 Render_ApplyState(u8 cmd, u32 arg) {

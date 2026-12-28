@@ -40,7 +40,7 @@ typedef struct {
 
 extern GMJointScaleSlot D_00710100[22];
 extern GMJointPair D_006E06A0[22];
-extern s8 D_006E06D0[22];
+extern s8 D_006E06D0[];
 extern GMScaleKey *D_006DF170[];
 void flmatScaleVector33(f32 *m, const f32 *s);
 

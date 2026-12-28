@@ -89,6 +89,33 @@ void func_00340630(const f32 *a, const f32 *b, const f32 *p, f32 *out);
 s32 Coll_SphereVsTriangle(CollSweep *s, CollTri *t, f32 *hit, f32 *n);
 s8 Coll_PushOutVector(CollSweep *s, f32 *out, s8 k);
 
+f32 D_006DB1C0[24][2] = {
+    { -1.0f, -1.0f },
+    { 0.0f, -1.0f },
+    { -1.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 1.836711e-39f, 5.062225e-22f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 35.0f },
+    { 2.5e-44f, 0.0f },
+    { -10.0f, 0.0f },
+    { 50.0f, 7e-45f },
+    { 0.0f, 0.0f },
+    { 0.0f, -1.0f },
+    { 0.0f, 0.0f },
+    { 0.0f, 50.0f },
+    { 15.0f, 50.0f },
+    { 0.0f, 100.0f },
+    { 15.0f, 50.0f },
+};
+
 /* Coll_IsOverGrid1: collision, is over grid 1.
    Whether p is over grid 1 (in x/z).
    Both games. */

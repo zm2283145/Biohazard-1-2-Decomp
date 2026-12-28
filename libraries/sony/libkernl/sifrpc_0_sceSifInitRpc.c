@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > sifrpc_0_sceSifInitRpc.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/sifrpc.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -26,7 +26,7 @@ typedef struct {
     } req;
 } sceSifRpcPacket;
 
-extern int _sceSifInitCheck;
+extern int _sceSifInitCheck[];
 
 extern sceSifRpcPacket _packet_buffer[RPC_PACKETS];
 
@@ -49,11 +49,11 @@ void sceSifInitRpc(unsigned int mode)  {
     sceSifCmdHdr *packet;
 
     DIntr();
-    if (_sceSifInitCheck) {
+    if (_sceSifInitCheck[0]) {
         EIntr();
         return;
     }
-    _sceSifInitCheck = 1;
+    _sceSifInitCheck[0] = 1;
     EIntr();
     sceSifInitCmd();
     DIntr();
@@ -90,3 +90,7 @@ void _request_rdata(sceSifRpcOtherDataPkt *request, sceSifRpcState *state);
 void _request_bind(sceSifRpcBindPkt *bind, sceSifRpcState *state);
 
 void _request_call(sceSifRpcCallPkt *call);
+
+int _sceSifInitCheck[2] = {
+    0, 0,
+};

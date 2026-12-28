@@ -18,6 +18,37 @@ KnockDef D_006FC1D8[2] __attribute__((aligned(8))) = {
 Vec3 D_006FC1F8 __attribute__((aligned(8))) = { 0.0f, 0.0f, 20.0f };
 #endif
 
+#ifndef VERSION_F2
+typedef void (*EnemyStep)(Thing *t);
+#endif
+
+#ifndef VERSION_F2
+void Enemy_PlayLoopingMotion();
+void GiantBee_Attack();
+void GiantBee_Down();
+void GiantBee_Hidden();
+void GiantBee_Hurt();
+void GiantBee_Move();
+void GiantBee_Respawned();
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+EnemyStep D_006FC210[11] = {
+    GiantBee_Init,
+    GiantBee_Move,
+    GiantBee_Attack,
+    GiantBee_Hurt,
+    GiantBee_Down,
+    GiantBee_Hidden,
+    (EnemyStep)Enemy_PlayLoopingMotion,
+    (EnemyStep)Enemy_PlayLoopingMotion,
+    (EnemyStep)Enemy_PlayLoopingMotion,
+    (EnemyStep)Enemy_PlayLoopingMotion,
+    GiantBee_Respawned,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action,
    clamps wall and ceiling height limits, commits its matrix, and sends any changed action online.

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_mps2_0_adxm_vsync_proc.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_mps2.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -84,3 +84,19 @@ Sint32 adxm_SuspendThread(Sint32 tid);
 Sint32 adxm_IsSetupThrdEx();
 
 void ADXPS2_WakeupMainThrd();
+
+#ifdef VERSION_F2
+unsigned int __tbl_adxm_vsync_cnt_f2_0[2] __asm__("adxm_vsync_cnt") __attribute__((section(".data.adxm_vsync_cnt"))) = {
+    0x00000000U, 0x00000000U,
+};
+unsigned int __tbl_adxm_vsyncproc_exec_flag_f2_1[2] __asm__("adxm_vsyncproc_exec_flag") __attribute__((section(".data.adxm_vsyncproc_exec_flag"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_adxm_vsync_cnt_f1_0[2] __asm__("adxm_vsync_cnt") __attribute__((section(".data.adxm_vsync_cnt"))) = {
+    0x00000000U, 0x00000000U,
+};
+unsigned int __tbl_adxm_vsyncproc_exec_flag_f1_1[2] __asm__("adxm_vsyncproc_exec_flag") __attribute__((section(".data.adxm_vsyncproc_exec_flag"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

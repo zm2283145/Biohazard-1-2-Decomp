@@ -6,6 +6,10 @@
 #include "common.h"
 #include "enemy_type_18_cling_to_wall_f2.h"
 
+Vec3 D_00720298 = {
+    0.0f, -100.0f, 1000.0f,
+};
+
 /* Its value as it is: the original adds two of the three sums in the other order.
    File 2 only. */
 static inline f32 Identity_F32(f32 x) {

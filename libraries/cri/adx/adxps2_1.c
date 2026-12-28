@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_1.c */
 /* CRI ADX on the PS2: making the file system thread.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -31,3 +31,9 @@ void adxm_SetupFsThrd(void) {
     _StartThread(adxm_fs_thid, 0);
     ChangeThreadPriority(adxm_fs_thid, adxm_tprm.fsPrio);
 }
+
+#ifndef VERSION_F2
+unsigned int __tbl_D_001F29F0_f1_0[2] __asm__("D_001F29F0") __attribute__((section(".data.D_001F29F0"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

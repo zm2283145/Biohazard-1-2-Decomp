@@ -8177,14 +8177,14 @@ void func_00542F40(NetFrontWork *w) {
     }
     ui_draw_set_color(0);
     ui_draw_set_size(0x14);
-    draw_lobby_text(JP_US(0x10E, 0x127), 0x6AD, 2, D_005ED648);
+    draw_lobby_text(JP_US(F2_WEST(0x10E, 0x127), 0x127), 0x6AD, 2, D_005ED648);
     ui_draw_set_size(0x10);
     draw_lobby_text(0xE8, 0x88, 2, D_005ED658);
     draw_lobby_text(0x168, 0xC0, 2, D_005ED660);
     draw_lobby_text(0x198, 0xD0, 2, D_005ED670);
     draw_lobby_text(0x158, 0xE8, 2, D_005ED678);
     draw_lobby_text(0x198, 0xF8, 2, D_005ED670);
-    draw_lobby_text(JP_US(0x122, 0x131), 0x118, 2, D_005ED688);
+    draw_lobby_text(JP_US(F2_WEST(0x122, 0x131), 0x131), 0x118, 2, D_005ED688);
     ui_draw_set_size(0x14);
     draw_lobby_text(0x78, 0x138, 2, D_005ED690);
     draw_lobby_text(0x78, 0x14E, 2, D_005ED6B0);
@@ -11184,7 +11184,7 @@ s32 choose_config_and_route(void *w, s8 *s) {
     case 2: {
         s8 *host = (s8 *)&gLoginUsers;
 
-        if (D_0062DCF4[s[BY_GAME(6, 7)] * JP_US(8, 16)] == 0) {
+        if (D_0062DCF4[s[BY_GAME(6, 7)] * JP_US(F2_WEST(8, 16), 16)] == 0) {
             if (host[s[BY_GAME(6, 7)] * 0x14 + JP_US(F2_WEST(0x24, 0x44), 0x44)] == 0) {
                 s[0] = 3;
                 s[1] = 0;
@@ -11793,6 +11793,7 @@ void cnLBS_Set_BattleResult(void *src);
 #ifdef VERSION_F1_US
 extern s32 gMostQueued;        /* the most packets waiting at once this session (regional/network/session.c) */
 extern s32 gSessionPeaks[];     /* its first word: the frame that happened on */
+extern char gOwnMatchIdentity[];
 #endif
 void record_battle_result(ResultScreen *w) {
     BattleResult r;
@@ -11832,7 +11833,7 @@ void record_battle_result(ResultScreen *w) {
         memset(handle, 0, 17);
         MatchPlayer_Get(i, &a, &b, id, handle);
 #ifdef VERSION_F1_US    /* US File 1 knows this player by the second text */
-        if (handle[0] != 0 && strcmp(handle, (char *)D_008B9120) != 0)
+        if (handle[0] != 0 && strcmp(handle, gOwnMatchIdentity) != 0)
 #else
         if (id[0] != 0 && strcmp(id, (char *)D_008B9120) != 0)
 #endif

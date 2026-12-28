@@ -21,7 +21,7 @@
 #define RD32(b, o) SWAP32(*(int *)((b) + (o)))
 
 extern const int adx_nibble_tbl[16];      /* a 4-bit value with its sign */
-extern int adx_decode_output_mono_flag;
+extern int adx_decode_output_mono_flag[];
 
 char D_0021B860[80] = {
     40, 99, 41, 67, 82, 73, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0,
@@ -480,7 +480,7 @@ int ADX_DecodeSte4AsSte(unsigned char *ibuf, int nblk, short *obufl, short *dlyl
 // src: DW4 src/cri/adxdcd.c ADX_DecodeSte4
 int ADX_DecodeSte4(unsigned char *ibuf, int nblk, short *obufl, short *dlyl, short *obufr, short *dlyr,
                  short k0, short k1, unsigned short *seed, short mul, short add) {
-    if (adx_decode_output_mono_flag == 0) {
+    if (adx_decode_output_mono_flag[0] == 0) {
         return ADX_DecodeSte4AsSte(ibuf, nblk, obufl, dlyl, obufr, dlyr, k0, k1, seed, mul, add);
     }
     return ADX_DecodeSte4AsMono(ibuf, nblk, obufl, dlyl, obufr, dlyr, k0, k1, seed, mul, add);
@@ -488,5 +488,9 @@ int ADX_DecodeSte4(unsigned char *ibuf, int nblk, short *obufl, short *dlyl, sho
 
 /* Switches the mix of stereo sounds down to mono. */
 void ADX_SetDecodeSteAsMonoSw(int sw) {
-    adx_decode_output_mono_flag = sw;
+    adx_decode_output_mono_flag[0] = sw;
 }
+
+int adx_decode_output_mono_flag[2] = {
+    0, 0,
+};

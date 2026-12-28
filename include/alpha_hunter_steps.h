@@ -223,7 +223,7 @@ void AlphaHunter_RunHurtActionF2(ActorD *a);
 void AlphaHunter_RunDownActionF2(ActorD *a);
 void AlphaHunter_RunHiddenActionF2(ActorD *a);
 void AlphaHunter_UnusedActionF2(void);
-void func_005EEB50(Thing *t);
+void AlphaHunter_RunEntryAction(Thing *t);
 void AlphaHunter_RunResetActionF2(ActorD *a);
 
 /* Movement. */

@@ -24,6 +24,63 @@ RoomNodes D_0073C750[28] = {
     {0xFF, 0xFF}, {0xFF, 0xFF}, {0, 8},       {0x0F, 0x0A}, {0, 0x0A},    {8, 3},       {3, 8},
 };
 
+void Caterpillar_Attack();
+void Caterpillar_Die();
+void Caterpillar_Enter();
+void Caterpillar_GlideToSentPose();
+void Caterpillar_Hide();
+void Caterpillar_RunAction6();
+void Caterpillar_RunHurtAction();
+void Caterpillar_RunMoveActionF2();
+void func_0069C690();
+
+u32 D_0073C4B0[4] = {
+    0x00000000U, 0x00000000U, 0x42F00000U, 0x42700000U,
+};
+
+u32 D_0073C4C0[4] = {
+    0x00000000U, 0x00000000U, 0x428C0000U, 0x42700000U,
+};
+
+u32 D_0073C4D0[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42200000U,
+};
+
+u32 D_0073C4E0[4] = {
+    0x00000000U, 0x00000000U, 0xC2F00000U, 0x42A00000U,
+};
+
+u32 D_0073C4F0[4] = {
+    0x00000000U, 0x00000000U, 0xC28C0000U, 0x42700000U,
+};
+
+u32 D_0073C500[8] = {
+    (u32)D_0073C4B0, (u32)D_0073C4C0, (u32)D_0073C4D0, (u32)D_0073C4E0, (u32)D_0073C4F0, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
+void (*D_0073C5D0[9])() = {
+    Caterpillar_Enter, Caterpillar_RunMoveActionF2, Caterpillar_Attack, Caterpillar_RunHurtAction, Caterpillar_Die,
+    func_0069C690, Caterpillar_RunAction6, Caterpillar_GlideToSentPose, Caterpillar_Hide,
+};
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 frame;
+} ThingMotion6;
+
+/* Type 33. */
+ThingMotion6 D_0073C520[28] = {
+    { 0, 0, 100 }, { 0, 0, 101 }, { 0, 0, 110 }, { 0, 0, 111 },
+    { 0, 0, 112 }, { 0, 0, 120 }, { 0, 0, 121 }, { 0, 0, 124 },
+    { 0, 0, 125 }, { 0, 0, 126 }, { 0, 0, 130 }, { 0, 0, 131 },
+    { 0, 0, 132 }, { 1, 0, 200 }, { 2, 0, 201 }, { 0, 0, 202 },
+    { 0, 0, 203 }, { 0, 0, 204 }, { 1, 0, 205 }, { 2, 0, 206 },
+    { 0, 0, 207 }, { 0, 0, 208 }, { 1, 0, 300 }, { 1, 0, 301 },
+    { 1, 0, 302 }, { 1, 0, 303 }, { 1, 0, 304 }, { 1, 0, 305 },
+};
+
 /* Sets the caterpillar up: its first target, its nav nodes for the room, and the action it starts with. One without
    health left lies there dead.
    Runs through a table of functions; no code calls it by name.

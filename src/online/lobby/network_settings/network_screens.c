@@ -2711,7 +2711,7 @@ void Ncm_menu_disp_req(u8 id) {
     case 0:
     case 1:
     case 2:
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F2_PAL)
     case 13:
     case 14:
 #endif

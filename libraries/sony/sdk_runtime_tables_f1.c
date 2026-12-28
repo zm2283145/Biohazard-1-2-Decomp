@@ -3,257 +3,27 @@
 /* Sony PS2 SDK, newlib, and CRI ADX/Sofdec runtime globals and tables. */
 // src: BEHAVIOUR Sony PS2 SDK, newlib, and CRI runtime globals
 
-extern unsigned int D_001EBA70[];
-extern unsigned int D_001EBA80[];
-extern unsigned char D_001EBC64[];
-extern unsigned char D_001EBCBC[];
-extern unsigned char D_001EBD14[];
 extern unsigned int D_001ED970[];
-extern unsigned int D_001ED980[];
-extern unsigned int D_001EDEC0[];
-extern unsigned int D_00211F60[];
-extern unsigned int D_00211F90[];
-extern unsigned int D_00211F98[];
-extern unsigned char D_00219548[];
-extern unsigned char D_0021A810[];
-extern unsigned char D_0021B840[];
-extern unsigned char D_0021B848[];
-extern unsigned char D_0021BF38[];
-extern unsigned char D_0021C108[];
-extern unsigned int D_00222460[];
-extern unsigned char SFMEM_AddRead[];
-extern unsigned char SFMEM_Create[];
-extern unsigned char SFMEM_Destroy[];
-extern unsigned char SFMEM_Finish[];
-extern unsigned char SFMEM_GetRead[];
-extern unsigned char SFMEM_Init[];
-extern unsigned char SFMEM_Pause[];
-extern unsigned char SFMEM_Seek[];
-extern unsigned char SFMEM_Standby[];
-extern unsigned char SFMEM_Start[];
-extern unsigned char SFMEM_Stop[];
-extern unsigned char Sofdec_peek_selected_backend_SJ_channel_zero_candidate[];
-extern unsigned int __malloc_lock_owner[];
-extern unsigned int __malloc_top_pad[];
-extern unsigned int __mb_cur_max[];
-extern unsigned int __sce_sema_id[];
-extern unsigned int _bind[];
-extern unsigned int _bind_check[];
-extern unsigned int _cmd_init_check[];
-extern unsigned int _fs_iob_semid[];
-extern unsigned int _icmd_bind[];
-extern unsigned int _impure_ptr[];
-extern unsigned int _sceCd_cd_ncmd[];
-extern unsigned int _sceCd_cd_scmd[];
-extern unsigned int _sceCd_ee_read_mode[];
-extern unsigned int _sceCd_ncmd_semid[];
-extern unsigned int _sceCd_rd_intr_data[];
-extern unsigned int _sceSifInitCheck[];
-extern unsigned int _scmd_dr_bind[];
-extern unsigned int adx_decode_output_mono_flag[];
-extern unsigned int adxm_init_ex[];
-extern unsigned int adxm_safe_cnt[];
-extern unsigned int adxm_vsync_cnt[];
-extern unsigned int adxm_vsyncproc_exec_flag[];
-extern unsigned int adxps2_build[];
-extern unsigned int adxt_build[];
-extern unsigned int adxt_fssvr_enter_cnt[];
-extern unsigned int adxt_svr_main_id[];
-extern unsigned int adxt_time_mode;
-extern unsigned int cvfs_errobj[];
-extern unsigned int dat_0048BE60[];
-extern unsigned int dch[];
-extern unsigned int dvg_ci_cdrmode[];
-extern unsigned int dvg_ci_dbg_out_lv[];
-extern unsigned int dvg_fpath[];
-extern unsigned int g_Timer[];
-extern unsigned int incnt_mmode[];
-extern unsigned int m2vapi_Create[];
-extern unsigned int m2vapi_DecodeFrm[];
-extern unsigned int m2vapi_GetPicAtr[];
-extern unsigned int m2vapi_GetPicUsr[];
-extern unsigned int m2vapi_GetVbvBufSiz[];
-extern unsigned int m2vapi_Init[];
-extern unsigned int m2vapi_SetCond[];
-extern unsigned int m2vapi_SetErrFunc[];
-extern unsigned int m2vapi_SetUsrSj[];
-extern unsigned int mpverrinf[];
-extern unsigned int mpvhook_installed[];
-extern unsigned int mwsfd_err_mwsfdhn[];
-extern unsigned int mwsfd_init_cnt[];
-extern unsigned int rpc_mmode[];
-extern unsigned int sceCdCbfunc_num[];
-extern unsigned int sfa_init_cnt[];
-extern unsigned int sfadxt_stat[];
-extern unsigned int sfmps_short_writes[];
-extern unsigned char sfsup_AddWrite[];
-extern unsigned char sfsup_ExecServer[];
-extern unsigned int sfx_init_cnt[];
-extern unsigned int sjx_dtx[];
-extern unsigned int topId[];
-extern unsigned int wav_fmt_chunk[];
 
-unsigned int _sceCd_ncmd_semid[2] = {
-    0xFFFFFFFFU, 0xFFFFFFFFU,
+unsigned int D_001E9EE0[8] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
 };
 
-unsigned int _sceCd_ee_read_mode[2] = {
-    0x00000000U, 0xFFFFFFFFU,
+unsigned int D_001EAF88[46] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
-
-unsigned int _icmd_bind[2] = {
-    0xFFFFFFFFU, 0xFFFFFFFFU,
-};
-
-unsigned int _scmd_dr_bind[2] = {
-    0xFFFFFFFFU, 0xFFFFFFFFU,
-};
-
-unsigned int sceCdCbfunc_num[10] = { 0 };
-
-unsigned int _sceCd_rd_intr_data[48] = { 0 };
-
-unsigned int _sceCd_cd_ncmd[12] = { 0 };
-
-unsigned int _sceCd_cd_scmd[10] = { 0 };
-
-unsigned int rpc_mmode[2] = {
-    0x00000022U, 0x00000004U,
-};
-
-unsigned int incnt_mmode[6] = {
-    0x00000004U, 0x00000000U, 0x49497350U, 0x6462696CU, 0x2020616DU, 0x30303832U,
-};
-
-unsigned int dch[10] = {
-    0x10008000U, 0x10009000U, 0x1000A000U, 0x1000B000U, 0x1000B400U, 0x1000C000U, 0x1000C400U, 0x1000C800U,
-    0x1000D000U, 0x1000D400U,
-};
-
-unsigned int D_001EBA70[2] = {
-    0x00000000U, (unsigned int)D_001EBA70,
-};
-
-unsigned int D_001EBA80[188] = {
-    0x00000000U, (unsigned int)D_001EBC64, (unsigned int)D_001EBCBC, (unsigned int)D_001EBD14, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    (unsigned int)D_00219548, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int _impure_ptr[2] = {
-    (unsigned int)D_001EBA80, 0x00000000U,
-};
-
-unsigned int __mb_cur_max[2] = {
-    0x00000001U, 0x00000000U,
-};
-
-unsigned int __malloc_top_pad[2] = { 0 };
-
-unsigned int __malloc_lock_owner[6] = {
-    0xFFFFFFFFU, 0x00000000U, 0x49497350U, 0x6762696CU, 0x68706172U, 0x30303832U,
-};
-
-unsigned int topId[2] = { 0 };
-
-unsigned int _cmd_init_check[2] = { 0 };
-
-unsigned int _sceSifInitCheck[2] = { 0 };
-
-unsigned int _fs_iob_semid[2] = {
-    0xFFFFFFFFU, 0xFFFFFFFFU,
-};
-
-unsigned int _bind[2] = {
-    0xFFFFFFFFU, 0x00000000U,
-};
-
-unsigned int _bind_check[2] = {
-    0xFFFFFFFFU, (unsigned int)D_0021A810,
-};
-
-unsigned int __sce_sema_id[2] = { 0 };
-
-unsigned int g_Timer[2] = { 0 };
 
 unsigned int D_001ED970[4] = {
     0xFFFFFFFFU, 0x00000001U, 0x00000000U, 0x00000000U,
 };
-
-unsigned int D_001ED980[2] = {
-    0x00000000U, 0xFFFFFFFFU,
-};
-
-unsigned int D_001EDEC0[2] = { 0 };
-
-unsigned int wav_fmt_chunk[2] = {
-    (unsigned int)D_0021B840, (unsigned int)D_0021B848,
-};
-
-unsigned int adx_decode_output_mono_flag[2] = { 0 };
-
-unsigned int adxf_ldpt_buf = 0;
-
-unsigned int adxf_ldpt_rdsct = 0;
-
-unsigned int D_001EF7C0[2132] = { 0 };
-
-unsigned int adxt_fssvr_enter_cnt[2] = { 0 };
-
-unsigned int adxt_build[6] = {
-    (unsigned int)D_0021BF38, 0x00000000U, 0x4B52414DU, 0x7864613AU, 0x626F5F74U, 0x0000006AU,
-};
-
-unsigned int adxt_svr_main_id[2] = {
-    0x00000000U, 0x00000001U,
-};
-
-/* The first variable of CRI's adxps2.c. The file also holds the thread stacks, which need 16 bytes, so its data
-   starts on 16. */
-unsigned int adxps2_build[2] __attribute__((aligned(16))) = {
-    (unsigned int)D_0021C108, 0x00000000U,
-};
-
-unsigned int adxm_init_ex[2] = { 0 };
-
-unsigned int adxm_save_tprm[8] = { 0 };
-
-unsigned int adxm_lock_level = 0;
-
-unsigned int adxm_vsyncproc_exec_flag[2] = { 0 };
-
-unsigned int adxm_fs_busy = 0;
-
-unsigned int adxm_safe_cnt[2] = { 0 };
-
-unsigned int adxm_vsync_cnt[2] = { 0 };
-
-unsigned int sfa_init_cnt[2] = { 0 };
-
-unsigned int adxt_time_mode = 0;
-
-unsigned int cvfs_errobj[2] = { 0 };
 
 /* The first variable of CRI's dtx.c. The file also holds the buffer for calls from the IOP (dtx_svrbuf), which needs
    16 bytes, so its data starts on 16. */
@@ -262,62 +32,15 @@ unsigned int D_001FE990[1] __attribute__((aligned(16))) = {
     (unsigned int)D_0021E5A0,
 };
 
-unsigned int dvg_ci_cdrmode[2] = { 0 };
-
-unsigned int dvg_ci_dbg_out_lv[2] = { 0 };
-
-unsigned int dvg_fpath[32] = { 0 };
-
-unsigned int sjx_dtx[2] = { 0 };
-
-unsigned int mpvhook_installed[2] = { 0 };
-
-unsigned int m2vapi_Init[2] = { 0 };
-
-unsigned int m2vapi_Create[2] = { 0 };
-
-unsigned int m2vapi_SetCond[2] = { 0 };
-
-unsigned int m2vapi_SetErrFunc[2] = { 0 };
-
-unsigned int m2vapi_DecodeFrm[2] = { 0 };
-
-unsigned int m2vapi_SetUsrSj[2] = { 0 };
-
-unsigned int m2vapi_GetPicUsr[2] = { 0 };
-
-unsigned int m2vapi_GetPicAtr[2] = { 0 };
-
-unsigned int m2vapi_GetVbvBufSiz[2] = { 0 };
-
-unsigned int mpverrinf[10] = { 0 };
-
-unsigned int mwsfd_init_cnt[2] = { 0 };
-
-unsigned int mwsfd_err_mwsfdhn[2] = { 0 };
-
-unsigned int sfadxt_stat[2] = { 0 };
-
-unsigned int sfmps_short_writes[2] = { 0 };
-
-unsigned int sfx_init_cnt[2] = { 0 };
-
-unsigned int sfx_libwork[298] = { 0 };
-
 char D_00211F50[16] = "PsIIlibpad2 2800";
 
-unsigned int D_00211F60[4] = { 0 };
-
-unsigned int D_00211F90[2] = { 0 };
-
-unsigned int D_00211F98[52] = { 0 };
-
-unsigned int dat_0048BE60[142] = { 0 };
-
-unsigned int D_00222460[14] = {
-    (unsigned int)SFMEM_Init, (unsigned int)SFMEM_Finish, (unsigned int)sfsup_ExecServer,
-    (unsigned int)SFMEM_Create, (unsigned int)SFMEM_Destroy, (unsigned int)SFMEM_Standby,
-    (unsigned int)SFMEM_Start, (unsigned int)SFMEM_Stop, (unsigned int)SFMEM_Pause,
-    (unsigned int)Sofdec_peek_selected_backend_SJ_channel_zero_candidate, (unsigned int)sfsup_AddWrite,
-    (unsigned int)SFMEM_GetRead, (unsigned int)SFMEM_AddRead, (unsigned int)SFMEM_Seek,
+unsigned int D_002121F0[44] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
 };

@@ -229,3 +229,5 @@ f32 CngNetTimeGet(void) {
     }
     return total_time;
 }
+
+double D_00239C80 = 1.0256;

@@ -125,6 +125,158 @@ void (*jtbl_006FC180[11])(Enemy *) = {
 };
 #endif
 
+#ifdef VERSION_F2
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F2;
+#else
+typedef void (*EnemyStep)(Thing *t);
+
+typedef struct {
+    s8 bank;
+    u8 pad1[7];
+    s16 frame1;
+    s16 frame0;
+} CategoryMot12F1;
+#endif
+
+#ifndef VERSION_F2
+void GiantBee_DieInAir();
+void GiantBee_DieOnFloorStep();
+void GiantBee_FallAndLandStep(Enemy *t);
+void GiantBee_FallAndLandStepCopy(Enemy *t);
+void GiantBee_FallFromCeilingStep();
+void GiantBee_FallFromWallStep();
+void GiantBee_FlinchInAirStep(Enemy *t);
+void GiantBee_SinkToFloor();
+void GiantBee_StaggerStep(Enemy *t);
+#endif
+
+#ifdef VERSION_F2
+CategoryMot8F2 D_0073CE20[42] = {
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 100, { 0, 100, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 150, 150 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -96, { 0, 160, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 161, 161 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -94, { 0, 162, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 163, 163 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -56, { 0, 200, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 201, 201 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -6, { 0, 250, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 151, 151 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -104, { 0, 152, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 251, 251 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { -4, { 0, 252, 0 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 260, 260 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 44, { 1, 44, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 301, 301 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 46, { 1, 46, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 307, 307 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 52, { 1, 52, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 303, 303 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 48, { 1, 48, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 305, 305 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 50, { 1, 50, 1 }, 2, 0 },
+    { 0, { 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0 }, 0, 0 },
+    { 5, { 1, 5, 1 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 72, 67 }, 0, 16968 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 220, 66 }, 0, 17136 },
+};
+
+CategoryMot8F2 D_0073CF70[12] = {
+    { 0, { 0, 0, 0 }, 100, 0 },
+    { 0, { 0, 100, 0 }, 0, 0 },
+    { 111, { 0, 0, 0 }, 0, 112 },
+    { 0, { 0, 0, 0 }, 200, 0 },
+    { 0, { 0, 201, 0 }, 0, 0 },
+    { -46, { 0, 0, 0 }, 0, 214 },
+    { 0, { 0, 0, 0 }, 212, 0 },
+    { 0, { 0, 213, 0 }, 0, 0 },
+    { -42, { 0, 0, 0 }, 0, 300 },
+    { 0, { 0, 0, 0 }, 301, 0 },
+    { 0, { 0, 46, 1 }, 0, 0 },
+    { 54, { 1, 0, 0 }, 0, 311 },
+};
+#else
+/* After a hit. */
+EnemyStep jtbl_006FC180[11] = {
+    GiantBee_FallAndLandStep,
+    GiantBee_FallAndLandStepCopy,
+    GiantBee_FallAndLandStepCopy,
+    GiantBee_FlinchInAirStep,
+    GiantBee_SinkToFloor,
+    GiantBee_SinkToFloor,
+    GiantBee_StaggerStep,
+    GiantBee_FallFromWallStep,
+    GiantBee_FallFromCeilingStep,
+    GiantBee_DieOnFloorStep,
+    GiantBee_DieInAir,
+};
+
+CategoryMot12F1 D_006FC350[25] = {
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 150, 150 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 160, 160 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 161, 161 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 162, 162 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 163, 163 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 200, 200 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 201, 201 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 250, 250 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 151, 151 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 152, 152 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 251, 251 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 252, 252 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 260, 260 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 300, 300 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 301, 301 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 302, 302 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 307, 307 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 308, 308 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 303, 303 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 304, 304 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 305, 305 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 306, 306 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 261, 261 },
+};
+#endif
+
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_006FC2E0[] = {
+    { { 0.0f, -15.0f,  0.0f }, 25.0f, 24 },
+    { { 0.0f,   0.0f, 18.0f }, 25.0f, 29 },
+    { { 0.0f,   0.0f,  0.0f }, 40.0f, 30 },
+    { { 0.0f,   0.0f,  0.0f }, -1.0f,  0 },
+};
+
+Vec4f D_006FC330 = { { 0.0f, 45.0f,   0.0f, 48.0f } };
+
+Vec4f D_006FC340 = { { 0.0f,  0.0f, -48.0f, 48.0f } };
+
 /* Action 1, step 0: idles for a number of cycles. When a target comes into sight it waits a moment and then picks
    how to go for it; when the cycles are up it picks another idle action.
    Both games. */
@@ -1272,3 +1424,12 @@ s16 GiantBee_GetYawToPoint(Thing *t, f32 *target) {
     }
     return r;
 }
+
+#ifdef VERSION_F2
+#undef D_0073CCBC
+u32 D_0073CCBC = 0xC5480000U;
+#endif
+
+#ifdef VERSION_F2
+f32 D_006FC1E8[1] = { 4504.0f };
+#endif

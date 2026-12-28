@@ -14,6 +14,8 @@ int MWSFD_GetFrmSync(MwsfdPly *ply);
 
 char f2_D_002274A0[48] = "E2010801: mwPlyGetFrmSync: handle is invalid.";
 
+char E202231_mwPlyGetNumSkipDisp_inv_hn[56] = "E202231: mwPlyGetNumSkipDisp: handle is invalid.";
+
 /* The frame sync setting of a player. 0, after an error report, when the player handle is not valid. */
 // src: DW4 src/cri/mwsffrm.c mwPlyGetFrmSync
 int mwPlyGetFrmSync(MwsfdPly *ply) {

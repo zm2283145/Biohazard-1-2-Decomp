@@ -70,7 +70,7 @@ void Job_RunClimb(Job *j) {
         me->doorAction = 19;
         ((ClimbSpot *)me)->heading = zone->heading;
         ((ClimbSpot *)me)->model = zone->model;
-        flvecApplyMat33(ofs, &gZoneKind14Offset, &m);
+        flvecApplyMat33(ofs, &gZoneKind14Offset[0], &m);
         Vec3_Add(&((ClimbSpot *)me)->at, at, ofs);
         Actor_QueueReaction(me, 4);
         j->step = 3;
@@ -96,7 +96,7 @@ void Job_RunClimb(Job *j) {
         flmatGetTrans(at, &D_00470090.at[zone->model]);
         ((ClimbSpot *)me)->heading = zone->heading;
         ((ClimbSpot *)me)->model = zone->model;
-        flvecApplyMat33(ofs, &gZoneKind14Offset, &m);
+        flvecApplyMat33(ofs, &gZoneKind14Offset[0], &m);
         Vec3_Add(&((ClimbSpot *)me)->at, at, ofs);
         Actor_QueueReaction(me, 17);
         j->step = 6;

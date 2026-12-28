@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > objects > obj_added.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (obj_dat.c).
    Support for objects added at run time: the table's hash and compare functions, one cleanup pass and the allocator
@@ -80,7 +80,7 @@ typedef struct added_obj_st {
     ASN1_OBJECT *obj;
 } ADDED_OBJ;
 
-extern int D_0071849C;
+unsigned int D_0071849C = 0x8c;
 
 /* the next free object number */
 

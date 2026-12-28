@@ -350,6 +350,47 @@ class RegionalObjects(unittest.TestCase):
         chosen = objects.choose_layouts([f1], [], self.base, text, b"", cross_game=[[f_ok, f_bad]])
         self.assertEqual({f.name for f in chosen}, {"own_fn", "cross_ok"})
 
+    def test_placements_breaks_twin_tie_by_caller(self):
+        boundary = struct.pack("<II", 0x03e00008, 0)
+        # Three settled callers agree on `shared_sym` = 0x100400 (putting `shared_sym` in `unique`),
+        # and two of them also call `twin_a` at +0x68 and `twin_b` at +0x88 respectively.
+        def caller_code(tag, extra_rel=False):
+            words = [0x0c000000, 0x0c000000 if extra_rel else tag, tag + 1, tag + 2, tag + 3, tag + 4, 0x03e00008, 0]
+            return struct.pack("<8I", *words)
+
+        def patch_jal(blob, off, target):
+            b = bytearray(blob)
+            struct.pack_into("<I", b, off, 0x0c000000 | (target >> 2))
+            return bytes(b)
+
+        twin_tmpl = struct.pack("<8I", 0x0c000000, 91, 92, 93, 94, 95, 0x03e00008, 0)
+        twin_inst = patch_jal(twin_tmpl, 0, 0x100400)
+        twin_a_va = self.base + 8 + 32 * 3
+        twin_b_va = twin_a_va + 32
+
+        c1_tmpl = caller_code(10, extra_rel=True)
+        c2_tmpl = caller_code(20, extra_rel=True)
+        c3_tmpl = caller_code(30, extra_rel=False)
+        c1_inst = patch_jal(patch_jal(c1_tmpl, 0, 0x100400), 4, twin_a_va)
+        c2_inst = patch_jal(patch_jal(c2_tmpl, 0, 0x100400), 4, twin_b_va)
+        c3_inst = patch_jal(c3_tmpl, 0, 0x100400)
+
+        text = boundary + c1_inst + c2_inst + c3_inst + twin_inst + twin_inst
+        fns = [
+            Function("caller_a", "src/a.c", Path("a.o"), c1_tmpl,
+                     [(0, "R_MIPS_26", "shared_sym"), (4, "R_MIPS_26", "twin_a")], b"", set()),
+            Function("caller_b", "src/b.c", Path("b.o"), c2_tmpl,
+                     [(0, "R_MIPS_26", "shared_sym"), (4, "R_MIPS_26", "twin_b")], b"", set()),
+            Function("caller_c", "src/c.c", Path("c.o"), c3_tmpl,
+                     [(0, "R_MIPS_26", "shared_sym")], b"", set()),
+            Function("twin_a", "src/ta.c", Path("ta.o"), twin_tmpl,
+                     [(0, "R_MIPS_26", "shared_sym")], b"", set()),
+            Function("twin_b", "src/tb.c", Path("tb.o"), twin_tmpl,
+                     [(0, "R_MIPS_26", "shared_sym")], b"", set()),
+        ]
+        got = {f.name: addr for addr, f, _ in objects.placements(fns, self.base, text)}
+        self.assertEqual((got.get("twin_a"), got.get("twin_b")), (twin_a_va, twin_b_va))
+
 
 if __name__ == "__main__":
     unittest.main()

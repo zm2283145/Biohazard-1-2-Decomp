@@ -31,12 +31,12 @@ struct SrdObj {
 };
 
 extern int srd_enter_fg;
-extern volatile int srd_geterror_locked;
+extern volatile int srd_geterror_locked[];
 extern volatile int srd_geterror_call;
 extern volatile unsigned int srd_wait_svr_cnt;
 extern volatile int srd_debug_geterror;
 extern volatile int srd_debug_rded_cnt;
-extern int srd_filesystem64;
+extern int srd_filesystem64[];
 extern int srd_host_lock;
 int srd_check_dvd_error(SrdObj *srd);
 
@@ -496,7 +496,7 @@ void SRD_LockedForHstExec(int value) {
 // src: DW4 src/cri/srd.c SRD_LockedForGetError
 void SRD_LockedForGetError(int value) {
     SRD_WaitForExecServer();
-    srd_geterror_locked = (char)value;
+    srd_geterror_locked[0] = (char)value;
 }
 
 /* Sets whether the drive is asked for its error. */
@@ -602,7 +602,7 @@ int SRD_GetHistory(void) {
 /* Sets whether seeks in host files take 64-bit positions. */
 // src: DW4 src/cri/srd.c SRD_SetFilesystem64
 void SRD_SetFilesystem64(int mode) {
-    srd_filesystem64 = mode;
+    srd_filesystem64[0] = mode;
     if (mode == 1) {
         scePrintf(D_0021E348 /* "SRD: 64bit Host filesystem.\r\n" */);
     }
@@ -611,7 +611,7 @@ void SRD_SetFilesystem64(int mode) {
 /* Whether seeks in host files take 64-bit positions. */
 // src: DW4 src/cri/srd.c SRD_GetFilesystem64
 int SRD_GetFilesystem64(void) {
-    return srd_filesystem64;
+    return srd_filesystem64[0];
 }
 
 /* Sets whether calls to the host hold the device lock. */
@@ -675,7 +675,7 @@ long long SRD_SceLseek(int fd, long long offset, int whence) {
     long long ret;
 
     srd_sw_lock();
-    if (srd_filesystem64 == 1) {
+    if (srd_filesystem64[0] == 1) {
         ret = sceLseek64(fd, offset, whence);
         if (ret < 0) {
             scePrintf(D_0021E380 /* "SRD: sceLseek64 error = %d\r\n" */, ret);
@@ -745,3 +745,17 @@ int SRD_SceRead(int fd, void *buf, int size) {
     srd_sw_unlock();
     return ret;
 }
+
+volatile int srd_geterror_locked[4] = {
+    0, 1, 0, 0,
+};
+
+#ifdef VERSION_F2
+int srd_filesystem64[3] = {
+    0, 0, (int)f2_D_00225040,
+};
+#else
+int srd_filesystem64[3] = {
+    0, 0, (int)D_0021E440,
+};
+#endif

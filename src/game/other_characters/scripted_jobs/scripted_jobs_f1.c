@@ -29,7 +29,6 @@ typedef struct {
     u8 held;
     s8 heldB;
 } HeldView;
-extern Pos3 D_006FB690;
 void Npc_WalkTo(Thing *t, f32 *pos);
 
 /* The fields of an actor that runs a scripted motion. */
@@ -46,6 +45,10 @@ typedef struct {
     u8 padFD3[0xFF4 - 0xFD3];
     u16 yaw; /* 0xFF4 */
 } MotionView;
+
+Pos3 D_006FB690 = {
+    { { 9510.0f, 500.0f, 12880.0f }, { 8280.0f, 500.0f, 13110.0f }, { 8410.0f, 900.0f, 13410.0f } },
+};
 
 /* Unless the actor is held, moves it to a mode (restarting its actions if the mode changes) and shows it.
    File 1 only. */
@@ -185,3 +188,6 @@ s32 complete_script_phase_near_fixed_position_or_publish_when_bit8_clear_candida
 void tail_follow_script_roster_target_6bcba0(Npc *n) {
     Npc_FollowPlayer(n);
 }
+
+Vec3 D_006FB678 = { 9180.0f, 500.0f, 13060.0f };
+Vec3 D_006FB6B8 = { 8390.0f, 500.0f, 13020.0f };

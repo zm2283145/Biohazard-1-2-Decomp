@@ -303,6 +303,316 @@ void (*D_0071A1C8[3])(Enemy *) = {
     (void (*)(Enemy *))Crow_PeckGrabbedPlayer,
 };
 
+s32 Char_CheckObstacleInStep3A();
+s32 Char_CheckStep1AConfirm();
+s32 Char_CheckStep1DConfirm();
+s32 Char_CheckStep2CInterrupt_f2();
+s32 Char_CheckStepEndButton();
+s32 Char_ChooseActionRunning();
+s32 Char_ChooseActionSteps0F1034();
+s32 Char_ChooseActionTurningBackingAway();
+s32 Char_ChooseActionTurningOnSpot();
+s32 Char_ChooseActionTurningRunning();
+s32 Char_ChooseActionTurningWalking();
+s32 Char_ChooseActionWalking();
+s32 Char_ChooseNoActionInStepD9(void);
+s32 Char_ChooseNoActionInStepDA(void);
+s32 Char_ChooseNoActionInStepDF();
+s32 check_player_zones_and_idle();
+s32 check_virus_gauge_full();
+s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window();
+s32 consume_control_requests_then_choose_d0_d1_or_primary_three_state14();
+s32 func_005582B0();
+s32 func_00558300();
+s32 func_0055BA30();
+s32 func_0055BA40();
+s32 func_0055BA50();
+s32 func_0055BA60();
+s32 func_0055BA70();
+s32 func_0055BB50();
+s32 func_0055BB60();
+s32 func_0055BCA0();
+s32 func_0055BCB0();
+s32 func_0055BED0();
+s32 func_0055BEE0();
+s32 func_0055BEF0();
+s32 func_00601D60();
+s32 func_00601D70();
+s32 func_00601D80();
+s32 func_00601E60();
+s32 func_00601E70();
+s32 func_00601E80();
+s32 func_00601E90();
+s32 func_00601EA0();
+s32 func_00602590();
+s32 func_006025A0();
+s32 func_006025B0();
+s32 func_00602600();
+s32 func_00602810();
+s32 func_00602860();
+s32 func_006028B0();
+s32 func_006028C0();
+s32 func_00602910();
+s32 func_00602920();
+s32 func_00602970();
+s32 func_00602980();
+s32 func_00602990();
+s32 func_00602AC0();
+s32 func_00604230();
+s32 func_00604240();
+s32 func_006049E0();
+s32 func_00604AC0();
+s32 func_00604B00();
+s32 func_00604B40();
+s32 func_00604B80();
+s32 func_00604CA0();
+s32 func_00620110();
+s32 func_00620160();
+s32 func_00620E30();
+s32 func_006212A0();
+s32 func_006213F0();
+s32 func_00621630();
+s32 func_006222E0();
+s32 func_00622430();
+s32 func_006A3F90();
+s32 func_006DEF60();
+s32 handle_zone_action_phase();
+s32 init_actor_frame_counts();
+s32 preempt_actor_category_zero_control();
+s32 preempt_actor_control_chain();
+s32 preempt_actor_control_chain_or_select();
+s32 preempt_actor_control_chain_or_select_secondary74_when_f80_bit1_clear_candidate();
+s32 preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate();
+s32 preempt_actor_reduced_control_chain_or_select_secondary74_when_f80_bit2_clear_candidate();
+s32 route_actor_by_stick();
+s32 tick_actor_cdd_metric_and_enter_d8();
+s32 tick_actor_cdd_metric_and_enter_d9();
+void Char_CheckStandActions();
+void Char_ChooseActionReadyRunning();
+void Char_ChooseActionReadyTurningOnSpot();
+void Char_ChooseActionReadyTurningRunning();
+void Char_ChooseActionReadyTurningWalking();
+void Char_ChooseActionReadyWalking();
+void Char_ChooseActionStopping();
+void Char_PrioritizeControls();
+void Char_SteerPair();
+void Char_StepClip101CRelease();
+void PoseJob_Run();
+void func_0055BCC0();
+void func_00602610();
+void func_006039C0();
+void func_00603C10();
+void func_00603ED0();
+void func_00604250();
+void func_00604720();
+void func_006227C0();
+void func_006FA250();
+void func_006FA960();
+void func_006FABB0();
+void func_006FADD0();
+void func_006FB020();
+void func_006FB080();
+void func_006FB410();
+void func_006FB7B0();
+void func_006FB9F0();
+void func_006FBAE0();
+void func_006FBEC0();
+void func_006FC2D0();
+void func_006FC910();
+void func_006FCB30();
+void func_006FCCF0();
+void func_006FCEC0();
+void func_006FCFF0();
+void func_006FD260();
+void func_00713EE0();
+void func_00714160();
+void func_00714410();
+void func_007144D0();
+void func_00714650();
+void tick_message64_then_flag60();
+
+void (*gActionOneStepChecks[296])(ActorD *) = {
+    (void (*)(ActorD *))Char_CheckStandActions, (void (*)(ActorD *))Char_ChooseActionTurningOnSpot,
+    (void (*)(ActorD *))Char_ChooseActionTurningOnSpot, (void (*)(ActorD *))Char_ChooseActionWalking,
+    (void (*)(ActorD *))Char_ChooseActionTurningWalking, (void (*)(ActorD *))Char_ChooseActionTurningWalking,
+    (void (*)(ActorD *))Char_ChooseActionRunning, (void (*)(ActorD *))Char_ChooseActionTurningRunning,
+    (void (*)(ActorD *))Char_ChooseActionTurningRunning, (void (*)(ActorD *))func_00620E30,
+    (void (*)(ActorD *))Char_ChooseActionTurningBackingAway, (void (*)(ActorD *))Char_ChooseActionTurningBackingAway,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))Char_ChooseActionSteps0F1034, (void (*)(ActorD *))Char_ChooseActionSteps0F1034,
+    (void (*)(ActorD *))route_actor_by_stick, (void (*)(ActorD *))func_006A3F90, (void (*)(ActorD *))func_00620160,
+    (void (*)(ActorD *))func_00620160, (void (*)(ActorD *))Char_ChooseActionStopping,
+    (void (*)(ActorD *))func_006212A0, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))Char_CheckStep1AConfirm, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))Char_CheckStep1DConfirm, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))check_player_zones_and_idle, (void (*)(ActorD *))check_player_zones_and_idle,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_006227C0,
+    (void (*)(ActorD *))check_player_zones_and_idle, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))Char_CheckStep2CInterrupt_f2, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))check_player_zones_and_idle,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))check_player_zones_and_idle,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))Char_ChooseActionSteps0F1034, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00621630, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))check_player_zones_and_idle, (void (*)(ActorD *))func_006213F0,
+    (void (*)(ActorD *))Char_CheckObstacleInStep3A, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00604CA0, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))Char_CheckStepEndButton,
+    (void (*)(ActorD *))Char_CheckStepEndButton, (void (*)(ActorD *))Char_CheckStepEndButton,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620160, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))Char_PrioritizeControls, (void (*)(ActorD *))Char_ChooseActionReadyTurningOnSpot,
+    (void (*)(ActorD *))Char_ChooseActionReadyTurningOnSpot, (void (*)(ActorD *))Char_ChooseActionReadyWalking,
+    (void (*)(ActorD *))Char_ChooseActionReadyTurningWalking,
+    (void (*)(ActorD *))Char_ChooseActionReadyTurningWalking, (void (*)(ActorD *))Char_ChooseActionReadyRunning,
+    (void (*)(ActorD *))Char_ChooseActionReadyTurningRunning,
+    (void (*)(ActorD *))Char_ChooseActionReadyTurningRunning, (void (*)(ActorD *))func_006222E0,
+    (void (*)(ActorD *))func_00622430, (void (*)(ActorD *))func_00622430, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))Char_StepClip101CRelease, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00604B00, (void (*)(ActorD *))func_00604B80,
+    (void (*)(ActorD *))func_00620160, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00601D60, (void (*)(ActorD *))func_00601D70, (void (*)(ActorD *))func_00601D80,
+    (void (*)(ActorD *))func_00601E60, (void (*)(ActorD *))func_00601E70, (void (*)(ActorD *))func_00601E80,
+    (void (*)(ActorD *))func_00601EA0, (void (*)(ActorD *))func_00601EA0, (void (*)(ActorD *))func_00601EA0,
+    (void (*)(ActorD *))preempt_actor_category_zero_control, (void (*)(ActorD *))preempt_actor_control_chain,
+    (void (*)(ActorD *))preempt_actor_control_chain,
+    (void (*)(ActorD *))preempt_actor_control_chain_or_select_secondary74_when_f80_bit1_clear_candidate,
+    (void (*)(ActorD *))preempt_actor_control_chain_or_select,
+    (void (*)(ActorD *))preempt_actor_control_chain_or_select,
+    (void (*)(ActorD *))preempt_actor_reduced_control_chain_or_select_secondary74_when_f80_bit2_clear_candidate,
+    (void (*)(ActorD *))preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate,
+    (void (*)(ActorD *))preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate,
+    (void (*)(ActorD *))func_00602590, (void (*)(ActorD *))func_006025A0, (void (*)(ActorD *))init_actor_frame_counts,
+    (void (*)(ActorD *))func_00602600, (void (*)(ActorD *))func_00602610, (void (*)(ActorD *))func_00602810,
+    (void (*)(ActorD *))func_00602860, (void (*)(ActorD *))func_0055BEF0, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_006028B0,
+    (void (*)(ActorD *))func_006028C0, (void (*)(ActorD *))func_00602910, (void (*)(ActorD *))func_00602920,
+    (void (*)(ActorD *))func_00602970, (void (*)(ActorD *))func_00602980, (void (*)(ActorD *))func_00602990,
+    (void (*)(ActorD *))func_00602990, (void (*)(ActorD *))handle_zone_action_phase,
+    (void (*)(ActorD *))handle_zone_action_phase, (void (*)(ActorD *))func_00602AC0,
+    (void (*)(ActorD *))func_00602AC0, (void (*)(ActorD *))func_00602AC0, (void (*)(ActorD *))func_00602AC0,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))Char_SteerPair,
+    (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))Char_SteerPair,
+    (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))Char_SteerPair,
+    (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))Char_SteerPair,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_006039C0, (void (*)(ActorD *))func_006039C0,
+    (void (*)(ActorD *))func_006039C0, (void (*)(ActorD *))func_006039C0, (void (*)(ActorD *))func_006039C0,
+    (void (*)(ActorD *))func_006039C0, (void (*)(ActorD *))func_006039C0, (void (*)(ActorD *))func_006039C0,
+    (void (*)(ActorD *))func_006039C0, (void (*)(ActorD *))func_006039C0,
+    (void (*)(ActorD *))check_player_zones_and_idle, (void (*)(ActorD *))func_00603C10,
+    (void (*)(ActorD *))func_00603ED0, (void (*)(ActorD *))func_00604230, (void (*)(ActorD *))func_00604240,
+    (void (*)(ActorD *))func_00604250, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00604720,
+    (void (*)(ActorD *))Char_SteerPair, (void (*)(ActorD *))func_006049E0, (void (*)(ActorD *))func_00604AC0,
+    (void (*)(ActorD *))func_00604B40, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))check_virus_gauge_full,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window,
+    (void (*)(ActorD *))func_0055BA30, (void (*)(ActorD *))func_0055BA40, (void (*)(ActorD *))func_0055BA50,
+    (void (*)(ActorD *))func_0055BA60, (void (*)(ActorD *))func_0055BA70, (void (*)(ActorD *))func_0055BB50,
+    (void (*)(ActorD *))func_0055BB60, (void (*)(ActorD *))func_0055BCA0, (void (*)(ActorD *))func_0055BCB0,
+    (void (*)(ActorD *))func_0055BCC0, (void (*)(ActorD *))func_0055BED0, (void (*)(ActorD *))func_0055BEE0,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))consume_control_requests_then_choose_d0_d1_or_primary_three_state14,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_005582B0,
+    (void (*)(ActorD *))func_00558300, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110,
+    (void (*)(ActorD *))tick_actor_cdd_metric_and_enter_d8, (void (*)(ActorD *))tick_actor_cdd_metric_and_enter_d9,
+    (void (*)(ActorD *))Char_ChooseNoActionInStepD9, (void (*)(ActorD *))Char_ChooseNoActionInStepDA,
+    (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))func_00620110, (void (*)(ActorD *))Char_SteerPair,
+    (void (*)(ActorD *))func_006025B0, (void (*)(ActorD *))Char_ChooseNoActionInStepDF,
+    (void (*)(ActorD *))func_00601E90, (void (*)(ActorD *))func_006DEF60, NULL, NULL, (void (*)(ActorD *))0x140001,
+    (void (*)(ActorD *))0xff1cff11, NULL, (void (*)(ActorD *))0xc1200000, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(ActorD *))0xc1200000, NULL, NULL, NULL, NULL, NULL, NULL, (void (*)(ActorD *))0x140001,
+    (void (*)(ActorD *))0xff1cff10, NULL, (void (*)(ActorD *))0xc1200000, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(ActorD *))0xc1200000, NULL, NULL, NULL, NULL, NULL, NULL, NULL, (void (*)(ActorD *))0xc1200000,
+    (void (*)(ActorD *))0x41200000, (void (*)(ActorD *))0x41f00000, (void (*)(ActorD *))0x5, NULL,
+    (void (*)(ActorD *))0xc1200000, NULL, (void (*)(ActorD *))0x41f00000, (void (*)(ActorD *))0x13, NULL, NULL, NULL,
+    (void (*)(ActorD *))0xbf800000, NULL, NULL, NULL, (void (*)(ActorD *))0xc1200000, (void (*)(ActorD *))0x41200000,
+    (void (*)(ActorD *))0x42200000, (void (*)(ActorD *))0x5, NULL, (void (*)(ActorD *))0xc1200000, NULL,
+    (void (*)(ActorD *))0x42200000, (void (*)(ActorD *))0x13, NULL, NULL, NULL, (void (*)(ActorD *))0xbf800000, NULL,
+    NULL, NULL, NULL, NULL, (void (*)(ActorD *))0x428c0000,
+};
+
+u8 gEffectMasks[16] = {
+    0, 0, 0, 0, 0, 255, 0, 255, 0, 0, 1, 1,
+    1, 3, 1, 1,
+};
+
+void (*jtbl_0074EE20[20])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006FA250, (void (*)(Enemy *t))func_006FA960, (void (*)(Enemy *t))func_006FABB0,
+    (void (*)(Enemy *t))func_006FADD0, (void (*)(Enemy *t))func_006FB020, (void (*)(Enemy *t))func_006FB080,
+    (void (*)(Enemy *t))func_006FB410, (void (*)(Enemy *t))func_006FB7B0, (void (*)(Enemy *t))func_006FB9F0,
+    (void (*)(Enemy *t))func_006FBAE0, (void (*)(Enemy *t))func_006FBEC0, (void (*)(Enemy *t))PoseJob_Run,
+    (void (*)(Enemy *t))func_006FC2D0, (void (*)(Enemy *t))func_006FC910, (void (*)(Enemy *t))func_006FCB30,
+    (void (*)(Enemy *t))func_006FCCF0, (void (*)(Enemy *t))func_006FCEC0, (void (*)(Enemy *t))func_006FCFF0,
+    (void (*)(Enemy *t))tick_message64_then_flag60, (void (*)(Enemy *t))func_006FD260,
+};
+
+void (*jtbl_00750F80[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_00713EE0, (void (*)(Enemy *t))func_00714160, (void (*)(Enemy *t))func_00714410,
+    (void (*)(Enemy *t))func_007144D0, (void (*)(Enemy *t))func_00714650, NULL, NULL, NULL,
+};
+
+void Zombie_ChaseLoop();
+void Zombie_ChaseSetOff();
+void Zombie_ChaseStart();
+void Zombie_IdleLoop();
+void Zombie_WaitThenReact();
+void func_006757F0();
+
+void (*gZombieIdlePieces[3])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006757F0, (void (*)(Enemy *t))Zombie_IdleLoop, (void (*)(Enemy *t))Zombie_WaitThenReact,
+};
+
+/* Zombie_Chase */
+void (*gZombieChasePieces[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChaseStart, (void (*)(Enemy *t))Zombie_ChaseSetOff,
+    (void (*)(Enemy *t))Zombie_ChaseLoop,
+};
+
+void Enemy_RunStepWhileTargetInMotionB0();
+void Zombie_Drop();
+void Zombie_HalfTurnGrab();
+void Zombie_MoveKind7();
+void Zombie_MoveStepOffFloor();
+void Zombie_NoLungeStep(void);
+void Zombie_PlacedGrab();
+void Zombie_ReachGrab();
+void Zombie_RunMoveStep();
+void Zombie_SecondGrab();
+void Zombie_Swipe();
+void Zombie_ThirdGrab();
+void Zombie_TurnAttack();
+void Zombie_TurnGrab();
+void f2_func_0067C1A0();
+void func_0067B130();
+
+/* Zombie_RunGrab */
+void (*gZombieGrabSteps[13])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Enemy_RunStepWhileTargetInMotionB0, (void (*)(ActorF2 *))Zombie_SecondGrab,
+    (void (*)(ActorF2 *))Zombie_ThirdGrab, (void (*)(ActorF2 *))Zombie_TurnGrab,
+    (void (*)(ActorF2 *))Zombie_NoLungeStep, (void (*)(ActorF2 *))Zombie_ReachGrab,
+    (void (*)(ActorF2 *))Zombie_HalfTurnGrab, (void (*)(ActorF2 *))func_0067B130,
+    (void (*)(ActorF2 *))Zombie_PlacedGrab, (void (*)(ActorF2 *))Zombie_TurnAttack, (void (*)(ActorF2 *))Zombie_Drop,
+    (void (*)(ActorF2 *))Zombie_Swipe, (void (*)(ActorF2 *))f2_func_0067C1A0,
+};
+
+/* Zombie_Move */
+void (*gZombieMoveByKind[11])(ActorF2 *a) = {
+    (void (*)(ActorF2 *a))Zombie_RunMoveStep, (void (*)(ActorF2 *a))Zombie_RunMoveStep,
+    (void (*)(ActorF2 *a))Zombie_RunMoveStep, (void (*)(ActorF2 *a))Zombie_MoveStepOffFloor,
+    (void (*)(ActorF2 *a))Zombie_MoveStepOffFloor, (void (*)(ActorF2 *a))Zombie_RunMoveStep,
+    (void (*)(ActorF2 *a))Zombie_RunMoveStep, (void (*)(ActorF2 *a))Zombie_MoveKind7,
+    (void (*)(ActorF2 *a))Zombie_RunMoveStep, (void (*)(ActorF2 *a))Zombie_RunMoveStep,
+    (void (*)(ActorF2 *a))Zombie_RunMoveStep,
+};
+
 /* Runs one frame of this enemy: finds the distance and angle to its target, runs the handler for its current
    action, marks it as down once its health is gone and sends what changed to the other players.
    File 2 only. */

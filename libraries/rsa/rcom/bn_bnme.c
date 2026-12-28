@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > bn_bnme.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (bn_bnme.c). The cache of the modular exponentiation
    methods (BN_bnme_*): up to 32 entries {getMeth, minBits, maxBits, flags} sorted by minBits, and BN_library_init,
@@ -142,3 +142,13 @@ int BN_library_init(BNME_ENTRY *table) {
     }
     return 0;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_D_007153A8_f2_0[2] __asm__("D_007153A8") __attribute__((section(".data.D_007153A8"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_D_007153A8_f1_0[2] __asm__("D_007153A8") __attribute__((section(".data.D_007153A8"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

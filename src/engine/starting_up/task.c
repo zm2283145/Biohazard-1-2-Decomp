@@ -244,3 +244,9 @@ void run_frame_tasks(void) {
    Both games. */
 void func_001B69B0(void) {
 }
+
+s8 gPendingMainOverlay = -1;
+
+#ifndef VERSION_F2
+s8 gPendingSecondOverlay = -1;
+#endif

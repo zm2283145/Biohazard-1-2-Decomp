@@ -44,6 +44,12 @@ char gSchemeHttp[32] =
     "URL";
 #endif
 
+#ifdef VERSION_F2
+char gSchemeHttp[24] =
+    "http://\0"
+    "https://";
+#endif
+
 /* The two games' copies of Select_ListClick differ all through, so each has its own. */
 #ifdef VERSION_F2
 /* A click while drop-down list i is open. A click on the list's scroll bar (its arrows, its track or its thumb) keeps

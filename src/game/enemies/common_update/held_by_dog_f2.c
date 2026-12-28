@@ -16,6 +16,14 @@
 
 #endif
 
+MotRef gHeldByDogMotions[12] = {
+    { { 0x60, 0, 9, 9 } }, { { 0x60, 0, 1, 1 } },
+    { { 0x60, 0, 2, 2 } }, { { 0x60, 0, 3, 3 } },
+    { { 0x60, 0, 6, 6 } }, { { 0x60, 0, 5, 5 } },
+    { { 0x60, 0, 59, 59 } }, { { 0x60, 0, 51, 51 } },
+    { { 0x60, 0, 52, 52 } }, { { 0x60, 0, 53, 53 } },
+    { { 0x60, 0, 56, 56 } }, { { 0x60, 0, 55, 55 } },
+};
 
 /* Action 5, step 8: a dog has jumped at the character: it falls on its back or its face, is bitten while it struggles
    with the dog, and gets up, kicks the dog off or dies.

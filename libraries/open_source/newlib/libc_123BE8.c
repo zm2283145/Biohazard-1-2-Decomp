@@ -23,6 +23,8 @@ extern int __srefill(FILE_X* fp);
 
 unsigned long __malloc_trim_threshold = 0x20000;
 
+unsigned long __malloc_top_pad = 0;
+
 // src: SYPHON src/lib/libc/libc_123BE8.c fread
 unsigned int fread(void *buf, unsigned int size, unsigned int count, FILE_X * fp)  {
   register unsigned int resid;

@@ -152,6 +152,16 @@ u32 D_00218E30[4] = {
     0x00000000u, 0x00000002u, 0x00000004u, 0x00000006u,
 };
 
+#ifdef VERSION_F2
+s32 D_0023A0E8[2] = {
+    0, 1,
+};
+
+u32 D_00249638[2] = {
+    0x00000000U, 0x00000001U,
+};
+#endif
+
 /* Marks all 700 entries of the list of packet groups in use as free.
    Both games. */
 void reset_packet_groups_in_use(void) {
@@ -1256,4 +1266,11 @@ u32 D_00218F10[4] = {
 s32 D_0023A0F0[2] = {
     0, 1,
 };
+#endif
+
+s32 D_0023A0D0[2] = { 0, 2 };
+s32 D_0023A0D8[2] = { 0x8000, 0 };
+s32 D_0023A0E0[2] = { 1, 0 };
+#ifndef VERSION_F2
+s32 D_0023A0E8[2] = { 0, 1 };
 #endif

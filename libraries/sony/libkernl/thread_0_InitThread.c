@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > thread_0_InitThread.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/thread.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -23,7 +23,7 @@ typedef struct {
     ThreadRequest entries[TOP_THREAD_REQUESTS];
 } ThreadRequestQueue;
 
-extern int topId;
+extern int topId[];
 
 extern char stack[TOP_THREAD_STACK_SIZE];
 
@@ -37,7 +37,7 @@ void topThread(ThreadRequestQueue *queue);
 int InitThread(void)  {
     struct ThreadParam thread;
     struct SemaParam sema;
-    if (topId > 0) return -1;
+    if (topId[0] > 0) return -1;
     sema.initCount = 0;
     sema.maxCount = 255;
     topSema = CreateSema(&sema);
@@ -47,14 +47,18 @@ int InitThread(void)  {
     thread.stackSize = TOP_THREAD_STACK_SIZE;
     thread.gpReg = _gp;
     thread.initPriority = 0;
-    topId = CreateThread(&thread);
-    if (topId < 0) {
+    topId[0] = CreateThread(&thread);
+    if (topId[0] < 0) {
         DeleteSema(topSema);
         return -1;
     }
     topArg.readIndex = 0;
     topArg.writeIndex = 0;
-    _StartThread(topId, &topArg);
+    _StartThread(topId[0], &topArg);
     ChangeThreadPriority(GetThreadId(), 1);
-    return topId;
+    return topId[0];
 }
+
+int topId[2] = {
+    0, 0,
+};

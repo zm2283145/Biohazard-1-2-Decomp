@@ -58,3 +58,9 @@ void pflt_calc_gain(PredictFilt *f) {
         f->dgain = 32767.0 / f->max;
     }
 }
+
+#ifndef VERSION_F2
+unsigned int __tbl_AdxGainDataMax_f1_0[1] __asm__("AdxGainDataMax") __attribute__((section(".data.AdxGainDataMax"))) = {
+    0x00001000U,
+};
+#endif

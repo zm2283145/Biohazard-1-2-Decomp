@@ -113,3 +113,9 @@ s32 script_op_start_actor_callback(u32 *args) {
     }
     return 0;
 }
+
+#ifdef VERSION_F2
+#undef gZoneInteractionJob
+extern u8 Job_RunClimb[];
+void (*gZoneInteractionJob[1])() = { (void (*)())Job_RunClimb };
+#endif

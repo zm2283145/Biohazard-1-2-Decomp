@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > s3_lib_get_cipher_by_char.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (s3_lib.c).
    ssl3_get_cipher_by_char: finds an SSL 3 cipher by its two wire bytes, sorting the table on first use. */
@@ -78,10 +78,12 @@ extern SSL_CIPHER ssl3_ciphers[35];
 #line 729 /* the line number is part of the binary */
 
 /* a static of ssl3_get_cipher_by_char in the donor; it stays in the game's data */
-extern int D_00719264;
 
 /* a static of ssl3_get_cipher_by_char in the donor; it stays in the game's data */
 extern SSL_CIPHER *D_00720820[SSL3_NUM_CIPHERS];
+
+/* The same for SSL 3 (s3_lib_get_cipher_by_char.c). */
+int D_00719264 = 1;
 
 // src: OPENBN ref/sslc-2.1.0/ssl/s3_lib.c ssl3_get_cipher_by_char
 SSL_CIPHER *ssl3_get_cipher_by_char(p)

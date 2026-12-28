@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > evp > e_rc4.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (e_rc4.c).
    RC4 block processing and EVP_rc4_40, the 40 bit export method. */
@@ -101,4 +101,18 @@ EVP_CIPHER *EVP_rc4_40() {
     return (&r4_40_cipher);
 }
 
+#endif
+
+#ifdef VERSION_F2
+extern unsigned char rc4_init_key[];
+unsigned int __tbl_D_00716908_f2_0[12] __asm__("D_00716908") __attribute__((section(".data.D_00716908"))) = {
+    0x00000061U, 0x00000001U, 0x00000005U, 0x00000000U, (unsigned int)&rc4_init_key, (unsigned int)&rc4_cipher,
+    0x00000000U, 0x00000418U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+extern unsigned char rc4_init_key[];
+unsigned int __tbl_D_00716908_f1_0[12] __asm__("D_00716908") __attribute__((section(".data.D_00716908"))) = {
+    0x00000061U, 0x00000001U, 0x00000005U, 0x00000000U, (unsigned int)&rc4_init_key, (unsigned int)&rc4_cipher,
+    0x00000000U, 0x00000418U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
 #endif

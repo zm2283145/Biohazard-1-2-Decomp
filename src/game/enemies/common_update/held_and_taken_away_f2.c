@@ -36,6 +36,15 @@ void func_00639CF0(f32 *pos, const f32 *from, const f32 *to, f32 t, f32 n);
    File 2 only. */
 #define EITHER_HURT_MOTION(o) (((u16)random_number(1) & 1) + 1 + (u8)(o)->motionGroup * 4)
 
+MotRef gHeldAndTakenMotions[8] = {
+    { { 0x60, 0, 1, 1 } }, { { 0x60, 0, 5, 5 } },
+    { { 0x60, 0, 6, 6 } }, { { 0x60, 0, 7, 7 } },
+    { { 0x60, 0, 51, 51 } }, { { 0x60, 0, 55, 55 } },
+    { { 0x60, 0, 56, 56 } }, { { 0x60, 0, 57, 57 } },
+};
+
+Vec3 gTakenAwaySpot = { -50.0f, 0.0f, 400.0f };
+
 /* Action 5, step 22: the character stands in front of the enemy until it is reached, then is hurt over and over; it is
    let go, or taken: drawn to the enemy, hidden, and put into action 1, step 186.
    File 2 only. */

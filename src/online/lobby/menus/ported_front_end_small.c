@@ -99,6 +99,10 @@ typedef struct {
 } NetTextSeg;
 extern NetTextSeg D_0064AD00[];
 extern char gPressCircleText[];
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US)
+extern char gTopInfoPressText[];
+#define gPressCircleText gTopInfoPressText
+#endif
 extern u8 gUpdatePatch[], gUpdatePatchInfo[];   /* the downloaded update patch and its header */
 
 void draw_overlay_pool_and_avatars(void);

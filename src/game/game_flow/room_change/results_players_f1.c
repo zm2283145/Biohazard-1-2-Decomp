@@ -155,6 +155,10 @@ s32 D_006DA310[8] = {
     1, 35, 28, 2, 41, 0, 0, 0,
 };
 
+u32 D_006D9C30[8] = {
+    0x00C20050U, 0x00E400C8U, 0x006201D0U, 0x007A01D0U, 0x009201D0U, 0x00AA01D0U, 0x00C201D0U, 0x00E401F0U,
+};
+
 /* Runs an online game's results screen, a step a call: 0 sets the work up (time, events, players) and starts the music;
    1 runs the pages (players, stats, events) by the pad, marks players for the address book, and closes after ten
    minutes without a button; 3 and 4 fade out and release the pictures. Returns 1 when it is over.

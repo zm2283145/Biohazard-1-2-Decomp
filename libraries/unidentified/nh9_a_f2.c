@@ -28,3 +28,6 @@ s32 SdrGetStateSend(s32 command, s32 arg) {
     }
     return 0;
 }
+
+#undef D_00239F1C
+s32 D_00239F1C = -1;

@@ -64,3 +64,10 @@ void show_local_player_obtained_item_text(s32 item, u8 slot) {
         create_text_message_unless_suppressed(7, x, 0x17C, 0x5A, 0x14, D_00720790);
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u8 D_00755088[4] = {
+    0x3C, 0x49, 0x3E, 0,
+};

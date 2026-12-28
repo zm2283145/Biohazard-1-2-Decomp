@@ -1444,3 +1444,9 @@ s8 func_007E74C0(DrawObjFull *o, u8 item, u8 *out) {
     return r;
 }
 #endif
+
+#ifndef VERSION_F2
+ItemIds10s D_0083A210 = {
+    { 308, 309, 305, 315, 304, 307, 303, 306, 300, 310 },
+};
+#endif

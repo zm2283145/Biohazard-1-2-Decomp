@@ -683,6 +683,40 @@ void *D_006F16F0[4][2] = {
 };
 #endif
 
+#ifdef VERSION_F2
+void Char_StepAim();
+void Char_StepAimAtTarget();
+void Char_StepAimBlend();
+void Char_StepAimMotion();
+void Char_StepAimTurnNeg();
+void Char_StepAimTurnPos();
+void Char_StepBurstFire();
+void Char_StepFire();
+void Char_StepShotEnd();
+void Char_StepStyleShotF2();
+void Char_StepUseItem();
+void actor_action_two_state11();
+void Char_StepSingleShot();
+void Char_StepRowOfBlows();
+void func_00651290();
+void Char_StepWaitForTouchF2();
+#endif
+
+#ifdef VERSION_F2
+void (*D_006DF100[20])(Character *o) = {
+    (void (*)(Character *o))Char_StepRaiseWeapon, (void (*)(Character *o))Char_StepAim,
+    (void (*)(Character *o))Char_StepFire, (void (*)(Character *o))Char_StepStyleShotF2,
+    (void (*)(Character *o))Char_StepUseItem, (void (*)(Character *o))Char_StepAimTurnNeg,
+    (void (*)(Character *o))Char_StepAimTurnPos, (void (*)(Character *o))Char_StepShotEnd,
+    (void (*)(Character *o))Char_StepAimMotion, (void (*)(Character *o))Char_StepAimBlend,
+    (void (*)(Character *o))Char_StepAimAtTarget, (void (*)(Character *o))Char_StepSingleShot,
+    (void (*)(Character *o))Char_StepBurstFire, (void (*)(Character *o))Char_StepRowOfBlows,
+    (void (*)(Character *o))Char_StepStyleShotF2, (void (*)(Character *o))func_00651290,
+    (void (*)(Character *o))func_00651290, (void (*)(Character *o))actor_action_two_state11,
+    (void (*)(Character *o))Char_StepSingleShot, (void (*)(Character *o))Char_StepWaitForTouchF2,
+};
+#endif
+
 /* Lowers the weapon back to action 1 idle motion over blend frames.
    Both games. */
 static inline void lower_raised_weapon(DrawObjFull *o, s16 idle, f32 blend) {

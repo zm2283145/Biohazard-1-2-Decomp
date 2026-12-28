@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DASM_ROOT -DVERSION_ -DSKIP_ASM
+// cc: ee-gcc2.96 -O2 -G0 -DASM_ROOT -DVERSION_ -DSKIP_ASM -fdata-sections
 /* BOTH GAMES | libraries > open source > libgcc > _div_df.c */
 /* From Raidou's decomp (Megami-Decomps/raidou-decomp, used with the author's permission): src/shared/sdk/libgcc/_div_df.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -91,3 +91,19 @@ f64 dpdiv(f64 a, f64 b) {
     result = dfDivideParts(&numerator, &denominator);
     return __pack_df(result);
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl___thenan_df_f2_0[24] __asm__("__thenan_df") __attribute__((section(".data.__thenan_df"))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x306D6F72U, 0x4D4F523AU, 0x00524556U, 0x00000000U, 0x47656373U, 0x66654473U,
+    0x70736944U, 0x3A766E45U, 0x20746F4EU, 0x70707573U, 0x2074726FU, 0x70736964U,
+    0x6D79616CU, 0x2065646FU, 0x20726F66U, 0x78257830U, 0x000A2121U, 0x00000000U,
+};
+#else
+unsigned int __tbl___thenan_df_f1_0[24] __asm__("__thenan_df") __attribute__((section(".data.__thenan_df"))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x306D6F72U, 0x4D4F523AU, 0x00524556U, 0x00000000U, 0x47656373U, 0x66654473U,
+    0x70736944U, 0x3A766E45U, 0x20746F4EU, 0x70707573U, 0x2074726FU, 0x70736964U,
+    0x6D79616CU, 0x2065646FU, 0x20726F66U, 0x78257830U, 0x000A2121U, 0x00000000U,
+};
+#endif

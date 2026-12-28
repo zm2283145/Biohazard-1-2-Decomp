@@ -16,7 +16,6 @@ extern unsigned int f2_D_007467A0[];
 extern unsigned int f2_D_0074D3E0[];
 extern unsigned int f2_D_0074D918[];
 extern unsigned int f2_D_0074E250[];
-extern unsigned int f2_D_0074F6C8[];
 extern unsigned char func_006E56D0[];
 extern unsigned char func_006E5968[];
 extern unsigned char func_006E5B18[];
@@ -68,10 +67,6 @@ unsigned int D_0074DB68[2] = {
 unsigned int f2_D_0074E250[12] = {
     0x73732F2EU, 0x2E2E2F6CU, 0x6C73732FU, 0x6C73732FU, 0x62696C5FU, 0x0000632EU, 0x73732F2EU, 0x2E2E2F6CU,
     0x6C73732FU, 0x6C73732FU, 0x62696C5FU, 0x0000632EU,
-};
-
-unsigned int f2_D_0074F6C8[6] = {
-    0x73732F2EU, 0x2E2E2F6CU, 0x6C73732FU, 0x6C73732FU, 0x7365735FU, 0x00632E73U,
 };
 
 unsigned int D_0074F918[38] = {

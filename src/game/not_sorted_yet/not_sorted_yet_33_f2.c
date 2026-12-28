@@ -81,6 +81,17 @@ u8 D_0074FF10[32] = {
     0, 1, 94, 0, 0, 0, 135, 195, 0, 6, 94, 0, 0, 0, 135, 195, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
+void func_00709660();
+void func_00709800();
+void func_00709870();
+void func_00709BF0();
+void func_00709C00();
+
+void (*jtbl_007502E0[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_00709660, (void (*)(Enemy *t))func_00709800, (void (*)(Enemy *t))func_00709870,
+    (void (*)(Enemy *t))func_00709BF0, (void (*)(Enemy *t))func_00709C00, NULL, NULL, NULL,
+};
+
 /* Step 0xD7 of action 1: plays one scripted motion of the character (motion class 0x25), frozen in place without a
    shadow, and keeps the animation going.
    File 2 only. */

@@ -48,10 +48,10 @@ extern s16 D_0023B208[4];           /* where the tabs are */
 extern FileBgSprite D_00740980[];   /* the four parts of the virus picture */
 extern s32 D_00740A20[];            /* the colour of its middle part, by the virus level */
 extern FileBgSprite D_00740700[];   /* the seven parts of the health's stripes */
-extern FileBgSprite D_00740800;     /* the panel of a player */
-extern FileBgSprite D_00740824[];   /* what is drawn while no item is chosen */
-extern FileBgSprite D_00740848[];   /* the frame round a cell */
-extern FileBgSprite D_0074086C[];   /* a row of the list of choices */
+extern FileBgSprite D_00740800[4];     /* the panel of a player */
+/* what is drawn while no item is chosen */
+/* the frame round a cell */
+/* a row of the list of choices */
 extern FileBgSprite D_00740890[];   /* the frame round a row */
 extern FileBgSprite D_007408FC[];
 extern FileBgSprite D_00740920[];

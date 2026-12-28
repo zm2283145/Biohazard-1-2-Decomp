@@ -7,6 +7,8 @@
 #include "common.h"
 #include "game_phase_run_ending_online_f2.h"
 
+char D_00752450[32] = "demo\\Staffroll.adx";
+
 /* Runs the end of a game played online: like the one alone, but waits for the others and goes back to their room.
    File 2 only. */
 void GamePhase_RunEndingOnline(void) {

@@ -208,6 +208,31 @@ f32 Math_SafeSqrt(f32 x);
 s32 play_bank_sound(s32 bank, s32 id, s32 unused, u32 vol, s32 pan, s32 unused2, s32 flag);
 s32 change_bank_sound(s32 bank, s32 id, s32 unused, u32 vol, s32 pan, s32 unused2);
 
+#ifdef VERSION_F2
+s8 D_00239F50[3] = {
+    2, 1, 1,
+};
+
+#else
+char D_00231B18[] = "E3-Bio_Mix.adx";
+
+char D_00231FB0[16] = "vo001%02d.afs";
+
+u32 D_00239CF8[2] = {
+    0x3ED9999AU, 0x40A14285U,
+};
+
+s8 D_00239F50[3] = {
+    2, 2, 1,
+};
+#endif
+
+#ifdef VERSION_F2
+u32 D_00249160[2] = {
+    0x3ED9999AU, 0x40A14285U,
+};
+#endif
+
 /* Puts each saved option back in range: an invalid button layout, sound or vibration flag, volume, screen offset
    or brightness is reset.
    Both games. */

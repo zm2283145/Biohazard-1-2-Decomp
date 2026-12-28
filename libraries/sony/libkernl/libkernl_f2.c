@@ -74,3 +74,8 @@ void GetSystemCallTableEntry(void)  {
     }
     systemCallTable = searchBase;
 }
+
+void copy_whole_words_for_kernel_syscall_table_discovery();
+unsigned int __tbl_SysEntry_initsys_f2[4] __asm__("SysEntry_initsys") __attribute__((section(".data.SysEntry_initsys"))) = {
+    0x00000083U, (unsigned int)&kFindAddress, 0x0000005AU, (unsigned int)&copy_whole_words_for_kernel_syscall_table_discovery,
+};

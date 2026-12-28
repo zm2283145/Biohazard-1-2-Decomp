@@ -41,3 +41,4 @@ extern void *gptr_00527BF4[];
 #endif
 #endif
 #endif
+#define gStallLimitSeconds D_00249558

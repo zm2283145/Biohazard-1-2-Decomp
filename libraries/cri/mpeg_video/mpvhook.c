@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > mpvhook.c */
 /* CRI MPV's hooks: each wrapper calls the M2V (MPEG-2) decoder entry point that mpv_InstallHooks put in the table,
    when there is one. From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission):
@@ -116,3 +116,16 @@ void mpvhook_SkipFrm(M2vObj *lower, SfdSj *sj) {
         mpvhook_fn_SkipFrm(lower, sj);
     }
 }
+
+int mpvhook_installed __attribute__((section(".data.mpvhook_installed"))) = 0;
+
+unsigned int __mpvhook_ver __asm__("mpvhook_fn_GetVersionStr") __attribute__((section(".data.mpvhook_installed"))) = 0;
+unsigned int __m2v_Init[2] __asm__("m2vapi_Init") = { 0, 0 };
+unsigned int __m2v_Create[2] __asm__("m2vapi_Create") = { 0, 0 };
+unsigned int __m2v_SetCond[2] __asm__("m2vapi_SetCond") = { 0, 0 };
+unsigned int __m2v_SetErrFunc[2] __asm__("m2vapi_SetErrFunc") = { 0, 0 };
+unsigned int __m2v_DecodeFrm[2] __asm__("m2vapi_DecodeFrm") = { 0, 0 };
+unsigned int __m2v_SetUsrSj[2] __asm__("m2vapi_SetUsrSj") = { 0, 0 };
+unsigned int __m2v_GetPicUsr[2] __asm__("m2vapi_GetPicUsr") = { 0, 0 };
+unsigned int __m2v_GetPicAtr[2] __asm__("m2vapi_GetPicAtr") = { 0, 0 };
+unsigned int __m2v_GetVbvBufSiz[2] __asm__("m2vapi_GetVbvBufSiz") = { 0, 0 };

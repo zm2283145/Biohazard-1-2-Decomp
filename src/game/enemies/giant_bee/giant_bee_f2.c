@@ -33,6 +33,18 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void GiantBee_AppearOnWallNowStep();
+void GiantBee_AppearOnWallStep(Enemy *t);
+void GiantBee_StayHidden(Enemy *t);
+void GiantBee_WaitToAppearStep();
+
+/* Hidden. */
+void (*gGiantBeeHiddenStepsF2[5])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantBee_StayHidden, (void (*)(Enemy *t))GiantBee_StayHidden,
+    (void (*)(Enemy *t))GiantBee_WaitToAppearStep, (void (*)(Enemy *t))GiantBee_AppearOnWallNowStep,
+    (void (*)(Enemy *t))GiantBee_AppearOnWallStep,
+};
+
 /* Action 1, step 12: lets itself down, 10 a frame, until its wait is over and it sees a target. Then plays motion 0x17
    and goes for the target, or picks an idle action when that is gone.
    File 2 only. */

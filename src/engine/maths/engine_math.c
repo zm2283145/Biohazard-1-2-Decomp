@@ -32,6 +32,28 @@ extern f32 gSinCosPi;              /* pi */
 extern f32 gSinCosFold[4];         /* 1/pi, pi, 0, 0: for folding the angle */
 extern f32 gSinCosSeries[4];       /* the sine polynomial's coefficients */
 
+#ifdef VERSION_F2
+u32 gMinusTwoPi[6] = {
+    0xC0C90FDBU, 0xC0490FDBU, 0x40490FDBU, 0x43360B61U, 0x3A83126FU, 0x38C90FDBU,
+};
+#else
+u32 gMinusTwoPi[2] = {
+    0xC0C90FDBU, 0xC0490FDBU,
+};
+#endif
+
+f32 gSinCosFold[4] = {
+    0.318309873f, 3.14159274f, 0.0f, 0.0f,
+};
+
+f32 gSinCosSeries[4] = {
+    2.60188699e-06f, -0.000198074136f, 0.0083330255f, -0.166666567f,
+};
+
+#ifndef VERSION_F2
+f32 gSinCosPi = 3.1415927f;
+#endif
+
 /* flPS2SinCosFast: Capcom's PS2 hardware code, sin cos fast.
    out[0] = sin(x), out[1] = cos(x), out[2] = out[3] = 0, from a polynomial on VU0; the angle is first folded into
    -pi..pi. Static and placed before its callers, so the compiler knows which registers a call to it keeps.
@@ -1351,3 +1373,10 @@ void flQuatMul(const f32 *a, const f32 *b, f32 *out) {
     out[1] = a[3] * b[1] + a[1] * b[3] + a[2] * b[0] - a[0] * b[2];
     out[2] = a[3] * b[2] + a[2] * b[3] + a[0] * b[1] - a[1] * b[0];
 }
+
+#ifndef VERSION_F2
+#undef D_00239CD8
+u32 D_00239CD8[2] = {
+    0xC0490FDBU, 0x3FC90FDBU,
+};
+#endif

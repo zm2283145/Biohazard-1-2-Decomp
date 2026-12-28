@@ -281,3 +281,9 @@ s32 Enemy_TestViewAndHeadingB(ActorF2 *o) {
     }
     return 0;
 }
+
+#undef D_0074FF80
+extern u8 func_006FF7F0[];
+extern u8 func_006FFD50[];
+extern u8 func_007000E0[];
+void (*D_0074FF80[4])() = { (void (*)())func_006FF7F0, (void (*)())func_006FFD50, (void (*)())func_007000E0, NULL };

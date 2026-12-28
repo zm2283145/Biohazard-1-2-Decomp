@@ -6,6 +6,27 @@
 #include "common.h"
 #include "enemy_starts_and_deaths_f2.h"
 
+#include "hit_shapes.h"
+
+ShadowDef D_0071C670 = {
+    HIT_SHAPE_CAPSULE, 30, { 27, NO_BONE }, { 6, 9 },
+};
+
+Vec4f D_0071C700[2] = { { { 0.0f, 0.0f, 15.0f, 50.0f } } };
+
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_0071C6B0[] = {
+    { { 0.0f,  -5.0f,  0.0f }, 25.0f, 27 },
+    { { 0.0f, -10.0f, 10.0f }, 32.0f,  2 },
+    { { 0.0f, -70.0f,  5.0f }, 30.0f,  2 },
+    { { 0.0f,   0.0f,  0.0f }, -1.0f,  0 },
+};
+
 /* Sets up enemy type 45: its shapes, its marks, and its first step by the room, by whether its set was dead, and by its
    kind.
    Runs as entry 0 of the table that Enemy45_Update reads.

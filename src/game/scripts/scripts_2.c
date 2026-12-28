@@ -206,6 +206,27 @@ void (*D_00709250[8])(Enemy *t) = {
     (void (*)(Enemy *t))Thanatos_ScriptedLeapAlongRoute, NULL, NULL, NULL,
 };
 
+#ifndef VERSION_F2
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 frame;
+} ThingMotion6;
+#endif
+
+#ifndef VERSION_F2
+ThingMotion6 D_00709500[36] = {
+    { 0, 0, 110 }, { 0, 0, 101 }, { 0, 0, 100 }, { 0, 0, 210 },
+    { 0, 0, 211 }, { 0, 0, 202 }, { 0, 0, 112 }, { 0, 0, 120 },
+    { 0, 0, 121 }, { 0, 0, 122 }, { 0, 0, 204 }, { 0, 0, 402 },
+    { 0, 0, 400 }, { 0, 0, 401 }, { 0, 0, 404 }, { 0, 0, 403 },
+    { 0, 0, 405 }, { 0, 0, 310 }, { 0, 0, 311 }, { 0, 0, 102 },
+    { 0, 0, 312 }, { 0, 0, 205 }, { 0, 0, 409 }, { 0, 0, 321 },
+    { 0, 0, 330 }, { 1, 0, 320 }, { 2, 0, 203 }, { 0, 0, 407 },
+    { 0, 0, 408 },
+};
+#endif
+
 /* script_op_three_argument_message_adapter: room script command, three argument message adapter.
    Script command: requests or releases a timed claim slot for the local session owner.
    Both games. */

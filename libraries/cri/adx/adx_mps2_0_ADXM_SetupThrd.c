@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_mps2_0_ADXM_SetupThrd.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_mps2.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -45,6 +45,8 @@ void adxm_SetupMwIdleThrd();
 // src: SF3 src/anniversary/cri/libadxe/adx_mps2.c ADXM_SetupThrd
 void ADXM_SetupThrd(ADXM_TPRM* tprm) __asm__("ADXPS2_SetupThrd");
 
+volatile Sint32 adxm_vsync_waiting = 0;
+
 void ADXM_SetupThrd(ADXM_TPRM* tprm)  {
     struct ThreadParam param;
     ADXM_TPRM_EX* tprm_ex = (ADXM_TPRM_EX*)tprm;
@@ -89,3 +91,14 @@ void ADXM_SetupThrd(ADXM_TPRM* tprm)  {
 }
 
 void ADXPS2_SetupThrd(ADXPS2_TPRM* tprm);
+
+#ifdef VERSION_F2
+unsigned int __tbl_adxm_save_tprm_f2_0[8] __asm__("adxm_save_tprm") __attribute__((section(".data.adxm_save_tprm"))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_adxm_save_tprm_f1_0[2] __asm__("adxm_save_tprm") __attribute__((section(".data.adxm_save_tprm"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

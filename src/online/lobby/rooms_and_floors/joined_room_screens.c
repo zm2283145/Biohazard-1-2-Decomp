@@ -1,5 +1,4 @@
 /* BOTH GAMES | online > lobby > rooms and floors > joined_room_screens.c */
-/* BOTH GAMES | online > lobby > rooms and floors > joined_room_screens.c */
 /* NETWK.BIN: the screens of a room the player has joined: its menu, the ready question, the member list and the leave
    flow. */
 #include "common.h"
@@ -16,7 +15,11 @@ extern u8 gNetAreaList[];
 void lobby_substate_dispatch(u8 *);
 void prepare_ctx_state_machine(u8 *, s32);
 
-#ifndef VERSION_F2
+#ifdef VERSION_F2
+void **D_005DE2D0[4] = {
+    (void **)0x24a750, (void **)0x24a754, (void **)0x24a758, (void **)0x24a75c,
+};
+#else
 void **D_005DE2D0[4] = {
     (void **)0x23b530, (void **)0x23b534, (void **)0x23b538, (void **)0x23b53c,
 };
@@ -39,6 +42,7 @@ char D_005FA840[32] = {
     37, 115, 37, 115, 0, 0, 0, 0, -125, 118, -125, -116, -125, 67, -125, 86, -125, 105, -125, -118, -125, 73, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0,
 };
+
 
 #ifdef VERSION_F2
 void lobby_substate_dispatch(u8 *w);
@@ -1549,3 +1553,10 @@ void prepare_ctx_state_machine(u8 *w, s32 other) {
         break;
     }
 }
+
+#ifdef VERSION_F2
+#undef D_005DE260
+u32 D_005DE260[4] = {
+    0x0024A6E0U, 0x0024A6E4U, 0x0024A6E8U, 0x0024A6ECU,
+};
+#endif

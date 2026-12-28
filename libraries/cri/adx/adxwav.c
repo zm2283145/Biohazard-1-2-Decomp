@@ -12,7 +12,7 @@ enum AdxbPcmFmt {
 };
 
 extern char WAVE[];
-extern char *wav_fmt_chunk;
+extern char *wav_fmt_chunk[];
 extern char *wav_data_chunk;
 
 typedef struct tWAVEFORMATEX {
@@ -51,7 +51,7 @@ int ADX_DecodeInfoWav(unsigned char *buf, int len, short *hdrlen, signed char *h
     int size;
 
     for (i = 0; i < len; i++) {
-        if (memcmp(buf + i, wav_fmt_chunk, 4) == 0) {
+        if (memcmp(buf + i, wav_fmt_chunk[0], 4) == 0) {
             break;
         }
     }
@@ -264,3 +264,15 @@ void ADXB_ExecOneWav(AdxbObj *adxb) {
         ADXB_ExecOneWav16(adxb);
     }
 }
+
+extern unsigned char D_0021B848[];
+
+#ifdef VERSION_F2
+char *wav_fmt_chunk[2] = {
+    D_00222440, (char *)D_0021B848,
+};
+#else
+char *wav_fmt_chunk[2] = {
+    D_0021B840, (char *)D_0021B848,
+};
+#endif

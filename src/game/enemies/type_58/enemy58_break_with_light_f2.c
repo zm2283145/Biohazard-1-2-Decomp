@@ -7,6 +7,10 @@
 #include "common.h"
 #include "enemy58_break_with_light_f2.h"
 
+const Vec3 D_006FE4C8 = {
+    0.0f, 100.0f, 0.0f,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline u32 EvFlag_IsSet(u8 n) {

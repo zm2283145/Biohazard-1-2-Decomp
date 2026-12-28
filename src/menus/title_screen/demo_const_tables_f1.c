@@ -5,9 +5,3 @@
 #include "sprite2d.h"
 
 char D_00560770[] = "DEFAULT";
-
-char D_00563D18[] = "\202\315\202\242";    /* Yes */
-
-char D_00563D88[] = "\215\304\220\266\222\206";    /* Playing */
-
-char D_00563DC8[] = "<c2>Pts";

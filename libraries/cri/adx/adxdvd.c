@@ -124,3 +124,13 @@ volatile char adxps2_rt_ver5[29] = " Build:Jul 28 2003 17:49:59\n";
 char D_0021CAC0[16] =
     "CDV\0\0\0\0\0"
     "HST";
+
+#ifdef VERSION_F2
+unsigned int __tbl_adxps2_rt_ver0_f2_0[4] __asm__("adxps2_rt_ver0") __attribute__((section(".data.adxps2_rt_ver0"))) = {
+    0x5844410AU, 0x20205452U, 0x2E726556U, 0x30303832U,
+};
+#else
+unsigned int __tbl_adxps2_rt_ver0_f1_0[4] __asm__("adxps2_rt_ver0") __attribute__((section(".data.adxps2_rt_ver0"))) = {
+    0x5844410AU, 0x20205452U, 0x2E726556U, 0x30303832U,
+};
+#endif

@@ -1290,6 +1290,11 @@ s32 SaveNetFile_ForLobby(void);
 typedef struct { char name[NET_ID_LEN]; char comment[0x10]; s32 unk18; u8 unk1C[0x14]; } NetFriend;
 typedef struct { s8 step; u8 unk1[4]; s8 count; } NetFriendStep;
 extern char D_008B9120[];
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+/* Western lobby work keeps this player's match identity 0x10 past LOGIN_ID_COPY. */
+extern char gOwnMatchIdentity[];
+#define D_008B9120 gOwnMatchIdentity
+#endif
 s32 MatchPlayer_Get(s8 id, s8 *a, s8 *b, void *name, void *second);
 s32 find_first_name_row(void *, u8, char *);
 int strcmp(const char *, const char *);
@@ -1334,6 +1339,9 @@ s32 collect_contact_identities(void *front, NetFriendStep *s) {
     s->step++;
     return 0;
 }
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#undef D_008B9120
+#endif
 
 /* Waits for SaveNetFile_ForLobby and closes the window as it answered; 1 once done.
    Both games. */

@@ -143,6 +143,10 @@ F2DetailDef D_005E8150[3] = {
 
 char f2_D_005F8DF8[] = "%4d%s(%s%4d%s)";
 
+u8 D_00640035[4] = {
+    0x49, 0x44, 0x3A, 0,
+};
+
 /* Takes the menu choice: row 0 asks the server to enter the first lobby; the other lobby rows go to
    LobbyListScreen_Open; the rows after them open the mailbox, the friends page, the players page, the user search,
    the menu screen or the personal data.

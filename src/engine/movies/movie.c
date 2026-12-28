@@ -217,6 +217,10 @@ extern s32 D_0024B004;      /* File 2: cleared whenever the picture's memory is 
 
 /* GS memory for a full-width 448-line picture.
    Both games. */
+#ifdef VERSION_F2_PAL
+extern s32 pal_movie_D_00281DBC[];
+#define D_00281DBC pal_movie_D_00281DBC
+#endif
 void func_003478F0(void) {
 #ifdef VERSION_F2   /* File 2 also clears D_0024B004 and runs func_003479A0 when the memory is already there */
     if (D_003065D5[0] != 0) {
@@ -238,6 +242,9 @@ void func_003478F0(void) {
     }
 #endif
 }
+#ifdef VERSION_F2_PAL
+#undef D_00281DBC
+#endif
 
 s32 flPS2DeleteAllVramList(void);
 

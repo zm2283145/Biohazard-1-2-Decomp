@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > mps.c */
 /* CRI stream splitter (MPS): starting the library, its handles and its errors.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mps.c. */
@@ -8,7 +8,7 @@ extern MpsHn *mps_curhn;
 extern MpsWork *mps_work;
 void MPSLIB_InitErrInf(MpsErr *err);
 extern char *volatile mpslib_version_dummy; /* match: as a plain pointer its store lands after the byte's load */
-extern unsigned char D_00220228;            /* 4 in this build; anything else and MPS_Init jumps to -1 */
+extern unsigned char D_00220228[];            /* 4 in this build; anything else and MPS_Init jumps to -1 */
 void MPSGET_Init(void);
 
 /* Starts the MPEG system demultiplexer for up to nhn handles in work. */
@@ -17,7 +17,7 @@ int MPS_Init(int nhn, MpsWork *work) {
     int result;
 
     mpslib_version_dummy = MPS_GetVersionStr();
-    if (D_00220228 != 4) {
+    if (D_00220228[0] != 4) {
         for (;;) {
             ((void (*)(void))-1)();
         }
@@ -154,3 +154,7 @@ int MPS_Destroy(MpsHn *mps) {
     mps->stat = MPS_HN_FREE;
     return 0;
 }
+
+unsigned char D_00220228[8] = {
+    4, 3, 2, 1, 0, 0, 0, 0,
+};

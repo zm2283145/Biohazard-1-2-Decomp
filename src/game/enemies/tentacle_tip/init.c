@@ -3,6 +3,19 @@
 
 #include "tentacle_tip.h"
 
+#ifndef VERSION_F2
+u32 D_006DB8C0[16] = {
+    0x000F0000U, 0xFFFFFF00U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006DB900[12] = {
+    0x00000000U, 0x41A00000U, 0x00000000U, 0x41F00000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0xBF800000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
 /* Identity helper that keeps t->pos[1] and t->pos[2] as the left add.s operand like g_mutant_f1.c.
    File 1 only. */
 static inline f32 TentacleTip_F32Val(f32 v) {

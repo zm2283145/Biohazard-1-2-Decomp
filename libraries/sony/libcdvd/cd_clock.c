@@ -30,3 +30,13 @@ int sceCdReadClock(sceCdCLOCK *rtc) {
 	SignalSema(_sceCd_scmd_semid);
 	return ret;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl__sceCd_ncmd_semid_f2_0[2] __asm__("_sceCd_ncmd_semid") __attribute__((section(".data._sceCd_ncmd_semid"))) = {
+    0xFFFFFFFFU, 0xFFFFFFFFU,
+};
+#else
+unsigned int __tbl__sceCd_ncmd_semid_f1_0[2] __asm__("_sceCd_ncmd_semid") __attribute__((section(".data._sceCd_ncmd_semid"))) = {
+    0xFFFFFFFFU, 0xFFFFFFFFU,
+};
+#endif

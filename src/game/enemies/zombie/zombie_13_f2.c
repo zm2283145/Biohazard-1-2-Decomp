@@ -21,11 +21,9 @@ typedef struct {
 extern EnemySet gEnemySets[];
 extern u8 gFrameStep;
 extern HalfRow D_0071A06E[];
-extern s16 D_00726CF0[];
 extern f32 kTwoPi;
 extern SpeedRow gEnemySpeedsColumn1[];
 extern u8 gEnemySetsStartDelay[];
-extern s8 D_006E5230[];
 extern Vec3 D_006E5568;
 extern f32 D_00239DFC;
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
@@ -100,6 +98,34 @@ s16 D_00726D80[16] = {
 Vec3 D_00726B08 __attribute__((aligned(8))) = { -16.0f, 0.0f, -88.0f };
 
 Vec3 D_00726B98 __attribute__((aligned(8))) = { 0.0f, 0.0f, -4.0f };
+
+s8 D_006E5230[8 * 8] = {
+#ifdef VERSION_F2
+    3, 3, 3, 4, 3, 3, 3, 5,
+    4, 4, 4, 3, 4, 4, 4, 5,
+    5, 5, 5, 3, 5, 5, 5, 4,
+    3, 4, 3, 5, 3, 4, 3, 5,
+    2, 3, 4, 5, 2, 3, 4, 5,
+    2, 3, 4, 5, 2, 3, 4, 5,
+    2, 2, 2, 2, 2, 2, 2, 2,
+    4, 4, 4, 4, 4, 4, 4, 4,
+#else
+    8, 8, 8, 102, 8, 8, 8, 103,
+    102, 102, 102, 8, 102, 102, 102, 103,
+    103, 103, 103, 8, 103, 103, 103, 102,
+    8, 102, 8, 103, 8, 102, 8, 103,
+    5, 8, 102, 103, 5, 8, 102, 103,
+    5, 8, 102, 103, 5, 8, 102, 103,
+    5, 5, 5, 5, 5, 5, 5, 5,
+    102, 102, 102, 102, 102, 102, 102, 102,
+#endif
+};
+
+/* The enemy set's wait index selects the door delay. */
+s16 D_00726CF0[16] = {
+    80, 75, 85, 70, 90, 65, 95, 60,
+    60, 90, 90, 120, 120, 150, 150, 180,
+};
 
 /* match: an identity inline, for the operand order of one address sum.
    File 2 only. */

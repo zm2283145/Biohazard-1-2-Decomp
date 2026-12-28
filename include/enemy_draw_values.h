@@ -24,12 +24,12 @@ extern u32 D_006E04D0[], D_006DF6E0[], D_00707E80[];
 #else
 extern Vec4f *D_00249CCC[], *D_00249CC0[], *D_002496F8[], *gDefaultEnemyDraw[];
 extern Vec4f *D_00249C70[], *D_0024A070[], *D_00249700[], *D_00249AE8[];
-extern Vec4f *D_00249C3C[], *D_0024A008[], *D_00249C18[], *D_00249B10[];
-extern Vec4f *D_00249B60[], *D_0024A078[], *D_00249D08[], *D_00249C30[];
+extern Vec4f *D_00249C3C[], *D_0024A008[], *D_0023AC28[], *D_00249B10[];
+extern Vec4f *D_0023AB70[], *D_0024A078[], *D_00249D08[], *D_0023AC40[];
 extern Vec4f *D_00249CA8[], *D_0024A608[], *D_00249B00[], *D_0024A3FC[];
-extern Vec4f *D_00249BF0[];
+extern Vec4f *D_0023AC00[];
 
-extern u32 D_00721230[], D_0073E250[], D_00720A40[], D_0073C500[];
+extern u32 D_006E04D0[], D_0073E250[], D_00720A40[], D_0073C500[];
 extern u32 D_0071F920[], D_0071A090[], D_0074CC00[];
 #endif
 
@@ -60,12 +60,12 @@ extern u32 D_006E04D0[], D_006DF6E0[], D_00707E80[];
 #else
 extern Vec4f *D_00249CCC[], *D_00249CC0[], *D_002496F8[], *gDefaultEnemyDraw[];
 extern Vec4f *D_00249C70[], *D_0024A070[], *D_00249700[], *D_00249AE8[];
-extern Vec4f *D_00249C3C[], *D_0024A008[], *D_00249C18[], *D_00249B10[];
-extern Vec4f *D_00249B60[], *D_0024A078[], *D_00249D08[], *D_00249C30[];
+extern Vec4f *D_00249C3C[], *D_0024A008[], *D_0023AC28[], *D_00249B10[];
+extern Vec4f *D_0023AB70[], *D_0024A078[], *D_00249D08[], *D_0023AC40[];
 extern Vec4f *D_00249CA8[], *D_0024A608[], *D_00249B00[], *D_0024A3FC[];
-extern Vec4f *D_00249BF0[];
+extern Vec4f *D_0023AC00[];
 
-extern u32 D_00721230[], D_0073E250[], D_00720A40[], D_0073C500[];
+extern u32 D_006E04D0[], D_0073E250[], D_00720A40[], D_0073C500[];
 extern u32 D_0071F920[], D_0071A090[], D_0074CC00[];
 #endif
 

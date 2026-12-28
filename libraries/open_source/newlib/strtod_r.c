@@ -878,3 +878,13 @@ ret:
 }
 
 extern struct _reent *_impure_ptr;
+
+#ifdef VERSION_F2
+unsigned int __tbl___infinity_f2_0[4] __asm__("__infinity") __attribute__((section(".data.__infinity"))) = {
+    0x00000000U, 0x7FF00000U, 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl___infinity_f1_0[4] __asm__("__infinity") __attribute__((section(".data.__infinity"))) = {
+    0x00000000U, 0x7FF00000U, 0x00000000U, 0x00000000U,
+};
+#endif

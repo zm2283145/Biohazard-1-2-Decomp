@@ -34,7 +34,7 @@ extern u8 D_00720B98[];
 extern u8 D_00720BA2[];
 extern u8 D_00720BA3[];
 extern u8 D_00720BD5[];
-extern UiSprite D_006FEC70;
+extern UiSprite D_006FEC70[];
 extern UiSprite D_006FEC7C;
 
 void draw_ui_sprites(UiSprite *s, s32 n, u32 color);
@@ -224,9 +224,16 @@ draw_first:
     draw_player_item_grid(player, slot);
 
     if (player == gGamePlayerNo[0] && D_00720B81[0] != 1) {
-        draw_ui_sprites(&D_006FEC70, 1, -1);
+        draw_ui_sprites(D_006FEC70, 1, -1);
         if (D_00720B98[0] == 1) {
             draw_ui_sprites(&D_006FEC7C, 1, -1);
         }
     }
 }
+
+UiSprite D_006FEC70[4] = {
+    { 3, 0, 0, 552, 200, 64, 64 },
+    { 2, 0, 0, 552, 200, 64, 64 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+};

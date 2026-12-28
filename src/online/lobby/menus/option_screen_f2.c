@@ -19,7 +19,6 @@ typedef struct {
     s8 unk27;                       /* 0x27 */
 } F2Options;
 
-extern F2PickColors D_005E89A0;
 extern s8 D_0062E28F[], D_0062E291[], D_0062E292[], D_0062E293[], D_0062E294[], D_0062E295[], D_0062E296[],
     D_0062E297[], D_0062E298[], D_0062E299[];
 extern F2Options gBootInfo;
@@ -41,6 +40,13 @@ u8 f2_D_005F92E0[4] = {
 };
 
 char f2_D_005F94C0[16] = "%2d/2";
+
+F2PickColors D_005E89A0 = {
+    {
+        0x64A7A7FF, 0x64A7F1A7, 0x64FFA7A7, 0x64FFF1A7, 0x64BDBDBD, 0x64FFC294, 0x64FFA7CE, 0x64CEA7FF, 0x64A7EBFF,
+        0x64A7FFEB,
+    },
+};
 
 /* Widget task: sets the widget's colour from the table D_005E89A0, by the chosen area (area[7]).
    @bug: the clamp lets index 0xA read past the ten colours.

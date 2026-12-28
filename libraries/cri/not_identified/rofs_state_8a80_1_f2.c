@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > not identified > rofs_state_8a80_1_f2.c */
 /* CRI ADX stream decoder: calling a function that can be set from outside.
    From Persona 4's decompilation (Raikaru/Persona4-Decompilation, used with the owner's permission):
@@ -16,3 +16,8 @@ unsigned int func_0012D748(unsigned int value) {
     }
     return 0;
 }
+
+extern unsigned char f2_D_00223620[];
+unsigned int __tbl_D_001FED50_f2_0[2] __asm__("D_001FED50") __attribute__((section(".data.D_001FED50"))) = {
+    0x00000000U, (unsigned int)f2_D_00223620,
+};

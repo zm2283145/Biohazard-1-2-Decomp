@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > not identified > obj_00149650.gcc.c */
 /* CRI ADXRNA (the ADX renderer): the stream header information; SFA: start-up.
    From Devil May Cry 3's decomp (dmc3-decomp, CC0): src/lib/cri/adx/obj_00149650.gcc.c. */
@@ -28,3 +28,13 @@ int func_00149678(void *rna, char *info) {
 int func_00149698() {
     return ++D_00525B38;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_sfa_init_cnt_f2_0[2] __asm__("sfa_init_cnt") __attribute__((section(".data.sfa_init_cnt"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_sfa_init_cnt_f1_0[2] __asm__("sfa_init_cnt") __attribute__((section(".data.sfa_init_cnt"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

@@ -38,6 +38,22 @@ Vec3 D_006DD8A8 = { 0.0f, 0.0f, 35.0f };
 
 Vec3 D_006DD8B8 = { 0.0f, 0.0f, 35.0f };
 
+#ifdef VERSION_F2
+MotRef gLeechmanFrontMotions[8] = {
+    { { 0x60, 0, 31, 31 } }, { { 0x60, 0, 32, 32 } },
+    { { 0x60, 0, 34, 34 } }, { { 0x60, 0, 33, 33 } },
+    { { 0x60, 0, 81, 81 } }, { { 0x60, 0, 82, 82 } },
+    { { 0x60, 0, 84, 84 } }, { { 0x60, 0, 83, 83 } },
+};
+
+MotRef gLeechmanBehindMotions[8] = {
+    { { 0x60, 5, 29, 29 } }, { { 0x60, 0, 30, 30 } },
+    { { 0x60, 0, 35, 35 } }, { { 0x60, 0, 27, 27 } },
+    { { 0x60, 5, 79, 79 } }, { { 0x60, 0, 80, 80 } },
+    { { 0x60, 0, 85, 85 } }, { { 0x60, 0, 77, 77 } },
+};
+#endif
+
 /* Action 5, step 11: a Leechman has hold of the character: it is pulled into place, squeezed, and lets itself go or
    falls dead.
    Both games. */

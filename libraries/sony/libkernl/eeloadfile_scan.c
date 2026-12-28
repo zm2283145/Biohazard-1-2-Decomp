@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > eeloadfile_scan.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/eeloadfile.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -53,7 +53,7 @@ typedef union {
     LfAddrRequest addr;
 } LfSendData;
 
-extern int _bind_check;
+extern int _bind_check[];
 
 extern LfSendData _lf_senddata;
 
@@ -64,13 +64,13 @@ extern LfVersion _lfversion;
 // src: DW4 src/sony/libkernl/eeloadfile.c _lf_bind
 int _lf_bind(void)  {
     int i;
-    if (_bind_check < 0) {
+    if (_bind_check[0] < 0) {
         while (1) {
             if (sceSifBindRpc(&_lf_cd, LF_SERVER, 0) < 0) {
                 return -1;
             }
             if (_lf_cd.serve != 0) {
-                _bind_check = 0;
+                _bind_check[0] = 0;
                 if (sceSifCallRpc(&_lf_cd, LF_VERSION, 0, 0, 0, &_lf_senddata, 4, 0, 0) < 0) {
                     return LF_ERR_RPC;
                 }
@@ -174,3 +174,13 @@ int _sceSifLoadModule(const char *path, int arglen, const char *args, int *modre
     *modres = _lf_senddata.module.modres;
     return result;
 }
+
+#ifdef VERSION_F2
+extern unsigned char D_0021A810[];
+#endif
+
+#ifdef VERSION_F2
+int _bind_check[2] = {
+    -1, (int)D_0021A810,
+};
+#endif

@@ -287,6 +287,17 @@ u32 D_0074E9A0[16] = {
     0x006F006FU, 0x00000000U, 0x45E83800U, 0x42C80000U, 0x45268000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_0074E970[2] = {
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 3 },
+    { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },
+};
+
 /* Starts a motion on every track of the actor, blended over 10 frames, unless it is already playing; then it just
    moves the animation on.
    File 2 only. */

@@ -23,6 +23,8 @@ f32 flArcTan(f32 x);
 extern f32 gPi;           /* pi */
 extern f32 gMinusTwoPi;   /* -2 pi */
 
+f32 gPi = 3.1415927f;
+
 /* flmatScaleVector33: matrix maths, scale vector 33.
    m = m * (a scale by the vector scale's x, y and z), in the 3x3 part only.
    Both games. */
@@ -130,3 +132,7 @@ f32 flFraction(f32 x) {
 
     return modff(x, &whole);
 }
+
+#ifndef VERSION_F2
+u32 D_00239CB4 = 0xC0490FDBU;
+#endif

@@ -35,6 +35,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import eegcc  # noqa: E402
+import csource
 import folders  # noqa: E402
 import mwo_sections
 import vu1asm  # noqa: E402
@@ -603,6 +604,37 @@ def orig_word_at(orig_bytes, loads, vram_addr):
     return None
 
 
+def config_data_bounds(label):
+    """Return [(lo_va, hi_va), ...] for initialized data subsegments of `label`."""
+    key, _, target = label.partition(".")
+    elf = VERSIONS[base_key(key)]["elf"]
+    suffix = ".en" if key.endswith("en") else ""
+    cfg_path = ROOT / "config" / elf / f"{target}{suffix}.yaml"
+    if not cfg_path.exists():
+        cfg_path = ROOT / "config" / elf / f"{target}.yaml"
+    cfg = yaml.safe_load(cfg_path.read_text())
+    out = []
+    for seg in cfg["segments"]:
+        if not isinstance(seg, dict) or seg.get("type") != "code":
+            continue
+        parts = [(p["start"], p["type"]) if isinstance(p, dict) else p[:2] for p in seg["subsegments"]]
+        for (start, kind), (end, _) in zip(parts, parts[1:]):
+            if kind in ("data", "rodata", "sdata") and end > start:
+                out.append((seg["vram"] + start - seg["start"], seg["vram"] + end - seg["start"]))
+    return out
+
+
+_POOLED_DEF_RE = re.compile(
+    r"^(?!(?:extern|static|typedef|struct\s+\w+\s*\{|enum\s+\w*\s*\{|#|\s|/\*|//))"
+    r"[^\n;={]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]\n]*\]\s*)*(?:__attribute__\s*\(\([^)]*\)\)\s*)?=",
+    re.M,
+)
+
+
+def _in_bounds(addr, bounds):
+    return addr is not None and any(lo <= addr < hi for lo, hi in bounds)
+
+
 def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=None, loads=None):
     """Compile the target's C (`sources`) and the lender's sources `library` lists. Returns {name: (obj, section, size)}
     of the functions to link."""
@@ -610,6 +642,10 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
     english = key.endswith("en")
     vkey = base_key(key)
     known = symbol_lists(label)
+    own_data_bounds = config_data_bounds(label)
+    main_data_bounds = own_data_bounds if target == "main" else config_data_bounds(f"{key}.main")
+    main_known = known if target == "main" else symbol_lists(f"{key}.main")
+    overlay_known = {}
     out = {}
     cdir = ROOT / "tools/compilers"
     defines = [f"-DVERSION_{vkey.upper()}", *(["-DENGLISH"] if english else [])]
@@ -617,13 +653,47 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
     srcs, gcc_jobs, made = [], [], []
     files = [(src, "shared" if shared else "own") for src, shared in sources(label)]
     files += [(ROOT / path, "library") for path in sorted(library.funcs)]
+    if target == "main":
+        # Also compile overlay C sources that define initialized data pooled into `main`'s load segment.
+        aliases = None
+        for ov_mod in sorted(m for m in VERSIONS[vkey].get("overlays", {}) if m not in LIBRARY_SHARING):
+            ov_label = f"{key}.{ov_mod}"
+            if english and not (ROOT / "config" / VERSIONS[vkey]["elf"] / f"{ov_mod}.en.yaml").exists():
+                ov_label = f"{vkey}.{ov_mod}"
+            ov_syms = symbol_lists(ov_label)
+            overlay_known[ov_mod] = ov_syms
+            for src, is_sh in sources(f"{vkey}.{ov_mod}"):
+                txt = src.read_text(errors="replace")
+                cand_names = _POOLED_DEF_RE.findall(txt)
+                if not cand_names:
+                    continue
+                if aliases is None:
+                    aliases = {}
+                    for hp in (ROOT / "include").rglob("*.h"):
+                        for dm in re.finditer(r"^\s*#\s*define\s+(D_[0-9A-Fa-f]{8})\s+([A-Za-z_]\w*)\b",
+                                              hp.read_text(errors="replace"), re.M):
+                            aliases.setdefault(dm.group(2), []).append(dm.group(1))
+                hit = False
+                for nm in cand_names:
+                    for qnm in (nm, *aliases.get(nm, ())):
+                        va = resolve_data_sym(qnm, ov_syms, is_sh, vkey)
+                        if va is None:
+                            va = resolve_data_sym(qnm, known, is_sh, vkey)
+                        if _in_bounds(va, own_data_bounds):
+                            hit = True
+                            break
+                    if hit:
+                        break
+                if hit and csource.parse(src.relative_to(ROOT).as_posix(), txt).functions:
+                    files.append((src, f"pooled:{ov_mod}:{'shared' if is_sh else 'own'}"))
     for src, origin in files:
         shared = origin == "shared"
         if shared and links is None:
             links = shared_links(label, texts)
         cc, flags = compiler_for(src, vkey)
         rel = src.relative_to(ROOT)
-        raw = b / "c" / (rel.as_posix().replace("/", "_") + ".raw.o")
+        prefix = "pooled_" if origin.startswith("pooled:") else ""
+        raw = b / "c" / (prefix + rel.as_posix().replace("/", "_") + ".raw.o")
         obj = raw.with_name(raw.name.replace(".raw.o", ".o"))
         raw.parent.mkdir(parents=True, exist_ok=True)
         stamp = obj.with_suffix(".cmd")
@@ -691,6 +761,52 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
             borrowed.update(funcs)
             DISCARDED.extend(drop)
             continue
+        if origin.startswith("pooled:"):
+            _, ov_mod, ov_sh = origin.split(":")
+            ov_is_sh = ov_sh == "shared"
+            ov_syms = overlay_known[ov_mod]
+            mwo_sections.name_literals(obj)
+            mwo_sections.number_rodata(obj)
+            all_secs = mwo_sections.sections(obj)
+            obj_funcs = {n[6:] for n, _ in all_secs if n.startswith(".text.")}
+            sec_set = {n for n, _ in all_secs}
+            for name, size in all_secs:
+                if name.startswith(".text.") or (name.startswith(".rodata.") and name.split(".")[2] in obj_funcs):
+                    DISCARDED.append((obj, name))
+                elif name.startswith((".rodata.", ".data.", ".sdata.")) and size:
+                    kind, _, sym = name[1:].partition(".")
+                    base_sym = sym.rsplit(".", 1)[0] if "." in sym and sym.rsplit(".", 1)[1].isdigit() else sym
+                    if kind == "rodata" and not mwo_sections.defined_objects(obj, name):
+                        parent_sec = next((f"{k}.{base_sym}" for k in (".data", ".sdata")
+                                           if f"{k}.{base_sym}" in sec_set), None)
+                        p_addr = ((resolve_data_sym(base_sym, ov_syms, ov_is_sh, vkey)
+                                   or resolve_data_sym(base_sym, known, ov_is_sh, vkey)) if parent_sec else None)
+                        if not _in_bounds(p_addr, own_data_bounds):
+                            DISCARDED.append((obj, name))
+                            continue
+                        r_off = mwo_sections.data_rodata_offset(obj, parent_sec, name)
+                        addr = orig_word_at(orig_bytes, loads, p_addr + r_off) if (r_off is not None and orig_bytes is not None) else None
+                        if not _in_bounds(addr, own_data_bounds):
+                            DISCARDED.append((obj, name))
+                            continue
+                        DATA_PLACED.append((obj, name, addr))
+                        continue
+                    if base_sym != sym:
+                        continue
+                    addr = resolve_data_sym(sym, ov_syms, ov_is_sh, vkey) or resolve_data_sym(sym, known, ov_is_sh, vkey)
+                    if not _in_bounds(addr, own_data_bounds):
+                        for _, osym in mwo_sections.defined_objects(obj, name):
+                            mwo_sections.undefine(obj, osym)
+                        mwo_sections.undefine(obj, sym)
+                        DISCARDED.append((obj, name))
+                        continue
+                    for st_val, other_sym in mwo_sections.defined_objects(obj, name):
+                        other_addr = (resolve_data_sym(other_sym, ov_syms, ov_is_sh, vkey)
+                                      or resolve_data_sym(other_sym, known, ov_is_sh, vkey))
+                        if other_addr is None or other_addr != addr + st_val:
+                            sys.exit(f"[{label}] {rel}: {other_sym} at +{st_val:#x} in {name} disagrees with symbol address")
+                    DATA_PLACED.append((obj, name, addr))
+            continue
         weak, pre = obj.with_suffix(".weak"), obj.with_suffix(".pre")
         if shared and not weak.exists():
             shutil.copyfile(obj, pre)   # the object as compiled: the skip list can change under it
@@ -722,6 +838,15 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
             elif name.startswith((".rodata.", ".data.", ".sdata.")) and size:
                 kind, _, sym = name[1:].partition(".")
                 base_sym = sym.rsplit(".", 1)[0] if "." in sym and sym.rsplit(".", 1)[1].isdigit() else sym
+                if target != "main" and target not in LIBRARY_SHARING:
+                    chk_addr = (resolve_data_sym(base_sym, known, shared, vkey)
+                                or resolve_data_sym(base_sym, main_known, shared, vkey))
+                    if not _in_bounds(chk_addr, own_data_bounds) and _in_bounds(chk_addr, main_data_bounds):
+                        for _, osym in mwo_sections.defined_objects(obj, name):
+                            mwo_sections.undefine(obj, osym)
+                        mwo_sections.undefine(obj, base_sym)
+                        DISCARDED.append((obj, name))
+                        continue
                 if kind == "rodata" and not mwo_sections.defined_objects(obj, name):
                     sec_set = {n for n, _ in all_secs}
                     parent_sec = next((f"{k}.{base_sym}" for k in (".data", ".sdata")

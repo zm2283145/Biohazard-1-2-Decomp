@@ -12,7 +12,7 @@ extern s32 D_008B4C40[];
 extern s32 lbShop[];
 s32 func_1C17D0(s32);
 #ifdef NETFRONT_REGIONAL
-extern u16 gOptionsRoom[];
+extern u16 gMatchClearedRoom[];
 #endif
 s32 memset(s32 *, s32, s32);
 
@@ -52,6 +52,6 @@ void MatchPlayer_ClearAll(void) {
     D_0024B540 = 0;
     D_0024B541 = 0;
 #ifdef NETFRONT_REGIONAL
-    gOptionsRoom[0] = 0;
+    gMatchClearedRoom[0] = 0;
 #endif
 }

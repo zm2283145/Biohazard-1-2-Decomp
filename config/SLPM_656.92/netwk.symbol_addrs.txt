@@ -598,3 +598,9 @@ gPlazaInfo = 0x0062CAE0;
 gChatText = 0x0062E354;
 // src: BEHAVIOUR the x of the mail list's id, name and number columns, plain and chosen (func_005CDE80 draws them)
 gMailListColumnX = 0x005EBDE8;
+D_005E6D58 = 0x005E6D58;
+D_005EF8F8 = 0x005EF8F8;
+D_005E89C8 = 0x005E89C8;
+D_005E89D0 = 0x005E89D0;
+D_005E6D60 = 0x005E6D60;
+D_005EF900 = 0x005EF900;

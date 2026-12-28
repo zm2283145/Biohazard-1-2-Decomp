@@ -27,6 +27,141 @@ void mc_act_return(McJob *mc);
 #define SAVE_DIR_NAME d->files[0].name
 #endif
 
+#ifndef VERSION_F2
+void mc_act_save0(McJob *mc);
+void mc_act_stop(McJob *mc);
+#endif
+void mc_act_check(McJob *mc);
+void mc_act_delete(McJob *mc);
+void mc_act_format(McJob *mc);
+void mc_act_list(McJob *mc);
+void mc_act_load(McJob *mc);
+void mc_act_remove(McJob *mc);
+void mc_act_save(McJob *mc);
+void mc_act_unformat(McJob *mc);
+#ifdef VERSION_F2
+void func_001BFBE0();
+void mc_act_read_or_check_room(McJob *mc);
+#endif
+
+char D_00232240[32] = "\203o\203C\203I\203n\203U\201[\203h\201@\203A\203E\203g\203u\203\214\203C\203N";
+
+#ifdef VERSION_F2
+char D_0023E080[16] = "\202e\202h\202k\202d\201@\202Q";
+
+char D_0023E090[16] = "icon.sys";
+#else
+char D_00232260[16] = "\203\201\203C\203\223\203f\201[\203^";
+
+char D_00232270[24] = "BISLPM-65428NETBIO";
+#endif
+
+char D_00232288[] = "icon00.ico";
+
+char D_00232298[] = "icon01.ico";
+
+#ifdef VERSION_F2
+char D_0023E0C0[16] = "BISLPM-65692OB2";
+
+char D_0023E0D0[16] = "game.bin";
+
+char D_0023E0E0[16] = "patch.bin";
+
+unsigned int D_00217440[36] = {
+    (unsigned int)D_00232240, (unsigned int)D_0023E080, 0x00000001U, (unsigned int)D_0023E090, 0x00000000U,
+    0x00000000U, 0x00000001U, (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000000U,
+    (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000001U, (unsigned int)D_00232298, 0x00000000U,
+    0x00000000U, 0x00000002U, (unsigned int)D_0023E0C0, 0x00000000U, 0x00002030U, 0x00000002U,
+    (unsigned int)D_0023E0D0, 0x00000000U, 0x000084D0U, 0x00000002U, (unsigned int)D_0023E0E0, 0x00000000U,
+    0x00010050U, 0x00000000U, 0x00000000U, 0x7FFFFFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+char D_002322A8[] = "icon.sys";
+
+unsigned int D_00217440[24] = {
+    (unsigned int)D_00232240, (unsigned int)D_00232260, 0x00000001U, 0x00000002U, (unsigned int)D_00232270,
+    0x00000000U, 0x0003FCC8U, 0x00000001U, (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000000U,
+    (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000001U, (unsigned int)D_00232298, 0x00000000U,
+    0x00000000U, 0x00000001U, (unsigned int)D_002322A8, 0x00000000U, 0x00000000U, 0x7FFFFFFFU,
+};
+#endif
+
+char D_002322B8[] = "\202b\202`\202o\202b\202n\202l";
+
+#ifdef VERSION_F2
+char D_0023E100[16] = "\202m\202d\202s\203t\203@\203C\203\213";
+#else
+char D_002322C8[] = "\202m\202d\202s\203t\203@\203C\203\213";
+
+char D_002322E0[16] = "BISLPM-65286NET";
+#endif
+
+char D_002322F0[16] = "icon_20.ico";
+
+char D_00232300[16] = "icon_21.ico";
+
+char D_00232310[16] = "icon_22.ico";
+
+#ifdef VERSION_F2
+char D_0023E140[16] = "BISLPM-65286NET";
+
+unsigned int D_002174A0[36] = {
+    (unsigned int)D_002322B8, (unsigned int)D_0023E100, 0x00000001U, (unsigned int)D_0023E090, 0x00000000U,
+    0x000003C4U, 0x00000001U, (unsigned int)D_002322F0, 0x00000000U, 0x00008818U, 0x00000001U,
+    (unsigned int)D_00232300, 0x00000000U, 0x00009058U, 0x00000001U, (unsigned int)D_00232310, 0x00000000U,
+    0x00009058U, 0x00000002U, (unsigned int)D_0023E140, 0x00000000U, 0x00001BECU, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x7FFFFFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+char D_0023E150[16] = "\203\201\203C\203\223\203f\201[\203^";
+
+char D_0023E160[24] = "BISLPM-65428NETBIO";
+
+unsigned int D_00217500[34] = {
+    (unsigned int)D_00232240, (unsigned int)D_0023E150, 0x00000001U, (unsigned int)D_0023E090, 0x00000000U,
+    0x00000000U, 0x00000001U, (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000000U,
+    (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000001U, (unsigned int)D_00232298, 0x00000000U,
+    0x00000000U, 0x00000002U, (unsigned int)D_0023E160, 0x00000000U, 0x0003FCC8U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U,
+    0x7FFFFFFFU, 0x00000000U,
+};
+
+McStep mc_act_jmp[12] = {
+    (void (*)(McJob *mc))func_001BFBE0, (void (*)(McJob *mc))mc_act_check, (void (*)(McJob *mc))mc_act_load,
+    (void (*)(McJob *mc))mc_act_read_or_check_room, (void (*)(McJob *mc))mc_act_save,
+    (void (*)(McJob *mc))mc_act_format, (void (*)(McJob *mc))mc_act_unformat, (void (*)(McJob *mc))mc_act_delete,
+    (void (*)(McJob *mc))mc_act_remove, (void (*)(McJob *mc))mc_act_list, NULL, NULL,
+};
+#else
+unsigned int D_002174A0[24] = {
+    (unsigned int)D_002322B8, (unsigned int)D_002322C8, 0x00000000U, 0x00000002U, (unsigned int)D_002322E0,
+    0x00000000U, 0x00001BECU, 0x00000001U, (unsigned int)D_002322F0, 0x00000000U, 0x00008818U, 0x00000001U,
+    (unsigned int)D_00232300, 0x00000000U, 0x00009058U, 0x00000001U, (unsigned int)D_00232310, 0x00000000U,
+    0x00009058U, 0x00000001U, (unsigned int)D_002322A8, 0x00000000U, 0x000003C4U, 0x7FFFFFFFU,
+};
+
+char D_00232320[32] = "\202r\202n\202e\202s\202c\202h\202o \202c\202`\202s\202`";
+
+char D_00232340[24] = "BISLPM-99999BIODIP";
+
+char D_00232358[] = "icon02.ico";
+
+unsigned int D_00217500[24] = {
+    (unsigned int)D_00232240, (unsigned int)D_00232320, 0x00000000U, 0x00000002U, (unsigned int)D_00232340,
+    0x00000000U, 0x00000100U, 0x00000000U, (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000000U,
+    (unsigned int)D_00232298, 0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)D_00232358, 0x00000000U,
+    0x00000000U, 0x00000000U, (unsigned int)D_002322A8, 0x00000000U, 0x00000000U, 0x00000002U,
+};
+
+McStep mc_act_jmp[12] = {
+    (void (*)(McJob *mc))mc_act_stop, (void (*)(McJob *mc))mc_act_check, (void (*)(McJob *mc))mc_act_load,
+    (void (*)(McJob *mc))mc_act_save0, (void (*)(McJob *mc))mc_act_save, (void (*)(McJob *mc))mc_act_format,
+    (void (*)(McJob *mc))mc_act_unformat, (void (*)(McJob *mc))mc_act_delete, (void (*)(McJob *mc))mc_act_remove,
+    (void (*)(McJob *mc))mc_act_list, NULL, NULL,
+};
+#endif
+
 /* mc_sync: memory card step, sync.
    0 when the last memory card command has finished, -1 while it runs.
    Both games. */
@@ -1321,3 +1456,28 @@ f32 gIconLightColours2[3][4] = {
 };
 
 f32 gIconAmbient2[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
+
+extern unsigned int D_00217440[];
+extern unsigned int D_002174A0[];
+extern unsigned int D_00217500[];
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+SaveDesc *mc_file_tbl[3] = {
+    (SaveDesc *)D_00217440, (SaveDesc *)D_002174A0, (SaveDesc *)D_00217500,
+};
+#else
+SaveDesc *mc_file_tbl[4] = {
+    (SaveDesc *)D_00217440, (SaveDesc *)D_002174A0, (SaveDesc *)D_00217500, NULL,
+};
+#endif
+
+char gCardDirPatternFmt[8] = "%s/*";
+
+char gCardPathFmt[16] = {
+    37, 115, 47, 37, 115, 0, 0, 0, 37, 115, 0, 0, 0, 0, 0, 0,
+};
+
+char gTwoTextsFmt[8] = "%s%s";

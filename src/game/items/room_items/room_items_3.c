@@ -31,7 +31,6 @@ extern Effect *gLastItemObj;          /* effects in use */
 extern EffectOwner gRoomItems[];
 extern DrawObjFull gPlayers[8];   /* the players */
 extern u8 D_003AEF74[];             /* match: an array, so it is not read through gp */
-extern Vec3 D_006D5C00[];
 
 s8 func_005902F0(f32 *pos, s8 range);
 u32 ItemObj_GetTypeFlags(void *o, u32 mask);   /* roomitems.c (an ItemObj) */
@@ -45,6 +44,13 @@ void render_or_enqueue_active_resource(void);
 #define render_or_enqueue_active_resource f2_func_00564CA0
 DrawObjFull *Npc_FindByModel(s32 n);   /* the characters after the four local players */
 #endif
+
+Vec3 D_006D5C00[4] = {
+    { 0.0f, 0.0f, -1.0f },
+    { 0.0f, 1.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f },
+    { 0.0f, -1.0f, 0.0f },
+};
 
 /* Draws the effects (0x250-byte objects): queued by distance, seen only by their owner, or lit by a
    white copy of the first light.

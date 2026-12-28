@@ -65,7 +65,7 @@ typedef s32 (*NetMsgFn)(s8 *handler, s8 *step, s8 *discStep, s16 *timer, u16 *ca
                         s8 *err);
 
 int strncmp(const char *a, const char *b, u32 n);
-extern NetMsgFn gNetMsgHandlers[4];
+extern NetMsgFn gNetMsgHandlers[];
 
 char lit_365_0036CF10[33] = "%03x NETR:%02d %02d %02d  ERR:%d";
 
@@ -750,3 +750,6 @@ s32 prot_01(s8 *handler, s8 *step, s8 *discStep, s16 *timer, s16 *cancelHold, s1
    original does not. */
 
 const char D_00234E08[8] = "";
+
+void prot_02();
+NetMsgFn gNetMsgHandlers[3] = { (NetMsgFn)prot_00, (NetMsgFn)prot_01, (NetMsgFn)prot_02 };

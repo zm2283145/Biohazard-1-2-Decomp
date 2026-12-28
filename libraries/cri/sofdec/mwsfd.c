@@ -1,12 +1,12 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfd.c */
 /* CRI Sofdec player library: its settings, default conditions and the error function of its file list.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfd.c. */
 #include "cri/cri_mwsfd.h"
 #include "cri/sfd.h"
 
-extern int mwsfd_init_cnt;
-extern int mwsfd_err_mwsfdhn;
+extern int mwsfd_init_cnt[];
+extern int mwsfd_err_mwsfdhn[];
 
 /* The error function of the file list (LSC): reports the message. */
 // src: DW4 src/cri/mwsfd.c mwsflib_LscErrFunc
@@ -48,8 +48,8 @@ void mwsflib_SetDefCond(MwsfdInitPrm *prm) {
 /* Starts the library again with new parameters, if it has been started. */
 // src: DW4 src/cri/mwsfd.c mwPlyResetSfdFx
 void mwPlyResetSfdFx(MwsfdInitPrm *iprm) {
-    if (mwsfd_init_cnt != 0) {
-        mwsfd_init_cnt = 0;
+    if (mwsfd_init_cnt[0] != 0) {
+        mwsfd_init_cnt[0] = 0;
         mwPlyInitSfdFx(iprm);
     }
 }
@@ -64,7 +64,7 @@ int mwPlySfdFinish(void) {
 /* The player that the last error was reported for. */
 // src: DW4 src/cri/mwsfd.c MWSFD_GetErrMwplyHn
 int MWSFD_GetErrMwplyHn(void) {
-    return mwsfd_err_mwsfdhn;
+    return mwsfd_err_mwsfdhn[0];
 }
 
 /* Sets the library's seek switch. */
@@ -78,3 +78,11 @@ void MWSFLIB_SetSeekFlg(int flag) {
 int MWSFLIB_GetSeekFlg(void) {
     return MWSFLIB_GetLibWorkPtr()->workFlag;
 }
+
+int mwsfd_init_cnt[2] = {
+    0, 0,
+};
+
+int mwsfd_err_mwsfdhn[2] = {
+    0, 0,
+};

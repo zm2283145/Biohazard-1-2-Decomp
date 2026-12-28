@@ -33,6 +33,12 @@ typedef struct {
     f32 v[4];
 } F4;
 
+#ifdef VERSION_F2
+u32 kTinyX[4] = {
+    0x38D1B717U, 0x3DCCCCCDU, 0x3F666666U, 0x4195999AU,
+};
+#endif
+
 /* DrawCb_Init: draw callback, set up.
    Fills the free list of 0x100 callback ids (from 0xFF down) and starts the pool.
    Both games. */
@@ -240,3 +246,7 @@ s32 DrawCb_AddByCameraDistance(void *fn, void *arg, f32 *pos) {
     DrawCb_InsertByDistance(e, &gDrawCallbackBuckets[127 - e->depth]);
     return e->depth;
 }
+
+#ifndef VERSION_F2
+f32 D_00239CD0 = 0.1f;
+#endif

@@ -226,6 +226,39 @@ const char D_0071FBD0[] = "Cache-Control";
 
 const char D_0071FBE0[16] = "%08x";
 
+void http_test_00(CpHttp *http);
+void http_test_01();
+void http_test_02();
+void http_test_03(CpHttp *http);
+void http_test_04(CpHttp *http);
+void http_test_05(CpHttp *http);
+void http_test_06();
+void http_test_07(CpHttp *http);
+void http_test_08(CpHttp *http);
+void http_test_09(CpHttp *http);
+void http_test_10(CpHttp *http);
+void http_test_11(CpHttp *http);
+void http_test_12(CpHttp *http);
+void http_test_13(CpHttp *http);
+void http_test_14(CpHttp *http);
+void http_test_15(CpHttp *http);
+void http_test_16();
+void http_test_17(CpHttp *http);
+void http_test_18(CpHttp *http);
+void http_test_19();
+void http_test_20();
+
+void (*jtbl_00719EF0[36])(CpHttp *http) = {
+    (void (*)(CpHttp *http))http_test_00, (void (*)(CpHttp *http))http_test_01, (void (*)(CpHttp *http))http_test_02,
+    (void (*)(CpHttp *http))http_test_03, (void (*)(CpHttp *http))http_test_04, (void (*)(CpHttp *http))http_test_05,
+    (void (*)(CpHttp *http))http_test_06, (void (*)(CpHttp *http))http_test_07, (void (*)(CpHttp *http))http_test_08,
+    (void (*)(CpHttp *http))http_test_09, (void (*)(CpHttp *http))http_test_10, (void (*)(CpHttp *http))http_test_11,
+    (void (*)(CpHttp *http))http_test_12, (void (*)(CpHttp *http))http_test_13, (void (*)(CpHttp *http))http_test_14,
+    (void (*)(CpHttp *http))http_test_15, (void (*)(CpHttp *http))http_test_16, (void (*)(CpHttp *http))http_test_17,
+    (void (*)(CpHttp *http))http_test_18, (void (*)(CpHttp *http))http_test_19, (void (*)(CpHttp *http))http_test_20,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* Clears the header lists and the first transfer slot, starts libhttp with the browser's allocator and loads the one CA
    certificate for libhttps. Returns 0, or -1 when either fails.
    Both games. */

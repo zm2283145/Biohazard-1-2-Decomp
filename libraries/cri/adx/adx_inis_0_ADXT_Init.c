@@ -23,10 +23,10 @@
 #include "cri/cri_mw.h"
 #include "cri/string_5.h"
 
-extern Char8* volatile adxt_build;
+extern Char8* volatile adxt_build[];
 
 
-extern Sint32 adxt_svr_main_id;
+extern Sint32 adxt_svr_main_id[];
 
 extern Sint32 adxt_vsync_svr_flag;
 
@@ -64,7 +64,7 @@ char D_0021BF38[56] = "\nADXT/PS2EE Ver.8.92 Build:Jul 28 2003 17:49:58\n";
 // src: SF3 src/anniversary/cri/libadxe/adx_inis.c ADXT_Init
 void ADXT_Init()  {
     Bool is_thread_setup;
-    adxt_build;
+    adxt_build[0];
 
     if (adxt_init_cnt == 0) {
         ADXCRS_Init();
@@ -91,9 +91,9 @@ void ADXT_Init()  {
         if ((is_thread_setup == 1) && (adxt_vsync_svr_flag == 1)) {
             SVM_SetCbSvrId(2, 1, adxt_exec_tsvr, NULL);
             adxt_svr_fs_id = SVM_SetCbSvr(4, adxt_exec_fssvr, NULL);
-            adxt_svr_main_id = SVM_SetCbSvr(5, adxt_exec_main_thrd, NULL);
+            adxt_svr_main_id[0] = SVM_SetCbSvr(5, adxt_exec_main_thrd, NULL);
         } else {
-            adxt_svr_main_id = SVM_SetCbSvr(5, adxt_exec_main_nothrd, NULL);
+            adxt_svr_main_id[0] = SVM_SetCbSvr(5, adxt_exec_main_nothrd, NULL);
         }
 
         adxt_vsync_cnt = 0;
@@ -103,3 +103,19 @@ void ADXT_Init()  {
 
     adxt_init_cnt += 1;
 }
+
+#ifdef VERSION_F2
+Char8 * volatile adxt_build[6] = {
+    (Char8 *volatile)D_00222B38, 0, (Char8 *volatile)0x4b52414d, (Char8 *volatile)0x7864613a,
+    (Char8 *volatile)0x626f5f74, (Char8 *volatile)0x6a,
+};
+#else
+Char8 * volatile adxt_build[6] = {
+    (Char8 *volatile)D_0021BF38, 0, (Char8 *volatile)0x4b52414d, (Char8 *volatile)0x7864613a,
+    (Char8 *volatile)0x626f5f74, (Char8 *volatile)0x6a,
+};
+#endif
+
+Sint32 adxt_svr_main_id[2] = {
+    0, 1,
+};

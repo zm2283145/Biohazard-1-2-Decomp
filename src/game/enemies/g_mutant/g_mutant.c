@@ -109,6 +109,14 @@ void (*D_006E0550[7])(Enemy *) = {
 };
 #endif
 
+/* The low two random bits select a row. The first 0xFF ends the pattern. */
+u8 D_006E0710[4][6] = {
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+};
+
 /* Tells whether one of the 50 enemies is of type 0x1E and in action 5 (waiting).
    Both games. */
 s32 GMutant_IsOneWaiting(void) {

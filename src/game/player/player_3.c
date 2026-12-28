@@ -2791,3 +2791,13 @@ void (*D_006DBBA0[6])(void *t) = {
     (void (*)(void *t))Licker_RunHiddenAction,
 };
 #endif
+
+#ifndef VERSION_F2
+#undef D_006DC2D8
+u8 D_006DC2D8[8] = { 0x10, 0x00, 0x07, 0x00, 0xAC, 0x00, 0xAC, 0x00 };
+#endif
+
+#ifndef VERSION_F2
+#undef D_006DC328
+u8 D_006DC328[8] = { 0x10, 0x00, 0x07, 0x00, 0xBC, 0x00, 0xBC, 0x00 };
+#endif

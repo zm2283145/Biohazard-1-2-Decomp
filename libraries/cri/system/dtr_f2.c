@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -DDEBUG
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -DDEBUG -fdata-sections
 /* FILE 2 ONLY | libraries > cri > system > dtr_f2.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/dtr.c.
    The functions below compile to the same bytes as Outbreak's. Everything else of the file is a
@@ -15,7 +15,7 @@
 
 extern DTR_OBJ dtr_obj[DTR_MAX_OBJ];
 
-extern char D_00225188[];
+char D_00225188[24] = "i:%d DTR_MAX_OBJ:%d\n";
 
 /* Takes a free transfer handle for two stream joints out of the 32 there are; returns NULL when none is free. */
 // src: SF3 src/anniversary/cri/libadxe/dtr.c DTR_Create

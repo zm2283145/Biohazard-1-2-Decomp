@@ -73,6 +73,17 @@ u8 D_006E0690[3][5] = {
 };
 #endif
 
+u16 D_0070BF30[64] = {
+    600, 540, 480, 420, 360, 300, 240, 180,
+    600, 540, 480, 420, 360, 300, 240, 180,
+    600, 540, 480, 420, 360, 300, 240, 180,
+    600, 540, 480, 420, 360, 300, 240, 180,
+    600, 540, 480, 420, 360, 300, 240, 180,
+    600, 540, 480, 420, 360, 300, 240, 180,
+    600, 540, 480, 420, 360, 300, 240, 180,
+    0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+};
+
 /* NOT USED BY FILE 2: its own is in game/enemies/g_mutant/g_mutant_set_motion_f2.c. */
 /* Starts a motion with the motion banks of one variation on its layers.
    File 1 only. */

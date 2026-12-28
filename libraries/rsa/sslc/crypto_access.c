@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto_access.c */
 /* RSA's SSL-C as linked into NETHTTP.BIN: small crypto functions (EVP, HMAC, R_ time/thread hooks, method
    tables). Names from the game's symbol lists (MH1's symbols); the layouts below are only what these functions
@@ -36,10 +36,134 @@ typedef struct {
 extern CommonGlobalData D_00715528;
 
 /* the common globals */
-extern char D_00718528[];
 
 /* DH's PK method */
 extern void *time_func;
+
+int crypto_sslc_decrypt();
+int crypto_sslc_decrypt_init();
+int crypto_sslc_dh_key_exch_init();
+int crypto_sslc_dh_key_exch_phase_1();
+int crypto_sslc_dh_key_exch_phase_2();
+int crypto_sslc_digest_final();
+int crypto_sslc_digest_init();
+int crypto_sslc_digest_update();
+int crypto_sslc_ecdh_key_exch_init(void);
+int crypto_sslc_ecdh_key_exch_phase_1();
+int crypto_sslc_ecdh_key_exch_phase_2();
+int crypto_sslc_encrypt();
+int crypto_sslc_encrypt_init();
+int crypto_sslc_null_cipher_decrypt();
+int crypto_sslc_null_cipher_decrypt_init();
+int crypto_sslc_null_cipher_encrypt();
+int crypto_sslc_null_cipher_encrypt_init();
+int crypto_sslc_null_key_exch_init();
+int crypto_sslc_null_key_exch_phase_1();
+int crypto_sslc_null_key_exch_phase_2();
+int crypto_sslc_random_gen_rand();
+int crypto_sslc_random_seed();
+int crypto_sslc_rsa_private_decrypt();
+int crypto_sslc_rsa_private_decrypt_init();
+int crypto_sslc_rsa_private_encrypt();
+int crypto_sslc_rsa_private_encrypt_init();
+int crypto_sslc_rsa_public_decrypt();
+int crypto_sslc_rsa_public_decrypt_init();
+int crypto_sslc_rsa_public_encrypt();
+int crypto_sslc_rsa_public_encrypt_init();
+
+#ifdef VERSION_F2
+char D_00718528[32] = {
+    -40, -71, 109, 0, 112, -71, 109, 0, -40, -68, 109, 0, -40, -67, 109, 0, -72, -65, 109, 0, 56, -62, 109, 0, -96,
+    -64, 109, 0, 0, 0, 0, 0,
+};
+
+int D_007044A0[4] = {
+    (int)crypto_sslc_encrypt_init, (int)crypto_sslc_encrypt, (int)crypto_sslc_decrypt_init, (int)crypto_sslc_decrypt,
+};
+
+int D_007044B0[4] = {
+    (int)crypto_sslc_digest_init, (int)crypto_sslc_digest_update, (int)crypto_sslc_digest_final, 0,
+};
+
+int D_007044C0[4] = {
+    (int)crypto_sslc_dh_key_exch_init, (int)crypto_sslc_dh_key_exch_phase_1, (int)crypto_sslc_dh_key_exch_phase_2, 0,
+};
+
+int D_007044D0[4] = {
+    (int)crypto_sslc_ecdh_key_exch_init, (int)crypto_sslc_ecdh_key_exch_phase_1,
+    (int)crypto_sslc_ecdh_key_exch_phase_2, 0,
+};
+
+int D_007044E0[4] = {
+    (int)crypto_sslc_null_cipher_encrypt_init, (int)crypto_sslc_null_cipher_encrypt,
+    (int)crypto_sslc_null_cipher_decrypt_init, (int)crypto_sslc_null_cipher_decrypt,
+};
+
+int D_007044F0[4] = {
+    (int)crypto_sslc_null_key_exch_init, (int)crypto_sslc_null_key_exch_phase_1,
+    (int)crypto_sslc_null_key_exch_phase_2, 0,
+};
+
+int D_00704500[2] = {
+    (int)crypto_sslc_random_seed, (int)crypto_sslc_random_gen_rand,
+};
+
+int D_00704508[4] = {
+    (int)crypto_sslc_rsa_public_encrypt_init, (int)crypto_sslc_rsa_public_encrypt,
+    (int)crypto_sslc_rsa_public_decrypt_init, (int)crypto_sslc_rsa_public_decrypt,
+};
+
+int D_00704518[4] = {
+    (int)crypto_sslc_rsa_private_encrypt_init, (int)crypto_sslc_rsa_private_encrypt,
+    (int)crypto_sslc_rsa_private_decrypt_init, (int)crypto_sslc_rsa_private_decrypt,
+};
+#else
+int D_007154A0[4] = {
+    (int)crypto_sslc_encrypt_init, (int)crypto_sslc_encrypt, (int)crypto_sslc_decrypt_init, (int)crypto_sslc_decrypt,
+};
+
+int D_007154B0[4] = {
+    (int)crypto_sslc_digest_init, (int)crypto_sslc_digest_update, (int)crypto_sslc_digest_final, 0,
+};
+
+int D_007154C0[4] = {
+    (int)crypto_sslc_dh_key_exch_init, (int)crypto_sslc_dh_key_exch_phase_1, (int)crypto_sslc_dh_key_exch_phase_2, 0,
+};
+
+int D_007154D0[4] = {
+    (int)crypto_sslc_ecdh_key_exch_init, (int)crypto_sslc_ecdh_key_exch_phase_1,
+    (int)crypto_sslc_ecdh_key_exch_phase_2, 0,
+};
+
+int D_007154E0[4] = {
+    (int)crypto_sslc_null_cipher_encrypt_init, (int)crypto_sslc_null_cipher_encrypt,
+    (int)crypto_sslc_null_cipher_decrypt_init, (int)crypto_sslc_null_cipher_decrypt,
+};
+
+int D_007154F0[4] = {
+    (int)crypto_sslc_null_key_exch_init, (int)crypto_sslc_null_key_exch_phase_1,
+    (int)crypto_sslc_null_key_exch_phase_2, 0,
+};
+
+int D_00715500[2] = {
+    (int)crypto_sslc_random_seed, (int)crypto_sslc_random_gen_rand,
+};
+
+int D_00715508[4] = {
+    (int)crypto_sslc_rsa_public_encrypt_init, (int)crypto_sslc_rsa_public_encrypt,
+    (int)crypto_sslc_rsa_public_decrypt_init, (int)crypto_sslc_rsa_public_decrypt,
+};
+
+int D_00715518[4] = {
+    (int)crypto_sslc_rsa_private_encrypt_init, (int)crypto_sslc_rsa_private_encrypt,
+    (int)crypto_sslc_rsa_private_decrypt_init, (int)crypto_sslc_rsa_private_decrypt,
+};
+
+char D_00718528[32] = {
+    -40, -55, 110, 0, 112, -55, 110, 0, -40, -52, 110, 0, -40, -51, 110, 0, -72, -49, 110, 0, 56, -46, 110, 0, -96,
+    -48, 110, 0, 0, 0, 0, 0,
+};
+#endif
 
 void *get_common_global(void) {
     return &D_00715528;

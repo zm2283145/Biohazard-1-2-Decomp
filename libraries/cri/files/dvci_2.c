@@ -61,6 +61,12 @@ char D_0021E8A0[40] = "E0092914:buf is null.(dvCiReqRd)";
 
 char D_0021E8C8[40] = "DVCI: dvCiStopTr timeout. (10sec)\r\n";
 
+sceCdRMode dvg_ci_cdrmode __attribute__((section(".data.dvg_ci_cdrmode"))) = {
+    0, 0, 0, 0,
+};
+
+Sint32 dvg_ci_dbg_out_lv = 0;
+
 // src: SF3 src/anniversary/cri/libadxe/dvci.c dvCiIsExistFile
 Sint32 dvCiIsExistFile(const Char8* fname)  {
     sceCdlFILE fp;
@@ -332,3 +338,5 @@ Sint32 dvci_getfilesize32(const Char8* fname)  {
 
     return fp.size;
 }
+
+Sint32 __dvg_rdmode __asm__("dvg_ci_rdmode") __attribute__((section(".data.dvg_ci_cdrmode"))) = 0;

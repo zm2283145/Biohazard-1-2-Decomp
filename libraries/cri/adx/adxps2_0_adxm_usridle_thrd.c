@@ -30,6 +30,8 @@ volatile int adxm_goto_border_flag = 0;
 
 volatile int adxm_mwidleproc_exec_flag = 0;
 
+unsigned int adxm_fs_busy = 0;
+
 /* The user idle thread: runs the user idle servers, and sleeps when they have nothing to do or another thread waits
    for the end of a step. */
 // src: DW4 src/cri/adxps2.c adxm_usridle_thrd

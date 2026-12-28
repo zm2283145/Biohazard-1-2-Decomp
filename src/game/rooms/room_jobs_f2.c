@@ -47,6 +47,17 @@ u32 D_00751040[12] = {
     0x00000006U, 0x00000007U, 0x00000008U, 0x00000009U, 0x00000000U, 0x00000000U,
 };
 
+f32 D_0074E100[8][3] = {
+    { 15042.0f, 80.0f, 14231.0f },
+    { 11648.0f, 0.0f, 11116.0f },
+    { 5470.0f, 0.0f, 9379.0f },
+    { 5286.0f, 150.0f, 6558.0f },
+    { 0.0f, 0.0f, 4.066824f },
+    { 1.3e-44f, 7.55309f, 1.8e-44f },
+    { 50.53052f, 5.6e-44f, 51.61214f },
+    { 5.9e-44f, 50.0f, 6.3e-44f },
+};
+
 /* Starts the task that runs func_0070AE60, with the picture the job names, then ends the job and lets our player go on
    (reaction 0).
    File 2 only. */

@@ -10,6 +10,16 @@ u8 D_007184D8[12] __attribute__((aligned(8))) = {
     0xA0, 0x0F, 0xD0, 7, 6, 0, 0x60, 0xF0, 0x30, 0xF8, 6, 0,
 };
 
+void GammaHunter_Attack();
+void GammaHunter_Down();
+void GammaHunter_Hurt();
+void GammaHunter_Move();
+void func_0057E910();
+
+void (*D_00718440[5])() = {
+    func_0057E910, GammaHunter_Move, GammaHunter_Attack, GammaHunter_Hurt, GammaHunter_Down,
+};
+
 /* Updates a gamma hunter for one frame: its target's distance and angle, hits, the water it is in, the step of its
    action, movement, knockbacks and the message of the frame.
    Runs as entry 18 of the table that Placement_CreateRoomEnemies reads.

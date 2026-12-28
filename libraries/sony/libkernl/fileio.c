@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > fileio.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/fileio.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -194,3 +194,13 @@ int sceIoctl(int fd, int request, void *arg)  {
 	DeleteSema(sema);
 	return result;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl__fs_iob_semid_f2_0[2] __asm__("_fs_iob_semid") __attribute__((section(".data._fs_iob_semid"))) = {
+    0xFFFFFFFFU, 0xFFFFFFFFU,
+};
+#else
+unsigned int __tbl__fs_iob_semid_f1_0[2] __asm__("_fs_iob_semid") __attribute__((section(".data._fs_iob_semid"))) = {
+    0xFFFFFFFFU, 0xFFFFFFFFU,
+};
+#endif

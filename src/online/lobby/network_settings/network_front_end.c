@@ -437,6 +437,10 @@ s32 ms_network_sub(void) {
 }
 /* Brings the network up: shows the connecting window, then connects until it is up or has failed.
    File 1 only. */
+#ifdef VERSION_F1_US
+extern s16 gNetFrontPadHeld[];
+#define gMenuPadHeld gNetFrontPadHeld
+#endif
 s32 connect_to_network(void) {
     s32 result = 0;
     s32 state;
@@ -508,6 +512,9 @@ s32 connect_to_network(void) {
     }
     return result;
 }
+#ifdef VERSION_F1_US
+#undef gMenuPadHeld
+#endif
 
 /* Sets the network screens' start-up flags from the saved network byte, and returns it. 1 there means the network
    has been brought up (network_screens.c); 2 is a second state, not yet known, that clears two of the flags and sets

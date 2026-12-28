@@ -87,9 +87,7 @@ extern u8 D_007671F2[];
 extern u8 D_00767210[];
 extern u8 D_00767211[];
 extern u8 *D_0073F330[];
-extern UiRect D_0073FB80;
-extern UiRect D_0073FB8C;
-
+extern UiRect D_0073FB80[2];
 extern u8 D_00720BA4[];
 void draw_ui_sprites(UiRect *rect, s32 n, u32 color);
 char *get_inventory_menu_label(s32 n);
@@ -559,10 +557,10 @@ void draw_item_action_buttons(void) {
     if (D_24B22C->unk3038 < 5) {
         set_font_square_size(0x10);
         set_active_font_packed_rgba(0x80808080);
-        box = D_0073FB80;
+        box = D_0073FB80[0];
         i = 0;
         /* match: the highlight record is copied as three pairs of halfwords. */
-        *(UiRectRaw *)&highlight = *(UiRectRaw *)&D_0073FB8C;
+        *(UiRectRaw *)&highlight = *(UiRectRaw *)&D_0073FB80[1];
         rowX = &box.x;
         rowY = &box.y;
         highlightX = &highlight.x;
@@ -673,3 +671,33 @@ void open_found_file(s32 n) {
         FIELD(D_24B22C, u8 *, MENU_AT(0x3104)) = base + len;
     }
 }
+
+NameRange D_006FE4E0[16] = {
+    { 0, 33 },
+    { 100, 20 },
+    { 150, 11 },
+    { 200, 12 },
+    { 250, 14 },
+    { 300, 19 },
+    { 400, 21 },
+    { 450, 7 },
+    { 0x2710, 0x1388 },
+    { 0, 0 },
+    { 0x1C00, 0x3630 },
+    { 0x4D41, 0x715E },
+    { 0x7F7F, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+};
+
+u8 *D_006FE520[20] = {
+    (u8 *)0x24a1b8, (u8 *)0x24a1b8, (u8 *)0x24a1c0, (u8 *)0x24a1c8, (u8 *)0x24a1cc, (u8 *)0x24a1b8, (u8 *)0x24a1d0,
+    (u8 *)0x24a1d4, (u8 *)0x24a1d8, (u8 *)0x24a1dc, (u8 *)0x24a1e0, (u8 *)0x24a1e8, (u8 *)0x24a1f0, (u8 *)0x24a1f8,
+    (u8 *)0x24a1fc, (u8 *)0x24a200, (u8 *)0x24a204, (u8 *)0x24a208, NULL, NULL,
+};
+
+UiRect D_0073FB80[2] = {
+    { 10, 0, 396, 96, 2.204209e-39f },
+    { 9, 0, 396, 96, 2.204209e-39f },
+};

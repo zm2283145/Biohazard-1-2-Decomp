@@ -24,7 +24,7 @@ typedef struct SudStats {
 } SudStats;
 
 
-extern long long utytmr_unit;
+extern long long utytmr_unit[];
 
 extern char *volatile sud_version_ptr;
 
@@ -152,12 +152,12 @@ int sud_GetSudDatSize(char *header);
 
 // src: DW4 src/cri/sud.c UTY_GetTmrUnit
 long long UTY_GetTmrUnit(void)  {
-    return utytmr_unit;
+    return utytmr_unit[0];
 }
 
 // src: DW4 src/cri/sud.c utytmr_SetUnit
 void utytmr_SetUnit(long long rate)  {
-    utytmr_unit = rate;
+    utytmr_unit[0] = rate;
 }
 
 // src: DW4 src/cri/sud.c UTY_InitTsum
@@ -218,4 +218,8 @@ SudFlagChars D_002231D0 = {
 
 SudFlagChars D_002231E8 = {
     { (char *)D_002231D8, D_002231E0 },
+};
+
+long long utytmr_unit[4] = {
+    0, 0, 0x7662696C49497350, 0x3030383220203075,
 };

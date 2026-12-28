@@ -176,6 +176,13 @@ u8 D_005F12E8[8] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u8 f2_D_005EFA20[32] = {
+    0x48, 0x4E, 0x3A, 0, 0, 0, 0, 0, 0x43, 0x48, 0x41, 0x52, 0x41, 0x43, 0x54, 0x45, 0x52, 0x3A, 0, 0, 0, 0, 0, 0,
+    0x94, 0xAD, 0x8C, 0xBE, 0x8E, 0xD2, 0x20, 0,
+};
+#endif
+
 /* Shows the mark beside a row (one of two pictures by the row's flag) when the list has that row, otherwise hides
    it.
    Both games. */
@@ -560,3 +567,10 @@ char D_005FA808[] = "%s%4d%s%s%2d%s";
 char D_005FA818[] = "%s%4d%s    %s";
 
 char D_005FA828[] = "%s%2d%s";
+
+#ifdef VERSION_F2
+#undef D_005EF8F8
+u32 D_005EF8F8[2] = {
+    0x5E986F93U, 0x94906C90U,
+};
+#endif

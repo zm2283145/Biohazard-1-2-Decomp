@@ -107,6 +107,84 @@ VibStep *gVibrationPatterns[9] = {
 };
 #endif
 
+#ifdef VERSION_F2
+extern unsigned char D_0021C9EC[];
+extern unsigned char D_00217124[];
+extern unsigned int D_00217118[];
+#else
+extern unsigned char D_0021711C[];
+#endif
+
+#ifdef VERSION_F2
+unsigned int D_00217140[8] = {
+    0x00000007U, (unsigned int)D_00217124, 0x00000008U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00217150[12] = {
+    0x00000008U, (unsigned int)D_00217124, 0x00000008U, (unsigned int)f2_D_0021C9F0, 0x00000008U,
+    (unsigned int)D_0021C9EC, 0x00000006U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00217170[8] = {
+    0x00000005U, (unsigned int)D_0021C9EC, 0x00000005U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_0021CA10[4] = {
+    0x0000000FU, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,
+};
+
+unsigned int f2_D_0021CA20[8] = {
+    0x00000007U, (unsigned int)f2_D_0021C9F0, 0x00000008U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int f2_D_0021CA90[8] = {
+    0x0000000AU, (unsigned int)((unsigned char *)f2_D_0021C9F0 + 2), 0x0000000AU, (unsigned int)((unsigned char *)D_00217118 + 2),
+    0x0000000AU, (unsigned int)(D_0021C9EC + 2), 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int D_00217118[2] = {
+    0x00010000U, 0x9F007F00U,
+};
+
+u32 D_00217120[4] = {
+    0xDF00BF00U, 0x0000FF00U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00217140[4] = {
+    0x0000000FU, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00217150[8] = {
+    0x00000007U, (unsigned int)D_00217120, 0x00000008U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00217170[8] = {
+    0x00000007U, (unsigned int)D_00217124, 0x00000008U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00217190[12] = {
+    0x00000008U, (unsigned int)D_00217124, 0x00000008U, (unsigned int)D_00217120, 0x00000008U,
+    (unsigned int)D_0021711C, 0x00000006U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
+unsigned int D_002171C0[8] = {
+    0x0000000AU, 0x00217122U, 0x0000000AU, 0x0021711AU, 0x0000000AU, (unsigned int)(D_0021711C + 2),
+    0x00000000U, 0x00000000U,
+};
+
+unsigned int D_002171E0[8] = {
+    0x00000005U, (unsigned int)D_0021711C, 0x00000005U, (unsigned int)((unsigned char *)D_00217118 + 2), 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
 /* Clears the vibration state.
    Both games. */
 void clear_vibration_state(void) {

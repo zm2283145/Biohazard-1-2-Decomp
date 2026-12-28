@@ -56,6 +56,13 @@ u8 D_006D6EB0[32] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u8 D_006D6E40[32] = {
+    0x90, 0, 0, 0, 4, 0, 4, 0, 0x90, 0, 0, 0, 7, 0, 7, 0, 0x90, 0, 0, 0, 0x36, 0, 0x36, 0, 0x90, 0, 0, 0, 0x39, 0,
+    0x39, 0,
+};
+#endif
+
 /* Sets up an actor whose health is gone, then ticks its animation with its root movement cleared.
    Both games. */
 void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate(DrawObjFull *o) {

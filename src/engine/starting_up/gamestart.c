@@ -70,6 +70,12 @@ extern u8 gAlphaFade[0x18];
 void init_engine_audio_and_banks(void);
 void set_up_files_and_sound(void);
 
+#ifdef VERSION_F2
+s32 D_00239F98 = 1;
+#endif
+
+f32 D_00239C88 = 59.94f;
+
 /* Sets up the movie player (display timing and refresh rate) and clears its work area.
    Both games. */
 void init_movie_player(void) {
@@ -244,3 +250,10 @@ void load_font_file(u32 n) {
     }
 }
 #pragma pop
+
+#ifndef VERSION_F2
+#undef D_00239F90
+u32 D_00239F90[4] = {
+    0x03020001U, 0x07060504U, 0x00000001U, 0x00000000U,
+};
+#endif

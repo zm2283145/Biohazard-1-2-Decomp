@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libpad2 > libpad2_26B1F0.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libdbc/libdbc_26B1F0.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -11,9 +11,10 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #pragma mpwc_relax on
 
-extern unsigned int D_00211F60[4];
 
 extern char D_004FBB88;
+
+unsigned int D_00211F60[4] = { 0 };
 
 // src: SYPHON src/lib/libdbc/libdbc_26B1F0.c scePad2Init
 int scePad2Init(void)  {

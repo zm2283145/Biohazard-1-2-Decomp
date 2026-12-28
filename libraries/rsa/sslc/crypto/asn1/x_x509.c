@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > asn1 > x_x509.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (x_x509.c).
    X509_reference_inc: adds a reference to a certificate. */
@@ -76,3 +76,5 @@ void X509_reference_inc(x) X509 *x;
 #line 97 /* the line number is part of the binary */
     CRYPTO_add(&(x->references), 1, CRYPTO_LOCK_X509);
 }
+
+char D_0071FAF0[48] = "./crypto/asn1/../../crypto/asn1/x_x509.c";

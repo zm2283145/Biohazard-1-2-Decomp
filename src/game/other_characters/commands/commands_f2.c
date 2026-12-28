@@ -56,6 +56,11 @@ f32 Char_GetDistance(void *o, f32 *pos);
 void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(void *o);
 extern NpcRecord D_003614F0[];
 
+u32 D_0073CBC0[16] = {
+    0x00000010U, 0x02E102E1U, 0x4535E000U, 0x00000000U, 0x45834000U, 0x00000000U, 0x4518F000U, 0x00000000U,
+    0x43FA0000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x41F00000U,
+};
+
 /* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it.
    File 2 only. */
 void func_006A44C0(Npc *n) {

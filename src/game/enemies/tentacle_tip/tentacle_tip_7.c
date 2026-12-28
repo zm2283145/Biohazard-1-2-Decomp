@@ -376,3 +376,12 @@ s32 TentacleTip_HandleHit(Thing *t) {
     return 1;
 }
 
+#ifdef VERSION_F2
+void TentacleTip_Init();
+void Enemy_StepWithInterest4();
+void dispatch_variant_f_primary_two();
+void Enemy_PlayLoopingMotion();
+void dispatch_variant_f_terminal_action_four();
+void dispatch_variant_f_persistent_hidden();
+void (*D_0071A2C0[6])(Thing *t) = { (void (*)(Thing *))TentacleTip_Init, (void (*)(Thing *))Enemy_StepWithInterest4, (void (*)(Thing *))dispatch_variant_f_primary_two, (void (*)(Thing *))Enemy_PlayLoopingMotion, (void (*)(Thing *))dispatch_variant_f_terminal_action_four, (void (*)(Thing *))dispatch_variant_f_persistent_hidden };
+#endif

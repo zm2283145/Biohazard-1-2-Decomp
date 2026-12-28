@@ -181,6 +181,18 @@ s32 D_006D5690[4] = {
     -5, -60, -25, 0,
 };
 
+#ifndef VERSION_F2
+f32 D_006D7720[2][3] = {
+    { 0.0f, 0.0f, 109.467f },
+    { 0.0f, 0.0f, 118.56f },
+};
+
+f32 D_006D7780[2][3] = {
+    { 0.0f, 0.0f, -50.0f },
+    { 0.0f, 0.0f, -50.0f },
+};
+#endif
+
 /* Finds the first live zone of kind 0x83 and the given sub-kind and, if the point is outside its outline, notes who
    set it off and runs its function; the search stops there either way.
    Both games. */

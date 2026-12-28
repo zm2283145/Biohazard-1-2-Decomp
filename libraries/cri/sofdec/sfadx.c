@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfadx.c */
 /* CRI Sofdec audio element (ADX): headers, buffer settings, the ADXT handle, the clock, pan and volume.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfadx.c. */
@@ -14,7 +14,7 @@
 #include "cri/cri_adxt.h"
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 
-extern int sfadxt_stat;
+extern int sfadxt_stat[];
 extern SfdAdxCfg sfadxt_para;
 extern AdxtObj *sfadxt_save_hn;
 extern char D_00222278[];
@@ -224,7 +224,7 @@ void sfadxt_GetTimeTst(void *blk, AdxtObj *adxt, int *out0, int *out1) {
     SfdRatio result;
     int time;
     int unit;
-    sfadxt_stat = ADXT_GetStat(adxt);
+    sfadxt_stat[0] = ADXT_GetStat(adxt);
     ADXT_GetTime(adxt, &time, &unit);
     master.num = time;
     master.den = unit;
@@ -326,3 +326,7 @@ int SFADXT_GetOutVol(SfdPly *h) {
 int sfadxt_InsertSilence(SfdPly *h, int nch, int nsmpl) {
     return ADXT_InsertSilence(h->trn[3].hn.adxt->adxt, nch, nsmpl);
 }
+
+int sfadxt_stat[2] = {
+    0, 0,
+};

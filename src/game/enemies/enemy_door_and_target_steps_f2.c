@@ -9,6 +9,10 @@
 
 Vec3 D_0071F738 = { 0.0f, 0.0f, -14.0f };
 
+ThreePoints D_00720280 = {
+    { { 0.0f, 5.0f, 20.0f }, { 0.0f, 5.0f, -16.0f } },
+};
+
 /* Reaches for the door ahead: goes on when it can be opened, else pounds or waits by the state of its lock.
    Runs as entry 2 of the table that Zombie_GoThroughDoor reads.
    Name: worked out from what it does.

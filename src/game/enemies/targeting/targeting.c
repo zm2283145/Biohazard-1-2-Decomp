@@ -66,6 +66,73 @@ s32 D_006FB4A0[8] = { 532, 266, 176, 132, 88, 76, 66, 60 };
 u32 D_006FB4C0[8] = { 2, 20, 40, 60, 66, 88, 132, 2500 };
 #endif
 
+#ifdef VERSION_F2
+u32 D_006FB4C0[8] = {
+    2, 20, 40, 60, 66, 88, 132, 2500,
+};
+#endif
+
+#ifndef VERSION_F2
+void Enemy_NoHitEffect();
+void Enemy_ShowHitEffect(Enemy *t, u8 enemyType);
+#endif
+
+#ifndef VERSION_F2
+void (*gHitEffects[22])(Enemy *t, u8 enemyType) = {
+    (void (*)(Enemy *t, u8 enemyType))Enemy_NoHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+    (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect, (void (*)(Enemy *t, u8 enemyType))Enemy_ShowHitEffect,
+};
+#endif
+
+#ifdef VERSION_F2
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F2;
+#endif
+
+#ifdef VERSION_F2
+CategoryMot8F2 D_0071E470[26] = {
+    { 2, { 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0 }, 104, 104 },
+    { 2, { 0, 0, 0 }, 150, 150 },
+    { 2, { 0, 0, 0 }, 105, 105 },
+    { 2, { 0, 0, 0 }, 157, 157 },
+    { 2, { 0, 0, 0 }, 158, 158 },
+    { 2, { 0, 0, 0 }, 153, 153 },
+    { 2, { 0, 0, 0 }, 154, 154 },
+    { 2, { 0, 0, 0 }, 155, 155 },
+    { 2, { 0, 0, 0 }, 151, 151 },
+    { 2, { 0, 0, 0 }, 152, 152 },
+    { 2, { 0, 0, 0 }, 107, 107 },
+    { 2, { 0, 0, 0 }, 201, 201 },
+    { 2, { 0, 0, 0 }, 220, 220 },
+    { 2, { 0, 0, 0 }, 221, 221 },
+    { 2, { 0, 0, 0 }, 224, 224 },
+    { 2, { 0, 0, 0 }, 205, 205 },
+    { 2, { 0, 0, 0 }, 206, 206 },
+    { 2, { 0, 0, 0 }, 207, 207 },
+    { 2, { 0, 0, 0 }, 202, 202 },
+    { 2, { 0, 0, 0 }, 106, 106 },
+    { 2, { 0, 0, 0 }, 307, 307 },
+    { 2, { 0, 0, 0 }, 308, 308 },
+    { 2, { 0, 0, 0 }, 220, 220 },
+    { 2, { 0, 0, 0 }, 222, 222 },
+};
+#endif
+
 /* v limited to -lim..lim.
    Both games. */
 s16 S16_ClampAbs(s16 v, s16 lim) {

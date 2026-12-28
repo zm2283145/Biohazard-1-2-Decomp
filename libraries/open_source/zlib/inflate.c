@@ -20,6 +20,10 @@ uInt D_005FAB70[19] = {
 };
 #define border D_005FAB70
 
+uInt inflate_mask[17] = {
+    0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 0x1FFF, 0x3FFF, 0x7FFF, 0xFFFF,
+};
+
 /* inflate_blocks_new: allocates the block state, its huft space and the
  * window (w bytes); c is the check function (adler32, or NULL for raw). */
 // src: MH2 0x00753C10

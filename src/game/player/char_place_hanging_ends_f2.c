@@ -7,6 +7,12 @@
 #include "common.h"
 #include "char_place_hanging_ends_f2.h"
 
+Vec3 D_0071D5F0[3] = {
+    { 0.0f, -10.6f, 10.5f },
+    { 0.0f, -31.4f, 10.5f },
+    { 0.0f, 0.0f, 9.1835e-41f },
+};
+
 /* Places the ends of four parts that hang from two bones, and keeps them out of the body.
    File 2 only. */
 void Char_PlaceFourHangingEnds(ActorF2 *o) {

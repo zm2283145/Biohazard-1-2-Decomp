@@ -335,9 +335,12 @@ READ_ONLY_START = 128
 def linked_alignment(path, section, overlay=False):
     """The alignment the games' linker gave `section` of a compiled object."""
     align = section_alignments(path).get(section, 1)
+    is_mwcc = Path(path).is_file() and b"MW MIPS C Compiler" in Path(path).read_bytes()
     raised = (".rodata", ".data", ".sdata") if overlay else (".rodata",)
-    if section.startswith(raised) and b"MW MIPS C Compiler" in Path(path).read_bytes():
+    if section.startswith(raised) and is_mwcc:
         align = max(align, GAME_ALIGN)
+    elif section.startswith(".sdata") and is_mwcc:
+        align = max(align, 4)
     return align
 
 
@@ -472,6 +475,8 @@ def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs
         kept = []
         for start, end in gaps:
             align = follows.get(end, end_align if end == total else 0)
+            if align > 1 and (sub_vram + end) % align:
+                align = (sub_vram + end) & -(sub_vram + end)
             if end in starts and end - start == -(sub_vram + start) % READ_ONLY_START:
                 align = READ_ONLY_START
             at = bisect_right(used, start - 1)

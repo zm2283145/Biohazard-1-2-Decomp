@@ -22,6 +22,8 @@
 void BsUrlSet(void *work, char *url);
 void To_NetErrorDialog(s32);
 
+char gConnectionIdField[16] = "connection-id";
+
 /* Posts the user ID (the one typed in the page's form when it differs from the account's) and the connection ID to the
  * page's address. -1 when the form has no room for them.
  * File 1 JP/US + File 2 only.

@@ -135,3 +135,10 @@ void func_0060E340(DrawObjFull *o) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u8 D_0071E088[8] = {
+    0x20, 0, 0, 0, 0x2F, 1, 0x2F, 1,
+};

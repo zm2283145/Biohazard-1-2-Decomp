@@ -23,7 +23,6 @@ typedef struct SfdMpaHdr {
 } SfdMpaHdr;
 
 extern char sfmps_handler[];
-extern char sfmpv_handler[];
 const int sfana_frame_rates[10] = { 0, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000, 0 };
 const int sfcre_aau_ch[4] = { 2, 2, 2, 1 };
 const int sfana_mpa_sfreqs[4] = { 44100, 48000, 32000, 0 };
@@ -55,6 +54,41 @@ int sfcre_AnalyMpv(unsigned char *buf, int size, SfdAnaInf *inf);
 SfdMpaHdr sfcre_aauhdr = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+
+int SFADXT_Finish();
+int SFADXT_Init();
+int SFADXT_Pause();
+int SFADXT_Seek();
+int SFADXT_Standby();
+int SFADXT_Start();
+int SFADXT_Stop();
+void SFADXT_AddRead();
+void SFADXT_AddWrite();
+void SFADXT_ExecServer();
+void SFADXT_GetRead();
+void SFADXT_GetWrite();
+void Sofdec_audio_create_or_reuse_ADXT_and_install_child_interface_candidate();
+void Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate();
+
+SfdTrnFn sfadx_handler[14] = {
+    SFADXT_Init, SFADXT_Finish, SFADXT_ExecServer,
+    Sofdec_audio_create_or_reuse_ADXT_and_install_child_interface_candidate,
+    Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate, SFADXT_Standby, SFADXT_Start, SFADXT_Stop,
+    SFADXT_Pause, SFADXT_GetWrite, SFADXT_AddWrite, SFADXT_GetRead, SFADXT_AddRead, SFADXT_Seek,
+};
+
+#ifdef VERSION_F2
+char sfmpv_handler[56] = {
+    -24, -66, 22, 0, -48, -65, 22, 0, -16, -65, 22, 0, 88, -12, 22, 0, -8, -7, 22, 0, -128, -5, 22, 0, -120, -5, 22,
+    0, -112, -5, 22, 0, -104, -5, 22, 0, -96, -5, 22, 0, -64, -5, 22, 0, -32, -5, 22, 0, -112, -3, 22, 0, -72, -2, 22,
+    0,
+};
+#else
+char sfmpv_handler[56] = {
+    104, -65, 22, 0, 80, -64, 22, 0, 112, -64, 22, 0, -40, -12, 22, 0, 120, -6, 22, 0, 0, -4, 22, 0, 8, -4, 22, 0, 16,
+    -4, 22, 0, 24, -4, 22, 0, 32, -4, 22, 0, 64, -4, 22, 0, 96, -4, 22, 0, 16, -2, 22, 0, 56, -1, 22, 0,
+};
+#endif
 
 /* Clears the description of a stream. */
 // src: DW4 src/cri/sfdana.c sfcre_SetDflCreInf

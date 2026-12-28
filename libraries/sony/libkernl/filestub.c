@@ -268,6 +268,10 @@ volatile int _sceFs_q[32] = {
 int _fs_semid = -1;
 #endif
 
+#ifdef VERSION_F2
+unsigned int _fs_rcv_bufdbl = 0;
+#endif
+
 // src: DW4 src/sony/libkernl/filestub.c new_iob
 _sceFsIob *new_iob(void)  {
     _sceFsIob *io;

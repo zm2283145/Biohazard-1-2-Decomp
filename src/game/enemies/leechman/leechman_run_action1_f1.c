@@ -40,6 +40,39 @@ s32 get_first_room_owner(u16 room);
 s32 Leechman_FindTargetOrItem(void *o);
 s8 Leechman_GetRememberedPlayer(Thing *t);
 
+typedef void (*EnemyStep)(Thing *t);
+
+void Leechman_GlideStep();
+void Leechman_IdleStep();
+void Leechman_LeaveRoomStep();
+void Leechman_ListenStep();
+void Leechman_LungeStep();
+void Leechman_TakeItemStep();
+void Leechman_TurnInPlaceStep();
+void Leechman_TurnWhileIdleStep();
+void Leechman_WaitStep();
+void Leechman_WalkAlongRouteStep();
+
+/* Movement. */
+EnemyStep D_006D6F40[16] = {
+    Leechman_IdleStep,
+    Leechman_ListenStep,
+    (EnemyStep)Leechman_TurnWhileIdleStep,
+    Leechman_WalkAlongRouteStep,
+    Leechman_WaitStep,
+    Leechman_ChaseTarget,
+    Leechman_TurnInPlaceStep,
+    Leechman_LungeStep,
+    Leechman_ChaseItem,
+    Leechman_ReachItem,
+    Leechman_TakeItemStep,
+    Leechman_WalkToPoint,
+    (EnemyStep)Leechman_LeaveRoomStep,
+    (EnemyStep)Leechman_UseDoorAction29,
+    (EnemyStep)Leechman_StrikeDoor,
+    Leechman_GlideStep,
+};
+
 /* Action 1. Updates target awareness, checks whether it should leave the room, and runs its movement step.
    File 1 only. */
 void Leechman_RunAction1(Thing *t) {

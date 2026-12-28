@@ -1922,6 +1922,10 @@ u8 D_005F10A0[16] = {
     0x20, 0, 0, 0, 0, 0, 0, 0, 0x4E, 0x6F, 0x31, 0, 0, 0, 0, 0,
 };
 
+char D_005F2B40[16] =
+    " 0 \0\0\0\0\0"
+    " 1 ";
+
 /* Draws the windows for choosing and confirming the player's ID and handle name: their rows of text ("ID:", "HN:",
    and 未登録, "not registered", for an empty one), then the status line.
    The status line's style and text are in the table's next entry.
@@ -2505,3 +2509,6 @@ char **D_005DE1E0[4] = {
 };
 
 char D_005F2A18[] = "%s %s";
+
+extern char D_005F2B48[], D_005F2B50[];
+char *D_005DF1F8[3] = { D_005F2B40, D_005F2B48, D_005F2B50 };

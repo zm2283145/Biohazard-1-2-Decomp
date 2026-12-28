@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > timer.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/timer.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -593,3 +593,13 @@ int SetTimerHandler(int id, u_long schedule, TimerHandler handler, void *arg)  {
     }
     return result;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_D_001ED980_f2_0[2] __asm__("D_001ED980") __attribute__((section(".data.D_001ED980"))) = {
+    0x00000000U, 0xFFFFFFFFU,
+};
+#else
+unsigned int __tbl_D_001ED980_f1_0[2] __asm__("D_001ED980") __attribute__((section(".data.D_001ED980"))) = {
+    0x00000000U, 0xFFFFFFFFU,
+};
+#endif

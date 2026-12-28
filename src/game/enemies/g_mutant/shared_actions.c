@@ -599,3 +599,11 @@ void GMutant_RunPendingCues(Thing *t) {
         }
     }
 }
+
+#ifdef VERSION_F2
+#undef D_006E0650
+u16 D_006E0650[14] = {
+    17, 10, 19, 10, 21, 10, 0x7FFF,
+    18, 10, 20, 10, 22, 10, 0x7FFF,
+};
+#endif

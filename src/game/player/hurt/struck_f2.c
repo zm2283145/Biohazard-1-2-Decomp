@@ -26,6 +26,13 @@ Vec3 D_00719120 = {
     0.0f, 0.0f, 1.0f,
 };
 
+FlightDef gFlightDefs[4] = {
+    { 4.0f, 250.0f, 1.5f, 0.1f, 16.0f },
+    { 4.0f, 250.0f, 1.5f, 0.1f, 16.0f },
+    { 4.0f, 150.0f, 2.5f, 0.1f, 16.0f },
+    { 4.0f, 150.0f, 2.5f, 0.1f, 16.0f },
+};
+
 /* A character is hit.
 
    What the player sees: the character flinches toward or away from the blow. A light hit is a stagger; a hard hit

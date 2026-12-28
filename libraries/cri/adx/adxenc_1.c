@@ -113,3 +113,9 @@ int ADXKEY_GetNextKey(unsigned short *x, unsigned short *mul, unsigned short *ad
     *x = *x * *mul + *add;
     return 0;
 }
+
+#ifndef VERSION_F2
+unsigned int __tbl_D_001FACD0_f1_0[2] __asm__("D_001FACD0") __attribute__((section(".data.D_001FACD0"))) = {
+    0x00000000U, (unsigned int)D_0021CA20,
+};
+#endif

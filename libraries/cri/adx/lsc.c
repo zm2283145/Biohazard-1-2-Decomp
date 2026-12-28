@@ -43,6 +43,8 @@ char D_0021F0D8[64] = "E0013: '%s' is different from entry file name.(LSC_ExecSe
 
 char D_0021F118[24] = "E0007: lsc->fp=NULL\n";
 
+char D_0021F058[40] = "E0012: Can not find stream ID =%d\n";
+
 /* Takes a free list that feeds the stream joint sj; reading goes on when its data falls under 80% of its size. 0 on
    an error. */
 // src: DW4 src/cri/lsc.c LSC_Create

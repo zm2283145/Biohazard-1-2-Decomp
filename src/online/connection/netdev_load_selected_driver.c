@@ -8,13 +8,11 @@
 
 extern NetDevice *CurDevice;
 extern s32 Device_driver_rollbacked;
-extern s32 INET_ATERMAS_LOCATION;
 extern s32 INET_ATERMCS_LOCATION;
 extern s32 INET_AVEDHCP_LOCATION;
 extern s32 INET_AVEPPP_LOCATION;
 extern s32 INET_AVE_WRAPM_LOCATION;
 extern s32 INET_CXTMDM_LOCATION;
-extern s32 INET_DEVGLUE_LOCATION;
 extern s32 INET_MINIJPS2_LOCATION;
 extern s32 INET_OSTMDM_A_LOCATION;
 extern s8 LoadedDeviceType;
@@ -30,6 +28,37 @@ int sceSifSearchModuleByName();
 u32 INET_USBSRCH_LOCATION[4] = {
     0x008249C0U, 0x008249F0U, 0x00824A20U, 0x00824A50U,
 };
+#endif
+
+#ifdef VERSION_F2
+s32 INET_DEVGLUE_LOCATION = 0x7D7400;
+#else
+u32 INET_LANEGG_LOCATION = 0x00824AE0U;
+#endif
+
+#ifdef VERSION_F2
+s32 INET_ATERMAS_LOCATION = 0x7D7490;
+
+s32 INET_CXTMDM_LOCATION = 0x7D7250;
+
+s32 INET_AVEDHCP_LOCATION = 0x7D73D0;
+#else
+s32 INET_ATERMAS_LOCATION = 0x824B10;
+#endif
+
+#ifndef VERSION_F2
+unsigned int gAqHandle[2] = {
+    0x008B49C0U, 0x008248D0U,
+};
+#endif
+
+#ifdef VERSION_F2
+u32 D_0024ABAC = 0x007D74F0U;
+#endif
+
+#ifndef VERSION_F2
+#undef INET_DEVGLUE_LOCATION
+u32 INET_DEVGLUE_LOCATION = 0x00824A80U;
 #endif
 
 /* Unloads the USB device searcher and loads the modules the selected device needs: for a modem or another PPP
@@ -96,3 +125,13 @@ int DeviceLoadDriver(void) {
     }
     return 1;
 }
+
+#ifdef VERSION_F2
+s32 INET_ATERMCS_LOCATION = 0x7D74C0;
+#else
+s32 INET_ATERMCS_LOCATION = 0x824B40;
+#endif
+
+#ifndef VERSION_F2
+s32 INET_MINIJPS2_LOCATION = 0x00824B70;
+#endif

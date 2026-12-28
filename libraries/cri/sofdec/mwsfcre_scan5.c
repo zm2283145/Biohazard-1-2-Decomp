@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfcre_scan5.c */
 /* CRI Sofdec player, creation: making a player.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfcre.c. */
@@ -37,6 +37,61 @@ struct LscObj *LSC_Create(SfdSj *sj);
 void LSC_SetStmHndl(struct LscObj *lsc, void *stm);
 void MWSFCRE_SetCondSfd(MwsfdPly *ply, MwsfdCreInf *cprm, int dispCycle, int dispLatency);
 void MWSFTAG_InitTagInf(void *hn);
+
+#ifndef VERSION_F2
+int mwSfdGetOutVol();
+#endif
+int mwPlyExecSvrHndl();
+int mwSfdGetOutPan();
+int mwSfdGetStat();
+void mwPlyStartFname();
+void mwSfdGetTime();
+void mwSfdSetOutPan();
+void mwSfdSetOutVol();
+void mwSfdStartMem();
+void mwSfdStop();
+void mwsfsvr_VsyncProc();
+#ifdef VERSION_F2
+void func_001601B8();
+#endif
+
+#ifdef VERSION_F2
+MwsfdPlyVtbl mwsfd_if = {
+    { 0, 0, 0 },
+    (void (*)(void))mwsfsvr_VsyncProc,
+    (int (*)(MwsfdPly *ply))mwPlyExecSvrHndl,
+    (void (*)(MwsfdPly *ply))mwSfdDestroy,
+    (void (*)(MwsfdPly *ply, char *fname))mwPlyStartFname,
+    (void (*)(MwsfdPly *ply))mwSfdStop,
+    (int (*)(MwsfdPly *ply))mwSfdGetStat,
+    (void (*)(MwsfdPly *ply, int *count, int *unit))mwSfdGetTime,
+    (void (*)(MwsfdPly *ply, int sw))mwSfdPause,
+    (void (*)(MwsfdPly *ply, int vol))mwSfdSetOutVol,
+    (int (*)(MwsfdPly *ply))func_001601B8,
+    (void (*)(MwsfdPly *ply, int channel, int pan))mwSfdSetOutPan,
+    (int (*)(MwsfdPly *ply, int channel))mwSfdGetOutPan,
+    (void (*)(MwsfdPly *ply, SfdSj *sj))mwSfdStartSj,
+    (void (*)(MwsfdPly *ply, char *buf, int size))mwSfdStartMem,
+};
+#else
+MwsfdPlyVtbl mwsfd_if = {
+    { 0, 0, 0 },
+    (void (*)(void))mwsfsvr_VsyncProc,
+    (int (*)(MwsfdPly *ply))mwPlyExecSvrHndl,
+    (void (*)(MwsfdPly *ply))mwSfdDestroy,
+    (void (*)(MwsfdPly *ply, char *fname))mwPlyStartFname,
+    (void (*)(MwsfdPly *ply))mwSfdStop,
+    (int (*)(MwsfdPly *ply))mwSfdGetStat,
+    (void (*)(MwsfdPly *ply, int *count, int *unit))mwSfdGetTime,
+    (void (*)(MwsfdPly *ply, int sw))mwSfdPause,
+    (void (*)(MwsfdPly *ply, int vol))mwSfdSetOutVol,
+    (int (*)(MwsfdPly *ply))mwSfdGetOutVol,
+    (void (*)(MwsfdPly *ply, int channel, int pan))mwSfdSetOutPan,
+    (int (*)(MwsfdPly *ply, int channel))mwSfdGetOutPan,
+    (void (*)(MwsfdPly *ply, SfdSj *sj))mwSfdStartSj,
+    (void (*)(MwsfdPly *ply, char *buf, int size))mwSfdStartMem,
+};
+#endif
 
 /* Creates a movie player: finds a free handle, builds its Sofdec decoder, stream joints, stream manager, command
    list, effects and tag handles, and returns it (null with the reason printed when any step fails). The same code as

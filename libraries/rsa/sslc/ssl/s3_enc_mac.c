@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > s3_enc_mac.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (s3_enc.c).
    SSL 3's key block derivation, handshake hash and record MAC. */
@@ -228,3 +228,23 @@ int send;
 
     return (md_size);
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_ssl3_pad_1_f2_0[12] __asm__("ssl3_pad_1") __attribute__((section(".data.ssl3_pad_1"))) = {
+    0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U,
+    0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U,
+};
+unsigned int __tbl_ssl3_pad_2_f2_1[12] __asm__("ssl3_pad_2") __attribute__((section(".data.ssl3_pad_2"))) = {
+    0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU,
+    0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU,
+};
+#else
+unsigned int __tbl_ssl3_pad_1_f1_0[12] __asm__("ssl3_pad_1") __attribute__((section(".data.ssl3_pad_1"))) = {
+    0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U,
+    0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U, 0x36363636U,
+};
+unsigned int __tbl_ssl3_pad_2_f1_1[12] __asm__("ssl3_pad_2") __attribute__((section(".data.ssl3_pad_2"))) = {
+    0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU,
+    0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU, 0x5C5C5C5CU,
+};
+#endif

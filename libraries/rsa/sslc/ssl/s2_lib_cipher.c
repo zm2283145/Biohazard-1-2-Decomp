@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > s2_lib_cipher.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (s2_lib.c).
    ssl2_get_cipher_by_char: finds an SSL 2 cipher by its three wire bytes, sorting the table on first use. */
@@ -73,10 +73,12 @@
 extern SSL_CIPHER ssl2_ciphers[8];
 
 /* match: the donor's function statics, at the game's addresses */
-extern int D_00718BBC;
 
 /* 1 until the table is sorted */
 extern SSL_CIPHER *D_00720800[];
+
+/* Set until the first SSL 2 cipher lookup (s2_lib_cipher.c) has sorted its list. */
+int D_00718BBC = 1;
 
 /* This function needs to check if the ciphers required are actually
  * available */

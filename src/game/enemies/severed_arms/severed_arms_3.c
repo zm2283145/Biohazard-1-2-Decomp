@@ -49,6 +49,63 @@ KnockDef D_006FFEE8[2] __attribute__((aligned(8))) = {
     { -8000, -3750, 6 },
 };
 
+#ifdef VERSION_F2
+typedef struct {
+    s8 bank;
+    u8 pad1[7];
+    s16 frame1;
+    s16 frame0;
+} CategoryMot12F2;
+#else
+typedef struct {
+    s8 bank;
+    u8 pad1[7];
+    s16 frame1;
+    s16 frame0;
+} CategoryMot12F1;
+#endif
+
+#ifdef VERSION_F2
+CategoryMot12F2 D_00740D30[11] = {
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 102, 102 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 110, 110 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 111, 111 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 112, 112 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 113, 113 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 114, 114 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 115, 115 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 120, 120 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 121, 121 },
+};
+#else
+CategoryMot12F1 D_006FFF30[11] = {
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 100, 100 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 101, 101 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 102, 102 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 110, 110 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 111, 111 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 112, 112 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 113, 113 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 114, 114 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 115, 115 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 120, 120 },
+    { 2, { 0, 0, 0, 0, 0, 0, 0 }, 121, 121 },
+};
+#endif
+
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_006FFF00[] = {
+    { { 0.0f, 30.0f, 30.0f }, 30.0f, 3 },
+    { { 0.0f,  0.0f,  0.0f }, -1.0f, 0 },
+};
+
 /* Runs the severed arms for one frame: they answer a hit, run their action, move by their motion and tell the other
    players when their action changed.
    Both games. */

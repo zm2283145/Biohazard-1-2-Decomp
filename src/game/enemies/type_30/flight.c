@@ -455,8 +455,8 @@ s32 Type30_PickFreeSlot(Enemy *t) {
 #endif
 
 typedef union {
-    u128 packed;
     s32 bone[4];
+    u128 packed;
 } PartnerBones;
 
 extern PartnerBones D_006DAE00;
@@ -740,3 +740,12 @@ void Type30_FallFromTarget(Enemy *t) {
         break;
     }
 }
+
+#ifdef VERSION_F2
+#undef f2_D_0071CC40
+void (*f2_D_0071CC40[4])() = { (void (*)())0x8, (void (*)())0x5, (void (*)())0x9, (void (*)())0x6 };
+#endif
+
+#ifndef VERSION_F2
+PartnerBones D_006DAE00 = { { 8, 5, 9, 6 } };
+#endif

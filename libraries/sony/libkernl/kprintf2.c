@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > kprintf2.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, CC0; its author also gave permission): src/sony/libkernl/kprintf2.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -15,6 +15,10 @@ typedef char *va_list;
 extern void (*putchar_hook)(int c);
 
 void printfloat(double value);
+
+void serialPutchar();
+
+void (*putchar_hook)(int c) = (void (*)(int c))serialPutchar;
 
 // src: DW4 src/sony/libkernl/kprintf2.c kvprintf
 void kvprintf(const char *fmt, va_list ap)  {

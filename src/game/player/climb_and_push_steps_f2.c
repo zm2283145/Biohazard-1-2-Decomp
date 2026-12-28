@@ -17,6 +17,12 @@ const char D_00752EE0[] = "%08x : Box04A: nboEndOshi      PLID %02d %s\n";
 
 const char D_00752F10[] = "%08x : Box04A: nboStartMove    PLID %02d %s\n";
 
+s16 D_006E77E0[8] = {
+    8244, 8245, 8246, 8247, 8248, 8246, 0, 0,
+};
+
+const char D_00752B58[] = " ";
+
 /* Steps 0x13 and 0x47: walks to its spot at an object and climbs over the low or the high one.
    Runs as entries 19 and 71 of the table that Char_RunKindStep reads.
    Name: worked out from what it does.

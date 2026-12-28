@@ -169,6 +169,10 @@ void Zombie_SetWait();
 void Enemy_Wither(Thing *t);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 motion);
 
+u8 D_006D54D0[24] = {
+    0x10, 0, 0, 0, 0x93, 3, 0x93, 3, 0x10, 0, 0, 0, 0x95, 3, 0x95, 3, 0x10, 0, 0, 0, 0x94, 3, 0x94, 3,
+};
+
 /* Starts the moving room effects of one of two rooms in the scenario "Outbreak": mode 0 is room 23 (eight scrolling
    effects), mode 1 is room 20 (seven effects that follow along). The two part names count rooms in hex: 0x17 is 23
    and 0x14 is 20. A room script op and the event scenes (Msg_RunEffects) start it; the player sees the room's

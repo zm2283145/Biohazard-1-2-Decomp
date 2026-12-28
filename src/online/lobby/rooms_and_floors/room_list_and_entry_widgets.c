@@ -225,6 +225,12 @@ u32 D_005DCDA0[20] = {
 };
 #endif
 
+#ifndef VERSION_F2
+char **D_005DE250[4] = {
+    (char **)0x23b4b0, (char **)0x23b4b4, (char **)0x23b4b8, (char **)0x23b4bc,
+};
+#endif
+
 /* The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor
    (update_room_scenario_icon); the page's table widgets last. Gives up when the widgets run out.
    File 1 JP/US + File 2 only.

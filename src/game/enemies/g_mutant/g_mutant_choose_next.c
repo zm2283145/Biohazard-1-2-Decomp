@@ -23,6 +23,44 @@ extern Vec4f **D_006F4CF4[];
 s32 get_first_room_owner(u16 slot);
 void Enemy_ForgetTargets(Thing *t);
 
+#ifndef VERSION_F2
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+#endif
+
+#ifndef VERSION_F2
+ActorHitSphere D_006DF540[] = {
+    { { 0.0f,   0.0f,  20.0f },  40.0f, 53 },
+    { { 0.0f, -50.0f, -40.0f }, 110.0f, 55 },
+    { { 0.0f,   0.0f,   0.0f },  40.0f, 22 },
+    { { 0.0f,   0.0f,   0.0f },  90.0f, 26 },
+    { { 0.0f,   0.0f,   0.0f },  50.0f, 34 },
+    { { 0.0f, -30.0f,   0.0f },  80.0f,  8 },
+    { { 0.0f,   0.0f,   0.0f },  -1.0f,  0 },
+};
+
+Vec4f D_006DF5D0 = { { 0.0f, 0.0f, 0.0f, 100.0f } };
+
+u32 D_006DF6B0[4] = {
+    0x00000000U, 0x42700000U, 0xC1A00000U, 0x42480000U,
+};
+
+u32 D_006DF6C0[4] = {
+    0x00000000U, 0x43200000U, 0xC1A00000U, 0x43160000U,
+};
+
+u32 D_006DF6D0[4] = {
+    0x00000000U, 0x43480000U, 0xC1A00000U, 0x433E0000U,
+};
+
+u32 D_006DF6E0[4] = {
+    (u32)D_006DF6B0, (u32)D_006DF6C0, (u32)D_006DF6D0, 0x00000000U,
+};
+#endif
+
 /* Picks the next action, with its shadow and drawing values back to normal: action 5 when its follow timer is set,
    else action 1 with nothing remembered about the players.
    Both games. */
@@ -78,3 +116,8 @@ s32 GMutant_CanAct(Thing *t) {
     }
     return 1;
 }
+
+#ifndef VERSION_F2
+#undef D_006DF500
+void (*D_006DF500[14])() = { (void (*)())0x500001, (void (*)())0xff13ff00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL };
+#endif

@@ -25,6 +25,19 @@ When the game runs them: each step and piece function here runs every frame the 
 #include "shared_actions_f2_names.h"
 #endif
 
+TentacleAttachNode gTentacleAttachNodes[10] = {
+    { 11, { -15.0f,   0.0f,  20.0f } },
+    { 11, {  15.0f,   0.0f,  20.0f } },
+    { 10, {   0.0f,   0.0f,  25.0f } },
+    { 11, { -15.0f,   0.0f, -20.0f } },
+    { 11, {  15.0f,   0.0f, -20.0f } },
+    { 10, {   0.0f,   0.0f, -25.0f } },
+    {  7, {  -5.0f, -10.0f, -20.0f } },
+    {  4, {   5.0f, -10.0f, -20.0f } },
+    {  8, {   0.0f,   0.0f, -20.0f } },
+    {  5, {   0.0f,   0.0f, -20.0f } },
+};
+
 /* Action 2, step 0: the tentacle tip leaps at its target. It winds up (animation 5), then jumps (animation 6). From
  frame 20 of the jump (two thirds of a second in, at 30 a second), touching a player lets it cling on (action 2,
    step 1). If the jump ends with no hold it waits (action 1, step 3).

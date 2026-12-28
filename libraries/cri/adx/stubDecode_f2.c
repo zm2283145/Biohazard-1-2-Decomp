@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > stubDecode_f2.c */
 /* main: Sony and C runtime library code (medius). */
 #define D_0048C49C D_001F1F40
@@ -22,3 +22,7 @@ int NetISetBufferSize(int a0, int a1) {
     D_0048C4A0 = a1;
     return 0;
 }
+
+unsigned int __tbl_D_001F1F40_f2_0[2] __asm__("D_001F1F40") __attribute__((section(".data.D_001F1F40"))) = {
+    0x00000000U, 0x00000000U,
+};

@@ -60,3 +60,10 @@ s32 File_Write(const char *name, const void *buf, s32 size) {
     adxm_unlock_counted();
     return 1;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gFlDiscDevice[8] = "cdrom0:";
+
+char gFlDiscFileVersion[16] = ";1";

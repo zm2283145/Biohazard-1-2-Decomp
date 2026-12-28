@@ -484,3 +484,54 @@ void func_0062ECA0(Thing *t) {
     m[14] = t->pos[2];
 }
 #pragma pop
+
+void Licker_ReachForTargetStep();
+void Licker_PounceStep();
+void Licker_HoldTargetStep();
+void Licker_RecoilStep();
+void Licker_RecoilFallStep();
+void Licker_KnockedOffSurfaceStep();
+void Licker_FallFromSurfaceStep();
+void Licker_RecoilAndFall();
+void Licker_ReviveStep();
+void func_005FB5D0();
+void Licker_LieDownStep();
+void Licker_ReviveOtherSideStep();
+void func_005FBA20();
+void Licker_HiddenSignalStep();
+void (*jtbl_0071D8C0[4])() = {
+    (void (*)())Licker_MeleeAttackStep,
+    (void (*)())Licker_ReachForTargetStep,
+    (void (*)())Licker_PounceStep,
+    (void (*)())Licker_HoldTargetStep,
+};
+
+void (*jtbl_0071D8D0[6])() = {
+    (void (*)())Licker_Flinch,
+    (void (*)())Licker_RecoilStep,
+    (void (*)())Licker_RecoilFallStep,
+    (void (*)())Licker_KnockedOffSurfaceStep,
+    (void (*)())Licker_FallFromSurfaceStep,
+    (void (*)())Licker_RecoilAndFall,
+};
+
+void (*jtbl_0071D8F0[9])() = {
+    (void (*)())Licker_FallDownStep,
+    (void (*)())Licker_ReviveStep,
+    (void (*)())func_005FB5D0,
+    (void (*)())Licker_LieStep,
+    (void (*)())Licker_LieDownStep,
+    (void (*)())Licker_ReviveOtherSideStep,
+    (void (*)())func_005FBA20,
+    (void (*)())Licker_LieOtherSideStep,
+    (void (*)())Licker_FadeOutStep,
+};
+
+void (*jtbl_0071D920[6])() = {
+    (void (*)())Licker_HiddenStepEmpty,
+    (void (*)())Licker_HiddenStepEmptyOne,
+    (void (*)())Licker_HiddenStepEmptyTwo,
+    (void (*)())Licker_HiddenStepEmptyThree,
+    (void (*)())Licker_HiddenSignalStep,
+    (void (*)())Licker_HideStep,
+};

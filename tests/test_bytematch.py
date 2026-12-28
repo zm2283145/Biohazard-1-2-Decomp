@@ -181,6 +181,55 @@ class ReportTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     bytematch.validate(doc)
 
+    def test_cross_program_and_unused_data_units(self):
+        rows = [function("one", "shared")]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pooled = "src/online/lobby/menus/room_search.c"
+            exported = "src/game/sound/scenario_sebank_tables_f1.c"
+            reader = "src/engine/sound/sebank.c"
+            dead = "src/menus/in_game/game_table_data_f1.c"
+            for source in (pooled, exported, reader, dead, rows[0]["source"]):
+                (root / source).parent.mkdir(parents=True, exist_ok=True)
+                (root / source).write_text("/* unit */\n")
+            with patch("folders.ROOT", root), patch("bytematch.ROOT", root):
+                complete_sources = {("main", rows[0]["source"]), ("netwk", pooled), ("main", reader)}
+                main_tables = [dict(source=pooled, section=".sdata", address=0x2000, size=16, cross_module="netwk")]
+                game_tables = [
+                    dict(source=exported, section=".data", address=0x3000, size=32, cross_module="main", reader=reader),
+                    dict(source=dead, section=".data", address=0x3020, size=16, unused=True),
+                ]
+                units = (units_for("main", rows, 16, 16, tables=main_tables, data_start=0x2000,
+                                   complete_sources=complete_sources)
+                         + units_for("game", [], 0, 48, tables=game_tables, data_start=0x3000,
+                                     complete_sources=complete_sources))
+                doc = report(units)
+                bytematch.validate(doc)
+                m = doc["measures"]
+                self.assertEqual((m["total_data"], m["matched_data"], m["complete_data"]), ("64", "64", "64"))
+                by_name = {u["name"]: u for u in doc["units"]}
+                self.assertIn("cross_program", by_name[f"main/cross_program/{pooled}"]["metadata"]["progress_categories"])
+                self.assertIn("cross_program", by_name[f"game/cross_program/{exported}"]["metadata"]["progress_categories"])
+                self.assertIn("unused_data", by_name[f"game/unused_data/{dead}"]["metadata"]["progress_categories"])
+                # Incomplete pooled owner or incomplete reader must be rejected
+                with self.assertRaises(ValueError):
+                    units_for("main", rows, 16, 16, tables=main_tables, data_start=0x2000,
+                              complete_sources={("main", rows[0]["source"]), ("main", reader)})
+                with self.assertRaises(ValueError):
+                    units_for("game", [], 0, 48, tables=game_tables, data_start=0x3000,
+                              complete_sources={("main", rows[0]["source"]), ("netwk", pooled)})
+                # Conflicting flags or code-owning source marked unused must be rejected
+                with self.assertRaises(ValueError):
+                    units_for("game", [], 0, 16,
+                              tables=[dict(source=dead, section=".data", address=0x3000, size=16,
+                                           cross_module="main", reader=reader, unused=True)],
+                              data_start=0x3000, complete_sources=complete_sources)
+                with self.assertRaises(ValueError):
+                    units_for("main", rows, 16, 16,
+                              tables=[dict(source=rows[0]["source"], section=".data", address=0x2000, size=16,
+                                           unused=True)],
+                              data_start=0x2000, complete_sources=complete_sources)
+
     def test_partial_file(self):
         rows = [function("one", "shared"), function("two", "draft"), function("three", "skipped")]
         doc = report(units_for("main", rows, 64, 32))

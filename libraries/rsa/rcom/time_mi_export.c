@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > time_mi_export.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (time_mi_export.c). time_mi_export: formats a time as a
    Gregorian date, with BIGNUM arithmetic for the 64-bit seconds: kind 1 UTCTime "YYMMDDhhmmssZ" (14 bytes with the
@@ -263,3 +263,9 @@ int bufLen;
 end:
     return ret;
 }
+
+char D_0071F870[32] = "%02ld%02ld%02ld%02ld%02ld%02ldZ";
+
+char D_0071F890[80] =
+    "%04ld%02ld%02ld%02ld%02ld%02ld.%ldZ\0\0\0\0\0"
+    "%04ld:%02ld:%02ld:%02ld:%02ld:%02ld";

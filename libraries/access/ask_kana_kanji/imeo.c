@@ -123,6 +123,18 @@ void kouho_set_num();
 int sstrtom();
 void trans_roman();
 
+#ifndef VERSION_F2
+u8 D_005E8248[11] = {
+    0x20, 0x20, 0x8E, 0x63, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0,
+};
+#endif
+
+#ifdef VERSION_F2
+u32 D_005E6D58[2] = {
+    0x638E2020U, 0x20202020U,
+};
+#endif
+
 /* True for the characters that are punctuation. */
 // src: MH1 0x00245C20
 int is_kuten(int c) {

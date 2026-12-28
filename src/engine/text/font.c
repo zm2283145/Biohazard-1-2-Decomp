@@ -43,7 +43,6 @@ typedef struct {
 #define FONT_GLYPHS 0x200
 #endif
 
-extern FontInfo D_00216A80[];
 extern u32 D_00239F78[2];       /* DMA addresses of the two packet buffers */
 extern u8 D_002C0FC0[PACKET_BYTES];
 extern u8 D_0029CE40[PACKET_BYTES];
@@ -119,6 +118,137 @@ extern u8 D_002E5140[0x9180];
 extern u16 D_003065E4[];
 extern u8 D_003065BA[];
 extern u8 D_003065BB[];
+
+#ifdef VERSION_F2
+extern unsigned char D_0023DBE0[];
+extern unsigned char D_0023DC00[];
+extern unsigned char D_0023DC20[];
+extern unsigned char D_0023DC40[];
+extern unsigned char D_0023DC60[];
+extern unsigned char D_0023DC80[];
+extern unsigned char D_0023DCA0[];
+extern unsigned char D_0023DCC0[];
+extern unsigned char D_0023DCE0[];
+#endif
+
+#ifndef VERSION_F2
+char D_00231CD0[32] = "DATA\\ROM\\FONT\\SCE20I22.GF";
+
+char D_00231CF0[32] = "DATA\\ROM\\FONT\\SCE20I22.BN";
+
+char D_00231D10[32] = "DATA\\ROM\\FONT\\SCE20I22.NEC";
+
+char D_00231D30[32] = "DATA\\ROM\\FONT\\SCE20I22.NE1";
+
+char D_00231D50[32] = "DATA\\ROM\\FONT\\S20RM04.BIN";
+
+char D_00231D70[32] = "DATA\\ROM\\FONT\\S20RM16.BIN";
+
+char D_00231D90[32] = "DATA\\ROM\\FONT\\S20LE04.BIN";
+
+char D_00231DB0[32] = "DATA\\ROM\\FONT\\D20GO04.BIN";
+
+char *D_00216C20[8] = {
+    (char *)D_00231CD0, (char *)D_00231CF0, (char *)D_00231D10, (char *)D_00231D30, (char *)D_00231D50,
+    (char *)D_00231D70, (char *)D_00231D90, (char *)D_00231DB0,
+};
+
+char D_00231DD0[264] = "\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201"
+    "\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201"
+    "\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201\246\201@\201I"
+    "\201h\201\224\201\220\201\223\201\225\201f\201i\201j\201\226\201{\201C\201|\201D\201^\202O\202P"
+    "\202Q\202R\202S\202T\202U\202V\202W\202X\201F\201G\201\203\201\201\201\204\201H\201\227\202`\202a"
+    "\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t"
+    "\202u\202v\202w\202x\202y\201m\201\217\201n\201O\201Q\201e\202\201\202\202\202\203\202\204\202"
+    "\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202"
+    "\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201o\201b\201p\201`"
+    "\201E";
+#endif
+
+unsigned int D_00239F70[2] = {
+    (unsigned int)D_002EE2C0, (unsigned int)D_002E5140,
+};
+
+unsigned int D_00239F78[2] = {
+    (unsigned int)D_002C0FC0, (unsigned int)D_0029CE40,
+};
+
+#ifdef VERSION_F2
+char *D_0021C4E0[12] = {
+    (char *)D_0023DBE0, (char *)D_0023DC00, (char *)D_0023DC20, (char *)D_0023DC40, (char *)D_0023DC60,
+    (char *)D_0023DC80, (char *)D_0023DCA0, (char *)D_0023DCC0, (char *)D_0023DCE0, NULL, NULL, NULL,
+};
+#endif
+
+#ifdef VERSION_F2
+unsigned char D_0023DBE0[32] = "DATA\\ROM\\FONT\\SCE20I22.GF";
+
+unsigned char D_0023DC00[32] = "DATA\\ROM\\FONT\\SCE20I22.BN";
+
+unsigned char D_0023DC20[32] = "DATA\\ROM\\FONT\\SCE20I22.NEC";
+
+unsigned char D_0023DC40[32] = "DATA\\ROM\\FONT\\SCE20I22.NE1";
+
+unsigned char D_0023DC60[32] = "DATA\\ROM\\FONT\\S20RM04.BIN";
+
+unsigned char D_0023DC80[32] = "DATA\\ROM\\FONT\\S20RM16.BIN";
+
+unsigned char D_0023DCA0[32] = "DATA\\ROM\\FONT\\D20LE04.BIN";
+
+unsigned char D_0023DCC0[32] = "DATA\\ROM\\FONT\\D20GO04.BIN";
+
+unsigned char D_0023DCE0[32] = "DATA\\ROM\\FONT\\S20LE04.BIN";
+#endif
+
+#ifdef VERSION_F2
+extern unsigned char f2_D_001E8000[];
+extern unsigned char f2_D_0020A0C8[];
+extern unsigned char f2_D_00228400[];
+#else
+extern unsigned char D_001E8000[];
+extern unsigned char D_0020A0C8[];
+extern unsigned char D_00228400[];
+#endif
+
+u32 D_002169C0[16] = {
+    0x00190000U, 0x004C0033U, 0x33330066U, 0x3366334CU, 0x664C3380U, 0x66806666U, 0x99809966U, 0xFF80CC80U,
+    0xFF80FF80U, 0xFF80FF80U, 0xCC33FF80U, 0xCC66CC4CU, 0x994CCC80U, 0x99809966U, 0x66806666U, 0x00803380U,
+};
+
+u32 D_00216A00[16] = {
+    0xF02AF000U, 0xF080F055U, 0x33000000U, 0x33003300U, 0x66003300U, 0x66006600U, 0x99009900U, 0xFF00CC00U,
+    0xA080F080U, 0x00805080U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U,
+};
+
+u32 D_00216A40[16] = {
+    0xFF2EFF00U, 0xFF7FFF5FU, 0x33000000U, 0x33003300U, 0x66003300U, 0x66006600U, 0x99009900U, 0xFF00CC00U,
+    0xA080F080U, 0x00805080U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U, 0xFF80FF80U,
+};
+
+#ifdef VERSION_F2
+FontInfo D_00216A80[9] = {
+    { 0, 22, 0, 0, 256, (u8 *)D_002169C0, 2, 8836, 242, (s32)f2_D_0020A0C8, 0, 0, 0 },
+    { 0, 22, 0, 1, 0, (u8 *)D_002169C0, 2, 8836, 256, (s32)f2_D_00228400, 0, 0, 0 },
+    { 1, 22, 0, 1, 0, (u8 *)D_002169C0, 2, 7808, 256, (s32)f2_D_001E8000, 0, 0, 0 },
+    { 1, 22, 0, 1, 0, (u8 *)D_002169C0, 2, 4375, 256, 0x111700, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A00, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+    { 1, 20, 0, 1, 0, (u8 *)D_00216A00, 2, 7808, 256, (s32)f2_D_001E8000, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A40, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A40, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A00, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+};
+#else
+FontInfo D_00216A80[8] = {
+    { 0, 22, 0, 0, 256, (u8 *)D_002169C0, 2, 8836, 242, (s32)D_0020A0C8, 0, 0, 0 },
+    { 0, 22, 0, 1, 0, (u8 *)D_002169C0, 2, 8836, 256, (s32)D_00228400, 0, 0, 0 },
+    { 1, 22, 0, 1, 0, (u8 *)D_002169C0, 2, 7808, 256, (s32)D_001E8000, 0, 0, 0 },
+    { 1, 22, 0, 1, 0, (u8 *)D_002169C0, 2, 4375, 256, 0x111700, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A00, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+    { 1, 20, 0, 1, 0, (u8 *)D_00216A00, 2, 7808, 256, 0x1E8000, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A00, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+    { 1, 20, 1, 0, 256, (u8 *)D_00216A40, 2, 7808, 100, 0xBEA00, 0, 0, 0 },
+};
+#endif
 
 /* set_up_font_over_vram: set up font over graphics memory.
    Sets the font up over the VRAM block D_003065E4 holds, 0 when there is none.
@@ -2343,4 +2473,30 @@ u64 *append_atlas_glyph_sprite(u64 *p, s32 code, u32 color, s32 x, s32 y, s32 z,
     p[5] = (s64)x1 | ((s64)y1 << 16) | ((s64)z << 32);
     return p + 6;
 }
+#endif
+
+extern unsigned char D_80000000[];
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+unsigned int D_00216980[16] __attribute__((aligned(16))) = {
+    (unsigned int)D_80000000, 0x80000080U, 0x80008000U, 0x80800000U, 0x80008080U, 0x80808000U, 0x80008080U,
+    0x80808080U, 0x80404040U, 0x80408047U, 0x8043807DU, 0x80115D00U, 0x80006663U, 0x00000000U, 0x00000000U,
+    0x00000000U,
+};
+
+#ifndef VERSION_F2
+char D_00231CB8[8] = "<p >";
+
+char D_00231CC0[16] = "<c >";
+#endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char D_00231CB8[8] = "<p >";
+
+char D_00231CC0[16] = "<c >";
 #endif

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > x509 > x509_lu.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (x509_lu.c).
    The certificate store's object table (hash and compare by subject), X509_STORE_new, reference counting of stored
@@ -195,3 +195,13 @@ EVP_PKEY *k;
 err:
     return (ok);
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_D_00719AB0_f2_0[2] __asm__("D_00719AB0") __attribute__((section(".data.D_00719AB0"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_D_00719AB0_f1_0[2] __asm__("D_00719AB0") __attribute__((section(".data.D_00719AB0"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

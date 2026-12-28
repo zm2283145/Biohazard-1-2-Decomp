@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > r_time.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (r_time.c). The time object of RCOM (R_time_*): 12
    opaque bytes whose functions an application installs (R_time_set_*_func). Each entry point calls the installed
@@ -19,6 +19,8 @@ extern R_TimeCmpFunc g_cmpFunc;
 extern R_TimeImportFunc g_importFunc;
 
 extern R_TimeExportFunc g_exportFunc;
+
+R_TimeCmpFunc D_007186BC = 0;
 
 // src: OPENBN ref/rcom-1.1.0/r_time.c R_time_get_offset_func
 R_TimeOffsetFunc R_time_get_offset_func(void) {

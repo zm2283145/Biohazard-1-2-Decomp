@@ -343,3 +343,9 @@ void Enemy44_UpdateGlow(ActorF2 *o) {
         }
     }
 }
+
+#undef D_00750820
+extern u8 func_0070C880[];
+extern u8 func_0070CA10[];
+extern u8 func_0070CD70[];
+void (*D_00750820[4])() = { (void (*)())0x70c7d0, (void (*)())func_0070C880, (void (*)())func_0070CA10, (void (*)())func_0070CD70 };

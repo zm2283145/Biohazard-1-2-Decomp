@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_mps2_0_adxm_safe_trap.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_mps2.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -33,4 +33,14 @@ void adxm_safe_trap()  {
 
 #if defined(TARGET_PS2)
 #else
+#endif
+
+#ifdef VERSION_F2
+unsigned int __tbl_adxm_safe_cnt_f2_0[2] __asm__("adxm_safe_cnt") __attribute__((section(".data.adxm_safe_cnt"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_adxm_safe_cnt_f1_0[2] __asm__("adxm_safe_cnt") __attribute__((section(".data.adxm_safe_cnt"))) = {
+    0x00000000U, 0x00000000U,
+};
 #endif

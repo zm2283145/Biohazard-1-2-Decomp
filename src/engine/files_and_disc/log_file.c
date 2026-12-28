@@ -16,6 +16,10 @@ char D_00223AC0[16] = "acrout.txt";
 
 char D_00223AD0[32] = "Debug Message Output for PS2\r\n";
 
+u32 gCurrentMotionHandle[2] = {
+    0xFFFFFFFFU, 0x00000001U,
+};
+
 /* flLogOut: Capcom's low-level library, log out.
    Writes a printf-style line to the log file, ending it with a new line; the first call writes the log's header.
    Both games. */

@@ -160,3 +160,41 @@ void load_scenario_dm_event_file(s32 mode) {
         *buf = 0;
     }
 }
+
+void install_room_sound_bank_3();
+void install_room_sound_bank_2();
+void func_67FB70();
+void func_680090();
+#ifdef VERSION_F2
+RoomPart D_00218F20[13] = {
+    { (void (*)())install_room_sound_bank_3, 2, 0, 0 },
+    { (void (*)())install_room_sound_bank_2, 3, 0, 0 },
+    { (void (*)())0x594610, 0, 0, 0 },
+    { (void (*)())func_67FB70, 11, 0, 0 },
+    { (void (*)())0x636b90, 7, 0, 0 },
+    { (void (*)())0x663cf0, 4, 0, 0 },
+    { (void (*)())func_680090, 13, 0, 0 },
+    { (void (*)())0x66b9e0, 1, 0, 0 },
+    { (void (*)())0x5975c0, 10, 0, 0 },
+    { (void (*)())0x688da0, 14, 0, 0 },
+    { (void (*)())0x6100b0, 15, 0, 0 },
+    { (void (*)())0x545b90, 16, 0, 0 },
+    { NULL, 99, 99, 999 },
+};
+#else
+RoomPart D_00218F20[13] = {
+    { (void (*)())install_room_sound_bank_3, 2, 0, 0 },
+    { (void (*)())install_room_sound_bank_2, 3, 0, 0 },
+    { (void (*)())0x58de60, 0, 0, 0 },
+    { (void (*)())func_67FB70, 11, 0, 0 },
+    { (void (*)())0x631290, 7, 0, 0 },
+    { (void (*)())0x652b30, 4, 0, 0 },
+    { (void (*)())func_680090, 13, 0, 0 },
+    { (void (*)())0x65a680, 1, 0, 0 },
+    { (void (*)())0x590d90, 10, 0, 0 },
+    { (void (*)())0x67b550, 14, 0, 0 },
+    { (void (*)())0x601fe0, 15, 0, 0 },
+    { (void (*)())0x543d40, 16, 0, 0 },
+    { NULL, 99, 99, 999 },
+};
+#endif

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > libkernl_00310048.c */
 /* From Kingdom Hearts II's decomp (sh1ftmaker/kh2, MIT; its licence is in the LICENSE of this library's folder): src/sdk/libkernl_00310048.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -140,3 +140,13 @@ extern struct E1324 *D_00367138;
 extern unsigned int D_0036713c;
 
 extern struct E1324 D_01e3b308[];
+
+#ifdef VERSION_F2
+unsigned int __tbl_g_Timer_f2_0[2] __asm__("g_Timer") __attribute__((section(".data.g_Timer"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_g_Timer_f1_0[2] __asm__("g_Timer") __attribute__((section(".data.g_Timer"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

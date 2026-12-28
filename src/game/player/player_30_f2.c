@@ -212,6 +212,10 @@ f32 D_006E6C50[8] = {
     20.0f, 50.0f,
 };
 
+s8 D_00753180[16] = {
+    4, 6, 5, 12, 5, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* Idle step handler: step 0 starts motion 0 and, right after action 0, arms a wait of 60 ticks; a variant 4 enemy goes
    to step 2. Step 1 hands over to func_005D8C20 after the timer at 0xE has counted that many passes of the animation,
    or to func_005D8CF0 once the wait is over and it has a target. Step 2 plays the motion out and goes to action 2, step

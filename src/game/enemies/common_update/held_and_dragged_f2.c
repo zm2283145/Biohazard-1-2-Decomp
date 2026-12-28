@@ -17,6 +17,15 @@
 
 #endif
 
+MotRef gHeldAndDraggedMotions[6] = {
+    { { 0x60, 0, 4, 4 } }, { { 0x60, 0, 5, 5 } },
+    { { 0x60, 0, 6, 6 } }, { { 0x60, 0, 54, 54 } },
+    { { 0x60, 0, 55, 55 } }, { { 0x60, 0, 56, 56 } },
+};
+
+Vec3 gHeldAndDraggedSpot = { 35.708f, 140.272f, 226.071f };
+
+Vec3 gHeldAndDraggedDeathSpot = { 35.708f, 140.272f, 226.071f };
 
 /* Action 5, step 13: the character is drawn to a spot in front of the enemy and turned round to face it, hurt there
    again and again, and when the enemy finishes with it either gets up or dies where it is.

@@ -65,6 +65,40 @@ Vec3 D_006DAF18 = { 0.0f, 0.0f, 10.0f };
 Vec3 D_006DAF18 = { 0.0f, 0.0f, 10.0f };
 #endif
 
+#ifdef VERSION_F2
+extern unsigned char AlphaHunter_RunEntryAction[];
+void AlphaHunter_InitF2();
+void AlphaHunter_RunDownActionF2();
+void AlphaHunter_RunHiddenActionF2();
+void AlphaHunter_RunHurtActionF2();
+void AlphaHunter_RunMoveActionF2();
+void AlphaHunter_RunResetActionF2();
+void AlphaHunter_RunTurnActionF2();
+void AlphaHunter_UnusedActionF2();
+#endif
+
+#ifdef VERSION_F2
+u8 D_006DAE10[12] __attribute__((aligned(8))) = {
+    0x70, 0x17, 0xA6, 0x0E, 6, 0, 0x90, 0xE8, 0x5A, 0xF1, 6, 0,
+};
+
+/* Actions. */
+void (*D_006DAE20[11])(Enemy *t) = {
+    (void (*)(Enemy *t))AlphaHunter_InitF2, (void (*)(Enemy *t))AlphaHunter_RunMoveActionF2,
+    (void (*)(Enemy *t))AlphaHunter_RunTurnActionF2, (void (*)(Enemy *t))AlphaHunter_RunHurtActionF2,
+    (void (*)(Enemy *t))AlphaHunter_RunDownActionF2, (void (*)(Enemy *t))AlphaHunter_RunHiddenActionF2,
+    (void (*)(Enemy *t))AlphaHunter_UnusedActionF2, (void (*)(Enemy *t))AlphaHunter_RunEntryAction,
+    (void (*)(Enemy *t))AlphaHunter_UnusedActionF2, (void (*)(Enemy *t))AlphaHunter_UnusedActionF2,
+    (void (*)(Enemy *t))AlphaHunter_RunResetActionF2,
+};
+#endif
+
+#ifndef VERSION_F2
+f32 D_006DCFB0[4] = {
+    0.0f, 0.0f, 0.0f, 200.0f,
+};
+#endif
+
 #ifdef VERSION_F1
 /* match: a u8 second argument, so the 4 and 2 passed to it load as 64-bit constants as in the original. */
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 sub);

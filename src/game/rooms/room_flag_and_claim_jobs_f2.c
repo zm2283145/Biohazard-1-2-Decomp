@@ -11,6 +11,25 @@ s32 D_00751070[8] = {
     0, 17, 18, 19, 20, 21, 22, 23,
 };
 
+void ScenarioTask_RunTypeHandlerA();
+void ScenarioTask_RunTypeHandlerB();
+void dispatch_guest_callback_category();
+void dispatch_scenario_task_by_session_owner();
+void func_00559620();
+void func_006FD2F0();
+void func_00710E20();
+void func_00714760();
+
+void (*D_006D66F0[44])(Job *j) = {
+    NULL, NULL, NULL, NULL, NULL, NULL, (void (*)(Job *j))dispatch_scenario_task_by_session_owner, NULL, NULL, NULL,
+    (void (*)(Job *j))func_00710E20, NULL, NULL, NULL, NULL, (void (*)(Job *j))ScenarioTask_RunTypeHandlerA, NULL,
+    NULL, NULL, NULL, (void (*)(Job *j))func_00714760, (void (*)(Job *j))func_006FD2F0,
+    (void (*)(Job *j))func_006FD2F0, (void (*)(Job *j))func_006FD2F0, NULL, NULL, (void (*)(Job *j))func_00559620,
+    (void (*)(Job *j))ScenarioTask_RunTypeHandlerB, NULL, (void (*)(Job *j))ScenarioTask_RunTypeHandlerB,
+    (void (*)(Job *j))ScenarioTask_RunTypeHandlerB, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    (void (*)(Job *j))dispatch_guest_callback_category, NULL, NULL, NULL,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_Test(u32 n) {

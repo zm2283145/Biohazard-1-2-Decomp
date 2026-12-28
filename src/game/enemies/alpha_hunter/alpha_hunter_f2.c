@@ -52,6 +52,21 @@ void AlphaHunter_SendHiddenState(ActorD *a, s32 flag);
 
 void Enemy_StartMotionLayers(ActorD *a, s16 motion, f32 start, f32 blend);
 
+void AlphaHunter_AppearAfterDelay();
+void AlphaHunter_HideF2(ActorD *a);
+void AlphaHunter_RiseAndDropIn();
+void AlphaHunter_WaitForEventFlag();
+void AlphaHunter_WaitForSetThenIdle(ActorD *a);
+void func_005EE6E0();
+
+/* Hidden. */
+void (*gAlphaHunterHiddenStepsF2[7])(ActorD *a) = {
+    (void (*)(ActorD *a))AlphaHunter_HideF2, (void (*)(ActorD *a))AlphaHunter_HideF2,
+    (void (*)(ActorD *a))AlphaHunter_AppearAfterDelay, (void (*)(ActorD *a))AlphaHunter_WaitForEventFlag,
+    (void (*)(ActorD *a))AlphaHunter_RiseAndDropIn, (void (*)(ActorD *a))func_005EE6E0,
+    (void (*)(ActorD *a))AlphaHunter_WaitForSetThenIdle,
+};
+
 /* Roaming step handler: step 0 starts motion 1 and picks a route goal. Step 1 keeps the goal fresh and turns toward the
    route point, picks the next idle or roam action when its timer runs out, and arms a reaction delay once it
    has a target. Step 2 waits out that delay and then starts the chase or goes back to step 1.
@@ -800,3 +815,34 @@ void AlphaHunter_LieDownPosture2F2(ActorD *a) {
         break;
     }
 }
+
+void func_005EBF50();
+void AlphaHunter_StaggerFromHit();
+void func_005EC680();
+void AlphaHunter_HopFromHit();
+void AlphaHunter_FallAfterHit();
+void func_005ECEB0();
+void func_005ED090();
+void AlphaHunter_RecoilThenRecoverOrDie();
+void AlphaHunter_ResumeChaseF2();
+void (*jtbl_0071CEE0[6])() = {
+    (void (*)())AlphaHunter_TurnAroundStep0F2,
+    (void (*)())AlphaHunter_TurnAroundStep1,
+    (void (*)())AlphaHunter_TurnAroundStep2F2,
+    (void (*)())AlphaHunter_TurnAroundStep3,
+    (void (*)())func_005EBF50,
+    (void (*)())AlphaHunter_TurnAroundStep5,
+};
+
+void (*jtbl_0071CF00[10])() = {
+    (void (*)())AlphaHunter_FlinchF2,
+    (void (*)())AlphaHunter_StaggerFromHit,
+    (void (*)())func_005EC680,
+    (void (*)())AlphaHunter_HopFromHit,
+    (void (*)())AlphaHunter_FallAfterHit,
+    (void (*)())AlphaHunter_KnockedDownF2,
+    (void (*)())func_005ECEB0,
+    (void (*)())func_005ED090,
+    (void (*)())AlphaHunter_RecoilThenRecoverOrDie,
+    (void (*)())AlphaHunter_ResumeChaseF2,
+};

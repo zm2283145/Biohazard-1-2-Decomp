@@ -54,7 +54,6 @@ struct AdxfPtInfo {
 
 extern int adxf_dcache_sw;
 extern char adxf_ldptnw_work[8528];
-extern char D_00222A90[];
 
 int ADXF_LoadPartitionFromAfsFmgLongNw(int ptid, int afsid, int flid, AdxfPtInfo *ptinfo)
     __asm__("ADXF_LoadPtFromAfsNw");
@@ -62,6 +61,10 @@ int ADXF_LoadPartitionFromAfsFmgLongNw(int ptid, int afsid, int flid, AdxfPtInfo
 char D_002229D8[40] = "E9040827:'adxf' is NULL.(ADXF_Tell)";
 
 char D_00222A60[48] = "E9040831:'adxf' is NULL.(ADXF_GetNumReadSct)";
+
+char D_001F3840[8528] = "";
+
+char D_00222A90[40] = "E9040832:'adxf' is NULL.(ADXF_GetStat)";
 
 /* Loads an archive's file list into ptinfo under the number ptid. */
 // src: DW4 src/cri/adxf.c ADXF_LoadPartition

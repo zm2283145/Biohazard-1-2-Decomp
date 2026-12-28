@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > adx > adxenc_0_ADXKEY_CallErrFunc_f1.c */
 /* CRI ADX keys: calling the error function.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxenc.c. */
@@ -17,3 +17,7 @@ int ADXKEY_CallErrFunc(const char *msg) {
     }
     return 0;
 }
+
+unsigned int __tbl_D_001EDEC0_f1_0[2] __asm__("D_001EDEC0") __attribute__((section(".data.D_001EDEC0"))) = {
+    0x00000000U, 0x00000000U,
+};

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > mpv.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mpv.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -15,9 +15,7 @@
 #include "cri/uty.h"
 #include "libgcc/softfloat.h"
 
-extern char cri_mpv_version[];
 
-extern MpvBuildInf mpv_build_inf;
 
 extern unsigned char mpv_endian_mark[4];
 
@@ -48,6 +46,27 @@ void mpv_InitClampTable(unsigned char *copy);
 void mpv_InitHw(MpvPool *pool);
 
 int mpvlib_ChkFatal(void);
+
+char cri_mpv_version[80] = {
+    10, 67, 82, 73, 32, 77, 80, 86, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 50, 32,
+    66, 117, 105, 108, 100, 58, 74, 117, 108, 32, 50, 57, 32, 50, 48, 48, 51, 32, 49, 53, 58, 49, 51, 58,
+    52, 53, 10, 0, 65, 112, 112, 101, 110, 100, 58, 32, 71, 67, 67, 50, 48, 57, 54, 32, 83, 67, 69, 50, 56,
+    48, 48, 10, 0, 0, 0,
+};
+
+MpvBuildInf mpv_build_inf = {
+    0x5A5A5A5A, 92, 964, 3240,
+};
+
+#ifdef VERSION_F2
+unsigned int D_00226EE0[2] = {
+    0x00000AE0U, 0x01020304U,
+};
+#else
+unsigned int D_002202E0[2] = {
+    0x00000AE0U, 0x01020304U,
+};
+#endif
 
 // src: DW4 src/cri/mpv.c MPV_GetVersionStr
 char *MPV_GetVersionStr(void)  {

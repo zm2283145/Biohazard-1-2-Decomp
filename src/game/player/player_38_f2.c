@@ -71,6 +71,25 @@ void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 id
 void func_005D8CF0(Thing *t);
 void Actor_SetAction();
 void Actor_ChangeMotionSlow(Thing *t, f32 start, s32 motion);
+
+void Enemy_PickActionByTarget();
+void func_00658B00();
+void func_00658B50();
+void func_00658BA0();
+void func_00658DD0();
+void func_00658F80();
+void func_006595B0();
+void func_006597A0();
+void func_00659990();
+
+u32 D_00720210[28] = {
+    0x43480000U, 0x43480000U, 0x43C80000U, 0x44160000U, 0x442F0000U, 0x44898000U, 0x00000000U, 0x00000000U,
+    0xC0A00000U, 0x00000000U, (u32)func_00658B00, (u32)func_00658B50, (u32)func_00658BA0, 0x00000000U,
+    (u32)Enemy_PickActionByTarget, (u32)func_00658DD0, (u32)func_00658F80, 0x00000000U, (u32)func_006595B0,
+    (u32)func_006597A0, (u32)func_00659990, 0x00000000U, 0x3F99999AU, 0x40000000U, 0x3F800000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
 /* File 2 only. */
 static inline u32 U16Val(s32 v) {
     return (u16)v;

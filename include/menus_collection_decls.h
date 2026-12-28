@@ -82,8 +82,8 @@ s32 fill_play_summary_menu(s32 player);
 void func_00562A20(void *p, u16 pad, u16 hold, s32 how);
 void func_005638A0(void);
 void func_00563450(RecordWork *w);
-extern MenuText D_0056B1E0[50];  /* the record lists' boxes and pictures */
-extern MenuText D_0056B440[29];  /* the boxes of the records list's last page */
+extern MenuText D_0056B1E0[];  /* the record lists' boxes and pictures */
+extern MenuText D_0056B440[];  /* the boxes of the records list's last page */
 char *get_message_string_second(s32 id);
 char **get_character_log_tab_text(void);
 char *get_plain_yes_no_label_unchecked(s32 n);
@@ -142,7 +142,7 @@ typedef struct {
 } ProfileLine;
 extern ProfileLine D_00568C20[5];
 extern u8 D_0056941C[];
-extern UiDef D_00569B60;        /* element 151's picture on the character step */
+extern UiDef D_00569B60[];        /* element 151's picture on the character step */
 extern UiDef D_00569B74;        /* and on the partner step */
 extern UiDef D_00569354[];         /* wheel elements 9 to 18 (select_layout_f2.c) */
 extern UiDef D_00568C70[13];    /* the twelve scenarios' pictures (lists_f2.c) */
@@ -151,7 +151,7 @@ extern UiDef D_005692A0[9];     /* wheel elements 0 to 8 (lists_f2.c); the set-u
 extern const UiDef D_00569A98[];    /* element 234's picture (select_layout_f2.c) */
 extern UiDef D_00569B90[];      /* elements 256 on (demo_table_data_f2.c) */
 extern UiDef D_00569E00[];
-extern s16 D_00569FA0[5];       /* where elements 154 to 158 sit (0: hidden): with one costume each, */
+extern s16 D_00569FA0[];       /* where elements 154 to 158 sit (0: hidden): with one costume each, */
 extern s16 D_00569FAA[5];       /* with a choice of costumes or picks, */
 extern s16 D_00569FB4[5];       /* and when gBootInfo[6] is 0 */
 extern s16 D_002496A8[2];       /* where the costume's name is written */
@@ -301,8 +301,8 @@ s32 fill_play_summary_menu(s32 player);
 void func_00562A20(void *p, u16 pad, u16 hold, s32 how);
 void func_005638A0(void);
 void func_00563450(RecordWork *w);
-extern MenuText D_0056B1E0[50];  /* the record lists' boxes and pictures */
-extern MenuText D_0056B440[29];  /* the boxes of the records list's last page */
+extern MenuText D_0056B1E0[];  /* the record lists' boxes and pictures */
+extern MenuText D_0056B440[];  /* the boxes of the records list's last page */
 char *get_message_string_second(s32 id);
 char **get_character_log_tab_text(void);
 char *get_plain_yes_no_label_unchecked(s32 n);
@@ -361,7 +361,7 @@ typedef struct {
 } ProfileLine;
 extern ProfileLine D_00568C20[5];
 extern u8 D_0056941C[];
-extern UiDef D_00569B60;        /* element 151's picture on the character step */
+extern UiDef D_00569B60[];        /* element 151's picture on the character step */
 extern UiDef D_00569B74;        /* and on the partner step */
 extern UiDef D_00569354[];         /* wheel elements 9 to 18 (select_layout_f2.c) */
 extern UiDef D_00568C70[13];    /* the twelve scenarios' pictures (lists_f2.c) */
@@ -370,7 +370,7 @@ extern UiDef D_005692A0[9];     /* wheel elements 0 to 8 (lists_f2.c); the set-u
 extern const UiDef D_00569A98[];    /* element 234's picture (select_layout_f2.c) */
 extern UiDef D_00569B90[];      /* elements 256 on (demo_table_data_f2.c) */
 extern UiDef D_00569E00[];
-extern s16 D_00569FA0[5];       /* where elements 154 to 158 sit (0: hidden): with one costume each, */
+extern s16 D_00569FA0[];       /* where elements 154 to 158 sit (0: hidden): with one costume each, */
 extern s16 D_00569FAA[5];       /* with a choice of costumes or picks, */
 extern s16 D_00569FB4[5];       /* and when gBootInfo[6] is 0 */
 extern s16 D_002496A8[2];       /* where the costume's name is written */

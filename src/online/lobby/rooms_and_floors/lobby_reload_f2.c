@@ -21,7 +21,6 @@ typedef struct {
 extern s8 D_00696DD0[];
 extern u8 D_0062E237[];
 extern u8 gBrowserStartUrl[];
-extern char D_005FA930[];
 extern u8 D_0024AEF8, gBrowserTopMode;
 extern s8 D_0024B4A0;
 
@@ -44,6 +43,8 @@ void register_lobby_texture_slots();
 void FrontEnd_Restart(void);
 s32 InetDisconnect_Poll(void);
 void go_to_screen_9(void);
+
+char D_005FA930[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
 
 /* Shows the next or the previous member with the page-down and page-up buttons; returns 1 when another member is
    now shown.

@@ -289,3 +289,7 @@ void load_overlay_5_and_record(void) {
     load_overlay(5);
     gLastNetOverlay[0] = 5;
 }
+
+s8 gOverlayLow = -1;
+s8 gOverlayHigh = -1;
+s8 gOverlayMid = -1;

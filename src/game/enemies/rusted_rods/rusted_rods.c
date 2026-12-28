@@ -38,6 +38,42 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 extern void (*D_0023A808[1])(DrawObjFull *o);
 extern void (*D_0023A80C[1])(DrawObjFull *o);
 
+typedef void (*EnemyStep)(Thing *t);
+
+#ifndef VERSION_F2
+void func_0055EF20(Character *o);
+#endif
+void RustedRods_Hide(Character *o);
+void RustedRods_PlayHoldMotionStep();
+void RustedRods_RunFirstStepTable(Character *o);
+void RustedRods_SetUpFromParent(Character *o);
+void RustedRods_StartDropAhead();
+#ifdef VERSION_F2
+void RustedRods_RunSecondStepTable();
+#endif
+
+#ifdef VERSION_F2
+/* Actions. */
+EnemyStep D_006D5B70[6] = {
+    (EnemyStep)RustedRods_SetUpFromParent,
+    (EnemyStep)RustedRods_RunFirstStepTable,
+    (EnemyStep)RustedRods_RunSecondStepTable,
+    (EnemyStep)RustedRods_StartDropAhead,
+    RustedRods_PlayHoldMotionStep,
+    (EnemyStep)RustedRods_Hide,
+};
+#else
+/* Actions. */
+EnemyStep D_006D5B70[6] = {
+    (EnemyStep)RustedRods_SetUpFromParent,
+    (EnemyStep)RustedRods_RunFirstStepTable,
+    (EnemyStep)func_0055EF20,
+    (EnemyStep)RustedRods_StartDropAhead,
+    RustedRods_PlayHoldMotionStep,
+    (EnemyStep)RustedRods_Hide,
+};
+#endif
+
 /* When the thing that spawned the rods is a thing of the right kind, sets the rods' flags, runs the handler for
    their current action and passes the event on to the other players.
    Both games. */

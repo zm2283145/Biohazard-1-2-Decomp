@@ -62,6 +62,11 @@ char D_005FD110[16] = "\201yID:%s HN:%s\201z";
 
 char D_005FD120[16] = "\201yID:%s\201z";
 
+s16 gMailListColumnX[2][3] = {
+    { 153, 257, 57 },
+    { 152, 256, 56 },
+};
+
 /* Steps the friend picker of the message screen. While a friend's place is being asked for, only that is stepped;
    otherwise the first shown row whose answer has run out starts one. Confirm takes the chosen friend as the target,
    cancel leaves (returns 1), and another button goes to the dialog's part 3 (not traced).
@@ -463,3 +468,22 @@ void func_005CDE80(NetWidget *o) {
     }
 }
 #pragma pop
+
+#undef D_005DBC18
+typedef struct {
+    s8 kind;
+    s8 pad1;
+    s8 style;
+    s8 pad3;
+    s16 x;
+    s16 y;
+    char *text;
+} LobbyModalLineF2;
+LobbyModalLineF2 D_005DBC18[1] = {
+    { 1, 24, 0, 2, 310, 76, "" },
+};
+
+#undef f2_D_005EBDE0
+u32 f2_D_005EBDE0[2] = {
+    0x00C80046U, 0x00000000U,
+};

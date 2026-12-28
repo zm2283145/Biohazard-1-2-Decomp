@@ -87,7 +87,6 @@ void Enemy_ClearAndSendEvent(Thing *t, s32 a);
 extern f32 gEnemySpeedsColumn2[][3];
 void select_actor_action_one_variant_from_session_mode_zero_candidate(Thing *t);
 extern u32 gEventFlags[];
-extern Vec3 D_006E5548;
 void EvFlag_PutAsOurs(s32 id, s32 on);
 
 f32 Coll_GetFloorHeight(f32 *p, u8 *kind, s32 want);
@@ -186,6 +185,9 @@ void (*jtbl_006E5690[10])(Enemy *t) = {
     (void (*)(Enemy *t))Zombie_IdleWhenDone, (void (*)(Enemy *t))Zombie_WaitAtDoorByStatus,
 };
 #endif
+
+/* Local offsets rotated by the zombie's heading for a grab at its starting point. */
+Vec3 D_006E5548 = { 0.0f, 0.0f, 30.0f };
 
 /* Action 1, step 6, sub-step 0: starts a motion (picking it again unless its last step was 6) and a one-second wait.
    Both games. */

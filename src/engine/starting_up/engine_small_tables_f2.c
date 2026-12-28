@@ -12,39 +12,17 @@ void func_006CB3E0();
 void func_006CB800();
 void func_006CB900();
 void func_006CB930();
-void prot_00();
-void prot_01();
-void prot_02();
-void serialPutchar();
 
 extern char D_00221BB0[];
 extern char D_002263F8[];
 extern char gGame[];
 
-/* Used by sceGsGetGParam. */
-u32 gp[2] = {
-    0x20001, 0x30001,
-};
-
-/* Used by kvprintf, printfloat, scePrintf. */
-void (*putchar_hook[1])() = {
-    serialPutchar,
-};
-
 void *D_001F1F38[1] = {
     D_00221BB0,
 };
 
-/* Used by DTX_Init, dtx_svr_proc. */
-u32 dtx_rpc_id = 0x90000200;
-
 void *D_00210BE8[1] = {
     D_002263F8,
-};
-
-/* Used by InetConnectAllCore. */
-void (*gNetMsgHandlers[3])() = {
-    prot_00, prot_01, prot_02,
 };
 
 s16 D_00249AA0[4] = {
@@ -101,11 +79,6 @@ void (*D_0023B248[2])() = {
 
 void (*D_0024A250[4])() = {
     func_006CB800, func_006CB900, func_006CB930, func_006CB930,
-};
-
-/* Used by DeviceLoadDriver2. */
-s32 INET_SMAP_LOCATION[20] = {
-    8221984, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
 /* The memory card configuration library's version tag, without an ending zero. */

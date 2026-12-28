@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > evp > e_cbc_3d.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (e_cbc_3d.c).
    The two-key and three-key triple DES CBC ciphers: the method, key set-up and block processing. */
@@ -149,3 +149,15 @@ unsigned int inl;
     des_ede3_cbc_encrypt((des_cblock *)in, (des_cblock *)out, (long)inl, k->ks1, k->ks2, k->ks3,
                          (des_cblock *)&(ctx->iv[0]), ctx->encrypt);
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl_D_00716788_f2_0[12] __asm__("D_00716788") __attribute__((section(".data.D_00716788"))) = {
+    0x0000002BU, 0x00000008U, 0x00000010U, 0x00000008U, (unsigned int)&des_cbc_ede_init_key, (unsigned int)&des_cbc_ede_cipher,
+    0x00000000U, 0x00000480U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_D_00716788_f1_0[12] __asm__("D_00716788") __attribute__((section(".data.D_00716788"))) = {
+    0x0000002BU, 0x00000008U, 0x00000010U, 0x00000008U, (unsigned int)&des_cbc_ede_init_key, (unsigned int)&des_cbc_ede_cipher,
+    0x00000000U, 0x00000480U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif

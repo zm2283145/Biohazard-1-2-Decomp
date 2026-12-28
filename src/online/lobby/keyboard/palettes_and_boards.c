@@ -29,6 +29,100 @@ u8 palette_set_tbl[16] = {
     0, 0, 0, 1, 0, 2, 0, 3, 1, 3, 4, 3, 0, 0, 0, 0,
 };
 
+#ifndef VERSION_F2
+extern u8 D_005DF4B0[];
+extern u8 D_005DF7B0[];
+extern u8 D_005DFBF0[];
+extern u8 D_005E0070[];
+extern u8 D_005E04F0[];
+extern u8 D_005E07F0[];
+extern u8 D_005E0910[];
+extern u8 D_005E0B50[];
+extern u8 D_005E0C70[];
+extern u8 D_005E0D90[];
+#endif
+extern u8 moji_tbl_abn[];
+extern u8 moji_tbl_abn_h[];
+extern u8 moji_tbl_abn_s[];
+extern u8 moji_tbl_abn_sh[];
+extern u8 moji_tbl_free[];
+extern u8 moji_tbl_hira[];
+extern u8 moji_tbl_hira_s[];
+extern u8 moji_tbl_illust[];
+extern u8 moji_tbl_kata[];
+extern u8 moji_tbl_kata_h[];
+extern u8 moji_tbl_kata_s[];
+extern u8 moji_tbl_kata_sh[];
+extern u8 moji_tbl_mark[];
+#ifdef VERSION_F2
+extern u8 D_005DF4B0[];
+extern u8 D_005DF7B0[];
+extern u8 D_005DEAE0[];
+extern u8 D_005DEF60[];
+extern u8 D_005DF3E0[];
+extern u8 D_005DF6E0[];
+extern u8 D_005DF800[];
+extern u8 D_005DFA40[];
+extern u8 D_005DFB60[];
+extern u8 D_005E0D90[];
+#endif
+
+#ifdef VERSION_F2
+KbdLayout board_tbl[24] = {
+    { (KbdKey *)moji_tbl_hira, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_kata, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_mark, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_free, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_illust, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_kata_h, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn_h, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_hira_s, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_kata_s, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn_s, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_mark, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_free, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_illust, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_kata_sh, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn_sh, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DFB60, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E0D90, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DEAE0, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DEF60, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DF6E0, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DFA40, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DF3E0, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DF800, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+};
+#else
+KbdLayout board_tbl[24] = {
+    { (KbdKey *)moji_tbl_hira, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_kata, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_mark, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_free, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_illust, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_kata_h, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn_h, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_hira_s, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_kata_s, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn_s, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_mark, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 0x80, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_free, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_illust, NULL, NULL, NULL, 0x80, 0x18, 0x0C },
+    { (KbdKey *)moji_tbl_kata_sh, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)moji_tbl_abn_sh, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E0C70, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E0D90, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005DFBF0, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E0070, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E07F0, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E0B50, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E04F0, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+    { (KbdKey *)D_005E0910, (KbdKeyPos *)D_005DF4B0, (s8 *)D_005DF7B0, NULL, 1, 0x48, 0x48 },
+};
+#endif
+
 /* Enter on the fixed-phrase palette (reibun, Capcom's word for example phrases): types the phrase under the cursor,
    unless the cursor is on the palette's own row (where its palette key sits: palette_set_tbl).
    File 1 JP/US + File 2 only.

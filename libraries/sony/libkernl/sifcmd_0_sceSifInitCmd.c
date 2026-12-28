@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > sifcmd_0_sceSifInitCmd.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/sifcmd.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -26,7 +26,7 @@
 
 int sceSifSetDChain(void);
 
-extern int _cmd_init_check;
+extern int _cmd_init_check[];
 
 extern char _pckt_buffer[128];
 
@@ -53,11 +53,11 @@ void sceSifInitCmd(void)  {
     int i;
 
     DIntr();
-    if (_cmd_init_check) {
+    if (_cmd_init_check[0]) {
         EIntr();
         return;
     }
-    _cmd_init_check = 1;
+    _cmd_init_check[0] = 1;
     /* matching construct: permutation search — field store order */
     _data_table.pktbuf = UNCACHED(_pckt_buffer);
     _data_table.unused = UNCACHED(_send_buffer);
@@ -106,3 +106,7 @@ void sceSifInitCmd(void)  {
 unsigned int sceSifSendCmd(unsigned int cid, void *packet, int size, void *src, void *dest, int len);
 
 int _sceSifCmdIntrHdlr(int channel);
+
+int _cmd_init_check[2] = {
+    0, 0,
+};

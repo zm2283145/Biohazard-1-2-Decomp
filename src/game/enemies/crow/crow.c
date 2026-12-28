@@ -146,6 +146,47 @@ void (*jtbl_006D8020[4])(Enemy *t) = {
 };
 #endif
 
+#ifndef VERSION_F2
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F1;
+#endif
+
+#ifndef VERSION_F2
+CategoryMot8F1 D_006D7EA0[27] = {
+    { 0, { 0, 0, 0 }, 100, 0 },
+    { 0, { 0, 101, 0 }, 0, 0 },
+    { 102, { 0, 0, 0 }, 0, 110 },
+    { 0, { 0, 0, 0 }, 111, 0 },
+    { 0, { 0, 112, 0 }, 0, 0 },
+    { 120, { 0, 0, 0 }, 0, 121 },
+    { 0, { 0, 0, 0 }, 122, 0 },
+    { 0, { 0, 123, 0 }, 0, 0 },
+    { 44, { 1, 0, 0 }, 0, 301 },
+    { 0, { 0, 0, 0 }, 302, 0 },
+    { 0, { 0, 47, 1 }, 0, 0 },
+    { 48, { 1, 0, 0 }, 0, 305 },
+    { 0, { 0, 0, 0 }, 306, 0 },
+    { 0, { 0, 51, 1 }, 0, 0 },
+    { 52, { 1, 0, 0 }, 0, 309 },
+    { 0, { 0, 0, 0 }, 311, 0 },
+    { 0, { 0, 57, 1 }, 0, 0 },
+    { 59, { 1, 0, 0 }, 0, 330 },
+    { 1, { 0, 0, 0 }, 200, 2 },
+    { 0, { 0, 130, 0 }, 0, 0 },
+    { -125, { 0, 0, 0 }, 0, 132 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+    { 0, { 0, 0, 0 }, 0, 0 },
+};
+#endif
+
 /* Action 0 of the crow: sets up its matrix, collision and hit spheres and timers. One whose set is already dead is
    put on the floor below it (or far below when there is none) in action 4; one with a waiting step starts action 5
    at it; the others stand on the floor (action 1, step 0) when they are on it, or else fly (step 8).

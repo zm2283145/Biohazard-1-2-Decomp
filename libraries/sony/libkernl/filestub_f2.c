@@ -188,3 +188,7 @@ int sceChdir(const char *name) {
 int sceUmount(const char *device) {
     return _sceCallCode(device, FS_UMOUNT);
 }
+
+unsigned int __tbl_ee_retbuf_sel_f2_0[2] __asm__("ee_retbuf_sel") __attribute__((section(".data.ee_retbuf_sel"))) = {
+    0x00000000U, 0x00000000U,
+};

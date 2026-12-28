@@ -12,7 +12,6 @@
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
 extern char D_00227C80[];
-extern char D_00227FF8[];
 
 void *MWSFD_GetAdxtHn(MwsfdPly *ply);
 void MWSFD_GetPlyInf(MwsfdPly *ply, SfdPlyInf *inf);
@@ -35,6 +34,8 @@ char D_00227EA8[56] = "E1122620: mwPlyGetNumTotalDec: handle is invalid.";
 char D_002280C8[48] = "E302251: mwPlySetSpeed: handle is invalid.";
 
 char f2_D_00227C80[40] = "E10911A mwPlySetAudioCh: Invalid ch no.";
+
+char D_00227FF8[56] = "E1122623: mwPlyGetNumSkipEmptyB: handle is invalid.";
 
 /* The ADX player that plays the movie's sound. 0, after an error report, when the player handle is not valid. */
 // src: DW4 src/cri/mwplyprm.c mwPlyGetAdxtHn

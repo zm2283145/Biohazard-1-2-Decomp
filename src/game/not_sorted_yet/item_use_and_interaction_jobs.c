@@ -411,6 +411,34 @@ void *D_00707F30[8] = {
 };
 #endif
 
+#ifdef VERSION_F2
+extern u8 Effect_FreePartsAndSlotAF2[];
+void Effect_StartWithNoMotion(Obj250L *e);
+#else
+void InteractionJob_ClaimItemSlot();
+void InteractionJob_QueueMarker();
+void InteractionJob_ResumeOrCancel(Job *j, Character *a);
+void InteractionJob_Start(Job *a, void *b);
+void InteractionJob_WaitForClaim(Job *j);
+#endif
+
+#ifdef VERSION_F2
+void (*jtbl_006D53B8[4])(Obj250L *e) = {
+    (void (*)(Obj250L *e))Effect_StartWithNoMotion, (void (*)(Obj250L *e))Effect_UpdateParentJointParts,
+    (void (*)(Obj250L *e))Effect_FreePartsAndSlotAF2, NULL,
+};
+#else
+void (*jtbl_006D5DB0[8])(Job *j) = {
+    (void (*)(Job *j))InteractionJob_Start, (void (*)(Job *j))InteractionJob_ClaimItemSlot,
+    (void (*)(Job *j))InteractionJob_QueueMarker, (void (*)(Job *j))func_005719B0,
+    (void (*)(Job *j))InteractionJob_WaitForClaim, (void (*)(Job *j))InteractionJob_ResumeOrCancel, NULL, NULL,
+};
+#endif
+
+#ifndef VERSION_F2
+Vec3 D_006D5F38 = { 500.0f, 400.0f, 150.0f };
+#endif
+
 /* Appends the packet that draws one sprite of the map texture and returns where the next one goes.
    Both games. */
 #ifdef NON_MATCHING /* register allocation: the sprite's corner and texture corner are computed into other registers */
@@ -2404,3 +2432,12 @@ end:
 }
 #pragma pop
 
+#ifdef VERSION_F2
+#undef D_006D67A0
+extern u8 Job_EndAtOnceA[];
+extern u8 Job_EndAtOnceB[];
+extern u8 Job_ClearViaTableEntryF2[];
+u32 D_006D67A0[3] = {
+    (u32)Job_EndAtOnceA, (u32)Job_EndAtOnceB, (u32)Job_ClearViaTableEntryF2,
+};
+#endif

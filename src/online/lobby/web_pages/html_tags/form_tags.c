@@ -58,6 +58,44 @@ char gHtmlPostWord[16] = {
 };
 #endif
 
+#ifdef VERSION_F2
+extern u8 D_005F3168[];
+extern u8 D_005F3178[];
+extern u8 D_005F3188[];
+extern u8 D_005F31A8[];
+extern u8 D_005F31B0[];
+#endif
+
+#ifdef VERSION_F2
+char D_005F3190[16] = "CHECKBOX";
+
+char f2_D_005F3160[32] =
+    "TEXT\0\0\0\0"
+    "PASSWORD\0\0\0\0\0\0\0\0"
+    "SUBMIT";
+
+char f2_D_005F3180[16] =
+    "RESET\0\0\0"
+    "RADIO";
+
+char f2_D_005F31A0[16] =
+    "HIDDEN\0\0"
+    "IMAGE";
+
+HtmlKeyword input_type_dat[10] = {
+    { (const char *)f2_D_005F3160, 5, 0, { 0, 0 } },
+    { (const char *)D_005F3168, 9, 1, { 0, 0 } },
+    { (const char *)D_005F3178, 7, 2, { 0, 0 } },
+    { (const char *)f2_D_005F3180, 6, 3, { 0, 0 } },
+    { (const char *)D_005F3188, 6, 4, { 0, 0 } },
+    { (const char *)D_005F3190, 9, 5, { 0, 0 } },
+    { (const char *)f2_D_005F31A0, 7, 6, { 0, 0 } },
+    { (const char *)D_005F31A8, 6, 7, { 0, 0 } },
+    { (const char *)D_005F31B0, 7, 2, { 0, 0 } },
+    { NULL, 0, 0, { 0, 0 } },
+};
+#endif
+
 /* </FORM>: as <DL>, but in a table only when the innermost part open is a cell.
    File 1 JP/US + File 2 only.
    Both games. */
@@ -375,3 +413,15 @@ s32 read_input_alt_attribute(u8 **cur, u8 *text) {
     check_special_character(gHtml->input.alt);
     return 0;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char gHtmlPostWord[] = "POST";
+#endif
+
+#ifdef VERSION_F2
+#undef D_005F31B0
+u8 D_005F31B0[8] = { 0x42, 0x55, 0x54, 0x54, 0x4F, 0x4E, 0x00, 0x00 };
+#endif

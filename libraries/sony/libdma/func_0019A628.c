@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libdma > func_0019A628.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/ntgui2eu/sdk/libusbkb/func_0019A628.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -37,6 +37,9 @@ extern DmaChan *D_005CAB10[10];
 extern int D_006001B0[10];
 extern int func_0019A708(DmaEnv *env);
 
+int isclr[10] = {
+    1, 1, 1, 1, 1, 0, 0, 0, 1, 1,
+};
 
 // src: PES6 src/overlays/ntgui2eu/sdk/libusbkb/func_0019A628.c func_0019A628
 int func_0019A628(int mode) {

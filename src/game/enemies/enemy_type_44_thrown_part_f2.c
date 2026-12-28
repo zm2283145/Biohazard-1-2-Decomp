@@ -18,6 +18,12 @@ const SixPartSizes D_00750420 = {
     {500.0f, 600.0f, 700.0f, 450.0f, 600.0f, 750.0f},
 };
 
+const Vec3 D_00750360[3] = {
+    { -27.0f, 22.0f, -65.0f },
+    { -18.0f, -7.0f, -52.0f },
+    { -45.0f, 9.0f, -46.0f },
+};
+
 /* An angle in radians as the game keeps it, 0x10000 for a whole turn.
    File 2 only. */
 static inline s16 Angle_FromRadians(f32 a) {

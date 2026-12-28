@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > func_0013B9B0_f2.c */
 /* CRI HTCI host files: the extra requests.
    From a matched decomp.me scratch (decomp.me/scratch/W1ey5). */
@@ -48,3 +48,25 @@ Sint32 htCiOptFn1(HTS_CI handl, Sint32 arg1) {
 
     return result;
 }
+
+void htCiExecServer();
+void htCiEntryErrFunc();
+void htCiGetFileSize();
+void htCiOpen();
+void htCiClose();
+void htCiSeek();
+void htCiTell();
+void htCiReqRd();
+void htCiStopTr();
+void htCiGetStat();
+void htCiGetSctLen();
+void htCiGetNumTr();
+void htCiIsExistFileOnHost();
+unsigned int htci_vtbl[26] = {
+    (unsigned int)htCiExecServer, (unsigned int)htCiEntryErrFunc, (unsigned int)htCiGetFileSize,
+    0x00000000U, (unsigned int)htCiOpen, (unsigned int)htCiClose, (unsigned int)htCiSeek,
+    (unsigned int)htCiTell, (unsigned int)htCiReqRd, 0x00000000U, (unsigned int)htCiStopTr,
+    (unsigned int)htCiGetStat, (unsigned int)htCiGetSctLen, 0x00000000U, (unsigned int)htCiGetNumTr,
+    0x00000000U, (unsigned int)htCiIsExistFileOnHost, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)htCiOptFn1, 0x00000000U,
+};

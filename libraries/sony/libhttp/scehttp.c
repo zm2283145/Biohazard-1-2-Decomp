@@ -32,7 +32,6 @@ int CreateSema(struct SemaParam *param);
 
 int DeleteSema(int id);
 
-extern int sceHTTPLibIDV[6];
 
 
 
@@ -85,6 +84,14 @@ char D_0071A270[48] =
 char D_0071A2A0[16] = "chunked";
 
 char D_0071A2E0[24] = "libhttp list semaphore";
+
+int sceHTTPLibIDV[6] = {
+    4096, 63, 8192, 63, 4096, 63,
+};
+
+char D_0071A170[16] = "Connection";
+
+char D_0071A180[16] = "Keep-Alive";
 
 /* Returns 1 if p is a non-empty RFC 2616 token. */
 // src: OPENBN src/http/scehttp.c http_is_token

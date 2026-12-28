@@ -75,3 +75,5 @@ void Zombie_FallBySide(Thing *t) {
         break;
     }
 }
+
+FallTable D_00726C00 = { { { { 36.0f, 50.0f, 64.0f }, { 38.0f, 54.0f, 68.0f } } } };

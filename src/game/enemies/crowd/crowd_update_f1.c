@@ -26,6 +26,27 @@ u16 random_number(s32 n);
 CrowdPart *Crowd_TakeFigure(s8 type);
 void Crowd_SwayFigures(Thing *t);
 
+CrowdPlace D_006E3F30[3][4] = {
+    {
+        { { 13852.0f, 300.0f, 7965.0f }, 5, 96 },
+        { { 13822.0f, 300.0f, 5735.0f }, 5, 80 },
+        { { 14072.0f, 300.0f, 6865.0f }, 5, 64 },
+        { { 13982.0f, 300.0f, 8355.0f }, 5, 48 },
+    },
+    {
+        { { 13992.0f, 300.0f, 6765.0f }, 5, 96 },
+        { { 14172.0f, 300.0f, 5595.0f }, 5, 80 },
+        { { 14022.0f, 300.0f, 6065.0f }, 5, 64 },
+        { { 13892.0f, 300.0f, 5675.0f }, 5, 48 },
+    },
+    {
+        { { 13932.0f, 300.0f, 5925.0f }, 5, 0 },
+        { { 14532.0f, 300.0f, 5565.0f }, 5, 0 },
+        { { 13752.0f, 300.0f, 5995.0f }, 5, 0 },
+        { { 14032.0f, 300.0f, 6035.0f }, 5, 0 },
+    },
+};
+
 /* Runs the crowd enemy for a frame: the first time it takes a figure for each place in its row of the table and
    starts each at a random point of its sway; after that it only sways them.
    File 1 only. */

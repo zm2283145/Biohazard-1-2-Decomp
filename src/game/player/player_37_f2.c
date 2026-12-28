@@ -126,6 +126,16 @@ s8 D_0074ECE0[5][3] = {
     { 0, 0, 0 },
 };
 
+void func_0062D0A0();
+void func_0062D180();
+void func_0062D320();
+void func_0062D410();
+void run_reaction_motion_steps();
+
+u32 D_0071F6F0[6] = {
+    (u32)run_reaction_motion_steps, (u32)func_0062D0A0, (u32)func_0062D180, (u32)func_0062D320, (u32)func_0062D410, 0x00000000U,
+};
+
 /* Starts motion 1, then sends the actor to action 1, substate 9 when the animation ends.
    File 2 only. */
 void func_005D5220(Thing *t) {
@@ -1058,3 +1068,10 @@ void func_006F7500(Thing *t, s32 motion, f32 start) {
         Enemy_StartMotionLayers(t, motion, start, blend);
     }
 }
+
+#undef D_0071F708
+extern u8 func_0062D590[];
+extern u8 func_0062D730[];
+u32 D_0071F708[2] = {
+    (u32)func_0062D590, (u32)func_0062D730,
+};

@@ -84,3 +84,13 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void *buf, sceCdRMode *mod
     }
     return 1;
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl__sceCd_rd_intr_data_f2_0[2] __asm__("_sceCd_rd_intr_data") __attribute__((section(".data._sceCd_rd_intr_data"))) = {
+    0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl__sceCd_rd_intr_data_f1_0[2] __asm__("_sceCd_rd_intr_data") __attribute__((section(".data._sceCd_rd_intr_data"))) = {
+    0x00000000U, 0x00000000U,
+};
+#endif

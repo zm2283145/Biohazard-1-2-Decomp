@@ -7,7 +7,7 @@
 
 /* The lists used by the menu text getters and their backing strings. */
 #ifdef VERSION_F2
-extern char *D_0021D150[], *D_0021D1C0[], *D_0021DCD0[];
+extern char *D_002178C0[], *D_002178D0[], *D_0021DCD0[];
 extern u32 D_002494B0[], D_002494B8[], D_002494C0[];
 extern u32 D_0021D200[], D_0021D220[], D_0021D240[], f2_D_0021D340[];
 extern u32 f2_D_0021D370[], D_0021D390[], D_0021D9B0[], D_0021DE50[];
@@ -42,7 +42,7 @@ extern u32 D_002178C0[], D_002178D0[], D_002178E0[], D_002178F0[];
 
 /* The lists used by the menu text getters and their backing strings. */
 #ifdef VERSION_F2
-extern char *D_0021D150[], *D_0021D1C0[], *D_0021DCD0[];
+extern char *D_002178C0[], *D_002178D0[], *D_0021DCD0[];
 extern u32 D_002494B0[], D_002494B8[], D_002494C0[];
 extern u32 D_0021D200[], D_0021D220[], D_0021D240[], f2_D_0021D340[];
 extern u32 f2_D_0021D370[], D_0021D390[], D_0021D9B0[], D_0021DE50[];

@@ -574,3 +574,13 @@ cvt(struct _reent *data, double value, int ndigits, int flags, char *sign, int *
 	*length = rve - digits;
 	return (digits);
 }
+
+#ifdef VERSION_F2
+unsigned int __tbl___mb_cur_max_f2_0[2] __asm__("__mb_cur_max") = {
+    0x00000001U, 0x00000000U,
+};
+#else
+unsigned int __tbl___mb_cur_max_f1_0[2] __asm__("__mb_cur_max") = {
+    0x00000001U, 0x00000000U,
+};
+#endif

@@ -20,7 +20,6 @@
 extern u8 D_00360001[];
 extern u8 D_0035FFFF[];
 
-extern char D_00751F90[];
 extern s8 D_00755BA0[];
 s32 func_006B4BC0(u8 a, char *s);
 extern f32 gCharacterScales[][3];
@@ -36,6 +35,8 @@ typedef struct SetId {
 extern SetId D_0036010C[];
 
 char D_00751EE0[32] = "VO%03d%02d%02d_%01d.adx";
+
+char D_00751F90[16] = "%02d_%02d";
 
 /* Applies one cutscene command to an actor: 0 places and turns it, 1 sets its animation and size, 2 its aim, 3 binds a
    face motion by file name, 4 whether it casts a shadow, 5 and 6 two more timed values.

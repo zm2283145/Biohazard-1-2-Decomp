@@ -7,6 +7,22 @@
 #include "enums/act_giant_spider.h"
 #include "giant_spider_start_f2.h"
 
+u32 D_0073E220[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42F00000U,
+};
+
+u32 D_0073E230[4] = {
+    0x00000000U, 0x42F00000U, 0x00000000U, 0x42F00000U,
+};
+
+u32 D_0073E240[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x428C0000U,
+};
+
+FourFloats *D_0073E250[4] = {
+    (FourFloats *)D_0073E220, (FourFloats *)D_0073E230, (FourFloats *)D_0073E240, NULL,
+};
+
 /* Sets up a giant spider: its shapes, the wall it is on, and its first step, or its death when its set was dead.
    Runs as entry 0 of the table that func_006ACB10 reads.
    Name: worked out from what it does.

@@ -991,3 +991,9 @@ CloudKind D_006D7E10[6] = {
     { -1, -1, -1 },
 };
 #endif
+
+#ifndef VERSION_F2
+CloudScales D_006D7E60 = {
+    { { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 0.5f, 1.0f }, { 1.0f, 1.0f }, { 1.3f, 1.0f }, { 1.0f, 1.0f } },
+};
+#endif

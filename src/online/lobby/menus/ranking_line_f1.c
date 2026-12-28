@@ -41,6 +41,29 @@ char D_005FAB40[16] =
     "HN:%s\0\0\0"
     "ID:%s";
 
+s16 gRankLineY[8][2] = {
+    { 96, 123 },
+    { 184, 211 },
+    { 272, 299 },
+    { 360, 387 },
+    { 448, 475 },
+    { 8, 35 },
+    { 0, 0 },
+    { 0, 0 },
+};
+
+char gRankFormat1st[16] = "        1st";
+
+char gRankFormat2nd[16] = "        2nd";
+
+char gRankFormat3rd[16] = "        3rd";
+
+char gRankFormatOther[24] =
+    "%9dth\0\0\0"
+    "OUT OF RANKING";
+
+char gTimeFormat[16] = "\045\060\062\144\047\045\060\062\144\042\045\060\062\144";
+
 /* Widget task: one line of the ranking list, by slot. Slots 0 to 3 are the rows from the chosen one on, slot 4 the row
    after the rows shown, slot 5 the row above the chosen one. The line follows the list's chosen row and scale (the
    part 0 does the drawing, the others only follow). It draws the record's profile name, its rank, the character and,

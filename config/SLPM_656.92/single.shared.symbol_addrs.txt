@@ -489,6 +489,7 @@ service_inventory_auto_actions = 0x007E52E0; // type:func guess
 find_compatible_partner_id = 0x007E7F40; // type:func guess
 D_0083A1F0 = 0x007EFF30;
 D_0083A200 = 0x007EFF40;
+D_007EFF50 = 0x007EFF50;
 D_0083A228 = 0x007EFF68;
 D_0083A238 = 0x007EFF78;
 D_00838D80 = 0x007F15D0;

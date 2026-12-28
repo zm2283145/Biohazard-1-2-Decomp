@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libusbkb > libusbkb.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/libusbkb.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -252,3 +252,15 @@ int sceUsbKbSetLEDMode(int no, u_int mode)  {
 }
 
 void func_001BEF28(void *p);
+
+#ifdef VERSION_F2
+unsigned int __tbl_semaid_rpc_f2_0[2] __asm__("semaid_rpc") __attribute__((section(".data.semaid_rpc"))) = {
+    0xFFFFFFFFU, 0x00000000U,
+};
+#else
+unsigned int __tbl_semaid_rpc_f1_0[18] __asm__("semaid_rpc") __attribute__((section(".data.semaid_rpc"))) = {
+    0xFFFFFFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif

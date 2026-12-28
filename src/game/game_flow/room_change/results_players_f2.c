@@ -171,6 +171,10 @@ ScreenSprite D_006D98A8[1] = {
     { 0, 1, 0, 0, 0, 640, 448 },
 };
 
+u32 D_0071BC00[8] = {
+    0x00C20050U, 0x00E400C8U, 0x006201D0U, 0x007A01D0U, 0x009201D0U, 0x00AA01D0U, 0x00C201D0U, 0x00E401F0U,
+};
+
 /* Runs an online game's results screen, a step a call: 0 sets the work up (time, events, players) and starts the
    music and the drawing; 1 runs the pages (players, stats, events) by the pad, marks players for the address book,
    and closes after ten minutes without a button; 2 shows the notes found one after the other; 3 and 4 fade out and
@@ -763,3 +767,39 @@ char gPlayersPagePercentFmt[] = "%d%%";
 char gPlayersListRoomFmt[] = "%s%d";
 
 char gPlayersModePagePointsFmt[] = "%d%s";
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+ScreenSprite gPlayersModePageRows[26] = {
+    { 101, 0, 0, 71, 100, 403, 16 },
+    { 101, 0, 0, 71, 124, 403, 16 },
+    { 101, 0, 0, 71, 148, 403, 16 },
+    { 101, 0, 0, 71, 172, 403, 16 },
+    { 101, 0, 0, 71, 196, 403, 16 },
+    { 101, 0, 0, 191, 227, 377, 24 },
+    { 27, 0, 0, 64, 96, 16, 24 },
+    { 29, 0, 0, 80, 96, 384, 24 },
+    { 28, 0, 0, 464, 96, 16, 24 },
+    { 27, 0, 0, 64, 120, 16, 24 },
+    { 29, 0, 0, 80, 120, 384, 24 },
+    { 28, 0, 0, 464, 120, 16, 24 },
+    { 27, 0, 0, 64, 144, 16, 24 },
+    { 29, 0, 0, 80, 144, 384, 24 },
+    { 28, 0, 0, 464, 144, 16, 24 },
+    { 27, 0, 0, 64, 168, 16, 24 },
+    { 29, 0, 0, 80, 168, 384, 24 },
+    { 28, 0, 0, 464, 168, 16, 24 },
+    { 27, 0, 0, 64, 192, 16, 24 },
+    { 29, 0, 0, 80, 192, 384, 24 },
+    { 28, 0, 0, 464, 192, 16, 24 },
+    { 23, 0, 0, 184, 224, 16, 32 },
+    { 25, 0, 0, 200, 224, 360, 32 },
+    { 24, 0, 0, 560, 224, 16, 32 },
+    { 11, 0, 0, 516, 26, 17, 24 },
+    { 15, 0, 0, 516, 26, 35, 24 },
+};
+
+char gPlayersPageTimeFmt[24] = "%s %c  %02d:%02d:%02d";
+
+char gPlayersPageNumberFmt[] = "%d";

@@ -6,6 +6,18 @@
 #include "common.h"
 #include "type_58_run_actions_f2.h"
 
+void func_006B5390();
+
+void (*jtbl_0073F1B0[8])() = {
+    func_006B5390, func_006B5390, (void (*)())0x6b5150, (void (*)())0x6b5150, func_006B5390, NULL, NULL, NULL,
+};
+
+void (*jtbl_0073F1D0[24])() = {
+    func_006B5390, func_006B5390, (void (*)())0x6b5360, (void (*)())0x6b5360, func_006B5390, NULL, NULL, NULL,
+    (void (*)())0x1e0000, (void (*)())0xffffff00, NULL, (void (*)())0x41f00000, NULL, NULL, NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
 /* Breaks: runs the function of its variant, and cannot be hit any more.
 
 extern union {

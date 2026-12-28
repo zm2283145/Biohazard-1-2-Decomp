@@ -2,55 +2,16 @@
 /* FILE 1 ONLY | libraries > sony > dnas > dnas_small_tables_f1.c */
 /* NETDNAS.BIN: tables and strings of the HTTPS library's copy in the disc check. */
 
-extern char D_00775498[];
-extern char D_00777860[];
-extern char D_00775560[];
-extern char D_00775580[];
-extern char D_00775590[];
-extern char D_00775598[];
-extern char D_0077559C[];
-extern char D_0077559E[];
-extern char D_0077559F[];
-extern char D_007755E0[];
 extern char D_00775B08[];
-extern char D_00775B10[];
-extern char D_00775B80[];
-extern char D_00776090[];
 extern char D_007776A0[];
 extern char D_007776D8[];
-extern char D_00777850[];
-extern char D_00777858[];
 extern char D_00777A10[];
-extern char func_006D27C8[];
-extern char func_006D2870[];
-extern char func_006D28E8[];
-extern char func_006D2A60[];
-extern char func_006D2C48[];
-extern char func_006D3090[];
-extern char func_006D3200[];
-extern char func_006DA0A0[];
-extern char func_006DA0B8[];
-extern char func_006DA110[];
-extern char func_006DA1A8[];
-extern char func_006DA228[];
-extern char func_006DA4F0[];
-extern char func_006DA538[];
 extern char func_006DA6A0[];
 extern char func_006DA6B8[];
 extern char func_006DA720[];
 extern char func_006DA7C0[];
 extern char func_006DA848[];
 extern char func_006DA9B0[];
-extern char func_006DAD28[];
-extern char func_006DADE8[];
-extern char func_006DAE60[];
-extern char func_006DB160[];
-extern char func_006DB3D8[];
-extern char func_006E6DB0[];
-extern char func_006E6E00[];
-extern char func_006E7340[];
-extern char func_006F68F0[];
-extern char func_006F6A28[];
 extern char func_006F7D78[];
 extern char func_006F7D80[];
 extern char func_006F7DB0[];
@@ -79,10 +40,6 @@ extern char func_006FF240[];
 extern char func_006FF780[];
 extern char func_006FF7D0[];
 extern char func_006FFEF8[];
-extern char func_00705598[];
-extern char func_007055A8[];
-extern char func_00705610[];
-extern char func_00706208[];
 extern char func_0070AFA0[];
 extern char func_0070AFE8[];
 extern char func_0070AFF0[];
@@ -111,8 +68,6 @@ unsigned int D_00754B00[10] = {
     (unsigned int)func_006DA6B8, 0,
 };
 
-unsigned int D_00756694 = 5;
-
 unsigned int D_007580B0[31] = {
     1, 0, (unsigned int)D_007776A0, 0, 0x301, (unsigned int)func_0070AFA0, (unsigned int)func_0070AFF0,
     (unsigned int)func_0070AFE8, (unsigned int)func_006FEEF0, (unsigned int)func_006FEEF0,
@@ -124,14 +79,14 @@ unsigned int D_007580B0[31] = {
     (unsigned int)D_007776D8,
 };
 
-unsigned int D_00758270[24] = {
+unsigned int D_00758270[23] = {
     2, (unsigned int)func_006FA090, (unsigned int)func_006FA168, (unsigned int)func_006FA0F8,
     (unsigned int)func_006FEEF0, (unsigned int)func_006FEEF0, (unsigned int)func_006FF7D0,
     (unsigned int)func_006FF780, (unsigned int)func_006FFEF8, (unsigned int)func_006FA360,
     (unsigned int)func_006FF240, (unsigned int)func_006FF240, (unsigned int)func_006FA1E8,
     (unsigned int)func_006FA1F0, (unsigned int)func_006FA1F8, (unsigned int)func_006FA310,
     (unsigned int)func_006FA080, (unsigned int)func_006FA040, (unsigned int)func_006FA048,
-    (unsigned int)func_006FEF20, (unsigned int)func_006FA010, 0, 0, 1,
+    (unsigned int)func_006FEF20, (unsigned int)func_006FA010, 0, 0,
 };
 
 /* The two blocks SSL 3.0 pads a record's MAC with. */
@@ -191,12 +146,6 @@ char D_00775FE8[] = "DSA part of RCOM 1.1.0 06-Mar-2001";
 
 char D_007770E0[] = "./evp/../evp/p_lib.c";
 
-char D_007770F8[] = "CERTIFICATE";
-
-char D_00777108[] = "X509 CRL";
-
-char D_00777118[] = "Enter PEM pass phrase:";
-
 char D_007775E0[] = "RC4 part of RCOM 1.1.0 06-Mar-2001";
 
 char D_00777618[] = "./pubkey/rsa/../../pubkey/rsa/rsa_pk.c";
@@ -207,15 +156,7 @@ char D_00777F68[] = "./ssl/../ssl/ssl_lib.c";
 
 /* The day of the year each month starts on, in a common and a leap year. */
 
-char D_007793B0[] = "(NONE)";
-
-char D_007793B8[] = "TLSv1/SSLv3";
-
-char D_007793C8[] = "./ssl/../ssl/ssl_sess.c";
-
 char D_00779728[] = "./crypto/x509/../../crypto/x509/x509_st.c";
-
-char D_007798C0[] = "./crypto/asn1/../../crypto/asn1/x_x509.c";
 
 char D_007798F0[] = "aes";
 

@@ -22,10 +22,16 @@ enum SjRmtRpc {
 extern int sjrmt_uuid[4];
 extern int sjrmt_sbuf[64];
 extern int sjrmt_rbuf[64];
-extern char *volatile sjrmt_build;
+extern char *volatile sjrmt_build[];
 extern int sjrmt_init_cnt;
 
 #ifndef VERSION_F2
+char D_0021F718[48] = "\nSJRMT Ver 1.01 Build:Jul 28 2003 17:49:51\n";
+
+char D_0021F748[48] = "\nSJX Ver 1.05 Build:Jul 28 2003 17:49:51\n";
+#endif
+
+#ifdef VERSION_F2
 char D_0021F718[48] = "\nSJRMT Ver 1.01 Build:Jul 28 2003 17:49:51\n";
 
 char D_0021F748[48] = "\nSJX Ver 1.05 Build:Jul 28 2003 17:49:51\n";
@@ -144,7 +150,7 @@ int SJRMT_IsGetChunk(void *sjrmt, int line, int nbyte, int *rbyte) {
 /* Sets up the remote calls at the first use. */
 // src: DW4 src/cri/sjrmt.c SJRMT_Init
 void SJRMT_Init(void) {
-    sjrmt_build; /* match: a read of the volatile pointer to the version text. */
+    sjrmt_build[0]; /* match: a read of the volatile pointer to the version text. */
     if (sjrmt_init_cnt == 0) {
         DTX_Init();
     }
@@ -158,3 +164,7 @@ void SJRMT_Finish(void) {
         DTX_Finish();
     }
 }
+
+char * volatile sjrmt_build[3] = {
+    D_0021F718, 0, D_0021F748,
+};

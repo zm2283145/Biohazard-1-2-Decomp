@@ -119,6 +119,22 @@ void (*jtbl_0074C860[5])(Enemy *t) = {
     (void (*)(Enemy *t))Thanatos_RouteAheadStep, (void (*)(Enemy *t))Thanatos_ReturnHomeStep,
 };
 
+u32 D_0074CBD0[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42480000U,
+};
+
+u32 D_0074CBE0[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x42A00000U,
+};
+
+u32 D_0074CBF0[4] = {
+    0x00000000U, 0x00000000U, 0x41A00000U, 0x42A00000U,
+};
+
+u32 D_0074CC00[4] = {
+    (u32)D_0074CBD0, (u32)D_0074CBE0, (u32)D_0074CBF0, 0x00000000U,
+};
+
 /* Sets a bit in a 16-bit word of flags.
    File 2 only. */
 static inline void SetAreaFlag(u16 *flags, u32 bit) {

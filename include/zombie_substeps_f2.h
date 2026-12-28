@@ -376,7 +376,7 @@ void Zombie_ChooseFollowRoute(ActorF2 *a);
 void Zombie_ChooseIdleOrWalk(Thing *t);
 void func_00684F40(ActorF2 *a);
 void Zombie_ChooseIdleStep(ActorF2 *a);
-void func_006852F0(Thing *t);
+void Zombie_ChooseWanderStep(Thing *t);
 void Zombie_ChooseChase(Thing *t);
 void Zombie_ChooseHomeAction(Thing *t);
 void Zombie_ChooseReachStep(ActorF2 *a);

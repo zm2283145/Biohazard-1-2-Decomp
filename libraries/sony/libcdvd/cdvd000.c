@@ -30,7 +30,7 @@ extern volatile int _sceCd_rcmd_semid;
 
 extern volatile int _sceCd_c_cb_sem;
 
-extern int _icmd_bind;
+extern int _icmd_bind[];
 
 extern CdCallback sceCdCbfunc;
 
@@ -39,6 +39,8 @@ char D_00219100[40] = "sceCdCbfunc= %d sceCdCbfunc_num= %d\n";
 char D_002191D8[16] = "N cmd wait\n";
 
 char D_002191E8[16] = "S cmd wait\n";
+
+volatile int sceCdCbfunc_num __attribute__((section(".data.sceCdCbfunc_num"))) = 0;
 
 // src: SYPHON src/CW_PS2Support/gcc_wrapper_2.c Newlib_SysExit_Thunk
 void Newlib_SysExit_Thunk(int a0) {
@@ -182,7 +184,7 @@ int PowerOffCB(void)  {
         EIntr();
     }
     Init_seq = 0;
-    _icmd_bind = 1;
+    _icmd_bind[0] = 1;
     return 1;
 }
 
@@ -277,3 +279,9 @@ extern int _sceCd_scmdrdata[264];
 extern int _sceCd_scmdsdata[258];
 
 extern sceSifClientData _sceCd_cd_scmd;
+
+int _icmd_bind[2] = {
+    -1, -1,
+};
+
+int __sceCdCbfunc_number __asm__("sceCdCbfunc_number") __attribute__((section(".data.sceCdCbfunc_num"))) = 0;

@@ -12,6 +12,40 @@ u8 D_006D5B90[4][8] = {
     {0x28, 0x21, 0x37, 0x1D, 0x27, 0x16, 0x23, 0x3C},
 };
 
+#ifdef VERSION_F2
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F2;
+#else
+typedef struct {
+    s8 bank;
+    u8 pad1[3];
+    s16 frame0;
+    s16 frame1;
+} CategoryMot8F1;
+#endif
+
+#ifdef VERSION_F2
+CategoryMot8F2 D_00717CB0[5] = {
+    { 0, { 0, 0, 0 }, 100, 0 },
+    { 0, { 0, 110, 0 }, 0, 0 },
+    { 113, { 0, 0, 0 }, 0, 111 },
+    { 0, { 0, 0, 0 }, 112, 0 },
+    { 0, { 0, 114, 0 }, 0, 0 },
+};
+#else
+CategoryMot8F1 D_006D5BB0[5] = {
+    { 0, { 0, 0, 0 }, 100, 0 },
+    { 0, { 0, 110, 0 }, 0, 0 },
+    { 113, { 0, 0, 0 }, 0, 111 },
+    { 0, { 0, 0, 0 }, 112, 0 },
+    { 0, { 0, 114, 0 }, 0, 0 },
+};
+#endif
+
 /* Places a waiting rod cluster ahead of Queen Leech during phase 2, spawns surface effect 89 and sound 15, and starts
    action 2.
    Both games. */

@@ -43,7 +43,6 @@ typedef struct {
     s16 v[16];
 } TurnTable;
 
-extern TurnTable D_00717620;
 
 Thing *func_0063E0D0(u8 id);
 void func_0057CC60(DrawObjFull *o, s16 motion, f32 start, f32 blend);
@@ -52,6 +51,10 @@ void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(DrawO
 
 extern s16 gDemoMusicState;
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
+
+TurnTable D_00717620 = {
+    { 0, 0, 16384, 8192, -32768, 0, 24576, 0, -16384, -8192, 0, 0, -24576, 0, 0, 0 },
+};
 
 /* Returns b combined with the byte the current scene's table gives for entry D_00472F10[a].
    File 2 only. */

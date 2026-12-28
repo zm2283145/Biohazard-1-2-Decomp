@@ -6,6 +6,10 @@
 #include "common.h"
 #include "enemy_type_18_jump_f2.h"
 
+Vec3 D_007202C8 = {
+    1.2f, 2.0f, 1.0f,
+};
+
 /* Falls once its motion reaches the end of the jump, and stops at the floor. Returns 1 as it lands; not while it hangs
    on a target.
    Runs when Enemy18_StepComeBackIn, Enemy18_StepJump, Enemy18_StepJumpAtTarget and 2 more call it.

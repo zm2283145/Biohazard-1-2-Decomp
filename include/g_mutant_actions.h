@@ -137,7 +137,7 @@ extern Vec4f **D_006F4CF4[];
 extern void (*gHitEffects[])(Thing *, u8);
 extern GMutantScaleSlot D_00710100[];
 extern GMutantJoint D_006E06A0[22];
-extern s8 D_006E06D0[22];
+extern s8 D_006E06D0[];
 extern ScaleKey *D_006DF170[15];
 extern EnemySet gEnemySets[];
 extern GMutantSetDelay D_0071A060[];

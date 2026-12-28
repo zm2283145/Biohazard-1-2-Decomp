@@ -11,6 +11,17 @@ MotionPair D_00718F70[2] = {
     {{{{144, 0, 53, 53}}, {{144, 0, 54, 54}}}},
 };
 
+MotRef D_00719060[8] = {
+    { { 96, 0, 2, 2 } },
+    { { 96, 0, 3, 3 } },
+    { { 96, 0, 4, 4 } },
+    { { 96, 0, 8, 8 } },
+    { { 96, 0, 52, 52 } },
+    { { 96, 0, 53, 53 } },
+    { { 96, 0, 54, 54 } },
+    { { 96, 0, 58, 58 } },
+};
+
 /* Lets the character stand again, its motion blended in over so many frames. grabbed.h has the same, but declares
    tick_actor_animation_tracks_candidate with an s8 result, and the steps here test the whole word.
    File 2 only. */

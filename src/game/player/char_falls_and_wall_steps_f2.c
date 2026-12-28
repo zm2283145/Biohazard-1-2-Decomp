@@ -8,6 +8,10 @@
 #include "enums/actor_type.h"
 #include "char_falls_and_wall_steps_f2.h"
 
+f32 D_00728E70[4] = {
+    35.0f, 90.0f, 130.0f, 185.0f,
+};
+
 /* Starts a step of an action.
    File 2 only. */
 static inline void start_step(DrawObjFull *o, s32 action, s32 step) {

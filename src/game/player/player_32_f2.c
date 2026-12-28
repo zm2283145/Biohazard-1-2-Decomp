@@ -112,6 +112,26 @@ void (*D_0074EC50[24])(Enemy *t) = {
     (void (*)(Enemy *t))0xc2400000, NULL, NULL, NULL,
 };
 
+void Crow_DiveAndLand2();
+void Crow_WaitReleaseTakeOff2();
+void func_006F5A60();
+void func_006F5B10();
+void func_006F5C50();
+void func_006F6060();
+void func_006F61C0();
+void func_006F6850();
+void func_006F6B80(Enemy *t);
+
+u32 D_0074ECB0[8] = {
+    (u32)func_006F5A60, (u32)func_006F5B10, (u32)func_006F5B10, (u32)func_006F5C50, (u32)Crow_DiveAndLand2,
+    (u32)Crow_DiveAndLand2, (u32)func_006F6060, (u32)func_006F61C0,
+};
+
+void (*jtbl_0074ECD0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006F6850, (void (*)(Enemy *t))func_006F6850,
+    (void (*)(Enemy *t))Crow_WaitReleaseTakeOff2, (void (*)(Enemy *t))func_006F6B80,
+};
+
 /* The actor's byte at 0xBCD, the third key of its relocation record.
    File 2 only. */
 /* match: read through an inline, which keeps the original's order of the argument loads. */
@@ -1354,3 +1374,21 @@ void func_006FD630(Job *j) {
         break;
     }
 }
+
+#undef D_0074FFB0
+extern u8 func_007001B0[];
+extern u8 func_007002D0[];
+extern u8 func_00700430[];
+extern u8 func_00700B80[];
+extern u8 func_00700D00[];
+extern u8 func_00701450[];
+u32 D_0074FFB0[8] = {
+    (u32)func_007001B0, (u32)func_007002D0, (u32)func_00700430, (u32)func_00700B80, (u32)func_007002D0,
+    (u32)func_00700D00, (u32)func_00701450, 0x00000000U,
+};
+
+#undef D_0074FFD0
+extern u8 func_00701AC0[];
+u32 D_0074FFD0[4] = {
+    (u32)func_00701AC0, (u32)func_00701AC0, (u32)func_00701AC0, (u32)func_00701AC0,
+};

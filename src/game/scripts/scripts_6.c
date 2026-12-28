@@ -57,6 +57,13 @@ s8 D_00709290[16] = {
     4, -1, -1, 1, 0, -1, 6, 2, -1, 7, -1, -1, 1, -1, 7, -1,
 };
 
+void func_006D3370(Enemy *t);
+
+void (*jtbl_00709270[4])(Enemy *) = {
+    (void (*)(Enemy *))func_006D3370, (void (*)(Enemy *))func_006D3370, (void (*)(Enemy *))func_006D3370,
+    (void (*)(Enemy *))func_006D3370,
+};
+
 /* script_op_condition_flag_bank: room script command, condition flag bank.
    Script condition: tests one bit of flag bank 0 to 2 and skips the false branch when it is set (or clear, with
    the third word set).

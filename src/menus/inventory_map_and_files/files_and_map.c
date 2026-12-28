@@ -288,6 +288,19 @@ char D_0070DDD0[24] = "\045\163\202\360\216\147\227\160\202\265\202\334\202\265\
 
 char D_0070DDE8[] = "\216g\227p\202\265\202\334\202\265\202\275";
 
+#ifndef VERSION_F2
+FileBgPart D_006FF7C0[8] = {
+    { 0, 64, 64, 0 },
+    { 2048, 128, 128, 32 },
+    { 10240, 64, 64, 64 },
+    { 12288, 32, 32, 96 },
+    { 12800, 64, 64, 128 },
+    { 14848, 256, 256, 160 },
+    { 47616, 32, 32, 288 },
+    { 0, 0, 0, 0 },
+};
+#endif
+
 /* An empty hook the original calls when a text window ends (clear_text_window and the message subtitle code call it).
    Both games. */
 void on_text_window_ended(void) {

@@ -81,6 +81,24 @@ KnockDef D_006DA968[2] __attribute__((aligned(8))) = {
     { -6000, -3750, 6 },
 };
 
+void Dog_GlideToSentPose();
+void Dog_IdleWaitStepF2();
+void Dog_MoveStep3();
+void Dog_MoveStep6();
+void Dog_SearchIdleStepF2();
+void func_005DB170();
+void func_005DB3C0();
+void func_005DB5B0();
+void func_005DBB40();
+
+/* Movement. */
+void (*gDogMoveSteps[9])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_SearchIdleStepF2, (void (*)(Enemy *t))func_005DB170, (void (*)(Enemy *t))Dog_MoveStep3,
+    (void (*)(Enemy *t))func_005DB3C0, (void (*)(Enemy *t))func_005DB5B0, (void (*)(Enemy *t))Dog_MoveStep6,
+    (void (*)(Enemy *t))Dog_IdleWaitStepF2, (void (*)(Enemy *t))func_005DBB40,
+    (void (*)(Enemy *t))Dog_GlideToSentPose,
+};
+
 /* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
    the other players when its action changed.
    File 2 only. */

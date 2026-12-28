@@ -78,7 +78,7 @@ unsigned int D_00754BF0[4] = {
 
 unsigned int D_00755E60[12] = {
     0x0000002BU, 0x00000008U, 0x00000010U, 0x00000008U, (unsigned int)func_006E2B68, (unsigned int)func_006E2CA8,
-    0x00000000U, 0x00000480U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000480U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int D_00755FB0[74] = {
@@ -104,7 +104,7 @@ unsigned int D_00757DD8[20] = {
     (unsigned int)func_006F6230, (unsigned int)func_006F63E0, (unsigned int)D_00757DD8, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_007590D8[50] = {
+unsigned int D_007590D8[48] = {
     (unsigned int)func_0070A800, (unsigned int)func_0070AC40, (unsigned int)func_0070A6A8,
     (unsigned int)func_0070AD98, (unsigned int)func_0070A1F8, (unsigned int)func_0070AB28, 0x0000000CU,
     (unsigned int)func_0070AAD0, 0x65696C63U, 0x6620746EU, 0x73696E69U, 0x00646568U, 0x00000000U, 0x0000000FU,
@@ -116,7 +116,7 @@ unsigned int D_007590D8[50] = {
     (unsigned int)func_006FC688, (unsigned int)func_006FC8A8, (unsigned int)func_006FC9B0,
     (unsigned int)func_006FC140, (unsigned int)func_006FC100, (unsigned int)func_006FC108,
     (unsigned int)func_006FEF20, (unsigned int)func_0070AF88, (unsigned int)D_007590D8, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U,
 };
 
 unsigned int D_007591C8[34] = {

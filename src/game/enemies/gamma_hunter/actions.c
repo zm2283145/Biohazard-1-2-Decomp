@@ -27,6 +27,46 @@ Vec3 D_006D63A0 = { 0.0f, 20.0f, 50.0f };
 
 Vec3 D_006D63B0 = { 0.0f, 500.0f, 200.0f };
 
+#ifndef VERSION_F2
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 frame;
+} ThingMotion6;
+#endif
+
+#ifndef VERSION_F2
+/* Caterpillar, type 10. */
+ThingMotion6 D_006D6430[16] = {
+    { 0, 0, 100 }, { 0, 0, 101 }, { 0, 0, 102 }, { 0, 0, 103 },
+    { 0, 0, 110 }, { 0, 0, 200 }, { 0, 0, 300 }, { 0, 0, 301 },
+    { 0, 0, 302 }, { 0, 0, 303 }, { 0, 0, 304 }, { 0, 0, 305 },
+    { 0, 0, 306 }, { 0, 0, 307 }, { 0, 0, 111 }, { 0, 0, 112 },
+};
+#endif
+
+#ifndef VERSION_F2
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+#endif
+
+#ifndef VERSION_F2
+ActorHitSphere D_006D63C0[] = {
+    { { 0.0f, 20.0f, 0.0f }, 30.0f, 0 },
+    { { 0.0f,  0.0f, 0.0f }, -1.0f, 0 },
+};
+
+ActorHitSphere D_006D63F0[] = {
+    { { 0.0f, 0.0f, 0.0f },  0.0f, 0 },
+    { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },
+};
+
+Vec4f D_006D6420 = { { 0.0f, 0.0f, 0.0f, 30.0f } };
+#endif
+
 /* When the gamma hunter touches a wall while following a route, probes the floor ahead and at its route goal and
    switches to step 6 (or step 7 at node 0xC in scenario 0x29, room 0xA) to cross into or out of water.
    File 2 has no special case for room 10 of scenario 0x29.

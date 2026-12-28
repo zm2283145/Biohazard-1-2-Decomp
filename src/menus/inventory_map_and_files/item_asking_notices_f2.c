@@ -10,6 +10,10 @@ u8 D_007550A0[16] = {
     0x0A, 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
+char D_00755090[16] =
+    "%s%s%s\0\0"
+    "<P>";
+
 /* Shows help line 0x13 (mode 0) or 0x16 with the character's name in it, in the middle of the screen.
 
 extern union {

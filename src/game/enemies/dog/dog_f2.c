@@ -48,6 +48,44 @@ RelocDesc *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u1
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 
+void Dog_FadeAwayStepF2();
+void Dog_FallDownStepF2();
+void Dog_FlinchF2(ActorD *a);
+void Dog_GetUpStepF2();
+void Dog_HiddenReturnStepF2(ActorD *a);
+void Dog_LieDownAndTwitchF2();
+void Dog_LieDownStepF2();
+void Dog_PlayFallMotion(ActorD *a);
+void Dog_PlayHurtMotionF2(ActorD *a);
+void Dog_RecoilStepF2();
+void Dog_StepBallisticRecoilF2();
+void Dog_TurnBackToAttackerStepF2(ActorD *a);
+void Dog_WaitForSignalStepF2(ActorD *a);
+void Dog_WaitOutDelayStep();
+void Dog_WakeUpStep();
+void func_005DDB90();
+
+/* After a hit. */
+void (*gDogHurtStepsF2[5])(ActorD *a) = {
+    (void (*)(ActorD *a))Dog_FlinchF2, (void (*)(ActorD *a))Dog_TurnBackToAttackerStepF2,
+    (void (*)(ActorD *a))Dog_RecoilStepF2, (void (*)(ActorD *a))Dog_FallDownStepF2,
+    (void (*)(ActorD *a))Dog_StepBallisticRecoilF2,
+};
+
+/* Down. */
+void (*gDogDownStepsF2[6])(ActorD *a) = {
+    (void (*)(ActorD *a))Dog_PlayHurtMotionF2, (void (*)(ActorD *a))Dog_LieDownAndTwitchF2,
+    (void (*)(ActorD *a))Dog_GetUpStepF2, (void (*)(ActorD *a))Dog_PlayFallMotion,
+    (void (*)(ActorD *a))Dog_LieDownStepF2, (void (*)(ActorD *a))Dog_FadeAwayStepF2,
+};
+
+/* Hidden. */
+void (*gDogHiddenStepsF2[5])(ActorD *a) = {
+    (void (*)(ActorD *a))Dog_WaitForSignalStepF2, (void (*)(ActorD *a))Dog_WakeUpStep,
+    (void (*)(ActorD *a))Dog_WaitOutDelayStep, (void (*)(ActorD *a))func_005DDB90,
+    (void (*)(ActorD *a))Dog_HiddenReturnStepF2,
+};
+
 /* File 2's version of Dog_RunHurtAction: also marks the dog when it has no health left.
    File 2 only. */
 void Dog_RunHurtActionF2(ActorD *a) {

@@ -29,9 +29,6 @@ extern u8 D_003065E6[];
 extern u8 D_00360000[];
 extern u8 D_00360001[];
 extern u8 D_00360002[];
-extern u8 D_0070D868[];
-extern u8 D_0070D878[];
-extern u8 D_0070D888[];
 
 s32 sprintf(u8 *buf, u8 *fmt, ...);
 void *memset(void *dst, s32 c, u32 n);
@@ -132,6 +129,12 @@ void (*D_0073F190[8])(Enemy *) = {
 s32 D_00740AD0[8] = {
     42, 43, 42, 41, 42, 41, 44, 42,
 };
+
+u8 D_0070D868[12] = "%02d_%02d_%d";
+
+u8 D_0070D878[12] = "%s%s.adx";
+
+u8 D_0070D888[12] = "demo\\";
 
 /* Starts the stream channel for the scene named by the current scenario and scene key, when it has a sound file.
    File 2 only. */

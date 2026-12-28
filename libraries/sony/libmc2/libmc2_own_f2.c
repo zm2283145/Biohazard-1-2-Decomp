@@ -21,6 +21,14 @@ char f2_D_00229FB0[32] = "libmc2: Fatal Error [%08x]\n";
 
 char f2_D_00229FF0[16] = "** PANIC!\n";
 
+char D_00229F60[16] = {
+    46, 0, 0, 0, 0, 0, 0, 0, 46, 46, 0, 0, 0, 0, 0, 0,
+};
+
+s32 D_00216320[6] = {
+    0, 0, 0x49497350, 0x6462696C, 0x20206362, 0x30303832,
+};
+
 // src: SYPHON src/lib/func_002B5F48.c sceMc2CheckAsync
 s32 sceMc2CheckAsync(s32 a, s32 b) {
     return func_00181D30(1, a, b);
@@ -245,7 +253,7 @@ s32 func_00184048(s32 a, s32 b, s32 c) {
     return func_00182208(c) != 0 ? 0 : 0x8101005B;
 }
 
-extern s32 D_00216320;
+extern s32 D_00216320[];
 extern char D_00229FD8[];
 
 typedef struct Mc2SemaParam {
@@ -264,7 +272,7 @@ s32 func_00187730(void) {
     Mc2SemaParam sp;
     s32 i;
 
-    D_00216320 = 0;
+    D_00216320[0] = 0;
     sp.maxCount = 0x7F;
     sp.option = (s32)D_00229FD8;
     sp.initCount = 0;
@@ -368,15 +376,15 @@ Mc2Reply *func_001875D8(void) {
     Mc2Reply *a = &D_0027F140;
     Mc2Reply *b = (Mc2Reply *)((char *)&D_0027F140 + 0x80);
 
-    D_00216320 = 0;
+    D_00216320[0] = 0;
     WaitSema(D_0026DDC4);
     SyncDCache(a, (char *)a + 0xFF);
-    if (D_00216320 < a->unk0 && b->unk0 < a->unk0) {
-        D_00216320 = a->unk0;
+    if (D_00216320[0] < a->unk0 && b->unk0 < a->unk0) {
+        D_00216320[0] = a->unk0;
         return a;
     }
-    if (b->unk0 > D_00216320 && a->unk0 < b->unk0) {
-        D_00216320 = b->unk0;
+    if (b->unk0 > D_00216320[0] && a->unk0 < b->unk0) {
+        D_00216320[0] = b->unk0;
         return &D_0027F1C0;
     }
     a->unk8 = 0;

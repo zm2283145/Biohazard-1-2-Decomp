@@ -5214,3 +5214,5 @@ gMenuPad = 0x003063E0;
 NetSettings_RunSession = 0x005982C0; // type:func
 // src: BEHAVIOUR closes the netcnf screens and resets the sequence once the network is ready
 Netcnf_CloseScreens = 0x00597410; // type:func
+D_005DF1FC = 0x005DF1FC;
+D_005E8248 = 0x005E8248;

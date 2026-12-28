@@ -795,3 +795,8 @@ get_yaw_between_points = 0x00340140; // type:func
 reset_offline_session = 0x00820080; // type:func
 // src: BEHAVIOUR reads itmsg.dat, itmsg%03d.dat and spitem.dat into the item message buffers and the map; State comes from gGame flags
 load_item_message_files = 0x006AB4E0; // type:func
+D_0083A228 = 0x0083A228;
+D_0083A238 = 0x0083A238;
+D_0083A248 = 0x0083A248;
+D_0083A258 = 0x0083A258;
+D_0083A260 = 0x0083A260;

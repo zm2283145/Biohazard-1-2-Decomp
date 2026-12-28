@@ -56,6 +56,10 @@ char E02080810_ADXT_StartMemIdx_parameter_error[48] = "E02080810 ADXT_StartMemId
 char E8101207_can_t_create_sj_ADXT_StartMemIdx[48] = "E8101207: can't create sj (ADXT_StartMemIdx)";
 #endif
 
+#ifdef VERSION_F2
+int adxt_def_svrfreq = 0;
+#endif
+
 /* Stops a player and frees it with everything it made: output, decoder, stream, file list and joints. */
 // src: DW4 src/cri/adxt.c ADXT_Destroy
 void ADXT_Destroy(AdxtObj *adxt) {

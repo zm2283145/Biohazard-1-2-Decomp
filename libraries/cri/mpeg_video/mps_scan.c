@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > mps_scan.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mps.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -10,7 +10,7 @@
 #include "cri/mps.h"
 #include "cri/mpsbits.h"
 
-extern MpsWork *mps_work;
+extern MpsWork *mps_work[];
 
 /* matching construct: hand search — returns the validation result on the success path (keeps it live in v0,
    so the copy uses v1/a0); the error path returns no value, as in the implicit-int original */
@@ -31,7 +31,7 @@ int MPS_Destroy(MpsHn *mps);
 
 // src: DW4 src/cri/mps.c MPS_Finish
 void MPS_Finish(void)  {
-    MpsWork *work = mps_work;
+    MpsWork *work = mps_work[0];
     MpsHn *hn = work->hn;
     int nhn = work->nhn;
     int i;
@@ -53,8 +53,8 @@ MpsHn *mpslib_SearchFreeHn(void);
 
 // src: DW4 src/cri/mps.c mpslib_SearchFreeHn
 MpsHn *mpslib_SearchFreeHn(void)  {
-    int nhn = mps_work->nhn;
-    MpsHn *hn = mps_work->hn;
+    int nhn = mps_work[0]->nhn;
+    MpsHn *hn = mps_work[0]->hn;
     int i;
 
     for (i = 0; i < nhn; i++) {
@@ -319,3 +319,10 @@ int MPS_DecodeChunk(MpsHn *mps, unsigned char *pos, int n, int *len, MpsScKind *
     }
     return 0;
 }
+
+MpsWork *mps_work[20] = {
+    0, 0, (MpsWork *)0x1010000, (MpsWork *)0x2030303, (MpsWork *)0x2040304, (MpsWork *)0x2050305,
+    (MpsWork *)0x6070707, (MpsWork *)0xa080b08, (MpsWork *)0x8080908, (MpsWork *)0x6080708, (MpsWork *)0x160a170a,
+    (MpsWork *)0x140a150a, (MpsWork *)0x120a130a, (MpsWork *)0x220b230b, (MpsWork *)0x200b210b, (MpsWork *)0x1e0b1f0b,
+    (MpsWork *)0x1c0b1d0b, (MpsWork *)0x1a0b1b0b, (MpsWork *)0x180b190b, (MpsWork *)0x80b0f0b,
+};

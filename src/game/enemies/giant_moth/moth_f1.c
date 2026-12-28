@@ -190,6 +190,30 @@ ShadowDef D_006DAF40 = {
     { { 0.0f, 0.0f, -20.0f } },
 };
 
+/* D_006F4CA4 points at these through 0x23AB60 and 0x23AB64. */
+Vec4f D_006DB020 = { { 0.0f, 0.0f, -25.0f, 70.0f } };
+
+Vec4f D_006DB030 = { { 0.0f, 0.0f, -25.0f, 45.0f } };
+
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_006DAF80[] = {
+    { { 0.0f, 0.0f, 0.0f }, 100.0f, 26 },
+    { { 0.0f, 0.0f, 0.0f },  -1.0f,  0 },
+};
+
+ActorHitSphere D_006DAFB0[] = {
+    { {   0.0f,  15.0f, -10.0f }, 50.0f, 25 },
+    { { -15.0f, -10.0f, -15.0f }, 50.0f, 32 },
+    { { -15.0f, -10.0f, -15.0f }, 50.0f, 36 },
+    { {   0.0f,  15.0f, -10.0f }, 40.0f, 27 },
+    { {   0.0f,   0.0f,   0.0f }, -1.0f,  0 },
+};
+
 /* match: gives its argument back, so that it is loaded first (Moth_GlideToSentPose).
    File 1 only. */
 static inline s32 IdS32(s32 v) {

@@ -114,6 +114,34 @@ void (*D_006E57A0[11])(Enemy *t) = {
 };
 #endif
 
+#ifdef VERSION_F2
+void Zombie_ChooseChase();
+void Zombie_ChooseHomeAction();
+void Zombie_ChooseReachStep();
+void Zombie_ChooseReactStep();
+void Zombie_ChooseWanderStep();
+#endif
+
+#ifdef VERSION_F2
+/* Zombie_StartWander */
+void (*gZombieChoosersOnWander[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChooseWanderStep, (void (*)(Enemy *t))Zombie_ChooseWanderStep, (void (*)(Enemy *t))Zombie_ChooseWanderStep,
+    (void (*)(Enemy *t))Zombie_ChooseFollowRoute, (void (*)(Enemy *t))Zombie_ChooseChase,
+    (void (*)(Enemy *t))Zombie_ChooseWanderStep, (void (*)(Enemy *t))Zombie_ChooseActionKind6,
+    (void (*)(Enemy *t))Zombie_ChooseHomeAction, (void (*)(Enemy *t))Zombie_ChooseWanderStep,
+    (void (*)(Enemy *t))Zombie_ChooseReachStep, (void (*)(Enemy *t))Zombie_ChooseWanderStep,
+};
+
+/* Enemy_EndAction */
+void (*gZombieChoosersAfterAction[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChooseWanderStep, (void (*)(Enemy *t))Zombie_ChooseWanderStep, (void (*)(Enemy *t))Zombie_ChooseWanderStep,
+    (void (*)(Enemy *t))Zombie_ChooseFollowRoute, (void (*)(Enemy *t))Zombie_ChooseReactStep,
+    (void (*)(Enemy *t))Zombie_ChooseWanderStep, (void (*)(Enemy *t))Zombie_ChooseActionKind6,
+    (void (*)(Enemy *t))Zombie_ChooseHomeAction, (void (*)(Enemy *t))Zombie_ChooseWanderStep,
+    (void (*)(Enemy *t))Zombie_ChooseReachStep, (void (*)(Enemy *t))Zombie_ChooseWanderStep,
+};
+#endif
+
 /* Enters action `act`, step `step`: keeps the old action as the previous one, clears its sub-steps and tells the
    other players.
    Both games. */

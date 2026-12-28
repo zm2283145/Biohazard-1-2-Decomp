@@ -72,6 +72,8 @@ void (*_jump_tbl[12])(void) = {
 };
 #endif
 
+f32 mcsls_byte_send_time = 0.0016666667f;
+
 /* Reads a 16-bit value from a byte-swapped message.
    Both games. */
 // src: MH1 0x00230710

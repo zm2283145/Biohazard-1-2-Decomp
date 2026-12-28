@@ -3,74 +3,10 @@
 /* CRI/Sony/newlib runtime data and diagnostic string tables. */
 // src: BEHAVIOUR CRI/Sony/newlib SDK runtime tables and strings
 
-extern unsigned int AdxGainDataMax[];
-extern unsigned int D_001FACD0[];
-extern unsigned int D_002122A0[];
-extern unsigned int D_00216980[];
-extern unsigned int D_00216A80[];
-extern unsigned int D_00216C20[];
-extern unsigned int D_00217098[];
-extern unsigned int D_00217118[];
-extern unsigned int D_00217140[];
-extern unsigned int D_00217150[];
-extern unsigned int D_00217170[];
-extern unsigned int D_00217190[];
-extern unsigned int D_002171C0[];
-extern unsigned int D_002171E0[];
-extern char D_00217248[];
-extern char D_00217258[];
-extern unsigned int D_00217270[];
-extern unsigned int D_00217440[];
-extern unsigned int D_002174A0[];
-extern unsigned int D_00217500[];
-extern unsigned int D_002178C0[];
-extern unsigned int D_002178D0[];
-extern unsigned int D_002178E0[];
-extern unsigned int D_002178F0[];
-extern unsigned int D_00218260[];
-extern unsigned int D_00218F20[];
-extern unsigned int gLobbyPlayerPictureFiles[];
-extern char D_00219378[];
-extern char D_0021C108[];
-extern char D_0021D3F8[];
-extern char D_0021F058[];
-extern char D_0021F0A8[];
 extern char D_0021F7F8[];
-extern unsigned int D_00220228[];
-extern unsigned int D_00220A98[];
-extern unsigned int D_00222280[];
-extern unsigned int D_00222978[];
-extern unsigned int D_002229B0[];
-extern char D_00231A08[];
-extern char D_00231B18[];
 extern char D_00231B68[];
 extern char D_00231B78[];
-extern char D_00231C48[];
-extern char D_00231CB8[];
-extern char D_00232288[];
-extern char D_00232298[];
-extern char D_002322A8[];
-extern char D_002322B8[];
-extern char D_002322C8[];
-extern char D_00232358[];
 extern char D_00234678[];
-extern char D_00238518[];
-extern char D_002385D8[];
-extern char D_00238678[];
-extern char D_00238688[];
-extern char D_002386B8[];
-extern char D_002386C8[];
-extern char D_002386F8[];
-extern char D_00238708[];
-extern char D_00238718[];
-extern char D_002388F8[];
-extern char D_002389C8[];
-extern char D_00239B90[];
-extern unsigned int gSdrCommandSema[];
-extern unsigned int D_00239F70[];
-extern unsigned int D_00239F78[];
-extern unsigned int gTextDrawList[];
-extern unsigned int gPendingMainOverlay[];
 extern unsigned int D_0023A438[];
 extern unsigned int D_0023A440[];
 extern unsigned int D_0023A448[];
@@ -80,97 +16,15 @@ extern unsigned int D_0023B120[];
 extern unsigned int D_0023B130[];
 extern unsigned int D_0023B168[];
 extern char D_0023B5E8[];
-extern unsigned int INET_ATERMCS_LOCATION[];
-extern unsigned int cvfs_build[];
 extern unsigned int encrypt_str[];
-extern unsigned int filter_mode_265[];
-extern char gCardDirPatternFmt[];
 extern unsigned int gCountdownDigits[];
-extern char gFlDiscDevice[];
-extern unsigned int gHddrcName[];
 extern unsigned int gHeadingSizes[];
 extern char gHtmlLabelInit[];
-extern char gTwoTextsFmt[];
-extern unsigned int lsc_build[];
-extern unsigned int mc_act_jmp[];
-extern unsigned int mc_file_tbl[];
-extern unsigned int mpv_build_inf[];
-extern unsigned int mwsfd_if[];
-extern unsigned int mwsfd_initsfdpara[];
-extern char semaid_rpc[];
-extern unsigned int sfadx_handler[];
-extern unsigned int sfmpv_handler[];
-extern unsigned int sjrmt_build[];
-extern unsigned int srd_filesystem64[];
 
 extern unsigned char D_001E0000[];
-extern unsigned char D_001E8000[];
 extern unsigned char D_001F0200[];
 extern unsigned char D_00200160[];
-extern unsigned char D_0020A0C8[];
-extern unsigned char D_002169C0[];
-extern unsigned char D_00216A00[];
-extern unsigned char D_00216A40[];
-extern unsigned char D_00216FF0[];
-extern unsigned char D_0021711C[];
-extern unsigned char D_00217120[];
-extern unsigned char D_00217124[];
-extern unsigned char D_0021CA20[];
-extern unsigned char D_0021E440[];
-extern unsigned char D_00228400[];
-extern unsigned char D_00231CD0[];
-extern unsigned char D_00231CF0[];
-extern unsigned char D_00231D10[];
-extern unsigned char D_00231D30[];
-extern unsigned char D_00231D50[];
-extern unsigned char D_00231D70[];
-extern unsigned char D_00231D90[];
-extern unsigned char D_00231DB0[];
-extern unsigned char D_00231DD0[];
-extern unsigned char D_00231FC0[];
-extern unsigned char D_00231FC8[];
-extern unsigned char D_00231FD0[];
-extern unsigned char D_00231FD8[];
-extern unsigned char D_00231FE0[];
-extern unsigned char D_00231FE8[];
-extern unsigned char D_00231FF0[];
-extern unsigned char D_00231FF8[];
-extern unsigned char D_00232000[];
-extern unsigned char D_00232008[];
-extern unsigned char D_00232010[];
-extern unsigned char D_00232018[];
-extern unsigned char D_00232090[];
-extern unsigned char D_002320A0[];
-extern unsigned char D_00232240[];
-extern unsigned char D_00232260[];
-extern unsigned char D_00232270[];
-extern unsigned char D_002322E0[];
-extern unsigned char D_002322F0[];
-extern unsigned char D_00232300[];
-extern unsigned char D_00232310[];
-extern unsigned char D_00232320[];
-extern unsigned char D_00232340[];
-extern unsigned char D_00232D00[];
-extern unsigned char D_00232D40[];
-extern unsigned char D_00232D70[];
-extern unsigned char D_00232DA0[];
-extern unsigned char D_00232DE0[];
-extern unsigned char D_00232E20[];
-extern unsigned char D_00232E50[];
-extern unsigned char D_00232E90[];
-extern unsigned char D_00232ED0[];
-extern unsigned char D_00232F00[];
-extern unsigned char D_00232F30[];
-extern unsigned char D_00232F60[];
 extern unsigned char D_002345E0[];
-extern unsigned char D_002345E8[];
-extern unsigned char D_002345F8[];
-extern unsigned char D_00234608[];
-extern unsigned char D_00234618[];
-extern unsigned char D_00234628[];
-extern unsigned char D_00234630[];
-extern unsigned char D_00234640[];
-extern unsigned char D_00234660[];
 extern unsigned char D_00234680[];
 extern unsigned char D_00234688[];
 extern unsigned char D_00234690[];
@@ -263,303 +117,13 @@ extern unsigned char D_00234A50[];
 extern unsigned char D_00234A60[];
 extern unsigned char D_00234A68[];
 extern unsigned char D_00234A78[];
-extern unsigned char D_00238C00[];
-extern unsigned char D_00238C20[];
-extern unsigned char D_00238C40[];
-extern unsigned char D_00238C60[];
-extern unsigned char D_00238C80[];
-extern unsigned char D_00238CA0[];
-extern unsigned char D_00238CC0[];
-extern unsigned char D_00238CE0[];
-extern unsigned char D_00238D00[];
 extern unsigned char D_0023B13C[];
 extern unsigned char D_00280064[];
 extern unsigned char D_0028323C[];
-extern unsigned char gDrawList[];
-extern unsigned char D_0029CE40[];
-extern unsigned char D_002C0FC0[];
-extern unsigned char D_002E5140[];
-extern unsigned char D_002EE2C0[];
 extern unsigned char D_0030002B[];
 extern unsigned char D_48BF60[];
 extern unsigned char D_80000000[];
-void SFADXT_AddRead();
-void SFADXT_AddWrite();
-void SFADXT_ExecServer();
-int SFADXT_Finish();
-void SFADXT_GetRead();
-void SFADXT_GetWrite();
-int SFADXT_Init();
-int SFADXT_Pause();
-int SFADXT_Seek();
-int SFADXT_Standby();
-int SFADXT_Start();
-int SFADXT_Stop();
-void SFAOAP_AddRead();
-void SFAOAP_AddWrite();
-void SFAOAP_Destroy();
-void SFAOAP_ExecServer();
-int SFAOAP_Finish();
-void SFAOAP_GetRead();
-void SFAOAP_GetWrite();
-int SFAOAP_Init();
-int SFAOAP_Pause();
-int SFAOAP_Seek();
-int SFAOAP_Standby();
-int SFAOAP_Start();
-int SFAOAP_Stop();
-int SFMPV_AddRead();
-void SFMPV_AddWrite();
-int SFMPV_Create();
-int SFMPV_Destroy();
-void SFMPV_ExecServer();
-int SFMPV_Finish();
-int SFMPV_GetRead();
-void SFMPV_GetWrite();
-int SFMPV_Init();
-void SFMPV_Pause();
-int SFMPV_Seek();
-int SFMPV_Standby();
-void SFMPV_Start();
-void SFMPV_Stop();
-void SFUO_AddRead();
-void SFUO_AddWrite();
-int SFUO_Destroy();
-void SFUO_ExecServer();
-int SFUO_Finish();
-void SFUO_GetRead();
-void SFUO_GetWrite();
-void SFUO_Init();
-int SFUO_Pause();
-int SFUO_Seek();
-int SFUO_Standby();
-int SFUO_Start();
-int SFUO_Stop();
-int SFVOM_AddWrite();
-int SFVOM_Create();
-int SFVOM_Destroy();
-int SFVOM_ExecServer();
-int SFVOM_Finish();
-int SFVOM_GetRead();
-int SFVOM_GetWrite();
-int SFVOM_Init();
-int SFVOM_Pause();
-int SFVOM_Seek();
-void SFVOM_Standby();
-int SFVOM_Start();
-int SFVOM_Stop();
-void Sofdec_audio_create_or_reuse_ADXT_and_install_child_interface_candidate();
-void Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate();
-void Sofdec_bind_component_eight_child_workspace_and_three_descriptors_candidate();
-void Sofdec_publish_audio_child_interface_pointer_under_property6_candidate();
-void Sofdec_release_video_output_picture_through_selected_input_stream_candidate();
-void func_67FB70();
-void func_680090();
 extern unsigned char htci_err_obj[];
-int install_room_sound_bank_2();
-int install_room_sound_bank_3();
-void mc_act_check();
-void mc_act_delete();
-void mc_act_format();
-void mc_act_list();
-void mc_act_load();
-void mc_act_remove();
-void mc_act_save();
-void mc_act_save0();
-void mc_act_stop();
-void mc_act_unformat();
-int mwPlyExecSvrHndl();
-void mwPlyStartFname();
-void mwSfdDestroy();
-int mwSfdGetOutPan();
-int mwSfdGetOutVol();
-int mwSfdGetStat();
-void mwSfdGetTime();
-void mwSfdPause();
-void mwSfdSetOutPan();
-void mwSfdSetOutVol();
-void mwSfdStartMem();
-void mwSfdStartSj();
-void mwSfdStop();
-void mwsfsvr_VsyncProc();
-
-extern char D_0021F718[];
-extern char D_0021F748[];
-
-unsigned int D_001FACD0[2] = {
-    0x00000000U, (unsigned int)D_0021CA20,
-};
-
-unsigned int AdxGainDataMax[1] = {
-    0x00001000U,
-};
-
-unsigned int cvfs_build[1] = {
-    (unsigned int)D_0021D3F8,
-};
-
-unsigned int cvfs_errfn[1] = {
-    0x00000000U,
-};
-
-unsigned int srd_filesystem64[3] = {
-    0x00000000U, 0x00000000U, (unsigned int)D_0021E440,
-};
-
-unsigned int dtx_send_sw[1] = {
-    0x00000001U,
-};
-
-unsigned int lsc_build[6] = {
-    (unsigned int)D_0021F0A8, 0x00000000U, 0x4B52414DU, 0x63736C3AU, 0x6A626F5FU, 0x00000000U,
-};
-
-unsigned int sjrmt_build[3] = {
-    (unsigned int)D_0021F718, 0x00000000U, (unsigned int)D_0021F748,
-};
-
-unsigned int mwsfd_if[18] = {
-    0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)mwsfsvr_VsyncProc, (unsigned int)mwPlyExecSvrHndl,
-    (unsigned int)mwSfdDestroy, (unsigned int)mwPlyStartFname, (unsigned int)mwSfdStop,
-    (unsigned int)mwSfdGetStat, (unsigned int)mwSfdGetTime, (unsigned int)mwSfdPause,
-    (unsigned int)mwSfdSetOutVol, (unsigned int)mwSfdGetOutVol, (unsigned int)mwSfdSetOutPan,
-    (unsigned int)mwSfdGetOutPan, (unsigned int)mwSfdStartSj, (unsigned int)mwSfdStartMem, 0x00000000U,
-};
-
-unsigned int D_002122A0[6] = {
-    0x00000000U, 0x00000000U, 0x49497350U, 0x6462696CU, 0x20206362U, 0x30303832U,
-};
-
-unsigned int D_00216980[16] __attribute__((aligned(16))) = {
-    (unsigned int)D_80000000, 0x80000080U, 0x80008000U, 0x80800000U, 0x80008080U, 0x80808000U, 0x80008080U,
-    0x80808080U, 0x80404040U, 0x80408047U, 0x8043807DU, 0x80115D00U, 0x80006663U, 0x00000000U, 0x00000000U,
-    0x00000000U,
-};
-
-unsigned int D_00216A80[104] = {
-    0x00000000U, 0x00000016U, 0x00000000U, 0x00000000U, 0x00000100U, (unsigned int)D_002169C0, 0x00000002U,
-    0x00002284U, 0x000000F2U, (unsigned int)D_0020A0C8, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000016U, 0x00000000U, 0x00000001U, 0x00000000U, (unsigned int)D_002169C0, 0x00000002U, 0x00002284U,
-    0x00000100U, (unsigned int)D_00228400, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U, 0x00000016U,
-    0x00000000U, 0x00000001U, 0x00000000U, (unsigned int)D_002169C0, 0x00000002U, 0x00001E80U, 0x00000100U,
-    (unsigned int)D_001E8000, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U, 0x00000016U, 0x00000000U,
-    0x00000001U, 0x00000000U, (unsigned int)D_002169C0, 0x00000002U, 0x00001117U, 0x00000100U, 0x00111700U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U, 0x00000014U, 0x00000001U, 0x00000000U, 0x00000100U,
-    (unsigned int)D_00216A00, 0x00000002U, 0x00001E80U, 0x00000064U, 0x000BEA00U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000001U, 0x00000014U, 0x00000000U, 0x00000001U, 0x00000000U, (unsigned int)D_00216A00,
-    0x00000002U, 0x00001E80U, 0x00000100U, 0x001E8000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U,
-    0x00000014U, 0x00000001U, 0x00000000U, 0x00000100U, (unsigned int)D_00216A00, 0x00000002U, 0x00001E80U,
-    0x00000064U, 0x000BEA00U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U, 0x00000014U, 0x00000001U,
-    0x00000000U, 0x00000100U, (unsigned int)D_00216A40, 0x00000002U, 0x00001E80U, 0x00000064U, 0x000BEA00U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00216C20[8] = {
-    (unsigned int)D_00231CD0, (unsigned int)D_00231CF0, (unsigned int)D_00231D10, (unsigned int)D_00231D30,
-    (unsigned int)D_00231D50, (unsigned int)D_00231D70, (unsigned int)D_00231D90, (unsigned int)D_00231DB0,
-};
-
-unsigned int D_00217098[2] = {
-    (unsigned int)D_00216FF0, 0x00000000U,
-};
-
-unsigned int D_00217118[2] = {
-    0x00010000U, 0x9F007F00U,
-};
-
-unsigned int D_00217140[4] = {
-    0x0000000FU, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00217150[8] = {
-    0x00000007U, (unsigned int)D_00217120, 0x00000008U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00217170[8] = {
-    0x00000007U, (unsigned int)D_00217124, 0x00000008U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00217190[12] = {
-    0x00000008U, (unsigned int)D_00217124, 0x00000008U, (unsigned int)D_00217120, 0x00000008U,
-    (unsigned int)D_0021711C, 0x00000006U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U,
-};
-
-unsigned int D_002171C0[8] = {
-    0x0000000AU, 0x00217122U, 0x0000000AU, 0x0021711AU, 0x0000000AU, ((unsigned int)(unsigned char *)D_0021711C + 2),
-    0x00000000U, 0x00000000U,
-};
-
-unsigned int D_002171E0[8] = {
-    0x00000005U, (unsigned int)D_0021711C, 0x00000005U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-char D_00217248[16] = "Nov 17 2003";
-
-char D_00217258[24] = "22:18:28";
-
-unsigned int D_00217270[12] = {
-    (unsigned int)D_00231FC0, (unsigned int)D_00231FC8, (unsigned int)D_00231FD0, (unsigned int)D_00231FD8,
-    (unsigned int)D_00231FE0, (unsigned int)D_00231FE8, (unsigned int)D_00231FF0, (unsigned int)D_00231FF8,
-    (unsigned int)D_00232000, (unsigned int)D_00232008, (unsigned int)D_00232010, (unsigned int)D_00232018,
-};
-
-unsigned int D_00217440[24] = {
-    (unsigned int)D_00232240, (unsigned int)D_00232260, 0x00000001U, 0x00000002U, (unsigned int)D_00232270,
-    0x00000000U, 0x0003FCC8U, 0x00000001U, (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000000U,
-    (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000001U, (unsigned int)D_00232298, 0x00000000U,
-    0x00000000U, 0x00000001U, (unsigned int)D_002322A8, 0x00000000U, 0x00000000U, 0x7FFFFFFFU,
-};
-
-unsigned int D_002174A0[24] = {
-    (unsigned int)D_002322B8, (unsigned int)D_002322C8, 0x00000000U, 0x00000002U, (unsigned int)D_002322E0,
-    0x00000000U, 0x00001BECU, 0x00000001U, (unsigned int)D_002322F0, 0x00000000U, 0x00008818U, 0x00000001U,
-    (unsigned int)D_00232300, 0x00000000U, 0x00009058U, 0x00000001U, (unsigned int)D_00232310, 0x00000000U,
-    0x00009058U, 0x00000001U, (unsigned int)D_002322A8, 0x00000000U, 0x000003C4U, 0x7FFFFFFFU,
-};
-
-unsigned int D_00217500[24] = {
-    (unsigned int)D_00232240, (unsigned int)D_00232320, 0x00000000U, 0x00000002U, (unsigned int)D_00232340,
-    0x00000000U, 0x00000100U, 0x00000000U, (unsigned int)D_00232288, 0x00000000U, 0x00000000U, 0x00000000U,
-    (unsigned int)D_00232298, 0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)D_00232358, 0x00000000U,
-    0x00000000U, 0x00000000U, (unsigned int)D_002322A8, 0x00000000U, 0x00000000U, 0x00000002U,
-};
-
-unsigned int mc_file_tbl[4] = {
-    (unsigned int)D_00217440, (unsigned int)D_002174A0, (unsigned int)D_00217500, 0x00000000U,
-};
-
-unsigned int mc_act_jmp[12] = {
-    (unsigned int)mc_act_stop, (unsigned int)mc_act_check, (unsigned int)mc_act_load,
-    (unsigned int)mc_act_save0, (unsigned int)mc_act_save, (unsigned int)mc_act_format,
-    (unsigned int)mc_act_unformat, (unsigned int)mc_act_delete, (unsigned int)mc_act_remove,
-    (unsigned int)mc_act_list, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_002178C0[4] = {
-    (unsigned int)D_00232D00, (unsigned int)D_00232D40, (unsigned int)D_00232D70, 0x00000000U,
-};
-
-unsigned int D_002178D0[4] = {
-    (unsigned int)D_00232DA0, (unsigned int)D_00232DE0, (unsigned int)D_00232E20, 0x00000000U,
-};
-
-unsigned int D_002178E0[4] = {
-    (unsigned int)D_00232E50, (unsigned int)D_00232E90, (unsigned int)D_00232ED0, 0x00000000U,
-};
-
-unsigned int D_002178F0[4] = {
-    (unsigned int)D_00232F00, (unsigned int)D_00232F30, (unsigned int)D_00232F60, 0x00000000U,
-};
-
-unsigned int D_00218260[12] = {
-    (unsigned int)D_002345E8, (unsigned int)D_002345F8, (unsigned int)D_00234608, (unsigned int)D_00234618,
-    (unsigned int)D_00234628, (unsigned int)D_00234630, (unsigned int)D_00234640, (unsigned int)D_00234660,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
 
 unsigned int D_00218290[28] = {
     0x5B814081U, 0x4B814A81U, 0x8F815F81U, 0x4F817C81U, 0x6D819781U, 0x47816E81U, 0x43814681U, 0x5E814481U,
@@ -595,176 +159,13 @@ unsigned int D_00218300[96] = {
     (unsigned int)D_00234A78, (unsigned int)D_002345E0, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_00218F20[52] = {
-    (unsigned int)install_room_sound_bank_3, 0x00000002U, 0x00000000U, 0x00000000U,
-    (unsigned int)install_room_sound_bank_2, 0x00000003U, 0x00000000U, 0x00000000U, 0x0058DE60U,
-    0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)func_67FB70, 0x0000000BU, 0x00000000U, 0x00000000U,
-    0x00631290U, 0x00000007U, 0x00000000U, 0x00000000U, 0x00652B30U, 0x00000004U, 0x00000000U, 0x00000000U,
-    (unsigned int)func_680090, 0x0000000DU, 0x00000000U, 0x00000000U, 0x0065A680U, 0x00000001U, 0x00000000U,
-    0x00000000U, 0x00590D90U, 0x0000000AU, 0x00000000U, 0x00000000U, 0x0067B550U, 0x0000000EU, 0x00000000U,
-    0x00000000U, 0x00601FE0U, 0x0000000FU, 0x00000000U, 0x00000000U, 0x00543D40U, 0x00000010U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000063U, 0x00000063U, 0x000003E7U,
-};
-
-unsigned int gLobbyPlayerPictureFiles[12] = {
-    (unsigned int)D_00238C00, (unsigned int)D_00238C20, (unsigned int)D_00238C40, (unsigned int)D_00238C60,
-    (unsigned int)D_00238C80, (unsigned int)D_00238CA0, (unsigned int)D_00238CC0, (unsigned int)D_00238CE0,
-    (unsigned int)D_00238D00, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-char semaid_rpc[72] = "\377\377\377\377";
-
-char D_00219378[24] = "libdma: sync timeout\n";
-
-char D_0021C108[48] = "\nADXPS2 Ver.2.45 Build:Jul 28 2003 17:50:00\n";
-
-char D_0021D3F8[56] = "\nCVFS/PS2EE Ver.2.34 Build:Jul 28 2003 17:50:08\n";
-
-char D_0021F058[40] = "E0012: Can not find stream ID =%d\n";
-
 char D_0021F7F8[48] = "\nSVM/PS2EE Ver.1.51 Build:Jul 28 2003 17:49:49\n";
-
-unsigned int D_00220228[2] = {
-    0x01020304U, 0x00000000U,
-};
-
-unsigned int mpv_build_inf[6] = {
-    0x5A5A5A5AU, 0x0000005CU, 0x000003C4U, 0x00000CA8U, 0x00000AE0U, 0x01020304U,
-};
-
-unsigned int mwsfd_initsfdpara[4] = {
-    (unsigned int)D_00220A98, 0x0000EA24U, 0x00000210U, 0x00000000U,
-};
-
-unsigned int sfadx_handler[14] = {
-    (unsigned int)SFADXT_Init, (unsigned int)SFADXT_Finish, (unsigned int)SFADXT_ExecServer,
-    (unsigned int)Sofdec_audio_create_or_reuse_ADXT_and_install_child_interface_candidate,
-    (unsigned int)Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate,
-    (unsigned int)SFADXT_Standby, (unsigned int)SFADXT_Start, (unsigned int)SFADXT_Stop,
-    (unsigned int)SFADXT_Pause, (unsigned int)SFADXT_GetWrite, (unsigned int)SFADXT_AddWrite,
-    (unsigned int)SFADXT_GetRead, (unsigned int)SFADXT_AddRead, (unsigned int)SFADXT_Seek,
-};
-
-unsigned int D_00222280[14] = {
-    (unsigned int)SFAOAP_Init, (unsigned int)SFAOAP_Finish, (unsigned int)SFAOAP_ExecServer,
-    (unsigned int)Sofdec_publish_audio_child_interface_pointer_under_property6_candidate,
-    (unsigned int)SFAOAP_Destroy, (unsigned int)SFAOAP_Standby, (unsigned int)SFAOAP_Start,
-    (unsigned int)SFAOAP_Stop, (unsigned int)SFAOAP_Pause, (unsigned int)SFAOAP_GetWrite,
-    (unsigned int)SFAOAP_AddWrite, (unsigned int)SFAOAP_GetRead, (unsigned int)SFAOAP_AddRead,
-    (unsigned int)SFAOAP_Seek,
-};
-
-unsigned int sfmpv_handler[14] = {
-    (unsigned int)SFMPV_Init, (unsigned int)SFMPV_Finish, (unsigned int)SFMPV_ExecServer,
-    (unsigned int)SFMPV_Create, (unsigned int)SFMPV_Destroy, (unsigned int)SFMPV_Standby,
-    (unsigned int)SFMPV_Start, (unsigned int)SFMPV_Stop, (unsigned int)SFMPV_Pause,
-    (unsigned int)SFMPV_GetWrite, (unsigned int)SFMPV_AddWrite, (unsigned int)SFMPV_GetRead,
-    (unsigned int)SFMPV_AddRead, (unsigned int)SFMPV_Seek,
-};
-
-unsigned int D_00222978[14] = {
-    (unsigned int)SFUO_Init, (unsigned int)SFUO_Finish, (unsigned int)SFUO_ExecServer,
-    (unsigned int)Sofdec_bind_component_eight_child_workspace_and_three_descriptors_candidate,
-    (unsigned int)SFUO_Destroy, (unsigned int)SFUO_Standby, (unsigned int)SFUO_Start,
-    (unsigned int)SFUO_Stop, (unsigned int)SFUO_Pause, (unsigned int)SFUO_GetWrite,
-    (unsigned int)SFUO_AddWrite, (unsigned int)SFUO_GetRead, (unsigned int)SFUO_AddRead,
-    (unsigned int)SFUO_Seek,
-};
-
-unsigned int D_002229B0[32] = {
-    (unsigned int)SFVOM_Init, (unsigned int)SFVOM_Finish, (unsigned int)SFVOM_ExecServer,
-    (unsigned int)SFVOM_Create, (unsigned int)SFVOM_Destroy, (unsigned int)SFVOM_Standby,
-    (unsigned int)SFVOM_Start, (unsigned int)SFVOM_Stop, (unsigned int)SFVOM_Pause,
-    (unsigned int)SFVOM_GetWrite, (unsigned int)SFVOM_AddWrite, (unsigned int)SFVOM_GetRead,
-    (unsigned int)Sofdec_release_video_output_picture_through_selected_input_stream_candidate,
-    (unsigned int)SFVOM_Seek, 0x00000000U, 0x00000000U, 0x48465320U, 0x72655620U, 0x6E6F6973U, 0x312E3120U,
-    0x48465335U, 0x5245565FU, 0x5441445FU, 0x00000045U, 0x79706F43U, 0x68676972U, 0x63282074U, 0x39312029U,
-    0x322D3939U, 0x20333030U, 0x2D495243U, 0x0000574DU,
-};
-
-char gFlDiscDevice[8] = "cdrom0:";
-
-char D_00231A08[24] = "vo001%02d.afs";
-
-char D_00231B18[24] = "E3-Bio_Mix.adx";
 
 char D_00231B68[16] = "the hive";
 
 char D_00231B78[24] = "hellfire";
 
-char D_00231C48[8] = "\224\255\220\266";
-
-char D_00231CB8[8] = "<p >";
-
-char D_00232288[16] = "icon00.ico";
-
-char D_00232298[16] = "icon01.ico";
-
-char D_002322A8[16] = "icon.sys";
-
-char D_002322B8[16] = "\202b\202`\202o\202b\202n\202l";
-
-char D_002322C8[24] = "\202m\202d\202s\203t\203@\203C\203\213";
-
-char D_00232358[16] = "icon02.ico";
-
-char gCardDirPatternFmt[8] = "%s/*";
-
-char gTwoTextsFmt[8] = "%s%s";
-
 char D_00234678[8] = "\202\250\202\337\202\261";
-
-char D_00238518[24] = "%ssii_%03d.tm2";
-
-char D_002385D8[16] = "weapon%02d";
-
-char D_00238678[16] = "r%03d.evb";
-
-char D_00238688[24] = "%s/r%03d.sgl";
-
-char D_002386B8[16] = "r%03d.sgl";
-
-char D_002386C8[24] = "%s/r%03d.bin";
-
-char D_002386F8[16] = "%s/r%03du.bin";
-
-char D_00238708[16] = "r%03d.bin";
-
-char D_00238718[16] = "r%03du.bin";
-
-char D_002388F8[24] = "r%03d.npc";
-
-char D_002389C8[24] = "%s/r%02d.epp";
-
-char D_00239B90[8] = "1000";
-
-unsigned int gSdrCommandSema[2] = {
-    0xFFFFFFFFU, 0xFFFFFFFFU,
-};
-
-unsigned int filter_mode_265[2] = {
-    0x00010000U, 0x00000000U,
-};
-
-unsigned int D_00239F70[2] = {
-    (unsigned int)D_002EE2C0, (unsigned int)D_002E5140,
-};
-
-unsigned int D_00239F78[2] = {
-    (unsigned int)D_002C0FC0, (unsigned int)D_0029CE40,
-};
-
-unsigned int gTextDrawList[2] = {
-    (unsigned int)gDrawList, (unsigned int)D_00231DD0,
-};
-
-unsigned int gPendingMainOverlay[2] = {
-    0x000000FFU, 0x000000FFU,
-};
-
-unsigned int gHddrcName[2] = {
-    (unsigned int)D_00232090, (unsigned int)D_002320A0,
-};
 
 unsigned int D_0023A438[2] = {
     0x00F200BAU, 0x00000000U,
@@ -1041,8 +442,12 @@ unsigned int D_0023AFC8[2] = {
     0x1C181614U, 0x2422201EU,
 };
 
-unsigned int D_0023AFD0[2] = {
-    0x10080401U, 0x006FB6D0U,
+unsigned int D_0023AFD0[1] = {
+    0x10080401U,
+};
+
+unsigned int D_0023AFD4[1] = {
+    0x006FB6D0U,
 };
 
 unsigned int D_0023AFD8[2] = {
@@ -1065,8 +470,12 @@ unsigned int D_0023AFF8[2] = {
     0x006FB970U, 0x00000000U,
 };
 
-unsigned int D_0023B000[3] = {
-    0x006FB9B0U, 0x006FBA30U, 0x006FBA60U,
+unsigned int D_0023B000[2] = {
+    0x006FB9B0U, 0x006FBA30U,
+};
+
+unsigned int D_0023B008[1] = {
+    0x006FBA60U,
 };
 
 unsigned int D_0023B00C[1] = {
@@ -1118,8 +527,12 @@ unsigned int D_0023B088[2] = {
     0x3F99999AU, 0x4019999AU,
 };
 
-unsigned int D_0023B090[4] = {
-    0x006FC2A0U, 0x006FC2E0U, 0x006FC330U, 0x006FC340U,
+unsigned int D_0023B090[2] = {
+    0x006FC2A0U, 0x006FC2E0U,
+};
+
+unsigned int D_0023B098[2] = {
+    0x006FC330U, 0x006FC340U,
 };
 
 unsigned int D_0023B0A0[2] = {
@@ -1138,8 +551,12 @@ unsigned int D_0023B0B8[2] = {
     0x006FC4F0U, 0x00000000U,
 };
 
-unsigned int D_0023B0C0[4] = {
-    0x006FC530U, 0x006FC580U, 0x006FC5B0U, 0x006FC5C0U,
+unsigned int D_0023B0C0[2] = {
+    0x006FC530U, 0x006FC580U,
+};
+
+unsigned int D_0023B0C8[2] = {
+    0x006FC5B0U, 0x006FC5C0U,
 };
 
 unsigned int D_0023B0D0[2] = {
@@ -1310,35 +727,129 @@ unsigned int D_0023B808[2] = {
     0x005FA8F0U, 0x005FA910U,
 };
 
-unsigned int encrypt_str[108] = {
-    0x005FAAB0U, 0x02020404U, 0x02280148U, 0x00000000U, 0x01980218U, 0x00000218U, 0x00A80028U, 0x00000028U,
-    0x00000009U, 0x00000005U, 0xFFFFFFFFU, 0x00000000U, 0x00000000U, 0x005FB4B8U, 0x0054FFFFU, 0x005FB7F0U,
-    0x00000000U, 0x005FB4B8U, 0x0096FFFFU, 0x005FC4D0U, 0x0096FFFFU, 0x005FC4F0U, 0x0096FFFFU, 0x005FC510U,
-    0x0096FFFFU, 0x005FC530U, 0x005AFFFFU, 0x005FC600U, 0x0096FFFFU, 0x005FC7E0U, 0x0096FFFFU, 0x005FCF90U,
-    0x00000000U, 0x005FB4B8U, 0x01380020U, 0x005FD340U, 0x01380020U, 0x005FD620U, 0x01380020U, 0x005FD700U,
-    0x01380020U, 0x005FD720U, 0x01380020U, 0x005FD740U, 0x01380020U, 0x005FD7D0U, 0x00000000U, 0x005FB4B8U,
-    0x01380020U, 0x005FD990U, 0x01380020U, 0x005FD9D0U, 0x005FE120U, 0x005FE138U, 0x00F200BAU, 0x02010100U,
-    0x1A1546CDU, 0x4F7441BDU, 0x00000348U, 0x00000400U, (unsigned int)D_0028323C, 0x00000000U, 0x3C19465AU,
-    0x465A2828U, 0x50325064U, 0x64643250U, 0x465A323CU, 0x323C5A1EU, 0x46644650U, 0x3C325A1EU, 0x5F505F64U,
-    0x64645A5AU, 0x32323232U, 0x32323232U, 0x465A2832U, 0x3C1E5014U, 0x4650505AU, 0x505A5032U, 0x4650465AU,
-    0x505A5032U, 0x5032505FU, 0x5A46463CU, 0x50505050U, 0x50505050U, 0x19281419U, 0x140A2305U, 0x3C5A3C41U,
-    0x3C284B1EU, 0x5532555AU, 0x64644B4BU, 0x003C2814U, 0x00000000U, 0x03050000U, 0x05030200U, 0x013C013DU,
-    0x0000012EU, 0x013C013DU, 0x0000012EU, 0x0083B5E8U, 0x00000000U, 0xFFB712FFU, 0xFF2006C0U, 0x43444546U,
-    0x00534142U, 0x515A10ACU, 0xFD00A8C0U, 0x008B49C0U, 0x008248D0U,
+unsigned int encrypt_str[2] = {
+    0x005FAAB0U, 0x02020404U,
 };
 
-unsigned int INET_ATERMCS_LOCATION[2] = {
-    0x00824B40U, 0x00824B70U,
+unsigned int D_0023B818[2] = {
+    0x02280148U, 0x00000000U,
+};
+
+unsigned int D_0023B820[2] = {
+    0x01980218U, 0x00000218U,
+};
+
+unsigned int D_0023B828[2] = {
+    0x00A80028U, 0x00000028U,
+};
+
+unsigned int D_0023B830[2] = {
+    0x00000009U, 0x00000005U,
+};
+
+unsigned int D_0023B838[6] = {
+    0xFFFFFFFFU, 0x00000000U, 0x00000000U, 0x005FB4B8U, 0x0054FFFFU, 0x005FB7F0U,
+};
+
+unsigned int D_0023B850[2] = {
+    0x00000000U, 0x005FB4B8U,
+};
+
+unsigned int D_0023B858[2] = {
+    0x0096FFFFU, 0x005FC4D0U,
+};
+
+unsigned int D_0023B860[2] = {
+    0x0096FFFFU, 0x005FC4F0U,
+};
+
+unsigned int D_0023B868[2] = {
+    0x0096FFFFU, 0x005FC510U,
+};
+
+unsigned int D_0023B870[2] = {
+    0x0096FFFFU, 0x005FC530U,
+};
+
+unsigned int D_0023B878[2] = {
+    0x005AFFFFU, 0x005FC600U,
+};
+
+unsigned int D_0023B880[2] = {
+    0x0096FFFFU, 0x005FC7E0U,
+};
+
+unsigned int D_0023B888[22] = {
+    0x0096FFFFU, 0x005FCF90U, 0x00000000U, 0x005FB4B8U, 0x01380020U, 0x005FD340U,
+    0x01380020U, 0x005FD620U, 0x01380020U, 0x005FD700U, 0x01380020U, 0x005FD720U,
+    0x01380020U, 0x005FD740U, 0x01380020U, 0x005FD7D0U, 0x00000000U, 0x005FB4B8U,
+    0x01380020U, 0x005FD990U, 0x01380020U, 0x005FD9D0U,
+};
+
+unsigned int D_0023B8E0[2] = {
+    0x005FE120U, 0x005FE138U,
+};
+
+unsigned int D_0023B8E8[2] = {
+    0x00F200BAU, 0x02010100U,
+};
+
+unsigned int D_0023B8F8[2] = {
+    0x00000348U, 0x00000400U,
+};
+
+unsigned int D_0023B900[2] = {
+    (unsigned int)D_0028323C, 0x00000000U,
+};
+
+unsigned int D_0023B908[2] = {
+    0x3C19465AU, 0x465A2828U,
+};
+
+unsigned int D_0023B910[26] = {
+    0x50325064U, 0x64643250U, 0x465A323CU, 0x323C5A1EU, 0x46644650U, 0x3C325A1EU,
+    0x5F505F64U, 0x64645A5AU, 0x32323232U, 0x32323232U, 0x465A2832U, 0x3C1E5014U,
+    0x4650505AU, 0x505A5032U, 0x4650465AU, 0x505A5032U, 0x5032505FU, 0x5A46463CU,
+    0x50505050U, 0x50505050U, 0x19281419U, 0x140A2305U, 0x3C5A3C41U, 0x3C284B1EU,
+    0x5532555AU, 0x64644B4BU,
+};
+
+unsigned int D_0023B978[2] = {
+    0x003C2814U, 0x00000000U,
+};
+
+unsigned int D_0023B980[2] = {
+    0x03050000U, 0x05030200U,
+};
+
+unsigned int D_0023B988[2] = {
+    0x013C013DU, 0x0000012EU,
+};
+
+unsigned int D_0023B990[2] = {
+    0x013C013DU, 0x0000012EU,
+};
+
+unsigned int D_0023B998[2] = {
+    0x0083B5E8U, 0x00000000U,
+};
+
+unsigned int D_0023B9A0[2] = {
+    0xFFB712FFU, 0xFF2006C0U,
+};
+
+unsigned int D_0023B9A8[2] = {
+    0x43444546U, 0x00534142U,
+};
+
+unsigned int D_0023B9B0[2] = {
+    0x515A10ACU, 0xFD00A8C0U,
 };
 
 /* "PsIIlibusbkb2800" */
 unsigned int D_00219090[4] = {
     0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
 };
-
-unsigned int ahxexecfunc = 0;
-
-unsigned int adxm_vsync_waiting = 0;
 
 unsigned int D_00239BA8[54] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
@@ -1385,4 +896,8 @@ unsigned int D_0023A148[187] = {
 
 unsigned int D_0023A434[1] = {
     0x00000005U,
+};
+
+unsigned int D_0023B8F0[2] = {
+    0x1A1546CDU, 0x4F7441BDU,
 };

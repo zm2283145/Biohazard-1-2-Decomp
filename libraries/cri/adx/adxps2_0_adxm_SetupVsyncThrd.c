@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_0_adxm_SetupVsyncThrd.c */
 /* CRI ADX on the PS2: the thread that runs at each vertical sync.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -17,6 +17,12 @@ char adxm_vsync_stack[4096] = {0};
 extern int adxm_main_init_prio;
 
 void adxm_vsync_proc(void *arg);
+
+#ifndef VERSION_F2
+unsigned int D_001F29E8[2] = {
+    0x00000000U, 0x00000000U,
+};
+#endif
 
 /* Creates the vertical sync thread with a 0x1000-byte stack, starts it and gives it its own priority. */
 // src: DW4 src/cri/adxps2.c adxm_SetupVsyncThrd

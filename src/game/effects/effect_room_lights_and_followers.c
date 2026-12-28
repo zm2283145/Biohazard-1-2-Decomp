@@ -175,6 +175,13 @@ s32 D_006D81E0[16] = {
 };
 #endif
 
+#ifndef VERSION_F2
+u8 gEffectMasks[16] = {
+    0, 0, 0, 0, 0, 255, 0, 255, 0, 0, 1, 1,
+    1, 3, 1, 0,
+};
+#endif
+
 /* A key's value. match: the inline makes Key_Interpolate read the later key's value before the earlier one's.
    Both games. */
 static inline s16 key_value(LightKey *k) {

@@ -43,3 +43,4 @@ func_006FF7FC = 0x006FF7FC; // type:func
 f2_func_006E7938 = 0x006E7938; // type:func
 // DNAS: File 2 functions and data whose address names File 1's new C also uses
 f2_func_0071D500 = 0x0071d500; // type:func
+D_007440D0 = 0x007440D0;

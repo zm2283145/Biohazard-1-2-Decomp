@@ -8,6 +8,16 @@
 #include "common.h"
 #include "actor_steps_f2.h"
 
+void EnemySet_HideAndMarkDead();
+void func_0055B2F0();
+void func_0055B390();
+void func_0055B680();
+
+void (*gEnemyActionHandlers[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_0055B2F0, (void (*)(Enemy *t))func_0055B390, (void (*)(Enemy *t))func_0055B680,
+    (void (*)(Enemy *t))func_0055B390, (void (*)(Enemy *t))EnemySet_HideAndMarkDead, NULL, NULL, NULL,
+};
+
 /* Runs the handler for an enemy's action and passes its event on; an enemy that has been hit goes to action 2 first
    when this machine owns the room.
    File 2 only. */

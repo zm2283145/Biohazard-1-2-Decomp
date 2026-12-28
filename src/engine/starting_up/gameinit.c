@@ -136,7 +136,159 @@ typedef struct {
     char s[5];
 } Delims;
 
-extern Delims D_00239FA0;
+#ifdef VERSION_F2
+extern unsigned char D_00231FC8[];
+
+extern unsigned char D_00231FD8[];
+
+extern unsigned char D_00231FE8[];
+
+extern unsigned char D_00231FF8[];
+
+extern unsigned char D_00232008[];
+
+extern unsigned char D_00232018[];
+#else
+extern char D_00231C50[];
+
+extern char D_00231C58[];
+
+extern char D_00231C60[];
+
+extern char D_00231C68[];
+
+extern unsigned char D_00231FC0[];
+
+extern unsigned char D_00231FC8[];
+
+extern unsigned char D_00231FD0[];
+
+extern unsigned char D_00231FD8[];
+
+extern unsigned char D_00231FE0[];
+
+extern unsigned char D_00231FE8[];
+
+extern unsigned char D_00231FF0[];
+
+extern unsigned char D_00231FF8[];
+
+extern unsigned char D_00232000[];
+
+extern unsigned char D_00232008[];
+
+extern unsigned char D_00232010[];
+
+extern unsigned char D_00232018[];
+#endif
+
+#ifdef VERSION_F2
+char D_00217248[] = "Aug 18 2004";
+
+char D_00217258[] = "16:24:06";
+
+unsigned char D_00231FC0[16] =
+    "Jan\0\0\0\0\0"
+    "Feb";
+
+unsigned char D_00231FD0[16] =
+    "Mar\0\0\0\0\0"
+    "Apr";
+
+unsigned char D_00231FE0[16] =
+    "May\0\0\0\0\0"
+    "Jun";
+
+unsigned char D_00231FF0[16] =
+    "Jul\0\0\0\0\0"
+    "Aug";
+
+unsigned char D_00232000[16] =
+    "Sep\0\0\0\0\0"
+    "Oct";
+
+unsigned char D_00232010[16] =
+    "Nov\0\0\0\0\0"
+    "Dec";
+#else
+char D_00231C48[8] = "\224\255\220\266";
+
+/* The first piece of each scenario's name, for saves and the record page. */
+char *D_002167B0[8] = {
+    (char *)D_00231C48, D_00231C50, D_00231C58, D_00231C60, D_00231C68, NULL, NULL,
+    NULL,
+};
+
+s16 D_002167D0[16] = {
+    0, 12, 15, 18, 21, 24, 27, 30, 33, -1, 0, 0, 0, 0, 0, 0,
+};
+
+char D_00217248[] = "Nov 17 2003";
+
+char D_00217258[] = "22:18:28";
+#endif
+
+char *D_00217270[12] = {
+    (char *)D_00231FC0, (char *)D_00231FC8, (char *)D_00231FD0, (char *)D_00231FD8, (char *)D_00231FE0,
+    (char *)D_00231FE8, (char *)D_00231FF0, (char *)D_00231FF8, (char *)D_00232000, (char *)D_00232008,
+    (char *)D_00232010, (char *)D_00232018,
+};
+
+#ifndef VERSION_F2
+char D_00231C70[16] = "%s";
+#endif
+
+char D_00232020[16] =
+    "%02d\0\0\0\0"
+    "0%s";
+
+char D_00232030[32] = {
+    37, 115, 0, 0, 0, 0, 0, 0, 37, 115, 37, 115, 37, 115, 37, 115, 37, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+#ifndef VERSION_F2
+u8 D_00239F58[8] = {
+    0, 1, 2, 3, 4, 0xFF, 0, 0,
+};
+#endif
+
+Delims D_00239FA0 = {
+    " :\011\n",
+};
+
+#ifndef VERSION_F2
+char D_00231C50[16] = {
+    -105, -21, -119, -70, 0, 0, 0, 0, -111, -125, -116, 65, 0, 0, 0, 0,
+};
+
+char D_00231C60[16] = {
+    -115, -106, -119, -118, 0, 0, 0, 0, -116, -120, -120, -45, 0, 0, 0, 0,
+};
+
+unsigned char D_00231FC0[16] =
+    "Jan\0\0\0\0\0"
+    "Feb";
+
+unsigned char D_00231FD0[16] =
+    "Mar\0\0\0\0\0"
+    "Apr";
+
+unsigned char D_00231FE0[16] =
+    "May\0\0\0\0\0"
+    "Jun";
+
+unsigned char D_00231FF0[16] =
+    "Jul\0\0\0\0\0"
+    "Aug";
+
+unsigned char D_00232000[16] =
+    "Sep\0\0\0\0\0"
+    "Oct";
+
+unsigned char D_00232010[16] =
+    "Nov\0\0\0\0\0"
+    "Dec";
+#endif
 
 /* Clears the table of heap checkpoints and its two counters.
    Both games. */
@@ -510,3 +662,8 @@ void allocate_game_system_memory(void) {
 #endif
 }
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char D_00239B90[8] = "1000";

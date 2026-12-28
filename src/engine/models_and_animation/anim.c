@@ -41,6 +41,12 @@ s32 compute_node_matrix_at_time(AnimTrack *t, f32 *bind, f32 time, f32 *v, f32 *
 s32 pose_all_bones_at_frame(FlBone *b, f32 frame);
 s32 bind_sequential_motion_offsets(FlBone *n, u32 *data);
 
+#ifndef VERSION_F2
+u32 kTwoPiWalk67[2] = {
+    0x40C90FDBU, 0x39C90FDBU,
+};
+#endif
+
 /* flMotionSetBaseAddress: Capcom's low-level library, motion set base address.
    Makes motion the current one.
    Both games. */

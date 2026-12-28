@@ -26,6 +26,22 @@ Vec3 D_0071CD70 = {
     0.0f, 0.0f, 5.0f,
 };
 
+void Enemy45_Move();
+void Enemy_PlayLoopingMotion();
+void Zombie_RunSpecialStep();
+void dispatch_step_5E5ED0();
+void dispatch_step_5E6640();
+void dispatch_step_5E68A0();
+void dispatch_step_5E7790();
+void dispatch_step_5E8AB0();
+void func_005E4D50();
+
+void (*D_0071CC50[12])() = {
+    func_005E4D50, Enemy45_Move, dispatch_step_5E5ED0, dispatch_step_5E6640, dispatch_step_5E68A0,
+    Zombie_RunSpecialStep, Enemy_PlayLoopingMotion, dispatch_step_5E7790, Enemy_PlayLoopingMotion,
+    Enemy_PlayLoopingMotion, dispatch_step_5E8AB0, Enemy_PlayLoopingMotion,
+};
+
 /* Updates an enemy of type 45 for one frame: hits, the step of its action, movement, knockbacks and the message of the
    frame; when its set belongs in another room it leaves.
    Runs as entry 30 of the table that Placement_CreateRoomEnemies reads.

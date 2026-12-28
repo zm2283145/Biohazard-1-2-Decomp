@@ -779,6 +779,10 @@ unsigned char D_0023EB80[32] = {
     0x44, 0,    0,    0,    0, 0, 0, 0, 0,    0,    0,    0,    0,    0,    0,    0,
 };
 
+u32 D_002413C0[8] = {
+    0x5B817383U, 0x00006083U, 0x48834583U, 0x5E835B81U, 0x00005B81U, 0x00000000U, 0x4954504FU, 0x00534E4FU,
+};
+
 /* Stores how many vertical blanks each frame waits for.
    File 2 only. */
 void set_frame_wait(s32 x) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > evp > e_null.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (e_null.c).
    The null cipher's set-up and copy, and the getter EVP_rc4, whose object is the RC4 method. */
@@ -80,7 +80,13 @@ void null_cipher();
 
 #endif
 
-extern EVP_CIPHER D_007168D8;
+void rc4_cipher();
+void rc4_init_key();
+
+unsigned int D_007168D8[12] = {
+    0x00000005U, 0x00000001U, 0x00000010U, 0x00000000U, (unsigned int)rc4_init_key,
+    (unsigned int)rc4_cipher, 0x00000000U, 0x00000418U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
 
 // src: OPENBN ref/sslc-2.1.0/crypto/evp/e_null.c EVP_enc_null
 EVP_CIPHER *EVP_rc4() {

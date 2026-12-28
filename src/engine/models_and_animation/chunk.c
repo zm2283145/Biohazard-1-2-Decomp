@@ -1666,3 +1666,14 @@ s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
     }
     return 1;
 }
+
+#ifdef VERSION_F2
+#undef D_00239D44
+u32 D_00239D44[6] = {
+    0x3C8EFA35U, 0x3FAAAAABU, 0x3A83126FU, 0x3FAAAAABU, 0x3A83126FU, 0x501502F9U,
+};
+#endif
+
+#ifndef VERSION_F2
+f32 D_00239E08 = 10000000000.0f;
+#endif

@@ -550,6 +550,21 @@ char D_00247208[] = "DATA\\ROM\\TEX\\";
 s32 gAssetKeyBase = -1;
 #endif
 
+#ifdef VERSION_F2
+#endif
+
+#ifdef VERSION_F2
+char *D_00249600[2] = {
+    f2_D_002471B0, (char *)D_00237EF0,
+};
+
+char *D_00249608[1] = {
+    (char *)D_00237F10,
+};
+
+s32 gAssetKeyBase = -1;
+#endif
+
 /* Default render state: fog from 500 to 10000 etc. With keep set only the last few.
    Both games. */
 void init_cached_render_mode(s32 keep) {
@@ -1348,7 +1363,7 @@ extern char *D_00249590[1], *D_00249594[1], *D_00249598[1], *D_0024959C[1], *D_0
 extern char *D_002495B0[1], *D_002495B4[1], *D_002495B8[1], *D_002495BC[1];
 extern char *D_002495C0[1], *D_002495C4[1], *D_002495C8[1], *D_002495CC[1], *D_002495D0[1], *D_002495D4[1], *D_002495D8[1], *D_002495DC[1];
 extern char *D_002495E0[1], *D_002495E4[1], *D_002495E8[1], *D_002495EC[1], *D_002495F0[1], *D_002495F4[1], *D_002495F8[1], *D_002495FC[1];
-extern char *D_00249600[1], *D_00249604[1], *D_00249608[1];
+extern char *D_00249600[], *D_00249604[1], *D_00249608[1];
 char *func_001D4060(s32 n, s32 kind);
 char *func_001D40D0(s32 n, s32 kind);
 #define D_0023A09C D_002495B8
@@ -1438,7 +1453,7 @@ char *build_texture_file_name(s32 id, u32 arg, s32 kind, s32 alt) {
     }
     if (id >= 0x2A00 && id < 0x3000) {
 #ifdef VERSION_F2
-        if (kind == 0) {
+if (kind == 0) {
             switch (sub) {
             case 0:
                 return D_002495B0[arg & 0xFFFF];
@@ -1525,7 +1540,7 @@ char *build_texture_file_name(s32 id, u32 arg, s32 kind, s32 alt) {
             return D_002495E4[arg & 0xFFFF];
         }
 #else
-        if (kind == 0) {
+if (kind == 0) {
             switch (sub) {
             case 0:
                 return D_0023A080[arg & 0xFFFF];
@@ -2085,5 +2100,152 @@ char kTexSuffix[8] = ".TEX";
 
 char *gAssetNamePrefixes[2] = {
     D_00247208, (char *)D_00247220,
+};
+#endif
+
+#ifdef VERSION_F2
+
+char *f2_D_00249570[1] = {
+    D_00236620,
+};
+
+char *D_00249574[1] = {
+    D_00236640,
+};
+
+char *D_00249578[1] = {
+    D_002454C0,
+};
+
+char *D_0024957C[1] = {
+    D_002454E0,
+};
+
+char *D_00249580[1] = {
+    D_00245500,
+};
+
+char *D_00249584[1] = {
+    D_00245520,
+};
+
+char *D_00249588[1] = {
+    D_00245540,
+};
+
+char *D_0024958C[1] = {
+    D_00245560,
+};
+
+char *D_00249590[1] = {
+    D_00245580,
+};
+
+char *D_00249594[1] = {
+    D_00236660,
+};
+
+char *D_00249598[1] = {
+    D_00236680,
+};
+
+char *D_0024959C[1] = {
+    D_002455E0,
+};
+
+char *D_002495A0[1] = {
+    D_002366A0,
+};
+
+char *D_002495A4[1] = {
+    D_00245620,
+};
+
+char *D_002495A8[1] = {
+    D_00245640,
+};
+
+char *D_002495AC[1] = {
+    D_002366C0,
+};
+
+char *D_002495B0[1] = {
+    D_00245680,
+};
+
+char *D_002495B4[1] = {
+    D_002366E0,
+};
+
+char *D_002495B8[1] = {
+    D_00236700,
+};
+
+char *D_002495BC[1] = {
+    D_00236720,
+};
+
+char *D_002495C0[1] = {
+    D_00237E30,
+};
+
+char *D_002495C4[1] = {
+    D_00237E50,
+};
+
+char *D_002495C8[1] = {
+    D_00246FF0,
+};
+
+char *D_002495CC[1] = {
+    D_00247010,
+};
+
+char *D_002495D0[1] = {
+    D_00247030,
+};
+
+char *D_002495D4[1] = {
+    D_00247050,
+};
+
+char *D_002495D8[1] = {
+    D_00247070,
+};
+
+char *D_002495DC[1] = {
+    D_00247090,
+};
+
+char *D_002495E0[1] = {
+    D_002470B0,
+};
+
+char *D_002495E4[1] = {
+    D_00237E70,
+};
+
+char *D_002495E8[1] = {
+    D_00237E90,
+};
+
+char *D_002495EC[1] = {
+    D_00247110,
+};
+
+char *D_002495F0[1] = {
+    D_00237EB0,
+};
+
+char *D_002495F4[1] = {
+    D_00247150,
+};
+
+char *D_002495F8[1] = {
+    D_00247170,
+};
+
+char *D_002495FC[1] = {
+    D_00237ED0,
 };
 #endif

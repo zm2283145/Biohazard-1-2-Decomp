@@ -365,6 +365,43 @@ u8 D_006FBAE0[80] = {
 };
 #endif
 
+#ifndef VERSION_F2
+extern u8 Effect_FreePartsAndSlotD[];
+void Effect_StartColourParticle();
+void integrate_local_effect_motion();
+void tick_effect_fade_after_delay(Obj250L *p);
+#endif
+extern u8 Effect_UpdateRoomMotionTrack[];
+void func_005488D0(Enemy *t);
+#ifdef VERSION_F2
+extern u8 Effect_FreePartsAndSlotCF2[];
+void Eff_StepSpinShrinkFade();
+void Effect_FreePartsAndSlotBF2();
+void Effect_UpdateSpinParticle();
+#endif
+
+#ifdef VERSION_F2
+void (*jtbl_006D5480[4])(Enemy *t) = {
+    (void (*)(Enemy *t))func_005488D0, (void (*)(Enemy *t))func_00548970,
+    (void (*)(Enemy *t))Effect_UpdateRoomMotionTrack, (void (*)(Enemy *t))Effect_FreePartsAndSlotCF2,
+};
+
+void (*jtbl_006D53C8[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Eff_StepSpinShrinkFade, (void (*)(Enemy *t))Effect_UpdateSpinParticle,
+    (void (*)(Enemy *t))Effect_FreePartsAndSlotBF2, NULL,
+};
+#else
+void (*jtbl_006D4F10[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Effect_StartColourParticle, (void (*)(Enemy *t))integrate_local_effect_motion,
+    (void (*)(Enemy *t))tick_effect_fade_after_delay, NULL,
+};
+
+void (*jtbl_006D5480[4])(Enemy *t) = {
+    (void (*)(Enemy *t))func_005488D0, (void (*)(Enemy *t))func_00548970,
+    (void (*)(Enemy *t))Effect_UpdateRoomMotionTrack, (void (*)(Enemy *t))Effect_FreePartsAndSlotD,
+};
+#endif
+
 /* match: the original builds the "no tags left" test as a value before branching on it.
    File 1 only. */
 static inline s32 NoTagsLeft(s32 tags) {
@@ -3075,5 +3112,14 @@ void Effect_SpawnContactStyle(Obj250L *src, Mat44 *m, f32 *pos, s32 style) {
 #ifdef VERSION_F2
 u8 D_006FBAD8[8] = {
     0x10, 0, 0, 0, 0xDE, 2, 0xDE, 2,
+};
+#endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+u8 D_006FBAD0[8] = {
+    0x10, 0, 0, 0, 0xDD, 2, 0xDD, 2,
 };
 #endif

@@ -81,6 +81,28 @@ KbStep jtbl_00219060[6] = {
 };
 #endif
 
+#ifdef VERSION_F2
+s32 UsbKb_Configure(s8 *step);
+
+s32 UsbKb_FinishSetup(s8 *step);
+
+s32 UsbKb_SetLeds(s8 *step);
+
+s32 UsbKb_StartLibrary(s8 *step);
+
+s32 UsbKb_WaitForKeyboard(s8 *step);
+
+s32 func_001DBDF0(s8 *step);
+#endif
+
+#ifdef VERSION_F2
+KbStep jtbl_0021FCA0[8] = {
+    (s32 (*)(s8 *step))func_001DBDF0, (s32 (*)(s8 *step))UsbKb_StartLibrary, (s32 (*)(s8 *step))UsbKb_WaitForKeyboard,
+    (s32 (*)(s8 *step))UsbKb_SetLeds, (s32 (*)(s8 *step))UsbKb_Configure, (s32 (*)(s8 *step))UsbKb_FinishSetup, NULL,
+    NULL,
+};
+#endif
+
 /* Start the library: done (0) if it can't or no keyboard can connect.
    Both games. */
 // src: MH1 0x0023D3C0

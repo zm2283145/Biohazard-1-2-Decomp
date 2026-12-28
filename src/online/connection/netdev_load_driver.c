@@ -60,3 +60,25 @@ int DeviceLoadDriver2(void) {
     }
     return 1;
 }
+
+#ifdef VERSION_F2
+s32 INET_AN986_LOCATION = 0x7D7430;
+#else
+s32 INET_AN986_LOCATION = 0x824AB0;
+#endif
+
+#ifdef VERSION_F2
+s32 INET_SMAP_LOCATION = 0x7D7520;
+#else
+s32 INET_SMAP_LOCATION = 0x824BA0;
+#endif
+
+#ifdef VERSION_F2
+#undef INET_AVE_WRAPE_LOCATION
+s32 INET_AVE_WRAPE_LOCATION = 8221600;
+#endif
+
+#ifdef VERSION_F2
+#undef INET_LANEGG_LOCATION
+s32 INET_LANEGG_LOCATION = 8221792;
+#endif

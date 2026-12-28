@@ -23,6 +23,19 @@ void Enemy_EnterState(Thing *t, s32 act, s32 step);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Enemy_TurnTowardPoint(Thing *t, f32 *pos, s16 step);
 
+/* Zombie_ReturnHomeStart takes the first three fields as its goal.
+   The last field is the radius used for the distance check in the horizontal plane. */
+ZombieHomeCircle D_006E5380[8] = {
+    { 14523, 300, 3434, 300 },
+    { 14350, 300, 3639, 200 },
+    { 13581, 300, 3420, 200 },
+    { 14048, 300, 3412, 200 },
+    { 13803, 300, 3506, 300 },
+    { 13601, 300, 3736, 200 },
+    { 13769, 300, 3906, 300 },
+    { 14602, 300, 3761, 300 },
+};
+
 /* Chases the target while enforcing the variant's D_006E5380 home-circle radius. The script argument it
    tests sits at 0xD7A in File 2, which tests it against 2, not 5.
    Both games. */

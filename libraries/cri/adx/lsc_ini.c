@@ -15,7 +15,7 @@
 #include "cri/cri_xpts.h"
 #include "cri/string_5.h"
 
-extern Char8* volatile lsc_build;
+extern Char8* volatile lsc_build[];
 
 
 LSC_OBJ lsc_obj[LSC_MAX_OBJ] = {0};
@@ -36,7 +36,7 @@ char D_0021F0A8[48] = "\nLSC/PS2EE Ver.2.14 Build:Jul 28 2003 17:50:11\n";
 void LSC_Init()  {
     Sint32 lock;
 
-    lsc_build;
+    lsc_build[0];
     LSC_LockCrs(&lock);
 
     if (lsc_init_cnt == 0) {
@@ -70,3 +70,15 @@ void LSC_Finish()  {
         LSC_EntryErrFunc(NULL, NULL);
     }
 }
+
+#ifdef VERSION_F2
+Char8 * volatile lsc_build[6] = {
+    (Char8 *volatile)D_00225CA8, 0, (Char8 *volatile)0x4b52414d, (Char8 *volatile)0x63736c3a,
+    (Char8 *volatile)0x6a626f5f, 0,
+};
+#else
+Char8 * volatile lsc_build[6] = {
+    (Char8 *volatile)D_0021F0A8, 0, (Char8 *volatile)0x4b52414d, (Char8 *volatile)0x63736c3a,
+    (Char8 *volatile)0x6a626f5f, 0,
+};
+#endif

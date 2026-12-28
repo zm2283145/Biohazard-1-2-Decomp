@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > t1_lib.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (t1_lib.c).
    Small functions of the TLS 1 method: session timeout, the base method and freeing a connection. */
@@ -75,6 +75,23 @@ long tls1_default_timeout();
 
 extern SSL_METHOD TLSv1_data;
 
+int tls1_alert_code();
+int tls1_cert_verify_mac();
+int tls1_change_cipher_state();
+int tls1_enc();
+int tls1_final_finish_mac();
+int tls1_generate_master_secret();
+int tls1_mac();
+int tls1_setup_key_block();
+
+unsigned int D_007199C8[22] = {
+    (unsigned int)tls1_enc, (unsigned int)tls1_mac, (unsigned int)tls1_setup_key_block,
+    (unsigned int)tls1_generate_master_secret, (unsigned int)tls1_change_cipher_state,
+    (unsigned int)tls1_final_finish_mac, 0x0000000CU, (unsigned int)tls1_cert_verify_mac, 0x65696C63U,
+    0x6620746EU, 0x73696E69U, 0x00646568U, 0x00000000U, 0x0000000FU, 0x76726573U, 0x66207265U, 0x73696E69U,
+    0x00646568U, 0x00000000U, 0x0000000FU, (unsigned int)tls1_alert_code, 0x00000000U,
+};
+
 // src: OPENBN ref/sslc-2.1.0/ssl/t1_lib.c tls1_default_timeout
 long tls1_default_timeout() {
     /* 2 hours, the 24 hours mentioned in the TLSv1 spec
@@ -94,4 +111,20 @@ void tls1_free(s) SSL *s;
 }
 
 #if 0
+#endif
+
+#ifdef VERSION_F2
+unsigned int __tbl_TLSv1_data_f2[24] __asm__("TLSv1_data") __attribute__((section(".data.TLSv1_data"))) = {
+    0x00000301U, (unsigned int)&tls1_new, (unsigned int)&tls1_clear, (unsigned int)&tls1_free, (unsigned int)&ssl_undefined_function, (unsigned int)&ssl_undefined_function,
+    (unsigned int)&ssl3_read, (unsigned int)&ssl3_peek, (unsigned int)&ssl3_write, (unsigned int)&ssl3_shutdown, (unsigned int)&ssl3_renegotiate, (unsigned int)&ssl3_renegotiate_check,
+    (unsigned int)&ssl3_ctrl, (unsigned int)&ssl3_ctx_ctrl, (unsigned int)&ssl3_get_cipher_by_char, (unsigned int)&ssl3_put_cipher_by_char, (unsigned int)&ssl3_pending, (unsigned int)&ssl3_num_ciphers,
+    (unsigned int)&ssl3_get_cipher, (unsigned int)&ssl_bad_method, (unsigned int)&tls1_default_timeout, (unsigned int)&D_007199C8, 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_TLSv1_data_f1[24] __asm__("TLSv1_data") __attribute__((section(".data.TLSv1_data"))) = {
+    0x00000301U, (unsigned int)&tls1_new, (unsigned int)&tls1_clear, (unsigned int)&tls1_free, (unsigned int)&ssl_undefined_function, (unsigned int)&ssl_undefined_function,
+    (unsigned int)&ssl3_read, (unsigned int)&ssl3_peek, (unsigned int)&ssl3_write, (unsigned int)&ssl3_shutdown, (unsigned int)&ssl3_renegotiate, (unsigned int)&ssl3_renegotiate_check,
+    (unsigned int)&ssl3_ctrl, (unsigned int)&ssl3_ctx_ctrl, (unsigned int)&ssl3_get_cipher_by_char, (unsigned int)&ssl3_put_cipher_by_char, (unsigned int)&ssl3_pending, (unsigned int)&ssl3_num_ciphers,
+    (unsigned int)&ssl3_get_cipher, (unsigned int)&ssl_bad_method, (unsigned int)&tls1_default_timeout, (unsigned int)&D_007199C8, 0x00000000U, 0x00000000U,
+};
 #endif

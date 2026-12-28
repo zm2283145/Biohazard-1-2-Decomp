@@ -16,18 +16,6 @@ f32 D_007196E8[2] = {
     0.0f, 50.0f,
 };
 
-/* Used by Job_RunClimb, Zone_StartInteractionForCharacter. */
-Vec3 gZoneKind14Offset[2] = {
-    { -45.0f, 0.0f, -50.0f },
-    { -45.0f, 0.0f, -50.0f },
-};
-
-/* Used by Zone_StartInteractionForCharacter. */
-Vec3 gZoneKind13Offset[2] = {
-    { 0.0f, 0.0f, -50.0f },
-    { 0.0f, 0.0f, -50.0f },
-};
-
 s16 D_007197F0[34] = {
     0, 0, 0, 0, 3, 160, 160, 160, 5, 0, 0, 0, 3, 160, 160, 160, 5, 0, 0, 0, 60, 60, 60, 60, 15, 60, 60, 60, 5,
     255, 255, 255, -1, 0,
@@ -52,17 +40,7 @@ BoneKey D_00719850[16] = {
     { 0.0f, -1 },
 };
 
-/* Used by func_005B99B0. */
-u8 D_0023A940[12] = {
-    0, 6, 6, 8, 14, 11, 25, 11, 36, 8, 0, 0,
-};
-
 f32 D_0071C720 = -1.0f;
-
-/* Used by func_005DDFB0. */
-s32 D_0071CC40[4] = {
-    8, 5, 9, 6,
-};
 
 f32 D_0071E140[4] = {
     0.0f, 0.0f, 0.0f, 30.0f,
@@ -76,28 +54,10 @@ f32 D_00735160[10] = {
     145.0f, 30.0f, -8.0f, 0.3f, 0.0f, -8.0f, 0.3f, 0.0f, -8.0f, 0.3f,
 };
 
-/* Used by Enemy_FollowPendingTargetF2, Enemy_SwitchTargetToAttacker. */
-u8 D_00737A90[64] = {
-    0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+u32 D_0073CCC0 = 0x455C6000U;
+
+f32 D_0074C900 = 325.0f;
+
+u8 D_0074CCD0[1] = {
+    0x03,
 };
-
-/* Used by GiantBee_HoverNearPointStep, GiantBee_TurnTowardTarget. */
-f32 D_006FC1E8[3] = {
-    4504.0f, -3200.0f, 3526.0f,
-};
-
-f32 D_0074C900[1] = {
-    325.0f,
-};
-
-/* Used by func_006CCD20, func_006CCDA0, func_006CCDE0 and others. */
-u8 D_00708478[9] = {
-    1, 0, 0, 0, 2, 0, 0, 0, 3,
-};
-
-/* Used by Char_CheckPushAnswer, Char_CheckPushTogether, Char_CheckPushWhileHolding and others. */
-char D_00752B58[] = " ";
-
-/* Used by show_item_notice_lines, show_local_player_obtained_item_text. */
-char D_00755088[] = "<I>";

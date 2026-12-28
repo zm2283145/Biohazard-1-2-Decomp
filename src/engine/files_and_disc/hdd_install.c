@@ -603,6 +603,14 @@ unsigned char D_00249448[8] = {
 };
 #endif
 
+#ifdef VERSION_F2
+char gPfsDevice[16] =
+    "pfs:\0\0\0\0"
+    "cdrom0:";
+#endif
+
+s32 gHddStatus = 3;
+
 /* Notes the size of each of the game's files on the disc and, when the HDD partition mounts, on it:
    gHddPartitionState becomes 2 when one differs.
    Both games. */
@@ -1216,3 +1224,13 @@ void abort_hdd_install(HddJob *arg, s32 err) {
         delete_hdd_partition();
     }
 }
+
+#ifdef VERSION_F2
+extern char D_0023DE90[], D_0023DEA0[];
+char *gHddrcName = D_0023DE90;
+char *gGcresName = D_0023DEA0;
+#else
+extern char D_00232090[], D_002320A0[];
+char *gHddrcName = D_00232090;
+char *gGcresName = D_002320A0;
+#endif

@@ -100,6 +100,13 @@ unsigned int gPadButtonBits[28] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u32 D_00239D7C[12] = {
+    0x3E4CCCCD, 0x40C90FDB, 0x39C90FDB, 0xBF7AE148, 0x3D4CCCCD, 0xBE61C776, 0xBF688332, 0x3E5792FB, 0xC0C7DF3B,
+    0xC0DCDD2F, 0x40C2C083, 0x3ECCCCCD,
+};
+#endif
+
 /* Updates a pad's button state: previous, current, newly pressed, newly released and changed.
    Both games. */
 // src: MH1 0x0018EFD0
@@ -552,3 +559,14 @@ s32 poll_pad_identify(void) {
 #endif
     return (s8)is_known_pad_in_port0();
 }
+
+#ifndef VERSION_F2
+#undef D_00239CAC
+f32 D_00239CAC = 1.46000004f;
+#endif
+
+#ifdef VERSION_F2
+f32 D_00239CAC = 1.46f;
+#else
+f32 D_00239CB0 = 6.2831855f;
+#endif

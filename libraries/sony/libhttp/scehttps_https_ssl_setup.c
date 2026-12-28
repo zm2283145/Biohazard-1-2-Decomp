@@ -89,6 +89,10 @@ char D_0071B2C0[16] = {
 
 char D_0071B2D0[8] = "";
 
+unsigned int alert_buf_len[4] = {
+    0x00000000U, 0x00000000U, 0x00000002U, 0x00000000U,
+};
+
 int https_init_common(int mode) {
     int ret;
 

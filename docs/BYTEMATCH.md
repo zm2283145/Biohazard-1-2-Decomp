@@ -84,14 +84,22 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   the VU1 microcode. Each executable and overlay earns credit for live C `.rodata`,
   `.data` and `.sdata` sections (switch tables, lookup tables, string literals and initialized
   globals) linked into `.load0` at the retail address that survive the full file comparison. The source that owns the section gets those
-  bytes. They count as fully linked data only when that source also has matched functions and all of its
-  known functions match; standalone data-only units earn matched data without counting as complete units.
-  Two kinds of data have no C function to go with them and count as fully linked by themselves: VU1 microcode built
-  from its `.vu` source, and the alignment the linker makes (both described below). This rule was changed on
-  27 December 2026; before that neither counted. No other data-only file counts.
+  bytes. They count as fully linked data when that source also has matched functions and all of its
+  known functions match; an unverified standalone data-only unit earns matched data without counting as a complete unit.
+  Four kinds of verified sections have no C function in the same program and count as fully linked under their own unit
+  groups and categories:
+  1. **VU1 microprograms** built from `.vu` sources (`vu` category, 66,432 bytes in each Japanese game).
+  2. **Linker alignment** zeros verified from the next object's alignment (`alignment` category, `linker/alignment` units).
+  3. **Cross-program tables** (`cross_program` category, `cross_program/<source>` units): either small overlay C data
+     that the original Metrowerks linker pooled into `main`, or a data table in one program that ELF relocation scanning
+     proves is referenced by a complete C unit in a non-coexisting or resident program and never by code in its own program.
+  4. **Unused retail data** (`unused_data` category, `unused_data/<source>` units): data-only C sections that full-disc
+     ELF relocation and transitive pointer scanning prove have zero code or live-data references anywhere in the game.
   Original assembly and constants checked in NOLOAD sections earn no data credit.
 * **Alignment** between C data objects earns data credit only where the linker makes it. The link script then holds
-  `ALIGN(n)` instead of the original's bytes, where `n` is the alignment the compiler gave the next object. For
+  `ALIGN(n)` instead of the original's bytes, where `n` is the alignment the compiler gave the next object (capped to the
+  address's actual power-of-two alignment when a section sits inside an aligned translation unit, and at least 4 for
+  Metrowerks `.sdata` in `main`). For
   Metrowerks read-only data `n` is at least 8, as the games' own link script had it (`linked_alignment` in
   `tools/mwo_sections.py` has the evidence). The
   gap must be zeros with no symbol or pointer inside, and the next object must land on its original address. The

@@ -91,6 +91,12 @@ char D_0070BBD0[16] = "NUMBER %d";
 char D_0070BBE0[32] = "POS = %f, %f, %f";
 #endif
 
+#ifdef VERSION_F2
+Vec3 D_006D5490 = {
+    0.0f, 7.5f, -7.5f,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Per-frame task of a falling pose effect: the first step starts the fall (speed -2, the floor height under it);
    the second moves it forward by 1.5 times its facing and drops it by the fall speed, and when it reaches the floor
@@ -671,3 +677,8 @@ void Shot_CreateSilent(DrawObjFull *owner, f32 *matrix, f32 *pos, s16 *rot, s32 
         }
     }
 }
+
+#ifndef VERSION_F2
+Vec3 D_006D5638 = { 0.16666667f, 0.0f, 0.7083333f };
+Vec3 D_006D5648 = { 450.0f, 100.0f, 100.0f };
+#endif

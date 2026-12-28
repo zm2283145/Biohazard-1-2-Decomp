@@ -382,3 +382,5 @@ s32 flPS2DmaTerminate(void) {
 #endif
     return 1;
 }
+
+u128 gVifPath3UnmaskCode = 0x06000000;

@@ -40,6 +40,14 @@ char D_002435C0[264] = "\201\246\201\246\201\246\201\246\201\246\201\246\201\246
 u8 *gDoubleByteForms = (u8 *)D_002435C0;
 #endif
 
+#ifndef VERSION_F2
+extern unsigned char D_00231DD0[];
+#endif
+
+#ifndef VERSION_F2
+u8 *gDoubleByteForms = (u8 *)D_00231DD0;
+#endif
+
 /* Chooses the list that text and primitives are added to: 0 the main list, anything else the second one.
    Both games. */
 /* match: static and defined before DrawList_BuildSecond, as in the original unit: the compiler then knows this function
@@ -357,3 +365,13 @@ void Text_WidenToDoubleByte(u8 *src, u8 *dst) {
     }
     *dst = 0;
 }
+
+#ifndef VERSION_F2
+#undef gTextDrawList
+DrawList *gTextDrawList = (DrawList *)&gDrawList;
+#endif
+
+#ifdef VERSION_F2
+#undef gTextDrawList
+DrawList *gTextDrawList = (DrawList *)&gDrawList;
+#endif

@@ -2604,6 +2604,30 @@ s16 D_007074B0[768] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u8 D_006DC780[96] = {
+    40, 30, 30, 32, 8, 42, 42, 32, 6, 6, 26, 42,
+    42, 42, 30, 42, 42, 34, 18, 24, 6, 42, 42, 42,
+    22, 30, 42, 42, 8, 24, 12, 28, 26, 18, 18, 16,
+    42, 42, 42, 42, 30, 40, 32, 30, 40, 32, 22, 22,
+    42, 42, 6, 14, 6, 12, 6, 14, 6, 6, 16, 36,
+    26, 18, 30, 14, 40, 20, 6, 18, 22, 14, 14, 16,
+    8, 6, 18, 16, 12, 16, 16, 14, 6, 6, 10, 10,
+    6, 8, 10, 26, 6, 14, 14, 42, 0, 0, 0, 0,
+};
+#else
+u8 D_006DC780[96] = {
+    40, 30, 30, 42, 42, 42, 42, 32, 6, 6, 26, 42,
+    42, 42, 30, 42, 42, 34, 18, 24, 6, 42, 42, 42,
+    20, 30, 42, 42, 8, 24, 12, 28, 26, 18, 18, 16,
+    42, 42, 42, 42, 30, 40, 32, 30, 40, 32, 22, 22,
+    42, 42, 6, 14, 6, 12, 6, 14, 6, 6, 16, 28,
+    18, 18, 30, 14, 32, 20, 6, 16, 6, 14, 14, 16,
+    6, 6, 18, 16, 12, 16, 16, 14, 6, 6, 10, 10,
+    6, 8, 10, 26, 6, 14, 42, 42, 0, 0, 0, 0,
+};
+#endif
+
 /* Gives the bits of a flag word that are in the mask. A helper, not a plain `&`: written this way it gives the
    original's operand order.
    Both games. */
@@ -3176,7 +3200,7 @@ typedef struct {
     u8 sound;
 } ShotReplacement;
 
-extern ShotReplacement D_006D5610[6];
+extern ShotReplacement D_006D5610[];
 void construct_type1a_effect_copying_parent_matrix_candidate(PoseShot *o);
 void route_packed_sound_byte(PoseShot *o, u8 sound);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(PoseShot *o, s32 descriptor, s32 mode);
@@ -4507,3 +4531,35 @@ void Job_RunLightPuzzleB(GridJob *job) {
 #endif
 
 extern u16 gOptionsRoom[];
+
+#ifndef VERSION_F2
+ShotReplacement D_006D5610[8] = {
+    { 20, 107, 0x0C },
+    { 22, 100, 0x0C },
+    { 23, 101, 0x0D },
+    { 24, 0, 0x0F },
+    { 25, 0, 0x0E },
+    { 26, 104, 0x0C },
+    { 0, 0, 0x00 },
+    { 0, 0, 0x00 },
+};
+#else
+ShotReplacement D_006D5610[16] = {
+    { 0x14, 0x6B, 0x0C },
+    { 0x16, 0x64, 0x0C },
+    { 0x17, 0x65, 0x0D },
+    { 0x18, 0, 0x0F },
+    { 0x19, 0, 0x0E },
+    { 0x1A, 0x68, 0x0C },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0x40, 0 },
+    { 0, 0x70, 0x41 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
+#endif

@@ -228,3 +228,12 @@ s32 get_kouho_suu(void) {
     }
     return count;
 }
+
+#ifdef VERSION_F2
+#undef D_005E89C8
+extern u8 f2_D_005F92D0[];
+extern u8 f2_D_005F92D8[];
+u32 D_005E89C8[2] = {
+    (u32)f2_D_005F92D0, (u32)f2_D_005F92D8,
+};
+#endif

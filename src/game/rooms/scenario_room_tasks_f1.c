@@ -22,6 +22,18 @@
 s16 gBelowFreezingYawLimits[6] = { 0x2A00, 0x0D00, 0x2A00, -0x1C00, -0x2A00, -0x1C00 };
 Vec3 gBelowFreezingAmbientPos = { 5527.0f, -2308.0f, 4024.0f };
 
+PosPair gBelowFreezingSideSoundPos = {
+    { { 5893.0f, -3238.0f, 9128.0f }, { 4922.0f, -3445.0f, 9125.0f } },
+};
+
+PosPair gBelowFreezingFlagSoundPos = {
+    { { 4367.0f, -877.0f, 2480.0f }, { 2634.0f, -962.0f, 775.0f } },
+};
+
+Vec3 gHiveAmbientPos = {
+    5527.0f, -2308.0f, 4024.0f,
+};
+
 /* match: reads the first parameter before the small number, as the original does.
    File 1 only. */
 static inline f32 IdF32(f32 v) { return v; }
@@ -374,3 +386,5 @@ void hive_play_ambient_sound(ModelSoundJob *job) {
         break;
     }
 }
+
+Vec3 gBelowFreezingFixedSoundPos = { 2710.0f, -2890.0f, 2030.0f };

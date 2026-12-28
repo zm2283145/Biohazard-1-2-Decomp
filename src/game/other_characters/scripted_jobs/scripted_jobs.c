@@ -602,3 +602,7 @@ void classify_actor_command_admission_or_tick_6bc590_candidate(Npc *n) {
     }
     pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
 }
+
+#ifndef VERSION_F2
+NpcSpots D_006FB650 = { { { 9470.0f, 500.0f, 13160.0f }, { 7960.0f, 900.0f, 13120.0f }, { 8730.0f, 1500.0f, 12530.0f } } };
+#endif

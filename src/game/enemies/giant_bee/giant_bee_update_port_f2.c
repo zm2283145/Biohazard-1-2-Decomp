@@ -5,6 +5,30 @@
 
 #include "giant_bee_update_decls.h"
 
+void Enemy_PlayLoopingMotion();
+void GiantBee_Attack();
+void GiantBee_Down();
+void GiantBee_Hidden();
+void GiantBee_Hurt();
+void GiantBee_Move();
+void GiantBee_Respawned();
+
+KnockDef D_006FC1D8[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+
+Vec3 D_006FC1F8 __attribute__((aligned(8))) = { 0.0f, 0.0f, 20.0f };
+
+/* Actions. */
+void (*gGiantBeeActionsF2[11])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantBee_Init, (void (*)(Enemy *t))GiantBee_Move, (void (*)(Enemy *t))GiantBee_Attack,
+    (void (*)(Enemy *t))GiantBee_Hurt, (void (*)(Enemy *t))GiantBee_Down, (void (*)(Enemy *t))GiantBee_Hidden,
+    (void (*)(Enemy *t))Enemy_PlayLoopingMotion, (void (*)(Enemy *t))Enemy_PlayLoopingMotion,
+    (void (*)(Enemy *t))Enemy_PlayLoopingMotion, (void (*)(Enemy *t))Enemy_PlayLoopingMotion,
+    (void (*)(Enemy *t))GiantBee_Respawned,
+};
+
 /* Runs one frame of the giant bee. In order: it saves where it was, clears last frame's settings, keeps up with its
    target, answers a hit, runs its action (the table gGiantBeeActions), moves by its animation, runs its knockbacks,
    follows walls while it walks about, keeps its height between floor and ceiling, settles its move and tells the

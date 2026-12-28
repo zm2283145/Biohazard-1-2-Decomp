@@ -8,7 +8,7 @@
 
 extern void *memcpy(void *, const void *, unsigned int);
 
-extern int D_007189A0;
+extern int D_007189A0[];
 
 extern PalClientMethod D_00720740;
 
@@ -26,11 +26,15 @@ char D_0071D830[96] =
 
 // src: PES6 src/overlays/https/func_00BC7270.c func_00BC7270
 SSL_METHOD *SSLv23_client_method(void) {
-    if (D_007189A0) {
-        D_007189A0 = 0;
+    if (D_007189A0[0]) {
+        D_007189A0[0] = 0;
         memcpy((char *)&D_00720740, (char *)sslv23_base_method(), sizeof(PalClientMethod));
         D_00720740.base.ssl_connect = ssl23_connect;
         D_00720740.base.get_ssl_method = ssl23_get_client_method;
     }
     return &D_00720740.base;
 }
+
+int D_007189A0[4] = {
+    1, 0, (int)D_0071D830, 0,
+};

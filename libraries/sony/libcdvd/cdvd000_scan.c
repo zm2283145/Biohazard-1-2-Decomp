@@ -34,7 +34,7 @@ extern int _ncmd_bind;
 
 extern int _sf_bind;
 
-extern int _scmd_dr_bind;
+extern int _scmd_dr_bind[];
 
 extern int _scmd_bind;
 
@@ -83,6 +83,26 @@ char D_00219280[32] = "Libcdvd bind err CdDiskReady\n";
 char D_002192A0[24] = "DiskReady ended\n";
 
 char D_002192B8[24] = "NEW DiskReady Call\n";
+
+sceSifClientData _sceCd_cd_ncmd = {
+    { 0, 0, 0, 0 },
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+};
+
+sceSifClientData _sceCd_cd_scmd = {
+    { 0, 0, 0, 0 },
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+};
 
 // src: DW4 src/sony/libcdvd/cdvd000.c _sceCd_cd_read_intr
 void _sceCd_cd_read_intr(void *param)  {
@@ -297,7 +317,7 @@ int sceCdDiskReady_old(int mode)  {
         return mode != 8 ? 6 : -1;
     }
     sceSifInitRpc(0);
-    if (_scmd_dr_bind < 0) {
+    if (_scmd_dr_bind[0] < 0) {
         while (1) {
             if (sceSifBindRpc(&cddr, CD_DISK_READY_OLD_SERVER, 0) < 0) {
                 if (SCE_CD_debug > 0) {
@@ -308,7 +328,7 @@ int sceCdDiskReady_old(int mode)  {
                 continue;
             }
             if (cddr.serve != 0) {
-                _scmd_dr_bind = 0;
+                _scmd_dr_bind[0] = 0;
                 break;
             }
             spin = 0x100000;
@@ -351,7 +371,7 @@ int sceCdDiskReady(int mode)  {
     }
     sceSifInitRpc(0);
     tries = 0;
-    if (_scmd_dr_bind < 0) {
+    if (_scmd_dr_bind[0] < 0) {
         while (1) {
             if (sceSifBindRpc(&cddr, CD_DISK_READY_SERVER, 0) < 0) {
                 if (SCE_CD_debug > 0) {
@@ -362,7 +382,7 @@ int sceCdDiskReady(int mode)  {
                 continue;
             }
             if (cddr.serve != 0) {
-                _scmd_dr_bind = 0;
+                _scmd_dr_bind[0] = 0;
                 break;
             }
             if (tries >= 17) {
@@ -399,3 +419,17 @@ int _sceCd_scmdsdata[258] __attribute__((aligned(64))) = {0};
 int _sceCd_rcmdrdata[64] __attribute__((aligned(64))) = {0};
 
 extern sceSifClientData _sceCd_cd_scmd;
+
+int _scmd_dr_bind[2] = {
+    -1, -1,
+};
+
+#ifdef VERSION_F2
+unsigned int __tbl__sceCd_ee_read_mode_f2_0[2] __asm__("_sceCd_ee_read_mode") __attribute__((section(".data._sceCd_ee_read_mode"))) = {
+    0x00000000U, 0xFFFFFFFFU,
+};
+#else
+unsigned int __tbl__sceCd_ee_read_mode_f1_0[2] __asm__("_sceCd_ee_read_mode") __attribute__((section(".data._sceCd_ee_read_mode"))) = {
+    0x00000000U, 0xFFFFFFFFU,
+};
+#endif

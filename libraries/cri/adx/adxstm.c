@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxstm.c */
 /* CRI ADX file streams (ADXSTM): taking a stream, its position, size and settings.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxstm.c. */
@@ -12,6 +12,14 @@ extern int adxstmf_rtim_ofst;
 extern int adxstmf_rtim_num;
 extern int adxstm_max_retry;
 extern int adxstmf_nosj_cnt;
+
+unsigned int adxstmf_nrml_ofst[4] = {
+    0x00000000U, 0x00000010U, 0x00000010U, 0x00000018U,
+};
+
+unsigned int adxstmf_execsvr_flg[4] = {
+    0x00000000U, 0xFFFFFFFFU, 0x00000000U, 0x00000000U,
+};
 
 /* Sets how many of the handles are for normal streams. */
 // src: DW4 src/cri/adxstm.c ADXT_SetupRtimeNumStm

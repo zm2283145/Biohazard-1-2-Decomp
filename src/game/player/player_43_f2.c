@@ -182,3 +182,12 @@ u8 func_00705B40(ActorF2 *a) {
     }
     return 0;
 }
+
+#undef D_00750190
+extern u8 func_00706010[];
+extern u8 func_00706140[];
+extern u8 func_007062D0[];
+extern u8 func_00706A10[];
+extern u8 func_00706EC0[];
+extern u8 func_00707600[];
+void (*D_00750190[8])() = { (void (*)())func_00706010, (void (*)())func_00706140, (void (*)())func_007062D0, (void (*)())func_00706A10, (void (*)())func_00706140, (void (*)())func_00706EC0, (void (*)())func_00707600, NULL };

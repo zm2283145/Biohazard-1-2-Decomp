@@ -102,6 +102,10 @@ char D_00221CB8[56] = "E306167: MWSFD_CnvFrmClipYUV422: handle is invalid.";
 
 char D_00221CF0[56] = "E306168: MWSFD_CnvFrmClipYUV422: getfrm is failed.";
 
+#ifdef VERSION_F2
+char f2_D_00228400[16] = "le is invalid.";
+#endif
+
 /* The player's effects handle. */
 // src: DW4 src/cri/mwsfsfx.c MWSFSFX_GetSfxHn
 void *MWSFSFX_GetSfxHn(MwsfdPly *ply) {

@@ -10,8 +10,8 @@
 
 /* Where a character stands from a zone, by the zone's kind. */
 extern Vec3 gZoneKind2Offsets[2];       /* by motion group */
-extern Vec3 gZoneKind13Offset;
-extern Vec3 gZoneKind14Offset;
+extern Vec3 gZoneKind13Offset[2];
+extern Vec3 gZoneKind14Offset[2];
 extern Vec3 gZoneKind26Offsets[4];      /* kinds 26 and 27: two rows by motion group for each */
 extern Vec3 gZoneKind31Offset;
 extern Vec3 gZoneKind34Offset;
@@ -43,8 +43,8 @@ s32 Script_CheckCharacterCondition(DrawObjFull *o, CheckRec *rec);
 
 /* Where a character stands from a zone, by the zone's kind. */
 extern Vec3 D_00719730[2];       /* by motion group */
-extern Vec3 D_00719780;
-extern Vec3 D_00719760;
+extern Vec3 D_00719780[2];
+extern Vec3 D_00719760[2];
 extern Vec3 D_007197A0[4];      /* kinds 26 and 27: two rows by motion group for each */
 extern Vec3 D_007197D0;
 extern Vec3 D_007197E0;

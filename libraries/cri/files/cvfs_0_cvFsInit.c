@@ -1,9 +1,13 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > cvfs_0_cvFsInit.c */
 /* CRI file system (CVFS): starting the library.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/cvfs.c. */
 #include "cri/cri_cvfs.h"
 #include "cri/string_2.h"
+
+char D_0021D3F8[56] = "\nCVFS/PS2EE Ver.2.34 Build:Jul 28 2003 17:50:08\n";
+
+int cvfs_init_cnt = 0;
 
 /* Clears the handles, devices and default device when the first user starts the library. */
 // src: DW4 src/cri/cvfs.c cvFsInit
@@ -25,3 +29,9 @@ void cvFsInit(void) {
     }
     cvfs_init_cnt++;
 }
+
+extern char D_0021D3F8[];
+
+unsigned int cvfs_build[1] = {
+    (unsigned int)D_0021D3F8,
+};

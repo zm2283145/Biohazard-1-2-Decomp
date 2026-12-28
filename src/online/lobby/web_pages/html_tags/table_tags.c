@@ -64,6 +64,46 @@ u8 D_005F42B0[16] = {
 };
 #endif
 
+#ifdef VERSION_F2
+extern u8 D_005F31B8[];
+extern u8 D_005F31C8[];
+extern u8 D_005F31D0[];
+extern u8 D_005F31D8[];
+extern u8 f2_D_005F31C0[];
+#endif
+
+#ifdef VERSION_F2
+HtmlKeyword tr_align_dat[4] = {
+    { (const char *)D_005F31B8, 5, 1, { 0, 0 } },
+    { (const char *)f2_D_005F31C0, 7, 2, { 0, 0 } },
+    { (const char *)D_005F31C8, 7, 2, { 0, 0 } },
+    { (const char *)D_005F31D0, 6, 3, { 0, 0 } },
+};
+
+char f2_D_005F31E0[] = "BOTTOM";
+
+HtmlKeyword tr_valign_dat[4] = {
+    { (const char *)D_005F31C8, 7, 1, { 0, 0 } },
+    { (const char *)f2_D_005F31C0, 7, 1, { 0, 0 } },
+    { (const char *)D_005F31D8, 4, 2, { 0, 0 } },
+    { (const char *)f2_D_005F31E0, 7, 3, { 0, 0 } },
+};
+#endif
+
+#ifdef VERSION_F2
+u8 f2_D_005F31C0[16] =
+    "CENTER\0\0"
+    "MIDDLE";
+
+u8 D_005F31D0[16] =
+    "RIGHT\0\0\0"
+    "TOP";
+#endif
+
+#ifdef VERSION_F2
+u8 D_005F31B8[8] = "LEFT";
+#endif
+
 /* <TABLE ...>
    File 1 JP/US + File 2 only.
    Both games. */

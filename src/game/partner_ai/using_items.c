@@ -60,6 +60,28 @@ ItemIds10 D_0083A270 = {
     { 308, 309, 305, 315, 304, 307, 303, 306, 300, 310 },
 };
 
+#ifdef VERSION_F2
+u32 D_007EFF50[24] = {
+    0x01350134U, 0x013B0131U, 0x01330130U, 0x0132012FU, 0x0136012CU, 0x00000000U, 0x012D012EU, 0x012E012CU,
+    0x0000012EU, 0x00000000U, 0x01310132U, 0x012D0139U, 0x0000012CU, 0x00000000U, 0x012D013EU, 0x01320139U,
+    0x01340133U, 0x00000000U, 0x01330134U, 0x012D0132U, 0x013A0139U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
+#ifndef VERSION_F2
+ItemIds5 D_0083A228 = {
+    { 302, 301, 300, 302, 302 },
+};
+
+ItemIds5 D_0083A238 = {
+    { 306, 305, 313, 301, 300 },
+};
+
+ItemIds6 D_0083A248 = {
+    { 318, 301, 313, 306, 307, 308 },
+};
+#endif
+
 /* The item slot (in the character's four, 0xC84) holding item id; character 6 asks
    Char_FindItemSlot. 0: none.
    Both games. */
@@ -789,3 +811,7 @@ s32 combine_item_with_partner(DrawObjFull *obj, u8 item, u8 at) {
     }
     return r;
 }
+
+#ifndef VERSION_F2
+ItemIds6 D_0083A258 = { { 308, 307, 306, 301, 313, 314 } };
+#endif

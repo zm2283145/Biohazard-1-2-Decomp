@@ -32,13 +32,14 @@ extern I60 D_0071A048[];
 extern Vec3 D_006E5548;
 extern f32 kTwoPi;
 extern EnemySet gEnemySets[];
-extern Vec3 D_006E5568;
 extern u32 gEventFlags[];
 void Zombie_SetWait();
 void Enemy_SetEventCode(Thing *t, s32 a);
 
 /* Zombie_SetSideSpeedFromFacing rotates this vector to get the sideways movement. */
 Vec3 D_006E56B8 = { 0.0f, 0.0f, 40.0f };
+
+Vec3 D_006E5568 = { 0.0f, 0.0f, 42.0f };
 
 /* Returns bit n of a flag array.
    Both games. */

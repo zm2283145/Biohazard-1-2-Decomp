@@ -50,7 +50,7 @@ extern u8 D_003639B0[];
 extern s8 D_00363BB0[];
 extern f32 D_0048BE14[4];
 extern u8 *D_0036396C[];        /* match: one pointer; declared as an array so it is not gp-addressed */
-extern s8 D_0023A940[4][2];     /* per kind: its first SplashBone, how many */
+extern s8 D_0023A940[VER(4, 6)][2];     /* per kind: its first SplashBone, how many */
 extern f32 D_006D8580[][3];
 extern u16 D_0048AEAA[];
 extern u8 D_006DE4B6[];

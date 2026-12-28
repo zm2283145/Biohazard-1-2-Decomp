@@ -7,6 +7,18 @@
 #include "enums/floor_kind.h"
 #include "crow_start_f2.h"
 
+char D_0071A070[16] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 66,
+};
+
+u32 D_0071A080[4] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x428C0000U,
+};
+
+u32 D_0071A090[4] = {
+    (u32)D_0071A070, (u32)D_0071A080, (u32)D_0071A070, (u32)D_0071A070,
+};
+
 /* Sets up a crow: its shapes and its first step: sitting, in the air, or dead when its set was.
    Runs as entry 0 of the table that Crow_UpdateF2 reads.
    Name: worked out from what it does.

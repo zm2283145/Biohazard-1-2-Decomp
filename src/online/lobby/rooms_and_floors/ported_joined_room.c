@@ -916,3 +916,7 @@ char D_005FA6E0[32] = {
     0, 0, 0, 0, 0,
 };
 #endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+

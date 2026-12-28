@@ -10,9 +10,8 @@
 #include "ssl/crypto/bio/bio.h"
 #include "rcom/r_com.h"
 
-extern unsigned int g_low_water_mark;
-
-extern unsigned int g_stack_datum;
+unsigned int g_low_water_mark __attribute__((section(".data.D_007186B0"))) = 0;
+unsigned int g_stack_datum __attribute__((section(".data.D_007186B0"))) = 0;
 
 char D_0071D5F8[56] = "Peek stack usage = %d bytes [%s:%d, Hit#%d]\n";
 
@@ -27,8 +26,6 @@ int R_DIAG_set_stack_datum(unsigned int datum) {
 int R_DIAG_get_stack_datum(void) {
     return g_stack_datum;
 }
-
-extern char D_0071D5F8[];
 
 // src: OPENBN ref/rcom-1.1.0/r_diag.c R_DIAG_print_stack_depth
 int R_DIAG_print_stack_depth(void *bio) {

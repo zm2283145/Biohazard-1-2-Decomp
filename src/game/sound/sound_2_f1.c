@@ -9,9 +9,12 @@
 #include "item.h"
 #include "vu0.h"
 extern u32 gEventFlags[];
-extern Vec3 D_006DA790;
 s32 Task_Free(void *p);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
+
+Vec3 D_006DA790 = {
+    8000.0f, 110.0f, 13655.0f,
+};
 
 /* Plays sound 0x73 while the flag is clear, then sound 0x74 once bit 1 of the event flags is set.
    File 1 only. */

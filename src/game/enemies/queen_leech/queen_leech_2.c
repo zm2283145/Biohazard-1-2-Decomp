@@ -8,6 +8,10 @@
 #include "gamedecl.h"
 #include "queen_leech.h"
 
+u8 D_006FB960[16] = {
+    9, 0x0A, 4, 5, 6, 7, 0x15, 0x16, 0x18, 0x19, 0x1B, 0x1C, 0x1F, 0x20, 0x22, 0x23,
+};
+
 /* Sets the 16 joint oscillators to their starting angle and frame-rate-scaled speed, with paired start delays.
    Both games. */
 void QueenLeech_InitTailSwing(Enemy *t) {

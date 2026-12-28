@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bio > bss_file.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (bss_file.c).
    SSL-C's BIO_open_file, the file BIO's constructor and the getter listed as BN_get_default_exp_table. */
@@ -122,3 +122,13 @@ BIO *bi;
 
 #endif /* NO_STDIO */
 #endif /* HEADER_BSS_FILE_C */
+
+#ifdef VERSION_F2
+unsigned int __tbl_D_0071B500_f2_0[4] __asm__("D_0071B500") __attribute__((section(".data.D_0071B500"))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int __tbl_D_0071B500_f1_0[4] __asm__("D_0071B500") __attribute__((section(".data.D_0071B500"))) = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif

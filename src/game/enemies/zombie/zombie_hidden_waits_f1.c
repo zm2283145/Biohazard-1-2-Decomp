@@ -14,6 +14,12 @@
 
 Vec3 D_006E5680 = { 0.0f, 0.0f, 20.0f };
 
+/* The enemy set's wait index selects the initial delay and the door delay. */
+s16 D_006E5650[16] = {
+    60, 55, 50, 45, 70, 70, 75, 80,
+    60, 90, 90, 120, 120, 150, 150, 180,
+};
+
 /* Tells whether event flag id is set.
    File 1 only. */
 static inline s32 EvFlag_IsSet(s32 id) {

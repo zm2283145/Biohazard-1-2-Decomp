@@ -51,7 +51,6 @@ typedef struct {
 } ActorDoorF2;
 extern ActorF2 *gEnemyList;
 extern f32 kTwoPi;
-extern Vec3 D_00726A48;
 void request_spatial_actor_sound_bank12(ActorF2 *a, s32 bank, s32 id);
 void Zombie_SetMotionBlend();
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
@@ -180,6 +179,8 @@ u16 D_00728F40[6][4] = {
 void (*D_0074FF70[4])(ActorF2 *) = {
     (void (*)(ActorF2 *))func_006FF110, (void (*)(ActorF2 *))func_006FF110, (void (*)(ActorF2 *))func_006FF110, NULL,
 };
+
+Vec3 D_00726A48 __attribute__((aligned(8))) = { 0.0f, 0.0f, -35.0f };
 
 /* match: an identity inline, so that the divisor is read first, as in the original.
    File 2 only. */

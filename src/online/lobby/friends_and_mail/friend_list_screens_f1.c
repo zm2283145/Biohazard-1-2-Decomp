@@ -98,6 +98,10 @@ u32 D_005DDCE0[14] = {
     0x006C003CU, (u32)D_005F12D8, 0x00000000U, 0x00000000U, 0x00000000U, (u32)D_005DDC50, (u32)D_005DDC90,
 };
 
+u8 D_005F1310[16] = {
+    0x90, 0x6C, 0, 0, 0, 0, 0, 0, 0x49, 0x44, 0x2E, 0, 0, 0, 0, 0,
+};
+
 /* Makes the widget that draws the message list (MailList_DrawTexts) for a channel.
    File 1 JP/US only.
    File 1 only. */

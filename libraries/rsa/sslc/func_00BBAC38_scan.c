@@ -41,6 +41,18 @@ char D_0071D2C0[128] =
     "DSA PRIVATE KEY\0"
     "X509 CERTIFICATE";
 
+#ifndef VERSION_F2
+char D_0071D2A8[] = "Enter PEM pass phrase:";
+#endif
+
+#ifdef VERSION_F2
+typedef unsigned int u32;
+#endif
+
+#ifdef VERSION_F2
+char D_0070C2A8[24] = "Enter PEM pass phrase:";
+#endif
+
 // src: PES6 src/overlays/https/func_00BBAC38.c pem_pwd_def_cb
 int pem_pwd_def_cb(char *buf, int num, int w) {
     int i;

@@ -47,6 +47,22 @@ KnockDef D_006D62D8[2] __attribute__((aligned(8))) = {
     { -4000, -2000, 6 },
 };
 
+typedef void (*EnemyStep)(Thing *t);
+
+void GammaHunter_Attack();
+void GammaHunter_Down();
+void GammaHunter_Hurt();
+void GammaHunter_Move();
+
+/* Actions. */
+EnemyStep D_006D6230[5] = {
+    GammaHunter_Init,
+    GammaHunter_Move,
+    GammaHunter_Attack,
+    GammaHunter_Hurt,
+    GammaHunter_Down,
+};
+
 /* Runs a gamma hunter (type 23) for one frame: refreshes target distance and angle, reacts to hits, steps its action,
    applies root movement, queues it for drawing and syncs action changes online.
    File 1 only. */

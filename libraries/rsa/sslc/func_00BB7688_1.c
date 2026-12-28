@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BB7688_1.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    init_added: creates the table of objects added at run time, once.
@@ -56,6 +56,9 @@ extern LHASH *added;
 extern unsigned long add_hash(ADDED_OBJ *ca);
 
 extern int add_cmp(ADDED_OBJ *ca, ADDED_OBJ *cb);
+
+/* The objects added at run time (OBJ_obj2nid): none at first. */
+LHASH *added = 0;
 
 // src: PES6 src/overlays/https/func_00BB7688.c func_00BB7688
 int init_added(void) {

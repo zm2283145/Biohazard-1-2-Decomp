@@ -89,6 +89,11 @@ u8 D_006D59B0[16] = {
     0x10, 0, 0, 0, 0x7D, 3, 0x7D, 3, 0x10, 0, 0, 0, 0x83, 3, 0x83, 3,
 };
 
+u32 gVirusMax[8] = {
+    0x00024EA0u, 0x00042CC0u, 0x000189C0u, 0x00054600u, 0x00054600u, 0x00031380u,
+    0x00054600u, 0x000189C0u,
+};
+
 /* Plays the motion D_006D5958 of action 0x30, ends the player's job that waits for it and puts the actor back in action
    1, standing (motion 0x2050); a pending motion change puts it back at once.
    File 1 only. */

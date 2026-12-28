@@ -70,8 +70,6 @@ unsigned int D_00754910[7] = {
 
 Asn1Object D_00742FF8 = { D_0074C8F8, D_0074C8F0, 94, 0, 0, 0 };
 
-unsigned int D_0074396C = 0x8c;
-
 unsigned int D_00743EB0[31] = {
     1, 0, (unsigned int)D_0074D9A0, 0, 0x301, (unsigned int)func_006FA6D8, (unsigned int)func_006FA728,
     (unsigned int)func_006FA720, (unsigned int)func_006EE628, (unsigned int)func_006EE628,
@@ -83,17 +81,20 @@ unsigned int D_00743EB0[31] = {
     (unsigned int)D_0074D9D8,
 };
 
-unsigned int D_00744070[48] = {
+unsigned int D_00744070[23] = {
     2, (unsigned int)func_006E97C8, (unsigned int)func_006E98A0, (unsigned int)func_006E9830,
     (unsigned int)func_006EE628, (unsigned int)func_006EE628, (unsigned int)func_006EEF08,
     (unsigned int)func_006EEEB8, (unsigned int)func_006EF630, (unsigned int)func_006E9A98,
     (unsigned int)func_006EE978, (unsigned int)func_006EE978, (unsigned int)func_006E9920,
     (unsigned int)func_006E9928, (unsigned int)func_006E9930, (unsigned int)func_006E9A48,
     (unsigned int)func_006E97B8, (unsigned int)func_006E9778, (unsigned int)func_006E9780,
-    (unsigned int)func_006EE658, (unsigned int)func_006E9748, 0, 0, 1, 0x36363636, 0x36363636, 0x36363636, 0x36363636,
-    0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x5c5c5c5c,
-    0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c,
-    0x5c5c5c5c, 0x5c5c5c5c,
+    (unsigned int)func_006EE658, (unsigned int)func_006E9748, 0, 0,
+};
+
+unsigned int D_007440D0[24] = {
+    0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x36363636,
+    0x36363636, 0x36363636, 0x36363636, 0x36363636, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c,
+    0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c, 0x5c5c5c5c,
 };
 
 unsigned int D_00744140[1] = {
@@ -149,7 +150,3 @@ char D_0074CAB0[] = "keyUsage";
 char D_0074CBD0[] = "Netscape Renewal Url";
 
 char D_0074D8E0[] = "RC4 part of RCOM 1.1.0 06-Mar-2001";
-
-char D_0074F6B0[] = "(NONE)";
-
-char D_0074F6B8[] = "TLSv1/SSLv3";

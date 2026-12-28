@@ -418,6 +418,11 @@ void RoomEntryScreen_Run(NetFrontWork *w) {
 /* Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the
    search screen when it closes; the search button goes on to the next step.
    Both games. */
+#ifdef VERSION_F1_US
+/* US File 1 links a separate profanity-filter copy here from the network-settings screen. */
+s32 Chat_CanSend_RoomSearch(char *);
+#define Chat_CanSend Chat_CanSend_RoomSearch
+#endif
 void RoomSearch_EditText(NetFrontWork *w) {
     switch (w->step3) {
     case 0:
@@ -471,6 +476,9 @@ void RoomSearch_EditText(NetFrontWork *w) {
         break;
     }
 }
+#ifdef VERSION_F1_US
+#undef Chat_CanSend
+#endif
 
 /* a room to make, as create_slot_sm_arm copies it (0x6A bytes) */
 void build_play_statistics();

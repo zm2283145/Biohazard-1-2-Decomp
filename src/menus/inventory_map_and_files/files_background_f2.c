@@ -34,6 +34,17 @@ s32 D_00740A20[8] = {
     0x19400000, 0x19426341, 0x19315D73, 0x19170470, 0x1630162, 0x1670164, 0x56F056A, 0x5690568,
 };
 
+FileBgPart D_006FF7C0[8] = {
+    { 0, 64, 64, 0 },
+    { 2048, 128, 128, 32 },
+    { 10240, 64, 64, 64 },
+    { 12288, 32, 32, 96 },
+    { 12800, 64, 64, 128 },
+    { 14848, 256, 256, 160 },
+    { 47616, 32, 32, 288 },
+    { 0, 0, 0, 0 },
+};
+
 /* Writes the graphics chip's see-through settings for the menu's background picture: blend (0 to 5) picks how the
    picture mixes with what is behind it, and mode picks the chip's test settings (which dots are drawn at all). Runs
    when the menu's background picture is drawn (append_background_sprite).
@@ -394,7 +405,7 @@ void Menu_DrawItemPagePanels(s32 onlySpark) {
         append_background_sprite(&spr);
     }
     k = 0;
-    spr = D_00740800;
+    spr = D_00740800[0];
     spr.x += D_0073F9C0[k].x;
     spr.y += D_0073F9C0[k].y;
     if (gItemSelecting[0] == 1) {
@@ -406,7 +417,7 @@ void Menu_DrawItemPagePanels(s32 onlySpark) {
     for (k++; k < 4; k++) {
         i = gUiScreen->players[k];
         if (i != 0xFF) {
-            spr = D_00740800;
+            spr = D_00740800[0];
             spr.x += D_0073F9C0[k].x;
             spr.y += D_0073F9C0[k].y;
             if (8 == gUiScreen->itemCursor[i] && D_00720B80.boxOpen[i] == 1) {
@@ -422,7 +433,7 @@ void Menu_DrawItemPagePanels(s32 onlySpark) {
         }
     }
     if (gItemSelecting[0] == 0) {
-        append_background_sprite(D_00740824);
+        append_background_sprite(&D_00740800[1]);
     }
     for (i = 0; i < 4; i++) {
         if (gUiScreen->players[i] == gUiScreen->sel) {
@@ -466,7 +477,7 @@ standard:
     x = D_0024A220.x;
     y = D_0024A220.y;
 draw:
-    spr = D_00740848[0];
+    spr = D_00740800[2];
     spr.uvSlots = (void **)bg->tabUv;
     spr.x = x;
     spr.y = y;
@@ -476,7 +487,7 @@ popup:
     if (gItemPopupOpen[0] != 0) {
         list = gItemActionLists[gItemPopupKind[0]];
         if (list != NULL) {
-            spr = D_0074086C[0];
+            spr = D_00740800[3];
             for (j = 0; *list != 0xFF; list++, j++) {
                 bottom = D_0073FB60[j].y + 3;
                 left = D_0073FB60[j].x + 7;
@@ -490,7 +501,7 @@ popup:
                     spr.y = bottom;
                     append_background_sprite(&spr);
                     write_background_scroll_uv(bg, bg->tabUv[bg->uvSlot]);
-                    spr = D_0074086C[0];
+                    spr = D_00740800[3];
                 }
             }
         }
@@ -631,6 +642,13 @@ FileBgSprite D_00740700[7] = {
     { 116, 270, 64, 64, 0, 0, 64, 64, -256, -2130706433, 4, 1, 0, 0, 0, 0, 3, 0, NULL },
     { 180, 285, 280, 39, 0, 0, 64, 64, -256, -2130706433, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
     { 460, 270, 64, 64, 0, 0, 64, 64, -256, -2130706433, 4, 1, 1, 0, 0, 0, 3, 0, NULL },
+};
+
+FileBgSprite D_00740800[4] = {
+    { 7, 7, 98, 98, 0, 0, 16, 16, -256, -2130706433, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
+    { 560, 208, 48, 48, 0, 0, 16, 16, -256, 422576128, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
+    { 116, 270, 48, 48, 0, 0, 32, 32, -256, -16760704, 6, 13, 0, 0, 0, 0, 3, 0, NULL },
+    { 7, 7, 98, 16, 0, 0, 16, 16, -256, 427819008, 0, 11, 0, 0, 0, 0, 3, 0, NULL },
 };
 
 FileBgSprite D_00740890[4] = {

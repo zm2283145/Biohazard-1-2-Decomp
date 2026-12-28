@@ -2427,7 +2427,7 @@ void Char_StepAimBlend(DrawObjFull *o) {
     }
 }
 
-/* Not decompiled yet for File 2: func_006502D0 (times the status by a setting and reads event byte 0x116). */
+/* Not decompiled yet for File 2: Char_StepSingleShot (times the status by a setting and reads event byte 0x116). */
 
 /* A shot with a follow-up: fires at the aim's height, puts the hand item away if it was our own, then plays the
    recovery (the first weapon adds one more motion before lowering).
@@ -2491,7 +2491,7 @@ void Char_StepShotFollowUp(DrawObjFull *o) {
     }
 }
 
-/* Not decompiled yet for File 2: func_00650B80 (also looks up a per-character table and runs to 0x14 steps). */
+/* Not decompiled yet for File 2: Char_StepRowOfBlows (also looks up a per-character table and runs to 0x14 steps). */
 
 /* Up to three shots in a row, each counted; the motion's event byte (0x116) cuts it over to the last part.
    File 1 only. */

@@ -37,6 +37,28 @@ s32 func_1BB080(void);       /* File 2's LevelFade_IsDone */
 #endif
 void optionally_send_scene_ack_tuple_then_apply_local_ack_candidate(s16 *m);
 
+extern unsigned char func_005C2DA0[];
+void MsgPlay_RunDueActions();
+void MsgPlay_StartDueCues();
+void MsgPlay_StartDueVibrations();
+void Msg_CheckSkipRequest();
+void Msg_RunCameraCuts();
+void Msg_RunEffects();
+void Msg_RunLightChanges();
+void Msg_RunRoomLights();
+void Msg_RunSectionMoves();
+void Msg_RunSetMoves();
+void func_005C25E0();
+
+void (*D_006D8A70[16])(void) = {
+    (void (*)(void))Msg_RunSectionMoves, (void (*)(void))Msg_RunSetMoves, (void (*)(void))func_005C2DA0,
+    (void (*)(void))Msg_RunEffects, (void (*)(void))MsgPlay_StartDueCues, (void (*)(void))Msg_RunLightChanges,
+    (void (*)(void))MsgPlay_RunDueActions, (void (*)(void))MsgPlay_StartDueVibrations,
+    (void (*)(void))Msg_RunCameraCuts, (void (*)(void))Msg_RunRoomLights, (void (*)(void))func_005C25E0,
+    (void (*)(void))func_005C25E0, (void (*)(void))func_005C25E0, (void (*)(void))func_005C25E0,
+    (void (*)(void))func_005C25E0, (void (*)(void))Msg_CheckSkipRequest,
+};
+
 /* File 1: resumes stream channel 1 (File 2's twin is StreamChannel0_Resume in event_messages_f2.c).
    File 1 only. */
 #if 0
