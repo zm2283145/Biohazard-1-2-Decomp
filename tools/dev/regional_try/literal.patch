@@ -1,0 +1,155 @@
+diff --git a/tests/test_region_objects.py b/tests/test_region_objects.py
+index c51b42be..44919682 100644
+--- a/tests/test_region_objects.py
++++ b/tests/test_region_objects.py
+@@ -212,6 +212,22 @@ class RegionalObjects(unittest.TestCase):
+         self.assertEqual(dict(objects.main_pooled_constants("f1", "submain", jp_imgs, us_imgs, pool_uses, symbols)),
+                          {"kOne__sub": 0x380108})
+ 
++    def test_shared_literal_needs_its_contents_and_a_second_user(self):
++        code, text = bytes(32), b"shared\0\0"
++        owner = Function("owner", "src/a.c", Path("a.o"), code, [], b"", set())
++        owner.ro_slices = (objects.RoSlice("@5", ".rodata.owner", text),)
++        user = Function("user", "src/a.c", Path("a.o"), code, [], b"", set())
++        name = objects.literal_name(".rodata.owner", text)
++        self.assertNotEqual(name, objects.literal_name(".rodata.owner", b"other\0\0\0"))
++        with patch.dict(objects.LITERALS, {name: text}):
++            self.assertTrue(objects.rodata_matches(user, self.base, {name: 0x200008}, bytes(8) + text, 0x200000))
++            for address, data in ((0x200000, bytes(8) + text), (0x200008, bytes(16)), (0x1ffff8, bytes(8) + text)):
++                self.assertFalse(objects.rodata_matches(user, self.base, {name: address}, data, 0x200000))
++            placed = [(self.base, owner, {"@5": 0x200008}), (self.base + 32, user, {name: 0x200008})]
++            selected = list(objects.corroborate_objects(placed))
++            self.assertEqual([(f.name, len(tables)) for _, f, _, tables in selected], [("owner", 1), ("user", 0)])
++            self.assertEqual(list(objects.corroborate_objects(placed[1:])), [])
++
+     def test_elf_local_externalization_and_global_weakening(self):
+         import tempfile
+ 
+diff --git a/tools/mwo_sections.py b/tools/mwo_sections.py
+index ffa2db89..8eb0ab61 100644
+--- a/tools/mwo_sections.py
++++ b/tools/mwo_sections.py
+@@ -234,14 +234,14 @@ def name_literals(path):
+ 
+ 
+ def section_bytes(path, wanted):
+-    """The contents of the section called `wanted` in an ELF32 LE object."""
++    """The contents of the section called `wanted` (or with that number) in an ELF32 LE object."""
+     d = Path(path).read_bytes()
+     e_shoff, = struct.unpack_from("<I", d, 0x20)
+     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+     sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+     so = sh[e_shstrndx][4]
+-    for s in sh:
+-        if d[so + s[0]:d.index(b"\0", so + s[0])].decode() == wanted:
++    for i, s in enumerate(sh):
++        if i == wanted or d[so + s[0]:d.index(b"\0", so + s[0])].decode() == wanted:
+             return d[s[4]:s[4] + s[5]]
+     raise KeyError(wanted)
+ 
+diff --git a/tools/region_objects.py b/tools/region_objects.py
+index 69503939..52e50c3a 100644
+--- a/tools/region_objects.py
++++ b/tools/region_objects.py
+@@ -176,6 +176,20 @@ def ro_slices_of(f):
+     return ()
+ 
+ 
++# A literal that several functions of a file use sits in a section named after one of them. The others refer to it by a
++# name made from that owner and the contents. So does the one function that uses a local array's starting values, which
++# the compiler puts after all the code, in a section named after no function.
++# {object: {its symbol there: that name}}, {that name: contents}.
++BORROWED = defaultdict(dict)
++LITERALS = {}
++
++
++def literal_name(section, data):
++    """The name a literal section `.rodata[.<owner>[.<n>]]` goes by outside its owner."""
++    owner = (section.split(".") + ["no_owner"])[2]
++    return f"literal_{owner}_{hashlib.sha256(data).hexdigest()[:12]}"
++
++
+ def own_ro_syms(f):
+     return {sl.sym for sl in ro_slices_of(f)}
+ 
+@@ -183,6 +197,10 @@ def own_ro_syms(f):
+ def rodata_matches(f, start, symbols, data, data_base):
+     """Verify relocated switch destinations and literal bytes against the disc's initialized data."""
+     slices = ro_slices_of(f)
++    for name in symbols.keys() & LITERALS.keys():
++        offset = symbols[name] - data_base
++        if offset < 0 or symbols[name] % 4 or data[offset:offset + len(LITERALS[name])] != LITERALS[name]:
++            return False
+     present = {
+         name for name in symbols
+         if name.startswith("@") or name == ".rodata." + f.name or name.startswith(".rodata." + f.name + ".")
+@@ -263,13 +281,14 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
+     for line in listing.splitlines():
+         if line.startswith("Relocation section "):
+             section = line.split("'")[1].removeprefix(".rel")
+-        elif (section.startswith(".text.") or section.startswith(".rodata.")) and re.match(r"^[0-9a-fA-F]{8} ", line):
++        elif (section.startswith(".text.") or section == ".rodata" or section.startswith(".rodata.")) and re.match(r"^[0-9a-fA-F]{8} ", line):
+             offset, _, kind, _, *names = line.split()
+             rels[section].append((int(offset, 16), kind, names[0] if len(names) == 1 else ""))
+         else:
+             parts = line.split()
+             if len(parts) >= 8 and parts[0].endswith(":") and parts[7].startswith("@"):
+                 at_shndx[parts[7]] = parts[6]
++    literal_sections = {str(i): nm for i, nm in enumerate(sh_names) if nm == ".rodata" or nm.startswith(".rodata.")}
+     for row in members:
+         name = row["name"]
+         section = ".text." + name
+@@ -284,6 +303,17 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
+         ro_sub_by_idx = {str(sh_names.index(nm)): nm for nm in ro_subs}
+         peer_ro = (".rodata." + shared_owner) if shared_owner and shared_owner != name else None
+ 
++        borrowed = {}
++        for _, _, symbol in refs:
++            sec = literal_sections.get(at_shndx.get(symbol))
++            if sec and sec not in ro_subs and (shared_owner is None or sec == ".rodata") and not rels[sec]:
++                tbytes = mwo_sections.section_bytes(obj, int(at_shndx[symbol]))
++                borrowed[symbol] = literal_name(sec, tbytes)
++                LITERALS[borrowed[symbol]] = tbytes
++        if borrowed:
++            BORROWED[obj].update(borrowed)
++            refs = [(o, k, borrowed.get(s, s)) for o, k, s in refs]
++
+         allowed = True
+         used_ro = {}
+         fn_local = set(local) | (statics - {name})
+@@ -1124,6 +1154,9 @@ def corroborate_objects(placements, evidence=None, confirmed_out=None, unique=()
+         own = {sl.sym for sl in slices}
+         for sl in slices:
+             if sl.sym in symbols:
++                shared = literal_name(sl.section, sl.data)
++                if shared in LITERALS:
++                    uses[shared][symbols[sl.sym]].add(start)
+                 for st_val, ro_sym in sl.ro_symbols:
+                     uses[ro_sym][symbols[sl.sym] + st_val].add(start)
+         for name, address in symbols.items():
+@@ -1273,14 +1306,16 @@ def stage_objects(selected, directory):
+     """Rewrite objects that reference unkept local helpers or leave unkept global functions."""
+     kept_in_obj = defaultdict(set)
+     missing_locals = defaultdict(set)
++    borrowed = defaultdict(dict)
+     for _, f, _, _ in selected:
+         kept_in_obj[f.obj].add(f.name)
+     for _, f, refs, _ in selected:
+         miss = (f.local & refs.keys()) - kept_in_obj[f.obj]
+         if miss:
+             missing_locals[f.obj] |= miss
++        borrowed[f.obj].update({old: new for old, new in BORROWED.get(f.obj, {}).items() if new in refs})
+ 
+-    need_stage = set(missing_locals)
++    need_stage = set(missing_locals) | {obj for obj, names in borrowed.items() if names}
+     for obj, kept in kept_in_obj.items():
+         if obj in need_stage or not obj.is_file():
+             continue
+@@ -1294,6 +1329,7 @@ def stage_objects(selected, directory):
+     for idx, obj in enumerate(sorted(need_stage, key=str)):
+         tag = f"{idx}_{re.sub(r'[^0-9A-Za-z_]', '_', obj.stem)}"
+         renames = {s: f"__local_{tag}_{s}" for s in sorted(missing_locals.get(obj, ()))}
++        renames.update(borrowed[obj])
+         dst = directory / "staged" / f"{idx}_{obj.name}"
+         rewrite_elf_for_selection(obj, dst, kept_in_obj[obj], renames)
+         copies[obj] = (dst, renames)
