@@ -2364,10 +2364,20 @@ void func_00555450(TitleWork *w, SelectWork *s) {
     set_active_font_draw_order(-2);
     set_active_font_palette_index(0);
     {
+#ifdef NETFRONT_REGIONAL
+        char **lines;       /* match: a variable of its own for the entry, and this order, give the registers */
+        s32 px;
+        s32 k;
+        s32 py;
+        s32 who;
+#define ENTRY who
+#else
         char **lines;
         s32 k;
         s32 px;
         s32 py;
+#define ENTRY id
+#endif
 #ifdef VERSION_F2_PAL
         s16 *p;     /* match: PAL steps through the line's three numbers in two goes */
 #else
@@ -2380,8 +2390,8 @@ void func_00555450(TitleWork *w, SelectWork *s) {
 #else
         p = D_00568C20;
 #endif
-        id = get_pick_list_entry(s, w->cursor, w->subSel);
-        if (id != -1) {
+        ENTRY = get_pick_list_entry(s, w->cursor, w->subSel);
+        if (ENTRY != -1) {
             for (k = 0; k < 5; k++) {
 #ifdef VERSION_F2_PAL
                 px = p[0];
@@ -2399,10 +2409,10 @@ void func_00555450(TitleWork *w, SelectWork *s) {
                 if (k == 0) {
                     set_active_font_packed_rgba(0x80000000);
                     set_active_font_cursor_xy(px + 2, py + 2);
-                    draw_text_at_cursor(get_alternate_character_name(id));
+                    draw_text_at_cursor(get_alternate_character_name(ENTRY));
                     set_active_font_packed_rgba(0x80808080);
                     set_active_font_cursor_xy(px, py);
-                    draw_text_at_cursor(get_alternate_character_name(id));
+                    draw_text_at_cursor(get_alternate_character_name(ENTRY));
                 }
                 set_active_font_packed_rgba(0x80000000);
                 set_active_font_cursor_xy(px + 2, py + 2);
@@ -3842,6 +3852,8 @@ void func_0055D7A0(void) {
     char ***layouts;
     char letter[8];
 #ifdef VERSION_F2_PAL
+    s16 *pw;
+    s16 *px;
     MenuText part;
     u32 white;
 #endif
@@ -3896,25 +3908,27 @@ void func_0055D7A0(void) {
         }
     }
 #ifdef VERSION_F2_PAL
-    for (i = 0x25; i <= 0x28; i++) {
-        if (i == 0x26) {
-            part = D_0056A650[i];
-            white = -1;
+    for (k = 0x25; k <= 0x28; k++) {
+        if (k == 0x26) {
+            part = D_0056A650[k];
             part.id = 0x47;
-            part.w = 0x10;
+            pw = &part.w;
+            *pw = 0x10;
+            white = -1;
             part.h = 0x1E;
             draw_menu_pictures_at_depth((Item12 *)&part, 1, white, -0x10);
+            px = &part.x;
             part.id = 0x48;
-            part.x += 0x10;
-            part.w = 0x10;
+            *px += 0x10;
+            *pw = 0x10;
             draw_menu_pictures_at_depth((Item12 *)&part, 1, white, -0x10);
             part.id = 0x49;
-            part.x += 0x10;
-            part.w = 0x34;
+            *px += 0x10;
+            *pw = 0x34;
             draw_menu_pictures_at_depth((Item12 *)&part, 1, white, -0x10);
         } else {
             white = -1;
-            draw_menu_pictures_at_depth((Item12 *)&D_0056A650[i], 1, white, -0x10);
+            draw_menu_pictures_at_depth((Item12 *)&D_0056A650[k], 1, white, -0x10);
         }
     }
     draw_menu_pictures_at_depth((Item12 *)&D_0056A650[0x10], 1, white, -0x20);
@@ -4900,6 +4914,10 @@ s32 flPS2DmaWait(void);
 void RemoveIntcHandler(s32 ch, s32 id);
 s32 sceGsSyncVCallback(s32 fn);
 
+#ifdef VERSION_F2_PAL
+extern char *gRestartWords[], gRestartLanguageLetters[];
+extern u8 gOptionsPictureRate[], gOptionsLanguage[];
+#endif
 /* Leaves the game: shuts the machine's services down and loads another program (the disc's guide,
    cdrom0:\NTGUI2\YN_FILEJ).
    File 2 only. */
@@ -4921,7 +4939,13 @@ void yn_scecom_reboot(void) {
     sceGsSyncVCallback(0);
     sceCdInit(5);
     sceSifExitCmd();
+#ifdef VERSION_F2_PAL     /* PAL also hands over the picture rate and the language */
+    gRestartWords[1][0] = gOptionsPictureRate[0] == 0 ? '0' : '1';
+    gRestartWords[2][0] = gRestartLanguageLetters[gOptionsLanguage[0]];
+    LoadExecPS2(D_0056C6F0, 3, gRestartWords);
+#else
     LoadExecPS2(D_0056C6F0, 2, &D_002496D0);
+#endif
 }
 
 /* An install page's boxes (six past page 10, else fifteen) and its title (get_hdd_install_msg_group 0x10).
@@ -6782,6 +6806,7 @@ void func_005638A0(void) {
     s32 page;
     s32 top;
     s32 *entry;
+    s16 *bh;    /* match: the height through a pointer, for PAL's registers */
 
     w = RW;
     if (w->unk6 == 5) {
@@ -6829,14 +6854,15 @@ void func_005638A0(void) {
         } else {
             box.y = box.y + (s16)((f32)(u32)RW->unk8 * RW->per);
         }
-        box.h = 0x10;
+        bh = &box.h;
+        *bh = 0x10;
         for (;;) {
             func_0054BFF0((Item12 *)&box, 1, -1);
             if (page - 0x10 <= 0) {
                 if (page <= 0) {
                     break;
                 }
-                box.h = page;
+                *bh = page;
                 page = 0;
             } else {
                 page -= 0x10;

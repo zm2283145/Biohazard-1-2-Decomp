@@ -492,22 +492,23 @@ u32 App_Read32(AppClient *client) {
 /* Reads an encoded text into size bytes. Returns its length, or a negative number.
    Not matched yet: the length and the sum are in each other's registers. */
 int App_ReadText(AppClient *client, void *out, u32 size) {
-    int sum;
     int length;
+    int sum;
     u8 *data;
 
-    length = (u16)App_Read16(client) - 2;
+    sum = App_Read16(client);
+    length = sum - 2;
     sum = App_Read16(client);
     data = client->data + client->position;
     if (length < 0) {
         return -1;
     }
+    length = (u16)length;
     if (size < (u16)length) {
         return -2;
     }
-    length = (u16)length;
-    if (0 < length) {
-        memcpy(out, data, length);
+    if (0 < (u16)length) {
+        memcpy(out, data, (u16)length);
     }
     if (0 < (int)(size - length)) {
         memset((u8 *)out + (u16)length, 0, size - length);
@@ -515,7 +516,7 @@ int App_ReadText(AppClient *client, void *out, u32 size) {
     if (sum != App_Decode(out, client->header->sequence, (u16)length, client->key)) {
         return -3;
     }
-    client->position += length;
+    client->position = client->position + length;
     return (u16)length;
 }
 

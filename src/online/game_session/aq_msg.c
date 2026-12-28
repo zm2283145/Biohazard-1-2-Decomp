@@ -453,6 +453,9 @@ void flush_peer_message_accumulators(void) {
         t = &D_00825CC0[i];
         if (t->channel != -1 && t->size != 0) {
             u8 m[0xB0];
+#ifdef VERSION_F2_PAL
+            u8 *q;
+#endif
 
             if (D_00825CF3[0] < 2) {
                 if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
@@ -460,11 +463,22 @@ void flush_peer_message_accumulators(void) {
                 }
                 break;
             }
+#ifdef VERSION_F2_PAL
+            m[0] = 0;
+            m[1] = (u8)t->size + 4;
+            q = m;
+            q++;
+            q++;
+            *q++ = i;
+            *q++ = 0;
+            memcpy(q, t->top, t->size);
+#else
             m[0] = 0;
             m[1] = (u8)t->size + 4;
             m[2] = i;
             m[3] = 0;
             memcpy(m + 4, t->top, t->size);
+#endif
             enqueue_outgoing_net_message(t->channel, m, 0, 4);
             if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
                 draw_debug_text_colored(t->channel % 4 * 6 + 0xD, t->channel / 4 + 0xC, 0xFFFF0000, D_008247B8,
@@ -513,6 +527,14 @@ void send_room_table_changes(void) {
 
             for (k = 0; k < 4; k++, x++, y++) {
                 if (*x != *y) {
+#ifdef VERSION_F2_PAL
+                    *p++ = i;
+                    *p++ = b[0];
+                    *p++ = b[1];
+                    *p++ = b[2];
+                    *p++ = b[3];
+                    count++;
+#else
                     p[0] = i;
                     p[1] = b[0];
                     p[2] = b[1];
@@ -520,6 +542,7 @@ void send_room_table_changes(void) {
                     p[4] = b[3];
                     count++;
                     p += 5;
+#endif
                     memcpy(a, b, 4);
                     break;
                 }
@@ -809,10 +832,18 @@ void apply_addressed_peer_actor_transform(AQMSG_POS *m) {
    D_0023B9B0. */
 /* @bug: with host 0 the address string is passed without having been written.
    Both games. */
+#ifdef VERSION_F2_PAL
+extern u8 gSessionEndKind[];            /* 1 or 2 once the session is left */
+s32 func_001C7270(void);
+s8 get_language_byte(u16 id);           /* the lines of a record's text in the language chosen */
+#endif
 void func_00821B50(int host) {
     char ip[0x20];
     int i;
 
+#ifdef VERSION_F2_PAL
+    gSessionEndKind[0] = 0;
+#endif
     D_0048C029[0] = 0;
     CngNetAQInit(gAqHandle);
     if (D_0023C270 == 0) {
@@ -825,10 +856,17 @@ void func_00821B50(int host) {
     if (host != 0) {
         u8 *a = &D_0023B9B0[host * 4];
 
+#ifdef VERSION_F2_PAL
+        gAqState.ip[0] = *a++;
+        gAqState.ip[1] = *a++;
+        gAqState.ip[2] = *a++;
+        gAqState.ip[3] = *a++;
+#else
         gAqState.ip[0] = a[0];
         gAqState.ip[1] = a[1];
         gAqState.ip[2] = a[2];
         gAqState.ip[3] = a[3];
+#endif
         sprintf(ip, D_00824800, gAqState.ip[0], gAqState.ip[1], gAqState.ip[2], gAqState.ip[3]);
         CngNetAQHostIPSet(gAqHandle, ip);
     } else {
@@ -1048,6 +1086,13 @@ void receive_session_packets(void) {
         D_0048C007[0] = 1;
         D_0023C290 = 1;
         D_0048C006[0] = 1;
+#ifdef VERSION_F2_PAL
+        if (func_001C7270() == 0x37F) {
+            gSessionEndKind[0] = 2;
+        } else {
+            gSessionEndKind[0] = 1;
+        }
+#endif
         break;
     }
 }
@@ -1298,11 +1343,19 @@ void func_007D4B30(AQSUMMARY *out) {
         /* match: the two sums' addresses go through a number, so each is worked out once per record and the sum is
            read and written through it (as capture_game_state's bit word); indexed directly the offsets are folded
            into each access, and through pointer locals the record's address and the 0x3C one swap registers */
+#ifdef VERSION_F2_PAL
+        out->unk_0x3C[i] = 0;
+        out->unk_0x1C[i] = 0;
+        for (j = 0; j < 4; j++) {
+            out->unk_0x1C[i] += t->rec[i].unk_0x0[j];
+            out->unk_0x3C[i] += t->rec[i].unk_0x8[j];
+#else
         *(u16 *)(u32)&out->unk_0x3C[i] = 0;
         *(u16 *)(u32)&out->unk_0x1C[i] = 0;
         for (j = 0; j < 4; j++) {
             *(u16 *)(u32)&out->unk_0x1C[i] += t->rec[i].unk_0x0[j];
             *(u16 *)(u32)&out->unk_0x3C[i] += t->rec[i].unk_0x8[j];
+#endif
         }
     }
 }
@@ -1416,6 +1469,12 @@ void get_result_text_line(AQRESULT *r, u16 n, char *out) {
             }
             break;
         case 2: {
+#ifdef VERSION_F2_PAL    /* the lines depend on the language */
+            Result_FormatRecordLines(p, first, second, third);
+            count += get_language_byte(p->id);
+            if (left >= get_language_byte(p->id)) {
+                left -= get_language_byte(p->id);
+#else
             s32 k;
 
             Result_FormatRecordLines(p, first, second, third);
@@ -1423,6 +1482,7 @@ void get_result_text_line(AQRESULT *r, u16 n, char *out) {
             count += k;
             if (left >= k) {
                 left -= k;
+#endif
             }
             break;
         }

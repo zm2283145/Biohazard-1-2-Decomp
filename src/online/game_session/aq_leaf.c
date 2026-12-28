@@ -14,7 +14,11 @@ typedef struct { s16 unk0; s16 unk2; u8 *unk4; u8 *unk8; } AQPlTime;
 typedef struct { u8 pad0[4]; u8 n; u8 pad5[3]; u8 a[4]; u8 b[4]; s16 c[4]; } AQSlots;
 typedef struct { u32 time; u16 unk4; } AQRecord;
 /* a row of the settings file's table of 50 names (0x30 bytes each) */
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
+typedef struct { u8 unk0[0x10]; s8 used; u8 pad[0x27]; } AQSLOT;      /* 0x38 bytes: the names are longer */
+#else
 typedef struct { s8 used; u8 pad[0x2F]; } AQSLOT;
+#endif
 /* the item table at D_00358F00 (12 bytes, ends at id 999) */
 typedef struct {
     u16 id;
@@ -50,6 +54,9 @@ s8 D_00824640[64] = {
     3, 2, 2, 2, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+#endif
+#ifdef VERSION_F2_PAL
+s8 get_language_byte(u16 id);           /* the lines of a record's text in the language chosen */
 #endif
 extern char D_00824BC8[];
 extern u8 D_00825400[][3];
@@ -267,12 +274,20 @@ void apply_room_table_update(u8 *msg) {
     s32 n = (msg[1] - 6) / 5;
 
     for (i = 0; i < n; i++) {
+#ifdef VERSION_F2_PAL
+        u8 *e = D_00825810[*p++];
+        *e++ = *p++;
+        *e++ = *p++;
+        *e++ = *p++;
+        *e++ = *p++;
+#else
         u8 *e = D_00825810[p[0]];
         e[0] = p[1];
         e[1] = p[2];
         e[2] = p[3];
         e[3] = p[4];
         p += 5;
+#endif
     }
 }
 
@@ -502,10 +517,7 @@ void func_00822DC0(void *dst) {
 /* Stores t in D_0023C284, at most 999,999,999 (it returns nothing; which value it is has not been proven).
    Both games. */
 void clamp_time_value(u32 t) {
-    if (t > 999999999) {
-        t = 999999999;
-    }
-    D_0023C284 = t;
+    D_0023C284 = t > 999999999 ? 999999999 : t;
 }
 
 /* Returns the two stored times (D_0023C288, then D_0023C284).
@@ -519,8 +531,8 @@ void get_stored_times(s32 *a, u32 *b) {
    kind 2; any other kind ends the list.
    Both games. */
 s32 count_result_record_lines(u8 *e) {
-    s32 n = 0;
     s32 i;
+    s32 n = 0;
 
     for (i = 0; i < 128; i++, e += 0x10) {
         switch (e[6]) {
@@ -528,7 +540,11 @@ s32 count_result_record_lines(u8 *e) {
             n++;
             break;
         case 2:
+#ifdef VERSION_F2_PAL
+            n += get_language_byte(*(u16 *)(e + 4));
+#else
             n += D_00824640[*(u16 *)(e + 4)];
+#endif
             break;
         default:
             i = 0x80;           /* any other kind ends the list */
@@ -954,7 +970,7 @@ void MatchPlayer_Set(int id, int code, int coded, void *name, void *second) {
         lbShop[n].state = 1;
         lbShop[n].coded = coded;
         lbShop[n].code = code;
-        memcpy(e->name, name, 8);
+        memcpy(e->name, name, MATCH_NAME_LEN);
         memcpy(e->second, second, 0x14);
     }
 }
@@ -965,7 +981,7 @@ void MatchPlayer_Set(int id, int code, int coded, void *name, void *second) {
 s32 MatchPlayer_Get(s8 id, s8 *a, s8 *b, void *name, void *second) {
     *a = lbShop[id].code;
     *b = lbShop[id].coded;
-    memcpy(name, lbShop[id].name, 8);
+    memcpy(name, lbShop[id].name, MATCH_NAME_LEN);
     memcpy(second, lbShop[id].second, 0x10);
     return lbShop[id].flag;
 }
@@ -977,7 +993,7 @@ s32 MatchPlayer_GetNames(s8 id, void *a, void *b) {
 
     for (i = 0; i < 4; i++) {
         if (id == lbShop[i].id && lbShop[i].used != 0) {
-            memcpy(a, lbShop[i].name, 8);
+            memcpy(a, lbShop[i].name, MATCH_NAME_LEN);
             memcpy(b, lbShop[i].second, 0x10);
             return 1;
         }
@@ -1053,9 +1069,15 @@ s32 lookup_session_name(const char *name, const char *second) {
     AQSLOT *p = CNFile;
 
     for (i = 0; i < 50; i++, p++) {
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)    /* the 16-byte name alone is looked up */
+        if (strncmp((char *)&p->used, second, 0x10) == 0) {
+            return 1;
+        }
+#else
         if (p->used != 0 && strncmp((char *)p, name, 8) == 0) {
             return strncmp((char *)p + 8, second, 0x10) != 0 ? 2 : 1;
         }
+#endif
     }
     return 0;
 }
