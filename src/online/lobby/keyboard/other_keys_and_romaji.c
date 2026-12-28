@@ -944,7 +944,7 @@ void hk_key_r_cursor(void) {
         if ((u8)lpSKey->kana[0] != 0) {
             if (CursorBefore(lpSKey->kanaPos, lpSKey->kana)) {
                 if (!hk_ctrl_key_ck()) {
-                    lpSKey->kanaPos += 2;
+                    lpSKey->kanaPos += F2_WEST(2, 1);   /* one byte a letter on the US and PAL discs */
                 } else {
                     lpSKey->kanaPos = strlen(lpSKey->kana);
                 }
@@ -953,9 +953,13 @@ void hk_key_r_cursor(void) {
             }
         } else if (lpSKey->textPos < (u16)strlen(lpSKey->text)) {
             if (!hk_ctrl_key_ck()) {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+                lpSKey->textPos++;
+#else
                 u16 *cursor = &lpSKey->textPos;
 
                 *cursor = *cursor + sk_letlenU(lpSKey->text, *cursor);
+#endif
             } else {
                 lpSKey->textPos = strlen(lpSKey->text);
             }
@@ -993,7 +997,7 @@ void hk_key_l_cursor(void) {
         if ((u8)lpSKey->kana[0] != 0) {
             if (lpSKey->kanaPos != 0) {
                 if (!hk_ctrl_key_ck()) {
-                    lpSKey->kanaPos -= 2;
+                    lpSKey->kanaPos -= F2_WEST(2, 1);
                 } else {
                     lpSKey->kanaPos = 0;
                 }
@@ -1002,9 +1006,13 @@ void hk_key_l_cursor(void) {
             }
         } else if (lpSKey->textPos != 0) {
             if (!hk_ctrl_key_ck()) {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+                lpSKey->textPos--;
+#else
                 u16 *cursor = &lpSKey->textPos;
 
                 *cursor = *cursor - sk_letlenB((u8 *)lpSKey->text, *cursor);
+#endif
             } else {
                 lpSKey->textPos = 0;
             }

@@ -1173,3 +1173,13 @@ main,0x7DD750,session_pair_op_offline,
 main,0x24C830,gLanguageSuffixes,
 main,0x24CB68,.rodata.localize_file_name,regional/files_and_disc/localized_name_pal.c
 main,0x36C2D0,gLocalizedName,
+netwk,0x5AF090,ListRefresh_Tick,regional/online/lobby_front_f2.c
+netwk,0x5AF120,ListRefresh_Start,regional/online/lobby_front_f2.c
+netwk,0x5AF190,ListRefresh_Stop,regional/online/lobby_front_f2.c
+netwk,0x5AF1A0,ListRefresh_Take,regional/online/lobby_front_f2.c
+netwk,0x5C7020,UsFront_5B5310,
+netwk,0x5C71D0,UsFront_5B54C0,
+netwk,0x606EA0,FrontTexts_Setup,regional/online/lobby_front_f2.c
+main,0x3435D4,gScreenWorkMem,
+main,0x34363E,gPalVideoMode,
+netwk,0x692670,gListRefreshScale50,

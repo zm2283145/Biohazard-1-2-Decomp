@@ -153,6 +153,14 @@ void Dialog_PageStep(void) {
         if (gBrowserState->styleWait != 0) {
             return;
         }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        switch (gBrowserState->fade) {     /* nor during a fade, on the US and PAL discs */
+        case 0:
+            break;
+        default:
+            return;
+        }
+#endif
         if (BsRouteReloadCheck() == 0) {
             return;
         }
@@ -176,6 +184,14 @@ void Dialog_PageStep(void) {
         if (gBrowserState->styleWait != 0) {
             return;
         }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        switch (gBrowserState->fade) {     /* nor during a fade, on the US and PAL discs */
+        case 0:
+            break;
+        default:
+            return;
+        }
+#endif
         if (page == PAGE_LOAD_REQUESTED) {
             return;
         }
@@ -198,6 +214,14 @@ void Dialog_PageStep(void) {
         if (gBrowserState->styleWait != 0) {
             return;
         }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        switch (gBrowserState->fade) {     /* nor during a fade, on the US and PAL discs */
+        case 0:
+            break;
+        default:
+            return;
+        }
+#endif
         if (strlen(gBrowserState->msg) != 0) {
             if (gBrowserState->page == PAGE_LOAD_REQUESTED) {
                 return;

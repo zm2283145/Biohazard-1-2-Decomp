@@ -68,6 +68,13 @@ void PlazaList_Step(NetF2Work *w) {
         PlazaList_StepEnterChosen(w);
         break;
     }
+#if defined(NETFRONT_REGIONAL)
+    {
+        s32 ListRefresh_Take();
+
+        ListRefresh_Take(w, 0);      /* the US and PAL discs' list refresh timer */
+    }
+#endif
 }
 
 /* Empties the plaza, lobby and room lists and asks the server for the plazas.
@@ -79,6 +86,9 @@ void PlazaList_StepRequest(NetFrontWork *w) {
     case 0:
         Lb_mix_init_member();
         fade_screen_in(0, 0xA);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        ListRefresh_Start(w, 0);
+#endif
         clear_overlay_callback_pool();
         memset(w->unk8D0, 0, sizeof(w->unk8D0));
         w->unk8D0[7] = ClassInfo_by39[0] - 1;
@@ -89,7 +99,7 @@ void PlazaList_StepRequest(NetFrontWork *w) {
         gLobbyArea[0] = 0;
         gLobbyFloor[0] = 0;
         memset(gPlazaInfo, 0, 10 * sizeof(NetPlazaInfo));
-        memset(gLobbyRecords, 0, 0x1464);
+        memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
         for (i = 9; i >= 0; i--) {
             ((NetPlazaInfo *)gPlazaInfo)[i].status = 0;
         }
@@ -233,8 +243,11 @@ void PlazaList_Restart(void) {
     NetFront_ResetBackground(gNetFront);
     gLobbyArea[0] = 0;
     gLobbyFloor[0] = 0;
-    memset(gLobbyRecords, 0, 0x1464);
+    memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
     memset((s32 *)&gLobbySelection, 0, 0x20);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    ListRefresh_Start(gNetFront, 1);
+#endif
 }
 
 /* Takes the server's area list: numbers the areas and reads each one's status, player count and name, or shows the
@@ -407,11 +420,20 @@ void Room_StepEnterPickedLobby(NetF2Work *w) {
         gLobbyArea[0] = w->picks + 1;
         start_request_timeout();
         w->request = 5;
+#if defined(NETFRONT_REGIONAL)
+        /* the US and PAL discs set the step before the request */
+        w->step2++;
+        w->unk4AF = 0;
+        w->unk998 = 0x708;
+        w->unk1045 = 0;
+        cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), LobbyEnter_TakeAnswerF2);
+#else
         cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), LobbyEnter_TakeAnswerF2);
         w->step2++;
         w->unk4AF = 0;
         w->unk998 = 0x708;
         w->unk1045 = 0;
+#endif
         break;
     case 1:
         wait_request_or_leave();

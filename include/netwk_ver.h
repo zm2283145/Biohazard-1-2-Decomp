@@ -68,6 +68,15 @@ int measure_text_width(); /* no parameter list: the files that use it declare it
 #define CNET_RES_IN(res) CNET_RES res
 #endif
 
+/* A value that only US File 1 changes. */
+#ifndef F1_US
+#ifdef VERSION_F1_US
+#define F1_US(jp, us) (us)
+#else
+#define F1_US(jp, us) (jp)
+#endif
+#endif
+
 /* A File 2 constant that its US and PAL builds (NETFRONT_REGIONAL) both changed the same way. */
 #if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
 #define F2_WEST(jp, west) (west)

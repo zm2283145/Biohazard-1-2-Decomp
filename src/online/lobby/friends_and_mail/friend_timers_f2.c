@@ -11,7 +11,7 @@
 #include "netwk_f2_screens.h"
 #include "netwk_f2_mail.h"
 
-typedef struct { u8 unk0[8]; s8 on; u8 unk9; s16 frames; } F2Timer;
+typedef struct { u8 unk0[NETF2_ID_LEN]; s8 on; u8 unk9; s16 frames; } F2Timer;
 extern F2Timer f2_D_006AE420[50];
 void *memcpy(void *, const void *, unsigned int);
 extern u8 D_006AE410[];
@@ -28,11 +28,15 @@ void FriendTimers_Fill(void) {
     s32 i, n;
 
     memset(f2_D_006AE420, 0, sizeof(f2_D_006AE420));
-    memset(D_006AE410, 0, 0xC);
+    memset(D_006AE410, 0, NETF2_ID_LEN + 4);
     n = count_nonempty_names(tmp_friend_data, 0x32);
     for (i = 0; i < n; i++) {
         f2_D_006AE420[i].on = 1;
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        memcpy(&f2_D_006AE420[i], ((NetF2Friend *)tmp_friend_data)[i].name, 0x10);     /* by name on the US and PAL discs */
+#else
         memcpy(&f2_D_006AE420[i], ((NetF2Friend *)tmp_friend_data)[i].id, 8);
+#endif
     }
 }
 

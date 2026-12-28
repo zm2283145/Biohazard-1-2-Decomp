@@ -19,7 +19,11 @@ void func_005BC370(void);
 void InetDisconnect_Run(void);
 s32 LobbyConnect_RunStep(void);
 void FrontEnd_OpenGameStart(void);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+void Lobby_RunFrontEnd(void);
+#else
 s32 Lobby_RunFrontEnd(void);
+#endif
 void FrontEnd_LoadAssets(void);
 void menu_state3_step(void);
 void run_account_screens_frame(void);

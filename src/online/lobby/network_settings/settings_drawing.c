@@ -2540,8 +2540,12 @@ void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
         yn_printf(x, y, line);
         yn_set_pal(0x80808080);
     } else {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        Yn_CopyForPrint(text, src, len);     /* no conversion on the US and PAL discs */
+#else
         Yn_CopyForPrint(line, src, len);
         yn_utf8_to_sjis(text, line);
+#endif
         sprintf(line, D_005FDD48, n + 1, text);
         yn_printf(x, y, line);
     }
@@ -2607,32 +2611,32 @@ void yn_dialog_font_sub(void) {
         print_message_lines();
         break;
     case 8: case 31: case 46:
-        yn_dialog_font_memcard(2);
+        yn_dialog_font_memcard(F2_WEST(2, 3));
         break;
     case 9: case 10:
         yn_dialog_font_memcard(0);
         break;
     case 11:
-        yn_dialog_font_memcard(1);
+        yn_dialog_font_memcard(F2_WEST(1, 2));
         break;
     /* match: each of these dialogs has its own case; one case for all compiles to 20 instructions fewer. */
     case 28: case 51:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F2_WEST(0, 1));
         break;
     case 29:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F2_WEST(0, 2));
         break;
     case 32:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F2_WEST(0, 1));
         break;
     case 33:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F2_WEST(0, 1));
         break;
     case 34:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F2_WEST(0, 1));
         break;
     case 52:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F2_WEST(0, 2));
         break;
     case 16: case 17: case 18: case 37: case 38: case 39: case 40: case 41:
         if (gNetSettingsWork->unk23 == 3) {

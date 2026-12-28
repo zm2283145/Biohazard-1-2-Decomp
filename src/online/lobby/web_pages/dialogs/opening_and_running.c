@@ -70,9 +70,24 @@ void Dialog_Close(s32 yes) {
 void Form_SetLoginId(u8 *id) {
     strcpy(gBrowserState->formLoginId, (char *)id);
     /* match: the byte read stays only with a return after the test. */
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    /* the US and PAL discs also keep the id outside the browser's work, for the game's own use */
+    {
+        extern char D_us_008A6950[];
+        void *plMemset(void *dst, int c, int n);
+
+        if (id == 0 || id[0] == 0) {
+            return;
+        }
+        gBrowserState->menuReached = 0;
+        plMemset(D_us_008A6950, 0, 0x10);
+        strcpy(D_us_008A6950, (char *)id);
+    }
+#else
     if (id != 0 && id[0] == 0) {
         return;
     }
+#endif
 }
 
 /* Opens the dialog box of a kind (BDLG_KIND_*) with the choice cursor on choice number cursor (MH2's

@@ -164,7 +164,11 @@ extern u8 D_0062E682[], D_0062E684[];
 extern s32 D_0062EB70[], D_0062EB74[];
 void cnLBS_Get_MatchEntryJoinUser(u16, void *, void *);
 typedef struct { s32 kind; s32 val; } ChatBinHead;
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+typedef struct { u8 head[0x10]; ChatBinHead h; u8 rest[0x2F8]; } ChatBin;     /* the sender's id is 16 bytes */
+#else
 typedef struct { u8 head[8]; ChatBinHead h; u8 rest[0x300]; } ChatBin;
+#endif
 void cnLBS_Get_ChatBinary(ChatBin *);
 void Chat_AppendChunk(ChatBin *);
 void enter_screen_mode(s32);
@@ -6153,7 +6157,7 @@ char D_005F2B00[16] = {
 
 /* Both games. */
 void func_00540080(void) {
-    memset(gLobbyRecord, 0, BY_GAME(0x9C, 0xA4));
+    memset(gLobbyRecord, 0, BY_GAME(0x9C, F2_WEST(0xA4, 0xAC)));
     D_0023C290 = 0;
 }
 
@@ -6702,7 +6706,8 @@ void func_00540CC0(NetFrontWork *w) {
 }
 
 /* Both games. */
-void func_00540F30(CNET_RES res) {
+void func_00540F30(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep[0] = 8;
@@ -8008,7 +8013,7 @@ void FriendData_CopyToTemp(void) {
 
 /* Both games. */
 void func_00542E90(void) {
-    memset(D_008B5440, 0, 0x5A0);
+    memset(D_008B5440, 0, F2_WEST(0x5A0, 0x690));
 }
 
 /* Both games. */
@@ -11415,7 +11420,7 @@ void MatchEntry_ReadJoin(CNET_RES res) {
 }
 
 /* Both games. */
-void ChatBinary_OnReceive(CNET_RES res) {
+void ChatBinary_OnReceive(CNET_RES_IN(res)) {
     ChatBin b;
     ChatBinHead *h;
 
@@ -11542,7 +11547,8 @@ void CallBack_Event_Login(CNET_RES res) {
 }
 
 /* Both games. */
-void FrontEnd_OnAnswerSubStepOr7(CNET_RES res) {
+void FrontEnd_OnAnswerSubStepOr7(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep2[0]++;
@@ -11612,7 +11618,8 @@ void PersonalRecord_OnAnswer(NET_RES(res)) {
 }
 
 /* Both games. */
-void FrontEnd_OnAnswerSubStep8(CNET_RES res) {
+void FrontEnd_OnAnswerSubStep8(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep2[0] = 8;
@@ -12667,7 +12674,7 @@ void ProgressBar_Draw(NetWidget *w) {
             len = strlen(text);
             ui_draw_set_color(0);
             ui_draw_set_size(0x14);
-            draw_lobby_text(0x140 - len * 0x14 / 2 / 2, 0x136, 2, text);
+            draw_lobby_text(0x140 - len * F2_WEST(0x14, 10) / 2 / 2, 0x136, 2, text);
         }
         break;
     case 2:
@@ -13202,9 +13209,11 @@ void run_chosen_popup_item(s8 *w) {
         MemberPage_Open();
         clear_overlay_callback_pool();
         break;
-    case 1:
+#if !defined(NETFRONT_REGIONAL)
+    case 1:     /* the US and PAL menus have no such item */
         reset_to_frontend_mode_11(w);
         break;
+#endif
     case 3:
         UserSearch_OpenFromMenu(w);
         break;

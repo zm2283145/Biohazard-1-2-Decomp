@@ -658,7 +658,9 @@ void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
     sk_skb_exec();
     sk_kbd_act_exec();
     sk_conv_init(text);
-    comkan_init();
+#if !(defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+    comkan_init();     /* the US and PAL discs of File 2 have no kana conversion to set up */
+#endif
     memset(&lpSKey->usbKey, 0, SK_USB_STATE_SIZE);
     sceUsbKbSetRepeat(0, 20, 4);
 }

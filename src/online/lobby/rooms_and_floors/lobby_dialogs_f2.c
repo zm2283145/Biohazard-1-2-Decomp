@@ -14,7 +14,7 @@ extern NetF2Friend tmp_friend_data[];
 extern char **D_005DCEC8[], **D_005DCECC[], **D_005DCED4[];
 extern u8 ClassInfo_by39[];
 extern s16 D_0024AB10[4];
-typedef struct { u8 unk0[8]; u8 on; u8 unk9; s16 frames; } F2Timer;
+typedef struct { u8 unk0[NETF2_ID_LEN]; u8 on; u8 unk9; s16 frames; } F2Timer;
 extern F2Timer f2_D_006AE420[];
 
 void start_request_timeout(void);
@@ -367,7 +367,7 @@ s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
         }
         for (i = 0; i < m; i++) {
             if (f2_D_006AE420[d->top + i].frames <= 0) {
-                FriendCheck_SetNext(&tmp_friend_data[d->top + i], (s8)(d->top + i));
+                FriendCheck_SetNext(F2_WEST(&tmp_friend_data[d->top + i], (void *)tmp_friend_data[d->top + i].name), (s8)(d->top + i));
                 return 0;
             }
         }
@@ -380,7 +380,7 @@ s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
     }
     if (input_pressed(PAD_OK) != 0) {
         memset(to, 0, sizeof(NetF2Target));
-        strncpy(to->id, tmp_friend_data[d->top + d->sel].id, 8);
+        strncpy(to->id, tmp_friend_data[d->top + d->sel].id, NETF2_ID_LEN);
         strncpy(to->name, tmp_friend_data[d->top + d->sel].name, 0x10);
         request_bank12_sound_by_event(1);
         memset(w->entry, 0, sizeof(w->entry));

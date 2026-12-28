@@ -100,6 +100,14 @@ void To_ReqCancelWait(int step, int b, int c) {
         if (gBrowserState->styleWait != 0) {
             break;
         }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        switch (gBrowserState->fade) {      /* nor during a fade, on the US and PAL discs */
+        case 0:
+            break;
+        default:
+            return;
+        }
+#endif
         /* falls through */
     case 0xB:
     case 0xC:

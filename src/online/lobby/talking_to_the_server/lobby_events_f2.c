@@ -9,12 +9,12 @@
 
 /* the front-end work seen from room i * 0x3A8 on: one of the four rooms it lists */
 typedef struct {
-    u8 unk0[0x2E6C];
-    char id[8];                     /* 0x2E6C */
+    u8 unk0[F2_WEST(0x2E6C, 0x309C)];
+    char id[NETF2_ID_LEN];          /* 0x2E6C (US and PAL: 0x309C, 16 bytes) */
     char name[0x14];                /* 0x2E74 */
     u8 data[0xF0];                  /* 0x2E88 */
 } F2RoomAt;
-#define F2_ROOM(i) ((F2RoomAt *)(gNetFront + (i) * 0x3A8))
+#define F2_ROOM(i) ((F2RoomAt *)(gNetFront + (i) * F2_WEST(0x3A8, 0x3B0)))
 
 extern s8 gNetFront[];
 extern s8 D_0062EB7E[];
@@ -30,7 +30,7 @@ int cnLBS_Set_RoomProperty(int property, int cb);
 
 /* a received message as cnLBS_Get_RecvMessage fills it */
 typedef struct {
-    char id[8];                     /* 0x00 */
+    char id[NETF2_ID_LEN];          /* 0x00 (16 bytes on the US and PAL discs) */
     char name[0x14];                /* 0x08 */
     char text[0x80];                /* 0x1C */
 } F2Recv; /* 0x9C */
@@ -47,7 +47,7 @@ void request_bank12_sound_by_event(s32);
 
 /* a chat line as cnLBS_Get_ChatMessage fills it */
 typedef struct {
-    char id[8];                     /* 0x000 */
+    char id[NETF2_ID_LEN];          /* 0x000 (16 bytes on the US and PAL discs) */
     char name[0x14];                /* 0x008 */
     char text[0x100];               /* 0x01C */
     u8 kind;                        /* 0x11C: 4 is a room's line */
@@ -69,12 +69,45 @@ void Chat_ShowPushedLine(NetResult res) {
 
     cnLBS_Get_ChatMessage(&m);
     kind = m.kind;
+#if defined(NETFRONT_REGIONAL)
+    if (kind != 0) {
+        /* the US and PAL discs: a room's line (4) in the room, a line of kind 0xC on screen 0xC, both only from a
+           member of the room; any line but a room's on screens 2 and 0xE; nothing elsewhere */
+        s32 mode = gNetFront[0];
+        char *name;
+
+        if (mode == 4) {
+            if ((u8)kind != 4) {
+                return;
+            }
+        members:
+            for (i = 0, name = m.name; i < 4; i++) {
+                if (F2_ROOM(i)->id[0] != 0 && strcmp(F2_ROOM(i)->name, name) == 0) {
+                    goto show;
+                }
+            }
+            return;
+        } else if (mode == 0xC) {
+            if ((u8)kind == 0xC) {
+                goto members;
+            }
+            return;
+        } else if (mode == 2 || mode == 0xE) {
+            if ((u8)kind == 4) {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+#else
     if (kind != 0) {
         if (gNetFront[0] == 4) {
             if ((u8)kind != 4) {
                 return;
             }
             for (i = 0; i < 4; i++) {
+                /* the US and PAL discs know the room's members by name */
                 if (F2_ROOM(i)->id[0] != 0 && strcmp(F2_ROOM(i)->id, m.id) == 0) {
                     goto show;
                 }
@@ -84,6 +117,7 @@ void Chat_ShowPushedLine(NetResult res) {
             return;
         }
     }
+#endif
 show:
     func_005A31F0(m.id, m.name, m.text, m.kind, m.unk11D, m.unk11E, m.unk11F);
 }
@@ -101,11 +135,12 @@ void func_0054CAC0(NetResult res) {
 
     memset(&m, 0, sizeof(m));
     cnLBS_Get_RecvMessage(m.id, m.name, m.text);
-    if (find_first_name_row(D_008B5440, 0x1E, m.id) == -1) {
+    /* the US and PAL discs look the sender up by name */
+    if (find_first_name_row(D_008B5440, 0x1E, F2_WEST(m.id, m.name)) == -1) {
         for (j = 6, i = 7; i > 0; i--, j--) {
             ((NetF2Work *)gNetFront)->line[i] = ((NetF2Work *)gNetFront)->line[j];
         }
-        strncpy(D_0062EBB4 + 1, m.id, 8);
+        strncpy(D_0062EBB4 + 1, m.id, NETF2_ID_LEN);
         strncpy(D_0062E7C3, m.name, 0x10);
         strncpy(D_0062E7D7, m.text, 0x80);
         D_0062EBB4[0] = 1;
@@ -123,20 +158,34 @@ void func_0054CAC0(NetResult res) {
 /* A player left: drops them from the four member slots, moves the others up and clears the last.
    File 2 only. */
 void RoomMembers_DropLeaver(NetResult res) {
-    char id[0x110];
+    char id[0x110 + F2_WEST(0, 0x10)];
     s32 i;
     s32 j;
     u32 flags;
+#if defined(NETFRONT_REGIONAL)
+    u16 host = 0;                   /* the leaver's host mark (US and PAL) */
+#endif
 
     if (gNetFront[0] == 4 || gNetFront[0] == 0xE) {
         cnLBS_Get_RoomLeaveUser(id);
         for (i = 0; i < 4; i++) {
+#if defined(NETFRONT_REGIONAL)
+            NetMiniData *d;
+#endif
             F2RoomAt *r = F2_ROOM(i);
 
             if (strcmp(r->id, id) == 0) {
-                memset(r->id, 0, 8);
+#if defined(NETFRONT_REGIONAL)
+                d = (NetMiniData *)r->data;
+                host = d->unkD0;
+                memset(r->id, 0, NETF2_ID_LEN);
+                memset(r->name, 0, 0x10);
+                memset(d, 0, 0xF0);
+#else
+                memset(r->id, 0, NETF2_ID_LEN);
                 memset(r->name, 0, 0x10);
                 memset(r->data, 0, 0xF0);
+#endif
                 break;
             }
         }
@@ -148,9 +197,20 @@ void RoomMembers_DropLeaver(NetResult res) {
             strcpy(to->name, from->name);
             memcpy(to->data, from->data, 0xF0);
         }
-        memset(D_0063194C, 0, 8);
+        memset(D_0063194C, 0, NETF2_ID_LEN);
         memset(D_00631954, 0, 0x10);
         memset(D_00631968, 0, 0xF0);
+#if defined(NETFRONT_REGIONAL)
+        /* when the host leaves a room that is not ours, the US and PAL discs put up the message screen */
+        if (D_0062EB7E[0] == 0 && host != 0) {
+            extern char D_us_0063BFF0[];
+
+            gNetFront[0x45D] = 1;
+            memset(&gNetFront[0x5EC], 0, 0x300);
+            strcpy((char *)&gNetFront[0x5EC], D_us_0063BFF0);
+            return;
+        }
+#endif
         flags = 0;
         if (gNetFront[0] == 0xE && D_0062EB7E[0] != 0) {
             flags |= gOptions.unk10[1] == 2 ? 0x20000 : 0x10000;
@@ -165,7 +225,10 @@ extern s32 gScreenWorkMem[];
    0xC3048 of the data gScreenWorkMem points to, closing the gap.
    File 2 only. */
 void RoomMember_Leave(NetResult res) {
-    char id[0x110];
+    char id[0x110 + F2_WEST(0, 0x10)];
+#if defined(NETFRONT_REGIONAL)
+    char name[0x10];                /* the US and PAL discs find the player's record by name */
+#endif
     s32 i;
     s32 j;
     u8 *p;
@@ -177,7 +240,10 @@ void RoomMember_Leave(NetResult res) {
             F2RoomAt *r = F2_ROOM(i);
 
             if (strcmp(r->id, id) == 0) {
-                memset(r->id, 0, 8);
+#if defined(NETFRONT_REGIONAL)
+                strncpy(name, r->name, 0x10);
+#endif
+                memset(r->id, 0, NETF2_ID_LEN);
                 memset(r->name, 0, 0x10);
                 memset(r->data, 0, 0xF0);
                 break;
@@ -191,20 +257,20 @@ void RoomMember_Leave(NetResult res) {
             strcpy(to->name, from->name);
             memcpy(to->data, from->data, 0xF0);
         }
-        memset(D_0063194C, 0, 8);
+        memset(D_0063194C, 0, NETF2_ID_LEN);
         memset(D_00631954, 0, 0x10);
         memset(D_00631968, 0, 0xF0);
-        p = (u8 *)(gScreenWorkMem[0] + 0xC3048);
-        for (i = 0; i < 4; i++, p += 0x820) {
-            if (strcmp((char *)p + 4, id) == 0) {
-                memset(p, 0, 0x820);
+        p = (u8 *)(gScreenWorkMem[0] + F2_WEST(0xC3048, 0xC90D8));
+        for (i = 0; i < 4; i++, p += F2_WEST(0x820, 0x830)) {
+            if (strcmp((char *)p + 4, F2_WEST(id, name)) == 0) {
+                memset(p, 0, F2_WEST(0x820, 0x830));
                 break;
             }
         }
-        q = p + 0x820;
-        for (j = i + 1; i < 4; i++, j++, p += 0x820, q += 0x820) {
-            memcpy(p, q, 0x820);
+        q = p + F2_WEST(0x820, 0x830);
+        for (j = i + 1; i < 4; i++, j++, p += F2_WEST(0x820, 0x830), q += F2_WEST(0x820, 0x830)) {
+            memcpy(p, q, F2_WEST(0x820, 0x830));
         }
-        memset((u8 *)(gScreenWorkMem[0] + 0xC3048) + 0x1860, 0, 0x820);
+        memset((u8 *)(gScreenWorkMem[0] + F2_WEST(0xC3048, 0xC90D8)) + 3 * F2_WEST(0x820, 0x830), 0, F2_WEST(0x820, 0x830));
     }
 }

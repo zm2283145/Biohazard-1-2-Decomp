@@ -49,7 +49,7 @@ s32 open_chat_line_on_key(void) {
 
 extern u32 gScreenWorkMem[];
 extern s8 gChatFocus[];
-typedef struct { u8 pad[0xE74]; s32 unkE74; s32 unkE78; s32 unkE7C; } NetScroll;
+typedef struct { u8 pad[0xE74 + F2_WEST(0, 0x190)]; s32 unkE74; s32 unkE78; s32 unkE7C; } NetScroll;
 
 extern s8 gChatFocus[], D_0062E243[], D_0062E244[];
 extern char D_0062E778[];
@@ -133,7 +133,7 @@ s32 run_chat_line(void) {
    shown and at its end moves along.
    Both games. */
 void advance_chat_window_line(void) {
-    NetScroll *s = (NetScroll *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
+    NetScroll *s = (NetScroll *)(gScreenWorkMem[0] + BY_GAME(0xD7640, F2_WEST(0xC2100, 0xC8000)));
 
     s->unkE74++;
     if (s->unkE74 >= 0x32) {
@@ -330,8 +330,11 @@ void init_dir3_room_frontend(void) {
     NetFront_ResetBackground((u8 *)gNetFront);
     gLobbyArea[0] = 0;
     gLobbyFloor[0] = 0;
-    memset(gLobbyRecords, 0, 0x1464);
+    memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
     memset(gLobbySelection, 0, 0x20);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    ListRefresh_Start(gNetFront, 1);
+#endif
 }
 #else
 void init_dir3_room_frontend(void) {
@@ -721,8 +724,8 @@ void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 extern u8 gRoomMembers[];
 void cnLBS_Get_RoomMemberList(u16, u8 *, u8 *, u8 *);
 
-typedef struct { char name[0x3A8]; } NetSlotName;
-typedef struct { u8 unk0[BY_GAME(0x2C24, 0x2E6C)]; NetSlotName slots[4]; } NetSlotsView;
+typedef struct { char name[BY_GAME(0x3A8, F2_WEST(0x3A8, 0x3B0))]; } NetSlotName;
+typedef struct { u8 unk0[BY_GAME(0x2C24, F2_WEST(0x2E6C, 0x30AC))]; NetSlotName slots[4]; } NetSlotsView;
 extern char D_00631CF4[];
 int strcmp(const char *, const char *);
 
@@ -792,13 +795,13 @@ void handle_room_member_slots_answer(NET_RES(res)) {
     s32 i;
 
     if (gNetFront[0] != 6) {
-        memset(gRoomMembers, 0, 0xEA0);
+        memset(gRoomMembers, 0, F2_WEST(0xEA0, 0xEC0));
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)gNetFront + i * 0x3A8;
+                u8 *r = (u8 *)gNetFront + i * F2_WEST(0x3A8, 0x3B0);
 
-                cnLBS_Get_RoomMemberList(i, r + BY_GAME(0x2C24, 0x2E6C), r + BY_GAME(0x2C2C, 0x2E74),
-                        r + BY_GAME(0x2C40, 0x2E88));
+                cnLBS_Get_RoomMemberList(i, r + BY_GAME(0x2C24, F2_WEST(0x2E6C, 0x309C)), r + BY_GAME(0x2C2C, F2_WEST(0x2E74, 0x30AC)),
+                        r + BY_GAME(0x2C40, F2_WEST(0x2E88, 0x30C0)));
             }
         }
     }
@@ -1025,10 +1028,13 @@ void start_room_list_request(s8 *w) {
     switch (w[0xF]) {
     case 0:
         w[0xF]++;
-        w[0x974] = 0;
+        w[F2_WEST(0x974, 0x97C)] = 0;
         alloc_room_browser_rows();
         create_predefined_modal_text_callback(0x76);
         w[0x45A] = 1;
+#if defined(NETFRONT_REGIONAL)
+        ListRefresh_Stop(w);
+#endif
         break;
     case 1:
         w[0xF]++;
@@ -1121,11 +1127,11 @@ void handle_room_member_names_answer(NET_RES(res)) {
     u8 *slot;
 
     if (gNetFront[0] != 6) {
-        memset(gRoomMembers, 0, 0xEA0);
+        memset(gRoomMembers, 0, F2_WEST(0xEA0, 0xEC0));
         if (res.val == 0) {
             row = (u8 *)(gScreenWorkMem[0] + 0xD8588);
             for (i = 0; i < 4; i++, row += 0x820) {
-                slot = (u8 *)gNetFront + i * 0x3A8;
+                slot = (u8 *)gNetFront + i * F2_WEST(0x3A8, 0x3B0);
                 Cnet_GetAnnexMember(i, slot + 0x2C24, slot + 0x2C2C, slot + 0x2C40);
                 memset(row, 0, 0x820);
                 strcpy((char *)row + 4, (char *)slot + 0x2C24);

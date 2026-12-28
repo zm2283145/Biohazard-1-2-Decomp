@@ -110,7 +110,8 @@ void CnfWork_DrawBackground(void) {
    set, and the menu text (Net_trans_set) unless bit 1 of unkE is set.
    File 2 only. */
 void CnfWork_Draw(void) {
-    if (gNetCnfWork->scrollBgOn != 0) {
+    /* the US and PAL discs test the word after scrollBgOn */
+    if (F2_WEST(gNetCnfWork->scrollBgOn, *(s32 *)gNetCnfWork->unk158) != 0) {
         CnfWork_DrawBackground();
     }
     if (!(gNetCnfWork->unkE & 2)) {
@@ -374,6 +375,14 @@ s32 NetFront_ModeStart(void) {
         gNetCnfWork->unk15 = 0;
         gNetCnfWork->unkC = 0;
         gNetCnfWork->unkC = 0;
+#if defined(NETFRONT_REGIONAL)
+        {
+            /* a word the US and PAL discs keep after gNetCnfWork; what it holds is not known */
+            extern s32 D_us_006E9458;
+
+            D_us_006E9458 = 0;
+        }
+#endif
         if (gNetCnfWork->unk88[0] == 0) {
             memset(gNetCnfWork->unk88, 0, sizeof(gNetCnfWork->unk88));
             sprintf(gNetCnfWork->unk88, D_005FCFC0);

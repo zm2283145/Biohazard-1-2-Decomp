@@ -79,10 +79,10 @@ void ServerMessageBox_Run(u8 *w) {
     case 0:
         m->step++;
         m->timer = 0x10;
-        if ((s8)w[0x66B0] != 0) {
-            create_modal_for_tagged_text(0x14, w + 0x66B0);
-        } else if ((s8)w[0x4E3C] != 0) {
-            create_modal_for_tagged_text(0x14, w + 0x4E3C);
+        if ((s8)w[F2_WEST(0x66B0, 0x5194)] != 0) {
+            create_modal_for_tagged_text(0x14, w + F2_WEST(0x66B0, 0x5194));
+        } else if ((s8)w[F2_WEST(0x4E3C, 0x4096)] != 0) {
+            create_modal_for_tagged_text(0x14, w + F2_WEST(0x4E3C, 0x4096));
         } else {
             create_predefined_modal_text_callback(-0x70);
         }
@@ -102,7 +102,7 @@ void ServerMessageBox_Run(u8 *w) {
         }
         ui_draw_set_size(0x14);
         ui_draw_set_color(0x15);
-        draw_lobby_text(0xDC, 0x160, 2, *D_005DCDE4[0]);
+        draw_lobby_text(F2_WEST(0xDC, 0xE1), 0x160, 2, *D_005DCDE4[0]);
         break;
     case 3:
         m->timer--;
@@ -116,11 +116,18 @@ void ServerMessageBox_Run(u8 *w) {
 /* Takes the server's answer: when the plaza settings changed, raises a flag and fetches the server's message.
    File 2 only. */
 void PlazaSettings_TakeChanged(NetResult res) {
+#if defined(NETFRONT_REGIONAL)
+    /* the US and PAL discs do not compare the tables first */
+    memset(f2_D_006354A0, 0, 0xC);
+    f2_D_006354A0[0] = 1;
+    cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+#else
     if (PlazaTable_IsChanged() != 0) {
         memset(f2_D_006354A0, 0, 0xC);
         f2_D_006354A0[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
     }
+#endif
 }
 
 /* Widget callback: the cursor of a yes/no box, beside the answer chosen.

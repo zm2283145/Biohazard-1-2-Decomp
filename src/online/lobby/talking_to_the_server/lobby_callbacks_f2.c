@@ -38,12 +38,12 @@ void RoomMembers_TakeList(NetResult res) {
 
     if (gNetFront[0] != 6 && gNetFront[0] == 0xE) {
         gNetFrontStep3[0]++;
-        memset(gRoomMembers, 0, 0xEA0);
+        memset(gRoomMembers, 0, F2_WEST(0xEA0, 0xEC0));
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)gNetFront + i * 0x3A8;
+                u8 *r = (u8 *)gNetFront + i * F2_WEST(0x3A8, 0x3B0);
 
-                cnLBS_Get_RoomMemberList(i, (char *)r + 0x2E6C, (char *)r + 0x2E74, r + 0x2E88);
+                cnLBS_Get_RoomMemberList(i, (char *)r + F2_WEST(0x2E6C, 0x309C), (char *)r + F2_WEST(0x2E74, 0x30AC), r + F2_WEST(0x2E88, 0x30C0));
             }
         }
     }

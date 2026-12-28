@@ -16,11 +16,18 @@
 
 /* one player of the player list (D_005FE6C0) and of the shown copy (D_00695410) */
 typedef struct {
-    char name[0x20];                /* the player id (8 bytes), then the name at 0xC */
+#if defined(NETFRONT_REGIONAL)
+    char name[0x14];                /* the US and PAL discs: the name, then the 16-byte player id */
+    char id[0x14];
+#define SEEN_ID(p) ((p)->id)
+#else
+    char name[0x18 + NETF2_ID_LEN]; /* the player id (8 bytes), then the name */
+#define SEEN_ID(p) ((p)->name)
+#endif
     u32 key;                        /* 0x20: D_0062E210 when the player was last seen */
     u32 flag;                       /* 0x24: bit 0 set by the player, bit 7 that it changed */
 } F2SeenPlayer; /* 0x28 */
-typedef struct { u32 flag; u8 unk4[0x24]; } F2PlayerFlag;
+typedef struct { u32 flag; u8 unk4[0x1C + NETF2_ID_LEN]; } F2PlayerFlag;
 
 typedef struct {
     u8 state;                       /* 0x0 */
@@ -91,6 +98,9 @@ void PlayerList_Leave(NetF2Work *w) {
     s32 j;
     F2SeenPlayer *f;
     F2SeenPlayer *e;
+#if defined(NETFRONT_REGIONAL)
+    char *id;
+#endif
     u32 *flag;
 
     w->unk1 = 0;
@@ -101,9 +111,13 @@ void PlayerList_Leave(NetF2Work *w) {
     for (i = 0; i < 100; i++) {
         e = &D_00695410[i];
         if (*(flag = &e->flag) & 0x80) {
+#if defined(NETFRONT_REGIONAL)
+            id = e->id;
+#endif
             f = D_005FE6C0;
             for (j = 0; j < 100; j++, f++) {
-                if (strncmp(f->name, e->name, 8) == 0) {
+                /* the id follows the name on the US and PAL discs */
+                if (strncmp(SEEN_ID(f), F2_WEST(e->name, id), NETF2_ID_LEN) == 0) {
                     f->flag = *flag & 0x7F;
                 }
             }
@@ -390,7 +404,14 @@ void PlayerList_DrawLine(NetWidget *w) {
         ui_draw_set_size(0x12);
         ui_draw_set_color(0);
         sprintf(buf, f2_D_005F8C90, n + 1);
-        draw_lobby_text(w->x + 0x26, w->y + 7, 0, buf);
+        draw_lobby_text(w->x + F2_WEST(0x26, 0x21), w->y + 7, 0, buf);
+#if defined(NETFRONT_REGIONAL)
+        /* the US and PAL discs show one text only */
+        ui_draw_set_color(0x10);
+        memset(buf, 0, 0x40);
+        memcpy(buf, D_00695410[n].id, 0x10);
+        draw_lobby_text(w->x + 0x70, w->y + 7, 0, buf);
+#else
         ui_draw_set_size(0x12);
         ui_draw_set_color(0x10);
         memset(buf, 0, 0x40);
@@ -400,6 +421,7 @@ void PlayerList_DrawLine(NetWidget *w) {
         memset(buf, 0, 0x40);
         memcpy(buf, D_00695410[n].name + 0xC, 0x10);
         draw_lobby_text(w->x + 0xD8, w->y + 7, 0, buf);
+#endif
         len = (s16)strlen(buf); /* match: the length is its own local */
         x = w->x + 0xDE + len * 9;
         if (d->sel == w->unk3) {
@@ -421,10 +443,17 @@ extern u32 D_0062E210[];
 
 /* File 2 only. */
 static inline void SeenName(F2SeenPlayer *e, char *id, char *name) {
+#if defined(NETFRONT_REGIONAL)
+    memset(e->name, 0, 0x14);
+    memset(e->id, 0, 0x14);
+    memcpy(e->name, id, 0x10);
+    memcpy(e->id, name, 0x10);
+#else
     memset(e->name, 0, 0xC);
     memset(e->name + 0xC, 0, 0x14);
     memcpy(e->name, id, 8);
     memcpy(e->name + 0xC, name, 0x10);
+#endif
 }
 
 /* Records that a player was seen now: a player already in the player list gets the new time, and the return says
@@ -440,14 +469,15 @@ s32 PlayerList_MarkSeen(char *id, char *name, s32 skip) {
     u32 latest;
     F2SeenPlayer *e;
 
-    if (strncmp(D_0062FC0C, id, 8) == 0) {
+    /* the US and PAL discs key the list by the second text, kept at 0x14 */
+    if (strncmp(D_0062FC0C, F2_WEST(id, name), NETF2_ID_LEN) == 0) {
         return 0;
     }
     if (skip != 0) {
         return 0;
     }
     for (i = 0, e = D_005FE6C0; i < 100; i++, e++) {
-        if (strncmp(e->name, id, 8) == 0) {
+        if (strncmp(SEEN_ID(e), F2_WEST(id, name), NETF2_ID_LEN) == 0) {
             e->key = D_0062E210[0];
             return e->flag != 0;
         }
