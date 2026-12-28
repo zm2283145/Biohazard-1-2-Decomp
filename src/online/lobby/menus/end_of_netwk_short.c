@@ -81,7 +81,7 @@ void func_005D1AE0(u8 *b) {
     case 0:
         start_request_timeout();
         w->awaitedRequest = 0xC;
-        d = (NetMiniData *)(b + NET_FRONT_MINI_DATA);
+        d = (NetMiniData *)(b + F1_US(0x19F8, 0x1BE8));
         memset(d, 0, sizeof(NetMiniData));
         build_play_statistics(d);
         d->id = D_0062E23C[0];

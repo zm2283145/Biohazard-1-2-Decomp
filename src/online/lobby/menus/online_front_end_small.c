@@ -11370,7 +11370,11 @@ void flag_server_notice_1(NET_RES(res)) {
 }
 
 /* File 1 only. */
+#ifdef VERSION_F1_US
 void Chat_FetchMessage(NET_RES(res)) {
+#else
+void Chat_FetchMessage(CNET_RES res) {
+#endif
     ChatMsg m;
 
     cnLBS_Get_ChatMessage(&m);
@@ -11524,7 +11528,7 @@ extern s8 D_0062EB7A[];
 void enter_screen_mode(s32 mode);
 
 /* The event number in a login result: its second byte. */
-#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
+#ifdef VERSION_F1_US
 #define LOGIN_RES_ID(res) ((s8)(res).unk1[0])
 #else
 #define LOGIN_RES_ID(res) ((res).id)
@@ -11538,15 +11542,16 @@ void enter_screen_mode(s32 mode);
    id 9 goes to screen mode 4.
    Both games: File 2 adds answer 12, which makes its switch a chain of tests instead of a jump table.
    Both games. */
-#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
+#ifdef VERSION_F1_US
 void CallBack_Event_Login(NET_RES(res)) {
+    NET_RES_TAKE(res)
 #else
-void CallBack_Event_Login(CNET_RES res) {   /* match: Japan's code reads the number as the record's signed byte */
-#endif
+/* match: the other discs take the record itself and read the number as its signed byte */
+void CallBack_Event_Login(CNET_RES res) {
 #ifdef VERSION_F2
     s32 t;
 #endif
-    NET_RES_TAKE(res)
+#endif
 
     if (res.val != -1) {
         switch (LOGIN_RES_ID(res)) {
