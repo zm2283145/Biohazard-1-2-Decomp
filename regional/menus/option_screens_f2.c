@@ -339,7 +339,7 @@ char **get_language_screen_hint(void);
 void load_overlay(s32 n);
 
 /* The language screen: its boxes, the title in the middle, the language picked and the lines about the buttons. */
-void draw_language_screen(void) {
+void draw_language_option_screen(void) {
     char **msg;
 
     func_0054BFF0(gLanguageBoxes, 5, -1);
@@ -364,7 +364,7 @@ void draw_language_screen(void) {
 
 /* The language screen: left and right go through the five languages, whose texts are loaded as they are picked;
    the back button keeps the language and leaves. */
-void step_language_screen(void *unused, u16 pressed, u16 held) {
+void step_language_option_screen(void *unused, u16 pressed, u16 held) {
     Options *o = &gOptions;
     s32 pick;
 
@@ -375,7 +375,7 @@ void step_language_screen(void *unused, u16 pressed, u16 held) {
         W->timer = 10;
         AreaFade_Start(10);
         W->step++;
-        register_unique_render_callback_up(draw_language_screen);
+        register_unique_render_callback_up(draw_language_option_screen);
         break;
     case 1:
         if (--W->timer == 0) {
@@ -423,7 +423,7 @@ void step_language_screen(void *unused, u16 pressed, u16 held) {
         break;
     case 4:
         if (--W->timer == 0) {
-            unregister_render_callback(draw_language_screen);
+            unregister_render_callback(draw_language_option_screen);
             func_00549AC0();
             return;     /* match: leaves the delay slots before the switch empty */
         }

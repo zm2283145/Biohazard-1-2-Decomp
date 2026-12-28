@@ -1,4 +1,4 @@
-// cc: mwcps2-3.0b38-030307 -O3 -str readonly
+// cc: mwcps2-3.0b52-030722 -O3 -str readonly
 /* PAL FILE 2 | regional > menus > pictures_at_depth_pal_f2.c */
 /* The menu pictures at a depth of their own, for the option screens whose PAL pictures lie over each other. */
 #include "common.h"
@@ -29,6 +29,7 @@ typedef struct {
     u8 unk0[0x28];
     s32 tex[1];         /* 0x28 */
 } MenuWork;
+extern s32 gScreenWidth;
 extern MenuFont gMenuFonts[];
 extern MenuWork *D_0023BE40;
 extern u32 gDepthPicturePacket[];
@@ -53,7 +54,7 @@ void draw_picture_at_depth(Sprite2D *s, s32 z) {
         /* match: the statements in this order give the original registers */
         ox = flPs2State.offsetX * 16;
         oy = flPs2State.offsetY * 16;
-        sx = flPs2State.width / 640.0f;
+        sx = gScreenWidth / 640.0f;
         x = 16.0f * (s->x * sx);
         y = s->y * 16;
         w = 16.0f * (s->w * sx);

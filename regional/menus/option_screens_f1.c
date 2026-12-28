@@ -41,6 +41,8 @@ extern char *D_0055B050[], *D_0055B070[], *D_0055B090[], *D_0055B160[], *D_0055B
 extern f32 D_00239CC4;
 extern char D_00560E88[], D_00560E90[], D_00560E98[], D_00560ED8[], D_00560EE0[], D_00560EE8[], D_00560EF0[], D_00560EF8[], D_00560F00[];
 s32 strlen(const char *s);
+/* The US disc measures the button names where the PAL one counts their letters. */
+#define PAD_TEXT_WIDTH(s) JP_US(strlen(s), measure_text_width(s))
 s32 strcmp(const char *a, const char *b);
 s32 measure_text_width(char *s);
 void Movie_StartOptionsLoop(void);
@@ -193,7 +195,7 @@ char **get_brightness_screen_text(void);
 char **get_screen_adjust_text(void);
 char **get_sound_settings_text(void);
 char **get_save_load_settings_text(void);
-void step_language_screen(void *w, u16 pressed, u16 held);
+void step_language_option_screen(void *w, u16 pressed, u16 held);
 extern char D_0054F150[];
 extern s8 gSetupLanguages[];    /* the languages in the order they are offered */
 extern u8 D_0032D7E8[];
@@ -201,9 +203,7 @@ extern MenuText D_00543820[], D_00543868[], D_00543874[], D_00543880[], D_005438
 extern LinePos D_00543810[];
 char **get_language_screen_text(void);
 char **get_language_screen_hint(void);
-void draw_language_screen(void);
-extern char **D_0054D560[], **D_0054D580[], **D_0054D5A0[], **D_0054D5C0[], **D_0054D5E0[], **D_0054D600[], **D_0054D620[], **D_0054D640[], **D_0054D660[];
-extern u8 *D_0054D680[];
+void draw_language_option_screen(void);
 #else
 #define DRAW_TEXT(s) draw_text_at_cursor(s)
 #endif
@@ -322,7 +322,7 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
             step_position_screen(w, pressed, held);
             break;
         case 4:
-            step_language_screen(w, pressed, held);
+            step_language_option_screen(w, pressed, held);
             break;
         case 5:
             step_save_data_screen(w, pressed, held);
@@ -904,7 +904,7 @@ void draw_pad_settings_screen(void) {
         x = D_00559A60[i].x;
         y = D_00559A60[i].y;
         width = D_00559A60[i].w;
-        off = (width - strlen(s) * 10) / 2;
+        off = (width - PAD_TEXT_WIDTH(s) * 10) / 2;
         set_active_font_cursor_xy(x + off, y + 2);
         draw_text_at_cursor(s);
     }
@@ -916,7 +916,7 @@ void draw_pad_settings_screen(void) {
             y = D_00559A60[i].y;
             width = D_00559A60[i].w;
             line = &buttons[i] - 8;   /* match: entry i - 8, with the offset applied after the index */
-            off = (width - strlen(*line) * 10) / 2;
+            off = (width - PAD_TEXT_WIDTH(*line) * 10) / 2;
             set_active_font_cursor_xy(x + off, y + 2);
             draw_text_at_cursor(*line);
         }
@@ -926,7 +926,7 @@ void draw_pad_settings_screen(void) {
         x = D_00559A60[i].x;
         y = D_00559A60[i].y;
         width = D_00559A60[i].w;
-        off = (width - strlen(s) * 10) / 2;
+        off = (width - PAD_TEXT_WIDTH(s) * 10) / 2;
         set_active_font_cursor_xy(x + off, y + 2);
         draw_text_at_cursor(s);
     }
@@ -1654,7 +1654,7 @@ void draw_save_data_screen(void) {
 /* The language screen: left and right (4, 8) go through the five languages, shown as they are picked; the back
    button keeps the language and leaves.
    PAL File 1 only. */
-void step_language_screen(void *w, u16 pressed, u16 held) {
+void step_language_option_screen(void *w, u16 pressed, u16 held) {
     Options *o = &gOptions;
     s32 pick;
 
@@ -1666,7 +1666,7 @@ void step_language_screen(void *w, u16 pressed, u16 held) {
         SUB->timer = 10;
         AreaFade_Start(10);
         SUB->step++;
-        register_unique_render_callback_up(draw_language_screen);
+        register_unique_render_callback_up(draw_language_option_screen);
         break;
     case 1:
         if (--SUB->timer == 0) {
@@ -1707,7 +1707,7 @@ void step_language_screen(void *w, u16 pressed, u16 held) {
         break;
     case 4:
         if (--SUB->timer == 0) {
-            unregister_render_callback(draw_language_screen);
+            unregister_render_callback(draw_language_option_screen);
             func_00549AC0();
             return;
         }
@@ -1716,7 +1716,7 @@ void step_language_screen(void *w, u16 pressed, u16 held) {
 }
 /* The language screen: its boxes, the title in the middle, the language picked and the lines about the buttons.
    PAL File 1 only. */
-void draw_language_screen(void) {
+void draw_language_option_screen(void) {
     char **msg;
 
     func_0054BFF0(D_00543820, 6, -1);
@@ -1738,50 +1738,4 @@ void draw_language_screen(void) {
     set_active_font_cursor_xy(D_00543810[3].x, D_00543810[3].y);
     DRAW_TEXT(get_language_screen_hint()[0]);
 }
-
-char *func_00533260(s32 n) {
-    return D_0054D560[gOptions.language][n];
-}
-
-char *func_00533290(s32 n) {
-    return D_0054D580[gOptions.language][n];
-}
-
-char *func_005332C0(s32 n) {
-    return D_0054D5A0[gOptions.language][n];
-}
-
-char **func_005332F0(void) {
-    return D_0054D5C0[gOptions.language];
-}
-
-char **func_00533310(void) {
-    return D_0054D5E0[gOptions.language];
-}
-
-char **func_00533330(void) {
-    return D_0054D600[gOptions.language];
-}
-
-char **func_00533350(void) {
-    return D_0054D620[gOptions.language];
-}
-
-char **func_00533370(void) {
-    return D_0054D640[gOptions.language];
-}
-
-char **func_00533390(void) {
-    return D_0054D660[gOptions.language];
-}
-
-typedef struct {
-    u8 unk0[12];
-} Text12;
-Text12 *func_005333B0(s32 n) {
-    return (Text12 *)D_0054D680[gOptions.language] + n;
-}
-
-/* Copies the options into the screen's work, putting any that is out of range back to its default.
-   PAL File 1 only. */
 #endif
