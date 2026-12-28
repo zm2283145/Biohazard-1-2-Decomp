@@ -1,0 +1,6889 @@
+{
+ "libraries/sony/libcdvd/text_00260000_s8_w4.c": {
+  "ok": {},
+  "log": [
+   "_sceCd_ncmd_semid: ValueError 4 bytes past the extern's type",
+   "_sceCd_ee_read_mode: ValueError 4 bytes past the extern's type",
+   "_icmd_bind: ValueError 4 bytes past the extern's type",
+   "_scmd_dr_bind: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "_sceCd_ncmd_semid",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ],
+    [
+     "_sceCd_ee_read_mode",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ],
+    [
+     "_icmd_bind",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ],
+    [
+     "_scmd_dr_bind",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "_sceCd_ncmd_semid",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "_sceCd_ee_read_mode",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "_icmd_bind",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "_scmd_dr_bind",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/connection/netdev_load_selected_driver.c": {
+  "ok": {
+   "encrypt_str": "top",
+   "gAqHandle": "top",
+   "INET_AVE_WRAPE_LOCATION": "top",
+   "INET_LANEGG_LOCATION": "top"
+  },
+  "log": [
+   "INET_ATERMCS_LOCATION: ValueError 4 bytes past the extern's type",
+   "INET_OSTMDM_A_LOCATION: ValueError 12 bytes past the extern's type",
+   "INET_DEVGLUE_LOCATION: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "encrypt_str",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "INET_ATERMCS_LOCATION",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "INET_OSTMDM_A_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gAqHandle",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "INET_OSTMDM_A_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "INET_AVE_WRAPE_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "INET_DEVGLUE_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "INET_LANEGG_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "INET_ATERMCS_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/rooms/door_slot_motion_f2.c": {
+  "ok": {
+   "D_0072FE90": "top",
+   "D_0072FDD0": "top",
+   "D_0072FDE0": "top",
+   "D_0072FDF0": "top",
+   "D_0072FE00": "top",
+   "D_0072FE20": "top",
+   "D_0072FE40": "top",
+   "D_0072FE50": "top",
+   "D_0072FE60": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_0072FE90",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_0072FDD0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FDE0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FDF0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FE00",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FE20",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FE40",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FE50",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0072FE60",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/collection/listscreen_f2.c": {
+  "ok": {
+   "D_00564500": "top",
+   "f2_D_00564580": "top",
+   "D_00564600": "top",
+   "f2_D_00564680": "top",
+   "D_00564700": "top",
+   "f2_D_00564780": "top",
+   "D_00564800": "top",
+   "f2_D_00564880": "top",
+   "f2_D_00564480": "top",
+   "D_00564490": "top",
+   "D_005644A0": "top",
+   "D_005644D0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_00564500",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "f2_D_00564580",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "D_00564600",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "f2_D_00564680",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "D_00564700",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "f2_D_00564780",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "D_00564800",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "f2_D_00564880",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f2.c"
+    ],
+    [
+     "f2_D_00564480",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ],
+    [
+     "D_00564490",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ],
+    [
+     "D_005644A0",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ],
+    [
+     "D_005644D0",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/zombie/zombie_f2.c": {
+  "ok": {},
+  "log": [
+   "gZombieChaseNearHomePieces: ValueError gZombieChaseNearHomePieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombiePatrolPieces: ValueError gZombiePatrolPieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieSecondGrabPieces: ValueError gZombieSecondGrabPieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieThirdGrabPieces: ValueError gZombieThirdGrabPieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieTurnAttackPieces: ValueError gZombieTurnAttackPieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieDownSteps: ValueError gZombieDownSteps: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "D_007267A0: ValueError D_007267A0: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "D_00726CE0: ValueError D_00726CE0: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieComeInByDoorPieces: ValueError gZombieComeInByDoorPieces: no definition text in src/game/enemies/zombie/substeps_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gZombieChaseNearHomePieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombiePatrolPieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieSecondGrabPieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieThirdGrabPieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieTurnAttackPieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieDownSteps",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "D_007267A0",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "D_00726CE0",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieComeInByDoorPieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/func_00BB84B0.c": {
+  "ok": {
+   "D_00717230": "top",
+   "D_0071C3B0": "top",
+   "D_0071C4A0": "top",
+   "D_0071C4A8": "top",
+   "D_0071C730": "top",
+   "D_0071C738": "top",
+   "D_0071C748": "top",
+   "D_0071C758": "top",
+   "D_0071D0A0": "top",
+   "D_0071D0A8": "top",
+   "D_0071D0B8": "top",
+   "D_00716FD0": "top",
+   "D_00717010": "top",
+   "D_00717040": "top",
+   "D_00717070": "top",
+   "D_007170E0": "top",
+   "D_00717160": "top",
+   "D_00717180": "top",
+   "D_007171D0": "top",
+   "D_0071C3D0": "top",
+   "D_0071C400": "top",
+   "D_0071C420": "top",
+   "D_0071C450": "top",
+   "D_0071C470": "top",
+   "D_0071C480": "top",
+   "D_0071C490": "top",
+   "D_0071C4B0": "top",
+   "D_0071C4D0": "top",
+   "D_0071C4E0": "top",
+   "D_0071C4F0": "top",
+   "D_0071C500": "top",
+   "D_0071C510": "top",
+   "D_0071C590": "top",
+   "D_0071C5A0": "top",
+   "D_0071C5B0": "top",
+   "D_0071C5C0": "top",
+   "D_0071C5D0": "top",
+   "D_0071C5E0": "top",
+   "D_0071C5F0": "top",
+   "D_0071C600": "top",
+   "D_0071C610": "top",
+   "D_0071C620": "top",
+   "D_0071C630": "top",
+   "D_0071C650": "top",
+   "D_0071C660": "top",
+   "D_0071C670": "top",
+   "D_0071C690": "top",
+   "D_0071C6C0": "top",
+   "D_0071C6E0": "top",
+   "D_0071C6F0": "top",
+   "D_0071C700": "top",
+   "D_0071C760": "top",
+   "D_0071C770": "top",
+   "D_0071C780": "top",
+   "D_0071C790": "top",
+   "D_0071C7A0": "top",
+   "D_0071C7E0": "top",
+   "D_0071C800": "top",
+   "D_0071C830": "top",
+   "D_0071C840": "top",
+   "D_0071C860": "top",
+   "D_0071C910": "top",
+   "D_0071C970": "top",
+   "D_0071C9E0": "top",
+   "D_0071C9F0": "top",
+   "D_0071CA10": "top",
+   "D_0071CA20": "top",
+   "D_0071CA60": "top",
+   "D_0071CA70": "top",
+   "D_0071CA90": "top",
+   "D_0071CAC0": "top",
+   "D_0071CAD0": "top",
+   "D_0071CB10": "top",
+   "D_0071CB20": "top",
+   "D_0071CB30": "top",
+   "D_0071CB40": "top",
+   "D_0071CB70": "top",
+   "D_0071CB90": "top",
+   "D_0071CBA0": "top",
+   "D_0071CBC0": "top",
+   "D_0071CBD0": "top",
+   "D_0071CBE0": "top",
+   "D_0071CBF0": "top",
+   "D_0071CC00": "top",
+   "D_0071CC10": "top",
+   "D_0071CC20": "top",
+   "D_0071CC30": "top",
+   "D_0071CC40": "top",
+   "D_0071CC50": "top",
+   "D_0071CC60": "top",
+   "D_0071CD20": "top",
+   "D_0071CD50": "top",
+   "D_0071CD60": "top",
+   "D_0071CD70": "top",
+   "D_0071CD80": "top",
+   "D_0071CDB0": "top",
+   "D_0071CDE0": "top",
+   "D_0071CE40": "top",
+   "D_0071CE50": "top",
+   "D_0071CE60": "top",
+   "D_0071CE70": "top",
+   "D_0071CE80": "top",
+   "D_0071CE90": "top",
+   "D_0071CF20": "top",
+   "D_0071CF30": "top",
+   "D_0071CF40": "top",
+   "D_0071CF50": "top",
+   "D_0071CF70": "top",
+   "D_0071CFA0": "top",
+   "D_0071CFC0": "top",
+   "D_0071CFF0": "top",
+   "D_0071D000": "top",
+   "D_0071D010": "top",
+   "D_0071D030": "top",
+   "D_0071D050": "top",
+   "D_0071D070": "top",
+   "D_0071D090": "top",
+   "D_0071D0C0": "top",
+   "D_0071D0D0": "top",
+   "D_0071D100": "top",
+   "D_0071D120": "top",
+   "D_0071D140": "top",
+   "D_0071D150": "top",
+   "D_0071D160": "top",
+   "D_0071D170": "top",
+   "D_0071D180": "top",
+   "D_0070B910": "top",
+   "D_0070B970": "top",
+   "D_0070BBD0": "top",
+   "D_0070BBE0": "top",
+   "D_00706010": "top",
+   "D_00706040": "top",
+   "D_00706070": "top",
+   "D_007060E0": "top",
+   "D_00706160": "top",
+   "D_00706180": "top",
+   "D_007061D0": "top",
+   "D_0070B3B0": "top",
+   "D_0070B3D0": "top",
+   "D_0070B400": "top",
+   "D_0070B420": "top",
+   "D_0070B450": "top",
+   "D_0070B470": "top",
+   "D_0070B480": "top",
+   "D_0070B490": "top",
+   "D_0070B4A0": "top",
+   "D_0070B4B0": "top",
+   "D_0070B4D0": "top",
+   "D_0070B4E0": "top",
+   "D_0070B4F0": "top",
+   "D_0070B500": "top",
+   "D_0070B510": "top",
+   "D_0070B590": "top",
+   "D_0070B5A0": "top",
+   "D_0070B5B0": "top",
+   "D_0070B5C0": "top",
+   "D_0070B5D0": "top",
+   "D_0070B5E0": "top",
+   "D_0070B5F0": "top",
+   "D_0070B600": "top",
+   "D_0070B610": "top",
+   "D_0070B620": "top",
+   "D_0070B630": "top",
+   "D_0070B650": "top",
+   "D_0070B660": "top",
+   "D_0070B670": "top",
+   "D_0070B690": "top",
+   "D_0070B6C0": "top",
+   "D_0070B6E0": "top",
+   "D_0070B6F0": "top",
+   "D_0070B700": "top",
+   "D_0070B730": "top",
+   "D_0070B760": "top",
+   "D_0070B770": "top",
+   "D_0070B780": "top",
+   "D_0070B790": "top",
+   "D_0070B7A0": "top",
+   "D_0070B7E0": "top",
+   "D_0070B800": "top",
+   "D_0070B830": "top",
+   "D_0070B840": "top",
+   "D_0070B860": "top",
+   "D_0070B9E0": "top",
+   "D_0070B9F0": "top",
+   "D_0070BA10": "top",
+   "D_0070BA20": "top",
+   "D_0070BA60": "top",
+   "D_0070BA70": "top",
+   "D_0070BA90": "top",
+   "D_0070BAC0": "top",
+   "D_0070BAD0": "top",
+   "D_0070BB10": "top",
+   "D_0070BB20": "top",
+   "D_0070BB30": "top",
+   "D_0070BB40": "top",
+   "D_0070BB70": "top",
+   "D_0070BB90": "top",
+   "D_0070BBA0": "top",
+   "D_0070BBC0": "top",
+   "D_0070BBF0": "top",
+   "D_0070BC00": "top",
+   "D_0070BC10": "top",
+   "D_0070BC20": "top",
+   "D_0070BC30": "top",
+   "D_0070BC40": "top",
+   "D_0070BC50": "top",
+   "D_0070BC60": "top",
+   "D_0070BD20": "top",
+   "D_0070BD50": "top",
+   "D_0070BD60": "top",
+   "D_0070BD70": "top",
+   "D_0070BD80": "top",
+   "D_0070BDB0": "top",
+   "D_0070BDE0": "top",
+   "D_0070BE40": "top",
+   "D_0070BE50": "top",
+   "D_0070BE80": "top",
+   "D_0070BE90": "top",
+   "D_0070BF20": "top",
+   "D_0070BF30": "top",
+   "D_0070BF40": "top",
+   "D_0070BF50": "top",
+   "D_0070BF70": "top",
+   "D_0070BFA0": "top",
+   "D_0070BFC0": "top",
+   "D_0070BFF0": "top",
+   "D_0070C000": "top",
+   "D_0070C010": "top",
+   "D_0070C030": "top",
+   "D_0070C050": "top",
+   "D_0070C070": "top",
+   "D_0070C090": "top",
+   "D_0070C0A0": "top",
+   "D_0070C0C0": "top",
+   "D_0070C0D0": "top",
+   "D_0070C100": "top",
+   "D_0070C120": "top",
+   "D_0070C140": "top",
+   "D_0070C150": "top",
+   "D_0070C160": "top",
+   "D_0070C170": "top",
+   "D_00706230": "top",
+   "D_0070B928": "top",
+   "D_0070B938": "top",
+   "D_0070B958": "top",
+   "D_0070B978": "top",
+   "D_0070B988": "top",
+   "D_0070B998": "top",
+   "D_0070B9B8": "top",
+   "D_0070B9C8": "top",
+   "D_0070BBD8": "top",
+   "D_0070BE60": "top",
+   "D_0070BE68": "top",
+   "D_0070BE70": "top",
+   "D_0070BE78": "top",
+   "D_0070C180": "top",
+   "D_0070C188": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_00717230",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C3B0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C4A0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C4A8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C730",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C738",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C748",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071C758",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071D0A0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071D0A8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_0071D0B8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ],
+    [
+     "D_00716FD0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_00717010",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_00717040",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_00717070",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_007170E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_00717160",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_00717180",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_007171D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C3D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C400",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C420",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C450",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C470",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C480",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C490",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C4B0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C4D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C4E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C4F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C500",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C510",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C590",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C5A0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C5B0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C5C0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C5D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C5E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C5F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C600",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C610",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C620",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C630",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C650",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C660",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C670",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C690",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C6C0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C6E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C6F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C700",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C760",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C770",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C780",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C790",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C7A0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C7E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C800",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C830",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C840",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C860",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C910",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C970",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C9E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071C9F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CA10",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CA20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CA60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CA70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CA90",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CAC0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CAD0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CB10",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CB20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CB30",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CB40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CB70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CB90",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CBA0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CBC0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CBD0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CBE0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CBF0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC00",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC10",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC30",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CC60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CD20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CD50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CD60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CD70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CD80",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CDB0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CDE0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CE40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CE50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CE60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CE70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CE80",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CE90",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CF20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CF30",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CF40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CF50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CF70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CFA0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CFC0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071CFF0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D000",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D010",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D030",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D050",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D070",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D090",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D0C0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D0D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D100",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D120",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D140",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D150",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D160",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D170",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071D180",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0070B910",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_small_tables_f2.c"
+    ],
+    [
+     "D_0070B970",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_small_tables_f2.c"
+    ],
+    [
+     "D_0070BBD0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_small_tables_f2.c"
+    ],
+    [
+     "D_0070BBE0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_small_tables_f2.c"
+    ],
+    [
+     "D_00716FD0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_00706010",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_00706040",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_00706070",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_007060E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_00706160",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_00706180",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_007061D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B3B0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B3D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B400",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B420",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B450",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B470",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B480",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B490",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B4A0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B4B0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B4D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B4E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B4F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B500",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B510",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B590",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B5A0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B5B0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B5C0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B5D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B5E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B5F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B600",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B610",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B620",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B630",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B650",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B660",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B670",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B690",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B6C0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B6E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B6F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B700",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B730",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B760",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B770",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B780",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B790",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B7A0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B7E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B800",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B830",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B840",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B860",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B9E0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070B9F0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BA10",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BA20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BA60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BA70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BA90",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BAC0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BAD0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BB10",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BB20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BB30",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BB40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BB70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BB90",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BBA0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BBC0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BBF0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC00",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC10",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC30",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BC60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BD20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BD50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BD60",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BD70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BD80",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BDB0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BDE0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BE40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BE50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BE80",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BE90",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BF20",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BF30",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BF40",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BF50",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BF70",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BFA0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BFC0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070BFF0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C000",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C010",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C030",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C050",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C070",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C090",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C0A0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C0C0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C0D0",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C100",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C120",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C140",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C150",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C160",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0070C170",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_00706230",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B928",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B938",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B958",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B978",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B988",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B998",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B9B8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070B9C8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070BBD8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070BE60",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070BE68",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070BE70",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070BE78",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070C180",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ],
+    [
+     "D_0070C188",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/menus/ranking_line_f1.c": {
+  "ok": {
+   "gRankLineY": "top",
+   "gRankFormat1st": "top",
+   "gRankFormat2nd": "top",
+   "gRankFormat3rd": "top",
+   "gTimeFormat": "top",
+   "gRankFormatOther": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "gRankLineY",
+     "netwk",
+     "src/online/lobby/menus/lobby_param_tables_f1.c"
+    ],
+    [
+     "gRankFormat1st",
+     "netwk",
+     "src/online/lobby/menus/lobby_param_tables_f1.c"
+    ],
+    [
+     "gRankFormat2nd",
+     "netwk",
+     "src/online/lobby/menus/lobby_param_tables_f1.c"
+    ],
+    [
+     "gRankFormat3rd",
+     "netwk",
+     "src/online/lobby/menus/lobby_param_tables_f1.c"
+    ],
+    [
+     "gTimeFormat",
+     "netwk",
+     "src/online/lobby/menus/lobby_param_tables_f1.c"
+    ],
+    [
+     "gRankFormatOther",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/sound/sdr.c": {
+  "ok": {
+   "gSdrDelayThreadAlarmMsg": "top",
+   "gSdrInitSendBindMsg": "top",
+   "gSdrInitGetBindMsg": "top",
+   "gSdrInitSendSemaMsg": "top",
+   "gSdrInitGetSemaMsg": "top",
+   "gSdrConnectedMsg": "top",
+   "gSdrSeReqOverflowMsg": "top",
+   "gSdrSeCancelOverflowMsg": "top",
+   "gSdrSeChgOverflowMsg": "top",
+   "gSdrSeMasterVolOverflowMsg": "top",
+   "gSdrMasterVolOverflowMsg": "top",
+   "gSdrDmaLoadBankMsg": "top",
+   "gSdrDmaLoadAlignMsg": "top",
+   "gSdrDmaLoadSizeMsg": "top",
+   "gSdrDmaLoadOverflowMsg": "top",
+   "gSdrPortClrOverflowMsg": "top",
+   "gSdrAllStopOverflowMsg": "top",
+   "gSdrAllMuteOverflowMsg": "top",
+   "gSdrSetOutputModeOverflowMsg": "top",
+   "gSdrSetRevCoreMsg": "top",
+   "gSdrSetRevModeMsg": "top",
+   "gSdrSetRevOverflowMsg": "top",
+   "gSdrSendReqBuffOverflowMsg": "top",
+   "gSdrSendReqRpcMsg": "top",
+   "gSdrGetStateSendRpcMsg": "top",
+   "gSdrMakebuff8LengthMsg": "top",
+   "gSdrMakebuffLengthMsg": "top",
+   "gSdrMakebuffExtLengthMsg": "top",
+   "gSdrUnknownCommandMsg": "top"
+  },
+  "log": [
+   "gSdrCommandSema: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gSdrCommandSema",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "gSdrDelayThreadAlarmMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrInitSendBindMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrInitGetBindMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrInitSendSemaMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrInitGetSemaMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrConnectedMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSeReqOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSeCancelOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSeChgOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSeMasterVolOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrMasterVolOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrDmaLoadBankMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrDmaLoadAlignMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrDmaLoadSizeMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrDmaLoadOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrPortClrOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrAllStopOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrAllMuteOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSetOutputModeOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSetRevCoreMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSetRevModeMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSetRevOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSendReqBuffOverflowMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrSendReqRpcMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrGetStateSendRpcMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrMakebuff8LengthMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrMakebuffLengthMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrMakebuffExtLengthMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ],
+    [
+     "gSdrUnknownCommandMsg",
+     "main",
+     "src/engine/starting_up/engine_param_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/results/results_f2.c": {
+  "ok": {
+   "gResultsTimeFmt": "end",
+   "gResultsNumberPaddedFmt": "end",
+   "gResultsPointsFmt": "end",
+   "gResultsSpaceStr": "end",
+   "gResultsPercentFullWidthFmt": "end",
+   "gResultsSlashStr": "end"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "gResultsTimeFmt",
+     "single",
+     "src/game/partner_ai/partner_zone_tables_f2.c"
+    ],
+    [
+     "gResultsNumberPaddedFmt",
+     "single",
+     "src/game/partner_ai/partner_zone_tables_f2.c"
+    ],
+    [
+     "gResultsPointsFmt",
+     "single",
+     "src/game/partner_ai/partner_zone_tables_f2.c"
+    ],
+    [
+     "gResultsSpaceStr",
+     "single",
+     "src/game/partner_ai/partner_zone_tables_f2.c"
+    ],
+    [
+     "gResultsPercentFullWidthFmt",
+     "single",
+     "src/offline_mode/single_table_data_f2.c"
+    ],
+    [
+     "gResultsSlashStr",
+     "single",
+     "src/offline_mode/single_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/scripts/start_zone_interaction.c": {
+  "ok": {
+   "D_006D67A0": "end"
+  },
+  "log": [
+   "D_006D7840: ValueError 20 bytes past the extern's type",
+   "D_006D7860: ValueError 20 bytes past the extern's type",
+   "D_006D78C0: ValueError 228 bytes past the extern's type",
+   "gZoneKind14Offset: ValueError 12 bytes past the extern's type",
+   "gZoneKind13Offset: ValueError 12 bytes past the extern's type",
+   "D_006D7810: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\scripts\\start_zone_interaction.c\n# --------------------------------------------------\n#     411: Vec3 D_006D7810[4] = {\n#   Error:                    ^\n#   identifier 'D_006D7810' redeclared\n#   was declared as: 'struct Vec3[2]'\n#   now declared as: 'str"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006D7840",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006D7860",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006D78C0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006D7810",
+     "game",
+     "src/menus/in_game/game_const_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006D67A0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "gZoneKind14Offset",
+     "game",
+     "src/menus/in_game/game_small_tables_f2.c"
+    ],
+    [
+     "gZoneKind13Offset",
+     "game",
+     "src/menus/in_game/game_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/web_pages/html_tags/form_tags.c": {
+  "ok": {
+   "f2_D_005F3160": "top",
+   "f2_D_005F3180": "top",
+   "f2_D_005F31A0": "top",
+   "D_005F31B0": "top",
+   "gHtmlPostWord": "end",
+   "D_005F3190": "top",
+   "input_type_dat": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "f2_D_005F3160",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ],
+    [
+     "f2_D_005F3180",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ],
+    [
+     "f2_D_005F31A0",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ],
+    [
+     "D_005F31B0",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ],
+    [
+     "gHtmlPostWord",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ],
+    [
+     "D_005F3190",
+     "netwk",
+     "src/online/lobby/menus/lobby_const_tables_f2.c"
+    ],
+    [
+     "input_type_dat",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/controllers_and_keyboard/vibe.c": {
+  "ok": {},
+  "log": [
+   "D_00217118: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     154: 0x0000000FU, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,\n#   Error:                                                         ",
+   "D_00217120: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     151: 0x0000000FU, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,\n#   Error:                                                         ",
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     151: 0x0000000FU, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,\n#   Error:                                                              ^\n#   illegal constant expression\n### mwccps2.exe Compiler:\n#     155: d int)D_00217120, 0x00000008U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n### mwccps2.exe Compiler:\n#     160: d int)D_00217124, 0x00000008U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n### mwccps2.exe Compiler:\n#     166: d int)D_0021711C",
+   "D_00217140: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     252: 0x0000000FU, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,\n#   Error:                                                              ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "D_00217150: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     256: d int)D_00217120, 0x00000008U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "D_00217170: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     252: d int)D_00217124, 0x00000008U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "D_00217190: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     248: d int)D_0021711C, 0x00000006U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U, 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "D_002171C0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     246: 217122U, 0x0000000AU, 0x0021711AU, 0x0000000AU, ((unsigned int)D_0021711C + 2), \n#   Error:                                                                                ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "D_002171E0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     246: d int)D_0021711C, 0x00000005U, ((unsigned int)(unsigned char *)D_00217118 + 2), 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "D_0021CA10: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     246: 0x0000000FU, ((unsigned int)(unsigned char *)D_0021C9E8 + 2), 0x00000000U, 0x00000000U,\n#   Error:                                                              ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "f2_D_0021CA20: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     246: nt)f2_D_0021C9F0, 0x00000008U, ((unsigned int)(unsigned char *)D_0021C9E8 + 2), 0x00000000U,\n#   Error:                                                                                ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n",
+   "f2_D_0021CA90: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\controllers_and_keyboard\\vibe.c\n# ---------------------------------------------------\n#     247: 0x0000000AU, ((unsigned int)(unsigned char *)f2_D_0021C9F0 + 2), 0x0000000AU, ((unsigned int)(unsigned char *)D_0021C9E8 + 2),\n#   Error:                                                                 ^\n#   illegal constant expression\n### mwccps2.exe Compiler:\n#     248: 0x0000000AU, ((unsigned int)D_0021C9EC + 2), 0x00000000U, 0x00000000U,\n#   Error:                                             ^\n#   illegal constant expression\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00217118",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_00217140",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_00217150",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_00217170",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_00217190",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_002171C0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_002171E0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_00217120",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0021CA10",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "f2_D_0021CA20",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00217140",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00217150",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "f2_D_0021CA90",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00217170",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/system/srd.c": {
+  "ok": {},
+  "log": [
+   "srd_filesystem64: ValueError 8 bytes past the extern's type",
+   "srd_geterror_locked: ValueError 12 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "srd_filesystem64",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "srd_geterror_locked",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "srd_filesystem64",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "srd_geterror_locked",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/caterpillar/caterpillar_start_and_update_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0073C500: KeyError 'D_0073C500'",
+   "D_0073C4B0: KeyError 'D_0073C4B0'",
+   "D_0073C4C0: KeyError 'D_0073C4C0'",
+   "D_0073C4D0: KeyError 'D_0073C4D0'",
+   "D_0073C4E0: KeyError 'D_0073C4E0'",
+   "D_0073C4F0: KeyError 'D_0073C4F0'",
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\caterpillar\\caterpillar_start_and_update_f2.c\n# -----------------------------------------------------------------------\n#      39: func_0069C690, Caterpillar_RunAction6, Caterpillar_GlideToSentPose, Caterpillar_Hide,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n",
+   "D_0073C5D0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\caterpillar\\caterpillar_start_and_update_f2.c\n# -----------------------------------------------------------------------\n#     322: func_0069C690, Caterpillar_RunAction6, Caterpillar_GlideToSentPose, Caterpillar_Hide,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0073C5D0",
+     "game",
+     "src/game/enemies/caterpillar/step_tables_f2.c"
+    ],
+    [
+     "D_0073C500",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_0073C4B0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0073C4C0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0073C4D0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0073C4E0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0073C4F0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/connection/netdev_load_driver.c": {
+  "ok": {
+   "INET_DEVGLUE_LOCATION": "top"
+  },
+  "log": [
+   "INET_LANEGG_LOCATION: ValueError 4 bytes past the extern's type",
+   "INET_SMAP_LOCATION: ValueError long zero tail"
+  ],
+  "want": {
+   "f1": [
+    [
+     "INET_DEVGLUE_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ],
+    [
+     "INET_LANEGG_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ],
+    [
+     "INET_SMAP_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "INET_SMAP_LOCATION",
+     "main",
+     "src/engine/starting_up/engine_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/stream_joint/sjrmt.c": {
+  "ok": {
+   "D_0021F718": "top",
+   "D_0021F748": "top"
+  },
+  "log": [
+   "sjrmt_build: ValueError 8 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "sjrmt_build",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0021F718",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_0021F748",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "sjrmt_build",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/zombie/zombie.c": {
+  "ok": {
+   "D_006E0390": "top",
+   "D_006E03D0": "top",
+   "D_006E0410": "top",
+   "D_006E0470": "top",
+   "D_006E0490": "top",
+   "D_006E04B0": "top",
+   "D_006E0350": "top",
+   "D_006E0460": "top",
+   "D_006E04D0": "top",
+   "D_00720CC0": "top",
+   "D_00720CF0": "top",
+   "D_00721230": "top",
+   "D_00720D00": "top",
+   "D_007267C8": "top",
+   "D_006E4CA0": "top",
+   "D_00721030": "top",
+   "D_00721070": "top",
+   "D_007210B0": "top",
+   "D_007210F0": "top",
+   "D_00721130": "top",
+   "D_00721170": "top",
+   "D_007211D0": "top",
+   "D_007211F0": "top",
+   "D_00721210": "top",
+   "D_006E4CC0": "top"
+  },
+  "log": [
+   "D_006DFD48: ValueError extern larger than table (3*4>8)",
+   "D_006E0450: ValueError extern larger than table (6*4>8)"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006E0390",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006E03D0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006E0410",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006E0470",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006E0490",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006E04B0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006DFD48",
+     "game",
+     "src/menus/in_game/game_small_tables_f1.c"
+    ],
+    [
+     "D_006E0450",
+     "game",
+     "src/menus/in_game/game_small_tables_f1.c"
+    ],
+    [
+     "D_006E0350",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ],
+    [
+     "D_006E0460",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ],
+    [
+     "D_006E04D0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00720CC0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_006DFD48",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_00720CF0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_006E0450",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_00721230",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_00720D00",
+     "game",
+     "src/game/enemy_motion_tables_f2.c"
+    ],
+    [
+     "D_007267C8",
+     "game",
+     "src/game/enemies/zombie/step_offsets_f2.c"
+    ],
+    [
+     "D_006E4CA0",
+     "game",
+     "src/game/enemies/zombie/step_offsets_f2.c"
+    ],
+    [
+     "D_00721030",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00721070",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007210B0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007210F0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00721130",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00721170",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007211D0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007211F0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00721210",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006E4CC0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/connection/device_and_session_start.c": {
+  "ok": {
+   "D_00234CE8": "top",
+   "D_002187A8": "top",
+   "D_002439E8": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_00234CE8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_002187A8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_002439E8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002187A8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxps2_0_adxm_usridle_thrd.c": {
+  "ok": {
+   "adxm_vsyncproc_exec_flag": "top",
+   "adxm_fs_busy": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "adxm_vsyncproc_exec_flag",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ],
+    [
+     "adxm_fs_busy",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "adxm_vsyncproc_exec_flag",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "adxm_fs_busy",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libcdvd/sceCdMmode.c": {
+  "ok": {},
+  "log": [
+   "rpc_mmode: ValueError 4 bytes past the extern's type",
+   "incnt_mmode: ValueError 20 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "rpc_mmode",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ],
+    [
+     "incnt_mmode",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "rpc_mmode",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "incnt_mmode",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/mpeg_video/mpv.c": {
+  "ok": {
+   "mpverrinf": "top"
+  },
+  "log": [
+   "mpv_build_inf: ValueError 8 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "mpv_build_inf",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "mpverrinf",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "mpverrinf",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "mpv_build_inf",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/starting_up/gamedata.c": {
+  "ok": {},
+  "log": [
+   "D_0023A0D0: changes ['write_part_render_commands']",
+   "D_0023A0E8: changes ['write_part_render_commands']",
+   "D_0023A0D8: changes ['write_part_render_commands']",
+   "D_0023A0E0: changes ['write_part_render_commands']"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_0023A0D0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ],
+    [
+     "D_0023A0E0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0023A0D0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_0023A0D8",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0023A0E8",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet_28_f2.c": {
+  "ok": {
+   "gActionOneStepChecks": "top",
+   "jtbl_0074EE20": "top",
+   "jtbl_00750F80": "top",
+   "gEffectMasks": "top"
+  },
+  "log": [
+   "gZombieIdlePieces: ValueError gZombieIdlePieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieChasePieces: ValueError gZombieChasePieces: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieMoveByKind: ValueError gZombieMoveByKind: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieGrabSteps: ValueError gZombieGrabSteps: no definition text in src/game/enemies/zombie/substeps_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gActionOneStepChecks",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "jtbl_0074EE20",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "jtbl_00750F80",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "gEffectMasks",
+     "game",
+     "src/menus/in_game/hud_param_tables_f2.c"
+    ],
+    [
+     "gZombieIdlePieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieChasePieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieMoveByKind",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieGrabSteps",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/game_flow/room_change/result_screen_draw_stats_page_port_f2.c": {
+  "ok": {
+   "D_006D9530": "top",
+   "D_006D9C50": "top",
+   "D_006D9C80": "top",
+   "D_006D9CE0": "top",
+   "D_006D9FE0": "top",
+   "D_006DA060": "top",
+   "D_006DA090": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006D9530",
+     "game",
+     "src/menus/in_game/game_const_tables_f2.c"
+    ],
+    [
+     "D_006D9C50",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006D9C80",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006D9CE0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006D9FE0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006DA060",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006DA090",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adx_inis_0_ADXT_Init.c": {
+  "ok": {},
+  "log": [
+   "adxt_build: ValueError 20 bytes past the extern's type",
+   "adxt_svr_main_id: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "adxt_build",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ],
+    [
+     "adxt_svr_main_id",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "adxt_build",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "adxt_svr_main_id",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/giant_moth/moth_f1.c": {
+  "ok": {
+   "D_006DB020": "top",
+   "D_006DB030": "top"
+  },
+  "log": [
+   "D_006DAF80: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\giant_moth\\moth_f1.c\n# ----------------------------------------------\n#    1075: ActorHitSphere D_006DAF80[] = {\n#   Error:                ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1076: { { 0.0f, 0.0f, 0.0f }, 100.0f",
+   "D_006DAFB0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\giant_moth\\moth_f1.c\n# ----------------------------------------------\n#    1075: ActorHitSphere D_006DAFB0[] = {\n#   Error:                ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1076: { {   0.0f,  15.0f, -10.0f }, "
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DAF80",
+     "game",
+     "src/game/enemies/giant_moth/hit_shapes_f1.c"
+    ],
+    [
+     "D_006DAFB0",
+     "game",
+     "src/game/enemies/giant_moth/hit_shapes_f1.c"
+    ],
+    [
+     "D_006DB020",
+     "game",
+     "src/game/enemies/giant_moth/hit_shapes_f1.c"
+    ],
+    [
+     "D_006DB030",
+     "game",
+     "src/game/enemies/giant_moth/hit_shapes_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/rcom/time_mi_export.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_0071F870: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_0071F890: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_0071F870",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "D_0071F890",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071F870",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "D_0071F890",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/sound/sebank.c": {
+  "ok": {
+   "D_00217098": "top",
+   "D_00216FF0": "top",
+   "D_0021C560": "top",
+   "D_0021C5F0": "top",
+   "D_0021C680": "top",
+   "D_0021C710": "top",
+   "D_0021C7A0": "top",
+   "D_0021C830": "top",
+   "D_0021C8C0": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_00217098",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ],
+    [
+     "D_00216FF0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00217098",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_0021C560",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0021C5F0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0021C680",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0021C710",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0021C7A0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0021C830",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_0021C8C0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/push_and_scripted/push_and_scripted.c": {
+  "ok": {
+   "D_006DC2D0": "top",
+   "D_006DC320": "top",
+   "D_006DC150": "top",
+   "D_006DC1D0": "top"
+  },
+  "log": [
+   "D_0071DE00: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\player\\push_and_scripted\\push_and_scripted.c\n# --------------------------------------------------------------\n#    2993: MotRef D_0071DE00[17] = {\n#   Error:        ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    2994: { { 0x10, 0x"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DC2D0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006DC320",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071DE00",
+     "game",
+     "src/menus/in_game/game_small_layouts_f2.c"
+    ],
+    [
+     "D_006DC150",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006DC1D0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/game_flow/room_change/results_players_f2.c": {
+  "ok": {
+   "D_0071BC00": "top"
+  },
+  "log": [
+   "gPlayersModePageRows: ValueError gPlayersModePageRows: no definition text in src/menus/in_game/game_extra_tables_f2.c",
+   "gPlayersPageTimeFmt: ValueError gPlayersPageTimeFmt: no definition text in src/menus/in_game/game_const_tables_f2.c",
+   "gPlayersPageNumberFmt: ValueError gPlayersPageNumberFmt: no definition text in src/menus/in_game/game_const_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gPlayersModePageRows",
+     "game",
+     "src/menus/in_game/game_extra_tables_f2.c"
+    ],
+    [
+     "gPlayersPageTimeFmt",
+     "game",
+     "src/menus/in_game/game_const_tables_f2.c"
+    ],
+    [
+     "gPlayersPageNumberFmt",
+     "game",
+     "src/menus/in_game/game_const_tables_f2.c"
+    ],
+    [
+     "D_0071BC00",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/player.c": {
+  "ok": {
+   "jtbl_006DED10": "top",
+   "D_006DB280": "top",
+   "gActionOneStepChecks": "top",
+   "D_006E72E0": "top",
+   "D_006E7690": "top",
+   "D_0071D0A0": "top",
+   "D_006DB890": "top",
+   "D_00728780": "top",
+   "D_007287D0": "top",
+   "D_00728820": "top",
+   "D_00728870": "top",
+   "D_007288C0": "top",
+   "D_00728910": "top",
+   "D_00728960": "top",
+   "D_007289B0": "top",
+   "D_00728A00": "top",
+   "D_006E7210": "top",
+   "D_006E7280": "top",
+   "D_00728B30": "top",
+   "D_00728B80": "top",
+   "D_00728BD0": "top",
+   "D_00728C20": "top",
+   "D_00728C70": "top",
+   "D_00728CC0": "top",
+   "D_00728D10": "top",
+   "D_00728D60": "top",
+   "D_00728DB0": "top",
+   "D_006E7630": "top",
+   "D_006E76C0": "top",
+   "D_006E76F0": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "jtbl_006DED10",
+     "game",
+     "src/menus/in_game/game_extra_tables_f1.c"
+    ],
+    [
+     "D_006DB280",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "gActionOneStepChecks",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006E72E0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_006E7690",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_0071D0A0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006DB890",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728780",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007287D0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728820",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728870",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007288C0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728910",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728960",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_007289B0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728A00",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006E7210",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006E7280",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728B30",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728B80",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728BD0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728C20",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728C70",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728CC0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728D10",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728D60",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_00728DB0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006E7630",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006E76C0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006E76F0",
+     "game",
+     "src/game/player/player_param_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/starting_up/task.c": {
+  "ok": {},
+  "log": [
+   "gPendingMainOverlay: ValueError 7 bytes past the extern's type",
+   "gPendingSecondOverlay: ValueError 15 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gPendingMainOverlay",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gPendingMainOverlay",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "gPendingSecondOverlay",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/collection/collection_f1.c": {
+  "ok": {
+   "D_0055FAD0": "end",
+   "D_00563D18": "end",
+   "D_00563D88": "end",
+   "D_00563DC8": "end"
+  },
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\menus\\collection\\collection_f1.c\n# ---------------------------------------------\n#    8649: char D_00563DB0[24] = \"\\201F\\221O\\202\\314\\215\\200\\226\\332\\202\\311\\226\\337\\202\\351\";\n#   Error:                     ^\n#   identifier 'D_00563DB0' redeclared\n#   was declared as: 'unsigned char[]'\n#   now declared as: 'char[24]'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_0055FAD0",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f1.c"
+    ],
+    [
+     "D_00563D18",
+     "demo",
+     "src/menus/title_screen/demo_const_tables_f1.c"
+    ],
+    [
+     "D_00563D88",
+     "demo",
+     "src/menus/title_screen/demo_const_tables_f1.c"
+    ],
+    [
+     "D_00563DC8",
+     "demo",
+     "src/menus/title_screen/demo_const_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/scissortail/scissortail_11.c": {
+  "ok": {},
+  "log": [
+   "D_006DE970: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\scissortail\\scissortail_11.c\n# ------------------------------------------------------\n#     141: (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE980, (ThingVec4 *)D_006DE990,\n#   Error:                        ^\n#   illegal e",
+   "D_006DE980: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\scissortail\\scissortail_11.c\n# ------------------------------------------------------\n#     140: (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE980, (ThingVec4 *)D_006DE990,\n#   Error:                        ^\n#   illegal e",
+   "D_006DE990: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\scissortail\\scissortail_11.c\n# ------------------------------------------------------\n#     139: (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE980, (ThingVec4 *)D_006DE990,\n#   Error:                        ^\n#   illegal e",
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\scissortail\\scissortail_11.c\n# ------------------------------------------------------\n#     139: (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE980, (ThingVec4 *)D_006DE990,\n#   Error:                        ^\n#   illegal explicit conversion from 'struct ThingVec4' to\n#   'struct ThingVec4 *'\n\nErrors caused tool to abort.\n",
+   "D_006DE9A0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\scissortail\\scissortail_11.c\n# ------------------------------------------------------\n#    1135: (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE970, (ThingVec4 *)D_006DE980, (ThingVec4 *)D_006DE990,\n#   Error:                        ^\n#   illegal explicit conversion from 'struct ThingVec4' to\n#   'struct ThingVec4 *'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DE970",
+     "game",
+     "src/game/enemies/common/draw_values_f1.c"
+    ],
+    [
+     "D_006DE980",
+     "game",
+     "src/game/enemies/common/draw_values_f1.c"
+    ],
+    [
+     "D_006DE990",
+     "game",
+     "src/game/enemies/common/draw_values_f1.c"
+    ],
+    [
+     "D_006DE9A0",
+     "game",
+     "src/game/enemies/common/draw_values_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet.c": {
+  "ok": {
+   "jtbl_006D5480": "top",
+   "jtbl_006D4F10": "top",
+   "jtbl_006D53C8": "top",
+   "D_006FBAD0": "end"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "jtbl_006D5480",
+     "game",
+     "src/menus/in_game/game_extra_tables_f1.c"
+    ],
+    [
+     "jtbl_006D4F10",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "jtbl_006D5480",
+     "game",
+     "src/menus/in_game/game_extra_tables_f2.c"
+    ],
+    [
+     "jtbl_006D53C8",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_006FBAD0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/items/item_actions/item_actions.c": {
+  "ok": {},
+  "log": [
+   "D_006E6A90: ValueError extern larger than table (0*24>16)",
+   "D_007282B0: ValueError extern larger than table (0*24>16)",
+   "gWeapons: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\items\\item_actions\\item_actions.c\n# ---------------------------------------------------\n#    1235: PartnerWeapon gWeapons[72] = {\n#   Error:               ^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1236: { 0x00080005U, {\n#   Err"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006E6A90",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "gWeapons",
+     "game",
+     "src/game/weapons/weapon_tables.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gWeapons",
+     "game",
+     "src/game/weapons/weapon_tables.c"
+    ],
+    [
+     "D_007282B0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libkernl/filestub.c": {
+  "ok": {
+   "ee_retbuf_sel": "top",
+   "_fs_rcv_bufdbl": "top"
+  },
+  "log": [
+   "_fs_iob_semid: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "_fs_iob_semid",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "ee_retbuf_sel",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "_fs_rcv_bufdbl",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/queen_leech/queen_leech.c": {
+  "ok": {
+   "D_006FBAB0": "top"
+  },
+  "log": [
+   "D_006FBA70: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\queen_leech\\queen_leech.c\n# ---------------------------------------------------\n#    1027: ThingMotion6 D_006FBA70[10] = {\n#   Error:              ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1028: { 0, 0, 100 }, { 0, 0,",
+   "D_0073CB50: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\queen_leech\\queen_leech.c\n# ---------------------------------------------------\n#    1018: ThingMotion6 D_0073CB50[10] = {\n#   Error:              ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1019: { 0, 0, 100 }, { 0, 0,"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FBA70",
+     "game",
+     "src/game/enemy_motion_tables_f1.c"
+    ],
+    [
+     "D_006FBAB0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0073CB50",
+     "game",
+     "src/game/enemy_motion_tables_f2.c"
+    ],
+    [
+     "D_006FBAB0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/licker/licker_steps_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0071D8C0: ValueError D_0071D8C0: no definition text in src/game/enemies/licker/step_tables_f2.c",
+   "D_0071D8D0: ValueError D_0071D8D0: no definition text in src/game/enemies/licker/step_tables_f2.c",
+   "D_0071D8F0: ValueError D_0071D8F0: no definition text in src/game/enemies/licker/step_tables_f2.c",
+   "D_0071D920: ValueError D_0071D920: no definition text in src/game/enemies/licker/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071D8C0",
+     "game",
+     "src/game/enemies/licker/step_tables_f2.c"
+    ],
+    [
+     "D_0071D8D0",
+     "game",
+     "src/game/enemies/licker/step_tables_f2.c"
+    ],
+    [
+     "D_0071D8F0",
+     "game",
+     "src/game/enemies/licker/step_tables_f2.c"
+    ],
+    [
+     "D_0071D920",
+     "game",
+     "src/game/enemies/licker/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/not_sorted_yet/own2_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0021EA20: ValueError literal in integer",
+   "D_002493F0: changes ['fill_save_flag_sets', 'set_new_game_flags']",
+   "D_002493E0: changes ['fill_save_flag_sets', 'set_new_game_flags']"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0021EA20",
+     "main",
+     "src/engine/text/gallery_label_tables_f2.c"
+    ],
+    [
+     "D_002493E0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ],
+    [
+     "D_002493F0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/network_settings/network_text.c": {
+  "ok": {
+   "D_005F7F90": "top"
+  },
+  "log": [
+   "D_005E69E0: ValueError 8 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_005E69E0",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_005F7F90",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ],
+    [
+     "D_005E69E0",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_and_dragged_f2.c": {
+  "ok": {},
+  "log": [
+   "gHeldAndDraggedMotions: ValueError gHeldAndDraggedMotions: no definition text in src/game/paired_motions_f2.c",
+   "gHeldAndDraggedSpot: ValueError gHeldAndDraggedSpot: no definition text in src/game/enemies/common_update/paired_offsets_f2.c",
+   "gHeldAndDraggedDeathSpot: ValueError gHeldAndDraggedDeathSpot: no definition text in src/game/enemies/common_update/paired_offsets_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gHeldAndDraggedMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ],
+    [
+     "gHeldAndDraggedSpot",
+     "game",
+     "src/game/enemies/common_update/paired_offsets_f2.c"
+    ],
+    [
+     "gHeldAndDraggedDeathSpot",
+     "game",
+     "src/game/enemies/common_update/paired_offsets_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/rooms/scenario_room_tasks_f1.c": {
+  "ok": {
+   "gBelowFreezingSideSoundPos": "top"
+  },
+  "log": [
+   "gBelowFreezingFlagSoundPos: ValueError 24 bytes past the extern's type",
+   "gHiveAmbientPos: ValueError 244 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gBelowFreezingFlagSoundPos",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "gBelowFreezingSideSoundPos",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "gHiveAmbientPos",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/dog/dog_f2.c": {
+  "ok": {},
+  "log": [
+   "gDogHurtStepsF2: ValueError gDogHurtStepsF2: no definition text in src/game/enemies/dog/step_tables_f2.c",
+   "gDogDownStepsF2: ValueError gDogDownStepsF2: no definition text in src/game/enemies/dog/step_tables_f2.c",
+   "gDogHiddenStepsF2: ValueError gDogHiddenStepsF2: no definition text in src/game/enemies/dog/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gDogHurtStepsF2",
+     "game",
+     "src/game/enemies/dog/step_tables_f2.c"
+    ],
+    [
+     "gDogDownStepsF2",
+     "game",
+     "src/game/enemies/dog/step_tables_f2.c"
+    ],
+    [
+     "gDogHiddenStepsF2",
+     "game",
+     "src/game/enemies/dog/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/giant_bee/giant_bee_update_port_f2.c": {
+  "ok": {
+   "D_006FC1F8": "top",
+   "gGiantBeeActionsF2": "top",
+   "D_006FC1D8": "top",
+   "D_006FC1E8": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006FC1F8",
+     "game",
+     "src/game/enemies/giant_bee/surface_vectors.c"
+    ],
+    [
+     "gGiantBeeActionsF2",
+     "game",
+     "src/game/enemies/giant_bee/step_tables_f2.c"
+    ],
+    [
+     "D_006FC1D8",
+     "game",
+     "src/game/enemies/knockback_pairs_f2.c"
+    ],
+    [
+     "D_006FC1E8",
+     "game",
+     "src/menus/in_game/game_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/collection/lists_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00569B60: ValueError 28 bytes past the extern's type",
+   "D_0056B1E0: ValueError extern larger than table (50*12>192)",
+   "D_0056B440: ValueError extern larger than table (29*12>288)",
+   "D_00569FA0: compile ### mwccps2.exe Compiler:\n#    File: src\\menus\\collection\\lists_f2.c\n# ----------------------------------------\n#    8150: s16 D_00569FA0[32] = {\n#   Error:                    ^\n#   identifier 'D_00569FA0' redeclared\n#   was declared as: 'short[5]'\n#   now declared as: 'short[32]'\n### mwccps2.exe Co"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00569B60",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ],
+    [
+     "D_00569FA0",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ],
+    [
+     "D_0056B1E0",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ],
+    [
+     "D_0056B440",
+     "demo",
+     "src/menus/collection/demo_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/items/room_items/room_items.c": {
+  "ok": {
+   "D_006EF080": "top"
+  },
+  "log": [
+   "D_006EF480: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\items\\room_items\\room_items.c\n# -----------------------------------------------\n#    1432: PlaceShape D_006EF480[] = {\n#   Error:            ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1433: { {{0, 0, 1, 1}, {0, 1 - 1, 1, 1}, {"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006EF080",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006EF480",
+     "game",
+     "src/game/rooms/objects/place_shapes_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006EF080",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/mpeg_video/mps.c": {
+  "ok": {},
+  "log": [
+   "D_00220228: ValueError 7 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00220228",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00220228",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/lsc_ini.c": {
+  "ok": {},
+  "log": [
+   "lsc_build: ValueError 20 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "lsc_build",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "lsc_build",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/alpha_hunter/alpha_hunter_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0071CEE0: ValueError D_0071CEE0: no definition text in src/game/enemies/alpha_hunter/step_tables_f2.c",
+   "D_0071CF00: ValueError D_0071CF00: no definition text in src/game/enemies/alpha_hunter/step_tables_f2.c",
+   "gAlphaHunterHiddenStepsF2: ValueError gAlphaHunterHiddenStepsF2: no definition text in src/game/enemies/alpha_hunter/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071CEE0",
+     "game",
+     "src/game/enemies/alpha_hunter/step_tables_f2.c"
+    ],
+    [
+     "D_0071CF00",
+     "game",
+     "src/game/enemies/alpha_hunter/step_tables_f2.c"
+    ],
+    [
+     "gAlphaHunterHiddenStepsF2",
+     "game",
+     "src/game/enemies/alpha_hunter/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/enemy_starts_and_deaths_f2.c": {
+  "ok": {
+   "D_0071C670": "top",
+   "D_0071C700": "top"
+  },
+  "log": [
+   "D_0071C6B0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\enemy_starts_and_deaths_f2.c\n# ------------------------------------------------------\n#     352: ActorHitSphere D_0071C6B0[] = {\n#   Error:                ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     353: { { 0.0f,  -5."
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071C670",
+     "game",
+     "src/game/enemies/zombie/type_45_hit_shapes_f2.c"
+    ],
+    [
+     "D_0071C6B0",
+     "game",
+     "src/game/enemies/zombie/type_45_hit_shapes_f2.c"
+    ],
+    [
+     "D_0071C700",
+     "game",
+     "src/game/enemies/zombie/type_45_hit_shapes_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/files_and_disc/hdd_install.c": {
+  "ok": {},
+  "log": [
+   "gHddrcName: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gHddrcName",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gHddrcName",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/starting_up/roomdata.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\roomdata.c\n# ------------------------------------------\n#      62: { install_room_sound_bank_3, 2, 0, 0 },\n#   Error:                             ^\n#   illegal implicit conversion from 'int (*)(...)' to\n#   'void (*)(...)'\n### mwccps2.exe Compiler:\n#      63: { install_room_sound_bank_2, 3, 0, 0 },\n#   Error:                             ^\n#   illegal implicit conversion from 'int (*)(...)' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n",
+   "D_00218F20: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\roomdata.c\n# ------------------------------------------\n#     187: { install_room_sound_bank_3, 2, 0, 0 },\n#   Error:                             ^\n#   illegal implicit conversion from 'int (*)(...)' to\n#   'void (*)(...)'\n### mwccps2.exe Compiler:\n#     188: { install_room_sound_bank_2, 3, 0, 0 },\n#   Error:                             ^\n#   illegal implicit conversion from 'int (*)(...)' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00218F20",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00218F20",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/sofdec/sud.c": {
+  "ok": {},
+  "log": [
+   "utytmr_unit: ValueError 24 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "utytmr_unit",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "utytmr_unit",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/starting_up/bootinit.c": {
+  "ok": {},
+  "log": [
+   "D_00249570: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1442: extern char *D_00249570[], *D_00249574[1], *D_00249578[1], *D_0024957C[1], *D_00249580[1], *D_00249584[1], *D_00249588[1], *D_\n#   Error:                                    ",
+   "D_00249578: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1438: *D_00249570[1], *D_00249574[1], *D_00249578[1], *D_0024957C[1], *D_00249580[1], *D_00249584[1], *D_00249588[1], *D_0024958C[1]\n#   Error:                                    ",
+   "D_00249580: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1434: *D_00249578[1], *D_0024957C[1], *D_00249580[1], *D_00249584[1], *D_00249588[1], *D_0024958C[1];\n#   Error:                                                                   ",
+   "D_00249590: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1426: extern char *D_00249590[], *D_00249594[1], *D_00249598[1], *D_0024959C[1], *D_002495A0[1], *D_002495A4[1], *D_002495A8[1], *D_\n#   Error:                                    ",
+   "D_00249598: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1421: *D_00249590[1], *D_00249594[1], *D_00249598[1], *D_0024959C[1], *D_002495A0[1], *D_002495A4[1], *D_002495A8[1], *D_002495AC[1]\n#   Error:                                    ",
+   "D_002495A0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1416: *D_00249598[1], *D_0024959C[1], *D_002495A0[1], *D_002495A4[1], *D_002495A8[1], *D_002495AC[1];\n#   Error:                                                                   ",
+   "D_002495B0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1407: extern char *D_002495B0[], *D_002495B4[1], *D_002495B8[1], *D_002495BC[1];\n#   Error:                                                          ^\n#   identifier 'D_002495B8' ",
+   "D_002495C0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1396: extern char *D_002495C0[], *D_002495C4[1], *D_002495C8[1], *D_002495CC[1], *D_002495D0[1], *D_002495D4[1], *D_002495D8[1], *D_\n#   Error:                                    ",
+   "D_002495C8: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1392: *D_002495C0[1], *D_002495C4[1], *D_002495C8[1], *D_002495CC[1], *D_002495D0[1], *D_002495D4[1], *D_002495D8[1], *D_002495DC[1]\n#   Error:                                    ",
+   "D_002495D0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1388: *D_002495C8[1], *D_002495CC[1], *D_002495D0[1], *D_002495D4[1], *D_002495D8[1], *D_002495DC[1];\n#   Error:                                                                   ",
+   "D_002495E0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1380: extern char *D_002495E0[], *D_002495E4[1], *D_002495E8[1], *D_002495EC[1], *D_002495F0[1], *D_002495F4[1], *D_002495F8[1], *D_\n#   Error:                                    ",
+   "D_002495E8: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1375: *D_002495E0[1], *D_002495E4[1], *D_002495E8[1], *D_002495EC[1], *D_002495F0[1], *D_002495F4[1], *D_002495F8[1], *D_002495FC[1]\n#   Error:                                    ",
+   "D_002495F0: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1370: *D_002495E8[1], *D_002495EC[1], *D_002495F0[1], *D_002495F4[1], *D_002495F8[1], *D_002495FC[1];\n#   Error:                                                                   ",
+   "D_00249600: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    1361: extern char *D_00249600[], *D_00249604[1], *D_00249608[1];\n#   Error:                                                          ^\n#   identifier 'D_00249608' redeclared\n#   w",
+   "D_00249588: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    2100: char *D_00249588[2] = {\n#   Error:                     ^\n#   identifier 'D_00249588' redeclared\n#   was declared as: 'char *[1]'\n#   now declared as: 'char *[2]'\n### mwccps2",
+   "D_002495A8: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    2100: char *D_002495A8[2] = {\n#   Error:                     ^\n#   identifier 'D_002495A8' redeclared\n#   was declared as: 'char *[1]'\n#   now declared as: 'char *[2]'\n### mwccps2",
+   "D_002495B8: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    2099: char *D_002495B8[2] = {\n#   Error:                     ^\n#   identifier 'D_002495B8' redeclared\n#   was declared as: 'char *[1]'\n#   now declared as: 'char *[2]'\n### mwccps2",
+   "D_002495D8: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    2097: char *D_002495D8[2] = {\n#   Error:                     ^\n#   identifier 'D_002495D8' redeclared\n#   was declared as: 'char *[1]'\n#   now declared as: 'char *[2]'\n### mwccps2",
+   "D_002495F8: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    2097: char *D_002495F8[2] = {\n#   Error:                     ^\n#   identifier 'D_002495F8' redeclared\n#   was declared as: 'char *[1]'\n#   now declared as: 'char *[2]'\n### mwccps2",
+   "D_00249608: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\starting_up\\bootinit.c\n# ------------------------------------------\n#    2096: char *D_00249608[2] = {\n#   Error:                     ^\n#   identifier 'D_00249608' redeclared\n#   was declared as: 'char *[1]'\n#   now declared as: 'char *[2]'\n### mwccps2"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00249570",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249578",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249580",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249588",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249590",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249598",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495A0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495A8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495B0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495B8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495C0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495C8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495D0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495D8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495E0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495E8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495F0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_002495F8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249600",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ],
+    [
+     "D_00249608",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_by_zombie.c": {
+  "ok": {},
+  "log": [
+   "gZombieFrontMotions: ValueError gZombieFrontMotions: no definition text in src/game/paired_motions_f2.c",
+   "gZombieBehindMotions: ValueError gZombieBehindMotions: no definition text in src/game/paired_motions_f2.c",
+   "gZombieFloorMotions: ValueError gZombieFloorMotions: no definition text in src/game/paired_motions_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gZombieFrontMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ],
+    [
+     "gZombieBehindMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ],
+    [
+     "gZombieFloorMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/web_pages/html_tags/table_tags.c": {
+  "ok": {
+   "tr_align_dat": "top",
+   "tr_valign_dat": "top",
+   "f2_D_005F31E0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "tr_align_dat",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f2.c"
+    ],
+    [
+     "tr_valign_dat",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f2.c"
+    ],
+    [
+     "f2_D_005F31E0",
+     "netwk",
+     "src/online/lobby/menus/lobby_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/connection/session_getters.c": {
+  "ok": {},
+  "log": [
+   "D_00239C80: ValueError 8 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00239C80",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00239C80",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/open_source/newlib/strtod_r.c": {
+  "ok": {},
+  "log": [
+   "__infinity: compile libraries/open_source/newlib/strtod_r.c:883: `inf' undeclared here (not in a function)\nlibraries/open_source/newlib/strtod_r.c:883: initializer element is not constant\nlibraries/open_source/newlib/strtod_r.c:883: (near initialization for `__infinity[0]')\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "__infinity",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "__infinity",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxstm_scan.c": {
+  "ok": {},
+  "log": [
+   "adxstmf_execsvr_flg: ValueError 12 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "adxstmf_execsvr_flg",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "adxstmf_execsvr_flg",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/drawing/dmaq.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\engine\\drawing\\dmaq.c\n# ----------------------------------\n#      39: { 0x6000000, 0, 0, 0 },\n#   Error:              ^\n#   too many initializers\n### mwccps2.exe Compiler:\n#      40: };\n#   Error: ^\n#   declaration syntax error\n\nErrors caused tool to abort.\n",
+   "gVifPath3UnmaskCode: compile ### mwccps2.exe Compiler:\n#    File: src\\engine\\drawing\\dmaq.c\n# ----------------------------------\n#     387: { 0x6000000, 0, 0, 0 },\n#   Error:              ^\n#   too many initializers\n### mwccps2.exe Compiler:\n#     388: };\n#   Error: ^\n#   declaration syntax error\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gVifPath3UnmaskCode",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gVifPath3UnmaskCode",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/open_source/newlib/libc_1261B0.c": {
+  "ok": {},
+  "log": [
+   "__malloc_lock_owner: ValueError 20 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "__malloc_lock_owner",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "__malloc_lock_owner",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxdvd.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: libraries/cri/adx/adxdvd.c: In function `ADXPS2_SetupDvdFs':\nlibraries/cri/adx/adxdvd.c:31: Internal error: Segmentation fault.\nPlease submit a full bug report.\nSee <URL:http://www.gnu.org/software/gcc/bugs.html> for instructions.\n",
+   "adxps2_rt_ver0: compile libraries/cri/adx/adxdvd.c: In function `ADXPS2_SetupDvdFs':\nlibraries/cri/adx/adxdvd.c:31: Internal error: Segmentation fault.\nPlease submit a full bug report.\nSee <URL:http://www.gnu.org/software/gcc/bugs.html> for instructions.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "adxps2_rt_ver0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "adxps2_rt_ver0",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libcdvd/sceCdRead.c": {
+  "ok": {},
+  "log": [
+   "_sceCd_rd_intr_data: ValueError long zero tail"
+  ],
+  "want": {
+   "f1": [
+    [
+     "_sceCd_rd_intr_data",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "_sceCd_rd_intr_data",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/controllers_and_keyboard/padread.c": {
+  "ok": {
+   "D_00239CA8": "top"
+  },
+  "log": [
+   "D_00239CAC: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00239CA8",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00239CAC",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/game_flow/room_change/result_screen_draw_event_list_port_f2.c": {
+  "ok": {
+   "D_0070ABD0": "top",
+   "D_006DA0B0": "top",
+   "D_006DA2C0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_0070ABD0",
+     "game",
+     "src/menus/in_game/game_const_tables_f2.c"
+    ],
+    [
+     "D_006DA0B0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_006DA2C0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libcdvd/cdvd000.c": {
+  "ok": {},
+  "log": [
+   "sceCdCbfunc_num: ValueError long zero tail"
+  ],
+  "want": {
+   "f1": [
+    [
+     "sceCdCbfunc_num",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "sceCdCbfunc_num",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libkernl/eeloadfile.c": {
+  "ok": {},
+  "log": [
+   "_bind_check: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "_bind_check",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "_bind_check",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/files/dvci_sub.c": {
+  "ok": {},
+  "log": [
+   "stuck other:                                               ^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/ctypes_.py\", line 9, in pre\n    if \"fatal\" in r.stderr: raise ValueError(\"cpp \"+r.stderr[-200:])\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: cpp n\n    1 | #define NULL ((void *)0)\n      | \n/tmp/mv/722694.c:19:10: fatal error: strings.h: No such file or directory\n   19 | #include <strings.h>\n      |          ^~~~~~~~~~~\ncompilation terminated.\n\n",
+   "dvg_fpath: other                                               ^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/ctypes_.py\", line 9, in pre\n    if \"fatal\" in r.stderr: raise ValueError(\"cpp \"+r.stderr[-200:])\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: cpp n\n    1 | #define NULL ((void *)0)\n      | \n/tmp/mv/722694.c:19:10: fatal error: strings.h: No such file or directory\n   19 | #include <strings.h>\n      |          ^~~~~~~~~~~\ncompilation terminated.\n\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "dvg_fpath",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "dvg_fpath",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libgraph/sceGsResetGraph.c": {
+  "ok": {},
+  "log": [
+   "gp: ValueError extern larger than table"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gp",
+     "main",
+     "src/engine/starting_up/engine_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gp",
+     "main",
+     "src/engine/starting_up/engine_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxwav.c": {
+  "ok": {},
+  "log": [
+   "wav_fmt_chunk: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "wav_fmt_chunk",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "wav_fmt_chunk",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/stream_joint/sjx_0_SJX_Init.c": {
+  "ok": {},
+  "log": [
+   "sjx_dtx: ValueError opaque DtxObj"
+  ],
+  "want": {
+   "f1": [
+    [
+     "sjx_dtx",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "sjx_dtx",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/files_and_disc/overlays.c": {
+  "ok": {},
+  "log": [
+   "gOverlayLow: ValueError 15 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gOverlayLow",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gOverlayLow",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/models_and_animation/chunk.c": {
+  "ok": {
+   "D_00239E00": "top",
+   "D_00239D44": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_00239E00",
+     "main",
+     "src/engine/starting_up/engine_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00239D44",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adx_mps2_0_adxm_safe_trap.c": {
+  "ok": {},
+  "log": [
+   "adxm_safe_cnt: compile In file included from include/cri/cri_adxt_2.h:1650,\n                 from libraries/cri/adx/adx_mps2_0_adxm_safe_trap.c:11:\ninclude/cri/cri_xpt_2.h:115:85: warning: \"XPT_TGT_EE\" redefined\ninclude/cri/cri_xpt_2.h:115:85: warning: this is the location of the previous definition\nIn file included from "
+  ],
+  "want": {
+   "f1": [
+    [
+     "adxm_safe_cnt",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "adxm_safe_cnt",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/enemy_starts_and_first_steps_f2.c": {
+  "ok": {
+   "D_0073F290": "top",
+   "D_0073F230": "top",
+   "D_0073F260": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_0073F290",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_0073F230",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0073F260",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/effects/effects.c": {
+  "ok": {
+   "D_006D8580": "top",
+   "D_006D8220": "top"
+  },
+  "log": [
+   "D_0023A940: ValueError extern larger than table (8*2>12)"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_006D8580",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_006D8220",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ],
+    [
+     "D_0023A940",
+     "game",
+     "src/menus/in_game/game_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/sofdec/mwsfd_scan2.c": {
+  "ok": {},
+  "log": [
+   "mwsfd_initsfdpara: ValueError 8 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "mwsfd_initsfdpara",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "mwsfd_initsfdpara",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/other_characters/scripted_jobs/scripted_jobs_f1.c": {
+  "ok": {
+   "D_006FB650": "top"
+  },
+  "log": [
+   "D_006FB690: ValueError 44 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FB650",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ],
+    [
+     "D_006FB690",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adx_mps2_0_adxm_vsync_proc.c": {
+  "ok": {},
+  "log": [
+   "adxm_vsync_cnt: compile In file included from include/cri/cri_adxt_2.h:1650,\n                 from libraries/cri/adx/adx_mps2_0_adxm_vsync_proc.c:11:\ninclude/cri/cri_xpt_2.h:115:85: warning: \"XPT_TGT_EE\" redefined\ninclude/cri/cri_xpt_2.h:115:85: warning: this is the location of the previous definition\nIn file included from"
+  ],
+  "want": {
+   "f1": [
+    [
+     "adxm_vsync_cnt",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "adxm_vsync_cnt",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/type_30/flight.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\type_30\\flight.c\n# ------------------------------------------\n#     752: { { 8, 5, 9, 6 } },\n#   Error:   ^\n#   illegal initialization\n### mwccps2.exe Compiler:\n#     753: };\n#   Error: ^\n#   declaration syntax error\n\nErrors caused tool to abort.\n",
+   "D_006DAE00: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\type_30\\flight.c\n# ------------------------------------------\n#     746: { { 8, 5, 9, 6 } },\n#   Error:   ^\n#   illegal initialization\n### mwccps2.exe Compiler:\n#     747: };\n#   Error: ^\n#   declaration syntax error\n\nErrors caused tool to abort.\n",
+   "D_0071CC40: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\type_30\\flight.c\n# ------------------------------------------\n#     746: { { 8, 5, 9, 6 } },\n#   Error:   ^\n#   illegal initialization\n### mwccps2.exe Compiler:\n#     747: };\n#   Error: ^\n#   declaration syntax error\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DAE00",
+     "game",
+     "src/menus/in_game/game_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071CC40",
+     "game",
+     "src/menus/in_game/game_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/queen_leech/queen_leech_2.c": {
+  "ok": {},
+  "log": [
+   "D_006FB960: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\queen_leech\\queen_leech_2.c\n# -----------------------------------------------------\n#      92: u8 D_006FB960[272] = {\n#   Error:                    ^\n#   identifier 'D_006FB960' redeclared\n#   was declared as: 'unsigned char[16]'\n#   now declared"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FB960",
+     "game",
+     "src/menus/in_game/hud_param_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006FB960",
+     "game",
+     "src/menus/in_game/hud_param_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/access/ask_kana_kanji/imej_2.c": {
+  "ok": {},
+  "log": [
+   "D_005E7A28: ValueError extern larger than table (3*4>8)"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_005E7A28",
+     "netwk",
+     "src/online/lobby/menus/lobby_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_005E7A28",
+     "netwk",
+     "src/online/lobby/menus/lobby_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/scripts/scripts_3.c": {
+  "ok": {},
+  "log": [
+   "D_00708478: ValueError 1 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00708478",
+     "game",
+     "src/menus/in_game/game_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00708478",
+     "game",
+     "src/menus/in_game/game_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/talking_to_the_server/lobby_events_f1.c": {
+  "ok": {
+   "D_005DF1F8": "top",
+   "D_005F2B40": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_005DF1F8",
+     "netwk",
+     "src/online/lobby/menus/lobby_small_tables_f1.c"
+    ],
+    [
+     "D_005F2B40",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/online/connection/net_connection.c": {
+  "ok": {},
+  "log": [
+   "gNetMsgHandlers: ValueError extern larger than table (4*4>12)"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gNetMsgHandlers",
+     "main",
+     "src/engine/starting_up/engine_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gNetMsgHandlers",
+     "main",
+     "src/engine/starting_up/engine_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/access/ask_kana_kanji/ime_nm.c": {
+  "ok": {},
+  "log": [
+   "D_005E8230: ValueError 24 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_005E8230",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_005E8230",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/func_00BBDD20.c": {
+  "ok": {},
+  "log": [
+   "D_00718548: ValueError 24 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00718548",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00718548",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c": {
+  "ok": {},
+  "log": [
+   "D_006D6010: ValueError 16 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006D6010",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006D6010",
+     "game",
+     "src/game/combat/hit_shape_bank_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/rcom/r_rand_def.c": {
+  "ok": {},
+  "log": [
+   "D_00718698: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00718698",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00718698",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/g_mutant/g_mutant_swell_joints.c": {
+  "ok": {},
+  "log": [
+   "D_006E06D0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\g_mutant\\g_mutant_swell_joints.c\n# ----------------------------------------------------------\n#     239: s8 D_006E06D0[50] = {\n#   Error:                   ^\n#   identifier 'D_006E06D0' redeclared\n#   was declared as: 'signed char[22]'\n#   now de"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006E06D0",
+     "game",
+     "src/game/enemies/g_mutant/motion_data.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006E06D0",
+     "game",
+     "src/game/enemies/g_mutant/motion_data.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/targeting/targeting.c": {
+  "ok": {
+   "D_006FB4C0": "top"
+  },
+  "log": [
+   "gHitEffects: UnboundLocalError cannot access local variable 'de' where it is not associated with a value"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gHitEffects",
+     "game",
+     "src/game/enemies/targeting/hit_effects.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006FB4C0",
+     "game",
+     "src/game/enemies/targeting/target_priorities_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/func_00BC7270.c": {
+  "ok": {},
+  "log": [
+   "D_007189A0: ValueError 12 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_007189A0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_007189A0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/func_00BC7270_1.c": {
+  "ok": {},
+  "log": [
+   "D_00718A10: ValueError 12 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00718A10",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00718A10",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/func_00BC7270_3.c": {
+  "ok": {},
+  "log": [
+   "D_007199B8: ValueError 12 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_007199B8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_007199B8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/rusted_rods/rusted_rods.c": {
+  "ok": {},
+  "log": [
+   "D_006D5B70: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\rusted_rods\\rusted_rods.c\n# ---------------------------------------------------\n#     140: EnemyStep D_006D5B70[6] = {\n#   Error:           ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     141: (EnemyStep)RustedRods_SetUpFr"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006D5B70",
+     "game",
+     "src/game/enemies/rusted_rods/step_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006D5B70",
+     "game",
+     "src/game/enemies/rusted_rods/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/ssl/s3_enc_mac.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "ssl3_pad_1: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "ssl3_pad_2: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "ssl3_pad_1",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ],
+    [
+     "ssl3_pad_2",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "ssl3_pad_1",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ],
+    [
+     "ssl3_pad_2",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/func_00BBAC38_scan.c": {
+  "ok": {
+   "D_0071D260": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_0071D260",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071D260",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/rcom/bn_me_word.c": {
+  "ok": {},
+  "log": [
+   "D_0071B4D0: error unpack_from requires a buffer of at least 44 bytes for unpacking 4 bytes at offset 40 (actual buffer size is 40)"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_0071B4D0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071B4D0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/secure_web/cp_http.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\online\\secure_web\\cp_http.c\n# ----------------------------------------\n#     253: NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,\n#   Error: ^^^^\n#   undefined identifier 'NULL'\n\nErrors caused tool to abort.\n",
+   "jtbl_00719EF0: compile ### mwccps2.exe Compiler:\n#    File: src\\online\\secure_web\\cp_http.c\n# ----------------------------------------\n#    1252: NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,\n#   Error: ^^^^\n#   undefined identifier 'NULL'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "jtbl_00719EF0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "jtbl_00719EF0",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/movement/action_checks.c": {
+  "ok": {
+   "gWalkStepSets": "top",
+   "D_006DD9B0": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "gWalkStepSets",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_006DD9B0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/item_use_and_interaction_jobs.c": {
+  "ok": {
+   "jtbl_006D5DB0": "top",
+   "jtbl_006D53B8": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "jtbl_006D5DB0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "jtbl_006D53B8",
+     "game",
+     "src/menus/in_game/game_extra_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxf_f2.c": {
+  "ok": {
+   "D_001F3840": "top",
+   "D_00222A90": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_001F3840",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ],
+    [
+     "D_00222A90",
+     "main",
+     "libraries/cri/sofdec/cri_msg_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/scripts/scripts_6.c": {
+  "ok": {
+   "jtbl_00709270": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "jtbl_00709270",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "jtbl_00709270",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/partner_ai/talking_f1.c": {
+  "ok": {
+   "gAdLibDelay": "top",
+   "gAdLibChance": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "gAdLibDelay",
+     "single",
+     "src/offline_mode/single_table_data_f1.c"
+    ],
+    [
+     "gAdLibChance",
+     "single",
+     "src/offline_mode/single_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/crypto/evp/e_rc4.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_00716908: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00716908",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00716908",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/crypto/evp/e_cbc_3d.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_00716788: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_00716788",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_00716788",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libhttp/scehttps.c": {
+  "ok": {},
+  "log": [
+   "alert_buf_len: ValueError 12 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "alert_buf_len",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "alert_buf_len",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/crypto/evp/e_null.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_007168D8: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_007168D8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_007168D8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/alpha_hunter/alpha_hunter_door_port_f2.c": {
+  "ok": {},
+  "log": [
+   "gHunterDoorWaitOffset: ValueError gHunterDoorWaitOffset: no definition text in src/game/enemies/alpha_hunter/action_data_f2.c",
+   "gHunterDoorStep: ValueError gHunterDoorStep: no definition text in src/game/enemies/alpha_hunter/action_data_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gHunterDoorWaitOffset",
+     "game",
+     "src/game/enemies/alpha_hunter/action_data_f2.c"
+    ],
+    [
+     "gHunterDoorStep",
+     "game",
+     "src/game/enemies/alpha_hunter/action_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/crypto/objects/obj_added.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_0071849C: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_0071849C",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_small_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071849C",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_small_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxenc_1.c": {
+  "ok": {},
+  "log": [
+   "D_001FACD0: ValueError 4 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_001FACD0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adxenc_1_scan.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: libraries/cri/adx/adxenc_1_scan.c:45: conflicting types for `D_001FACD8'\nlibraries/cri/adx/adxenc_1_scan.c:34: previous declaration of `D_001FACD8'\nlibraries/cri/adx/adxenc_1_scan.c: In function `pflt_calc_gain':\nlibraries/cri/adx/adxenc_1_scan.c:58: warning: comparison between pointer and integer\nlibraries/cri/adx/adxenc_1_scan.c:58: warning: pointer/integer type mismatch in conditional expression\nlibraries/cri/adx/adxenc_1_scan.c:58: warning: assignment makes integer from pointer without a cast\n",
+   "AdxGainDataMax: compile libraries/cri/adx/adxenc_1_scan.c:63: conflicting types for `D_001FACD8'\nlibraries/cri/adx/adxenc_1_scan.c:34: previous declaration of `D_001FACD8'\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "AdxGainDataMax",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_and_taken_away_f2.c": {
+  "ok": {},
+  "log": [
+   "gHeldAndTakenMotions: ValueError gHeldAndTakenMotions: no definition text in src/game/paired_motions_f2.c",
+   "gTakenAwaySpot: ValueError gTakenAwaySpot: no definition text in src/game/enemies/common_update/paired_offsets_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gHeldAndTakenMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ],
+    [
+     "gTakenAwaySpot",
+     "game",
+     "src/game/enemies/common_update/paired_offsets_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/not_identified/func_002BB300_f1.c": {
+  "ok": {},
+  "log": [
+   "dat_0048BE60: ValueError 180 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "dat_0048BE60",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/adx/adx_bahx_2.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: libraries/cri/adx/adx_bahx_2.c:21: conflicting types for `D_001EDCB4'\nlibraries/cri/adx/adx_bahx_2.c:14: previous declaration of `D_001EDCB4'\nlibraries/cri/adx/adx_bahx_2.c: In function `ADXB_ExecOneAhx':\nlibraries/cri/adx/adx_bahx_2.c:27: called object is not a function\n",
+   "ahxexecfunc: compile libraries/cri/adx/adx_bahx_2.c:27: conflicting types for `D_001EDCB4'\nlibraries/cri/adx/adx_bahx_2.c:14: previous declaration of `D_001EDCB4'\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "ahxexecfunc",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_by_gamma_hunter_f2.c": {
+  "ok": {},
+  "log": [
+   "gHeldInJawsMotions: ValueError gHeldInJawsMotions: no definition text in src/game/paired_motions_f2.c",
+   "gHeldInLeapingJawsMotions: ValueError gHeldInLeapingJawsMotions: no definition text in src/game/paired_motions_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gHeldInJawsMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ],
+    [
+     "gHeldInLeapingJawsMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/player_38_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0071E390: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\player\\player_38_f2.c\n# ---------------------------------------\n#      77: (D_0071E3CC.f_D_0071E3D0.v)\n#   Error:            ^\n#   ')' expected\n### mwccps2.exe Compiler:\n#      78: (u32)D_0071E390, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00",
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\player\\player_38_f2.c\n# ---------------------------------------\n#      77: (D_0071E3CC.f_D_0071E3D0.v)\n#   Error:            ^\n#   ')' expected\n### mwccps2.exe Compiler:\n#      78: (u32)D_0071E390, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,\n#   Error:      ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#      79: 0x42C80000U, 0x0000000EU, 0x00000000U, 0xC2700000U, 0x00000000U, 0x43160000U, 0x00000004U, 0x00000000U,\n#   Error: ^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#      80: 0xC2700000U, 0x00000000U, 0x43160000U, 0x00000015U, 0x00000000U, 0x00000000U, 0x00000000U, 0xBF800000U,\n#   Error: ^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#      81: 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x42C80000U, 0x0000000EU, 0x00000000U, 0x00000000U,\n#   Error: ^\n# ",
+   "D_0071E3D0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\player\\player_38_f2.c\n# ---------------------------------------\n#     604: (D_0071E3CC.f_D_0071E3D0.v)\n#   Error:            ^\n#   ')' expected\n### mwccps2.exe Compiler:\n#     605: (u32)D_0071E390, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,\n#   Error:      ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     606: 0x42C80000U, 0x0000000EU, 0x00000000U, 0xC2700000U, 0x00000000U, 0x43160000U, 0x00000004U, 0x00000000U,\n#   Error: ^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     607: 0xC2700000U, 0x00000000U, 0x43160000U, 0x00000015U, 0x00000000U, 0x00000000U, 0x00000000U, 0xBF800000U,\n#   Error: ^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     608: 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x42C80000U, 0x0000000EU, 0x00000000U, 0x00000000U,\n#   Error: ^\n# "
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071E390",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "D_0071E3D0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/player_32_f2.c": {
+  "ok": {
+   "D_0074ECB0": "top",
+   "jtbl_0074ECD0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_0074ECB0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "jtbl_0074ECD0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/leechman/leechman_run_action1_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006D6F40: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\leechman\\leechman_run_action1_f1.c\n# ------------------------------------------------------------\n#     107: EnemyStep D_006D6F40[16] = {\n#   Error:           ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     108: Leechman_I"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006D6F40",
+     "game",
+     "src/game/enemies/leechman/step_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_by_leechman.c": {
+  "ok": {},
+  "log": [
+   "gLeechmanFrontMotions: ValueError gLeechmanFrontMotions: no definition text in src/game/paired_motions_f2.c",
+   "gLeechmanBehindMotions: ValueError gLeechmanBehindMotions: no definition text in src/game/paired_motions_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gLeechmanFrontMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ],
+    [
+     "gLeechmanBehindMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/neptune_shark/neptune_shark_actions_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006FC5D0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\neptune_shark\\neptune_shark_actions_f1.c\n# ------------------------------------------------------------------\n#     280: ThingMotion6 D_006FC5D0[16] = {\n#   Error:              ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#  "
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FC5D0",
+     "game",
+     "src/game/enemy_motion_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/enemy_updates_and_starts_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0071A140: KeyError 'D_0071A140'",
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\enemy_updates_and_starts_f2.c\n# -------------------------------------------------------\n#    1117: func_005B5900, Enemy_StepWithInterest10, Crow_AttackF2, Crow_RunHurtAction, Crow_Down, Crow_Waiting,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n",
+   "D_0071A160: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\enemy_updates_and_starts_f2.c\n# -------------------------------------------------------\n#    1513: func_005B5900, Enemy_StepWithInterest10, Crow_AttackF2, Crow_RunHurtAction, Crow_Down, Crow_Waiting,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071A160",
+     "game",
+     "src/game/enemies/crow/step_tables_f2.c"
+    ],
+    [
+     "D_0071A140",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/type_30/type_30_7_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006DBDF0: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\type_30\\type_30_7_f1.c\n# ------------------------------------------------\n#     142: ActorHitSphere D_006DBDF0[] = {\n#   Error:                ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     143: { { 0.0f, 0.0f, 0.0f }, 20"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DBDF0",
+     "game",
+     "src/game/enemies/type_30/hit_shapes.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/ssl/ssl_sess_session_new.c": {
+  "ok": {
+   "D_0071F540": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_0071F540",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "D_0071F540",
+     "nethttp",
+     "src/online/secure_web/nethttp_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet_14.c": {
+  "ok": {},
+  "log": [
+   "D_006D7E60: ValueError 16 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006D7E60",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/alpha_hunter/hops.c": {
+  "ok": {
+   "D_006DAE20": "top",
+   "D_006DAE10": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006DAE20",
+     "game",
+     "src/game/enemies/alpha_hunter/step_tables_f2.c"
+    ],
+    [
+     "D_006DAE10",
+     "game",
+     "src/game/enemies/knockback_pairs_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/inventory_map_and_files/player_item_panel_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006FEC70: ValueError 36 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FEC70",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/hanging_bones_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006DB8A0: ValueError 136 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DB8A0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/type_58/type_58_run_actions_f2.c": {
+  "ok": {
+   "jtbl_0073F1B0": "top",
+   "jtbl_0073F1D0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "jtbl_0073F1B0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ],
+    [
+     "jtbl_0073F1D0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/sound/sound_2_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006DA790: ValueError 260 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006DA790",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libkernl/libkernl_f2.c": {
+  "ok": {},
+  "log": [
+   "SysEntry_initsys: compile libraries/sony/libkernl/libkernl_f2.c:80: `copy_whole_words_for_kernel_syscall_table_discovery' undeclared here (not in a function)\nlibraries/sony/libkernl/libkernl_f2.c:80: initializer element for `SysEntry_initsys[1].entry' is not constant\n"
+  ],
+  "want": {
+   "f2": [
+    [
+     "SysEntry_initsys",
+     "main",
+     "libraries/sony/sdk_runtime_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/inventory_map_and_files/files_and_map_12_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006FED70: ValueError 36 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FED70",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/zombie/zombie_state.c": {
+  "ok": {},
+  "log": [
+   "gZombieChoosersOnWander: ValueError gZombieChoosersOnWander: no definition text in src/game/enemies/zombie/substeps_f2.c",
+   "gZombieChoosersAfterAction: ValueError gZombieChoosersAfterAction: no definition text in src/game/enemies/zombie/substeps_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gZombieChoosersOnWander",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ],
+    [
+     "gZombieChoosersAfterAction",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/game_flow/room_change/results_players_f1.c": {
+  "ok": {
+   "D_006D9C30": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_006D9C30",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/controllers_and_keyboard/usbkb.c": {
+  "ok": {
+   "jtbl_0021FCA0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "jtbl_0021FCA0",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/sofdec/mwsffrm_f2.c": {
+  "ok": {
+   "E202231_mwPlyGetNumSkipDisp_inv_hn": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "E202231_mwPlyGetNumSkipDisp_inv_hn",
+     "main",
+     "src/engine/starting_up/engine_const_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/rsa/sslc/ssl/t1_lib.c": {
+  "ok": {},
+  "log": [
+   "stuck other: reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "TLSv1_data: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_007199C8: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n",
+   "D_007089C8: other reak-decomp/linkdata/pyc/pycparser/ply/yacc.py\", line 193, in call_errorfunc\n    r = errorfunc(token)\n        ^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/c_parser.py\", line 1950, in p_error\n    self._parse_error('At end of input', self.clex.filename)\n  File \"/home/ubuntu/Developer/outbreak-decomp/linkdata/pyc/pycparser/plyparser.py\", line 67, in _parse_error\n    raise ParseError(\"%s: %s\" % (coord, msg))\npycparser.plyparser.ParseError: : At end of input\n"
+  ],
+  "want": {
+   "f1": [
+    [
+     "TLSv1_data",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_extra_tables_f1.c"
+    ],
+    [
+     "D_007199C8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "TLSv1_data",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_extra_tables_f2.c"
+    ],
+    [
+     "D_007089C8",
+     "nethttp",
+     "libraries/rsa/sslc/sslc_lib_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet_17.c": {
+  "ok": {
+   "D_006D5610": "top"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_006D5610",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/web_pages/browser_steps/page_steps.c": {
+  "ok": {},
+  "log": [
+   "gBrowserLobbySteps: compile ### mwccps2.exe Compiler:\n#    File: src\\online\\lobby\\web_pages\\browser_steps\\page_steps.c\n# --------------------------------------------------------------\n#     319: void (*gBrowserLobbySteps[16])(void) = {\n#   Error:                                      ^\n#   identifier 'gBrowserLobbySteps' redecl"
+  ],
+  "want": {
+   "f1": [
+    [
+     "gBrowserLobbySteps",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f1.c"
+    ]
+   ],
+   "f2": [
+    [
+     "gBrowserLobbySteps",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/system/dtr_f2.c": {
+  "ok": {
+   "D_00225188": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_00225188",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/sony/libmc2/libmc2_own_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00216320: ValueError 20 bytes past the extern's type"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00216320",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common/gamma_hunter_init_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006D6230: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\common\\gamma_hunter_init_f1.c\n# -------------------------------------------------------\n#     167: EnemyStep D_006D6230[5] = {\n#   Error:           ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     168: GammaHunter_Init,\n#  "
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006D6230",
+     "game",
+     "src/game/enemies/gamma_hunter/step_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/sofdec/mwsfsfx_f2.c": {
+  "ok": {
+   "D_00228620": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_00228620",
+     "main",
+     "libraries/cri/sofdec/cri_msg_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/inventory_map_and_files/files_sparks_f1.c": {
+  "ok": {},
+  "log": [
+   "D_006FF9F0: ValueError 108 bytes past the extern's type"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FF9F0",
+     "game",
+     "src/menus/in_game/game_table_data_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/title_screen/title.c": {
+  "ok": {
+   "D_0055AAC0": "end"
+  },
+  "log": [],
+  "want": {
+   "f1": [
+    [
+     "D_0055AAC0",
+     "demo",
+     "src/menus/collection/demo_ptr_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/engine/drawing/pool.c": {
+  "ok": {
+   "kTinyX": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "kTinyX",
+     "main",
+     "src/engine/starting_up/engine_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_at_bone_f2.c": {
+  "ok": {},
+  "log": [
+   "gHeldAtBoneMotions: ValueError gHeldAtBoneMotions: no definition text in src/game/paired_motions_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gHeldAtBoneMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/rooms/enemy_action_dispatch_f2.c": {
+  "ok": {
+   "gEnemyActionHandlers": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "gEnemyActionHandlers",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/common_update/held_by_dog_f2.c": {
+  "ok": {},
+  "log": [
+   "gHeldByDogMotions: ValueError gHeldByDogMotions: no definition text in src/game/paired_motions_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gHeldByDogMotions",
+     "game",
+     "src/game/paired_motions_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet_30_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0074E970: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\not_sorted_yet\\not_sorted_yet_30_f2.c\n# -------------------------------------------------------\n#    1150: ActorHitSphere D_0074E970[2] = {\n#   Error:                ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1151: { { 0.0f, 0"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0074E970",
+     "game",
+     "src/menus/in_game/game_small_layouts_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/sofdec/mwplyprm_f2.c": {
+  "ok": {
+   "D_00227FF8": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_00227FF8",
+     "main",
+     "libraries/cri/sofdec/cri_sdk_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/dog/dog_update_f2.c": {
+  "ok": {},
+  "log": [
+   "gDogMoveSteps: ValueError gDogMoveSteps: no definition text in src/game/enemies/dog/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gDogMoveSteps",
+     "game",
+     "src/game/enemies/dog/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet_33_f2.c": {
+  "ok": {
+   "jtbl_007502E0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "jtbl_007502E0",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "libraries/cri/sofdec/mwsfsfx_scan2.c": {
+  "ok": {
+   "f2_D_00228400": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "f2_D_00228400",
+     "main",
+     "src/engine/starting_up/engine_const_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/player_36_f2.c": {
+  "ok": {
+   "jtbl_0071C470": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "jtbl_0071C470",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/giant_bee/giant_bee.c": {
+  "ok": {},
+  "log": [
+   "jtbl_006FC180: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\giant_bee\\giant_bee.c\n# -----------------------------------------------\n#    1286: EnemyStep jtbl_006FC180[11] = {\n#   Error:           ^^^^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#    1287: GiantBee_FallAndLandStep,\n#   "
+  ],
+  "want": {
+   "f1": [
+    [
+     "jtbl_006FC180",
+     "game",
+     "src/game/enemies/giant_bee/step_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/alpha_hunter/alpha_hunter_steps_f2.c": {
+  "ok": {},
+  "log": [
+   "gAlphaHunterDownStepsF2: ValueError gAlphaHunterDownStepsF2: no definition text in src/game/enemies/alpha_hunter/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gAlphaHunterDownStepsF2",
+     "game",
+     "src/game/enemies/alpha_hunter/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/giant_bee/update.c": {
+  "ok": {},
+  "log": [
+   "D_006FC210: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\giant_bee\\update.c\n# --------------------------------------------\n#     238: EnemyStep D_006FC210[11] = {\n#   Error:           ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#     239: GiantBee_Init,\n#   Error:              ^\n#"
+  ],
+  "want": {
+   "f1": [
+    [
+     "D_006FC210",
+     "game",
+     "src/game/enemies/giant_bee/step_tables_f1.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/zombie/zombie_18_f2.c": {
+  "ok": {},
+  "log": [
+   "gZombiePlacedGrabPieces: ValueError gZombiePlacedGrabPieces: no definition text in src/game/enemies/zombie/substeps_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gZombiePlacedGrabPieces",
+     "game",
+     "src/game/enemies/zombie/substeps_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/zombie/type_45_update_and_choice_f2.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\zombie\\type_45_update_and_choice_f2.c\n# ---------------------------------------------------------------\n#      40: func_005E4D50, Enemy45_Move, dispatch_step_5E5ED0, dispatch_step_5E6640, dispatch_step_5E68A0,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n",
+   "D_0071CC50: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\zombie\\type_45_update_and_choice_f2.c\n# ---------------------------------------------------------------\n#     237: func_005E4D50, Enemy45_Move, dispatch_step_5E5ED0, dispatch_step_5E6640, dispatch_step_5E68A0,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071CC50",
+     "game",
+     "src/game/enemies/zombie/type_45_steps_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/licker/licker_start_and_update_f2.c": {
+  "ok": {
+   "gLickerActions": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "gLickerActions",
+     "game",
+     "src/game/enemies/licker/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/giant_bee/giant_bee_f2.c": {
+  "ok": {},
+  "log": [
+   "gGiantBeeHiddenStepsF2: ValueError gGiantBeeHiddenStepsF2: no definition text in src/game/enemies/giant_bee/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gGiantBeeHiddenStepsF2",
+     "game",
+     "src/game/enemies/giant_bee/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/severed_arms/severed_arms_f2.c": {
+  "ok": {},
+  "log": [
+   "gSeveredArmsGrabPiecesF2: ValueError gSeveredArmsGrabPiecesF2: no definition text in src/game/enemies/severed_arms/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gSeveredArmsGrabPiecesF2",
+     "game",
+     "src/game/enemies/severed_arms/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/zombie/zombie_fall_on_back_or_front_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00726C00: ValueError extern larger than table"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00726C00",
+     "game",
+     "src/game/enemies/zombie/step_offsets_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/thanatos/thanatos_5.c": {
+  "ok": {
+   "D_00709210": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_00709210",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/thanatos/thanatos_second_kind_steps_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00709500: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\thanatos\\thanatos_second_kind_steps_f2.c\n# ------------------------------------------------------------------\n#     563: ThingMotion6 D_00709500[36] = {\n#   Error:              ^^^^^^^^^^\n#   declaration syntax error\n### mwccps2.exe Compiler:\n#  "
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00709500",
+     "game",
+     "src/game/enemies/thanatos/action_data.c"
+    ]
+   ]
+  }
+ },
+ "src/game/game_flow/messages/message_play_port_f2.c": {
+  "ok": {
+   "D_006D8A70": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006D8A70",
+     "game",
+     "src/game/game_flow/messages/message_frame_steps_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/g_mutant/shared_actions.c": {
+  "ok": {
+   "D_007213B0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_007213B0",
+     "game",
+     "src/game/enemies/g_mutant/motion_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/type_30/type_30_f2.c": {
+  "ok": {},
+  "log": [
+   "gEnemy30ActionsF2: ValueError gEnemy30ActionsF2: no definition text in src/game/enemies/type_30/step_tables_f2.c"
+  ],
+  "want": {
+   "f2": [
+    [
+     "gEnemy30ActionsF2",
+     "game",
+     "src/game/enemies/type_30/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/player_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00717620: ValueError 96 bytes past the extern's type"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00717620",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/char_place_hanging_ends_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0071D5F0: ValueError nan"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0071D5F0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/inventory_map_and_files/files_background_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00740800: ValueError 108 bytes past the extern's type"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00740800",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/crawl_and_weapon_steps.c": {
+  "ok": {
+   "D_006DF100": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006DF100",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/licker/licker_steps_2.c": {
+  "ok": {
+   "D_006DBCD8": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006DBCD8",
+     "game",
+     "src/game/enemies/licker/surface_vectors_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/enemy_type_44_answer_and_glow_f2.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\enemy_type_44_answer_and_glow_f2.c\n# ------------------------------------------------------------\n#      26: (void (*)())0x70c7d0, func_0070C880, func_0070CA10, func_0070CD70, \n#   Error:                                                                   ^\n#   illegal implicit conversion from 'int (*)(...)' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n",
+   "D_00750820: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\enemy_type_44_answer_and_glow_f2.c\n# ------------------------------------------------------------\n#     352: (void (*)())0x70c7d0, func_0070C880, func_0070CA10, func_0070CD70, \n#   Error:                                                                   ^\n#   illegal implicit conversion from 'int (*)(...)' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00750820",
+     "game",
+     "src/menus/in_game/game_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/type_58/enemy58_break_with_light_f2.c": {
+  "ok": {
+   "D_006FE4C8": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006FE4C8",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/gamma_hunter/gamma_hunter_update_f2.c": {
+  "ok": {},
+  "log": [
+   "stuck compile: ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\gamma_hunter\\gamma_hunter_update_f2.c\n# ---------------------------------------------------------------\n#      20: func_0057E910, GammaHunter_Move, GammaHunter_Attack, GammaHunter_Hurt, GammaHunter_Down,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n",
+   "D_00718440: compile ### mwccps2.exe Compiler:\n#    File: src\\game\\enemies\\gamma_hunter\\gamma_hunter_update_f2.c\n# ---------------------------------------------------------------\n#      75: func_0057E910, GammaHunter_Move, GammaHunter_Attack, GammaHunter_Hurt, GammaHunter_Down,\n#   Error:               ^\n#   illegal implicit conversion from 'unsigned char *' to\n#   'void (*)(...)'\n\nErrors caused tool to abort.\n"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00718440",
+     "game",
+     "src/game/enemies/gamma_hunter/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/enemy_type_44_hold_and_hurt_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00750880: ValueError 228 bytes past the extern's type"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00750880",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/rooms/room_jobs_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0074E100: ValueError nan"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0074E100",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/scripts/scripts_10.c": {
+  "ok": {
+   "D_007092A0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_007092A0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/friends_and_mail/message_targets_f2.c": {
+  "ok": {
+   "f2_D_005EBDE0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "f2_D_005EBDE0",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/inventory_map_and_files/item_screen_f2.c": {
+  "ok": {},
+  "log": [
+   "D_0073FB80: ValueError 36 bytes past the extern's type"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_0073FB80",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/not_sorted_yet_31.c": {
+  "ok": {
+   "D_006D5490": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006D5490",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/other_characters/other_characters_f2.c": {
+  "ok": {},
+  "log": [
+   "D_00750E90: ValueError 40 bytes past the extern's type"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_00750E90",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/push_and_scripted/push_and_scripted_3.c": {
+  "ok": {
+   "D_006DC4F0": "end"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006DC4F0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/friends_and_mail/friend_list_screens.c": {
+  "ok": {
+   "D_005EF8F0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_005EF8F0",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/menus/inventory_map_and_files/item_asking_notices_f2.c": {
+  "ok": {
+   "D_00755090": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_00755090",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/player/hurt/hurt_2.c": {
+  "ok": {
+   "D_006D6E40": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006D6E40",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/char_lerp_breath_nodes.c": {
+  "ok": {
+   "D_006D7DB0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006D7DB0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/web_pages/input_and_focus/links_and_forms.c": {
+  "ok": {
+   "gSchemeHttp": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "gSchemeHttp",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/menus/screen_widgets_f2.c": {
+  "ok": {
+   "D_005E8A90": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_005E8A90",
+     "netwk",
+     "src/online/lobby/menus/lobby_ptr_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/rooms_and_floors/ported_joined_room.c": {
+  "ok": {
+   "D_005DE2D0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_005DE2D0",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c": {
+  "ok": {
+   "D_005DCE00": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_005DCE00",
+     "netwk",
+     "src/online/lobby/menus/lobby_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/not_sorted_yet/effects_pools_and_room_camera_port_f2.c": {
+  "ok": {
+   "D_006D54D0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006D54D0",
+     "game",
+     "src/menus/in_game/game_table_data_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/game/enemies/scissortail/scissortail_update_port_f2.c": {
+  "ok": {
+   "D_006DE5C0": "top"
+  },
+  "log": [],
+  "want": {
+   "f2": [
+    [
+     "D_006DE5C0",
+     "game",
+     "src/game/enemies/scissortail/step_tables_f2.c"
+    ]
+   ]
+  }
+ },
+ "src/online/lobby/menus/online_front_end_small.c": {
+  "ok": {},
+  "log": [
+   "D_005DBC18: ValueError pointer in narrow field"
+  ],
+  "want": {
+   "f2": [
+    [
+     "D_005DBC18",
+     "netwk",
+     "src/online/lobby/talking_to_the_server/lobby_modal_tables_f2.c"
+    ]
+   ]
+  }
+ }
+}
