@@ -41,6 +41,46 @@ s32 Thing_PickTarget(Thing *t, s32 a);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void func_0058B7E0();
+void func_0058B9D0();
+void func_0058C570();
+void func_0058CFA0();
+void func_0058D130();
+
+void (*D_007186C0[8])(Enemy *) = {
+    (void (*)(Enemy *))func_0058B7E0,
+    (void (*)(Enemy *))func_0058B9D0,
+    (void (*)(Enemy *))func_0058C570,
+    (void (*)(Enemy *))func_0058CFA0,
+    (void (*)(Enemy *))func_0058D130,
+    NULL,
+    NULL,
+    NULL,
+};
+
+extern unsigned char func_005DAD30[];
+extern unsigned char func_005DBEC0[];
+void Dog_RunDownActionF2();
+void Dog_RunHiddenActionF2();
+void Dog_RunHurtActionF2();
+void Dog_RunMoveActionF2(Enemy *t);
+
+/* Actions. */
+void (*D_006DA8A0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))func_005DAD30, (void (*)(Enemy *t))Dog_RunMoveActionF2, (void (*)(Enemy *t))func_005DBEC0,
+    (void (*)(Enemy *t))Dog_RunHurtActionF2, (void (*)(Enemy *t))Dog_RunDownActionF2,
+    (void (*)(Enemy *t))Dog_RunHiddenActionF2,
+};
+
+u8 D_00718718[12] __attribute__((aligned(8))) = {
+    0xD0, 7, 0xDC, 5, 6, 0, 0x30, 0xF8, 0x24, 0xFA, 6, 0,
+};
+
+KnockDef D_006DA968[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+
 /* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
    the other players when its action changed.
    File 2 only. */

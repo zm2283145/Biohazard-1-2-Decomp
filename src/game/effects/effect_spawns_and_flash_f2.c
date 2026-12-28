@@ -5,6 +5,16 @@
 
 #include "common.h"
 #include "effect_spawns_and_flash_f2.h"
+
+FragmentKind D_00719F10[8] = {
+    {0xC1, 0}, {0xC1, 1}, {0xC1, 2}, {0xC1, 3}, {0xC1, 4}, {0xC3, 0}, {0xC4, 0}, {0xC5, 0},
+};
+
+FragmentSet D_00719F20[2] = {
+    {{0, 1, 2, 3, 4, 7, 0, 1}},
+    {{0, 1, 2, 3, 4, 7, 5, 6}},
+};
+
 /* Starts the effects of an enemy's death or arrival, by its type.
    Runs when Actor_CheckSpecialFloor, Crow_LandWhenOnFloor, Enemy32_Init and 5 more call it.
    Name: worked out from what it does.

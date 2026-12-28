@@ -53,8 +53,6 @@ typedef struct {
     u16 count; /* 0x02 */
     u8 items[0x684]; /* 0x04 */
 } ItemListF2;
-extern LightDef D_0072DA80;
-extern LightDef D_0072DAC0;
 extern ItemListF2 gRoomLightSets[];
 s32 allocate_lighting_primary_record(LightDef *def, u8 group, u8 kind);
 void *allocate_lighting_auxiliary_record(LightDef *def, u8 group);
@@ -62,11 +60,33 @@ void func_005A8F20(void);
 void *memcpy(void *dst, const void *src, u32 n);
 void func_005A92B0(void);
 void func_0068D570(void);
-extern LightDef D_0072D980;
-extern LightDef D_0072DA40;
 void func_005A90B0(void);
 
 extern s8 D_0023BF64;
+
+LightDef D_0072D980 = {
+    {1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f},
+    {0.01f, 200.0f},
+};
+
+LightDef D_0072DA40 = {
+    {1.0f, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f},
+    {0.05f, 150.0f},
+};
+
+LightDef D_0072DA80 = {
+    {0.7f, 0.7f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f},
+    {0.001f, 700.0f},
+};
+
+LightDef D_0072DAC0 = {
+    {0.7f, 0.7f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f},
+    {0.05f, 700.0f},
+};
 
 /* Resets the queued slot tables and counters: zeroes the work tables, sets the four slot bytes at 0x3134E4 to -1 and
    their four flag bytes to 0.

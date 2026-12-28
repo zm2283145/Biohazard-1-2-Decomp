@@ -83,6 +83,176 @@ s32 Sprite2D_DrawTexRectScreen();
 void register_unique_render_callback_up(void (*fn)(Job *j));
 void unregister_render_callback(void (*fn)(Job *j));
 
+#ifdef VERSION_F2
+extern u8 Job_AskToSetFlag[];
+
+extern u8 func_006E7BD0[];
+#else
+extern u8 InteractionJob_Run[];
+
+extern u8 PoseJob_Run[];
+#endif
+
+#ifdef VERSION_F2
+void (*D_006D5D30[60])(Job *j) = {
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_AskToSetFlag,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))func_006E7BD0,
+    (void (*)(Job *j))Job_Clear, NULL, (void (*)(Job *j))0x43fa0000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x44b86000, (void (*)(Job *j))0x44228000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x44b86000, (void (*)(Job *j))0x44480000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x44b86000, NULL, NULL, NULL, (void (*)(Job *j))0x454bf000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x450b9000, (void (*)(Job *j))0x454bf000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x451d8000, (void (*)(Job *j))0x454bf000, (void (*)(Job *j))0x42480000,
+    (void (*)(Job *j))0x45305000, NULL, (void (*)(Job *j))0x43dd0000, (void (*)(Job *j))0x42a00000,
+    (void (*)(Job *j))0x45230000, NULL, (void (*)(Job *j))0x45bd1000, (void (*)(Job *j))0xc4610000,
+    (void (*)(Job *j))0x45548000, NULL, (void (*)(Job *j))0x458de000, NULL, (void (*)(Job *j))0x45a28000, NULL,
+    (void (*)(Job *j))0x45bc4800, (void (*)(Job *j))0xc47a0000, (void (*)(Job *j))0x4552f000, NULL, NULL, NULL,
+};
+#else
+void (*D_006D5D30[24])(Job *j) = {
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))InteractionJob_Run, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))PoseJob_Run, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
+};
+
+s16 D_006D6800[16] = {
+    512, 524, 536, 544, 556, 568, 576, 588, 532, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+PicRects D_006D6820 = {
+    {
+        { 0, 0, 12, 20 },
+        { 12, 0, 12, 20 },
+        { 24, 0, 12, 20 },
+        { 36, 0, 12, 20 },
+        { 48, 0, 12, 20 },
+        { 0, 20, 12, 20 },
+        { 12, 20, 12, 20 },
+        { 24, 20, 12, 20 },
+        { 36, 20, 12, 20 },
+        { 48, 20, 12, 20 },
+        { 0, 40, 8, 20 },
+        { 8, 40, 56, 20 },
+    },
+};
+#endif
+
+#ifdef VERSION_F2
+extern u8 EffectJob_EndAtOnce[];
+
+extern u8 Job_RollThreeDigitCode[];
+
+extern u8 EffectJob_SpawnDelayedEffectsAtList[];
+
+extern u8 Job_RunThreeDigitLock[];
+
+extern u8 Job_ShowFiveModelPairs[];
+
+extern u8 Job_UseItemAtSpot[];
+
+extern u8 Job_ShowDoorDamage[];
+
+extern u8 EffectJob_StartListedEffects[];
+
+extern u8 func_006E71D0[];
+
+extern u8 EffectJob_SpawnEffectsAtList[];
+
+extern u8 Job_AskAndClaim[];
+
+extern u8 EffectJob_SpawnTwoDelayedEffects[];
+
+extern u8 func_006E75A0[];
+
+extern u8 Job_FlagActionInZone[];
+
+extern u8 Job_FlagPlayersLowInRooms[];
+
+extern u8 tick_record_selected_transition_channel[];
+#else
+void Job_DropRoomModelByChance();
+
+void Job_FadeRoomModelsByEvent();
+
+void Job_FollowRoomCounterWithTwoTasks();
+
+void Job_RandomizeEightFlags();
+
+void Job_RunDialLock();
+
+void Job_RunLightPuzzleB();
+
+void Job_SpawnListedEffects();
+
+void Job_SpawnPoseShot();
+
+void Job_WatchRoomCounterWithBurstsA();
+
+void Job_WatchRoomCounterWithBurstsB();
+
+void Task_MoveFourRoomParts();
+
+void Task_MoveFourRoomPartsWithGridBit();
+
+void Task_RunCodeEntry();
+
+void Task_ShakeRoomPartByCounter();
+
+void Task_TurnRoomPartByCounter();
+
+void activate_first_linked_entity_kind6a_then_recycle_task_candidate();
+
+void consume_position_trigger_task_after_fifty_entity_scan_candidate();
+
+void consume_session_flag_with_one_in_sixteen_audio_response_candidate();
+
+void periodically_signal_callback605100_child(Job *j);
+
+void refresh_session_flag(Job *j);
+
+void sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate();
+#endif
+
+#ifdef VERSION_F2
+void (*D_006D5CD0[20])(Job *j) = {
+    (void (*)(Job *j))Job_RollThreeDigitCode, (void (*)(Job *j))EffectJob_SpawnDelayedEffectsAtList, (void (*)(Job *j))Job_AskToSetFlag,
+    (void (*)(Job *j))Job_RunThreeDigitLock, (void (*)(Job *j))tick_record_selected_transition_channel,
+    (void (*)(Job *j))Job_ShowFiveModelPairs, (void (*)(Job *j))Job_UseItemAtSpot, (void (*)(Job *j))EffectJob_EndAtOnce,
+    (void (*)(Job *j))Job_ShowDoorDamage, (void (*)(Job *j))EffectJob_StartListedEffects, (void (*)(Job *j))func_006E71D0,
+    (void (*)(Job *j))EffectJob_SpawnEffectsAtList, (void (*)(Job *j))Job_AskAndClaim, (void (*)(Job *j))EffectJob_SpawnTwoDelayedEffects,
+    (void (*)(Job *j))func_006E75A0, (void (*)(Job *j))Job_FlagActionInZone, (void (*)(Job *j))Job_FlagPlayersLowInRooms,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, NULL,
+};
+#else
+void (*D_006D5CD0[24])(Job *j) = {
+    (void (*)(Job *j))consume_position_trigger_task_after_fifty_entity_scan_candidate,
+    (void (*)(Job *j))Task_MoveFourRoomPartsWithGridBit, (void (*)(Job *j))Task_MoveFourRoomPartsWithGridBit,
+    (void (*)(Job *j))Task_ShakeRoomPartByCounter, (void (*)(Job *j))Task_TurnRoomPartByCounter,
+    (void (*)(Job *j))Job_WatchRoomCounterWithBurstsA, (void (*)(Job *j))InteractionJob_Run,
+    (void (*)(Job *j))refresh_session_flag, (void (*)(Job *j))Job_SpawnPoseShot,
+    (void (*)(Job *j))Job_SpawnListedEffects,
+    (void (*)(Job *j))activate_first_linked_entity_kind6a_then_recycle_task_candidate,
+    (void (*)(Job *j))Job_WatchRoomCounterWithBurstsB, (void (*)(Job *j))PoseJob_Run,
+    (void (*)(Job *j))Task_MoveFourRoomParts, (void (*)(Job *j))Task_RunCodeEntry,
+    (void (*)(Job *j))Job_RandomizeEightFlags, (void (*)(Job *j))Job_FollowRoomCounterWithTwoTasks,
+    (void (*)(Job *j))Job_RunLightPuzzleB, (void (*)(Job *j))periodically_signal_callback605100_child,
+    (void (*)(Job *j))consume_session_flag_with_one_in_sixteen_audio_response_candidate,
+    (void (*)(Job *j))Job_DropRoomModelByChance, (void (*)(Job *j))Job_RunDialLock,
+    (void (*)(Job *j))sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate,
+    (void (*)(Job *j))Job_FadeRoomModelsByEvent,
+};
+#endif
+
 /* Room 1's job kind 7: clears our player's flag args[1], set again while Kevin (0xB98 1) is in
    action 0x16 with object 0x1D (of type 1).
    File 1 only. */

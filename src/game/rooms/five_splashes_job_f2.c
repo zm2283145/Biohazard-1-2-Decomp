@@ -7,6 +7,24 @@
 #include "common.h"
 #include "five_splashes_job_f2.h"
 
+f32 D_0074E020[4][3] = {
+    {13150.0f, 220.0f, 15010.0f},
+    {8872.0f, 362.0f, 7700.0f},
+    {8600.0f, 362.0f, 7477.0f},
+    {7027.0f, 362.0f, 7750.0f},
+};
+
+f32 D_0074E050[4] = {
+    1.0f,
+    2.0f,
+    2.0f,
+    2.0f,
+};
+
+s32 D_0074E060[12] = {
+    39, 39, 39, 39, -1, 0, 0x45F9A000, 0x439D8000, 0x45EA2800, 0, 0, 0,
+};
+
 /* Makes a splash with its mark on the floor at each of up to five spots, and ends. A spot is a row of the four, 0 for
    none.
    File 2 only. */

@@ -10,6 +10,18 @@
 #define TWO_PI 6.2831855f
 #define TOGETHER_FRAMES (gOptions.halfRate ? 10 : 20)
 
+#ifdef VERSION_F2
+Vec3 gShoulderOffset = {-33.21f, 0.0f, 10.11f};
+#else
+u16 D_006DC500[96] = {
+    7, 6, 0, 0, 0xD70A, 0xC204, 0,  0, 0xC28F, 0x4121, 0, 0, 0, 0, 0, 0,      0,  20, 0xFF0B, 0xFFFF,
+    0, 0, 0, 0, 0,      0,      0,  0, 0,      0,      0, 0, 0, 0, 0, 0,      0,  0,  0,      0,
+    0, 0, 0, 0, 0,      0,      0,  0, 0,      0,      0, 0, 0, 0, 0, 0x41F0, 11, 0,  0,      0,
+    0, 0, 0, 0, 0,      0x41F0, 11, 0, 0,      0,      0, 0, 0, 0, 0, 0x41F0, 11, 0,  0,      0,
+    0, 0, 0, 0, 0,      0xBF80, 0,  0, 0,      0,      0, 0, 0, 0, 0, 0x41F0,
+};
+#endif
+
 /* Action 1, step 0x97: waits for the partner, steps beside it while both turn, plays the motions that put its arm over
    the character's shoulder, and goes on to step 0x98.
    Both games. */

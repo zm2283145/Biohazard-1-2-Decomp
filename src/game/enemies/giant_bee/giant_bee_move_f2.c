@@ -41,6 +41,37 @@ s32 Grid_ShortenSegment(
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 void GiantBee_ReadStepOnly(Thing *t);
 
+void GiantBee_ChangeSurfaceStep(Enemy *t);
+void GiantBee_ChaseTarget();
+void GiantBee_Descend();
+void GiantBee_DescendAndWatchStep();
+void GiantBee_EmergeOntoWallStep();
+void GiantBee_FlyToPointHeightStep();
+void GiantBee_GlideStopAndGo();
+void GiantBee_HoverNearPointStep();
+void GiantBee_IdleStep();
+void GiantBee_StandStep();
+void GiantBee_SwoopAndBob();
+void GiantBee_TakeOffFromWallStep();
+void GiantBee_TakeOffStep();
+void GiantBee_TurnInPlaceStep();
+void GiantBee_WaitUnhittableStep();
+void GiantBee_WalkAboutStep();
+void GiantBee_WanderInAir();
+
+/* Moving. */
+void (*D_0073CC00[17])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantBee_IdleStep, (void (*)(Enemy *t))GiantBee_WalkAboutStep,
+    (void (*)(Enemy *t))GiantBee_TakeOffStep, (void (*)(Enemy *t))GiantBee_TakeOffFromWallStep,
+    (void (*)(Enemy *t))GiantBee_ChaseTarget, (void (*)(Enemy *t))GiantBee_Descend,
+    (void (*)(Enemy *t))GiantBee_EmergeOntoWallStep, (void (*)(Enemy *t))GiantBee_ChangeSurfaceStep,
+    (void (*)(Enemy *t))GiantBee_TurnInPlaceStep, (void (*)(Enemy *t))GiantBee_WaitUnhittableStep,
+    (void (*)(Enemy *t))GiantBee_StandStep, (void (*)(Enemy *t))GiantBee_WanderInAir,
+    (void (*)(Enemy *t))GiantBee_DescendAndWatchStep, (void (*)(Enemy *t))GiantBee_FlyToPointHeightStep,
+    (void (*)(Enemy *t))GiantBee_HoverNearPointStep, (void (*)(Enemy *t))GiantBee_SwoopAndBob,
+    (void (*)(Enemy *t))GiantBee_GlideStopAndGo,
+};
+
 /* Action 1, moving about: updates how interested the bee is in each player, then runs the step it is in.
    File 2 only. */
 void GiantBee_Move(Thing *t) {

@@ -84,9 +84,7 @@ typedef struct {
     f32 unkBC4;
 } CustomView;
 extern CustomRecord D_00358F00[];
-extern HealthBand D_006E6C10[];
 extern f32 D_0023AE68[];
-extern f32 D_006E6BD0[];
 extern CustomIdRow gNpcModelTable[];
 u16 random_number(s32 n);
 f32 plFCVFcurveInterpolateHermite(f32 t, f32 p0, f32 t0, f32 m0, f32 p1, f32 t1, f32 m1);
@@ -214,6 +212,43 @@ s32 tick_actor_related_record_retry_sequence_candidate(Npc *n, u8 *c);
 s32 publish_zero_actor_transition_payload_candidate(u8 id);
 s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
 s32 roll_relocation_timers(void);
+
+f32 D_006E6BD0[8] = {
+    0.600000024f, 0.699999988f, 0.899999976f, 1.0f, 1.10000002f, 1.0f,
+    1.0f, 1.0f,
+};
+
+HealthBand D_006E6C10[8] = {
+    { 500, 800 },
+    { 900, 1200 },
+    { 1300, 1600 },
+    { 2000, 2500 },
+    { 2600, 3000 },
+    { 3100, 3500 },
+    { 3600, 4000 },
+    { 2000, 2999 },
+};
+
+s8 D_006FD0A0[32] = {
+    2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 22, 24, 25, 26, 27, 28, 30, 31, 32, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+void GiantSpider_Attack();
+void GiantSpider_Down();
+void GiantSpider_Hurt();
+void GiantSpider_Init();
+void GiantSpider_Move();
+
+/* Actions. */
+void (*D_006FD0C0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_Init, (void (*)(Enemy *t))GiantSpider_Move,
+    (void (*)(Enemy *t))GiantSpider_Attack, (void (*)(Enemy *t))GiantSpider_Hurt,
+    (void (*)(Enemy *t))GiantSpider_Down,
+};
+
+u8 D_006FD148[12] __attribute__((aligned(8))) = {
+    0xD0, 7, 0xE8, 3, 6, 0, 0x30, 0xF8, 0x18, 0xFC, 6, 0,
+};
 
 /* Answers 1 when the character's animation slot suits the single-layer temporary track path, else 0.
    File 1 only. */

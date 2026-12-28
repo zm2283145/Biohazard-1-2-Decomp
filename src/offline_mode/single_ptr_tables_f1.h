@@ -101,7 +101,7 @@ extern u32 D_00838830[];
 extern u32 D_008391A0[];
 extern u32 D_00839240[];
 extern u32 D_00839460[];
-extern u32 D_00839490[];
+extern u32 jtbl_00839490[];
 extern u32 D_008394D0[];
 extern u32 D_00839BA0[];
 extern u32 D_0083A1D0[];

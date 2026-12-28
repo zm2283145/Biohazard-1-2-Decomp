@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxau.c */
 /* CRI ADX decoder: AU files, their header and their samples.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxau.c. */
@@ -56,10 +56,13 @@ short adxb_ulaw_tbl[256] = {
        120,    112,    104,     96,     88,     80,     72,     64,
         56,     48,     40,     32,     24,     16,      8,      0,
 };
-extern char D_0021AFA0[];
 extern char D_0021AFA8[];
 
 void ADXB_ExecOneAu8(AdxbObj *adxb);
+
+char D_0021AFA0[16] =
+    ".snd\0\0\0\0"
+    ".sd";
 
 /* Reads the big-endian header words, sets the sample format and returns the start of the sample data. */
 // src: DW4 src/cri/adxau.c AU_GetInfo

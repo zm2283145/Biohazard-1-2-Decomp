@@ -14,9 +14,7 @@
 extern u8 D_006D5958[];
 extern u8 D_006D5968[];
 extern u8 D_006D5998[];
-extern u8 D_006D59A0[];
 extern u8 D_006D59A8[];
-extern u8 D_006D59B0[];
 void Char_ClearStart(DrawObjFull *o);
 s16 Char_GetTurnSpeed(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
@@ -82,6 +80,14 @@ extern u8 gClaimHolders[];
 extern s16 gClaimTimes[];
 extern s16 D_0048AE50[];
 extern s16 gClaimCounts[];
+
+u8 D_006D59A0[16] = {
+    0x10, 0, 0, 0, 0x7F, 3, 0x7F, 3, 0x10, 0, 0, 0, 0x7C, 3, 0x7C, 3,
+};
+
+u8 D_006D59B0[16] = {
+    0x10, 0, 0, 0, 0x7D, 3, 0x7D, 3, 0x10, 0, 0, 0, 0x83, 3, 0x83, 3,
+};
 
 /* Plays the motion D_006D5958 of action 0x30, ends the player's job that waits for it and puts the actor back in action
    1, standing (motion 0x2050); a pending motion change puts it back at once.

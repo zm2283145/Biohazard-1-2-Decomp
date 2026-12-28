@@ -7,6 +7,13 @@
 #include "common.h"
 #include "effect_spawn_burst_around_f2.h"
 
+AroundBurst D_00719CF0[4] = {
+    {0xC1, 3, 3, {0, 1, 2, 3, 4, 0, 1, 2}},
+    {0xC1, 3, 1, {0, 1, 2, 3, 4, 0, 1, 2}},
+    {0xC1, 3, 1, {0, 1, 0, 1, 0, 2, 0, 1}},
+    {0xC1, 8, 1, {0, 1, 2, 3, 4, 0, 1, 2}},
+};
+
 /* Throws a handful of pieces about a spot. How many, which and how far is by `how`.
    File 2 only. */
 void Effect_SpawnBurstAround(Vec3 *at, s32 dir, s32 how) {

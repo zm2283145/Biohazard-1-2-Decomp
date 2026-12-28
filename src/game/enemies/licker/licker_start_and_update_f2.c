@@ -9,6 +9,10 @@
 #include "enums/act_licker.h"
 #include "enums/scenario.h"
 
+u8 D_0071D938[12] __attribute__((aligned(8))) = {
+    0x70, 0x17, 0xA6, 0x0E, 6, 0, 0x90, 0xE8, 0x5A, 0xF1, 6, 0,
+};
+
 /* Sets it up: the surface it hangs on, its health, and its first action by its set.
    File 2 only. */
 void Licker_InitF2(ActorF2 *o) {

@@ -6,6 +6,12 @@
 #include "common.h"
 #include "alpha_hunter_knock_back_step_f2.h"
 
+/* The two attacks each check which frames the motion crossed this tick.
+   The halfword at 0x10 selects the pair. */
+FourFrames D_0071CF30 = {
+    {38.0f, 52.0f, 44.0f, 60.0f},
+};
+
 /* Is thrown on its back or its front, with dust where it comes down, leans with the floor, and then gets up or lies
    dead.
    Runs as entry 2 of the table that AlphaHunter_RunHurtActionF2 reads.

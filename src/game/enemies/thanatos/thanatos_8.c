@@ -27,6 +27,19 @@ s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *
 extern void (*D_00707B10[])(Thing *t);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
+#ifndef VERSION_F2
+void Thanatos_StrikeStep(Enemy *t);
+void Thanatos_TurnAndWatchTarget();
+#endif
+
+#ifndef VERSION_F2
+/* Attacks. */
+void (*D_00707B10[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Thanatos_StrikeStep, (void (*)(Enemy *t))Thanatos_StrikeStep,
+    (void (*)(Enemy *t))Thanatos_TurnAndWatchTarget, (void (*)(Enemy *t))Thanatos_StrikeStep,
+};
+#endif
+
 #ifdef VERSION_F1
 /* Plays the actor's current motion, waits out its timer and the end of the animation, then branches on the result of
    func_006C0BE0: starts the follow-up action 8, arms the 0xD50 timer, or hands over.

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > libkernl_116508.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libkernl/libkernl_116508.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -9,6 +9,24 @@
 extern void GetOsdConfigParam(unsigned int *);
 
 extern void SetOsdConfigParam(unsigned int *);
+
+#ifdef VERSION_F2
+extern unsigned char func_0011D640[];
+#else
+extern unsigned char copy_whole_words_for_optional_ee_osd_compatibility_patch[];
+#endif
+
+#ifdef VERSION_F2
+void * const dat_00487080[6] = {
+    (void *const)0x5a, (void *const)func_0011D640, (void *const)0x5b, (void *const)0x80074000,
+    (void *const)0xffffc402, 0,
+};
+#else
+void * const dat_00487080[6] = {
+    (void *const)0x5a, (void *const)copy_whole_words_for_optional_ee_osd_compatibility_patch, (void *const)0x5b,
+    (void *const)0x80074000, (void *const)0xffffc402, 0,
+};
+#endif
 
 // src: SYPHON src/lib/libkernl/libkernl_116508.c PatchIsNeeded
 int PatchIsNeeded(void)  {

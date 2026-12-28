@@ -236,7 +236,6 @@ extern RoomSwitches D_00470090;
 extern Rec3614F0 D_003614F0[];
 extern EnemySetRoom gEnemySets[];
 extern ThingRec D_3614F0[];
-extern Vec3 D_006D59C0[];
 extern Npc *gNpcList;
 
 s32 is_session_submode_1_or_2(void);
@@ -274,6 +273,36 @@ void route_auxiliary_descriptor_position(ThingRec *t);
 void func_1AF000(s32 type, void *msg, s32 a, s32 b);
 void Char_StartPush(Npc *n, Vec3 *to, s32 a);
 void show_item_notice_lines(u16 a, u8 b, u8 c);
+
+#ifndef VERSION_F2
+u8 D_006D5820[112] = {
+    16, 0, 0, 0, 14, 3, 14, 3, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 32, 66, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 128, 191, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 128, 191, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+u8 D_006D5920[16] = {
+    0x10, 0, 0, 0, 0x64, 0, 0x64, 0, 0x10, 0, 0, 0, 0x64, 0, 0x64, 0,
+};
+#endif
+
+Vec3 D_006D59C0[8] = {
+    { 8046.4f, 0.0f, 13449.9f },
+    { 7963.0f, 0.0f, 12852.3f },
+    { 7935.0f, 0.0f, 12384.0f },
+    { 8395.0f, 25.0f, 12355.5f },
+    { 8942.6f, 25.0f, 12462.0f },
+    { 8873.3f, 0.0f, 12932.3f },
+    { 8488.7f, 0.0f, 13316.9f },
+    { 0.0f, 0.0f, 0.0f },
+};
 
 /* A u8 read into a local: the call loads it before m->targetRoom (as the original does).
    Both games. */

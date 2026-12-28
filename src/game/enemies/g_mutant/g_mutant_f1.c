@@ -38,6 +38,21 @@ void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 u8 Nav_NeighbourToward(f32 *out, f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void GMutant_Flinch();
+void GMutant_HeavyHitSequence();
+void GMutant_HurtHard();
+void GMutant_PlayMotion6Step();
+void GMutant_Stagger();
+void GMutant_StaggerSequence();
+
+/* After a hit. */
+void (*jtbl_006E0530[7])(Enemy *) = {
+    (void (*)(Enemy *))GMutant_Flinch, (void (*)(Enemy *))GMutant_HurtHard,
+    (void (*)(Enemy *))GMutant_HeavyHitSequence, (void (*)(Enemy *))GMutant_StaggerSequence,
+    (void (*)(Enemy *))GMutant_Stagger, (void (*)(Enemy *))GMutant_PlayMotion6Step,
+    (void (*)(Enemy *))GMutant_HeavyHitSequence,
+};
+
 /* Returns its argument; it exists only so the position loads before the velocity, as in the original.
    File 1 only. */
 /* match: identity helper plus a named local make y and z load the position before the velocity (the original adds in

@@ -19,6 +19,12 @@ Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant,
 void flmatSetTrans(void *lpmat, f32 x, f32 y, f32 z);
 void Effect_InitParts(Obj250L *p, void *def, void *parts, s32 mask);
 
+Vec3 D_006D5508 = {
+    0.0f,
+    -10.0f,
+    25.0f,
+};
+
 /* Spawns child effect 0x65 at the target enemy's bone offset (bone 14 or 21) and binds its matrix records.
    File 2 only. */
 void Eff_SpawnBoneFollow65(void *o) {

@@ -73,6 +73,10 @@ s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006D3980(Thing *t);
 
+u32 D_00709280[4] = {
+    0x005001C2U, 0x00050032U, 0x00050064U, 0x00050082U,
+};
+
 #ifdef VERSION_F1
 /* script_op_restart_type_five_byte_parameter_candidate: room script command, restart type five byte parameter.
    Script op: restarts every type 5 zone with the given id and sets its on flag and three parameters.

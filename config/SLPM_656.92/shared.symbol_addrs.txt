@@ -4197,8 +4197,8 @@ mcsls_init = 0x001CC140; // type:func
 mcsls_r0_wait_attend = 0x001CC670; // type:func
 mcsls_r0_pingpong = 0x001CC710; // type:func
 mcsls_r0_wait_start = 0x001CCA80; // type:func
-// src: MH1 MH1 symbol mcsls_r0_game_move, exact code match (mcsls_r02.c)
 func_001CCAF0 = 0x001CCAF0; // type:func
+// src: MH1 MH1 symbol mcsls_r0_game_move, exact code match (mcsls_r02.c)
 mcsls_r0_game_move = 0x001CCB10; // type:func
 func_001CCB70 = 0x001CCB70; // type:func
 mcsls_app_push_is_ready = 0x001CCB80; // type:func
@@ -5129,9 +5129,9 @@ D_00217140 = 0x0021CA40;
 D_00217150 = 0x0021CA60;
 f2_D_0021CA90 = 0x0021CA90;
 D_00217170 = 0x0021CAB0;
-// src: BEHAVIOUR vibe.c: the nine patterns start_vibration_pattern picks from
 D_0021CAD0 = 0x0021CAD0;
 D_00217210 = 0x0021CAE0;
+// src: BEHAVIOUR vibe.c: the nine patterns start_vibration_pattern picks from
 gVibrationPatterns = 0x0021CAF0;
 D_00217248 = 0x0021CB18;
 D_00217258 = 0x0021CB28;
@@ -5269,6 +5269,7 @@ D_00219520 = 0x00220120;
 jtbl_00219530 = 0x00220130;
 D_00219560 = 0x00220160;
 empty_locale = 0x00220180;
+D_00219588 = 0x00220188;
 C_locale = 0x00220190;
 D_00219594 = 0x00220194;
 D_00219598 = 0x00220198;
@@ -5339,6 +5340,7 @@ D_0021A660 = 0x00221260;
 D_0021A668 = 0x00221268;
 jtbl_0021A670 = 0x00221270;
 jtbl_0021A7A0 = 0x002213A0;
+D_0021A810 = 0x00221410;
 D_0021A818 = 0x00221418;
 D_0021A820 = 0x00221420;
 D_0021A830 = 0x00221430;
@@ -5982,6 +5984,7 @@ D_00223210 = 0x00229E10;
 D_00223220 = 0x00229E20;
 D_00223258 = 0x00229E58;
 D_00223260 = 0x00229E60;
+D_00223268 = 0x00229E68;
 f2_D_00229E70 = 0x00229E70;
 D_00223278 = 0x00229E78;
 f2_D_00229EB0 = 0x00229EB0;
@@ -7629,11 +7632,11 @@ gGcresName = 0x0024949C;
 gHddStatus = 0x002494A0;
 gPowerOffSema = 0x002494A4;
 gPowerOffThread = 0x002494A8;
-// src: BEHAVIOUR pointer to the table of double-byte forms of single-byte characters, read by the Shift-JIS copy
 D_00249520 = 0x00249520;
 D_00249528 = 0x00249528;
 D_00249530 = 0x00249530;
 D_00249538 = 0x00249538;
+// src: BEHAVIOUR pointer to the table of double-byte forms of single-byte characters, read by the Shift-JIS copy
 gDoubleByteForms = 0x00249554;
 D_0024955C = 0x0024955C;
 _mcs_sock = 0x0024956C;
@@ -9881,9 +9884,9 @@ D_0023BFD0 = 0x0024B240;
 mcsls_move = 0x001CC370; // type:func
 // src: BEHAVIOUR MH1-SYM CngExitSession by neighbour (high); cng06.c maps it
 CngExitSession = 0x001CF860; // type:func
-// src: MH1 MH1 symbol send_health_ans; the mcsls files already call it that through a define
 D_0024AE18 = 0x0024AE18;
 D_0023BBEC = 0x0024AE1C;
+// src: MH1 MH1 symbol send_health_ans; the mcsls files already call it that through a define
 send_health_ans = 0x0024AE20;
 // src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
 tcp_recv_buff = 0x003257B0;
@@ -9909,8 +9912,8 @@ _mcs_recv_que = 0x0031B6B0;
 _jump_tbl = 0x0021F2D0;
 // src: TWIN File 2 twin: mcsls_move calls it at the same point
 mcsls_recv = 0x001CD7D0; // type:func
-// src: BEHAVIOUR MH1 mcsls_move compares t_que with mcsls_timeout_default here; File 1 has 50.0
 D_00249560 = 0x00249560;
+// src: BEHAVIOUR MH1 mcsls_move compares t_que with mcsls_timeout_default here; File 1 has 50.0
 mcsls_timeout_default = 0x00249568;
 _local_ip_address = 0x0024AE38;
 // src: BEHAVIOUR SavedGame: the game left part-way (rooms, players, enemies, items); scores_stats_and_restore.c restores the game from it; the save holds it at 0x10000 when the header says there is one
@@ -9979,3 +9982,9 @@ gCaterpillarLoop = 0x0024B200;
 // src: BEHAVIOUR File 2's caterpillar steps set it to random_number(1) & 0xF before picking a step
 gCaterpillarRandom = 0x0024B1F8;
 D_0037B9B0 = 0x00380130;
+D_00225D30 = 0x00225D30;
+D_002224B0 = 0x002224B0;
+D_00222B38 = 0x00222B38;
+D_00225CA8 = 0x00225CA8;
+D_00225670 = 0x00225670;
+D_002262A8 = 0x002262A8;

@@ -32,7 +32,7 @@ char *sud_GetVersionStr(void);
 
 void utytmr_SetUnit(long long rate);
 
-int sud_init_cnt = 0;
+int sud_init_cnt __attribute__((aligned(8))) = 0;
 
 #ifdef VERSION_F2
 char f2_D_00229DB0[] = "D";

@@ -7,6 +7,10 @@
 #include "common.h"
 #include "enemy_type_44_steps_f2.h"
 
+s8 D_00750AC0[32] = {
+    0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0,
+};
+
 /* Follows its route: near enough to a target it looks for its next step, or goes for the target; a joined part that was
    hurt makes it go for the target at once.
    Runs as entry 1 of the table that Enemy_RunStepAndCountDown reads.

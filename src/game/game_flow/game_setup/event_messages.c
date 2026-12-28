@@ -55,6 +55,10 @@ s32 sprintf(char *s, const char *fmt, ...);
 void flMemcpy(void *dst, const void *src, s32 n);
 s32 MsgFile_GetTables(u8 *file, MsgFile *out);
 
+char D_0070A270[64] = "data\\rom\\tex\\demo\\r%03d\\obj%02d_%02d_%c_%02d.tex";
+
+char D_0070A2B0[48] = "data\\rom\\model\\demo\\r%03d\\obj%02d_%02d_%c_%02d";
+
 /* Adds an event message to the queue of 16 that Msg_ShowNext reads; the queue wraps around.
    Both games. */
 void Msg_Queue(EventMsg *m) {

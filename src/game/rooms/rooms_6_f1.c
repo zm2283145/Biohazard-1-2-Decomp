@@ -9,8 +9,11 @@
 #include "thing.h"
 #include "options.h"
 #include "game.h"
-extern u8 D_006D7190[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
+
+u8 D_006D7190[32] = {
+    0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Counts a record's timer up and, once it passes its limit in seconds, sets the class's event flag and deactivates
    the record.

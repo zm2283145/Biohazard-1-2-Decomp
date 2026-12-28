@@ -35,6 +35,17 @@ extern void (*jtbl_006FFFB8[])(Thing *t);
 extern EnemySet gEnemySets[];
 extern void (*D_0023B250[2])(Thing *);
 
+void SeveredArms_AppearPhase(Enemy *t);
+void SeveredArms_SettlePhase(Enemy *t);
+void tick_actor_6edec0_link_response(Enemy *t);
+
+/* Reaching out. */
+void (*jtbl_006FFFB8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))SeveredArms_AppearPhase,
+    (void (*)(Enemy *t))SeveredArms_SettlePhase,
+    (void (*)(Enemy *t))tick_actor_6edec0_link_response,
+};
+
 /* Hides the actor, sets its flags and byte 0x32 to 0xFF, then runs the handler for its current phase.
    Both games. */
 void tick_actor_6edec0_primary_one_secondary(Thing *t) {

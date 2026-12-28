@@ -56,6 +56,18 @@ void f2_func_0058A9A0(u8 slot);
 void route_resource_operation_state_message_candidate(u16 slot, u8 who, u8 op);
 void func_0058AB30(DrawObjFull *o, u16 slot);
 
+Vec3 D_007186A0 = {
+    0.0f,
+    45.0f,
+    45.0f,
+};
+
+Vec3 D_007186B0 = {
+    0.0f,
+    100.0f,
+    0.0f,
+};
+
 /* Moves up to a given amount from one item slot to another within the second slot's capacity; returns 0, 1, or 3
    when the source is used up.
    File 2 only. */

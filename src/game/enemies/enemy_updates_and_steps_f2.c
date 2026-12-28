@@ -7,6 +7,29 @@
 #include "enums/floor_kind.h"
 #include "enemy_updates_and_steps_f2.h"
 
+Vec3 D_0071CE68 = { 0.0f, 0.0f, 20.0f };
+
+void Thanatos_Hidden();
+void Thanatos_Hurt();
+void func_006CECE0();
+void func_006CF640();
+void func_006D09B0();
+void func_006D0E20();
+void func_006D2760();
+void func_006D2F00();
+void func_006D3870();
+void func_006D4680();
+void func_006D5890();
+void tick_actor_follow_target();
+
+void (*D_0074C830[12])(ActorF2 *o) = {
+    (void (*)(ActorF2 *o))func_006CECE0, (void (*)(ActorF2 *o))func_006CF640, (void (*)(ActorF2 *o))func_006D0E20,
+    (void (*)(ActorF2 *o))Thanatos_Hurt, (void (*)(ActorF2 *o))func_006D4680, (void (*)(ActorF2 *o))func_006D09B0,
+    (void (*)(ActorF2 *o))tick_actor_follow_target, (void (*)(ActorF2 *o))func_006D2760,
+    (void (*)(ActorF2 *o))func_006D2F00, (void (*)(ActorF2 *o))func_006D3870, (void (*)(ActorF2 *o))Thanatos_Hidden,
+    (void (*)(ActorF2 *o))func_006D5890,
+};
+
 /* Whether event flag n is set.
    File 2 only. */
 static inline s32 EvFlag_IsSet(s32 n) {

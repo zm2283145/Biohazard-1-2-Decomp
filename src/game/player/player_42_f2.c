@@ -24,6 +24,18 @@ s32 Thing_IsInView(ActorF2 *a, f32 *pos, s32 range);
 void func_00708430(ActorF2 *a);
 void clear_active_byte_zero_for_both_actor_animation_track_banks(ActorF2 *a);
 
+void func_006537A0();
+void func_006538F0();
+void func_00653900();
+void func_00653E60();
+
+void (*D_00720090[4])(Enemy *) = {
+    (void (*)(Enemy *))func_006537A0,
+    (void (*)(Enemy *))func_006538F0,
+    (void (*)(Enemy *))func_00653900,
+    (void (*)(Enemy *))func_00653E60,
+};
+
 /* Sets the actor's flags, runs the handler for its action, and then its next step when its flag byte is clear.
    File 2 only. */
 void func_00653730(Thing *t) {

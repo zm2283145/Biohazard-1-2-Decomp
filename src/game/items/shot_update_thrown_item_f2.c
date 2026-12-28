@@ -7,6 +7,11 @@
 #include "common.h"
 #include "shot_update_thrown_item_f2.h"
 
+ThrownEnd D_00717500[10] = {
+    {0x72, 0x69, 0x12}, {0x9C, 0x65, 0x12}, {0x9F, 0x64, 0x12}, {0x9D, 0, 0x12}, {0x9E, 0, 0x12},
+    {0x9B, 0, 0x12},    {0, 0, 0},          {0, 0, 0},          {0, 0, 0},       {0, 0, 0},
+};
+
 /* Lets a thrown item fly, turn and bounce; one that breaks makes its sound and shot when it lands.
    File 2 only. */
 void Shot_UpdateThrownItem(ItemShot *w) {

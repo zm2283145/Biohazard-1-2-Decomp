@@ -10,6 +10,15 @@
 #include "vu0.h"
 #include "enemy_hits_and_checks_f2.h"
 
+void Enemy48_StepFlyRoute();
+void Enemy48_StepFlyToSpot();
+void Enemy48_StepSpinAndDrift();
+
+void (*D_0074E938[3])(ActorF2 *o) = {
+    (void (*)(ActorF2 *o))Enemy48_StepSpinAndDrift, (void (*)(ActorF2 *o))Enemy48_StepFlyToSpot,
+    (void (*)(ActorF2 *o))Enemy48_StepFlyRoute,
+};
+
 /* Takes the damage waiting on an enemy of kind 0x33: sound, hit effect, damage; marks its set dead when it dies.
    Returns 0 with no damage, else what the damage did (1 it died).
    File 2 only. */

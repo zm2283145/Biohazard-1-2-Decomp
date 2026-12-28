@@ -3,6 +3,29 @@
 
 #include "gamma_hunter_actions.h"
 
+Vec3 D_006D6320 = { 0.0f, 0.0f, -75.0f };
+
+Vec3 D_006D6330 = { 0.0f, 0.0f, -117.6f };
+
+Vec3 D_006D6340 = { 0.0f, 0.0f, -117.6f };
+
+/* Y and Z scales selected by the movement variant. */
+GammaScaleTable D_006D6360 = { {
+    { 1.0f, 1.0f },
+    { 0.75f, 5.0f / 3.0f },
+    { 1.8f, 1.0f },
+    { 1.55f, 5.0f / 3.0f },
+    { 2.5f, 1.0f },
+    { 2.5f, 5.0f / 3.0f },
+} };
+
+#ifndef VERSION_F2
+Vec3 D_006D6390 = { 0.0f, 20.0f, -50.0f };
+
+Vec3 D_006D63A0 = { 0.0f, 20.0f, 50.0f };
+#endif
+
+Vec3 D_006D63B0 = { 0.0f, 500.0f, 200.0f };
 
 /* When the gamma hunter touches a wall while following a route, probes the floor ahead and at its route goal and
    switches to step 6 (or step 7 at node 0xC in scenario 0x29, room 0xA) to cross into or out of water.

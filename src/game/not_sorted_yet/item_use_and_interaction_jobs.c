@@ -310,6 +310,107 @@ void refresh_single_actor_active_room_transition_candidate(Thing *t, s32 a);
 extern s32 D_00281DB4[];    /* 0 when the display draws half the lines */
 extern s32 D_00281DBC[];    /* the screen's width and height */
 extern s32 D_00281DC0[];
+
+u16 D_006D53E0[4][4] = {
+    { 133, 134, 135, 0xFFFF },
+    { 133, 134, 135, 136 },
+    { 122, 124, 0xFFFF, 0xFFFF },
+    { 133, 134, 135, 0xFFFF },
+};
+
+f32 D_006D5400[4][6] = {
+    { 0.6f, 1.0f, 0.95f, 1.0f, 0.7f, 1.0f },
+    { 0.5f, 1.0f, 0.6f, 0.6f, 0.45f, 0.8f },
+    { 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f },
+    { 0.6f, 1.0f, 0.6f, 0.6f, 0.45f, 0.8f },
+};
+
+s8 D_006D5460[32] = {
+    -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    2, 0, 0,
+};
+
+#ifndef VERSION_F2
+f32 D_006D5E00[5][3] = {
+    { 9950.0f, 360.0f, 12428.0f },
+    { 8274.0f, 170.0f, 13700.0f },
+    { 7635.0f, 1240.0f, 9197.0f },
+    { 10235.0f, 260.0f, 13012.0f },
+    { 9154.0f, 660.0f, 12248.0f },
+};
+
+s16 D_006D5E40[8] = {
+    -16384, -32768, -16384, 16384, 0, 0, 0, 0,
+};
+
+s32 D_006D5E50[8] = {
+    4, 3, 189, 4, 4, -1, 0, 0,
+};
+
+Vec3 D_006D66D0 = {
+    4400.0f, -3600.0f, 8730.0f,
+};
+
+Delays16 D_006D66E0 = {
+    { 0, 0, 0, 450, 600, 750, 900, 1350 },
+};
+
+u8 D_006DC3D0[16] = {
+    0x10, 0, 0, 0, 0xF5, 0, 0xF5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+#endif
+
+#ifndef VERSION_F2
+void Eff_PlaySoundCrossHeight();
+void Task_PlaySoundAtFollowedPart();
+void below_freezing_play_ambient_sound();
+void below_freezing_play_fixed_sound();
+void below_freezing_play_flag_sounds();
+void below_freezing_play_kind16_sound();
+void below_freezing_play_low_param_sound();
+void below_freezing_play_yaw_limit_sound();
+void below_freezing_reserve_side_sound();
+void below_freezing_wait_for_event_sound();
+void emit_random_sound_below_height();
+void hive_play_ambient_sound();
+void hive_play_height_sound();
+void repeat_npc_sound();
+void tick_position_sounds();
+void update_periodic_sound_effect();
+void update_z_crossing_sound_effect();
+#endif
+
+#ifndef VERSION_F2
+/* Hellfire */
+void *D_006D4F20[8] = {
+    (void *)update_periodic_sound_effect, (void *)update_z_crossing_sound_effect, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
+/* Outbreak */
+void *D_006DA3A0[8] = {
+    (void *)repeat_npc_sound, (void *)emit_random_sound_below_height, (void *)tick_position_sounds, NULL, NULL, NULL,
+    NULL, NULL,
+};
+
+/* Below Freezing Point */
+void *D_006FD720[10] = {
+    (void *)below_freezing_play_yaw_limit_sound, (void *)below_freezing_play_ambient_sound,
+    (void *)below_freezing_play_kind16_sound, (void *)below_freezing_play_low_param_sound,
+    (void *)below_freezing_play_flag_sounds, (void *)below_freezing_play_fixed_sound,
+    (void *)below_freezing_reserve_side_sound, (void *)below_freezing_wait_for_event_sound, NULL, NULL,
+};
+
+/* The Hive */
+void *D_006FD7C0[8] = {
+    (void *)hive_play_height_sound, (void *)hive_play_ambient_sound, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
+/* Decisions, Decisions */
+void *D_00707F30[8] = {
+    (void *)Eff_PlaySoundCrossHeight, (void *)Task_PlaySoundAtFollowedPart, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+#endif
+
 /* Appends the packet that draws one sprite of the map texture and returns where the next one goes.
    Both games. */
 #ifdef NON_MATCHING /* register allocation: the sprite's corner and texture corner are computed into other registers */

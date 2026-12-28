@@ -7,6 +7,11 @@
 #include "enums/actor_type.h"
 #include "effects_of_hits_and_sprays_f2.h"
 
+SplashingBone D_0074EDA0[5] = {
+    {3, 0.0f, 190.0f, {3.0f, 3.0f, 3.0f}}, {8, 0.0f, 70.0f, {1.0f, 1.0f, 1.0f}},  {12, 0.0f, 70.0f, {1.0f, 1.0f, 1.0f}},
+    {24, 0.0f, 70.0f, {1.0f, 1.0f, 1.0f}}, {27, 0.0f, 70.0f, {1.0f, 1.0f, 1.0f}},
+};
+
 /* Shows a hit: its effect at one of four bones picked by the hit's motion, turned to who did it.
    Runs when tick_related_actor_facing_motion, Char_DieFromAttackA, Char_DieFromAttackB and 15 more call it.
    Name: worked out from what it does.

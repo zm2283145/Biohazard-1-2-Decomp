@@ -8,6 +8,8 @@
 #include "dog_chase_and_lunge_f2.h"
 #include "enums/act_dog.h"
 
+Vec3 D_006DA988 __attribute__((aligned(8))) = { 0.0f, 0.0f, -170.0f };
+
 /* Its value as it is: the original adds two of the three sums in the other order.
    File 2 only. */
 static inline f32 Identity_F32(f32 x) {

@@ -142,6 +142,58 @@ s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *p
 void seed_record_route_work_timer(EnemySet *rec, u8 *place);
 void write_record_position_flags(EnemySet *rec, f32 *pos, s32 a, s32 b);
 
+#ifndef VERSION_F2
+u32 D_006D7230[16] = {
+    0x000022CFU, 0x00000000U, 0x00003216U, 0x000022CFU, 0x00000000U, 0x00003216U, 0x000022CFU, 0x00000000U,
+    0x00003216U, 0x000022CFU, 0x00000000U, 0x00003218U, 0x000022CFU, 0x00000000U, 0x00003218U, 0x00000000U,
+};
+
+SpawnRow *D_006D7270[48] = {
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+    (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230, (SpawnRow *)D_006D7230,
+};
+
+u8 D_006FC630[16] = {
+    8, 16, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_006FC640[16] = {
+    8, 16, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_006FC650[16] = {
+    8, 16, 255, 255, 24, 32, 48, 255, 255, 255, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_006FC660[16] = {
+    255, 16, 8, 24, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_006FC670[16] = {
+    8, 16, 40, 255, 255, 255, 255, 24, 32, 48, 0, 0, 0, 0, 0, 0,
+};
+
+u8 * D_006FC680[42] = {
+    D_006FC630, D_006FC630, D_006FC640, D_006FC630, D_006FC630, D_006FC630,
+    D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630,
+    D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630,
+    D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630,
+    D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC650, D_006FC630,
+    D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC660,
+    D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC630, D_006FC670,
+};
+#endif
+
 /* Picks the next step (o's byte 0x18) for an enemy set entry that is not enabled (8), marked by bits 1 and 2 of 0x45
    (0x14 to 0x16) or free to walk (its route is set, and step 0xA when D_0048BF88 is set); returns 0.
    File 1 only. */

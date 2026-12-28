@@ -17,6 +17,65 @@ extern void (*jtbl_006DBC30[])(Thing *t);
 extern void (*jtbl_006DBC50[])(Thing *t);
 extern void (*jtbl_006DBC80[])(Thing *t);
 
+#ifndef VERSION_F2
+void Licker_DropInStep();
+void Licker_FadeOutStep();
+void Licker_FallDownStep(Enemy *t);
+void Licker_FallFromSurfaceStep();
+void Licker_Flinch(Enemy *t);
+void Licker_HiddenSignalStep();
+void Licker_HideStep();
+void Licker_HoldTargetStep();
+void Licker_KnockedOffSurfaceStep();
+void Licker_LieDownStep();
+void Licker_LieOtherSideStep();
+void Licker_LieStep();
+void Licker_MeleeAttackStep(Enemy *t);
+void Licker_PounceStep();
+void Licker_ReachForTargetStep();
+void Licker_RecoilAndFall();
+void Licker_RecoilFallStep();
+void Licker_RecoilStep();
+void Licker_ReturnFromHidingStep();
+void Licker_WaitToComeOutStep(Enemy *t);
+void Licker_WalkInStep();
+void tick_actor_61c3e0_primary_four_motion2a();
+void tick_actor_61c3e0_primary_four_motion2b();
+void tick_actor_61c3e0_primary_four_motion2e();
+void tick_actor_61c3e0_primary_four_motion2f();
+#endif
+
+#ifndef VERSION_F2
+/* Attacks. */
+void (*jtbl_006DBC20[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Licker_MeleeAttackStep, (void (*)(Enemy *t))Licker_ReachForTargetStep,
+    (void (*)(Enemy *t))Licker_PounceStep, (void (*)(Enemy *t))Licker_HoldTargetStep,
+};
+
+/* After a hit. */
+void (*jtbl_006DBC30[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Licker_Flinch, (void (*)(Enemy *t))Licker_RecoilStep,
+    (void (*)(Enemy *t))Licker_RecoilFallStep, (void (*)(Enemy *t))Licker_KnockedOffSurfaceStep,
+    (void (*)(Enemy *t))Licker_FallFromSurfaceStep, (void (*)(Enemy *t))Licker_RecoilAndFall,
+};
+
+/* Down. */
+void (*jtbl_006DBC50[9])(Enemy *t) = {
+    (void (*)(Enemy *t))Licker_FallDownStep, (void (*)(Enemy *t))tick_actor_61c3e0_primary_four_motion2a,
+    (void (*)(Enemy *t))tick_actor_61c3e0_primary_four_motion2b, (void (*)(Enemy *t))Licker_LieStep,
+    (void (*)(Enemy *t))Licker_LieDownStep, (void (*)(Enemy *t))tick_actor_61c3e0_primary_four_motion2e,
+    (void (*)(Enemy *t))tick_actor_61c3e0_primary_four_motion2f, (void (*)(Enemy *t))Licker_LieOtherSideStep,
+    (void (*)(Enemy *t))Licker_FadeOutStep,
+};
+
+/* Hidden. */
+void (*jtbl_006DBC80[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Licker_WaitToComeOutStep, (void (*)(Enemy *t))Licker_ReturnFromHidingStep,
+    (void (*)(Enemy *t))Licker_DropInStep, (void (*)(Enemy *t))Licker_WalkInStep,
+    (void (*)(Enemy *t))Licker_HiddenSignalStep, (void (*)(Enemy *t))Licker_HideStep,
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_steps_f2.c. */
 /* Action 2 (attacking): shows the licker at full colour on its first frame and runs the step in act[1].
    File 1 only. */

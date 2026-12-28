@@ -3,6 +3,16 @@
 
 #include "scissortail.h"
 
+#ifndef VERSION_F2
+Vec3 D_006DE790 = { 0.0f, 50.0f, 60.0f };
+
+Vec3 D_006DE7A0 = { 0.0f, 0.0f, 101.0f };
+
+Vec3 D_006DE7D0 = { 0.0f, 0.0f, 200.0f };
+#endif
+
+Vec3 D_006DE720 __attribute__((aligned(8))) = { 0.0f, -100.0f, 0.0f };
+
 #ifdef VERSION_F1
 /* Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000
    of the opposite direction, before entering action 1, step 10 or 11.

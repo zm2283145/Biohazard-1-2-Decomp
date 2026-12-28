@@ -38,7 +38,6 @@ s32 Grid_ShortenSegment(
 s32 Thing_PickTarget(Thing *t, s32 a);
 
 extern f32 D_00239CB0;
-extern Vec3 D_006DBDA0;
 extern void (*D_0071D880[])(Thing *);
 void activate_actor_animation_track_banks(Thing *t);
 void Licker_ChooseNextAction(Thing *t);
@@ -52,6 +51,37 @@ s16 S16_ClampAbs(s16 v, s16 limit);
 void Licker_LeaveRestingPoseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
+
+Vec3 D_006DBDA0 = { 0.0f, 0.0f, 1.0f };
+
+void Licker_ChangeSurfaceStep();
+void Licker_ChaseRunStep(Enemy *t);
+void Licker_ChaseWalkStep(Enemy *t);
+void Licker_CrouchWaitStep();
+void Licker_GlideToSavedPointStep();
+void Licker_IdleStep();
+void Licker_IdleThenChooseStep();
+void Licker_JumpDownStep();
+void Licker_LookAroundStep();
+void Licker_SideStepTurnRepeatStep();
+void Licker_SideStepTurnStep();
+void Licker_TurnToFaceTargetStep();
+void Licker_TurnToSurface();
+void Licker_WalkOntoCeilingStep();
+void Licker_WalkRouteStep();
+void tick_spin_in_place();
+
+/* Movement. */
+void (*D_0071D880[16])(Enemy *) = {
+    (void (*)(Enemy *))Licker_IdleStep, (void (*)(Enemy *))Licker_WalkRouteStep,
+    (void (*)(Enemy *))Licker_LookAroundStep, (void (*)(Enemy *))tick_spin_in_place,
+    (void (*)(Enemy *))Licker_TurnToFaceTargetStep, (void (*)(Enemy *))Licker_ChaseWalkStep,
+    (void (*)(Enemy *))Licker_ChaseRunStep, (void (*)(Enemy *))Licker_SideStepTurnStep,
+    (void (*)(Enemy *))Licker_IdleThenChooseStep, (void (*)(Enemy *))Licker_SideStepTurnRepeatStep,
+    (void (*)(Enemy *))Licker_CrouchWaitStep, (void (*)(Enemy *))Licker_JumpDownStep,
+    (void (*)(Enemy *))Licker_ChangeSurfaceStep, (void (*)(Enemy *))Licker_TurnToSurface,
+    (void (*)(Enemy *))Licker_WalkOntoCeilingStep, (void (*)(Enemy *))Licker_GlideToSavedPointStep,
+};
 
 /* match: the identity wrapper keeps the compiler's operand order of the vertical and depth position adds.
    File 2 only. */

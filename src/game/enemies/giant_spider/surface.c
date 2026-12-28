@@ -13,6 +13,21 @@ s16 GiantSpider_GetYawToPoint(Enemy *t, f32 *target);
 s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
+/* Ends and starts of the four wall traces. */
+SpiderTraces D_006FD190 = { {
+    { 1000.0f, 0.0f, 0.0f },
+    { -1000.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1000.0f },
+    { 0.0f, 0.0f, -1000.0f },
+} };
+
+SpiderTraces D_006FD1C0 = { {
+    { -100.0f, 0.0f, 0.0f },
+    { 100.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, -100.0f },
+    { 0.0f, 0.0f, 100.0f },
+} };
+
 /* Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the
    wall normal and hit point when requested, and returns the heading turn to it.
    Both games. */

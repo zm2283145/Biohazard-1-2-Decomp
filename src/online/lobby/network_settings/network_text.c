@@ -2727,6 +2727,16 @@ u32 D_005F7F80[4] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u32 D_005E55E0[4] = {
+    (u32)D_005F6BB0, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+u32 D_005E6A90[4] = {
+    (u32)D_005F7F80, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
 /* Where a page's text goes. */
 
 /* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end.

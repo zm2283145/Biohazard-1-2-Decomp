@@ -71,7 +71,6 @@ typedef struct {
     u8 pad0[0xC60];
     Vec3 nav;
 } NavView;
-extern s16 D_006E5330[];
 extern s8 D_006E5230[];
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
@@ -103,6 +102,112 @@ void Enemy_ClearAndSendEvent(Thing *t, s32 a);
 void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 frame);
 
 extern EnemySet gEnemySets[];
+
+void f2_func_0067C2D0(Enemy *t);
+void func_0067C1C0(Enemy *t);
+void func_0067C260(Enemy *t);
+void func_0067C340();
+void func_0067C3A0();
+
+/* Heading offsets when the zombie has a clear path to its target. */
+s16 D_006E5330[8] = { 0, 0, 0, 0, 0x1000, 0x1000, -0x1000, -0x1000 };
+
+void (*jtbl_00726BE0[5])(Enemy *) = {
+    (void (*)(Enemy *))func_0067C1C0, (void (*)(Enemy *))func_0067C260, (void (*)(Enemy *))f2_func_0067C2D0,
+    (void (*)(Enemy *))func_0067C340, (void (*)(Enemy *))func_0067C3A0,
+};
+
+extern unsigned char func_005E78B0[];
+void Enemy45_DoorRecheck(Enemy *t);
+void Enemy45_DoorWaitStart(Enemy *t);
+void Enemy45_OpenDoorStart();
+void Enemy45_TurnToDoor(Enemy *t);
+void Enemy45_WalkToDoor();
+void Enemy45_WalkToDoorStart();
+void Zombie_DropOnFlag();
+void Zombie_DropToFloor();
+void Zombie_EndActionStep();
+void Zombie_EnterHoldPose();
+void Zombie_FadeOutAfterMotions();
+void Zombie_HideThenGetUp();
+void Zombie_HideThenWalkAndGetUp();
+void Zombie_IdleUntilSetReleased();
+void Zombie_LieThenStart(Enemy *t);
+void Zombie_LieThenStartOtherPose(Enemy *t);
+void Zombie_RunMotionChain();
+void Zombie_SetFlagAndLeave();
+void Zombie_ShowAndWalk();
+void Zombie_StandThenRaiseFlag();
+void Zombie_StandThenStart();
+void Zombie_StayHidden(ActorF2 *a);
+void Zombie_WaitForEventThenLeave();
+void Zombie_WaitForRelease();
+void Zombie_WaitForSetThenDown();
+void Zombie_WaitForSetThenDownVariant();
+void Zombie_WaitForSetThenGetUp();
+void Zombie_WaitForSetThenReach();
+void Zombie_WaitForSetThenStand();
+void Zombie_WaitForSetThenWalk();
+void Zombie_WaitHiddenThenLieStill(Enemy *t);
+void Zombie_WaitStandingThenWalkIn();
+void Zombie_WaitThenAppear();
+void Zombie_WaitThenAttackIn();
+void Zombie_WaitThenDropIn();
+void Zombie_WaitThenEnterByDoor();
+void Zombie_WaitThenSlowWalkIn();
+void Zombie_WaitThenWalkIn();
+void Zombie_WalkToRoutePoint();
+void advance_substep_and_start_tracks();
+void func_005E6CB0();
+void func_005E7CA0(Enemy *t);
+void func_005E7D40();
+void func_005E7DB0(Enemy *t);
+void func_005E7E20(Enemy *t);
+void func_0067F170();
+void func_0067F330();
+void func_0067F4E0();
+void func_0067FE80();
+void func_0067FE90();
+void func_0067FEE0();
+void func_006825F0();
+void func_006829C0(Enemy *t);
+
+/* Door sequence while down. */
+void (*D_0071CDE0[13])(Enemy *t) = {
+    (void (*)(Enemy *t))advance_substep_and_start_tracks, (void (*)(Enemy *t))Enemy45_TurnToDoor,
+    (void (*)(Enemy *t))func_005E78B0, (void (*)(Enemy *t))Enemy45_OpenDoorStart, (void (*)(Enemy *t))func_005E6CB0,
+    (void (*)(Enemy *t))Enemy45_DoorWaitStart, (void (*)(Enemy *t))func_005E7CA0, (void (*)(Enemy *t))func_005E7D40,
+    (void (*)(Enemy *t))func_005E7DB0, (void (*)(Enemy *t))func_005E7E20, (void (*)(Enemy *t))Enemy45_DoorRecheck,
+    (void (*)(Enemy *t))Enemy45_WalkToDoorStart, (void (*)(Enemy *t))Enemy45_WalkToDoor,
+};
+
+/* Waiting and entering. */
+void (*D_007266B0[50])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_IdleUntilSetReleased, (void (*)(Enemy *))Zombie_IdleUntilSetReleased,
+    (void (*)(Enemy *))Zombie_WaitThenEnterByDoor, (void (*)(Enemy *))Zombie_WaitForRelease,
+    (void (*)(Enemy *))Zombie_WaitForSetThenGetUp, (void (*)(Enemy *))Zombie_WaitForSetThenDown,
+    (void (*)(Enemy *))Zombie_WaitForSetThenStand, (void (*)(Enemy *))Zombie_WaitForSetThenDownVariant,
+    (void (*)(Enemy *))func_0067F170, (void (*)(Enemy *))func_0067F330, (void (*)(Enemy *))func_0067F4E0,
+    (void (*)(Enemy *))Zombie_SetFlagAndLeave, (void (*)(Enemy *))Zombie_WaitForSetThenWalk,
+    (void (*)(Enemy *))Zombie_WaitForSetThenReach, (void (*)(Enemy *))Zombie_WaitThenWalkIn,
+    (void (*)(Enemy *))func_0067FE80, (void (*)(Enemy *))func_0067FE90, (void (*)(Enemy *))Zombie_StayHidden,
+    (void (*)(Enemy *))func_0067FEE0, (void (*)(Enemy *))Zombie_WaitThenAppear,
+    (void (*)(Enemy *))Zombie_HideThenGetUp, (void (*)(Enemy *))Zombie_RunMotionChain,
+    (void (*)(Enemy *))Zombie_EnterHoldPose, (void (*)(Enemy *))Zombie_ShowAndWalk,
+    (void (*)(Enemy *))Zombie_WaitForEventThenLeave, (void (*)(Enemy *))Zombie_WaitStandingThenWalkIn,
+    (void (*)(Enemy *))Zombie_WaitHiddenThenLieStill, (void (*)(Enemy *))Zombie_WalkToRoutePoint,
+    (void (*)(Enemy *))Zombie_DropOnFlag, (void (*)(Enemy *))Zombie_WaitThenSlowWalkIn,
+    (void (*)(Enemy *))Zombie_FadeOutAfterMotions, (void (*)(Enemy *))Zombie_EndActionStep,
+    (void (*)(Enemy *))Zombie_DropToFloor, (void (*)(Enemy *))Zombie_HideThenWalkAndGetUp,
+    (void (*)(Enemy *))Zombie_WaitThenDropIn, (void (*)(Enemy *))Zombie_WaitThenAttackIn,
+    (void (*)(Enemy *))Zombie_StandThenRaiseFlag, (void (*)(Enemy *))Zombie_StandThenStart,
+    (void (*)(Enemy *))Zombie_LieThenStart, (void (*)(Enemy *))Zombie_LieThenStartOtherPose,
+    (void (*)(Enemy *))func_006825F0, (void (*)(Enemy *))func_006829C0, (void (*)(Enemy *))Zombie_EndActionStep,
+    (void (*)(Enemy *))Zombie_EndActionStep, (void (*)(Enemy *))Zombie_EndActionStep,
+    (void (*)(Enemy *))Zombie_EndActionStep, (void (*)(Enemy *))Zombie_EndActionStep,
+    (void (*)(Enemy *))Zombie_EndActionStep, (void (*)(Enemy *))Zombie_EndActionStep,
+    (void (*)(Enemy *))Zombie_EndActionStep,
+};
 
 /* File 2 only. */
 static inline s32 IdS32(s32 v) {

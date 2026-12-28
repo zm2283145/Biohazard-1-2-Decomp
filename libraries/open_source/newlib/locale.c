@@ -9,15 +9,19 @@
 #include "cri/string_2.h"
 #include "libc/newlib_locale.h"
 
-extern char empty_locale[];
-extern struct lconv lconv;
+char empty_locale[] = "";
 
-char C_locale[16] = {
-    67, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 25, 0, 0, 0,
-};
+char D_00219588[] = ".";
 
-unsigned int D_00219548[2] = {
-    0x00000043U, 0x00000000U,
+char C_locale[] = "C";
+
+char D_00219548[] = "C";
+
+/* The C locale: a point for decimals, no separators or currency, 127 (CHAR_MAX) for "not stated". */
+struct lconv lconv = {
+    D_00219588, empty_locale, empty_locale, empty_locale, empty_locale,
+    empty_locale, empty_locale, empty_locale, empty_locale, empty_locale,
+    127, 127, 127, 127, 127, 127, 127, 127,
 };
 
 // src: DW4 src/newlib/locale.c _setlocale_r

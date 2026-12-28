@@ -3,6 +3,10 @@
 
 #include "gamma_hunter_actions.h"
 
+GammaMotionPair D_006D62F0 = { { { 1, 2 }, { 3, 3 } } };
+
+Vec3 D_006D6350 = { 0.0f, 0.0f, -75.0f };
+
 /* Cycles between the gamma hunter's base idle motion and the alternate motion pair in D_006D62F0 until its loop count
    runs out or it picks a target.
    Both games. */

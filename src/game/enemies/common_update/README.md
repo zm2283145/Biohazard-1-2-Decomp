@@ -174,14 +174,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `EnemyMsg_ApplyStepAndTiltB` | Applies a message with an enemy's step, its place, how it leans and both of its interests |
 | `EnemyMsg_ApplyStepAndGoal` | Applies a message with an enemy's step, its timer, its place and the point it goes to, and what types 33, 41 and 43 add |
 
-### [enemy_handlers_f1.c](enemy_handlers_f1.c)
-
-**File 1 only.**
-
-### [enemy_handlers_f2.c](enemy_handlers_f2.c)
-
-**File 2 only.**
-
 ### [enemy_hit_and_pose_messages_f2.c](enemy_hit_and_pose_messages_f2.c)
 
 **File 2 only.**
@@ -386,16 +378,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `by_side` | Picks a number by whether the zombie holds the character from the front or from behind |
 | `Char_HeldByZombie` | Action 5, step 1: a zombie has hold of the character |
-
-### [knockdown_f1.c](knockdown_f1.c)
-
-**File 1 only.**
-
-### [knockdown_f2.c](knockdown_f2.c)
-
-**File 2 only.**
-
-### [paired_offsets.c](paired_offsets.c)
 
 ### [paired_offsets_f2.c](paired_offsets_f2.c)
 

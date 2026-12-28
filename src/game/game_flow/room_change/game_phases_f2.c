@@ -29,9 +29,7 @@
 
 /* GAME.BIN, File 2: functions between 0x5C0000 and 0x640000. Those under NON_MATCHING behave like the original but do
    not match yet. */
-extern char D_007526E0[];
 
-extern char D_00752700[];
 void prepare_stream_channel_afs_start(s32 n, s32 byId, s32 file, s32 ptid);
 s32 sprintf(char *buf, const char *fmt, ...);
 s32 func_1D6FA0(s32 at);
@@ -40,6 +38,10 @@ void func_1AEDF0(void);
 void release_room_resources(void);
 void func_1B7A10(void);
 void flPS2VramFullClear(void);
+
+char D_007526E0[32] = "\144\145\155\157\134\163\045\060\062\144\060\061\060\060\141\056\141\144\170";
+
+char D_00752700[32] = "\144\145\155\157\134\163\045\060\062\144\060\060\060\060\141\056\141\144\170";
 
 /* File 2 behaviour drafts: readable C that does what the original does but is not byte-identical. Build with
    -DNON_MATCHING to compile them; the matching build ignores them. */

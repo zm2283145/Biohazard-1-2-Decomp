@@ -87,7 +87,7 @@ s32 vsprintf(char *buf, const char *fmt, va_list ap);
 void draw_debug_text(char *s);
 extern char D_0029B480[];
 extern char D_0029BC80[];
-extern u8 D_00239F68[2]; /* the debug text's font sizes (width, height) */
+extern u8 D_00239F68[]; /* the debug text's font sizes (width, height) */
 extern u8 D_00239F69[2];
 extern char D_0029C480[];
 
@@ -95,6 +95,10 @@ AxisLine D_00216930[3] = {
     {{1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
     {{0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
     {{0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f}},
+};
+
+u8 D_00239F68[8] = {
+    8, 8, 8, 0x10, 0x10, 0x10, 0x40, 6,
 };
 
 /* The per-frame system step: on the first call it sets the system up, after that it runs once a frame.

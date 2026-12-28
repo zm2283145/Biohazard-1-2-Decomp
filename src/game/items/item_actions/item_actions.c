@@ -18,7 +18,6 @@
 extern char D_0070E550[];
 extern u8 gRoomItemId[];
 char *get_item_use_rejection_text_unchecked(s32 i);
-extern u8 D_006D8AB0[][8];
 extern u8 (*D_006D8B30[])(DrawObjFull *o, u8 *p);
 
 s32 is_session_submode_1_or_2(void);
@@ -49,6 +48,61 @@ void ItemSlot_RemoveObj(s32 i);
 s32 regroup_active_auxiliary_resource_list_and_return_count_candidate(s8 index);
 s8 remove_resource_id_and_regroup_auxiliary_list_candidate(s8 index, s8 id);
 u8 Char_GetItemPlace(DrawObjFull *o, u8 slot);
+
+u8 D_006D8AB0[16][8] = {
+    { 0, 0, 0, 0, 0, 0, 0, 0 }, { 2, 4, 6, 0, 0, 0, 0, 0 }, { 1, 3, 4, 6, 0, 0, 0, 0 },
+    { 1, 4, 6, 0, 0, 0, 0, 0 }, { 4, 6, 0, 0, 0, 0, 0, 0 }, { 2, 4, 6, 0, 0, 0, 0, 0 },
+    { 1, 3, 0, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0, 0, 0 }, { 2, 0, 0, 0, 0, 0, 0, 0 },
+    { 4, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0 }, { 2, 4, 0, 0, 0, 0, 0, 0 },
+    { 2, 4, 1, 6, 0, 0, 0, 0 }, { 7, 4, 6, 0, 0, 0, 0, 0 }, { 4, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+
+#ifndef VERSION_F2
+s32 func_005C2370(void);
+
+s32 guard_mode_seven(Character *o, s32 a);
+
+s32 handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate(Character *o, u8 *m);
+
+s32 sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate(Character *o, u8 *item);
+
+s32 sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate();
+#endif
+s32 func_005C35C0(void *unused, u8 *p);
+s32 start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate();
+#ifdef VERSION_F2
+s32 func_005C6CD0();
+
+s32 func_005C6DD0();
+
+s32 func_005C8220();
+void func_005C7120();
+void func_005C79B0();
+void sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate();
+#endif
+
+#ifdef VERSION_F2
+u8 (*D_006D8B30[8])(Character *o, u8 *p) = {
+    (u8 (*)(Character *o, u8 *p))func_005C6CD0,
+    (u8 (*)(Character *o, u8 *p))start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,
+    (u8 (*)(Character *o, u8 *p))func_005C6DD0, (u8 (*)(Character *o, u8 *p))func_005C7120,
+    (u8 (*)(Character *o, u8 *p))func_005C79B0, (u8 (*)(Character *o, u8 *p))func_005C35C0,
+    (u8 (*)(Character *o, u8 *p))sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate,
+    (u8 (*)(Character *o, u8 *p))func_005C8220,
+};
+#else
+u8 (*D_006D8B30[8])(Character *o, u8 *p) = {
+    (u8 (*)(Character *o, u8 *p))func_005C2370,
+    (u8 (*)(Character *o, u8 *p))start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,
+    (u8 (*)(Character *o, u8 *p))handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate,
+    (u8 (*)(Character *o, u8 *p))sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate,
+    (u8 (*)(Character *o, u8 *p))handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate,
+    (u8 (*)(Character *o, u8 *p))func_005C35C0,
+    (u8 (*)(Character *o, u8 *p))sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate,
+    (u8 (*)(Character *o, u8 *p))guard_mode_seven,
+};
+#endif
 
 /* Copies the message that tells why an item cannot be used into a shared buffer (a different one for item 0x3201)
    and returns it.

@@ -35,11 +35,9 @@ extern ObjC4 *D_00386410[0x80];
 extern Thing *D_003937A0[0x40];
 extern s32 D_0023BD8C;
 extern s32 gZoneList;
-extern f32 D_006D6CF0[];
 
 Obj250L *Effect_SpawnSurfaceEffect(Thing *t, s32 kind, f32 *pos);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
-extern s32 D_0071A350[];
 void Effect_UpdateSimple(Obj250L *e);
 Obj250L *Effect_Spawn();
 void Effect_SetDefaultTint(Obj250L *p);
@@ -51,10 +49,6 @@ s32 Char_DropHeldItems(DrawObjFull *o, s32 a);
 extern DrawObjFull *gNpcList;
 void func_00637630(DrawObjFull *o);
 void Enemy_MoveAllOntoFloor(void);
-extern void *D_0074ECF0[];
-extern void *D_00750ED0[];
-extern void *D_0074FDC0[];
-extern void *D_00750440[];
 extern void *D_24A628[];
 extern void *D_0076AE20[];
 void Effect_FreePartsAndSlotBF2(s32 sound);
@@ -149,6 +143,85 @@ void func_0059D490(void *o, u8 model);
 s32 Char_TakeMotionChange(DrawObjFull *o);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
+
+void Enemy_RaiseEventFlagWhenTimeUp();
+void Enemy_StepOrDieByHealth(Enemy *t);
+void Enemy_TickWaitAsRoomOwner();
+void func_00550EC0();
+
+void (*D_007173F0[4])(Enemy *) = {
+    (void (*)(Enemy *))func_00550EC0, (void (*)(Enemy *))Enemy_StepOrDieByHealth,
+    (void (*)(Enemy *))Enemy_TickWaitAsRoomOwner, (void (*)(Enemy *))Enemy_RaiseEventFlagWhenTimeUp,
+};
+
+f32 D_006D6CF0[8] = {
+    20.0f, 80.0f, 180.0f, 300.0f, 400.0f, 0.0f,
+    0.0f, 0.0f,
+};
+
+s32 D_0071A350[8] = {
+    51, 52, 54, 55, 56, 57, 46, 0,
+};
+
+extern unsigned char func_006F7A10[];
+extern unsigned char func_006F7B90[];
+extern unsigned char func_006FD720[];
+extern unsigned char func_006FD9D0[];
+extern unsigned char func_0070B170[];
+extern unsigned char func_00713770[];
+void Crow_ClimbAwayStepF2();
+void Crow_DescendAndLand();
+void Crow_DropAndTakeOff();
+void Crow_GlideToSentPose();
+void Crow_IdlePeckOrLook();
+void Crow_MoveStep0F2();
+void Crow_MoveStep1F2();
+void Crow_MoveStep2F2();
+void Crow_MoveStep3F2();
+void Crow_MoveStep4F2();
+void Crow_MoveStep6F2();
+void Crow_TakeOffStepF2();
+void Task_StartRoomSoundA();
+void Task_StartRoomSoundB();
+void Task_StartTableEffect();
+void func_005B66F0();
+void func_005B71A0();
+void func_006F7F80();
+void func_00713A40();
+void start_room_scenario_sound();
+
+/* Moving and attacking. */
+void (*D_0071A190[14])(Enemy *t) = {
+    (void (*)(Enemy *t))Crow_MoveStep0F2, (void (*)(Enemy *t))Crow_MoveStep1F2, (void (*)(Enemy *t))Crow_MoveStep2F2,
+    (void (*)(Enemy *t))Crow_MoveStep3F2, (void (*)(Enemy *t))Crow_MoveStep4F2,
+    (void (*)(Enemy *t))Crow_IdlePeckOrLook, (void (*)(Enemy *t))Crow_MoveStep6F2,
+    (void (*)(Enemy *t))Crow_TakeOffStepF2, (void (*)(Enemy *t))func_005B66F0,
+    (void (*)(Enemy *t))Crow_DescendAndLand, (void (*)(Enemy *t))Crow_ClimbAwayStepF2,
+    (void (*)(Enemy *t))Crow_DropAndTakeOff, (void (*)(Enemy *t))func_005B71A0,
+    (void (*)(Enemy *t))Crow_GlideToSentPose,
+};
+
+/* End of the Road */
+void *D_0074ECF0[8] = {
+    (void *)func_006F7A10, (void *)func_006F7B90, (void *)func_006F7F80, (void *)Task_StartRoomSoundA, NULL, NULL,
+    NULL, NULL,
+};
+
+/* Desperate Times */
+void *D_0074FDC0[8] = {
+    (void *)func_006FD720, (void *)func_006FD9D0, (void *)Task_StartTableEffect, (void *)Task_StartRoomSoundB, NULL,
+    NULL, NULL, NULL,
+};
+
+/* Flashback */
+void *D_00750440[8] = {
+    (void *)func_0070B170, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+};
+
+/* Underbelly */
+void *D_00750ED0[3] = {
+    (void *)start_room_scenario_sound, (void *)func_00713770, (void *)func_00713A40,
+};
 
 /* Sets up a route for step 0: the usual way for variant 0, another way for variant 1. Returns its result, 0 for any
    other step or variant. One of two identical copies.

@@ -7,6 +7,63 @@
 #include "enums/character.h"
 #include "climb_and_press_jobs_f2.h"
 
+u16 D_007510D0[54][4] = {
+    {0, 0, 0, 0},
+    {3, 1, 0, 0},
+    {0, 0, 0, 0},
+    {3, 1, 2, 0},
+    {0, 0, 0, 0},
+    {0, 0, 2, 0},
+    {3, 1, 0, 0},
+    {3, 1, 0, 0},
+    {3, 1, 0, 0},
+    {0, 0, 0, 0},
+    {3, 1, 2, 0},
+    {0, 0, 0, 0},
+    {0, 0, 2, 0},
+    {0, 0, 2, 0},
+    {0, 2, 0, 0},
+    {3, 1, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 2, 0},
+    {3, 1, 0, 0},
+    {0, 0, 0, 0},
+    {3, 1, 2, 0},
+    {0, 0, 0, 0},
+    {0, 0, 2, 0},
+    {3, 1, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 2, 0},
+    {0, 0, 2, 0},
+    {3, 1, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 1, 0},
+    {0, 1, 0, 0},
+    {0, 0, 0, 2},
+    {0, 0, 0, 0},
+    {0x7770, 0xBCD6, 1, 0},
+    {0xFBB1, 0xBC0E, 2, 0},
+    {0xF998, 0xBC8E, 3, 0},
+    {0, 0, 6, 0},
+    {0, 0, 0xFFFF, 0xFFFF},
+    {0, 0, 0, 0},
+    {0, 0x4342, 1, 0},
+    {0, 0x4342, 61, 0},
+    {0x1284, 0xBF0E, 110, 0},
+    {0xF6BE, 0x3FB8, 113, 0},
+    {0x1284, 0xBF0E, 115, 0},
+    {0, 0, 0xFFFF, 0xFFFF},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+    {0, 0, 0, 0},
+};
+
 /* Has the player climb at a zone that no one else has claimed: he goes to the spot, climbs, and the zone's flag is set.
 
 extern union {
@@ -296,3 +353,10 @@ void Job_AskToResetSetCounter(Job *j) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char D_00751898[] = "%d";
+
+char D_007518A0[32] = "<p1><c7>%s<c2>%s<c7>%s";

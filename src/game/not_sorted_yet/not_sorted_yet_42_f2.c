@@ -23,12 +23,42 @@ void request_random_actor_sound_variant(DrawObjFull *o);
 void *Char_Get(u8 type, u8 n);
 s32 func_00346C50(const f32 *a, const f32 *b);
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
-extern u8 D_00718EE0[][8];
-extern u8 D_00718F50[][8];
-extern u8 D_00718FD0[][8];
-extern u8 D_00719020[][8];
-extern u8 D_007190C0[][8];
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
+
+u8 D_00718EE0[4][8] = {
+    {0x90, 0, 0, 0, 1, 0, 1, 0},
+    {0x90, 0, 0, 0, 2, 0, 2, 0},
+    {0x90, 0, 0, 0, 0x33, 0, 0x33, 0},
+    {0x90, 0, 0, 0, 0x34, 0, 0x34, 0},
+};
+
+u8 D_00718F50[4][8] = {
+    {0x90, 0, 0, 0, 1, 0, 1, 0},
+    {0x90, 0, 0, 0, 2, 0, 2, 0},
+    {0x90, 0, 0, 0, 0x33, 0, 0x33, 0},
+    {0x90, 0, 0, 0, 0x34, 0, 0x34, 0},
+};
+
+u8 D_00718FD0[4][8] = {
+    {0x90, 0, 0, 0, 1, 0, 1, 0},
+    {0x90, 0, 0, 0, 2, 0, 2, 0},
+    {0x90, 0, 0, 0, 0x33, 0, 0x33, 0},
+    {0x90, 0, 0, 0, 0x34, 0, 0x34, 0},
+};
+
+u8 D_00719020[4][8] = {
+    {0x90, 0, 0, 0, 1, 0, 1, 0},
+    {0x90, 0, 0, 0, 2, 0, 2, 0},
+    {0x90, 0, 0, 0, 0x33, 0, 0x33, 0},
+    {0x90, 0, 0, 0, 0x34, 0, 0x34, 0},
+};
+
+u8 D_007190C0[4][8] = {
+    {0x90, 0, 0, 0, 1, 0, 1, 0},
+    {0x90, 0, 0, 0, 2, 0, 2, 0},
+    {0x90, 0, 0, 0, 0x33, 0, 0x33, 0},
+    {0x90, 0, 0, 0, 0x34, 0, 0x34, 0},
+};
 
 /* Kills a character with an attack: turns it toward or away from the attacker, plays the motion its own table gives
    for that side, then drops its items and leaves it dead (action 4, step 4). Without an attacker it goes back to

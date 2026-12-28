@@ -6,6 +6,14 @@
 #include "common.h"
 #include "enemy_type_35_idle_f2.h"
 
+FiveFrames D_00717EE0 = {
+    { 0.0f, 5.0f, 8.0f, 12.0f, 15.0f },
+};
+
+EightMotions D_00717F00 = {
+    { 101, 102, 101, 103, 101, 102, 101, 104 },
+};
+
 /* Waits with a second motion that comes and goes over the first, with a sound now and then, and grabs a target that
    comes near on its left.
    Runs through a table of functions; no code calls it by name.

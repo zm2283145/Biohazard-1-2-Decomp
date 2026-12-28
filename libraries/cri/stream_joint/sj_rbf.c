@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sj_rbf.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/sj_rbf.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -89,6 +89,12 @@ const UUID sjrbf_uuid = {
 };
 
 void SJRBF_Error(void* obj, Sint32 ecode);
+
+#ifdef VERSION_F2
+Char8 D_002262A8[] = "\nSJ/PS2EE Ver.6.18 Build:Jul 28 2003 17:49:50\n";
+#else
+Char8 D_0021F6A8[] = "\nSJ/PS2EE Ver.6.18 Build:Jul 28 2003 17:49:50\n";
+#endif
 
 // src: SF3 src/anniversary/cri/libadxe/sj_rbf.c SJRBF_Init
 void SJRBF_Init()  {

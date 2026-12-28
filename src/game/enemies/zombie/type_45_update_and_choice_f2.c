@@ -8,6 +8,24 @@
 #include "type_45_update_and_choice_f2.h"
 #include "enums/act_zombie.h"
 
+u8 D_0071CD30[16] = {
+    0xB8, 0x0B, 0x53, 7, 6, 0, 0x60, 0xF0, 0xAD, 0xF8, 6, 0, 0, 0, 0, 0,
+};
+
+f32 D_0071CD40[3] = { 0.0f, 0.0f, -40.0f };
+
+Vec3 D_0071CD50 = {
+    0.0f, 0.0f, 5.0f,
+};
+
+Vec3 D_0071CD60 = {
+    0.0f, 0.0f, 50.0f,
+};
+
+Vec3 D_0071CD70 = {
+    0.0f, 0.0f, 5.0f,
+};
+
 /* Updates an enemy of type 45 for one frame: hits, the step of its action, movement, knockbacks and the message of the
    frame; when its set belongs in another room it leaves.
    Runs as entry 30 of the table that Placement_CreateRoomEnemies reads.

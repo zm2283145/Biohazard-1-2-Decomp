@@ -24,18 +24,3 @@ EnemyStep D_0071A2E0[8] = {
     tick_variant_f_turn_3,
     (EnemyStep)TentacleTip_GlideToSentPose,
 };
-
-/* Death. */
-EnemyStep D_006D8130[4] = {
-    (EnemyStep)TentacleTip_DieMotionA,
-    (EnemyStep)TentacleTip_DieMotionB,
-    TentacleTip_RecoilAndDie,
-    func_005BBE30,
-};
-
-/* Hidden. */
-EnemyStep D_006D8150[3] = {
-    TentacleTip_Respawn,
-    TentacleTip_DropAndEnterRoom,
-    variant_f_hide_and_suppress_motion_terminal_action_candidate,
-};

@@ -6,6 +6,12 @@
 #include "common.h"
 #include "use_at_spot_and_swing_f2.h"
 
+Vec3 D_007198D0 = {
+    7.0f,
+    149.0f,
+    40.0f,
+};
+
 /* Runs the use of an item at a spot, asking the server first when we play together. Returns 1 when it is over.
    Runs as entry 6 of the table that dispatch_selected_inventory_command reads.
    Name: worked out from what it does (first given by a fan's label list).

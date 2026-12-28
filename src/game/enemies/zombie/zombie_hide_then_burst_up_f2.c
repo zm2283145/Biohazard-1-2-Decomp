@@ -7,6 +7,9 @@
 #include "common.h"
 #include "zombie_hide_then_burst_up_f2.h"
 
+/* Rotate this offset by the zombie's heading before spawning the effect. */
+Vec3 D_00726C78 = {0.0f, 175.0f, 30.0f};
+
 /* Whether the target is near, by two distances that are kept apart.
    File 2 only. */
 static inline s32 near_target(ActorF2 *o, f32 a, f32 b) {

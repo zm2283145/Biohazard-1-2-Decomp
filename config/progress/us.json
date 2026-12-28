@@ -1,7 +1,7 @@
 {
-  "inputs": "d70857fce65d8302ada1cc56a80c587851f4ae09f4de5e1a4cd1dfc95a805f9f",
+  "inputs": "98e9bb329fe3baed3803ff183ead332a50a4fd1521810d1fb7ae1ec3e1ed3ac3",
   "tools": {
-    "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
+    "us_gameplay.py": "754375b35940ea1c4c8fde0503c65392ca3f1ec759898dd9c7eab9b3847c172b",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f5d4df183f3c8779241dc0e91107d0b9c2b81303aaa0af65dad3d03e1ca3802f",
     "region_progress.py": "3c6ddf4d21ffb7a88c3ff607fda71c9750709d941e57c78cacca0b9cc6a33b2b",
@@ -11,11 +11,11 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "dd7a36531effcb482f288d622df07b74add7e43adee065d960eb7c5f7c979564",
-    "objects": "ea66665432ce4752021dc0af899c25c2a2b10ceffbc11bea8d1fb5917afde0c4",
+    "audit": "8692ca23b7a35804690446a7ace1ba05efde2f008a98bd458fe84b10f6063268",
+    "objects": "6c5cc87b3d352bb758ee7a1315f0f4c4821c2ffdbafa21e4865b4b09ced78e45",
     "functions": "7001983a997c3ad0fa779d0b71f1f517d5ac655ffbb0b6f5e1a211599b8779fb",
-    "regional": "6e9585e92102ba022199ddb21b955a34099d506357a547f186d6301fede2ff9a",
-    "report": "dd5ec00b2085f98f8a42408eec8105eeb0ee275e85c518284cc9b5dcf5266114",
+    "regional": "aaee0ce9c6d32039325e75f12e9f7eb3021bc33f48755728e8c8d47a32e90577",
+    "report": "d5d7090b60d571858b000e85beaeabccbf62717f4a2722cd30f18f080ed52a59",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -513,9 +513,34 @@
         "size": 32
       },
       {
+        "name": "GamePhase_PlayMessage",
+        "address": 7598016,
+        "size": 24
+      },
+      {
         "name": "GamePhase_WaitForOnlinePlayers",
         "address": 7598048,
         "size": 32
+      },
+      {
+        "name": "GamePhase_ScenarioEnd",
+        "address": 7598192,
+        "size": 72
+      },
+      {
+        "name": "GamePhase_ScenarioEndOnline",
+        "address": 7598272,
+        "size": 84
+      },
+      {
+        "name": "ResultScreen_DrawPlayersDifficulty",
+        "address": 7599024,
+        "size": 24
+      },
+      {
+        "name": "ResultScreen_DrawStatsPage",
+        "address": 7599072,
+        "size": 48
       },
       {
         "name": "GamePhase_ShowResultsOnline",
@@ -1160,8 +1185,9 @@
       "Enemy_GetAngleToPlayerOrOverride",
       "Enemy_ScoreTargetInView",
       "GamePhase_LeaveGame",
+      "GamePhase_PlayMessage",
+      "GamePhase_ScenarioEndOnline",
       "GamePhase_ShowResults",
-      "GamePhase_ShowResultsOnline",
       "GamePhase_Start",
       "GamePhase_WaitForOnlinePlayers",
       "GameTask_RunPhase",
@@ -1188,6 +1214,11 @@
       "Net_RecvFlagMsg",
       "Player_Step",
       "Pose_LaunchArc",
+      "ResultScreen_DrawEventList",
+      "ResultScreen_DrawFrame",
+      "ResultScreen_DrawPlayersDifficulty",
+      "ResultScreen_DrawStatsPage",
+      "ResultScreen_RunOnline",
       "Room_FinishLoading",
       "Room_StepVariantEActor",
       "SaveNotice_Draw",
@@ -1209,6 +1240,7 @@
       "animate_z_rotation_child_using_split_curve_and_time_tables_candidate",
       "apply_resource_health_status_effects_and_local_followups_candidate",
       "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
+      "cache_ten_localized_resource_strings_in_bounded_slots_candidate",
       "collision_proxy_request_class_zero_actor",
       "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
       "copy_special_item_description",
@@ -1220,7 +1252,6 @@
       "draw_menu_page_five",
       "draw_options_screen",
       "draw_player_item_panel",
-      "find_room_message_block",
       "format_selected_item_text",
       "func_00547530",
       "func_005A5BA0",
@@ -1245,7 +1276,6 @@
       "initialize_or_restore_actor_slot_models",
       "instantiate_scene_global_color_program",
       "interpret_context_filtered_room_script",
-      "load_files_screen_data",
       "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
       "lookup_halfword_from_one_two_matching",
       "lookup_route_point_progress_byte",
@@ -1266,24 +1296,27 @@
       "set_remapped_model_slot_style_word",
       "set_window_text_en",
       "show_item_notice_lines",
+      "show_item_use_message",
       "show_local_player_obtained_item_text",
       "solve_two_link_model_constraint",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
+      "tick_upward_falling_pose_work",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
       "update_aligned_actor",
-      "update_item_text_task"
+      "update_item_text_task",
+      "update_suspend_screen"
     ]
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "a6dda79a30be865034fc7882775a767c0c2ae04320e0da70581dfd8a8d1d23a7",
-    "objects": "d1c5385032569d72d4d00501aed05c17212d02cbf8451cd645749166aa98b296",
+    "audit": "377f698c6a802c0351a464abe19b52874f804b262b53cac728a376e06a415cb7",
+    "objects": "d7f723e4b9c24d5e451ae31d9fadb4dc2546f6459cfbdadd38d754e6bcc8521d",
     "functions": "d5133430f9e49eb7a74dee28040f504a2ebce47627d07201b8347772dfb8e6ab",
-    "regional": "e64ce2fa1f1d2b69055d5704946a86b2f648eafbe06d16269f8c6800da6f3c26",
-    "report": "b3e6519bf46cb18413d9ea9fad962273949611d226b62243cf44bfe4f8ba592d",
+    "regional": "73c559630f85f7b70b56bfebf6dddc080dd1068dd0f20a1b88d00680fb785aa7",
+    "report": "0a437ea8da72c2dd5f5a6b7b2c2973c6a782c54805471f9d98ac55e2573450ed",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1781,9 +1814,34 @@
         "size": 32
       },
       {
+        "name": "GamePhase_PlayMessage",
+        "address": 7598784,
+        "size": 24
+      },
+      {
         "name": "GamePhase_WaitForOnlinePlayers",
         "address": 7598816,
         "size": 32
+      },
+      {
+        "name": "GamePhase_ScenarioEnd",
+        "address": 7598960,
+        "size": 72
+      },
+      {
+        "name": "GamePhase_ScenarioEndOnline",
+        "address": 7599040,
+        "size": 84
+      },
+      {
+        "name": "ResultScreen_DrawPlayersDifficulty",
+        "address": 7599792,
+        "size": 24
+      },
+      {
+        "name": "ResultScreen_DrawStatsPage",
+        "address": 7599840,
+        "size": 48
       },
       {
         "name": "GamePhase_ShowResultsOnline",
@@ -2428,9 +2486,10 @@
       "Enemy_GetAngleToPlayerOrOverride",
       "Enemy_ScoreTargetInView",
       "GamePhase_LeaveGame",
+      "GamePhase_PlayMessage",
+      "GamePhase_ScenarioEndOnline",
       "GamePhase_ScenarioIntro",
       "GamePhase_ShowResults",
-      "GamePhase_ShowResultsOnline",
       "GamePhase_Start",
       "GamePhase_WaitForOnlinePlayers",
       "GameTask_RunPhase",
@@ -2458,6 +2517,11 @@
       "Net_RecvFlagMsg",
       "Player_Step",
       "Pose_LaunchArc",
+      "ResultScreen_DrawEventList",
+      "ResultScreen_DrawFrame",
+      "ResultScreen_DrawPlayersDifficulty",
+      "ResultScreen_DrawStatsPage",
+      "ResultScreen_RunOnline",
       "Room_FinishLoading",
       "Room_StepVariantEActor",
       "SaveNotice_Draw",
@@ -2479,6 +2543,7 @@
       "animate_z_rotation_child_using_split_curve_and_time_tables_candidate",
       "apply_resource_health_status_effects_and_local_followups_candidate",
       "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
+      "cache_ten_localized_resource_strings_in_bounded_slots_candidate",
       "collision_proxy_request_class_zero_actor",
       "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
       "copy_special_item_description",
@@ -2490,7 +2555,6 @@
       "draw_menu_page_five",
       "draw_options_screen",
       "draw_player_item_panel",
-      "find_room_message_block",
       "format_selected_item_text",
       "func_00547530",
       "func_005A5BA0",
@@ -2515,7 +2579,6 @@
       "initialize_or_restore_actor_slot_models",
       "instantiate_scene_global_color_program",
       "interpret_context_filtered_room_script",
-      "load_files_screen_data",
       "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
       "lookup_halfword_from_one_two_matching",
       "lookup_route_point_progress_byte",
@@ -2536,13 +2599,16 @@
       "set_remapped_model_slot_style_word",
       "set_window_text_en",
       "show_item_notice_lines",
+      "show_item_use_message",
       "show_local_player_obtained_item_text",
       "solve_two_link_model_constraint",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
+      "tick_upward_falling_pose_work",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
       "update_aligned_actor",
-      "update_item_text_task"
+      "update_item_text_task",
+      "update_suspend_screen"
     ]
   },
   "SLUS_209.84": {
@@ -2550,10 +2616,10 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "c4fa979f77decf642b326c5b785de8c6a1c267f9df119ae1a7cfe1887898a4be",
-    "objects": "11a26e1ad9e14c7c0fec366c4aee668b07a9dacdea427ffdf87609d704d4c9e3",
+    "objects": "e46bf5e20bc9fd1f724a242b4e9f3f41593a5066feea903737dcf8e08ab06880",
     "functions": "a9b3aff33eb40364a4b358f73bc74d1ab0bf831675a4edf3fdcd94e33bc17df6",
-    "regional": "d821f27a9a65a07a450d6e12dbb80fe29c285c4ebac87f14be8a764fd167611b",
-    "report": "51e5e7a4c982d98c11bc0d9b0abf5b66764a9b37e0fd022825d22dadb879fb6f",
+    "regional": "408adf820f08aa1710454cb603a0124233b6158af800a211c224075957b6a04c",
+    "report": "524f4b6b51e2cdeaf0add4cf6a7650fe0649ca90f56335eccdb05ea74ea453d8",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",

@@ -40,6 +40,22 @@ typedef struct {
     s16 a[4];
 } PropRot4Copy;
 
+#ifdef VERSION_F2
+u32 D_0071E2A0[16] = {
+    0x001E0001u, 0xFF00FF00u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+    0x00000000u, 0x42B40000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
+QuadUnitCorners D_0071E2E0 = {{{-1.0f, -1.0f}, {-1.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, -1.0f}}};
+#else
+u32 D_006DC710[16] = {
+    0x001E0001u, 0xFF00FF00u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+    0x00000000u, 0x42B40000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
+QuadUnitCorners D_006DC750 = {{{-1.0f, -1.0f}, {-1.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, -1.0f}}};
+#endif
+
 /* Turns a bound room model slot around Y along keyframe curve D_0023AAF0[t->curve] while awake, then restores its
    matrix on step 2.
    Both games. */

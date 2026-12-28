@@ -8,6 +8,23 @@
 #include "giant_spider_update_f2.h"
 #include "enums/act_giant_spider.h"
 
+extern unsigned char func_006ACEC0[];
+void GiantSpider_Attack();
+void GiantSpider_Down();
+void GiantSpider_Hurt();
+void GiantSpider_Move();
+
+/* Actions. */
+void (*D_0073E030[5])(ActorF2 *o) = {
+    (void (*)(ActorF2 *o))func_006ACEC0, (void (*)(ActorF2 *o))GiantSpider_Move,
+    (void (*)(ActorF2 *o))GiantSpider_Attack, (void (*)(ActorF2 *o))GiantSpider_Hurt,
+    (void (*)(ActorF2 *o))GiantSpider_Down,
+};
+
+u8 D_0073E0B8[12] __attribute__((aligned(8))) = {
+    0xD0, 7, 0xE8, 3, 6, 0, 0x30, 0xF8, 0x18, 0xFC, 6, 0,
+};
+
 /* Runs it for a frame: its target, a hit, its action, how it moves and changes to another surface, and what it tells
 
 extern union {

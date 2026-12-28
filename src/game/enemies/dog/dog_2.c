@@ -72,6 +72,10 @@ void Dog_ChangeMotion(Thing *t, s32 motion, f32 start);
 s32 Thing_IsPlayerHidden(Thing *t, s8 player);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+#ifndef VERSION_F2
+Vec3 D_006DA9B0 = { 0.0f, 0.0f, 60.0f };
+#endif
+
 /* Returns its argument; it exists only so the compiler adds the vertical and depth positions in the original order.
    File 1 only. */
 /* match: the identity wrapper keeps the compiler's operand order of the vertical and depth position adds. */

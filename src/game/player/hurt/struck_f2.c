@@ -22,6 +22,10 @@
 /* A full turn, in radians. */
 #define TWO_PI 6.2831855f
 
+Vec3 D_00719120 = {
+    0.0f, 0.0f, 1.0f,
+};
+
 /* A character is hit.
 
    What the player sees: the character flinches toward or away from the blow. A light hit is a stagger; a hard hit

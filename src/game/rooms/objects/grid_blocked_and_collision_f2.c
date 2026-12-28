@@ -7,6 +7,18 @@
 #include "common.h"
 #include "grid_blocked_and_collision_f2.h"
 
+SideVectors D_00726F10 = {
+    {{-1.0f, 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, 1.0f}},
+};
+
+BoxTriangles D_00726F40 = {
+    {{0, 1, 2}, {2, 3, 1}, {4, 5, 6}, {6, 5, 7}, {0, 1, 7}, {6, 7, 0}, {2, 3, 4}, {4, 5, 3}},
+};
+
+SideVectors D_00726F60 = {
+    {{-1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}},
+};
+
 /* Once a frame: updates who stands on the objects when that is due, and notes which object is at each of eight cells.
 
 extern union {

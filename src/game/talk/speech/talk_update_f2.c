@@ -6,6 +6,10 @@
 #include "common.h"
 #include "talk_update_f2.h"
 
+s16 D_00730730[16] = {
+    4, 1, 2, 3, 7, 8, 128, -1, 5, 6, 0, 0, 0, 0, 0, 0,
+};
+
 /* Once a frame: what our characters say by the buttons and the others by what was sent, then the next line of every
    character and NPC.
    Runs when Game_UpdateFrame calls it.

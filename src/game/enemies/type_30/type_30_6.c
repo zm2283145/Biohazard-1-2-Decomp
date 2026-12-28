@@ -15,14 +15,16 @@ typedef struct {
 } SavedActionView;
 
 extern f32 kTwoPi;
-extern Vec3 D_006DADE0;
-extern Vec3 D_006DADF0;
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 void select_actor_60bd20_secondary_specific_health_exit_candidate(DrawObjFull *o);
 void switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(DrawObjFull *o, s32 motion);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+
+Vec3 D_006DADE0 = {0.0f, 0.0f, -70.0f};
+
+Vec3 D_006DADF0 = {0.0f, 0.0f, -10.0f};
 
 /* Plays motion 0xE, then picks the exit its health allows; coming from action 3, substate 1 or 2, it first moves by a
    fixed offset turned to its heading.

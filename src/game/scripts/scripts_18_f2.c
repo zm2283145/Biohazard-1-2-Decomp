@@ -21,6 +21,17 @@ s32 func_006D4BB0(ActorF2 *a);
 void func_006D36F0(ActorF2 *a, s32 motion, u8 set, f32 start, f32 blend);
 void func_006C4300(ActorF2 *a, s32 motion, u8 set, f32 start, f32 blend);
 
+void Thanatos_ScriptedChaseWalkStep();
+void func_006DC9D0();
+void func_006DCF50();
+
+void (*D_0074DAA0[4])(ActorF2 *) = {
+    (void (*)(ActorF2 *))Thanatos_ScriptedChaseWalkStep,
+    (void (*)(ActorF2 *))func_006DC9D0,
+    (void (*)(ActorF2 *))func_006DCF50,
+    NULL,
+};
+
 /* match: an identity inline, so that the divisor is read first, as in the original.
    File 2 only. */
 static inline s16 S16Val(s16 v) {

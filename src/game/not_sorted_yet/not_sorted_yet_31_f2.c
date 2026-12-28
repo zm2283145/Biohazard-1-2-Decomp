@@ -94,6 +94,10 @@ void request_spatial_actor_sound_bank12(void *owner, s32 a, s32 b);
 void add_rotated_local_velocity_to_pose_work_xyz(Obj250L *t);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(void *w);
 
+u32 D_00718200[4] = {
+    0x08400002u, 0x00000201u, 0x00000000u, 0x00000000u,
+};
+
 /* match: IdU32 is an identity inline; it makes the model pointer load after the node shift.
    File 2 only. */
 static inline u32 IdU32(u32 v) {

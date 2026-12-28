@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfdtst.c */
 /* CRI Sofdec clock (SFTST): steadies a movie's time against the CPU's timer.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfdtst.c. */
@@ -11,23 +11,26 @@ typedef struct SftstColumns {
     char s[0x112];
 } SftstColumns;
 
-extern int sftst_debout_siz;
-extern char *sftst_debout_buf;
-extern char *sftst_debout_write;
-extern char *sftst_debout_round;
+char *sftst_debout_buf = 0;
+char *sftst_debout_write = 0;
 SftstColumns D_002227E0 = {
     "tst, help_time_sec, help_time_msec, help_time_64, help_time, mt_max, master_time, out_time"
     ",  mt_ot, mtmax_ot,  diff_l_max, diff_l_min, diff_a_max, tst->diff_a_min, pastat, adjmode,"
     " resethist, excesserr, adj_limit, adj_front, adj_rear,  movave_1st, movave_2nd,  adxt_stat"
     " \n\n"
 };
-extern SfdTst *sftst_last;
 extern int sfadxt_stat;
 
 void sftst_ResetHist(SfdTst *tst);
 int sftst_CalcMovAve(SfdTst *tst);
 void sftst_DebInit(void);
 void sftst_DebWrite(SfdTst *tst);
+
+int sftst_debout_siz = 0;
+
+SfdTst *sftst_last = 0;
+
+char *sftst_debout_round = 0;
 
 /* Sets up the clock with its default limits: a tolerance of one field (16.7 ms), a jump beyond 0.2 seconds and an
    average over 10 values. */

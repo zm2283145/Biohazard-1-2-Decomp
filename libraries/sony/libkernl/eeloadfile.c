@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > eeloadfile.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/eeloadfile.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -66,6 +66,10 @@ extern sceSifClientData _lf_cd;
 extern LfVersion _lfversion;
 
 int _lf_bind(void);
+
+char D_0021A810[16] =
+    "....\0\0\0\0"
+    "all";
 
 /* Nonzero when loadfile's version differs from libkernl's and neither is the wildcard. */
 // src: DW4 src/sony/libkernl/eeloadfile.c _lf_version

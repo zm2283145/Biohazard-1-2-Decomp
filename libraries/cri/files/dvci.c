@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > dvci.c */
 /* CRI disc file system (DVCI): the device "files on the CD or DVD": its file table, settings and state calls.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/dvci.c. */
@@ -47,12 +47,10 @@ typedef struct DvCiTable {
     int namelen;
 } DvCiTable;
 
-extern char *volatile dvci_build;
-extern void (*dvci_err_func)(void *context, const char *message, void *detail);
+void (*dvci_err_func)(void *context, const char *message, void *detail) = 0;
 extern void *dvci_err_obj;
-extern int dvci_layer;
+int dvci_layer = 0;
 extern int dvci_lock;
-extern CvFsVtbl dvci_vtbl;
 extern DvCiFile dvci_files[40];
 extern DvCiTable dvci_dir_table;
 extern sceCdRMode dvci_rdmode;
@@ -60,6 +58,56 @@ extern int dvci_rd_sync;
 extern int dvci_option;
 char dvci_root_dir[264] = {0};
 int dvci_get_fstate(const char *name, sceCdlFILE *fp);
+
+extern unsigned char dvCiClose[];
+extern unsigned char dvCiGetFileSize[];
+extern unsigned char dvCiIsExistFile[];
+extern unsigned char dvCiOpen[];
+extern unsigned char dvCiReqRd[];
+extern unsigned char dvCiSeek[];
+extern unsigned char dvCiStopTr[];
+extern unsigned char dvCiTell[];
+int dvCiGetNumTr(DvCiFile *h);
+int dvCiGetSctLen(void);
+int dvCiGetStat(DvCiFile *h);
+int dvCiOptFn1(void *obj, int code);
+void dvCiEntryErrFunc(void (*callback)(void *context, const char *message, void *detail), void *context);
+void dvCiExecServer(void);
+
+#ifdef VERSION_F2
+char f2_D_002252A0[64] = "\nDVCI/PS2EE Ver.2.64 Build:Jul 28 2003 17:50:09\n";
+
+char * volatile dvci_build = (char *volatile)f2_D_002252A0;
+#else
+char D_0021E6A0[64] = "\nDVCI/PS2EE Ver.2.64 Build:Jul 28 2003 17:50:09\n";
+
+char * volatile dvci_build = (char *volatile)D_0021E6A0;
+
+void *dvci_err_obj = 0;
+
+int dvci_lock = 0;
+#endif
+
+#ifdef VERSION_F2
+extern CvFsVtbl dvci_vtbl; /* File 2 takes three of its functions from other files */
+#else
+CvFsVtbl dvci_vtbl = {
+    (void (*)(void))dvCiExecServer, (void (*)(CvFsErrFn func, void *obj))dvCiEntryErrFunc,
+    (int (*)(const char *path))dvCiGetFileSize, 0, (int (*)(const char *fname, void *atr, int rw))dvCiOpen,
+    (void (*)(int fd))dvCiClose, (int (*)(int fd, int offset, int origin))dvCiSeek, (int (*)(int fd))dvCiTell,
+    (int (*)(int fd, int nsct, void *buf))dvCiReqRd, 0, (void (*)(int fd))dvCiStopTr, (int (*)(int fd))dvCiGetStat,
+    (int (*)(int fd))dvCiGetSctLen, 0, (int (*)(int fd))dvCiGetNumTr, 0, (int (*)(const char *path))dvCiIsExistFile,
+    0, 0, 0, 0, 0, 0, 0, dvCiOptFn1, 0,
+};
+#endif
+
+DvCiTable dvg_flist_tbl = {
+    0, 0, 0, 0,
+};
+
+#ifdef VERSION_F2
+void *dvg_ci_err_obj = 0;
+#endif
 
 /* The device's function table for cvFsAddDev; also sets the root directory to the disc's. */
 // src: DW4 src/cri/dvci.c dvCiGetInterface

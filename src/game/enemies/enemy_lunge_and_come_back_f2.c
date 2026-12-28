@@ -6,6 +6,14 @@
 #include "common.h"
 #include "enemy_lunge_and_come_back_f2.h"
 
+f32 D_00715C70[4] = {
+    6200.0f, 5880.0f, 5650.0f, 0.0f,
+};
+
+Vec3 D_00715C80 = {
+    0.0f, -380.0f, 2800.0f,
+};
+
 /* Sets up an enemy that waits for a player to come near: its marks, how far it hears, which of three places it is at in
    two rooms, and its waiting motion.
    Runs as entry 0 of the table that Enemy_RunFrameByAction reads.

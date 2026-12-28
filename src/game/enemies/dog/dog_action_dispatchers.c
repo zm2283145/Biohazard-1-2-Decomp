@@ -18,6 +18,62 @@ extern void (*jtbl_006DA910[])(Thing *t);
 extern void (*jtbl_006DA930[])(Thing *t);
 extern void (*jtbl_006DA950[])(Thing *t);
 
+#ifndef VERSION_F2
+void Dog_AmbushRestStep();
+void Dog_BiteHeldTarget();
+void Dog_DownStep3();
+void Dog_DownStep4();
+void Dog_DropInStep();
+void Dog_FadeAwayStep();
+void Dog_FallDownStep();
+void Dog_Flinch(Enemy *t);
+void Dog_GetUpStep();
+void Dog_HiddenReturnStep();
+void Dog_LieDownAndTwitch();
+void Dog_LungeAndGrabStep();
+void Dog_PlayFallMotion(Enemy *t);
+void Dog_RecoilStep();
+void Dog_StepBallisticRecoil();
+void Dog_ThrowBackStep();
+void Dog_TumbleOffLedgeStep();
+void Dog_WaitForSignalStep(Enemy *t);
+void Dog_WaitOutDelayStep();
+void Dog_WakeUpStep(Enemy *t);
+#endif
+
+#ifndef VERSION_F2
+/* Attacking. */
+void (*jtbl_006DA900[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_LeapAttackStep, (void (*)(Enemy *t))Dog_LungeAndGrabStep,
+    (void (*)(Enemy *t))Dog_BiteHeldTarget,
+};
+
+/* After a hit. */
+void (*jtbl_006DA910[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_Flinch, (void (*)(Enemy *t))Dog_ThrowBackStep, (void (*)(Enemy *t))Dog_RecoilStep,
+    (void (*)(Enemy *t))Dog_FallDownStep, (void (*)(Enemy *t))Dog_StepBallisticRecoil,
+    (void (*)(Enemy *t))Dog_TumbleOffLedgeStep,
+};
+
+/* Down. */
+void (*jtbl_006DA930[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_PlayFallMotion, (void (*)(Enemy *t))Dog_LieDownAndTwitch,
+    (void (*)(Enemy *t))Dog_GetUpStep, (void (*)(Enemy *t))Dog_DownStep3, (void (*)(Enemy *t))Dog_DownStep4,
+    (void (*)(Enemy *t))Dog_FadeAwayStep,
+};
+
+/* Hidden. */
+void (*jtbl_006DA950[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_WaitForSignalStep, (void (*)(Enemy *t))Dog_WakeUpStep,
+    (void (*)(Enemy *t))Dog_WaitOutDelayStep, (void (*)(Enemy *t))Dog_DropInStep,
+    (void (*)(Enemy *t))Dog_AmbushRestStep, (void (*)(Enemy *t))Dog_HiddenReturnStep,
+};
+#endif
+
+#ifndef VERSION_F2
+Vec3 D_006DA978 __attribute__((aligned(8))) = { 0.0f, 0.0f, -130.0f };
+#endif
+
 /* Action 3 of the dog, hurt: raises the hurt flag of its set, shows it at full colour on the first step and runs the
    step from the table.
    File 1 only. */

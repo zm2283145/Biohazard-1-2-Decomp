@@ -6149,6 +6149,12 @@ char D_005EE100[16] = "r0022650";
 char D_005EE110[16] = "r0411350";
 #endif
 
+#ifndef VERSION_F2
+char D_005F2B00[16] = {
+    50, 0, 0, 0, 0, 0, 0, 0, 37, 100, 0, 0, 0, 0, 0, 0,
+};
+#endif
+
 /* Both games. */
 void func_00540080(void) {
 #ifdef VERSION_F1_US

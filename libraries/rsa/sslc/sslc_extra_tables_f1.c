@@ -6,7 +6,6 @@
 extern unsigned int D_007153A8[];
 extern unsigned int D_007186B0[];
 extern unsigned int D_007186B8[];
-extern unsigned int D_00718728[];
 extern unsigned int D_00718B60[];
 extern unsigned char D_007191B0[];
 extern unsigned int D_00719208[];
@@ -16,8 +15,6 @@ extern unsigned int D_00719AB8[];
 extern unsigned int D_0071B500[];
 extern unsigned int SSLv23_data[];
 extern unsigned int TLSv1_data[];
-extern unsigned int meth[];
-extern unsigned int sceHTTPLibCListSema[];
 extern unsigned char ssl23_default_timeout[];
 extern unsigned char ssl23_get_cipher[];
 extern unsigned char ssl23_get_cipher_by_char[];
@@ -67,10 +64,6 @@ extern unsigned char tls1_default_timeout[];
 extern unsigned char tls1_free[];
 extern unsigned char tls1_new[];
 
-unsigned int sceHTTPLibCListSema[2] = { 0 };
-
-unsigned int meth[2] = { 0 };
-
 unsigned int D_007153A8[2] = { 0 };
 
 unsigned int time_func[2] = { 0 };
@@ -78,8 +71,6 @@ unsigned int time_func[2] = { 0 };
 unsigned int D_007186B0[2] = { 0 };
 
 unsigned int D_007186B8[2] = { 0 };
-
-unsigned int D_00718728[2] = { 0 };
 
 unsigned int SSLv23_data[24] = {
     0x00000301U, (unsigned int)tls1_new, (unsigned int)tls1_clear, (unsigned int)tls1_free,

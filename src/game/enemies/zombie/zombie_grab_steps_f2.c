@@ -13,6 +13,12 @@
 #include "gamedecl.h"
 #include "vu0.h"
 
+Vec3 D_00726A80 = {
+    0.0f,
+    0.0f,
+    -14.0f,
+};
+
 /* Grab step: waits for the player to reach state 0xB0, then starts motion 0x1D, works out the move to its place
    beside the
    player (spread over five frames) and answers the player with 0x62. When the timer in timer2 runs out first, it picks

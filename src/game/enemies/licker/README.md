@@ -8,8 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [goal_vectors.c](goal_vectors.c)
-
 ### [licker.c](licker.c)
 
 | Function | What it does |
@@ -308,10 +306,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_RecoilAndFall` | Pushes the licker horizontally away from its attacker in motion 0x28 and drops it to the floor |
 | `Licker_StepHeadTrack` | Interpolates clamped head-track angles toward target and updates bone 15 and 21 transforms |
 | `Licker_StepRandomHeadTrack` | Steps the licker's random two-axis head-look cycle (cmd 1 starts a look, cmd 2 returns to neutral, cmd 0 holds) |
-
-### [step_tables_f1.c](step_tables_f1.c)
-
-**File 1 only.**
 
 ### [step_tables_f2.c](step_tables_f2.c)
 

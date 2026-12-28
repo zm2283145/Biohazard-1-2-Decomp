@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxb_scan.c */
 /* CRI ADX decoder (ADXB): starting the library, freeing a handle, reading an ADX header and the server.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxb.c. */
@@ -17,6 +17,10 @@ extern char D_0021B808[];
 
 int adxb_get_key(AdxbObj *adx, unsigned char ver, unsigned char type, int nsmpl, unsigned short *k0,
                  unsigned short *k1, unsigned short *k2);
+
+void (*ahxsetextfunc)(void *ahx, unsigned short *keys) = 0;
+
+unsigned int adxb_def_ka[2] = { 0 };
 
 /* Starts the expander and key parts and clears the 16 decoders. (DW4's ADXB_Finish has the same code around other
    calls.) */

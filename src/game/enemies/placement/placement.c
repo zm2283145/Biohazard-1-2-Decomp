@@ -43,12 +43,6 @@ extern EnemyMotions D_0048FDB0[];
 
 extern u8 D_006FB4E0[][8][5]; /* by unkBA4 and the set's unk42: the four numbers for unkBB6 */
 extern u8 D_006FB508[][5]; /* its rows for unkBA4 1 */
-extern s32 gEnemySightAngles[];
-extern s32 gEnemySecondaryAngles[];
-extern f32 gEnemySightRanges[];
-extern s16 gEnemyTurnSpeeds[][8];
-extern s16 gEnemyRouteTurnSpeeds[][8];
-extern u8 D_006F7AE0[];
 extern u8 gNpcPool[][NPC_SIZE]; /* the enemies */
 extern u8 gPlayers[][CHARACTER_SIZE]; /* the players */
 extern s8 gFrameStep;
@@ -79,6 +73,156 @@ void send_type49_record_event_with_ff_payload_candidate(EnemySet *e);
 void Char_UpdateMatrix(Thing *t);
 void Character_TurnSphereCentre(DrawObjFull *o);
 void Enemy_MarkBeatenSets(void);
+
+s32 gEnemySightAngles[7] = { 16380, 21840, 24570, 27300, 29120, 32768, 40950 };
+
+s32 gEnemySecondaryAngles[7] = { 5460, 8190, 10920, 16380, 29120, 32768, 40950 };
+
+f32 gEnemySightRanges[21] = {
+    0.0f, 100.0f, 200.0f, 300.0f, 400.0f, 500.0f, 600.0f, 700.0f, 800.0f, 900.0f,
+    1000.0f, 1100.0f, 1200.0f, 1300.0f, 1400.0f, 1500.0f, 1600.0f, 1700.0f, 1800.0f, 1900.0f,
+    99999904.0f,
+};
+
+u8 D_006F7AE0[64] = {
+    0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+#ifndef VERSION_F2
+/* Indexed by target choice and enemy set row. For choice 1, a leading 4
+   switches to choice 2 and the four priorities follow that marker. */
+u8 D_006FB4E0[3][8][5] = {
+    {
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+    },
+    {
+        { 0, 1, 2, 3, 4 },
+        { 3, 2, 1, 0, 4 },
+        { 1, 3, 0, 2, 4 },
+        { 2, 1, 3, 0, 4 },
+        { 4, 0, 1, 2, 3 },
+        { 4, 3, 2, 1, 0 },
+        { 4, 1, 3, 0, 2 },
+        { 4, 2, 1, 3, 0 },
+    },
+    {
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+        { 0, 1, 2, 3, 0xFF },
+        { 3, 2, 1, 0, 0xFF },
+        { 1, 3, 0, 2, 0xFF },
+        { 2, 1, 3, 0, 0xFF },
+    },
+};
+#endif
+
+#ifndef VERSION_F2
+#include "enemy_types.h"
+#endif
+
+#define TURN_ROW(n) { n, n, n, n, n, n, n, n }
+
+#ifndef VERSION_F2
+void AlphaHunter_Update();
+void Caterpillar_Update();
+void Crowd_Update();
+void Dog_Update();
+void Enemy_RunActionByParity();
+void GMutant_Update();
+void GammaHunter_Update();
+void GiantBee_Update();
+void Leechman_Update();
+void LowZombie_UpdateCrowd();
+void Moth_Update();
+void Neptune_Update();
+void QueenLeech_Update();
+void RegisLicker_Update();
+void Room_StepVariantEActor();
+void RustedRods_Update();
+void SeveredArms_Update();
+void SlidingModel_Run();
+void StaticProp_InitZoneAndQueue();
+void TentacleTip_Update();
+void Thanatos_Update();
+void Zombie_Update();
+void dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate();
+void dispatch_five_linked_actor_visibility_sequence_states();
+void initialize_model_work_bank_motion64_then_advance_unit_step_candidate();
+void tick_actor_6ffca0_saved_pose_primary();
+void tick_enemy_updated_by_action();
+void update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate();
+void update_actor_6d75d0_response_state();
+void update_aligned_actor();
+#endif
+
+#ifndef VERSION_F2
+/* 104 entries in both games. The types after 61 are unused here and stay zero. */
+s16 D_006D7040[104] = {
+    [ENEMY_LICKER] = 1,
+    [ENEMY_ZOMBIE] = 2,
+    [ENEMY_DOG] = 3,
+    [ENEMY_RAT] = 4,
+    [ENEMY_CROW] = 5,
+    [ENEMY_GIANT_BEE] = 6,
+    [ENEMY_GIANT_SPIDER] = 7,
+    [ENEMY_GIANT_MOTH] = 8,
+    [ENEMY_CATERPILLAR] = 9,
+    [ENEMY_CROWD] = 10,
+    [ENEMY_QUEEN_LEECH] = 11,
+    [ENEMY_REGIS_LICKER] = 12,
+    [ENEMY_ALPHA_HUNTER] = 13,
+    [ENEMY_GAMMA_HUNTER] = 14,
+    [ENEMY_NEPTUNE] = 15,
+    [ENEMY_LEECHMAN] = 16,
+    [ENEMY_G_MUTANT] = 17,
+    [30] = 18,
+    [ENEMY_SCISSORTAIL] = 19,
+    [ENEMY_LOW_DETAIL_ZOMBIE] = 20,
+    [ENEMY_COCOON] = 21,
+    [ENEMY_THANATOS] = 22,
+    [52] = 23,
+    [ENEMY_TENTACLE_TIP] = 24,
+    [ENEMY_RUSTED_RODS] = 25,
+    [58] = 26,
+    [ENEMY_SEVERED_ARMS] = 27,
+    [60] = 28,
+    [ENEMY_TYPEWRITER] = 29,
+};
+
+void *D_006D7110[30] = {
+    (void *)initialize_model_work_bank_motion64_then_advance_unit_step_candidate,
+    (void *)dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate, (void *)Zombie_Update,
+    (void *)Dog_Update, (void *)Enemy_RunActionByParity, (void *)Room_StepVariantEActor, (void *)GiantBee_Update,
+    (void *)update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate, (void *)Moth_Update,
+    (void *)Caterpillar_Update, (void *)Crowd_Update, (void *)QueenLeech_Update, (void *)RegisLicker_Update,
+    (void *)AlphaHunter_Update, (void *)GammaHunter_Update, (void *)Neptune_Update, (void *)Leechman_Update,
+    (void *)GMutant_Update, (void *)tick_enemy_updated_by_action, (void *)update_aligned_actor,
+    (void *)LowZombie_UpdateCrowd, (void *)dispatch_five_linked_actor_visibility_sequence_states,
+    (void *)Thanatos_Update, (void *)SlidingModel_Run, (void *)TentacleTip_Update, (void *)RustedRods_Update,
+    (void *)update_actor_6d75d0_response_state, (void *)SeveredArms_Update,
+    (void *)tick_actor_6ffca0_saved_pose_primary, (void *)StaticProp_InitZoneAndQueue,
+};
+#endif
+
+s16 gEnemyTurnSpeeds[8][8] = {
+    TURN_ROW(728), TURN_ROW(637), TURN_ROW(546), TURN_ROW(455),
+    TURN_ROW(364), TURN_ROW(273), TURN_ROW(182), TURN_ROW(91),
+};
+
+s16 gEnemyRouteTurnSpeeds[8][8] = {
+    TURN_ROW(728), TURN_ROW(637), TURN_ROW(546), TURN_ROW(455),
+    TURN_ROW(364), TURN_ROW(273), TURN_ROW(182), TURN_ROW(91),
+};
 
 /* NOT USED BY FILE 2: its own is in game/enemies/placement/placement_alloc_f2.c. */
 /* Takes a free enemy from the pool, clears it and links it first in the list (last with back). Returns NULL when
@@ -642,3 +786,9 @@ void EnemySet_ApplyToEnemy(Thing *t, EnemySet *rec) {
         }
     }
 }
+
+#ifndef VERSION_F2
+u32 D_006D6150[2] = {
+    0x8400002, 2560,
+};
+#endif

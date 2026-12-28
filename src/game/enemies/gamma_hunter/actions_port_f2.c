@@ -25,6 +25,10 @@
 #include "actions_f2_names.h"
 #endif
 
+Vec3 D_006D6390 = { 0.0f, 20.0f, -50.0f };
+
+Vec3 D_006D63A0 = { 0.0f, 20.0f, 50.0f };
+
 /* While the gamma hunter walks or chases along its route and touches a wall, checks whether the route crosses the
    water's edge and, if so, starts its leap into or out of the water (action 1, step 6).
    It looks at what lies under its route goal and 200 game units ahead of it (from 500 above, so the water's surface is

@@ -21,7 +21,6 @@
 typedef struct {
     void (*fn[5])(DrawObjFull *o);
 } StateTable;
-extern StateTable D_006D57B0;
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(void *t, s16 motion, f32 start,
                                                                               f32 blend);
 void follow_linked_sequence_actor(DrawObjFull *o);
@@ -34,6 +33,22 @@ void tick_fade_linked_sequence(Enemy *o);
 void set_seven_sequence_part_visibility_bytes_from_mask_38(DrawObjFull *o);
 extern s16 D_0023A7EC;
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);
+
+void Cocoon_Hide(Character *o);
+void dispatch_linked_sequence_or_timed_fallback_by_secondary_byte(Character *o);
+void fade_linked_sequence_rgba(Enemy *o);
+void initialize_linked_sequence_actor_flags_timers_and_saved_completion_state(Enemy *t);
+void wait_for_actor_states_d7_d8_then_link_model_sequence_or_start_global_fallback();
+
+StateTable D_006D57B0 = {
+    {
+        (void (*)(Character *o))initialize_linked_sequence_actor_flags_timers_and_saved_completion_state,
+        (void (*)(Character *o))wait_for_actor_states_d7_d8_then_link_model_sequence_or_start_global_fallback,
+        (void (*)(Character *o))dispatch_linked_sequence_or_timed_fallback_by_secondary_byte,
+        (void (*)(Character *o))fade_linked_sequence_rgba,
+        (void (*)(Character *o))Cocoon_Hide,
+    },
+};
 
 /* Runs the actor's action from a table of five.
    File 1 only. */

@@ -7,6 +7,10 @@
 #include "common.h"
 #include "alpha_hunter_thrown_f2.h"
 
+Row4 D_0071CF40 = {
+    {38.0f, 52.0f, 44.0f, 60.0f},
+};
+
 /* Is thrown to the front or the back by a hit, lands, and gets up or stays down.
    File 2 only. */
 void AlphaHunter_StepThrown(ActorF2 *o) {

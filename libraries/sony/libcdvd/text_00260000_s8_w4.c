@@ -79,6 +79,12 @@ s32 D_001E9ED4 = 0;
 
 s32 cb_semid = -1;
 
+s32 Init_seq = 0;
+
+unsigned int _sceCd_rcmd_semid[2] = {
+    0xFFFFFFFFU, 0x00000000U,
+};
+
 // src: KH1 src/sdk/gcc991111/text_00260000_s8_w4.c sceCdInit
 s32 sceCdInit(s32 mode)  {
     s32 r, b, j;

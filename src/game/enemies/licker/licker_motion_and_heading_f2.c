@@ -12,11 +12,13 @@ s32 func_00346C50(f32 *a, f32 *b);
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
-extern Vec3 D_0071D9F0;
-extern Vec3 D_0071DA00;
 void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *q);
 void PointToPoint(f32 *out, f32 *a, f32 *b);
 void flQuatMul(f32 *a, f32 *b, f32 *out);
+
+Vec3 D_0071D9F0 = {0.0f, 1.0f, 0.0f};
+
+Vec3 D_0071DA00 = {0.0f, -1.0f, 0.0f};
 
 /* Starts a motion from a frame, blending -6 into motions 0x15 to 0x17 and 10 frames in action 1 (not from a few
    motions); a motion that is playing already plays on.

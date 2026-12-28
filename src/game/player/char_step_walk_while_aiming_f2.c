@@ -7,6 +7,13 @@
 #include "common.h"
 #include "char_step_walk_while_aiming_f2.h"
 
+u16 D_007194D0[4][4] = {
+    {0x2008, 0x2009, 0x201E, 0x201F},
+    {0x2043, 0x2044, 0x2045, 0x2046},
+    {0x2048, 0x2049, 0x204E, 0x204F},
+    {0, 0, 0, 0},
+};
+
 /* Walks on while the weapon stays up: the legs play the motion of the way they go, the upper body that of the weapon.
    File 2 only. */
 s32 Char_StepWalkWhileAiming(AimWalker *o) {

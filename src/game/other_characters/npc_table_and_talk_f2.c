@@ -8,6 +8,21 @@
 #include "enums/actor_type.h"
 #include "npc_table_and_talk_f2.h"
 
+f32 D_00728450[4] = {
+    1.0f,
+    0.800000012f,
+    0.5f,
+    0.300000012f,
+};
+
+f32 D_00728460[8] = {
+    0.6f, 0.7f, 0.9f, 1.0f, 1.1f, 1.1f, 1.1f, 1.1f,
+};
+
+HealthRange D_007284A0[8] = {
+    {500, 800}, {900, 1200}, {1300, 1600}, {2000, 2500}, {2600, 3000}, {3100, 3500}, {3600, 4000}, {2000, 2999},
+};
+
 /* Gives the character a way to go, from its first step, unless it is being moved by a script.
    File 2 only. */
 static inline void set_way(ActorF2 *o, u8 way) {

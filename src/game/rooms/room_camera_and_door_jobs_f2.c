@@ -8,6 +8,14 @@
 #include "enums/actor_type.h"
 #include "room_camera_and_door_jobs_f2.h"
 
+LightColour D_00719920[1] = {
+    {{0xCD, 0xCC, 0xCC, 0x3E}, 0.4f, 0.4f, 1.0f},
+};
+
+LightColour D_00719930[1] = {
+    {{0, 0, 0, 0}, 0.0f, 0.0f, 1.0f},
+};
+
 /* Once flag 0x04000000 is set, the job holds the camera it names, then shows its line for 110 frames. A player who is
 
 extern union {

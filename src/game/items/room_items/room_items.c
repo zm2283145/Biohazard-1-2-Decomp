@@ -87,7 +87,6 @@ extern u32 D_0023BE14;
 
 extern DrawObjFull gPlayers[];
 extern RoomObjModel D_0039A3D0;
-extern void *D_006D5C30[];
 #ifdef VERSION_F2
 extern u8 D_0075D114[][0x18]; /* File 2 keeps the item kind of each type in this table (the first byte of an 0x18-byte row) */
 #endif
@@ -141,6 +140,271 @@ void release_marked_instance(ItemObj *o);
 void flmatScaleVector33(f32 *m, f32 *s);
 s32 ItemSlot_TestFlags(u8 item, s32 flag);
 s32 Char_FindItemSlot(DrawObjFull *o, u16 id);
+
+#ifndef VERSION_F2
+Unk6EF3A0 D_006EF3A0[8][7] = {
+    {
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 3, { 0, 0 } },
+        { 4, { 0, 0 } },
+        { 2, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 3, { 0, 0 } },
+        { 3, { 0, 0 } },
+        { 1, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 0, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 0xC800, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 3, { 0, 0 } },
+        { 6, { 0, 0 } },
+        { 2, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0xD000, { 0, 0 } },
+        { 0xC800, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 5, { 0, 0 } },
+        { 6, { 0, 0 } },
+        { 2, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0xD000, { 0, 0 } },
+        { 0xC800, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 5, { 0, 0 } },
+        { 5, { 0, 0 } },
+        { 1, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 0xC800, { 0, 0 } },
+        { 2, { 0, 0 } },
+        { 14, { 0, 0 } },
+        { 6, { 0, 0 } },
+        { 2, { 0, 0 } },
+    },
+    {
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 0, { 0, 0 } },
+        { 18, { 0, 0 } },
+        { 3, { 0, 0 } },
+        { 4, { 0, 0 } },
+        { 2, { 0, 0 } },
+    },
+};
+
+NpcItem D_006EF550[152] = {
+    { 311, 1 },
+    { 300, 1 },
+    { 314, 1 },
+    { 250, 30 },
+    { 309, 1 },
+    { 250, 20 },
+    { 0xFFFF, 0 },
+    { 309, 1 },
+    { 0xFFFF, 0 },
+    { 103, 40 },
+    { 302, 1 },
+    { 310, 1 },
+    { 311, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 316, 1 },
+    { 311, 1 },
+    { 306, 1 },
+    { 103, 40 },
+    { 0xFFFF, 0 },
+    { 301, 1 },
+    { 103, 40 },
+    { 0xFFFF, 0 },
+    { 305, 1 },
+    { 306, 1 },
+    { 103, 40 },
+    { 309, 1 },
+    { 308, 1 },
+    { 250, 10 },
+    { 0xFFFF, 0 },
+    { 304, 1 },
+    { 103, 40 },
+    { 0xFFFF, 0 },
+    { 310, 1 },
+    { 0xFFFF, 0 },
+    { 303, 1 },
+    { 0xFFFF, 0 },
+    { 316, 1 },
+    { 317, 1 },
+    { 301, 1 },
+    { 305, 1 },
+    { 308, 1 },
+    { 309, 1 },
+    { 305, 1 },
+    { 0xFFFF, 0 },
+    { 311, 1 },
+    { 310, 1 },
+    { 103, 40 },
+    { 304, 1 },
+    { 300, 1 },
+    { 0xFFFF, 0 },
+    { 314, 1 },
+    { 311, 1 },
+    { 308, 1 },
+    { 315, 1 },
+    { 250, 15 },
+    { 0xFFFF, 0 },
+    { 310, 1 },
+    { 303, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 103, 40 },
+    { 309, 1 },
+    { 306, 1 },
+    { 305, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 315, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 103, 40 },
+    { 311, 1 },
+    { 103, 40 },
+    { 304, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 301, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 317, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 250, 30 },
+    { 300, 1 },
+    { 250, 15 },
+    { 302, 1 },
+    { 103, 40 },
+    { 250, 20 },
+    { 306, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 309, 1 },
+    { 250, 15 },
+    { 0xFFFF, 0 },
+    { 103, 40 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 315, 1 },
+    { 305, 1 },
+    { 103, 40 },
+    { 310, 1 },
+    { 250, 10 },
+    { 103, 40 },
+    { 306, 1 },
+    { 305, 1 },
+    { 303, 1 },
+    { 309, 1 },
+    { 302, 1 },
+    { 309, 1 },
+    { 0xFFFF, 0 },
+    { 314, 1 },
+    { 0xFFFF, 0 },
+    { 311, 1 },
+    { 0xFFFF, 0 },
+    { 308, 1 },
+    { 0xFFFF, 0 },
+    { 310, 1 },
+    { 0xFFFF, 0 },
+    { 317, 1 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 0xFFFF, 0 },
+    { 302, 1 },
+    { 0, 0 },
+};
+
+char D_00709810[32] = "%s/item%03d%02d.tbl";
+
+char D_00709830[32] = "data/rom/scene/item_set";
+
+char D_00709850[32] = "item%03d%02d.tbl";
+
+char D_00709870[16] = "%s/item%03d.dat";
+
+char D_00709880[16] = "item%03d.dat";
+#endif
+
+#ifdef VERSION_F2
+void func_00567520();
+
+void func_006900C0();
+#else
+void ItemObj_Update(ItemObj *o);
+
+void activate_delayed_resource_instance_only_at_exact_zero_counter_candidate();
+
+void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate();
+#endif
+
+#ifdef VERSION_F2
+void *D_006D5C30[4] = {
+    (void *)func_00567520, (void *)func_006900C0, (void *)func_00567520, (void *)func_00567520,
+};
+#else
+void *D_006D5C30[4] = {
+    (void *)ItemObj_Update, (void *)tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate,
+    (void *)activate_delayed_resource_instance_only_at_exact_zero_counter_candidate, (void *)ItemObj_Update,
+};
+#endif
 
 /* Clears the item slots, the item types and their tables, and the picked-up bits.
    File 1 only. */
@@ -1122,3 +1386,16 @@ s32 Item_CanTake(u16 who, u8 item) {
     }
     return 1;
 }
+
+#ifdef VERSION_F2
+PoseEntry D_00730390[8][4] = {
+    { { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 770, { 4, 0 } } },
+    { { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 770, { 3, 0 } } },
+    { { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 514, { 2, 0 } } },
+    { { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 0xC800, { 0, 0 } }, { 770, { 6, 0 } } },
+    { { 0, { 0, 0 } }, { 0xCA00, { 0, 0 } }, { 0xC800, { 0, 0 } }, { 1282, { 6, 0 } } },
+    { { 0, { 0, 0 } }, { 0xCA00, { 0, 0 } }, { 0xC800, { 0, 0 } }, { 1282, { 5, 0 } } },
+    { { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 0xC800, { 0, 0 } }, { 3586, { 6, 0 } } },
+    { { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 0, { 0, 0 } }, { 786, { 4, 0 } } },
+};
+#endif

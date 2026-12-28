@@ -10,6 +10,10 @@ extern Vec3 D_006D6220; /* up */
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 s16 func_00346C50(const f32 *from, const f32 *to);
 
+Vec3 D_006D6210 = {0.0f, 0.0f, 1.0f};
+
+Vec3 D_006D6220 = {0.0f, 1.0f, 0.0f};
+
 /* Bounces a character's heading off a wall: the wall's direction is the cross product of up and the given normal
    vector, and the character's forward direction is mirrored across it to give its new heading. Does nothing when
    the vector is straight up.

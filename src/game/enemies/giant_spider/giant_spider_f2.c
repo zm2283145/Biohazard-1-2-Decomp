@@ -36,6 +36,47 @@ void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+void GiantSpider_ChaseStep();
+void GiantSpider_DieOtherSideStep();
+void GiantSpider_DieStep();
+void GiantSpider_Drop();
+void GiantSpider_DropToFloor();
+void GiantSpider_FallDownStep(Enemy *t);
+void GiantSpider_Flinch();
+void GiantSpider_GetUpOtherSideStep(Enemy *t);
+void GiantSpider_GetUpStep(Enemy *t);
+void GiantSpider_IdleStep();
+void GiantSpider_JumpOffSurfaceStep();
+void GiantSpider_SlideBackStep();
+void GiantSpider_StaggerStep();
+void GiantSpider_StandStep(Enemy *t);
+void GiantSpider_TurnInPlaceStep();
+void GiantSpider_TurnOntoSurface();
+void GiantSpider_TurnToTargetStep(Enemy *t);
+void GiantSpider_WalkAboutStep();
+
+/* Moving on a surface. */
+void (*D_0073E050[9])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_IdleStep, (void (*)(Enemy *t))GiantSpider_WalkAboutStep,
+    (void (*)(Enemy *t))GiantSpider_TurnInPlaceStep, (void (*)(Enemy *t))GiantSpider_StandStep,
+    (void (*)(Enemy *t))GiantSpider_ChaseStep, (void (*)(Enemy *t))GiantSpider_TurnToTargetStep,
+    (void (*)(Enemy *t))GiantSpider_DropToFloor, (void (*)(Enemy *t))GiantSpider_TurnOntoSurface,
+    (void (*)(Enemy *t))GiantSpider_SlideBackStep,
+};
+
+/* Hurt. */
+void (*jtbl_0073E090[3])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_Flinch, (void (*)(Enemy *t))GiantSpider_JumpOffSurfaceStep,
+    (void (*)(Enemy *t))GiantSpider_Drop,
+};
+
+/* Falling and getting up. */
+void (*jtbl_0073E0A0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))GiantSpider_FallDownStep, (void (*)(Enemy *t))GiantSpider_GetUpStep,
+    (void (*)(Enemy *t))GiantSpider_DieStep, (void (*)(Enemy *t))GiantSpider_StaggerStep,
+    (void (*)(Enemy *t))GiantSpider_GetUpOtherSideStep, (void (*)(Enemy *t))GiantSpider_DieOtherSideStep,
+};
+
 /* Action 1, moving about: updates how interested the spider is in each player, looks for a target in steps 3 to 6,
    and runs the step it is in.
    File 2 only. */

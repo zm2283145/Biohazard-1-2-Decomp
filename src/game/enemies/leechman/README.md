@@ -8,10 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [action_offsets_f1.c](action_offsets_f1.c)
-
-**File 1 only.**
-
 ### [leechman.c](leechman.c)
 
 | Function | What it does |

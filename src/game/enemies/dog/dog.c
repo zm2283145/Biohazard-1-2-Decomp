@@ -52,6 +52,37 @@ extern EnemySet gEnemySets[];
 extern u8 gEnemySetTimer[]; /* per enemy set: a timer (0xFF: off) */
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 
+#ifndef VERSION_F2
+void Dog_ChaseStep();
+void Dog_CircleTargetStep();
+void Dog_EmptyMoveStep13(void);
+void Dog_EmptyMoveStep14(void);
+void Dog_GlideToSentPose();
+void Dog_MoveStep0();
+void Dog_MoveStep1();
+void Dog_MoveStep2(Enemy *t);
+void Dog_MoveStep3(Enemy *t);
+void Dog_MoveStep6(Enemy *t);
+void Dog_MoveStep7();
+void Dog_MoveStep8(Enemy *t);
+void Dog_TurnToTargetStep();
+void Dog_WatchTargetLoopStep(Enemy *t);
+void Dog_WatchTargetStep(Enemy *t);
+#endif
+
+#ifndef VERSION_F2
+/* Movement. */
+void (*D_006DA8C0[16])(Enemy *t) = {
+    (void (*)(Enemy *t))Dog_MoveStep0, (void (*)(Enemy *t))Dog_MoveStep1, (void (*)(Enemy *t))Dog_MoveStep2,
+    (void (*)(Enemy *t))Dog_MoveStep3, (void (*)(Enemy *t))Dog_ChaseStep, (void (*)(Enemy *t))Dog_RushTargetStep,
+    (void (*)(Enemy *t))Dog_MoveStep6, (void (*)(Enemy *t))Dog_MoveStep7, (void (*)(Enemy *t))Dog_MoveStep8,
+    (void (*)(Enemy *t))Dog_CircleTargetStep, (void (*)(Enemy *t))Dog_WatchTargetStep,
+    (void (*)(Enemy *t))Dog_WatchTargetLoopStep, (void (*)(Enemy *t))Dog_TurnToTargetStep,
+    (void (*)(Enemy *t))Dog_EmptyMoveStep13, (void (*)(Enemy *t))Dog_EmptyMoveStep14,
+    (void (*)(Enemy *t))Dog_GlideToSentPose,
+};
+#endif
+
 /* Action 1 of the dog, moving: looks at the players and the enemies, picks a target in steps 4 to 12, shows the dog on
    the first frame of a step and runs the step (File 2 numbers the steps differently).
    File 1 only. */

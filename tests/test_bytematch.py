@@ -82,6 +82,15 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bytematch.validate(report(doc["units"]))
 
+    def test_a_two_byte_variable_may_start_between_two_words(self):
+        rows = [function("one", "shared")]
+        small = [dict(name="one", address=0x2000, size=2), dict(name="one", address=0x2002, size=2)]
+        m = report(units_for("main", rows, 16, 32, tables=small, data_start=0x2000))["measures"]
+        self.assertEqual(m["matched_data"], "4")
+        for bad in (dict(small[1], address=0x2003), dict(small[1], size=4), dict(small[1], address=0x2000)):
+            with self.assertRaises(ValueError):
+                units_for("main", rows, 16, 32, tables=[small[0], bad], data_start=0x2000)
+
     def test_reject_unsupported_tables(self):
         rows = [function("one", "shared"), function("two", "draft")]
         table = dict(name="one", address=0x2000, size=16)

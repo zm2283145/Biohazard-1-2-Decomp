@@ -7,6 +7,11 @@
 #include "enums/actor_type.h"
 #include "char_pick_near_enemy_f2.h"
 
+u16 D_00728FA0[24] = {
+    0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0, 0, 0, 0,
+    0,      0,      0,      0x4220, 0,      0x4316, 0,      0,      0, 0, 0, 0,
+};
+
 /* Where an enemy's middle is: its part of that name, or its own place.
    File 2 only. */
 static inline f32 *Enemy_GetMiddle(ActorF2 *e) {

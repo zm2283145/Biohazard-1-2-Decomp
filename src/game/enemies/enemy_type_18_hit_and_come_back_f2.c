@@ -6,6 +6,10 @@
 #include "common.h"
 #include "enemy_type_18_hit_and_come_back_f2.h"
 
+TintQ D_007200E0 = {
+    { 0.5f, 0.45f, 0.35f, 1.0f },
+};
+
 /* The second kind takes a hit: the effect and sound, the damage, and the hurt step or death that follows.
    Runs as entry 2 of the table that Enemy_OnHit reads.
    Name: worked out from what it does.

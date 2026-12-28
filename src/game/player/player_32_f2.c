@@ -74,6 +74,44 @@ extern WeaponRow gWeapons[];
 extern u8 gGamePlayerNo[];
 s32 get_first_room_owner(u16 room);
 
+void Crow_DescendAndLand2();
+void func_006F3080();
+void func_006F3200();
+void func_006F3350();
+void func_006F34A0();
+void func_006F3600();
+void func_006F3760();
+void func_006F38F0();
+void func_006F3A70();
+void func_006F3B10();
+void func_006F42C0();
+void func_006F4440();
+void func_006F45C0();
+void func_006F4B70();
+void func_006F4D40(Enemy *t);
+void func_006F5500(Enemy *t);
+void func_006F55A0();
+
+Vec3 D_006DE7B0 = { 0.0f, 0.0f, 150.0f };
+
+ThingVec4 D_007202E0 = {
+    { 0.1f, 0.15f, 0.2f, 1.0f },
+};
+
+ThingVec4 D_007202F0 = {
+    { 0.6f, 0.65f, 0.9f, 1.0f },
+};
+
+void (*D_0074EC50[24])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006F3080, (void (*)(Enemy *t))func_006F3200, (void (*)(Enemy *t))func_006F3350,
+    (void (*)(Enemy *t))func_006F34A0, (void (*)(Enemy *t))func_006F3600, (void (*)(Enemy *t))func_006F3760,
+    (void (*)(Enemy *t))func_006F38F0, (void (*)(Enemy *t))func_006F3A70, (void (*)(Enemy *t))func_006F3B10,
+    (void (*)(Enemy *t))Crow_DescendAndLand2, (void (*)(Enemy *t))func_006F42C0, (void (*)(Enemy *t))func_006F4440,
+    (void (*)(Enemy *t))func_006F45C0, (void (*)(Enemy *t))func_006F4B70, (void (*)(Enemy *t))func_006F4D40,
+    (void (*)(Enemy *t))func_006F5500, (void (*)(Enemy *t))func_006F55A0, NULL, NULL, NULL,
+    (void (*)(Enemy *t))0xc2400000, NULL, NULL, NULL,
+};
+
 /* The actor's byte at 0xBCD, the third key of its relocation record.
    File 2 only. */
 /* match: read through an inline, which keeps the original's order of the argument loads. */

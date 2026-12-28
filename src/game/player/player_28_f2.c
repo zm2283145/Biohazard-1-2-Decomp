@@ -134,6 +134,45 @@ s32 func_00631D60(ActorD *a, u8 item);
 void func_00631EE0(ActorD *a, u8 item);
 void request_actor_sound_or_class1_remap(ActorD *a, s32 x);
 
+void Enemy35_StepDie();
+void Enemy35_StepLieDown();
+void func_0057A140(Enemy *t);
+void func_0058BA50(Enemy *t);
+void func_0058BB30();
+void func_0058BCD0(Enemy *t);
+void func_0058BD70();
+void func_0058BF60();
+void func_0058C260(Enemy *t);
+void func_0058C310(Enemy *t);
+void func_0058C3C0();
+void func_0058C710();
+void func_0058C850();
+void func_0058C9F0();
+void func_0058CCC0();
+
+void (*D_00717E68[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Enemy35_StepLieDown, (void (*)(Enemy *t))func_0057A140, (void (*)(Enemy *t))Enemy35_StepDie,
+};
+
+void (*D_007186E0[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_0058BA50, (void (*)(Enemy *t))func_0058BB30, (void (*)(Enemy *t))func_0058BCD0,
+    (void (*)(Enemy *t))func_0058BD70, (void (*)(Enemy *t))func_0058BF60, (void (*)(Enemy *t))func_0058C260,
+    (void (*)(Enemy *t))func_0058C310, (void (*)(Enemy *t))func_0058C3C0,
+};
+
+void *D_00718700[6] = {
+    (void *)0x58c590, (void *)func_0058C710, (void *)func_0058C850, (void *)func_0058C9F0, (void *)func_0058CCC0,
+    NULL,
+};
+
+s32 D_00750300[4] = {
+    100, 100, 100, 103,
+};
+
+s32 D_00750310[8] = {
+    100, 100, 103, 100, 100, 103, 100, 103,
+};
+
 /* Starts motion 0x12F, then returns the actor to action 1 or moves it to action 4, substate 2 by its health when
    the animation ends.
    File 2 only. */

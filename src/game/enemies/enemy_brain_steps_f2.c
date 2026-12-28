@@ -7,6 +7,44 @@
 #include "common.h"
 #include "enemy_brain_steps_f2.h"
 
+u8 D_00750010[16][4] = {
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+};
+
+u8 D_00750200[16][4] = {
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, 0, 0 },
+};
+
 /* Whether the enemy notices its target within range: what gate_related_actor_admission_by_room_owner_authority_candidate gives, 0 if not. A target down
    to a third of its health may give 0xFFFF instead, by the enemy's chance in 16 (0xBC4).
    File 2 only. */

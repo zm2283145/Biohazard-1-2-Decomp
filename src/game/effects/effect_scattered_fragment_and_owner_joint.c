@@ -41,6 +41,24 @@ s32 Grid_FirstTriangleHit(const f32 *from, const f32 *to, f32 *hit, f32 *normal,
                                                                 s32 a, s32 b, s32 *kind);
 void Vec3_RotateAroundY(f32 *v, s16 angle);
 
+#ifdef VERSION_F2
+void Effect_FreePartsAndSlotDF2();
+void Effect_PlaceOnOwnerJoint(Obj250L *e);
+#endif
+
+#ifdef VERSION_F2
+void (*jtbl_0071A330[3])(Obj250L *e) = {
+    (void (*)(Obj250L *e))Effect_PlaceOnOwnerJoint, (void (*)(Obj250L *e))Effect_UpdateParts,
+    (void (*)(Obj250L *e))Effect_FreePartsAndSlotDF2,
+};
+
+Vec3 D_0071A340 = {
+    0.0f, 0.0f, 15.0f,
+};
+#else
+Vec3 D_006D81C8 = { 0.0f, 0.0f, 15.0f };
+#endif
+
 /* One step of a scattering pose work: turns it by its spin, moves it by its speed (which accelerates), shrinks its
    scale once its time is up and ends it when the scale is gone or its path hits the room.
    Both games. */

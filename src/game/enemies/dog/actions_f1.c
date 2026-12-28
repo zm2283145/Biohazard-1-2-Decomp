@@ -3,6 +3,8 @@
 
 #include "dog_f1.h"
 
+Vec3 D_006DA988 __attribute__((aligned(8))) = { 0.0f, 0.0f, -170.0f };
+
 /* Action 2, step 2. Pins its target at a character-scaled offset in motion 0x18, takes 500 damage if shaken off with
    grabAnswer 5, or releases after 4 bite cycles into motion 0x19 before exiting by slope pitch.
    File 1 only. */
@@ -550,3 +552,7 @@ void Dog_DropInStep(Thing *t) {
         break;
     }
 }
+
+DogScaleRow D_006DA9A0 = {
+    { 150.0f, 100.0f, 200.0f, 300.0f },
+};

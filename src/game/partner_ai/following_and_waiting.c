@@ -10,7 +10,15 @@ void start_nearby_related_actor_request_and_clear_interaction_bytes_candidate(Dr
 extern u8 gOptionsHalfRate[];         /* (File 2's options, +0xC) 1: 30 frames a second */
 #endif
 
-extern u16 D_00838D80[];
+#ifdef VERSION_F2
+u16 D_00838D80[8] = {
+    6300, 7200, 1800, 5400, 3600, 2700, 12600, 9000,
+};
+#else
+u16 D_00838D80[8] = {
+    9000, 5400, 900, 5400, 2700, 2700, 18000, 11700,
+};
+#endif
 
 /* A random wait: 1-hi (at least lo) half-seconds, in frames.
    Both games. */

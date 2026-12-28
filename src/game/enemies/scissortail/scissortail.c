@@ -38,10 +38,11 @@ typedef struct {
     f32 alignQuat[4];
 } HeadingView;
 
-extern Vec3 D_006DE7E0;
 void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *q);
 void PointToPoint(f32 *out, f32 *a, f32 *b);
 s32 func_00346C50(f32 *a, f32 *b);
+
+Vec3 D_006DE7E0 = { 0.0f, 1.0f, 0.0f };
 
 /* Idles with the motion kept in act[3] for a number of loops, unless a target comes within 250.
    File 1 only. */

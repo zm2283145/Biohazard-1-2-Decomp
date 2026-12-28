@@ -17,15 +17,11 @@
     (o)->act[1] = (kind); \
     (o)->act[2] = 0; \
     (o)->act[3] = 0
-extern s8 D_00729020[];
 extern s8 D_006E7840[];
 extern s8 D_00728FF8[];
-extern s8 D_00729000[];
-extern s8 D_00729040[];
 extern u8 gOptionsHalfRate[];
 extern s8 D_00729018[];
 extern s8 D_00729028[];
-extern s8 D_00729030[];
 extern s8 D_00729058[];
 
 void Char_SaveStart(DrawObjFull *o);
@@ -33,8 +29,31 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void Char_RunAction(DrawObjFull *o);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 extern s8 D_00729008[];
-extern s8 D_00729010[];
-extern s8 D_00729050[];
+
+s8 D_00729000[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_00729010[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_00729020[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_00729030[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_00729040[16] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+};
+
+s8 D_00729050[32] = {
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+    30, 30, 30, 30, 30, 30, 30, 30, 0,  0,  0,  0,  0,  0,  0,  0,
+};
 
 /* Returns 0.
    File 2 only. */

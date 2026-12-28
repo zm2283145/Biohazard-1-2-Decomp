@@ -37,6 +37,10 @@ typedef struct {
 
 void apply_three_signed_angles_to_selected_model_node_matrix40(Actor *t, s32 bone, s16 *ang);
 
+u16 D_007502C0[16] = {
+    2, 4, 6, 7, 8, 9, 10, 11, 17, 24, 25, 0xFFFF, 0, 0, 0, 0,
+};
+
 /* Turns Thanatos's head towards its target's head, so you see it watch the player. Its head is bone 18 (0x12) of
    its skeleton (a bone is one moving part of the model); the angles are taken from its bone 22 to the target's bone 11.
    The head turns by at most 0x200 a frame (about 3 degrees; 0x10000 is a full turn) on each axis.

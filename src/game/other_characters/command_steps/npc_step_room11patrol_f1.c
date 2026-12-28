@@ -29,6 +29,19 @@ void advance_demo_room_script_phase(Npc *n);
         (n)->visible = 1;                   \
     }
 
+s16 gRoom8DemoLineFrames[8] = {
+    0, 18, 226, 406, 496, 0, 0, 0,
+};
+
+Vec3 gRoom8DemoExitPos = { 5743.0f, 800.0f, 2655.0f };
+
+f32 gRoom11PatrolPoints[4][3] = {
+    { 5801.0f, 800.0f, 2829.0f },
+    { 5790.0f, 800.0f, 2508.0f },
+    { 5931.0f, 800.0f, 2428.0f },
+    { 0.0f, 0.0f, 0.0f },
+};
+
 /* Plays room 8 demo phase 2 gestures, timed SPK speech lines and notices, then advances the demo phase.
    File 1 only. */
 void Npc_StepRoom8DemoTalk(Npc *n) {

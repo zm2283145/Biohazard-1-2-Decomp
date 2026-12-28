@@ -37,6 +37,9 @@ extern u32 gEventFlags[];
 void Zombie_SetWait();
 void Enemy_SetEventCode(Thing *t, s32 a);
 
+/* Zombie_SetSideSpeedFromFacing rotates this vector to get the sideways movement. */
+Vec3 D_006E56B8 = { 0.0f, 0.0f, 40.0f };
+
 /* Returns bit n of a flag array.
    Both games. */
 static inline u32 FlagTest(u32 *flags, s32 n) {

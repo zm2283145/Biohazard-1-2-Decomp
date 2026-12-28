@@ -17,7 +17,6 @@ extern u32 gWeapons[][17];            /* per kind of weapon: [0] its flags */
 extern u8 D_00470930[];
 extern void (*jtbl_006FE3B0[])(Thing *t);
 extern void (*jtbl_006FE3C0[])(Thing *t);
-extern Vec3 D_006FE4A8;
 extern u8 D_006E0751[];
 extern u8 gOptionsHalfRate[];
 
@@ -27,6 +26,60 @@ u8 resolve_resource_byte_id_table32(s32 n);
 void func_003404F0(Vec3 *out, Vec3 *a, Vec3 *b);
 void spawn_scaled_effect_by_table(f32 scale, Vec3 *pos, s32 a);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, u8 sound, s32 a);
+
+void Enemy58_RestoreStep(Enemy *t);
+void actor_6d75d0_variant_callback_original(Enemy *t);
+void admit_actor_6d75d0_resource_flag10(Enemy *t);
+void tick_actor_6d75d0_active_resource_pair_visibility_candidate(Enemy *t);
+void tick_actor_6d75d0_variant_one_terminal_resource_pair_candidate(Enemy *t);
+void tick_actor_6d75d0_variant_two_terminal(Enemy *t);
+
+/* Intact behavior by variant. */
+void (*D_006FE390[4])(Enemy *) = {
+    (void (*)(Enemy *))actor_6d75d0_variant_callback_original,
+    (void (*)(Enemy *))tick_actor_6d75d0_active_resource_pair_visibility_candidate,
+    (void (*)(Enemy *))actor_6d75d0_variant_callback_original,
+    (void (*)(Enemy *))actor_6d75d0_variant_callback_original,
+};
+
+/* Hit response by variant. */
+void (*D_006FE3A0[4])(Enemy *) = {
+    (void (*)(Enemy *))admit_actor_6d75d0_resource_flag10,
+    (void (*)(Enemy *))admit_actor_6d75d0_resource_flag10,
+    (void (*)(Enemy *))admit_actor_6d75d0_resource_flag10,
+    (void (*)(Enemy *))actor_6d75d0_variant_callback_original,
+};
+
+/* Recovery. */
+void (*jtbl_006FE3C0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Enemy58_RestoreStep,
+    (void (*)(Enemy *t))tick_actor_6d75d0_variant_one_terminal_resource_pair_candidate,
+    (void (*)(Enemy *t))tick_actor_6d75d0_variant_two_terminal,
+    (void (*)(Enemy *t))actor_6d75d0_variant_callback_original,
+};
+
+/* Effect positions relative to the actor at destruction and on hits. */
+Vec3 D_006FE4A8 = {0.0f, -35.0f, 0.0f};
+
+void Enemy58_DestroyStep(Enemy *t);
+void Enemy58_Init();
+void dispatch_actor_6d75d0_recovery(Enemy *t);
+void dispatch_actor_6d75d0_response(Enemy *t);
+void tick_actor_6d75d0_active_variant(Enemy *t);
+void tick_variant_one_response();
+void tick_variant_two_response();
+
+/* Actions. */
+void (*D_006FE370[4])(Enemy *) = {
+    (void (*)(Enemy *))Enemy58_Init, (void (*)(Enemy *))tick_actor_6d75d0_active_variant,
+    (void (*)(Enemy *))dispatch_actor_6d75d0_response, (void (*)(Enemy *))dispatch_actor_6d75d0_recovery,
+};
+
+/* Destruction. */
+void (*jtbl_006FE3B0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Enemy58_DestroyStep, (void (*)(Enemy *t))tick_variant_one_response,
+    (void (*)(Enemy *t))tick_variant_two_response, (void (*)(Enemy *t))actor_6d75d0_variant_callback_original,
+};
 
 /* Its frame: runs the function of its current action and queues it for this frame's later work, unless it has no
    shadow or no health left.

@@ -6,6 +6,11 @@
 #include "common.h"
 #include "char_action_steps_f2.h"
 
+MotionPair D_00718F70[2] = {
+    {{{{144, 0, 3, 3}}, {{144, 0, 4, 4}}}},
+    {{{{144, 0, 53, 53}}, {{144, 0, 54, 54}}}},
+};
+
 /* Lets the character stand again, its motion blended in over so many frames. grabbed.h has the same, but declares
    tick_actor_animation_tracks_candidate with an s8 result, and the steps here test the whole word.
    File 2 only. */

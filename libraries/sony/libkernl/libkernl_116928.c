@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > libkernl_116928.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libkernl/libkernl_116928.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -74,7 +74,6 @@ unsigned int dat_004877E0[10] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-extern void * const dat_00487808[16];
 
 extern void setup_void_5(int, int);
 
@@ -83,6 +82,25 @@ extern int GetEntryAddress_void_3(int);
 extern void Copy_void_5(unsigned int, void *, int);
 
 extern void FlushCache(int);
+
+#ifdef VERSION_F2
+extern unsigned char func_0011DA60[];
+#else
+extern unsigned char copy_whole_words_for_timer_mode_gated_kernel_patch_service[];
+#endif
+
+#ifdef VERSION_F2
+void * const dat_00487808[16] = {
+    (void *const)0x5a, (void *const)func_0011DA60, (void *const)0x5b, (void *const)0x80076000, (void *const)0xfc, 0,
+    (void *const)0xfe, 0, (void *const)0xfd, 0, (void *const)0xff, 0, (void *const)0x12c, 0, (void *const)0x8, 0,
+};
+#else
+void * const dat_00487808[16] = {
+    (void *const)0x5a, (void *const)copy_whole_words_for_timer_mode_gated_kernel_patch_service, (void *const)0x5b,
+    (void *const)0x80076000, (void *const)0xfc, 0, (void *const)0xfe, 0, (void *const)0xfd, 0, (void *const)0xff, 0,
+    (void *const)0x12c, 0, (void *const)0x8, 0,
+};
+#endif
 
 // src: SYPHON src/lib/libkernl/libkernl_116928.c InitAlarm
 void InitAlarm(void)  {

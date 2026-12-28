@@ -39,6 +39,18 @@ typedef struct {
     s8 effectTimer;    /* 0xD31 */
 } Moth;
 
+MothPoint2D D_006D8BA0[12] = {
+    { 1950.0f, 2030.0f }, { 1950.0f, 2240.0f }, { 1578.0f, 3050.0f }, { 1708.0f, 2935.0f },
+    { 2008.0f, 3528.0f }, { 2121.0f, 3415.0f }, { 2541.0f, 3581.0f }, { 2417.0f, 3457.0f },
+    { 3084.0f, 3086.0f }, { 2947.0f, 2952.0f }, { 2650.0f, 2030.0f }, { 2650.0f, 2240.0f },
+};
+
+u8 D_006D8C00[12][2] = {
+    { 10, 11 }, { 10, 11 }, { 4, 5 }, { 4, 5 },
+    {  2,  3 }, {  2,  3 }, { 8, 9 }, { 8, 9 },
+    {  6,  7 }, {  6,  7 }, { 0, 1 }, { 0, 1 },
+};
+
 /* Action 1, step 2. Flies, bobbing in height and turning until it perches on a wall or picks its next action.
    File 1 only. */
 void Moth_FlyAndPerch(Thing *t) {

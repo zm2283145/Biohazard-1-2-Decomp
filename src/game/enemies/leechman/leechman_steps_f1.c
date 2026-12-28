@@ -65,6 +65,45 @@ typedef struct PhaseView {
     f32 unkD28;
 } PhaseView;
 
+void Leechman_EmergeAtSpawnPoint();
+void Leechman_EnterAtPlace();
+void Leechman_GetUpAfterLieStillStep();
+void Leechman_GetUpStep();
+void Leechman_GrabAttackStep();
+void Leechman_GrabMotion15();
+void Leechman_GrabMotion19();
+void Leechman_HideForAWhileStep();
+void Leechman_HoldTurnedOtherWayStep();
+void Leechman_HoldTurnedStep();
+void Leechman_LieDownStep(Enemy *t);
+void Leechman_LieStillStep(Enemy *t);
+void Leechman_PlayTurnedMotionStep();
+void Leechman_PlayTurnedOtherWayMotionStep();
+void Leechman_StayHidden(Enemy *t);
+void Leechman_SwipeTarget();
+void Leechman_WaitToEmergeStep();
+
+/* Attacks. */
+void (*jtbl_006D6F80[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Leechman_SwipeTarget, (void (*)(Enemy *t))Leechman_GrabAttackStep,
+    (void (*)(Enemy *t))Leechman_GrabMotion15, (void (*)(Enemy *t))Leechman_GrabMotion19,
+};
+
+/* Down. */
+void (*jtbl_006D6F90[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Leechman_LieDownStep, (void (*)(Enemy *t))Leechman_GetUpStep,
+    (void (*)(Enemy *t))Leechman_LieStillStep, (void (*)(Enemy *t))Leechman_GetUpAfterLieStillStep,
+    (void (*)(Enemy *t))Leechman_HoldTurnedStep, (void (*)(Enemy *t))Leechman_PlayTurnedMotionStep,
+    (void (*)(Enemy *t))Leechman_HoldTurnedOtherWayStep, (void (*)(Enemy *t))Leechman_PlayTurnedOtherWayMotionStep,
+};
+
+/* Hidden. */
+void (*jtbl_006D6FB0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Leechman_StayHidden, (void (*)(Enemy *t))Leechman_EnterAtPlace,
+    (void (*)(Enemy *t))Leechman_WaitToEmergeStep, (void (*)(Enemy *t))Leechman_EmergeAtSpawnPoint,
+    (void (*)(Enemy *t))Leechman_HideForAWhileStep,
+};
+
 /* Plays its first idle motion, then chooses its next idle step when the motion ends or a target appears.
    File 1 only. */
 void Leechman_ListenStep(Thing *t) {
@@ -412,8 +451,8 @@ s32 Leechman_GetSpawnPoint(f32 *out, u8 room, s8 index) {
 #ifdef VERSION_F1_PAL
 typedef struct LeechmanTracker {
     u8 pad0[0xD49];
-    u8 seen;    /* one bit per player */
-    s8 last;    /* the player who came last, or -1 */
+    u8 seen; /* one bit per player */
+    s8 last; /* the player who came last, or -1 */
 } LeechmanTracker;
 #define LEECH_SEEN(o) ((o)->seen)
 #define LEECH_LAST(o) ((o)->last)

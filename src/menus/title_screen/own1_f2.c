@@ -159,7 +159,6 @@ MenuFont gCollectionFonts[74] = {
     { 0, 336, 136, 32, 17 },
 };
 extern MenuText2 D_005658CE[];
-extern char *D_00568480[];
 #ifdef VERSION_F2_PAL
 #include "options.h"
 extern Options gOptions;
@@ -168,6 +167,7 @@ extern char **gShopTextByLanguage[];
 #else
 #define SHOP_TEXT(first, n) (first)
 #endif
+extern char *D_00568480[];
 extern Sprite2D D_00568AB0;
 Sprite2D D_00568AC4 __attribute__((aligned(4))) = {
     16, 408, 140, 24, 0xFFFFFFFF, 0, 56, 128, 80,

@@ -7,6 +7,14 @@
 #include "enums/actor_type.h"
 #include "repeat_shot_f2.h"
 
+u8 D_0071DFF0[16] = {
+    0x20, 0, 0, 0, 0x2F, 1, 0x2F, 1, 0x20, 0, 0, 0, 0x30, 1, 0x30, 1,
+};
+
+u8 D_0071E090[16] = {
+    0x20, 0, 0, 0, 0x30, 1, 0x30, 1, 0x20, 0, 0, 0, 0x31, 1, 0x31, 1,
+};
+
 /* Has the character stand again with its weapon down.
 
 extern union {

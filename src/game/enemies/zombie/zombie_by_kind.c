@@ -94,6 +94,346 @@ void Zombie_ChooseActionByTargetHeight(Thing *t);
 s32 Enemy_TurnYawLimited(Thing *t, s16 turn, s16 step);
 void Zombie_StepTowardPoint(Thing *t, f32 *goal, f32 threshold);
 
+#ifndef VERSION_F2
+extern s16 D_006E5070[];
+extern s16 D_006E5090[];
+extern s16 D_006E50C0[];
+extern s16 D_006E50F0[];
+extern s16 D_006E5120[];
+extern s16 D_006E5140[];
+#endif
+
+#ifndef VERSION_F2
+/* Pattern 1 lives in MAIN along with the scenario and mark pointers. */
+s16 *D_006E5160[8] = {
+    D_006E5070, D_0023AD50, D_006E5090, D_006E50F0, D_006E5120, D_006E5140,
+};
+
+s16 *D_006E5180[8] = {
+    D_006E5070, D_0023AD50, D_006E50C0, D_006E50F0, D_006E5120, D_006E5140,
+};
+
+u8 D_006E51A0[] = { 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 4, 5 };
+
+ZombieMark D_006E51B0[2] = {
+    { 7607, 0, 13918, 0x3600, 6 },
+    { 7548, 0, 14029, 0x3700, 6 },
+};
+
+ZombieMark D_006E51D0[2] = {
+    { 9745, 0, 13997, 0x4000, 7 },
+    { 9705, 0, 14087, 0x4000, 7 },
+};
+
+s8 D_006E5230[8 * 8] = {
+#ifdef VERSION_F2
+    3, 3, 3, 4, 3, 3, 3, 5,
+    4, 4, 4, 3, 4, 4, 4, 5,
+    5, 5, 5, 3, 5, 5, 5, 4,
+    3, 4, 3, 5, 3, 4, 3, 5,
+    2, 3, 4, 5, 2, 3, 4, 5,
+    2, 3, 4, 5, 2, 3, 4, 5,
+    2, 2, 2, 2, 2, 2, 2, 2,
+    4, 4, 4, 4, 4, 4, 4, 4,
+#else
+    8, 8, 8, 102, 8, 8, 8, 103,
+    102, 102, 102, 8, 102, 102, 102, 103,
+    103, 103, 103, 8, 103, 103, 103, 102,
+    8, 102, 8, 103, 8, 102, 8, 103,
+    5, 8, 102, 103, 5, 8, 102, 103,
+    5, 8, 102, 103, 5, 8, 102, 103,
+    5, 5, 5, 5, 5, 5, 5, 5,
+    102, 102, 102, 102, 102, 102, 102, 102,
+#endif
+};
+
+s16 D_006E56E0[16] = {
+    80, 75, 85, 70, 90, 65, 95, 60,
+    60, 90, 90, 120, 120, 150, 150, 180,
+};
+#endif
+
+#ifndef VERSION_F2
+enum {
+    ZOMBIE_WAIT = 1,
+    ZOMBIE_GOAL = 2,
+    ZOMBIE_SPOT = 3,
+    ZOMBIE_SPOT_BANK2 = 4,
+    ZOMBIE_FIXED_GOAL = 6,
+    ZOMBIE_SET_STATE = 7,
+    ZOMBIE_END = 8
+};
+#endif
+
+#ifndef VERSION_F2
+void Zombie_ActAtMarkCycles();
+void Zombie_ActAtMarkDone();
+void Zombie_ActAtMarkNext();
+void Zombie_ActAtMarkStart(Enemy *t);
+void Zombie_ActAtMarkTurn();
+void Zombie_AppearSequence();
+void Zombie_AppearTimedOrSkip();
+void Zombie_ChaseDirectLoop();
+void Zombie_ChaseDirectStart(Enemy *t);
+void Zombie_ChaseEntryLoop();
+void Zombie_ChaseInHomeCircle();
+void Zombie_ChaseLoopTimeout();
+void Zombie_ChaseStart(Enemy *t);
+void Zombie_ComeInDoorStart();
+void Zombie_ComeInFourCycles();
+void Zombie_ComeInLinkedDoorStart();
+void Zombie_EnterDoorStepByStatus();
+void Zombie_FadeOut();
+void Zombie_FadeOutBody();
+void Zombie_FadeWait();
+void Zombie_GetUpBlend();
+void Zombie_GetUpNoBlend();
+void Zombie_GetUpPoseA();
+void Zombie_GetUpPoseB();
+void Zombie_GetUpPoseC();
+void Zombie_GetUpPoseD();
+void Zombie_HideAndPlayWaitMotion();
+void Zombie_HoldSetOffset();
+void Zombie_HopToSetPlaceLoop();
+void Zombie_HopToSetPlaceStart();
+void Zombie_IdleLoop();
+void Zombie_IdleStart(Enemy *t);
+void Zombie_LieDowned();
+void Zombie_LieThenGetUp();
+void Zombie_MoveKind0(Enemy *t);
+void Zombie_MoveKind10(Enemy *t);
+void Zombie_MoveKind2(Enemy *t);
+void Zombie_MoveKind3(Enemy *t);
+void Zombie_MoveKind4(Enemy *t);
+void Zombie_MoveKind5(Enemy *t);
+void Zombie_MoveKind8(Enemy *t);
+void Zombie_MoveKind9(Enemy *t);
+void Zombie_MoveScripted(Enemy *t);
+void Zombie_MoveStepOffFloor();
+void Zombie_NextPhaseWhenDone();
+void Zombie_OpenDoorStart(Enemy *t);
+void Zombie_PatrolEntry();
+void Zombie_PatrolLoop();
+void Zombie_PatrolRecheck();
+void Zombie_PatrolStart();
+void Zombie_ProbeZoneAhead();
+void Zombie_Reappear();
+void Zombie_Relocate(Enemy *t);
+void Zombie_RelocateOtherPose(Enemy *t);
+void Zombie_RelocateStart(Enemy *t);
+void Zombie_RelocateStartOtherPose(Enemy *t);
+void Zombie_RespawnAtRoomPoint();
+void Zombie_ReturnToRoomStart();
+void Zombie_RunMoveStep();
+void Zombie_ShrinkAndRelocate();
+void Zombie_StartTimedMotion();
+void Zombie_SwipeFinish();
+void Zombie_TurnAttackFace();
+void Zombie_TurnAttackFinish();
+void Zombie_TurnAttackStart(Enemy *t);
+void Zombie_TurnAttackStrike();
+void Zombie_TurnAttackTurn();
+void Zombie_TurnSwipeFace();
+void Zombie_TurnSwipeStart(Enemy *t);
+void Zombie_TurnSwipeStrike();
+void Zombie_TurnSwipeTurn();
+void Zombie_TurnToDoorFacing();
+void Zombie_WaitForDoorSwitch();
+void Zombie_WaitInDoorway();
+void Zombie_WaitInitialIncline();
+void Zombie_WaitSlopeAndCrossDoor();
+void Zombie_WaitThenFollowRoute();
+void Zombie_WaitThenReact();
+void Zombie_WaitThenWalkOn();
+void Zombie_WalkSlopeMinusLoop();
+void Zombie_WalkSlopeMinusRecheck(Enemy *t);
+void Zombie_WalkSlopeMinusStart(Enemy *t);
+void Zombie_WalkSlopePlusLoop();
+void Zombie_WalkSlopePlusRecheck(Enemy *t);
+void Zombie_WalkSlopePlusStart(Enemy *t);
+#endif
+
+#ifndef VERSION_F2
+/* Zombie_Downed */
+void (*jtbl_006E4B20[13])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_LieDowned, (void (*)(Enemy *t))Zombie_GetUpPoseA,
+    (void (*)(Enemy *t))Zombie_LieThenGetUp, (void (*)(Enemy *t))Zombie_GetUpNoBlend,
+    (void (*)(Enemy *t))Zombie_GetUpPoseB, (void (*)(Enemy *t))Zombie_GetUpPoseC,
+    (void (*)(Enemy *t))Zombie_GetUpPoseD, (void (*)(Enemy *t))Zombie_ShrinkAndRelocate,
+    (void (*)(Enemy *t))Zombie_Reappear, (void (*)(Enemy *t))Zombie_FadeOutBody, (void (*)(Enemy *t))Zombie_Relocate,
+    (void (*)(Enemy *t))Zombie_RelocateOtherPose, (void (*)(Enemy *t))Zombie_GetUpBlend,
+};
+
+/* Zombie_ReenterRoom */
+void (*jtbl_006E4C60[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ReturnToRoomStart, (void (*)(Enemy *t))Zombie_WaitInitialIncline,
+    (void (*)(Enemy *t))Zombie_AppearSequence, (void (*)(Enemy *t))Zombie_AppearTimedOrSkip,
+    (void (*)(Enemy *t))Zombie_ComeInFourCycles,
+};
+
+/* Zombie_Move */
+void (*D_006E4CF0[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_MoveKind0, (void (*)(Enemy *t))Zombie_MoveScripted,
+    (void (*)(Enemy *t))Zombie_MoveKind2, (void (*)(Enemy *t))Zombie_MoveKind3, (void (*)(Enemy *t))Zombie_MoveKind4,
+    (void (*)(Enemy *t))Zombie_MoveKind5, (void (*)(Enemy *t))Zombie_RunMoveStep,
+    (void (*)(Enemy *t))Zombie_MoveStepOffFloor, (void (*)(Enemy *t))Zombie_MoveKind8,
+    (void (*)(Enemy *t))Zombie_MoveKind9, (void (*)(Enemy *t))Zombie_MoveKind10,
+};
+
+s16 D_006E5070[] = {
+    ZOMBIE_WAIT, 600, 0, 46, 30,
+    ZOMBIE_GOAL, 0,
+    ZOMBIE_WAIT, -1, 8, 46, 30,
+    ZOMBIE_SPOT, 0,
+    ZOMBIE_END,
+};
+
+/* Pattern 2 waits 900 ticks online and 600 offline. */
+s16 D_006E5090[] = {
+    ZOMBIE_GOAL, 2,
+    ZOMBIE_WAIT, 900, 1, 47, 30,
+    ZOMBIE_FIXED_GOAL, 0, 4,
+    ZOMBIE_GOAL, 3,
+    ZOMBIE_WAIT, -1, 2, 47, 30,
+    ZOMBIE_SPOT, 3,
+    ZOMBIE_SPOT, 5,
+    ZOMBIE_END,
+};
+
+s16 D_006E50C0[] = {
+    ZOMBIE_GOAL, 2,
+    ZOMBIE_WAIT, 600, 1, 47, 30,
+    ZOMBIE_FIXED_GOAL, 0, 4,
+    ZOMBIE_GOAL, 3,
+    ZOMBIE_WAIT, -1, 2, 47, 30,
+    ZOMBIE_SPOT, 3,
+    ZOMBIE_SPOT, 5,
+    ZOMBIE_END,
+};
+
+s16 D_006E50F0[] = {
+    ZOMBIE_GOAL, 5,
+    ZOMBIE_WAIT, 300, 3, -1, 0,
+    ZOMBIE_GOAL, 6,
+    ZOMBIE_WAIT, -1, 4, 48, 30,
+    ZOMBIE_FIXED_GOAL, 1, 13,
+    ZOMBIE_SPOT_BANK2, 0,
+    ZOMBIE_END,
+};
+
+s16 D_006E5120[] = {
+    ZOMBIE_GOAL, 7,
+    ZOMBIE_WAIT, -1, 5, 54, 30,
+    ZOMBIE_SPOT, 0,
+    ZOMBIE_END,
+};
+
+s16 D_006E5140[] = {
+    ZOMBIE_GOAL, 8,
+    ZOMBIE_WAIT, 600, 6, -1, 0,
+    ZOMBIE_SET_STATE, 0,
+    ZOMBIE_END,
+};
+
+/* Zombie_Idle */
+void (*jtbl_006E51E8[3])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_IdleStart, (void (*)(Enemy *))Zombie_IdleLoop, (void (*)(Enemy *))Zombie_WaitThenReact,
+};
+
+/* Zombie_WalkSlopePlus */
+void (*jtbl_006E5210[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_WalkSlopePlusStart, (void (*)(Enemy *t))Zombie_WalkSlopePlusLoop,
+    (void (*)(Enemy *t))Zombie_WalkSlopePlusRecheck,
+};
+
+/* Zombie_WalkSlopeMinus */
+void (*jtbl_006E5220[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_WalkSlopeMinusStart, (void (*)(Enemy *t))Zombie_WalkSlopeMinusLoop,
+    (void (*)(Enemy *t))Zombie_WalkSlopeMinusRecheck,
+};
+
+/* Zombie_Chase */
+void (*jtbl_006E5270[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChaseStart, (void (*)(Enemy *t))Zombie_ChaseEntryLoop,
+    (void (*)(Enemy *t))Zombie_ChaseLoopTimeout,
+};
+
+/* Zombie_Patrol */
+void (*jtbl_006E5300[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_PatrolStart, (void (*)(Enemy *t))Zombie_PatrolEntry,
+    (void (*)(Enemy *t))Zombie_PatrolLoop, (void (*)(Enemy *t))Zombie_PatrolRecheck,
+};
+
+/* Zombie_ChaseDirect */
+void (*jtbl_006E53C0[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ChaseDirectStart, (void (*)(Enemy *t))Zombie_ChaseDirectLoop,
+    (void (*)(Enemy *t))Zombie_ChaseInHomeCircle,
+};
+
+/* Zombie_ActAtMark */
+void (*jtbl_006E53D0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ActAtMarkStart, (void (*)(Enemy *t))Zombie_ActAtMarkTurn,
+    (void (*)(Enemy *t))Zombie_ActAtMarkNext, (void (*)(Enemy *t))Zombie_ActAtMarkCycles,
+    (void (*)(Enemy *t))Zombie_ActAtMarkDone,
+};
+
+/* Zombie_HopToSetPlace */
+void (*jtbl_006E5558[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_HopToSetPlaceStart, (void (*)(Enemy *t))Zombie_HopToSetPlaceLoop,
+    (void (*)(Enemy *t))Zombie_HoldSetOffset,
+};
+
+/* Zombie_TurnAttack */
+void (*jtbl_006E55B0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_TurnAttackStart, (void (*)(Enemy *t))Zombie_TurnAttackTurn,
+    (void (*)(Enemy *t))Zombie_TurnAttackStrike, (void (*)(Enemy *t))Zombie_TurnAttackFace,
+    (void (*)(Enemy *t))Zombie_TurnAttackFinish,
+};
+
+/* Zombie_TurnSwipe */
+void (*jtbl_006E55E0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_TurnSwipeStart, (void (*)(Enemy *t))Zombie_TurnSwipeTurn,
+    (void (*)(Enemy *t))Zombie_TurnSwipeStrike, (void (*)(Enemy *t))Zombie_TurnSwipeFace,
+    (void (*)(Enemy *t))Zombie_SwipeFinish,
+};
+
+/* Zombie_Relocate */
+void (*jtbl_006E5600[6])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_RelocateStart, (void (*)(Enemy *))Zombie_FadeWait, (void (*)(Enemy *))Zombie_FadeOut,
+    (void (*)(Enemy *))Zombie_RespawnAtRoomPoint, (void (*)(Enemy *))Zombie_RelocateStart,
+    (void (*)(Enemy *))Zombie_HideAndPlayWaitMotion,
+};
+
+/* Zombie_RelocateOtherPose */
+void (*jtbl_006E5620[6])(Enemy *) = {
+    (void (*)(Enemy *))Zombie_RelocateStartOtherPose, (void (*)(Enemy *))Zombie_FadeWait,
+    (void (*)(Enemy *))Zombie_FadeOut, (void (*)(Enemy *))Zombie_RespawnAtRoomPoint,
+    (void (*)(Enemy *))Zombie_RelocateStartOtherPose, (void (*)(Enemy *))Zombie_HideAndPlayWaitMotion,
+};
+
+/* Zombie_OpenDoor */
+void (*jtbl_006E56D0[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_OpenDoorStart, (void (*)(Enemy *t))Zombie_TurnToDoorFacing,
+    (void (*)(Enemy *t))Zombie_ProbeZoneAhead, (void (*)(Enemy *t))Zombie_WaitSlopeAndCrossDoor,
+};
+
+/* Zombie_ComeInDoor */
+void (*jtbl_006E5700[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ComeInDoorStart, (void (*)(Enemy *t))Zombie_WaitThenFollowRoute,
+    (void (*)(Enemy *t))Zombie_EnterDoorStepByStatus, (void (*)(Enemy *t))Zombie_WaitThenWalkOn,
+    (void (*)(Enemy *t))Zombie_StartTimedMotion, (void (*)(Enemy *t))Zombie_WaitInDoorway,
+    (void (*)(Enemy *t))Zombie_NextPhaseWhenDone, (void (*)(Enemy *t))Zombie_WaitForDoorSwitch,
+};
+
+/* Zombie_ComeInLinkedDoor */
+void (*jtbl_006E5720[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_ComeInLinkedDoorStart, (void (*)(Enemy *t))Zombie_WaitThenFollowRoute,
+    (void (*)(Enemy *t))Zombie_EnterDoorStepByStatus, (void (*)(Enemy *t))Zombie_WaitThenWalkOn,
+    (void (*)(Enemy *t))Zombie_StartTimedMotion, (void (*)(Enemy *t))Zombie_WaitInDoorway,
+    (void (*)(Enemy *t))Zombie_NextPhaseWhenDone, (void (*)(Enemy *t))Zombie_WaitForDoorSwitch,
+};
+#endif
+
 /* match: passing the flag word through a parameter keeps the compiler's operand order of the bit test.
    File 1 only. */
 static inline s32 BitSet(u32 word, s32 bit) {

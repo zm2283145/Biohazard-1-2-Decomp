@@ -123,6 +123,31 @@ s32 RoomObj_GetCell(s32 *xy, f32 *pos);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 s8 RoomObj_ProbeGrid(GridXY *out, f32 *pos);
 
+#ifndef VERSION_F2
+void RoomObj_UpdateThing();
+#endif
+
+#ifndef VERSION_F2
+RoomObjFns D_006E57F0 = {
+    {
+        (void *)RoomObj_UpdateThing,
+        (void *)RoomObj_UpdateThing,
+        (void *)RoomObj_UpdateThing,
+        (void *)RoomObj_UpdateThing,
+    },
+};
+
+char D_0070BE60[16] = "%s/r%03d.sto";
+
+char D_0070BE70[24] = "data/rom/scene/obj_set";
+
+char D_0070BE88[] = "r%03d.sto";
+
+char D_0070BEA0[40] = "data/rom/scene/obj_set/obj%03d.dat";
+
+char D_0070BEC8[] = "obj%03d.dat";
+#endif
+
 /* The cells object o takes for its turn: resolve_room_grid_object_rotated by another view of the record, for the drafts here.
    Both games. */
 static s8 *RoomObj_TurnedCells(RoomObj *o) {
@@ -581,3 +606,15 @@ s8 RoomObj_ProbeGridFor(GridXY *out, f32 *pos, s8 skip) {
     }
     return r;
 }
+
+Quad8 D_006E5820 = {
+    {{-0.5f, -0.5f}, {-0.5f, 0.5f}, {0.5f, 0.5f}, {0.5f, -0.5f}},
+};
+
+Quad4 D_006E5840 = {
+    {15.0f, -15.0f, -15.0f, 15.0f},
+};
+
+Quad4 D_006E5850 = {
+    {15.0f, 15.0f, -15.0f, -15.0f},
+};

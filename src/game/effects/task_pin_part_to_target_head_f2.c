@@ -7,6 +7,10 @@
 #include "common.h"
 #include "task_pin_part_to_target_head_f2.h"
 
+Vec3 D_00715CB0 = {
+    0.0f, 8.0f, -7.0f,
+};
+
 /* A bone of a model.
    File 2 only. */
 static inline BonePlace *part_of(TargetHeadModel *m, s32 n) {

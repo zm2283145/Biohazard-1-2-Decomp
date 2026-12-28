@@ -12,7 +12,6 @@ typedef struct {
     int flags;
 } Asn1Object;
 
-extern char D_00716FD8[];
 extern char D_00717067[];
 extern char D_00717098[];
 extern char D_0071709D[];
@@ -23,7 +22,6 @@ extern char D_007170E9[];
 extern char D_007170F2[];
 extern char D_007171EA[];
 extern char D_007171EF[];
-extern char D_00719F80[];
 extern char D_0071C590[];
 extern char D_0071C5A0[];
 extern char D_0071C638[];
@@ -49,16 +47,8 @@ extern char D_0071CF30[];
 extern char D_0071CF38[];
 extern char D_0071CF40[];
 extern char D_0071CFA0[];
-extern char D_0071D190[];
-extern char D_0071D1A0[];
-
-/* Used by sceBASE64Encoder. */
-char *b64str = D_00719F80;
 
 char D_00714E18[16] = "PsIIlibhttps2810";
-
-/* Used by OBJ_nid2ln, OBJ_nid2obj, OBJ_nid2sn. */
-Asn1Object D_00717258 = { D_0071D1A0, D_0071D190, 0, 1, (unsigned char *)D_00716FD8, 0 };
 
 Asn1Object D_00717498 = { D_0071CFA0, D_0071CFA0, 24, 9, (unsigned char *)D_00717067, 0 };
 

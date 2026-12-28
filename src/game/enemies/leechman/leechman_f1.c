@@ -49,7 +49,6 @@ extern s8 D_0023BE14; /* how many players are in the game */
 extern u8 gFrameStep; /* frames per game frame */
 extern DrawObjFull gPlayers[]; /* the players */
 extern void (*D_006D6F20[])(Thing *t); /* its actions */
-extern Vec3 D_006D7030;
 extern f32 D_006E6D10[];
 extern SpeedRow gEnemySpeeds[];
 extern s8 gRoomLeechmanPointCounts[]; /* per room: how many points it has for a leechman to come out at */
@@ -96,6 +95,26 @@ s8 tick_actor_animation_tracks_candidate(void *o, f32 speed); /* > 0: the motion
 void Leechman_TrackFlaggedPlayers(Thing *t);
 void Leechman_UpdatePulses(DrawObjFull *o);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
+
+Vec3 D_006D7030 = { 0.0f, 0.0f, 50.0f };
+
+void Leechman_Attack();
+void Leechman_Down();
+void Leechman_Hidden();
+void Leechman_Hurt();
+void Leechman_Init(Enemy *t);
+void Leechman_RunAction1();
+
+/* Actions. */
+void (*D_006D6F20[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Leechman_Init, (void (*)(Enemy *t))Leechman_RunAction1, (void (*)(Enemy *t))Leechman_Attack,
+    (void (*)(Enemy *t))Leechman_Hurt, (void (*)(Enemy *t))Leechman_Down, (void (*)(Enemy *t))Leechman_Hidden,
+};
+
+KnockDef D_006D6FC8[2] __attribute__((aligned(8))) = {
+    { 3000, 1875, 6 },
+    { -4000, -1875, 6 },
+};
 
 /* Action 1, step 3: walks along the room's route points until its wait ends, it finds a target or an item to go
    for, or it runs into what step 13 is for.

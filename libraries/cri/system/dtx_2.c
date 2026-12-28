@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > system > dtx_2.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/dtx.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -33,9 +33,7 @@ DTX_OBJ dtx_clnt[DTX_MAX_OBJ] = {0};
    library's server table, which only the IOP side needs. The name is a guess. */
 DTX_OBJ dtx_svr[DTX_MAX_OBJ] = {0};
 
-extern sceSifClientData dtx_cd;
 
-extern Sint32 dtx_init_cnt;
 
 void* dtx_create_rmt(Sint32 id, void* eewk, void* iopwk, Sint32 wklen);
 
@@ -52,6 +50,18 @@ const char D_0021E628[] = "wklen=%d is not 64*N\n";
 const char D_0021E640[] = "illeagal ID (%d) \n";
 
 const char D_0021E658[] = "DTX_Create: can't create DTX of server\n";
+
+Sint32 dtx_init_cnt = 0;
+
+sceSifClientData dtx_cd = {
+    { 0, 0, 0, 0 },
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+};
 
 // src: SF3 src/anniversary/cri/libadxe/dtx.c DTX_Create
 DTX DTX_Create(Sint32 id, void* eewk, void* iopwk, Sint32 wklen)  {

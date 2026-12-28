@@ -50,3 +50,11 @@ void GMutant_DeathSequence(Thing *t) {
         break;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* Death motions and their blend times, also selected by side. */
+u16 D_006E0680[4] = { 15, 7, 19, 7 };
+
+u16 D_006E0688[4] = { 16, 7, 20, 7 };

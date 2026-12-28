@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > ps2rna.c */
 /* CRI ADX renderer (PS2RNA): the voices and their paths to the IOP.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/ps2rna.c. */
@@ -19,13 +19,10 @@
 #define PS2RNA_PSJ_BUFSIZE 0x4000       /* IOP buffer per voice */
 
 extern int ps2rna_nvoice;
-extern int ps2rna_iop_wksize;
-extern int ps2rna_setup_voice;
-extern void *ps2rna_iop_heap;
-extern int ps2rna_iop_work;
-extern signed char ps2rna_iop_alloced;
-extern int ps2rna_nste;
-extern int ps2rna_nmono;
+int ps2rna_iop_wksize = 0;
+void *ps2rna_iop_heap = 0;
+signed char ps2rna_iop_alloced = 0;
+int ps2rna_nmono = 0;
 Ps2RnaPsj ps2rna_psj[PS2RNA_MAX_PSJ] = {0};
 char ps2rna_psj_buf[PS2RNA_MAX_PSJ][PS2RNA_UNI_WKSIZE] = {0};
 
@@ -48,6 +45,14 @@ const char E0110103_ps2rna_init_psj_wk_size_error[] = "E0110103: ps2rna_init_psj
 const char E0110104_ps2rna_init_psj_can_t_creat_SJUNI_Creaet[] =
     "E0110104: ps2rna_init_psj: can't creat SJUNI_Creaet\n";
 const char E0110105_ps2rna_init_psj_can_t_creat_SJX_Create[] = "E0110105: ps2rna_init_psj: can't creat SJX_Create\n";
+
+int ps2rna_max_voice = 0;
+
+int ps2rna_setup_voice = 0;
+
+int ps2rna_iop_work = 0;
+
+int ps2rna_nste = 0;
 
 /* Sets how many stereo and mono voices the renderer makes when it starts, instead of 16 in all; reports a negative
    count or more than 32 voices. */

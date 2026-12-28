@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > func_001A6CE0.c */
 /* From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/ntgui2eu/sdk/libkernel/func_001A6CE0.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -13,7 +13,6 @@
 #define func_001A6CE0 InitTLBFunctions
 
 extern struct Pair { int reg; int value; };
-extern struct Pair D_001EC708[8];
 unsigned int D_005CBBC0[204] = {
     0x3C028007, 0x0000282D, 0x24435300, 0x00000000, 0x8C620000, 0x14820003,
     0x24A50001, 0x03E00008, 0x8C620004, 0x2CA20006, 0x1440FFF9, 0x24630008,
@@ -55,6 +54,34 @@ extern void func_001A6CD0(int, int);
 extern void Copy_kernel_wrapper_candidate_0011CBE0(unsigned int, void *, int);
 extern void func_0019B3A0(int);
 extern int func_001A6CC0(int);
+
+extern unsigned char kCopy[];
+
+int _kExecArg = 0;
+
+#ifdef VERSION_F2
+struct Pair D_001EC708[8] = {
+    { 90, (int)kCopy },
+    { 91, -2147004416 },
+    { 84, 0x11D100 },
+    { 85, 0 },
+    { 86, 0 },
+    { 87, 0 },
+    { 88, 0 },
+    { 89, 0 },
+};
+#else
+struct Pair D_001EC708[8] = {
+    { 90, (int)kCopy },
+    { 91, -2147004416 },
+    { 84, 0x11D180 },
+    { 85, 0 },
+    { 86, 0 },
+    { 87, 0 },
+    { 88, 0 },
+    { 89, 0 },
+};
+#endif
 
 // src: PES6 src/overlays/ntgui2eu/sdk/libkernel/func_001A6CE0.c func_001A6CE0
 void func_001A6CE0(void) {

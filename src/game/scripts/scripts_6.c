@@ -27,7 +27,6 @@ typedef struct {
     u8 step; /* 0xD6F */
 } RouteView;
 extern Thing *D_0023C028;
-extern s8 D_00709290[];
 extern WaypointUsed gRoomNavNodes[];
 extern WaypointPos D_00394F24[];
 
@@ -53,6 +52,10 @@ void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006D3980(Thing *t);
 s32 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void Enemy_RunHitReaction(Thing *t, s32 a);
+
+s8 D_00709290[16] = {
+    4, -1, -1, 1, 0, -1, 6, 2, -1, 7, -1, -1, 1, -1, 7, -1,
+};
 
 /* script_op_condition_flag_bank: room script command, condition flag bank.
    Script condition: tests one bit of flag bank 0 to 2 and skips the false branch when it is set (or clear, with

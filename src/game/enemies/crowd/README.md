@@ -27,12 +27,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-### [crowd_layout_f2.c](crowd_layout_f2.c)
-
-**File 2 only.**
-
-### [crowd_light.c](crowd_light.c)
-
 ### [crowd_update_f1.c](crowd_update_f1.c)
 
 **File 1 only.**

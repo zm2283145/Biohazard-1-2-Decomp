@@ -6,6 +6,9 @@
 #include "common.h"
 #include "enemy_head_spot_and_entry_f2.h"
 
+/* Each entry selects a motion in D_0073C520 until the sentinel. */
+u16 D_0073C910[] = {7, 8, 9, 27, 23, 24, 25, 26, 15, 0xFFFF};
+
 /* Turns the head to the target, some way each frame; straight ahead when it goes for nobody, in some motions, and when
    the target is behind it.
    match: a goto here, as the original jumps the same way.

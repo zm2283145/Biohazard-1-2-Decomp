@@ -31,7 +31,8 @@ typedef struct {
 
 extern CueKind gThingKinds[];
 extern f32 D_006E2498[][5];
-extern char D_0070A230[];
+
+char D_0070A230[32] = "VO%03d%02d%02d_%01d.adx";
 
 /* Applies one cutscene command to an actor: 0 places and turns it, 1 sets its animation and size, 2 its aim, 3
    binds a face motion by file name, 4 whether it casts a shadow, 5 and 6 two more timed values.

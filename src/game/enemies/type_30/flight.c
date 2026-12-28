@@ -14,7 +14,6 @@ extern void *D_0023AC38[];
 extern void *D_0023AC3C[];
 extern ThingVec4 *D_0023AC40[];
 extern u8 gEnemySetTimer[];
-extern Vec3 D_006DAD50;
 extern f32 D_00239E14;
 extern f32 kTwoPi;
 
@@ -49,6 +48,23 @@ void initialize_variant_f_vertical_flight_count_from_height_candidate_005DDCD0(E
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Enemy *t, s32 action);
 s8 tick_actor_animation_tracks_candidate(Enemy *t, f32 speed);
 void save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(Enemy *t, s32 action, s32 step);
+
+Vec3 D_006DAD50 = { 0.0f, 0.0f, 10.0f };
+
+/* Type30_LeapAtTarget picks a distance and height, then aims for the third offset. */
+Vec3 D_006DAD70 = { 100.0f, 200.0f, 300.0f };
+
+Vec3 D_006DAD80 = { 100.0f, 150.0f, 150.0f };
+
+Vec3 D_006DAD90 = { 0.0f, 17.0f, 13.0f };
+
+Vec3 D_006DADA0 = { 0.0f, 0.0f, 2.0f };
+
+Vec3 D_006DADB0 = { 0.0f, 0.0f, 10.0f };
+
+Vec3 D_006DADC0 = { 0.0f, 0.0f, 10.0f };
+
+Vec3 D_006DADD0 = { 0.0f, 0.0f, -10.0f };
 
 /* Both games. */
 static inline void set_category_scale(Enemy *t) {

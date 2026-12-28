@@ -170,9 +170,7 @@ extern unsigned int D_00718698[];
 extern unsigned int D_007189A0[];
 extern unsigned int D_00718A10[];
 extern unsigned int D_007199B8[];
-extern char D_0071A2E0[];
 extern unsigned int D_0071B4D0[];
-extern unsigned int b64str[];
 extern unsigned int date_timer[];
 extern unsigned int md_rand_sha1[];
 extern unsigned int sceHTTPLibIDV[];
@@ -199,7 +197,6 @@ extern unsigned char D_007061D0[];
 extern unsigned char D_007061E4[];
 extern unsigned char D_007061F8[];
 extern unsigned char D_00706228[];
-extern unsigned char D_00708F80[];
 extern unsigned char D_0071A340[];
 extern unsigned char D_0070B3B0[];
 extern unsigned char D_0070B3D0[];
@@ -490,10 +487,6 @@ int tls1_final_finish_mac();
 int tls1_generate_master_secret();
 int tls1_mac();
 int tls1_setup_key_block();
-
-unsigned int b64str[2] = {
-    (unsigned int)D_00708F80, 0x00000000U,
-};
 
 unsigned int sceHTTPLibIDV[6] = {
     0x00001000U, 0x0000003FU, 0x00002000U, 0x0000003FU, 0x00001000U, 0x0000003FU,
@@ -1171,8 +1164,6 @@ unsigned int D_00708EF0[36] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
-
-char D_0071A2E0[24] = "libhttp list semaphore";
 
 unsigned int D_0071B4D0[10] = {
     0x00000000U, (unsigned int)D_0071B4F8, (unsigned int)bn_mont_ctx_useit, (unsigned int)bn_mod_exp_word,

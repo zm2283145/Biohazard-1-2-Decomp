@@ -14,20 +14,14 @@ typedef struct {
 
 extern char D_0070BBD0[];
 extern char D_0070BBE0[];
-extern char D_00705FD8[];
 extern char D_0070609D[];
 extern char D_00706136[];
 extern char D_0070BBD8[];
 extern char D_0070BBF0[];
 extern char D_0070BF28[];
 extern char D_0070BF30[];
-extern char D_0070C190[];
-extern char D_0070C1A0[];
 
 char D_00703E18[16] = "PsIIlibhttps2810";
-
-/* Used by OBJ_nid2ln, OBJ_nid2obj, OBJ_nid2sn. */
-Asn1Object D_00717258 = { D_0070C1A0, D_0070C190, 0, 1, (unsigned char *)D_00705FD8, 0 };
 
 Asn1Object D_00706540 = { D_0070BF30, D_0070BF28, 31, 5, (unsigned char *)D_0070609D, 0 };
 

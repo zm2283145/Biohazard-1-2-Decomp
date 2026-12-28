@@ -176,7 +176,7 @@ def section_sizes(module, rows, tables, data_ranges):
         else:
             raise ValueError("unexpected live data section metadata")
         address, length = table["address"], table["size"]
-        if (type(address) is not int or type(length) is not int or address % 4 or length <= 0
+        if (type(address) is not int or type(length) is not int or address % (4 if length > 2 else length or 1) or length <= 0
                 or address < end
                 or not any(lo <= address < address + length <= hi for lo, hi in data_ranges)):
             raise ValueError("invalid or overlapping live data section")

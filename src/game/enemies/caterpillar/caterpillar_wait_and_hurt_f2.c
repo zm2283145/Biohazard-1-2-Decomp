@@ -38,6 +38,18 @@ extern s16 D_249FC8[4];
 s32 Caterpillar_IsRoomOwner(Thing *t);
 s32 Enemy_IsRunByThisMachine(Thing *t);
 
+extern unsigned char func_0069DD90[];
+void Caterpillar_KnockedDown();
+void Caterpillar_NoHurtStep();
+void Caterpillar_ReactToHit(ActorF2 *a);
+
+/* After a hit. */
+void (*jtbl_0073C660[5])(Enemy *) = {
+    (void (*)(Enemy *))Caterpillar_NoHurtStep, (void (*)(Enemy *))Caterpillar_ReactToHit,
+    (void (*)(Enemy *))Caterpillar_ReactToHit, (void (*)(Enemy *))Caterpillar_KnockedDown,
+    (void (*)(Enemy *))func_0069DD90,
+};
+
 /* Action handler: step 0 starts motion 3 unless it already plays and sets a timer of 120 ticks (over gFrameStep), step
    1
    counts it down and starts motion 4, and step 2 picks the next move when the motion ends or a player is in reach from

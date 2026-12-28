@@ -68,6 +68,14 @@ void Effect_SpawnTintedAtSurface(DrawObjFull *o, f32 *pos);
 void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, u16 b, s32 c, f32 speed);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
+MuzzleDef D_006D5C40[5] = {
+    { 0.0f, 0.0f, 0.0f, { 0.0f, 0.0f, 0.0f } },
+    { 0.0f, -1.3962634f, 8.0f, { 0.0f, 0.0f, 0.0f } },
+    { 0.0f, -1.1868238f, 10.0f, { 0.0f, 0.0f, 0.0f } },
+    { 3.1415927f, -1.3962634f, 10.0f, { 0.0f, 0.0f, 0.0f } },
+    { 0.0f, -1.3962634f, 8.0f, { 0.0f, -20.0f, 0.0f } },
+};
+
 /* Motion events: each fires when layer 1's (0's for MotEvent_Footstep0) motion passes frame. */
 
 /* MotEvent_Footstep: motion event, footstep.

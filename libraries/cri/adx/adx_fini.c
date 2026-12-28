@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_fini.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_fini.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -13,8 +13,7 @@
 
 #include "cri/string_5.h"
 
-extern Char8* volatile adxf_build;
-extern Sint32 adxf_init_cnt;
+Sint32 adxf_init_cnt = 0;
 ADX_FS adxf_obj[ADXF_OBJ_MAX] = {0};
 ADXF_PTINFO* adxf_ptinfo[ADXF_PART_MAX] = {0};
 Sint32 adxf_ocbi_fg = 0;
@@ -25,6 +24,15 @@ Sint32 adxf_flno = 0;
 ADXF adxf_ldptnw_hn = 0;
 Sint32 adxf_ldptnw_ptid = 0;
 
+#ifdef VERSION_F2
+char D_002224B0[56] = "\nADXF/PS2EE Ver.7.10 Build:Jul 28 2003 17:49:52\n";
+
+Char8 * volatile adxf_build = (Char8 *volatile)D_002224B0;
+#else
+char D_0021B8B0[56] = "\nADXF/PS2EE Ver.7.10 Build:Jul 28 2003 17:49:52\n";
+
+Char8 * volatile adxf_build = (Char8 *volatile)D_0021B8B0;
+#endif
 
 // src: SF3 src/anniversary/cri/libadxe/adx_fini.c ADXF_Init
 void ADXF_Init() {

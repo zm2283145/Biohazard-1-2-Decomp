@@ -13,26 +13,6 @@ EnemyStep D_0071D860[6] = {
     (EnemyStep)Licker_RunHiddenAction,
 };
 
-/* Movement. */
-EnemyStep D_0071D880[16] = {
-    Licker_IdleStep,
-    Licker_WalkRouteStep,
-    (EnemyStep)Licker_LookAroundStep,
-    tick_spin_in_place,
-    Licker_TurnToFaceTargetStep,
-    Licker_ChaseWalkStep,
-    Licker_ChaseRunStep,
-    (EnemyStep)Licker_SideStepTurnStep,
-    Licker_IdleThenChooseStep,
-    (EnemyStep)Licker_SideStepTurnRepeatStep,
-    (EnemyStep)Licker_CrouchWaitStep,
-    (EnemyStep)Licker_JumpDownStep,
-    Licker_ChangeSurfaceStep,
-    Licker_TurnToSurface,
-    Licker_WalkOntoCeilingStep,
-    (EnemyStep)Licker_GlideToSavedPointStep,
-};
-
 /* Attacks. */
 ActorDStep jtbl_0071D8C0[4] = {
     Licker_MeleeAttackStep,

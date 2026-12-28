@@ -71,6 +71,47 @@ void draw_menu_page(void);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void String_CopyInverted();
 
+#ifndef VERSION_F2
+s32 func_005C2370();
+
+s32 handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate();
+
+s32 sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate();
+void handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate();
+#endif
+s32 func_005C35C0();
+s32 start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate();
+void sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate();
+#ifdef VERSION_F2
+s32 func_005C6CD0();
+
+s32 func_005C6DD0();
+void func_005C7120();
+void func_005C79B0();
+#endif
+
+#ifdef VERSION_F2
+u8 (*D_006FFEB0[8])(Character *o, s32 a) = {
+    (u8 (*)(Character *o, s32 a))func_005C6CD0,
+    (u8 (*)(Character *o, s32 a))start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,
+    (u8 (*)(Character *o, s32 a))func_005C6DD0, (u8 (*)(Character *o, s32 a))func_005C7120,
+    (u8 (*)(Character *o, s32 a))func_005C79B0, (u8 (*)(Character *o, s32 a))func_005C35C0,
+    (u8 (*)(Character *o, s32 a))sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate,
+    NULL,
+};
+#else
+u8 (*D_006FFEB0[8])(Character *o, s32 a) = {
+    (u8 (*)(Character *o, s32 a))func_005C2370,
+    (u8 (*)(Character *o, s32 a))start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,
+    (u8 (*)(Character *o, s32 a))handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate,
+    (u8 (*)(Character *o, s32 a))sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate,
+    (u8 (*)(Character *o, s32 a))handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate,
+    (u8 (*)(Character *o, s32 a))func_005C35C0,
+    (u8 (*)(Character *o, s32 a))sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate,
+    NULL,
+};
+#endif
+
 /* Clears a work area and resets the pointers and flags of the first player's state.
    Both games. */
 void init_in_game_menu(void) {
@@ -294,3 +335,12 @@ void deactivate_first_position_record(s32 id) {
         }
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char D_0070DBB8[] = "\201b\201@\223\257\216\236\215\217";
+
+char D_0070DBC8[] = "\201b%s";
+#endif

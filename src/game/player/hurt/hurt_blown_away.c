@@ -15,6 +15,25 @@
 
 #define TWO_PI 6.2831855f
 
+#ifdef VERSION_F2
+Vec3 gBlownDirection = { 0.0f, 0.0f, 1.0f };
+#else
+FlightDef D_006D6DB0[4] = {
+    { 4.0f, 250.0f, 1.5f, 0.1f, 16.0f },
+    { 4.0f, 250.0f, 1.5f, 0.1f, 16.0f },
+    { 4.0f, 150.0f, 2.5f, 0.1f, 16.0f },
+    { 4.0f, 150.0f, 2.5f, 0.1f, 16.0f },
+};
+
+Vec3 D_006D6EF0 = {
+    0.0f, 0.0f, 1.0f,
+};
+
+Vec3 D_006D6F10 = {
+    0.0f, 0.0f, 1.0f,
+};
+#endif
+
 #ifdef VERSION_F1
 /* A character is hit: it turns to or from the hit and staggers, or for a hard hit (strength 2) falls and slides, or
    crawls when there is no room behind it. In deep water it has its own motions. Its push is kept within 10 a frame.

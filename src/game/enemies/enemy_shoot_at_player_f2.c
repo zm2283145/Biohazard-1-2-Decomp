@@ -7,6 +7,11 @@
 #include "common.h"
 #include "enemy_shoot_at_player_f2.h"
 
+ShooterAim D_0073E790[2][4] = {
+    {{200.0f, 16384}, {100.0f, -16384}, {100.0f, 0}, {50.0f, 0}},
+    {{200.0f, -16384}, {100.0f, 16384}, {100.0f, 0}, {50.0f, 0}},
+};
+
 /* Shoots three times close by the player it aims at, each shot a little off, and then hits. Waits when the way is not
    clear.
    File 2 only. */

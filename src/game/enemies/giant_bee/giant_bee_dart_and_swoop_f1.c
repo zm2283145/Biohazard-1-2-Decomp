@@ -25,6 +25,8 @@ extern f32 kTwoPi; /* 2 pi */
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
 void GiantBee_CommitMovement(Thing *t);
 
+Vec3 D_006FC240 = { 0.0f, -25.0f, 25.0f };
+
 /* Builds the bee's tilt from the surface it clings to and moves it for this frame; while it changes surface (action
    1, step 7) its matrix takes its new place first.
    File 1 only. */

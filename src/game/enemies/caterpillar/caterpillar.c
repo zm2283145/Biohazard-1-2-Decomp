@@ -66,6 +66,70 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing 
 
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 
+#ifndef VERSION_F2
+u8 D_006D74A0[12] = {
+    3, 2, 0xFF, 0xFF, 1, 2, 0xFF, 0xFF, 1, 3, 2, 0xFF,
+};
+
+/* The low four bits of a random number select a movement step or an action. */
+u8 D_006D74B0[16] = { 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3 };
+
+/* The regular choice starts action 5 half the time. */
+CaterpillarChoice D_006D74C0[16] = {
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 5, 0, 0, 0 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 0, 0, 1 },
+    { 1, 0, 0, 1 },
+    { 1, 0, 0, 1 },
+};
+
+/* When the target is near, ten choices start action 2. */
+CaterpillarChoice D_006D7500[16] = {
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 2, 0, 0, 0 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 1, 0, 1 },
+    { 1, 0, 0, 1 },
+    { 1, 0, 0, 1 },
+};
+#endif
+
+#ifndef VERSION_F2
+void Caterpillar_CrawlAlongRoute();
+void Caterpillar_IdleStep(Enemy *t);
+void Caterpillar_PlayMotionChain(Enemy *t);
+void Caterpillar_WaitCrawlAndRest();
+#endif
+
+#ifndef VERSION_F2
+/* Movement. */
+void (*D_006D7490[4])(Enemy *t) = {
+    (void (*)(Enemy *t))Caterpillar_IdleStep, (void (*)(Enemy *t))Caterpillar_PlayMotionChain,
+    (void (*)(Enemy *t))Caterpillar_CrawlAlongRoute, (void (*)(Enemy *t))Caterpillar_WaitCrawlAndRest,
+};
+#endif
+
 /* Returns v. match: Caterpillar_ApplyLocalDisplacement uses it for the order it loads its operands in.
    File 1 only. */
 static inline f32 IdF32(f32 v) {

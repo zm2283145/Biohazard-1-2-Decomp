@@ -7,11 +7,14 @@ void Char_SaveStart(DrawObjFull *o);
 void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
-extern u8 D_0071E010[];
 extern u8 D_0071E088[];
 extern s32 D_00389660[];
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
+
+u8 D_0071E010[16] = {
+    0x20, 0, 0, 0, 0x2C, 1, 0x2C, 1, 0x20, 0, 0, 0, 0x2D, 1, 0x2D, 1,
+};
 
 /* Plays the motion D_0071E010 to its end and goes on to action 2, substate 0x10; from step 5 it goes to substate 0xF as
    soon as frame 40 is past. Counts the action in D_00389660 for our own character.

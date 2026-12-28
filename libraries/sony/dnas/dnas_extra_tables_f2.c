@@ -5,36 +5,21 @@
 
 extern unsigned int D_00743430[];
 extern unsigned int D_00743BD8[];
-extern unsigned int D_0074B8E0[];
-extern unsigned int D_0074BE80[];
-extern unsigned int D_0074C220[];
 extern unsigned char D_0074C538[];
 extern unsigned char D_0074C558[];
 extern unsigned int D_0074D328[];
-extern unsigned int D_0074D6F0[];
-extern unsigned int D_0074DB60[];
-extern unsigned int D_0074F568[];
-extern unsigned int D_0074F5E0[];
 extern unsigned int D_0074F918[];
 extern unsigned int D_0074FCA0[];
 extern unsigned int f2_D_00741E58[];
-extern unsigned int f2_D_00744860[];
 extern unsigned int f2_D_007454B8[];
 extern unsigned int f2_D_007467A0[];
 extern unsigned int f2_D_0074D3E0[];
 extern unsigned int f2_D_0074D918[];
-extern unsigned int f2_D_0074E0A8[];
 extern unsigned int f2_D_0074E250[];
 extern unsigned int f2_D_0074F6C8[];
-extern unsigned char func_006D1D10[];
-extern unsigned char func_006D1DB8[];
-extern unsigned char func_006DD7A0[];
 extern unsigned char func_006E56D0[];
 extern unsigned char func_006E5968[];
 extern unsigned char func_006E5B18[];
-extern unsigned char func_006F4CE0[];
-extern unsigned char func_006F4D48[];
-extern unsigned char func_006F5940[];
 
 unsigned int f2_D_00741E58[32] = {
     0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFF0E0FFU, 0xFFFFF1FFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
@@ -51,10 +36,6 @@ unsigned int D_00743BD8[20] = {
     0x03020100U, 0x07060504U, 0x0B0A0908U, 0x0F0E0D0CU, 0x13121110U, 0x17161514U, 0x00000000U, 0x00000000U,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)func_006E56D0,
     (unsigned int)func_006E5968, (unsigned int)func_006E5B18, (unsigned int)D_00743BD8, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00743C38[2] = {
-    0x00000000U, 0x00000000U,
 };
 
 unsigned int f2_D_007454B8[2] = { 0 };
@@ -87,10 +68,6 @@ unsigned int D_0074DB68[2] = {
 unsigned int f2_D_0074E250[12] = {
     0x73732F2EU, 0x2E2E2F6CU, 0x6C73732FU, 0x6C73732FU, 0x62696C5FU, 0x0000632EU, 0x73732F2EU, 0x2E2E2F6CU,
     0x6C73732FU, 0x6C73732FU, 0x62696C5FU, 0x0000632EU,
-};
-
-unsigned int D_0074F568[2] = {
-    0x004C4C41U, 0x00000000U,
 };
 
 unsigned int f2_D_0074F6C8[6] = {

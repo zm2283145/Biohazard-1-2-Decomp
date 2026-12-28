@@ -8,6 +8,27 @@
 #include "scissortail_init_f2.h"
 #include "enums/scenario.h"
 
+u32 D_0071F900[4] = {
+    0x00000000U,
+    0x42B40000U,
+    0x00000000U,
+    0x42AA0000U,
+};
+
+u32 D_0071F910[4] = {
+    0x00000000U,
+    0x00000000U,
+    0x00000000U,
+    0x42700000U,
+};
+
+Row4 *D_0071F920[4] = {
+    (Row4 *)D_0071F900,
+    (Row4 *)D_0071F900,
+    (Row4 *)D_0071F910,
+    NULL,
+};
+
 /* Sets it up: its size by its kind, the wall it hangs on, its health, and its first action by its set.
    File 2 only. */
 void Scissortail_InitF2(ActorF2 *o) {

@@ -50,7 +50,6 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 #ifdef VERSION_F2
 void func_0055F9D0(DrawObjFull *o, void *table, s32 id);
 #endif
-extern u8 D_006D5960[];
 extern u8 D_006D5988[];
 extern u8 D_0023AC60[];
 extern u8 D_006D57D0[];
@@ -93,12 +92,10 @@ typedef struct {
     u8 pad0[0xC8];
     f32 scroll;
 } ScrollView;
-extern f32 D_006D5890[][3];
 extern f32 D_00239DB4;
 extern f32 D_00239DB8;
 s32 Effect_Free(Obj250L *p);
 
-extern f32 D_006D58F0[][6];
 s32 Player_GetHealthLevel(u8 player);
 
 /* In step 2 of its action, picks phase 3 or 4: by the chance table for its health level when the table is active,
@@ -149,6 +146,63 @@ void RoomObj_AddAllCollision(void);
 #ifdef VERSION_F2
 void func_00566DA0(void);
 void func_00566E60(void);
+#endif
+
+f32 D_006D5890[8][3] = {
+    { 0.0f, 0.0f, 837.5f },
+    { 4000.0f, 0.0f, 837.5f },
+    { 0.0f, 0.0f, 2512.5f },
+    { 4000.0f, 0.0f, 2512.5f },
+    { 0.0f, 0.0f, 4187.5f },
+    { 4000.0f, 0.0f, 4187.5f },
+    { 0.0f, 0.0f, 5862.5f },
+    { 4000.0f, 0.0f, 5862.5f },
+};
+
+f32 D_006D58F0[2][6] = {
+    { 75.0f, 65.0f, 50.0f, 40.0f, 40.0f, 10.0f },
+    { 65.0f, 50.0f, 35.0f, 30.0f, 30.0f, 10.0f },
+};
+
+u8 D_006D5960[16] = {
+    0x10, 0, 0, 0, 0x7B, 3, 0x7B, 3, 0x10, 0, 0, 0, 0x90, 3, 0x90, 3,
+};
+
+#ifdef VERSION_F2
+u8 D_006D57D0[208] = {
+    0x10, 0, 0, 0, 4, 3, 4, 3, 0x10, 0, 0, 0, 2, 3, 2, 3, 0x10, 0, 0, 0, 3, 3, 3, 3, 0x10, 0, 0, 0, 5, 3, 5, 3, 0x10,
+    0, 0, 0, 6, 3, 6, 3, 0x10, 0, 0, 0, 9, 3, 9, 3, 0x10, 0, 0, 0, 0x0A, 3, 0x0A, 3, 0x10, 0, 0, 0, 7, 3, 7, 3, 0x10,
+    0, 0, 0, 8, 3, 8, 3, 0x10, 0, 0, 0, 0x0C, 3, 0x0C, 3, 0x10, 0, 0, 0, 0x0E, 3, 0x0E, 3, 0x10, 0, 0, 0, 0x11, 3,
+    0x11, 3, 0x10, 0, 0, 0, 0x12, 3, 0x12, 3, 0x10, 0, 0, 0, 0x80, 3, 0x80, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0x20, 0x42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80, 0xBF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80,
+    0xBF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+u8 D_007179C0[32] = {
+    0x10, 0, 0, 0, 0x10, 3, 0x10, 3, 0x60, 0xFC, 0x55, 0, 0xE0, 0xFC, 0x55, 0, 0x20, 0xFD, 0x55, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0,
+};
+
+s8 D_00728F80[4][4][2] = {
+    { { 21, 8 }, { 21, 8 }, { 20, 8 }, { 20, 8 } },
+    { { 11, 10 }, { 10, 10 }, { 17, 10 }, { 13, 10 } },
+    { { 4, 10 }, { 7, 10 }, { 3, 10 }, { 10, 10 } },
+    { { 5, 10 }, { 8, 10 }, { 6, 10 }, { 9, 8 } },
+};
+#else
+s8 D_006E77F0[4][4][2] = {
+    { { 21, 8 }, { 21, 8 }, { 20, 8 }, { 20, 8 } },
+    { { 11, 10 }, { 10, 10 }, { 17, 10 }, { 13, 10 } },
+    { { 4, 10 }, { 7, 10 }, { 3, 10 }, { 10, 10 } },
+    { { 5, 10 }, { 8, 10 }, { 6, 10 }, { 9, 8 } },
+};
+#endif
+
+#ifdef VERSION_F2
+u8 D_006D5950[16] = {
+    0x10, 0, 0, 0, 0x79, 3, 0x79, 3, 0x10, 0, 0, 0, 0x7A, 3, 0x7A, 3,
+};
 #endif
 
 /* Updates the objects in use among the 16 at D_00360104, when GameState.unk28 is set.
@@ -1456,3 +1510,20 @@ void reset_room_entity_payload_and_owner_change_queue_counts(void) {
     ((s32 *)D_0070F8B0)[0] = 0;
     ((s32 *)D_0070F8B0)[1] = 0;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+u8 D_006D5980[8] = {
+    0x10, 0, 0, 0, 0x81, 3, 0x81, 3,
+};
+
+u8 D_006D5988[8] = {
+    0x10, 0, 0, 0, 0x80, 3, 0x80, 3,
+};
+#else
+u8 D_006D5980[16] = {
+    0x10, 0, 0, 0, 0x81, 3, 0x81, 3, 0x10, 0, 0, 0, 0x80, 3, 0x80, 3,
+};
+#endif

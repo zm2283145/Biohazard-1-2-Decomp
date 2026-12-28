@@ -48,7 +48,6 @@ s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *
 s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
 void Enemy_EndAction(Thing *t);
 
-extern u16 D_006E5280[];
 
 void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
 
@@ -75,6 +74,19 @@ extern B60 D_0071A069[];
 void Zombie_SetMotion(Thing *t, s32 motion, s8 mode);
 void Enemy_ClearAndSendEvent(Thing *t, s32 a);
 void Enemy_ResetColour(Thing *t);
+
+/* Zombie_PatrolStart selects a group of eight motion choices, then
+   uses the actor's timer at 0xC as the index within that group. */
+u16 D_006E5280[64] = {
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+    5, 8, 102, 5, 5, 8, 102, 8,
+};
 
 /* Action 1, step 0xA, sub-step 0: picks its next motion from a table and starts it.
    File 1 only. */

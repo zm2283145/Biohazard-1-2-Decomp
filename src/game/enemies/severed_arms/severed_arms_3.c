@@ -30,6 +30,25 @@ void func_006BBBD0(Thing *t);
 void SeveredArms_SetMotion(Thing *t, s32 motion);
 void *memset(void *p, s32 c, u32 n);
 
+void SeveredArms_Hurt();
+void SeveredArms_Init(Enemy *t);
+void SeveredArms_Reset();
+void dispatch_actor_6edec0_primary_two_only();
+void func_006BBAA0();
+void tick_actor_6edec0_primary_one_tracking();
+
+/* Actions. */
+void (*D_006FFED0[6])(Enemy *t) = {
+    (void (*)(Enemy *t))SeveredArms_Init, (void (*)(Enemy *t))tick_actor_6edec0_primary_one_tracking,
+    (void (*)(Enemy *t))dispatch_actor_6edec0_primary_two_only, (void (*)(Enemy *t))SeveredArms_Hurt,
+    (void (*)(Enemy *t))func_006BBAA0, (void (*)(Enemy *t))SeveredArms_Reset,
+};
+
+KnockDef D_006FFEE8[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -8000, -3750, 6 },
+};
+
 /* Runs the severed arms for one frame: they answer a hit, run their action, move by their motion and tell the other
    players when their action changed.
    Both games. */

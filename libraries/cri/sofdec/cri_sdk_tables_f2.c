@@ -17,16 +17,7 @@ extern unsigned int D_002187A8[];
 extern unsigned int D_002187B8[];
 extern unsigned int D_00218F20[];
 extern unsigned int gLobbyPlayerPictureFiles[];
-extern char D_00219128[];
-extern char D_00219148[];
-extern char D_00219198[];
-extern char D_002191D8[];
-extern char D_002191E8[];
-extern char D_002191F8[];
-extern char D_00219268[];
-extern char D_002192B8[];
 extern char D_00219378[];
-extern unsigned int D_002195A0[];
 extern unsigned int D_0021C4E0[];
 extern unsigned int D_0021C9E8[];
 extern unsigned int D_0021CA10[];
@@ -42,48 +33,13 @@ extern unsigned int D_0021D240[];
 extern unsigned int D_0021DE50[];
 extern unsigned int D_0021E450[];
 extern unsigned int D_0021E480[];
-extern char D_0021E578[];
 extern char D_0021E588[];
-extern char D_0021E708[];
-extern char D_0021E738[];
-extern char D_0021E868[];
-extern char D_0021E8C8[];
-extern char D_0021EAD8[];
-extern char D_0021EB08[];
-extern char D_0021EB28[];
-extern char D_0021EB88[];
-extern char D_0021EBE8[];
-extern char D_0021EC18[];
-extern char D_0021EC48[];
-extern char D_0021EC98[];
-extern char D_0021ECC8[];
-extern char D_0021ED18[];
-extern char D_0021ED48[];
-extern char D_0021ED68[];
-extern char D_0021EDA8[];
-extern char D_0021EDC8[];
-extern char D_0021EDD8[];
-extern char D_0021EE38[];
-extern char D_0021EE68[];
-extern char D_0021EEC8[];
-extern char D_0021EEF8[];
-extern char D_0021EF28[];
 extern char D_0021F058[];
-extern char D_0021F0D8[];
-extern char D_0021F118[];
-extern char D_0021F3C8[];
-extern char D_0021F458[];
-extern char D_0021F4A8[];
-extern char D_0021F518[];
-extern char D_0021F778[];
-extern char D_0021F7A8[];
 extern unsigned int D_0021FCA0[];
 extern unsigned int D_00220228[];
 extern char D_002213F8[];
-extern char D_00222B38[];
 extern char D_00223FF8[];
 extern char D_00225CA8[];
-extern char D_002262A8[];
 extern char D_0021F718[];
 extern char D_0021F748[];
 extern char D_002263F8[];
@@ -91,7 +47,6 @@ extern unsigned int D_00227698[];
 extern unsigned int D_00228E80[];
 extern unsigned int D_00229060[];
 extern unsigned int D_00229578[];
-extern char D_00223258[];
 extern char D_002319D0[];
 extern char D_00231CB8[];
 extern char gCommonBankName[];
@@ -104,7 +59,6 @@ extern char D_00238708[];
 extern char D_00238718[];
 extern char D_002389C8[];
 extern char D_00239B90[];
-extern unsigned int D_00239F68[];
 extern unsigned int D_00239F70[];
 extern unsigned int D_00239F78[];
 extern unsigned int gTextDrawList[];
@@ -167,9 +121,7 @@ extern unsigned int D_0024A158[];
 extern unsigned int D_0024A190[];
 extern unsigned int D_0024A7F8[];
 extern unsigned int cvfs_build[];
-extern unsigned int dat_0048B260[];
 extern unsigned int dtx_proc_init_flag[];
-extern unsigned int dvci_build[];
 extern unsigned int f2_D_0021CA20[];
 extern unsigned int f2_D_0021CA90[];
 extern unsigned int f2_D_0021D340[];
@@ -180,15 +132,12 @@ extern char gCardDirPatternFmt[];
 extern char gFlDiscDevice[];
 extern unsigned int gHddrcName[];
 extern char gTwoTextsFmt[];
-extern unsigned int htci_build[];
-extern unsigned int lconv[];
 extern unsigned int lsc_build[];
 extern unsigned int mc_act_jmp[];
 extern unsigned int mc_file_tbl[];
 extern unsigned int mpv_build_inf[];
 extern unsigned int mwsfd_if[];
 extern unsigned int mwsfd_initsfdpara[];
-extern unsigned int ps2rna_build[];
 extern char semaid_rpc[];
 extern unsigned int sfadx_handler[];
 extern unsigned int sfmpv_handler[];
@@ -218,11 +167,6 @@ extern unsigned char D_0021D320[];
 extern unsigned char D_0021D330[];
 extern unsigned char D_0021E290[];
 extern unsigned char D_0021E2D0[];
-extern unsigned char D_00220188[];
-extern unsigned char D_00225670[];
-extern unsigned char D_00225D30[];
-extern unsigned char D_00223260[];
-extern unsigned char D_00229E68[];
 extern unsigned char D_0023DBE0[];
 extern unsigned char D_0023DC00[];
 extern unsigned char D_0023DC20[];
@@ -507,7 +451,6 @@ void Sofdec_peek_selected_backend_SJ_channel_zero_candidate();
 void Sofdec_publish_audio_child_interface_pointer_under_property6_candidate();
 void Sofdec_release_video_output_picture_through_selected_input_stream_candidate();
 int UsbKb_FinishSetup();
-extern unsigned char empty_locale[];
 extern unsigned char f2_D_001E0000[];
 extern unsigned char f2_D_001E8000[];
 extern unsigned char f2_D_001F0200[];
@@ -519,9 +462,7 @@ extern unsigned char f2_D_0021D2E0[];
 extern unsigned char f2_D_0021D310[];
 extern unsigned char f2_D_00223620[];
 extern unsigned char f2_D_00225040[];
-extern unsigned char f2_D_002252A0[];
 extern unsigned char f2_D_00228400[];
-extern unsigned char f2_D_00229E70[];
 extern unsigned char f2_D_002471B0[];
 extern unsigned char f2_D_00280064[];
 extern unsigned char f2_D_0028323C[];
@@ -624,20 +565,8 @@ unsigned int dtx_proc_init_flag[2] = {
     0x00000000U, 0x00000001U,
 };
 
-unsigned int dvci_build[2] = {
-    (unsigned int)f2_D_002252A0, 0x00000000U,
-};
-
-unsigned int htci_build[2] = {
-    (unsigned int)D_00225670, 0x00000000U,
-};
-
 unsigned int lsc_build[6] = {
     (unsigned int)D_00225CA8, 0x00000000U, 0x4B52414DU, 0x63736C3AU, 0x6A626F5FU, 0x00000000U,
-};
-
-unsigned int ps2rna_build[2] = {
-    (unsigned int)D_00225D30, 0x00000000U,
 };
 
 unsigned int sjrmt_build[4] = {
@@ -650,11 +579,6 @@ unsigned int mwsfd_if[18] = {
     (unsigned int)mwSfdGetStat, (unsigned int)mwSfdGetTime, (unsigned int)mwSfdPause,
     (unsigned int)mwSfdSetOutVol, (unsigned int)func_001601B8, (unsigned int)mwSfdSetOutPan,
     (unsigned int)mwSfdGetOutPan, (unsigned int)mwSfdStartSj, (unsigned int)mwSfdStartMem, 0x00000000U,
-};
-
-unsigned int dat_0048B260[8] = {
-    (unsigned int)f2_D_00229E70, (unsigned int)D_00229E68, (unsigned int)D_00223260,
-    (unsigned int)D_00223258, 0x49497350U, 0x6D62696CU, 0x20203263U, 0x30323033U,
 };
 
 unsigned int D_00216320[6] = {
@@ -886,118 +810,15 @@ unsigned int D_0021FCD0[4] = {
 
 char semaid_rpc[8] = "\377\377\377\377";
 
-char D_00219128[32] = "Libcdvd bind err CdSearchFile\n";
-
-char D_00219148[24] = "ee call cmd search %s\n";
-
-char D_00219198[40] = "Ncmd fail sema cur_cmd:%d keep_cmd:%d\n";
-
-char D_002191D8[16] = "N cmd wait\n";
-
-char D_002191E8[16] = "S cmd wait\n";
-
-char D_002191F8[40] = "Scmd fail sema cur_cmd:%d keep_cmd:%d\n";
-
-char D_00219268[24] = "OLD DiskReady Call\n";
-
-char D_002192B8[24] = "NEW DiskReady Call\n";
-
 char D_00219378[24] = "libdma: sync timeout\n";
-
-unsigned int lconv[4] = {
-    (unsigned int)D_00220188, (unsigned int)empty_locale, (unsigned int)empty_locale,
-    (unsigned int)empty_locale,
-};
-
-unsigned int D_00219560[8] = {
-    (unsigned int)empty_locale, (unsigned int)empty_locale, (unsigned int)empty_locale,
-    (unsigned int)empty_locale, (unsigned int)empty_locale, (unsigned int)empty_locale, 0x7F7F7F7FU,
-    0x7F7F7F7FU,
-};
-
-unsigned int D_002195A0[2] = {
-    0x0000007DU, 0x00000000U,
-};
-
-char D_00222B38[56] = "\nADXT/PS2EE Ver.8.92 Build:Jul 28 2003 17:49:58\n";
 
 char f2_D_00222D08[48] = "\nADXPS2 Ver.2.45 Build:Jul 28 2003 17:50:00\n";
 
 char D_00223FF8[56] = "\nCVFS/PS2EE Ver.2.34 Build:Jul 28 2003 17:50:08\n";
 
-char D_0021E578[16] = "DTR_Init: out\n";
-
 char D_0021E588[24] = "i:%d DTR_MAX_OBJ:%d\n";
 
-char D_0021E708[48] = "E0092901:fname is null.(dvCiGetFileSize)";
-
-char D_0021E738[40] = "DVCI: sceCdSearchFile failed. \"%s\"\n";
-
-char D_0021E868[24] = "E0092912:handl is null.";
-
-char D_0021E8C8[40] = "DVCI: dvCiStopTr timeout. (10sec)\r\n";
-
-char D_0021EAD8[48] = "E0092704:fname is null.(htCiGetFileSize)";
-
-char D_0021EB08[32] = "HTCI: sceOpen failed. \"%s\"\n";
-
-char D_0021EB28[40] = "E0092705:sceOpen fail.(htCiGetFileSize)";
-
-char D_0021EB88[40] = "E0082101:sceOpen fail.(htCiGetFileSize)";
-
-char D_0021EBE8[48] = "E0092706:sceLseek fail.(htCiGetFileSize)";
-
-char D_0021EC18[48] = "E0092707:sceClose fail.(htCiGetFileSize)";
-
-char D_0021EC48[40] = "E0092708:fname is null.(htCiOpen)";
-
-char D_0021EC98[48] = "E0092710:not enough handle resource.(htCiOpen)";
-
-char D_0021ECC8[40] = "HTCI: File cache was not hit. \"%s\"\n";
-
-char D_0021ED18[24] = "HTCI: Failed sceClose\n";
-
-char D_0021ED48[32] = "E0092713:nsct < 0.(htCiReqRd)";
-
-char D_0021ED68[40] = "E0092714:buf is null.(htCiReqRd)";
-
-char D_0021EDA8[32] = "HTCI: htCiStopTr timeout.\r\n";
-
-char D_0021EDC8[8] = "host";
-
-char D_0021EDD8[40] = "HTCI: \"%s\" can't Open.(sceOpen)\n";
-
-char D_0021EE38[48] = "HTCI: Error, Can't load all cache file.%c";
-
-char D_0021EE68[40] = "HTCI: \"%s\" can't Close.(sceClose)\n";
-
-char D_0021EEC8[48] = "HTCI: Invalidate filelist buffer pointer.\r\n";
-
-char D_0021EEF8[48] = "HTCI: Invalidate filelist buffer size.\r\n";
-
-char D_0021EF28[40] = "HTCI: Can't read filelist file.(%s)\n";
-
 char D_0021F058[40] = "E0012: Can not find stream ID =%d\n";
-
-char D_00225CA8[48] = "\nLSC/PS2EE Ver.2.14 Build:Jul 28 2003 17:50:11\n";
-
-char D_0021F0D8[64] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n";
-
-char D_0021F118[24] = "E0007: lsc->fp=NULL\n";
-
-char D_0021F3C8[40] = "E0100302: PS2RNA_Init can't create DTX\n";
-
-char D_0021F458[40] = "E0100401: can't create PS2RNA of IOP\n";
-
-char D_0021F4A8[32] = "PS2RNA_Start: not implemented\n";
-
-char D_0021F518[40] = "PS2RNA_SetStartSmpl: not implemented\n";
-
-char D_002262A8[48] = "\nSJ/PS2EE Ver.6.18 Build:Jul 28 2003 17:49:50\n";
-
-char D_0021F778[48] = "E0100301: SJX_Init can't allocate IOP Heap\n";
-
-char D_0021F7A8[40] = "E0100302: SJX_Init can't create DTX\n";
 
 char D_002263F8[48] = "\nSVM/PS2EE Ver.1.51 Build:Jul 28 2003 17:49:49\n";
 
@@ -1106,10 +927,6 @@ char D_00247CA8[24] = "r%03d.npc";
 char D_002389C8[24] = "%s/r%02d.epp";
 
 char D_00239B90[8] = "1000";
-
-unsigned int D_00239F68[2] = {
-    0x10080808U, 0x06401010U,
-};
 
 unsigned int D_00239F70[2] = {
     (unsigned int)D_002EE2C0, (unsigned int)D_002E5140,
@@ -1375,8 +1192,6 @@ unsigned int D_0023B9B0[2] = {
 unsigned int adxm_vsync_waiting = 0;
 
 unsigned int D_001FED4C = 0;
-
-unsigned int dtx_init_cnt = 0;
 
 unsigned int D_00249028[54] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,

@@ -16,21 +16,17 @@ typedef struct {
     f32 range;
     f32 reach;
 } LightDef;
-extern LightDef D_006EC1B0;
 void *create_callback_task(void *owner, void *fn);
 s32 allocate_lighting_primary_record(LightDef *def, u8 group, u8 kind);
 void func_005A7D70(void);
-extern LightDef D_006EC1F0;
 s32 allocate_lighting_auxiliary_record(LightDef *def, u8 group);
 f32 query_floor_height_and_return_class_with_local_scratch_candidate(const f32 *p, u8 *sub, s32 want);
 struct LightFadeTask;
 void Task_FadeOutRoomLights(struct LightFadeTask *task);
-extern LightDef D_006EC130;
 typedef struct {
     u8 pad[0x175];
     u8 group;
 } GroupView;
-extern LightDef D_006EC0F0;
 
 extern s8 D_0023BF64;
 void *memset(void *dst, s32 c, u32 n);
@@ -63,6 +59,22 @@ typedef struct {
 extern LightKey *D_0035FE60[][2];       /* per light: the key record of each of its two lists */
 extern u8 *D_007122A0[32];              /* the light works */
 void *memcpy(void *dst, const void *src, u32 n);
+
+LightDef D_006EC0F0 = {
+    {1.0f, 1.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 0.001f, 700.0f,
+};
+
+LightDef D_006EC130 = {
+    {1.0f, 1.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 0.001f, 700.0f,
+};
+
+LightDef D_006EC1B0 = {
+    {1.0f, 0.5f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 0.05f, 150.0f,
+};
+
+LightDef D_006EC1F0 = {
+    {0.7f, 0.7f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, 0.001f, 700.0f,
+};
 
 /* Builds a light from the preset at D_006EC0F0 placed at pos and creates the callback task holding its primary and
    auxiliary records for the actor's surface group (byte 0x175).

@@ -7,6 +7,25 @@
 #include "common.h"
 #include "door_spawn_splinters_f2.h"
 
+SplinterSpots D_00719E50 = {
+    {
+        {52.5f, 50.0f, 0.0f},
+        {-52.5f, 50.0f, 0.0f},
+        {0.0f, 50.0f, 0.0f},
+        {45.0f, 90.0f, 0.0f},
+        {-45.0f, 120.0f, 0.0f},
+        {0.0f, 180.0f, 0.0f},
+        {6100.0f, -950.0f, 3380.0f},
+        {6100.0f, -850.0f, 3395.0f},
+        {6020.0f, -850.0f, 3470.0f},
+        {0.0f, 70.0f, 0.0f},
+    },
+};
+
+DoorFaceSizes D_00719ED0 = {
+    {{210, 60, 65}, {180, 200, 90}, {0, 0, 0}, {100, 200, 100}, {100, 100, 100}},
+};
+
 /* Lets ten splinters fly from a door that is hit, spread over its face, and a puff of dust with them.
    File 2 only. */
 void Door_SpawnSplinters(f32 *pos, f32 scale, s32 turn, s32 kind, s32 on) {

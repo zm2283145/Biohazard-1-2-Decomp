@@ -16,6 +16,12 @@
 #include "gamedecl.h"
 #include "vu0.h"
 
+s16 gEnemyTypeRouteValue[64] = {
+    60, 300, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60, 200, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60, 60, 60, 60, 2000, 60, 9000, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+};
 
 /* While the gate byte is 0, mode 0 chooses the enemy set's interaction step and mode 1 runs its route step; returns the
    step's result, or 0.

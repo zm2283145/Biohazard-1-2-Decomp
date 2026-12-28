@@ -87,6 +87,23 @@ s16 Effect_FindModelIndex(s32 id);
 f32 flConvertStoR(u16 a);
 void tick_surface_mark(Obj250L *e);
 
+#ifdef VERSION_F2
+s16 D_006D7D08[4][2] = {
+    { 96, 406 },
+    { 80, 128 },
+    { 70, -1 },
+    { 80, -1 },
+};
+#else
+Vec3 D_006D7DE0 = {
+    50.0f, 50.0f, 0.0f,
+};
+
+Vec3 D_006D7DF0 = {
+    50.0f, 0.0f, 0.0f,
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_28_f2.c. */
 /* Puts effect 0x89 on the floor under a point when that floor, looked for from 300 units above, is of kind 0x81: 2
    units above it, with a random heading.
@@ -962,4 +979,15 @@ void create_traced_surface_mark_with_forward_and_downward_fallback_candidate(f32
     e->mtx = &e->mtxCopy;
     e->flags = 0x18193;
 }
+#endif
+
+#ifndef VERSION_F2
+CloudKind D_006D7E10[6] = {
+    { 0, 3, 8 },
+    { 1, 10, 8 },
+    { 5, 2, 5 },
+    { 20, 20, 8 },
+    { 43, 4, 12 },
+    { -1, -1, -1 },
+};
 #endif

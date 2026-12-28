@@ -26,10 +26,7 @@ extern s16 gSharedLoopCounter;
 extern u8 D_0023BFF8;
 extern s16 D_0023B2F0[4];
 extern DrawObjFull *D_0023BFF4;
-extern u8 D_00707BA0[][4];
-extern u8 D_00707BE0[][4];
 extern u8 D_00707BE3[];
-extern u8 D_00707C20[][4];
 extern u8 D_00707C23[];
 
 s32 Thanatos_WaitIfNotRoomOwner(Thing *t);
@@ -39,6 +36,29 @@ void func_006D4F90(Thing *t);
 #endif
 s8 Thanatos_FindPlayerBehind(Thing *t);
 s16 draw_signed_byte_row_value_divide_clock(u8 row);
+
+/* Thanatos_PickCalmAction chooses a four-byte row with the low four
+   bits of the random number. */
+u8 D_00707BA0[16][4] = {
+    {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {1}, {5}, {5, 2}, {5, 2}, {5, 2},
+};
+
+/* Thanatos_PickSpottedAction copies the last byte separately. */
+u8 D_00707BE0[16][4] = {
+    {6}, {6}, {6}, {6}, {6}, {6}, {6}, {6}, {6}, {6}, {6}, {6}, {6}, {5, 0, 0, 1}, {5, 0, 0, 1}, {5, 1, 0, 1},
+};
+
+/* Thanatos_PickAttack also stores the last byte separately. */
+u8 D_00707C20[16][4] = {
+    {2}, {2}, {2}, {2}, {2}, {2}, {2, 1}, {2, 1}, {2, 1}, {2, 3}, {2, 3}, {2, 3}, {2, 3}, {2, 3}, {2, 2}, {5, 0, 0, 1},
+};
+
+#ifdef VERSION_F2
+u8 D_00750280[16][4] = {
+    {2, 0, 0, 0}, {2, 0, 0, 0}, {2, 0, 0, 0}, {2, 0, 0, 0}, {2, 0, 0, 0}, {2, 0, 0, 0}, {2, 0, 0, 0}, {2, 0, 0, 0},
+    {2, 1, 0, 0}, {2, 1, 0, 0}, {2, 1, 0, 0}, {2, 1, 0, 0}, {2, 2, 0, 0}, {2, 2, 0, 0}, {2, 2, 0, 0}, {2, 2, 0, 0},
+};
+#endif
 
 #ifdef VERSION_F1
 /* Sets the turn rate (0x9A) and the frame count (0xC) needed to face point p.

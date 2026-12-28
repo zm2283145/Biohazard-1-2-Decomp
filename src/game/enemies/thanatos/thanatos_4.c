@@ -14,6 +14,15 @@ void adjust_actor_6f18a0_yaw_during_motion_65_frame_window_candidate(Thing *t, s
 void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(Thing *t, s16 motion,
                                                                                          u32 blend, f32 start);
 
+#ifndef VERSION_F2
+/* Animation bank for each of the five layers, by variation. */
+u8 D_00707B88[3][5] = {
+    {0, 0, 0, 0, 0},
+    {1, 0, 0, 0, 0},
+    {0, 1, 1, 1, 1},
+};
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/scripts/scripts_22_f2.c. */
 /* Starts motion from frame start, blending by blend, with each layer's motion bank as variation set has it.
    File 1 only. */

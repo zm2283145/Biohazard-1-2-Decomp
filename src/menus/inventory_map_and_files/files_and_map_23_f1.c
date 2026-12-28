@@ -56,7 +56,6 @@ typedef struct {
     s8 extra;
 } NoticeMsg;
 
-extern NameRange D_006FE4E0[];
 extern u8 D_006FE508[];
 extern u8 D_006FE509[];
 extern s32 D_00723EC4[];
@@ -67,8 +66,6 @@ extern DrawObjFull gPlayers[];    /* the players */
 extern char D_00720890[];           /* the notice's two lines */
 extern char D_00720910[];
 extern char D_0070DC28[];
-extern char D_0070DC30[];
-extern char D_0070DC50[];
 
 u8 *find_room_message_block(u8 id);
 void String_CopyInverted();
@@ -78,6 +75,16 @@ char *get_alternate_character_name(s32 a);
 void Char_PlayVoiceStream(void *p);
 void create_text_message_unless_suppressed(s32 a, s32 x, s32 y, s32 color, s32 size, char *text);
 void deactivate_queued_messages_by_text(char *text);
+
+NameRange D_006FE4E0[16] = {
+    {0, 33},          {100, 20}, {150, 10},        {200, 12},        {250, 14},   {300, 19}, {400, 18}, {450, 7},
+    {0x2710, 0x1388}, {0, 0},    {0x1800, 0x302C}, {0x4A3C, 0x6F5D}, {0x7F7F, 0}, {0, 0},    {0, 0},    {0, 0},
+};
+
+char D_0070DC30[32] = "\201\165\074\143\062\076\045\163\074\143\067\076\045\163\201\166";
+
+char D_0070DC50[48] = "\"%s\" is wanting to take \"<c2>%s\"\0\0\0\0\0\0\0\0"
+                      "\n%s%s";
 
 /* Looks up the name of an item number in the scene or default tables and returns it decoded in a shared buffer.
    File 1 only. */
@@ -257,13 +264,13 @@ void fill_item_cell_text(NoticeMsg *msg, NoticeInfo *out) {
 }
 
 #ifdef VERSION_F1_US
-extern char gItemNoticeNameFormat[];    /* the player line's format in the other languages */
-extern char gItemNoticeItemFormat[];    /* the item line's format in the other languages */
+extern char gItemNoticeNameFormat[]; /* the player line's format in the other languages */
+extern char gItemNoticeItemFormat[]; /* the item line's format in the other languages */
 #endif
 #ifdef VERSION_F1_PAL
-extern char gItemNoticeTag[];           /* 0x6F8768: the tag that stands for the player's name */
-extern char gItemNoticeItemTag[];       /* 0x6F8738: the tag that stands for the item's name */
-extern char gItemNoticeLineFormat[];    /* 0x6F8740: "%s%s%s" */
+extern char gItemNoticeTag[]; /* 0x6F8768: the tag that stands for the player's name */
+extern char gItemNoticeItemTag[]; /* 0x6F8738: the tag that stands for the item's name */
+extern char gItemNoticeLineFormat[]; /* 0x6F8740: "%s%s%s" */
 void split_text_at_tag();
 s32 count_text_cells_by_encoding();
 #endif

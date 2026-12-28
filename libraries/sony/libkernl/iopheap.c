@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > iopheap.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/iopheap.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -32,6 +32,10 @@ extern unsigned int rdata[16];
 extern unsigned int sdata[16];
 
 extern IhLoadRequest _lih_data;
+
+#ifdef VERSION_F2
+int _bind __attribute__((aligned(8))) = -1;
+#endif
 
 // src: DW4 src/sony/libkernl/iopheap.c sceSifAllocIopHeap
 void *sceSifAllocIopHeap(unsigned int size)  {

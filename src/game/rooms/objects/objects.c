@@ -76,6 +76,22 @@ void *memset(void *p, s32 c, u32 n);
 void *memcpy(void *d, const void *s, u32 n);
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 
+SlotDirs D_006E5800 = { { { -0.5f, -0.5f }, { -0.5f, 0.5f }, { 0.5f, 0.5f }, { 0.5f, -0.5f } } };
+
+#ifndef VERSION_F2
+SlotNormals D_006E58C0 = {
+    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, -1.0f }, { 0.0f, 0.0f, 1.0f } },
+};
+
+SlotTris D_006E58F0 = {
+    { { 0, 1, 2 }, { 2, 3, 1 }, { 4, 5, 6 }, { 6, 5, 7 }, { 0, 1, 7 }, { 6, 7, 0 }, { 2, 3, 4 }, { 4, 5, 3 } },
+};
+
+SlotNormals D_006E5910 = {
+    { { -1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f }, { 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, -1.0f } },
+};
+#endif
+
 /* The four corner points of slot s's own area: its size (w x h cells) turned by its heading, 10 units larger.
    Both games. */
 void RoomObj_GetAreaCorners(RoomExtraSlot *s, s32 (*out)[2]) {

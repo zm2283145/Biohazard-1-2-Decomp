@@ -37,8 +37,6 @@ void *Char_Get(u8 type, u8 n);
 void request_random_actor_sound_variant(DrawObjFull *o);
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
 extern u8 D_007190A0[];   /* each copy has its own motion table */
-extern u8 D_00719100[];
-extern u8 D_00718F30[];
 extern f32 D_00239DD8;
 extern f32 D_00239CDC;
 void Char_KnockDownF2(DrawObjFull *o, s32 a);
@@ -68,6 +66,26 @@ typedef struct {
 } CharView;
 #define V(o) ((CharView *)(o))
 #define CHAR_KIND(o) ((u8)(o)->motionGroup)
+
+u8 D_00718F30[32] = {
+    0x90, 0, 0, 0, 2, 0, 2, 0, 0x90, 0, 0, 0, 1, 0, 1, 0, 0x90, 0, 0, 0, 0x34, 0, 0x34, 0, 0x90, 0, 0, 0, 0x33, 0,
+    0x33, 0,
+};
+
+u8 D_007190A0[32] = {
+    0x90, 0, 0, 0, 0x0A, 0, 0x0A, 0, 0x90, 0, 0, 0, 9, 0, 9, 0, 0x90, 0, 0, 0, 0x3C, 0, 0x3C, 0, 0x90, 0, 0, 0, 0x3B,
+    0, 0x3B, 0,
+};
+
+u8 D_007190E0[32] = {
+    0x90, 0, 0, 0, 2, 0, 2, 0, 0x90, 0, 0, 0, 1, 0, 1, 0, 0x90, 0, 0, 0, 0x34, 0, 0x34, 0, 0x90, 0, 0, 0, 0x33, 0,
+    0x33, 0,
+};
+
+u8 D_00719100[32] = {
+    0x90, 0, 0, 0, 2, 0, 2, 0, 0x90, 0, 0, 0, 1, 0, 1, 0, 0x90, 0, 0, 0, 0x34, 0, 0x34, 0, 0x90, 0, 0, 0, 0x33, 0,
+    0x33, 0,
+};
 
 /* The shove step again (0x005A19E0).
    File 2 only. */

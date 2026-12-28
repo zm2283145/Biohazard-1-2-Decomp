@@ -140,7 +140,6 @@ extern unsigned int D_00718A10[];
 extern unsigned int D_007199B8[];
 extern unsigned int D_007199C8[];
 extern unsigned int D_00719EF0[];
-extern char D_0071A2E0[];
 extern unsigned int D_0071B4D0[];
 extern char D_0071B4F8[];
 extern char D_0071C3B0[];
@@ -154,8 +153,6 @@ extern unsigned int D_0071D0A0[];
 extern char D_0071D0A8[];
 extern unsigned int D_0071D0B8[];
 extern char D_0071DBA0[];
-extern char D_0071F3B0[];
-extern char D_0071F3B8[];
 extern char D_0071F7A8[];
 extern unsigned int date_timer[];
 extern unsigned int md_rand_sha1[];
@@ -1084,8 +1081,6 @@ unsigned int D_00719EF0[36] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-char D_0071A2E0[24] = "libhttp list semaphore";
-
 unsigned int D_0071B4D0[10] = {
     0x00000000U, (unsigned int)D_0071B4F8, (unsigned int)bn_mont_ctx_useit, (unsigned int)bn_mod_exp_word,
     (unsigned int)bn_mont_ctx_new_word, (unsigned int)bn_mont_ctx_free_word,
@@ -1119,10 +1114,6 @@ unsigned int D_0071D0B8[2] = {
 /* The first text of s3_lib.c. The file has jump tables (ssl3_ctrl), which start on 16 bytes, so its read-only data
    does too. */
 char D_0071DBA0[40] __attribute__((aligned(16))) = "SSLv3 part of SSL-C 2.1.0 06-Mar-2001";
-
-char D_0071F3B0[8] = "aDSS";
-
-char D_0071F3B8[8] = "aRSA";
 
 unsigned int D_00718C30[2] = {
     (unsigned int)D_0071DBA0, 0x00000000U,

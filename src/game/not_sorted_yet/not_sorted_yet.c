@@ -178,6 +178,193 @@ void apply_eight_text_bank_auxiliary_bit_commands_except_selector_two_candidate(
 /* Shows up to two text lines of the given message at fixed screen positions. */
 void display_at_most_two_indexed_resource(s32 msg, u16 color, s32 mode);
 
+#ifndef VERSION_F2
+extern u8 Job_AskAllInRoomThenSetFlags[];
+extern u8 Job_AskThenPutPlayerFlag[];
+extern u8 Job_AskThenSetThreeFlags[];
+extern u8 Job_AskThenSwapNotices[];
+extern u8 Job_AskThreeChoicesThenReply[];
+extern u8 Job_EndKind20[];
+extern u8 Job_GiveEventToPlayer[];
+extern u8 Job_OfferClaimedChoice[];
+extern u8 Job_OfferItem135Use[];
+extern u8 Job_PlayModelCurvesOnCountdowns[];
+extern u8 Job_ReturnPlayerFromZone[];
+extern u8 Job_RollRandomScenarioChoices[];
+extern u8 Job_RollRoomPairFlags[];
+extern u8 Job_RunCodeMenuForTwoFlags[];
+extern u8 Job_RunKind1ZoneForLocalPlayer[];
+extern u8 Job_RunLiftMenu[];
+extern u8 Job_SetPlayerFlagAfterRandomDelay[];
+extern u8 Job_SlideTwoDoorSlots[];
+extern u8 Job_SpawnEffectOnRoomPlayers[];
+extern u8 Job_SpawnEffectsOnPlayer[];
+extern u8 Job_SpawnShotAndEffectsFromTables[];
+extern u8 Job_StandPlayerThenSetFlag[];
+extern u8 Job_StepRoom18VisitGate[];
+extern u8 tick_four_alphanumeric_code_menu[];
+extern u8 tick_four_decimal_digit_code_menu[];
+extern u8 tick_message64_then_flag60[];
+extern u8 tick_message_with_optional_notification[];
+extern u8 tick_record_selected_transition_channel[];
+extern u8 tick_selected_player_request8_message[];
+void Effect_Release();
+void Job_AskThenRecoverPlayer();
+void consume_inventory_content34C2(Job *j);
+#endif
+void Effect_InitSpinningParticle();
+void Effect_UpdateScatteredFragment();
+#ifdef VERSION_F2
+void Effect_ReturnToPool();
+void Job_RunCountdownPuzzle();
+void Job_AskThenTryToOpen();
+void Job_ShowCameraWithTwoSounds();
+void Job_RunLetterLock();
+void Job_AskThenSetFlag();
+void Job_AskWhenFlag35IsUpC();
+void Job_RaiseModelWithCamera();
+void Job_ShowCameraForASecond();
+void Job_AskWhenFlag35IsUpB();
+void Job_SwapRoomModels();
+void Job_HoldPlayerWithCamera();
+void Job_ShowModelsTurnAndMove();
+void Job_RaiseModelAsEventRuns();
+void Job_ShowDoorBlowsB();
+void Job_AskWhenTwoFlagsAreUp();
+void Job_TurnTwoModelsUntilRoll();
+void func_006E4290();
+void Job_SpawnEffectListThenSound();
+void func_006E4480();
+void Job_ShowCameraAndPromptB();
+void Job_AskWhenFlag35IsUp();
+void Job_WatchDoorDamage();
+void Job_RollSoundAndFlag();
+void func_006E5030();
+#endif
+
+#ifdef VERSION_F2
+void (*jtbl_006D5BD8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Effect_InitSpinningParticle, (void (*)(Enemy *t))Effect_UpdateScatteredFragment,
+    (void (*)(Enemy *t))Effect_ReturnToPool,
+};
+
+void (*D_0074DE40[24])(Character *o) = {
+    (void (*)(Character *o))Job_AskThenTryToOpen, (void (*)(Character *o))Job_ShowCameraWithTwoSounds,
+    (void (*)(Character *o))Job_RunLetterLock, (void (*)(Character *o))Job_AskThenSetFlag,
+    (void (*)(Character *o))Job_AskWhenFlag35IsUpC, (void (*)(Character *o))Job_RaiseModelWithCamera,
+    (void (*)(Character *o))Job_ShowCameraForASecond, (void (*)(Character *o))Job_AskWhenFlag35IsUpB,
+    (void (*)(Character *o))Job_SwapRoomModels, (void (*)(Character *o))Job_HoldPlayerWithCamera,
+    (void (*)(Character *o))Job_ShowModelsTurnAndMove, (void (*)(Character *o))Job_RunCountdownPuzzle,
+    (void (*)(Character *o))Job_RaiseModelAsEventRuns, (void (*)(Character *o))Job_ShowDoorBlowsB,
+    (void (*)(Character *o))Job_AskWhenTwoFlagsAreUp, (void (*)(Character *o))Job_TurnTwoModelsUntilRoll,
+    (void (*)(Character *o))func_006E4290, (void (*)(Character *o))Job_SpawnEffectListThenSound,
+    (void (*)(Character *o))func_006E4480, (void (*)(Character *o))Job_ShowCameraAndPromptB,
+    (void (*)(Character *o))Job_AskWhenFlag35IsUp, (void (*)(Character *o))Job_WatchDoorDamage,
+    (void (*)(Character *o))Job_RollSoundAndFlag, (void (*)(Character *o))func_006E5030,
+};
+
+void (*D_0074DEA0[24])(Character *o) = {
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+};
+#else
+void (*D_006D52D0[12])(Character *o) = {
+    (void (*)(Character *o))Job_RollRoomPairFlags, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_RunCodeMenuForTwoFlags, (void (*)(Character *o))Job_AskThreeChoicesThenReply,
+    (void (*)(Character *o))Job_AskAllInRoomThenSetFlags, (void (*)(Character *o))Job_SlideTwoDoorSlots,
+    (void (*)(Character *o))Job_RunLiftMenu, (void (*)(Character *o))Job_SpawnShotAndEffectsFromTables,
+    (void (*)(Character *o))Job_AskThenRecoverPlayer, (void (*)(Character *o))Job_AskThenSwapNotices,
+    (void (*)(Character *o))Job_AskThenSetThreeFlags, (void (*)(Character *o))Job_Clear,
+};
+
+void (*D_006D5300[12])(Character *o) = {
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_SlideTwoDoorSlots, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_ReturnPlayerFromZone,
+};
+
+u8 D_006D54C0[16] = {
+    0x10, 0, 0, 0, 0xFE, 2, 0xFE, 2, 0x10, 0, 0, 0, 0xFF, 2, 0xFF, 2,
+};
+
+u8 D_006D54D0[16] = {
+    0x10, 0, 0, 0, 0x93, 3, 0x93, 3, 0x10, 0, 0, 0, 0x94, 3, 0x94, 3,
+};
+
+u8 D_006D54E0[16] = {
+    0x10, 0, 0, 0, 0x95, 3, 0x95, 3, 0x10, 0, 0, 0, 0x96, 3, 0x96, 3,
+};
+
+u8 D_006D54F0[48] = {
+    0x10, 0, 0, 0, 0x97, 3, 0x97, 3, 0, 0, 0, 0, 0, 0, 0x20, 0xC1, 0, 0, 0xA0, 0x41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0x20, 0xC1, 0, 0, 0xC8, 0x41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+void (*jtbl_006D5BD8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Effect_InitSpinningParticle, (void (*)(Enemy *t))Effect_UpdateScatteredFragment,
+    (void (*)(Enemy *t))Effect_Release,
+};
+
+void (*D_006D65A0[24])(Character *o) = {
+    (void (*)(Character *o))tick_four_decimal_digit_code_menu,
+    (void (*)(Character *o))tick_selected_player_request8_message, (void (*)(Character *o))Job_StandPlayerThenSetFlag,
+    (void (*)(Character *o))Job_AskThenPutPlayerFlag, (void (*)(Character *o))tick_message_with_optional_notification,
+    (void (*)(Character *o))Job_RollRandomScenarioChoices, (void (*)(Character *o))Job_StepRoom18VisitGate,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_OfferClaimedChoice,
+    (void (*)(Character *o))tick_message64_then_flag60,
+    (void (*)(Character *o))tick_record_selected_transition_channel, (void (*)(Character *o))Job_SpawnEffectsOnPlayer,
+    (void (*)(Character *o))Job_SpawnEffectOnRoomPlayers, (void (*)(Character *o))Job_RunKind1ZoneForLocalPlayer,
+    (void (*)(Character *o))Job_OfferItem135Use, (void (*)(Character *o))tick_four_alphanumeric_code_menu,
+    (void (*)(Character *o))Job_PlayModelCurvesOnCountdowns,
+    (void (*)(Character *o))Job_SetPlayerFlagAfterRandomDelay, (void (*)(Character *o))consume_inventory_content34C2,
+    (void (*)(Character *o))Job_GiveEventToPlayer, (void (*)(Character *o))Job_EndKind20, NULL, NULL, NULL,
+};
+
+void (*D_006D6600[24])(Character *o) = {
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear,
+    (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, (void (*)(Character *o))Job_Clear, NULL,
+    NULL, NULL,
+};
+
+Vec3 D_006D7B18 = { 0.0f, 0.0f, -106.362f };
+
+u32 D_006DC3E0[4] = {
+    0x8A000010U, 0x22228222U, 0x00000010U, 0x02370237U,
+};
+
+u32 D_006DC3F0[4] = {
+    0x9A000010U, 0x02239223U, 0x00000010U, 0x02360236U,
+};
+
+u32 D_006DC400[4] = {
+    0x00000010U, 0x00F700F7U, 0x00000010U, 0x00F800F8U,
+};
+
+u8 D_006FBAD0[16] = {
+    0x10, 0, 0, 0, 0xDD, 2, 0xDD, 2, 0x10, 0, 0, 0, 0xDE, 2, 0xDE, 2,
+};
+
+u8 D_006FBAE0[80] = {
+    0x10, 0, 0, 0, 0xE1, 2, 0xE1, 2, 0, 0x78, 0xA6, 0x45, 0, 0x40, 0x67, 0xC5, 0, 0xAC, 0x0F, 0x46, 0, 0, 0, 0, 0,
+    0xB8, 0x92, 0x45, 0, 0, 0x61, 0xC5, 0, 0x30, 0x0A, 0x46, 0, 0, 0, 0, 0, 0xB8, 0x92, 0x45, 0, 0, 0x61, 0xC5, 0,
+    0x30, 0x0A, 0x46, 0, 0, 0, 0, 0, 0x80, 0x8A, 0x45, 0, 0, 0x61, 0xC5, 0, 0xB4, 8, 0x46, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0,
+};
+#endif
+
 /* match: the original builds the "no tags left" test as a value before branching on it.
    File 1 only. */
 static inline s32 NoTagsLeft(s32 tags) {

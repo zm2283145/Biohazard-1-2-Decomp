@@ -79,6 +79,1537 @@ Zone *Zone_FindDoorSub(u8 id, s32 which);
 void set_indexed_upper_scene_render_mask_bit_candidate(s32 n);
 void clear_indexed_upper_scene_render_mask_bit_candidate(s32 n);
 
+#ifndef VERSION_F2
+s32 Scr_AllCamerasOn();
+
+s32 Scr_AllLightsOn();
+
+s32 Scr_CameraOff();
+
+s32 Scr_CameraOn();
+
+s32 Scr_ClearSceneSlots();
+
+s32 Scr_ClearVars();
+
+s32 Scr_Else();
+
+s32 Scr_EndIf();
+
+s32 Scr_FlagWordClear();
+
+s32 Scr_FlagWordClearTold();
+
+s32 Scr_FlagWordSet();
+
+s32 Scr_FlagWordSetTold();
+
+s32 Scr_GiveCharExtraItem();
+
+s32 Scr_GiveEnemyExtraItem();
+
+s32 Scr_GiveKindExtraItem();
+
+s32 Scr_HideRoomPart();
+
+s32 Scr_IfAllPlayersInRoom();
+
+s32 Scr_IfCamera();
+
+s32 Scr_IfDifficulty();
+
+s32 Scr_IfEventFlag();
+
+s32 Scr_IfFlagAB();
+
+s32 Scr_IfFlagB();
+
+s32 Scr_IfItemCount();
+
+s32 Scr_IfItemTaken();
+
+s32 Scr_IfKindInGame();
+
+s32 Scr_IfOurKind();
+
+s32 Scr_IfPlayerCountInRoom();
+
+s32 Scr_IfPlayerInRoom();
+
+s32 Scr_IfPlayerTest();
+
+s32 Scr_LightOff();
+
+s32 Scr_LightOn();
+
+s32 Scr_LoopBack();
+
+s32 Scr_LoopBackAndYield();
+
+s32 Scr_LoopStart();
+
+s32 Scr_MakeItemArea();
+
+s32 Scr_Message();
+
+s32 Scr_NextRoutine();
+
+s32 Scr_NextRoutineAndYield();
+
+s32 Scr_Nop();
+
+s32 Scr_PlaceNpc();
+
+s32 Scr_PlayMusic();
+
+s32 Scr_ReleaseCamera();
+
+s32 Scr_RemapAbsentChars();
+
+s32 Scr_ResetExamine();
+
+s32 Scr_RestoreItem();
+
+s32 Scr_SelectLightSet();
+
+s32 Scr_SetActorState();
+
+s32 Scr_SetDoorLock();
+
+s32 Scr_SetEnemyGroupGone();
+
+s32 Scr_SetExamine();
+
+s32 Scr_SetFlagByZone();
+
+s32 Scr_SetFlagWhenEnemiesInZone();
+
+s32 Scr_SetFlagWhenInZone();
+
+s32 Scr_SetOption();
+
+s32 Scr_SetVar();
+
+s32 Scr_SetupEvent();
+
+s32 Scr_ShowItem();
+
+s32 Scr_Skip();
+
+s32 Scr_Sleep();
+
+s32 Scr_StartEvent();
+
+s32 Scr_TakeItem();
+
+s32 Scr_TimerOff();
+
+s32 Scr_TimerOn();
+
+s32 ScriptOp_DrawTickTimer();
+
+s32 func_0065C570();
+
+s32 func_0065D640();
+
+s32 func_00660F70();
+
+s32 func_006CE2C0();
+
+s32 script_op_1a1_set_single_actor_weight(u32 *args);
+
+s32 script_op_1a5_set_eight_active_single(u32 *args);
+
+s32 script_op_1a7_clear_single_actor(u32 *args);
+
+s32 script_op_1a8_set_eight_active_single(u32 *args);
+
+s32 script_op_1a9_deactivate_single_actor(u32 *args);
+
+s32 script_op_1ad_mark_active_first_three();
+
+s32 script_op_actor_control_adapter_6671d0();
+
+s32 script_op_add_counter_four();
+
+s32 script_op_add_resource_to_type7_actor();
+
+s32 script_op_adjust_actor_matrix();
+
+s32 script_op_arm_type35_records();
+
+s32 script_op_arm_zones_0_2();
+
+s32 script_op_arm_zones_1();
+
+s32 script_op_call_1ae190_zero();
+
+s32 script_op_call_1b3c40();
+
+s32 script_op_call_681c70();
+
+s32 script_op_call_scene_parameter_577ab0();
+
+s32 script_op_call_scene_parameter_577b00();
+
+s32 script_op_change_global_byte();
+
+s32 script_op_clear_actor_mapping_flag80();
+
+s32 script_op_clear_alternate_actor_mapping();
+
+s32 script_op_clear_extended_flag_bit();
+
+s32 script_op_clear_flag();
+
+s32 script_op_clear_global_mask_all();
+
+s32 script_op_clear_global_mask_bit_4b9d0c();
+
+s32 script_op_clear_record32_flag1();
+
+s32 script_op_clear_resource_flag10();
+
+s32 script_op_clear_strided_halfword_bank();
+
+s32 script_op_condition_any_actor_excluded_predicate();
+
+s32 script_op_condition_byte_flag_bank();
+
+s32 script_op_condition_consume_session_counter();
+
+s32 script_op_condition_counter_four_unsigned_compare();
+
+s32 script_op_condition_flag_bank();
+
+s32 script_op_condition_halfword_mask();
+
+s32 script_op_condition_mapped_resource_presence();
+
+s32 script_op_condition_mapped_resource_type();
+
+s32 script_op_condition_predicate_equals_one();
+
+s32 script_op_condition_predicate_nonzero();
+
+s32 script_op_condition_selected_actor();
+
+s32 script_op_condition_selected_actor_room();
+
+s32 script_op_condition_sequence_state_four();
+
+s32 script_op_condition_session_mode_zero();
+
+s32 script_op_condition_strided_halfword();
+
+s32 script_op_condition_strided_plus4();
+
+s32 script_op_create_actor_callback_task();
+
+s32 script_op_create_callback_task_5d8850();
+
+s32 script_op_create_callback_task_5d93f0();
+
+s32 script_op_create_linked_task_type_five();
+
+s32 script_op_create_resource_callback_task_6b7000();
+
+s32 script_op_disarm_switch_zones_b();
+
+s32 script_op_disarm_type33_records();
+
+s32 script_op_disarm_zones_0_2();
+
+s32 script_op_disarm_zones_1();
+
+s32 script_op_duplicate_byte_adapter_63f370();
+
+s32 script_op_enable_records_matching_words();
+
+s32 script_op_entity_parameter_adapter();
+
+s32 script_op_entity_signed_byte_parameter();
+
+s32 script_op_file1_return_only();
+
+s32 script_op_flag_value_adapter();
+
+s32 script_op_flag_value_adapter_5709e0();
+
+s32 script_op_give_partner_item();
+
+s32 script_op_give_slot_partner_item();
+
+s32 script_op_halfword_adapter_570120();
+
+s32 script_op_insert_object_halfword_pair();
+
+s32 script_op_object_action_adapter_6844c0();
+
+s32 script_op_object_create_default_adapter();
+
+s32 script_op_object_flags_40000000();
+
+s32 script_op_object_flags_40000008();
+
+s32 script_op_object_flags_select_high_bit();
+
+s32 script_op_object_position_adapter();
+
+s32 script_op_object_release_and_notify();
+
+s32 script_op_queue_actor_control();
+
+s32 script_op_queue_actor_control_with_mode();
+
+s32 script_op_queue_actor_type_control();
+
+s32 script_op_queue_selected_actor_parameter();
+
+s32 script_op_queue_selected_actor_request();
+
+s32 script_op_raise_global_request_4bae30();
+
+s32 script_op_random_filtered_type_five();
+
+s32 script_op_remove_object_pairs_all_rows();
+
+s32 script_op_remove_object_pairs_row();
+
+s32 script_op_resource_signed_byte_adapter();
+
+s32 script_op_resource_two_halfword_adapter();
+
+s32 script_op_restart_type_five_byte_parameter_candidate();
+
+s32 script_op_restart_type_five_three();
+
+s32 script_op_restart_type_five_with_byte6e();
+
+s32 script_op_scenario1c_reassign_type1b_room_candidate();
+
+s32 script_op_secondary_noop_192();
+
+s32 script_op_select_actor_resource_by_id_candidate();
+
+s32 script_op_select_actor_type_resource_candidate();
+
+s32 script_op_select_object_resource_candidate();
+
+s32 script_op_select_paired_control_action();
+
+s32 script_op_selected_actor_transition_candidate();
+
+s32 script_op_sequence_parameter_adapter();
+
+s32 script_op_sequence_percent_parameter();
+
+s32 script_op_set_actor_target_transform();
+
+s32 script_op_set_all_actor_byte54d();
+
+s32 script_op_set_alternate_actor_mapping();
+
+s32 script_op_set_armed_type33_toggle();
+
+s32 script_op_set_bounded_actor_flag80000();
+
+s32 script_op_set_extended_flag_bit();
+
+s32 script_op_set_flag_on_actor_pair_match();
+
+s32 script_op_set_global_byte_4bae89_bit1();
+
+s32 script_op_set_global_mask_all();
+
+s32 script_op_set_global_mask_bit_4b9d0c();
+
+s32 script_op_set_grid_object_pos();
+
+s32 script_op_set_matching_resource_triplet();
+
+s32 script_op_set_matching_resource_two();
+
+s32 script_op_set_partner_action();
+
+s32 script_op_set_record32_flag1();
+
+s32 script_op_set_resource_flag10();
+
+s32 script_op_set_resource_flag20();
+
+s32 script_op_set_resource_quantity_with_cap_candidate();
+
+s32 script_op_set_room_timer();
+
+s32 script_op_set_scaled_parameters();
+
+s32 script_op_set_selected_actor_flag400();
+
+s32 script_op_set_session_flag_from_actor_resource_test();
+
+s32 script_op_set_strided_halfword_bank();
+
+s32 script_op_set_type_five_indexed_halfword();
+
+s32 script_op_set_type_four_word68();
+
+s32 script_op_set_type_one_halfword86();
+
+s32 script_op_set_type_one_packed_parameter();
+
+s32 script_op_set_zone_value();
+
+s32 script_op_signed_byte_adapter_6ae310();
+
+s32 script_op_signed_byte_adapter_6ae390();
+
+s32 script_op_sound_with_optional_position();
+
+s32 script_op_start_actor_callback();
+
+s32 script_op_store_actor_byte54d();
+
+s32 script_op_store_banked_halfword_4ba420();
+
+s32 script_op_store_global_byte_4b9d17();
+
+s32 script_op_store_global_halfword_49f788();
+
+s32 script_op_store_global_word_49f784();
+
+s32 script_op_store_indexed_byte_4b9da0();
+
+s32 script_op_store_session_counter();
+
+s32 script_op_subtract_counter_four();
+
+s32 script_op_three_argument_message_adapter();
+
+s32 script_op_three_byte_adapter_5a8f40();
+
+s32 script_op_update_matching_scene_record_transform();
+
+s32 script_op_warp_partner_to_room();
+void Scr_ArmType33Enemies();
+#endif
+s32 func_006CDA90(u32 *args);
+s32 func_006CDC00(u32 *args);
+s32 func_006CDD80(u32 *args);
+s32 func_006CDFF0(u32 *args);
+s32 func_006CEB20(u32 *args);
+s32 func_006CEDB0(u32 *args);
+s32 script_op_1a0_select_single_resource(u32 *args);
+s32 script_op_1a4_set_active_single_actor(u32 *args);
+s32 script_op_1a6_set_single_actor(u32 *args);
+s32 script_op_1aa_condition_single_actor(u32 *args);
+s32 script_op_e3_condition_first_context(u32 *args);
+s32 script_op_ed_condition_first_flag(u32 *args);
+s32 script_op_ef_condition_second_context(u32 *args);
+s32 script_op_f0_clear_room_mask_byte(u32 *args);
+s32 script_op_f1_set_room_mask_byte(u32 *args);
+s32 script_op_f3_set_scene_half_66(u32 *args);
+s32 script_op_f6_activate_category_d_scene(u32 *args);
+s32 script_op_route_global(u32 *args);
+s32 script_op_route_second_context(u32 *args);
+#ifdef VERSION_F2
+void Scr_AllCamerasOn();
+void Scr_AllLightsOn();
+void Scr_CameraOff();
+void Scr_CameraOn();
+void Scr_ClearVars();
+void Scr_Else();
+void Scr_EndIfF2();
+void Scr_FlagWordClear();
+void Scr_FlagWordClearTold();
+void Scr_FlagWordSet();
+void Scr_FlagWordSetTold();
+void Scr_GiveCindyExtraItems();
+void Scr_IfAllPlayersInRoom();
+void Scr_IfCamera();
+void Scr_IfDifficulty();
+void Scr_IfEventFlag();
+void Scr_IfFlagAB();
+void Scr_IfFlagB();
+void Scr_IfItemCount();
+void Scr_IfItemTaken();
+void Scr_IfKindInGame();
+void Scr_IfOurKind();
+void Scr_IfPlayerInRoom();
+void Scr_IfPlayerTestF2();
+void Scr_LoopStart();
+void Scr_MessageF2();
+void Scr_NextRoutineAndYield();
+void Scr_PlaceNpc();
+void Scr_PlayMusic();
+void Scr_ReleaseCamera();
+void Scr_RemapAbsentChars();
+void Scr_ResetExamine();
+void Scr_SetActorState();
+void Scr_SetDoorLock();
+void Scr_SetEnemyGroupGone();
+void Scr_SetExamine();
+void Scr_SetFlagByZone();
+void Scr_SetFlagWhenEnemiesInZone();
+void Scr_SetFlagWhenInZone();
+void Scr_SetOption();
+void Scr_SetVar();
+void Scr_SetupEvent();
+void Scr_Skip();
+void Scr_Sleep();
+void Scr_StartEvent();
+void Scr_TimerOff();
+void Scr_TimerOn();
+void ScriptOp_DrawTickTimer();
+void Script_CallForPlayers();
+void f2_func_0066C3E0();
+void f2_func_0066CC60();
+void f2_func_0066E500();
+void f2_func_00670410();
+void f2_func_00673DB0();
+void f2_func_00674260();
+void func_0065C570();
+void func_0065D640();
+void func_00660F70();
+void func_0066C200();
+void func_0066C270();
+void func_0066C340();
+void func_0066C520();
+void func_0066C950();
+void func_0066CA50();
+void func_0066CAD0();
+void func_0066CAF0();
+void func_0066CB10();
+void func_0066CB70();
+void func_0066CB90();
+void func_0066CBB0();
+void func_0066CBD0();
+void func_0066CDF0();
+void func_0066CE20();
+void func_0066CF40();
+void func_0066D090();
+void func_0066D420();
+void func_0066D4F0();
+void func_0066D590();
+void func_0066D6F0();
+void func_0066D8C0();
+void func_0066DAC0();
+void func_0066DB80();
+void func_0066E470();
+void func_0066E6D0();
+void func_0066E730();
+void func_0066E770();
+void func_0066E800();
+void func_0066E940();
+void func_0066E9B0();
+void func_0066EB50();
+void func_0066EB80();
+void func_0066EC20();
+void func_0066EF40();
+void func_0066EF90();
+void func_0066F2A0();
+void func_0066FA80();
+void func_0066FAA0();
+void func_0066FC30();
+void func_0066FC50();
+void func_0066FC90();
+void func_0066FCD0();
+void func_0066FD10();
+void func_0066FFF0();
+void func_006700C0();
+void func_006700E0();
+void func_00670100();
+void func_006701C0();
+void func_00670380();
+void func_006704A0();
+void func_00670530();
+void func_006705C0();
+void func_00670F30();
+void func_00671690();
+void func_00671710();
+void func_00671810();
+void func_00671BD0();
+void func_00671D00();
+void func_00671D60();
+void func_00671DE0();
+void func_006720D0();
+void func_00672100();
+void func_00672150();
+void func_00672180();
+void func_00672240();
+void func_006723F0();
+void func_00672E50();
+void func_00672F50();
+void func_00673670();
+void func_006736A0();
+void func_00673770();
+void func_00673870();
+void func_00673A60();
+void func_00673B40();
+void func_00673B70();
+void func_00673EA0();
+void func_00673ED0();
+void func_00674190();
+void func_006741B0();
+void func_00674360();
+void func_00674380();
+void func_006CE2C0();
+void func_006D8C10();
+void func_006D9610();
+void func_006D9760();
+void func_006D97F0();
+void func_006D9870();
+void func_006D9C00();
+void script_op_add_counter_four();
+void script_op_adjust_actor_matrix();
+void script_op_arm_type35_records();
+void script_op_arm_zones_0_2();
+void script_op_arm_zones_1();
+void script_op_call_1ae190_zero();
+void script_op_change_global_byte();
+void script_op_clear_extended_flag_bit();
+void script_op_clear_flag();
+void script_op_clear_global_mask_all();
+void script_op_clear_global_mask_bit_4b9d0c();
+void script_op_clear_record32_flag1();
+void script_op_clear_strided_halfword_bank();
+void script_op_condition_consume_session_counter();
+void script_op_condition_counter_four_unsigned_compare();
+void script_op_condition_flag_bank();
+void script_op_condition_halfword_mask();
+void script_op_condition_predicate_equals_one();
+void script_op_condition_predicate_nonzero();
+void script_op_condition_sequence_state_four();
+void script_op_condition_session_mode_zero();
+void script_op_condition_strided_halfword();
+void script_op_create_callback_task_5d8850();
+void script_op_create_callback_task_5d93f0();
+void script_op_create_linked_task_type_five();
+void script_op_create_resource_callback_task_6b7000();
+void script_op_disarm_switch_zones_b();
+void script_op_disarm_zones_0_2();
+void script_op_disarm_zones_1();
+void script_op_duplicate_byte_adapter_63f370();
+void script_op_enable_records_matching_words();
+void script_op_give_partner_item();
+void script_op_give_slot_partner_item();
+void script_op_halfword_adapter_570120();
+void script_op_insert_object_halfword_pair();
+void script_op_object_action_adapter_6844c0();
+void script_op_object_create_default_adapter();
+void script_op_object_flags_40000000();
+void script_op_object_flags_40000008();
+void script_op_object_flags_select_high_bit();
+void script_op_object_position_adapter();
+void script_op_object_release_and_notify();
+void script_op_raise_global_request_4bae30();
+void script_op_random_filtered_type_five();
+void script_op_remove_object_pairs_all_rows();
+void script_op_remove_object_pairs_row();
+void script_op_resource_two_halfword_adapter();
+void script_op_restart_type_five_byte_parameter_candidate();
+void script_op_restart_type_five_with_byte6e();
+void script_op_select_actor_resource_by_id_candidate();
+void script_op_select_actor_type_resource_candidate();
+void script_op_select_paired_control_action();
+void script_op_sequence_parameter_adapter();
+void script_op_set_global_byte_4bae89_bit1();
+void script_op_set_global_mask_all();
+void script_op_set_global_mask_bit_4b9d0c();
+void script_op_set_grid_object_pos();
+void script_op_set_partner_action();
+void script_op_set_record32_flag1();
+void script_op_set_room_timer();
+void script_op_set_scaled_parameters();
+void script_op_set_strided_halfword_bank();
+void script_op_set_type_five_indexed_halfword();
+void script_op_set_type_four_word68();
+void script_op_set_type_one_halfword86();
+void script_op_set_type_one_packed_parameter();
+void script_op_set_zone_value();
+void script_op_start_actor_callback();
+void script_op_store_banked_halfword_4ba420();
+void script_op_store_global_byte_4b9d17();
+void script_op_store_global_word_49f784();
+void script_op_store_session_counter();
+void script_op_subtract_counter_four();
+void script_op_three_argument_message_adapter();
+void script_op_update_matching_scene_record_transform();
+void script_op_warp_partner_to_room();
+#endif
+
+#ifdef VERSION_F2
+NetOp D_00708490[432] = {
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_LoopStart, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C270, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Skip, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Sleep, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C340, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))f2_func_0066C3E0, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfEventFlag, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C520, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_route_global, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_route_second_context, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_NextRoutineAndYield, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_CameraOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_CameraOff, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_AllCamerasOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_sequence_parameter_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_sequence_state_four, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_ReleaseCamera, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C950, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_IfCamera, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CA50, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066CAD0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066CAF0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CB10, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_AllLightsOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066CB70, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CB90, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CBB0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CBD0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_IfItemTaken, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))f2_func_0066CC60, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_IfItemCount, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CDF0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CE20, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066CF40, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066D090, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_select_actor_resource_by_id_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_select_actor_type_resource_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066D420, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066D4F0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066D590, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordSet, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordClear, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordSetTold, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordClearTold, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066D6F0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetOption, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_three_argument_message_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_predicate_nonzero, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_predicate_equals_one, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066D8C0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0065C570, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_one_packed_parameter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066DAC0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_halfword_mask, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066DB80, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CDA90, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_one_halfword86, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006CDC00, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CDD80, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_zone_value, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetExamine, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_ResetExamine, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_restart_type_five_byte_parameter_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006CDFF0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_switch_zones_b, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CE2C0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_arm_zones_1, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_zones_1, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_arm_zones_0_2, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_zones_0_2, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetDoorLock, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066E470, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))f2_func_0066E500, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_MessageF2, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_select_paired_control_action, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066E6D0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_store_global_byte_4b9d17, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066E730, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066E770, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066E800, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066E940, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_raise_global_request_4bae30, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066E9B0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_PlayMusic, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_call_1ae190_zero, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0065D640, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066EC20, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_create_callback_task_5d93f0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066EB50, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066EB80, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_record32_flag1, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_record32_flag1, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_create_default_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_release_and_notify, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_action_adapter_6844c0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066F2A0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_RemapAbsentChars, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_insert_object_halfword_pair, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_remove_object_pairs_all_rows, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_remove_object_pairs_row, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_PlaceNpc, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_position_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_flags_40000000, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_flags_40000008, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_flags_select_high_bit, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066EF40, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066EF90, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_create_callback_task_5d8850, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_store_global_word_49f784, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_create_resource_callback_task_6b7000, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_create_linked_task_type_five, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_start_actor_callback, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_global_mask_bit_4b9d0c, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_global_mask_bit_4b9d0c, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_global_mask_all, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_global_mask_all, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetEnemyGroupGone, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_extended_flag_bit, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FA80, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FAA0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_scaled_parameters, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FC30, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066FC50, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FC90, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FCD0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FD10, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_adjust_actor_matrix, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetActorState, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_strided_halfword, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066FFF0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006700C0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006700E0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00670100, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006701C0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_grid_object_pos, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00670380, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))f2_func_00670410, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006704A0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00670530, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006705C0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_StartEvent, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetupEvent, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_e3_condition_first_context, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Else, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_EndIfF2, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfFlagB, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetFlagByZone, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_store_session_counter, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_consume_session_counter, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfKindInGame, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_00670F30, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfFlagAB, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_ed_condition_first_flag, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfDifficulty, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_ef_condition_second_context, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f0_clear_room_mask_byte, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f1_set_room_mask_byte, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_room_timer, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f3_set_scene_half_66, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_strided_halfword_bank, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_strided_halfword_bank, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f6_activate_category_d_scene, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00671690, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006D8C10, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_00671710, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_enable_records_matching_words, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_duplicate_byte_adapter_63f370, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00671810, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006CEB20, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CEDB0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00671BD0, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_four_word68, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00671D00, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00671D60, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_global_byte_4bae89_bit1, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00671DE0, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetVar, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_add_counter_four, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_subtract_counter_four, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_counter_four_unsigned_compare, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_ClearVars, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006720D0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00672100, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00672150, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00672180, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_TimerOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_TimerOff, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_change_global_byte, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00672240, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_five_indexed_halfword, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006723F0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_halfword_adapter_570120, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))ScriptOp_DrawTickTimer, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00660F70, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_random_filtered_type_five, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_restart_type_five_with_byte6e, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_store_banked_halfword_4ba420, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfPlayerInRoom, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfAllPlayersInRoom, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00672E50, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00672F50, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfOurKind, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfPlayerTestF2, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetFlagWhenInZone, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00673670, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006736A0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00673770, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_00673870, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_arm_type35_records, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00673A60, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_flag, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00673B40, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetFlagWhenEnemiesInZone, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_update_matching_scene_record_transform, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00673B70, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))f2_func_00673DB0, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00673EA0, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00673ED0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_GiveCindyExtraItems, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_resource_two_halfword_adapter, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_give_slot_partner_item, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_give_partner_item, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00674190, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006741B0, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))f2_func_00674260, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_session_mode_zero, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_00674360, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_00674380, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a0_select_single_resource, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Script_CallForPlayers, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_warp_partner_to_room, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_partner_action, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_1a4_set_active_single_actor, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006D9610, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a6_set_single_actor, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006D9760, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006D97F0, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006D9870, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_1aa_condition_single_actor, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1ab_deactivate_selected_single, 0, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_flag_bank, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006D9C00, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_0066C200, 0, 0, 0, 0 },
+};
+#else
+NetOp D_00708490[432] = {
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_LoopStart, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_LoopBack, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Skip, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Sleep, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_NextRoutine, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfEventFlag, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_LoopBackAndYield, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_route_global, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_route_second_context, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_NextRoutineAndYield, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_CameraOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_CameraOff, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_AllCamerasOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_sequence_parameter_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_sequence_state_four, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_ReleaseCamera, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_sequence_percent_parameter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_IfCamera, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SelectLightSet, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_LightOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_LightOff, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_AllLightsOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_RestoreItem, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_TakeItem, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_ShowItem, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_MakeItemArea, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_IfItemTaken, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_entity_parameter_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_IfItemCount, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_entity_signed_byte_parameter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_GiveCharExtraItem, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_GiveKindExtraItem, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_GiveEnemyExtraItem, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_select_actor_resource_by_id_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_select_actor_type_resource_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_select_object_resource_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_matching_resource_triplet, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_matching_resource_two, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordSet, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordClear, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordSetTold, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_FlagWordClearTold, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_flag_value_adapter, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetOption, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_three_argument_message_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_predicate_nonzero, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_predicate_equals_one, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_byte_flag_bank, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0065C570, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_one_packed_parameter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_flag_value_adapter_5709e0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_halfword_mask, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CDA90, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_one_halfword86, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006CDC00, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CDD80, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_zone_value, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetExamine, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_ResetExamine, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_restart_type_five_byte_parameter_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006CDFF0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_switch_zones_b, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CE2C0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_arm_zones_1, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_zones_1, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_arm_zones_0_2, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_zones_0_2, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetDoorLock, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_selected_actor_transition_candidate, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_actor_control_adapter_6671d0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Message, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_select_paired_control_action, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_all_actor_byte54d, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_store_global_byte_4b9d17, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_queue_actor_type_control, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_queue_actor_control, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_ClearSceneSlots, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_raise_global_request_4bae30, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_queue_actor_control_with_mode, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_PlayMusic, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_call_1ae190_zero, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_0065D640, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_sound_with_optional_position, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_create_callback_task_5d93f0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_record32_flag1, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_record32_flag1, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_create_default_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_release_and_notify, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_action_adapter_6844c0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_store_indexed_byte_4b9da0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_RemapAbsentChars, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_insert_object_halfword_pair, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_remove_object_pairs_all_rows, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_remove_object_pairs_row, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_PlaceNpc, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_position_adapter, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_flags_40000000, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_flags_40000008, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_object_flags_select_high_bit, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_create_callback_task_5d8850, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_store_global_word_49f784, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_create_actor_callback_task, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_create_resource_callback_task_6b7000, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_create_linked_task_type_five, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_start_actor_callback, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_global_mask_bit_4b9d0c, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_global_mask_bit_4b9d0c, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_global_mask_all, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_global_mask_all, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_extended_flag_bit, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_extended_flag_bit, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_call_scene_parameter_577ab0, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_call_scene_parameter_577b00, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_scaled_parameters, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_actor_mapping_flag80, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_HideRoomPart, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_alternate_actor_mapping, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_alternate_actor_mapping, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_adjust_actor_matrix, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetActorState, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_strided_plus4, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_strided_halfword, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_signed_byte_adapter_6ae310, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_signed_byte_adapter_6ae390, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_mapped_resource_type, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_mapped_resource_presence, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_grid_object_pos, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_resource_flag10, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_resource_flag10, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_resource_flag20, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_StartEvent, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetupEvent, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_e3_condition_first_context, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Else, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_EndIf, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfFlagB, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetFlagByZone, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_store_session_counter, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_consume_session_counter, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfKindInGame, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_flag_on_actor_pair_match, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfFlagAB, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_ed_condition_first_flag, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfDifficulty, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_ef_condition_second_context, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f0_clear_room_mask_byte, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f1_set_room_mask_byte, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_room_timer, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f3_set_scene_half_66, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_strided_halfword_bank, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_strided_halfword_bank, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_f6_activate_category_d_scene, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_store_global_halfword_49f788, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_queue_selected_actor_request, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_enable_records_matching_words, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_duplicate_byte_adapter_63f370, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_store_actor_byte54d, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_006CEB20, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))func_006CEDB0, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_actor_target_transform, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_four_word68, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_selected_actor_flag400, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_queue_selected_actor_parameter, 1, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_global_byte_4bae89_bit1, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_bounded_actor_flag80000, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetVar, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_add_counter_four, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_subtract_counter_four, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_counter_four_unsigned_compare, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_ClearVars, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_TimerOn, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_TimerOff, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_change_global_byte, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_type_five_indexed_halfword, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_restart_type_five_three, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_halfword_adapter_570120, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))ScriptOp_DrawTickTimer, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))func_00660F70, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_random_filtered_type_five, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_restart_type_five_with_byte6e, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_store_banked_halfword_4ba420, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfPlayerInRoom, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfAllPlayersInRoom, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_any_actor_excluded_predicate, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfPlayerCountInRoom, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfOurKind, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_IfPlayerTest, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_SetFlagWhenInZone, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_selected_actor_room, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_selected_actor, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_ArmType33Enemies, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_disarm_type33_records, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_armed_type33_toggle, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_arm_type35_records, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetEnemyGroupGone, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_clear_flag, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_three_byte_adapter_5a8f40, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_SetFlagWhenEnemiesInZone, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_update_matching_scene_record_transform, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_scenario1c_reassign_type1b_room_candidate, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_set_resource_quantity_with_cap_candidate, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_resource_signed_byte_adapter, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_session_flag_from_actor_resource_test, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_add_resource_to_type7_actor, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_resource_two_halfword_adapter, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_give_slot_partner_item, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_give_partner_item, 0, 1, 1, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_session_mode_zero, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_file1_return_only, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_call_1b3c40, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_secondary_noop_192, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_call_681c70, 0, 1, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a0_select_single_resource, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_1a1_set_single_actor_weight, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_warp_partner_to_room, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_set_partner_action, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_1a4_set_active_single_actor, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_1a5_set_eight_active_single, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a6_set_single_actor, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a7_clear_single_actor, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a8_set_eight_active_single, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1a9_deactivate_single_actor, 1, 1, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_1aa_condition_single_actor, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1ab_deactivate_selected_single, 0, 0, 1, 0 },
+    { (s32 (*)(u32 *args))script_op_condition_flag_bank, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))script_op_1ad_mark_active_first_three, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+    { (s32 (*)(u32 *args))Scr_Nop, 0, 0, 0, 0 },
+};
+#endif
+
 /* match: the original builds the "nothing left to wait" test as a value before branching on it.
    Both games. */
 static inline s32 WaitIsOver(s32 wait) {

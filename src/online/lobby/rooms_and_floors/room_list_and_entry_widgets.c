@@ -217,6 +217,14 @@ char **D_005DE250[4] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u32 D_005DCDA0[20] = {
+    0x0024A680U, 0x0024A684U, 0x0024A688U, 0x0024A68CU, 0x0024A690U, 0x0024A694U, 0x0024A698U, 0x0024A69CU,
+    0x0024A6A0U, 0x0024A6A4U, 0x0024A6A8U, 0x0024A6ACU, 0x0024A6B0U, 0x0024A6B4U, 0x0024A6B8U, 0x0024A6BCU,
+    0x0024A6C0U, 0x0024A6C4U, 0x0024A6C8U, 0x0024A6CCU,
+};
+#endif
+
 /* The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor
    (update_room_scenario_icon); the page's table widgets last. Gives up when the widgets run out.
    File 1 JP/US + File 2 only.

@@ -21,10 +21,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-### [step_tables_f1.c](step_tables_f1.c)
-
-**File 1 only.**
-
 ### [type_58_f1.c](type_58_f1.c)
 
 **File 1 only.**

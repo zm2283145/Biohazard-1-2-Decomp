@@ -8,7 +8,6 @@
 #include "thing.h"
 #include "game.h"
 extern u8 D_006DC1D8[];
-extern u8 D_006DC2C0[];
 extern u8 D_006DC2C8[];
 void Char_SaveStart(DrawObjFull *o);
 void Char_StartMotion(DrawObjFull *o, s32 motion, f32 start, f32 blend);
@@ -17,6 +16,10 @@ s32 Char_TakeMotionChange(DrawObjFull *o);
 void activate_actor_animation_track_banks(void *o);   /* a DrawObjFull or a Thing */
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
+
+u8 D_006DC2C0[16] = {
+    0x10, 0, 0, 0, 0x6D, 1, 0x6D, 1, 0x10, 0, 0, 0, 0x6E, 1, 0x6E, 1,
+};
 
 /* Plays the motion D_006DC2C0 of action 0x34, then puts the actor back in action 1, standing (motion 0x2050).
    File 1 only. */

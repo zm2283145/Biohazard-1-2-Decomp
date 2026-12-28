@@ -24,6 +24,18 @@
     func_003404F0(t->standPos, t->standPos, (f32 *)&back);                          \
     *(Vec3 *)t->pos = *(Vec3 *)t->standPos
 
+void AlphaHunter_AppearAtStoredPlace();
+void AlphaHunter_ComeThroughDoor();
+void AlphaHunter_ComeThroughDoorB(Enemy *t);
+void AlphaHunter_EntranceStep2F2();
+
+void (*D_0071CFC0[4])() = {
+    AlphaHunter_ComeThroughDoorB,
+    AlphaHunter_AppearAtStoredPlace,
+    AlphaHunter_EntranceStep2F2,
+    AlphaHunter_ComeThroughDoor,
+};
+
 /* Action 7 (coming in), step 3, in File 2: the hunter comes into the room by the door of its enemy set. What the
    player sees: the hunter waiting at a door, the door opening, and the hunter walking through. All the while walls do
    not stop it, it keeps the floor, nothing can hit it and its motion's move is unscaled (move switches 0xF), and

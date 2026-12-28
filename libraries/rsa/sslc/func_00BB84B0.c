@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BB84B0.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    OBJ_sn2nid: the numeric identifier for a short name.
@@ -43,6 +43,26 @@ typedef struct added_obj_st {
 extern LHASH *added;
 
 extern int sn_cmp(ASN1_OBJECT **ap, ASN1_OBJECT **bp);
+
+#ifdef VERSION_F2
+extern char D_00705FD8[];
+extern char D_0070C190[];
+extern char D_0070C1A0[];
+#else
+extern char D_00716FD8[];
+extern char D_0071D190[];
+extern char D_0071D1A0[];
+#endif
+
+#ifdef VERSION_F2
+ASN1_OBJECT D_00717258[1] = {
+    { D_0070C1A0, D_0070C190, 0, 1, (unsigned char *)D_00705FD8, 0 },
+};
+#else
+ASN1_OBJECT D_00717258[1] = {
+    { D_0071D1A0, D_0071D190, 0, 1, (unsigned char *)D_00716FD8, 0 },
+};
+#endif
 
 // src: PES6 src/overlays/https/func_00BB84B0.c func_00BB84B0
 int OBJ_sn2nid(char *s) {

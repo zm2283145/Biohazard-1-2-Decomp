@@ -33,7 +33,6 @@ typedef struct {
     u8 padA[2];
     s16 count;  /* 0x0C */
 } GiveItemArgs;
-extern u32 D_007251E0[];
 void kill_player_actor(s32 a);
 extern u32 D_0048AC10[];
 extern u16 gOptionsRoom[];
@@ -64,6 +63,10 @@ typedef struct {
 } RoomExtraSlot;
 
 extern RoomExtraSlot gRoomObjects[16];
+
+u32 D_007251E0[8] = {
+    0x00000000u, 0x00000063u, 0x00000000u, 0x00000002u, 0x000000FFu, 0x00000000u, 0x00000000u, 0x00000000u,
+};
 
 /* Script command: moves the script's counter to its next entry and loads its program position.
    File 2 only. */

@@ -183,6 +183,11 @@ char D_002476E0[48] = {
 };
 #endif
 
+char D_002380A0[32] =
+    ".AHI\0\0\0\0"
+    "COMMON\\%s\0\0\0\0\0\0\0"
+    "_N.NBD";
+
 /* The render state models are loaded under.
    Both games. */
 // src: PAL-SERVER 0x001CF360 GUESS (confidence: high)
@@ -830,4 +835,13 @@ void load_object_model_with_pictures(u8 n) {
         load_model_picture_sets(load);
     }
 }
+#endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifndef VERSION_F2
+char *D_0023A0F8[2] = {
+    (char *)0x35ada0, NULL,
+};
 #endif

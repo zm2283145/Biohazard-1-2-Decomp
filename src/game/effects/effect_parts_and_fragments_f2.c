@@ -7,6 +7,16 @@
 #include "common.h"
 #include "effect_parts_and_fragments_f2.h"
 
+FivePoints D_00717BE0 = {
+    {
+        {3.0f, 0.0f, 0.0f},
+        {0.9271f, 0.0f, 2.8532f},
+        {-2.4271f, 0.0f, 1.7634f},
+        {-2.4271f, 0.0f, -1.7634f},
+        {0.9271f, 0.0f, -2.8532f},
+    },
+};
+
 /* Updates an effect of parts that follows its target's matrix, two frames at a time; at its end it starts again or is
    freed.
    instantiate_table_driven_render_effect_or_delayed_effect_spawner hands it on to be run.

@@ -31,8 +31,6 @@ typedef struct {
     Point2 p[4];
 } UnitQuad;
 
-extern UnitQuad D_006E5860;
-
 void RoomObj_GetPos(f32 *out, QuadObject *o);
 void func_00340310(s32 a, s32 yaw, s32 c, f32 *m);
 
@@ -76,6 +74,10 @@ typedef struct {
     u8 unk29[0x17];
 } Slot40;
 extern Slot40 gRoomObjects[16];
+
+UnitQuad D_006E5860 = {
+    {{-0.5f, -0.5f}, {-0.5f, 0.5f}, {0.5f, 0.5f}, {0.5f, -0.5f}},
+};
 
 /* Builds the four corners of a grid object's footprint, turned by its heading, as map coordinates.
    File 2 only. */

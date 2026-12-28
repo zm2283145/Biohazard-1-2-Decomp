@@ -7,6 +7,11 @@
 #include "common.h"
 #include "map_init_texture_f2.h"
 
+u32 D_00740450[16] = {
+    0x00000000U, 0x06030303U, 0x80763F00U, 0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U,
+    0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U, 0x80000000U,
+};
+
 /* Makes the two lists that send the map's picture and its three palettes to the screen's memory. Returns the first
    free byte.
    File 2 only. */

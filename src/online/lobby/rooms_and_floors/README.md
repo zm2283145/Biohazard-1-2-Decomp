@@ -47,10 +47,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `CharChoice_AllTaken` | 1 when every character of the list is taken by one of the room's four members (CharChoice_IsTaken for each) |
 | `CharChoice_Build` | Builds the list of characters the plaza lets a player choose: each main character its mask allows, followed by the versions of it (sub 1 to 4) the save has ... |
 
-### [character_layout_f1.c](character_layout_f1.c)
-
-**File 1 only.**
-
 ### [character_portrait_f1.c](character_portrait_f1.c)
 
 **File 1 only.**

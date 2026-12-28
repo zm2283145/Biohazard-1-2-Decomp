@@ -34,7 +34,6 @@ s16 func_346C50(f32 *from, f32 *to);
 void *Char_Get(u8 type, u8 n);
 void request_random_actor_sound_variant(DrawObjFull *o);
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
-extern u8 D_006D6E90[];
 extern f32 D_00239DD8;
 extern f32 D_00239CDC;
 
@@ -76,13 +75,42 @@ s32 gate_actor_health_adjustment_and_refresh_remote_class_candidate(DrawObjFull 
 extern f32 D_00239DD4;
 
 s32 Char_IsInFrontOf(DrawObjFull *o, DrawObjFull *p, s8 how);
-extern u8 D_006D6E60[];
 
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 void set_head_node_height_by_mode(DrawObjFull *o, s32 a);
-extern u8 D_006D6ED0[];
 void Char_StepStruck(void *o);
+
+u8 D_006D6E60[48] = {
+    144, 0, 0, 0, 1, 0, 1, 0, 144, 0, 0, 0,
+    2, 0, 2, 0, 144, 0, 0, 0, 3, 0, 3, 0,
+    144, 0, 0, 0, 51, 0, 51, 0, 144, 0, 0, 0,
+    52, 0, 52, 0, 144, 0, 0, 0, 53, 0, 53, 0,
+};
+
+#ifdef VERSION_F2
+u8 D_006D6E90[32] = {
+    0x90, 0, 0, 0, 6, 0, 6, 0, 0x90, 0, 0, 0, 5, 0, 5, 0, 0x90, 0, 0, 0, 0x38, 0, 0x38, 0, 0x90, 0, 0, 0, 0x37, 0,
+    0x37, 0,
+};
+
+u8 D_006D6ED0[32] = {
+    0x90, 0, 0, 0, 3, 0, 3, 0, 0x90, 0, 0, 0, 4, 0, 4, 0, 0x90, 0, 0, 0, 0x35, 0, 0x35, 0, 0x90, 0, 0, 0, 0x36, 0,
+    0x36, 0,
+};
+#else
+u8 D_006D6E90[32] = {
+    144, 0, 0, 0, 2, 0, 2, 0, 144, 0, 0, 0,
+    1, 0, 1, 0, 144, 0, 0, 0, 52, 0, 52, 0,
+    144, 0, 0, 0, 51, 0, 51, 0,
+};
+
+u8 D_006D6ED0[32] = {
+    144, 0, 0, 0, 3, 0, 3, 0, 144, 0, 0, 0,
+    4, 0, 4, 0, 144, 0, 0, 0, 53, 0, 53, 0,
+    144, 0, 0, 0, 54, 0, 54, 0,
+};
+#endif
 
 /* Sets up an actor forced to zero health: flags it, drops its held items and moves it to action 4.
    File 1 only. */

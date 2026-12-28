@@ -83,6 +83,73 @@ s32 Enemy_IsRunByThisMachine(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
+#ifndef VERSION_F2
+void func_006D0150();
+void func_006D0360();
+void func_006D1150();
+void func_006D12F0();
+void func_006D20F0();
+void func_006D3320();
+void func_006D3510();
+void tick_actor_6f18a0_primary_four(Enemy *t);
+#endif
+
+/* Rotate the local Z step, replace its Y component, then set the two
+   movement parameters at 0xD0 and 0xD4. */
+f32 D_00707B70[4] = { 22.0f, 32.0f, -2.0f, 0.25f };
+
+#ifndef VERSION_F2
+void (*D_00709210[8])(Enemy *t) = {
+    (void (*)(Enemy *t))func_006D0150, (void (*)(Enemy *t))func_006D0360, (void (*)(Enemy *t))func_006D12F0,
+    (void (*)(Enemy *t))func_006D3320, (void (*)(Enemy *t))func_006D3510, (void (*)(Enemy *t))func_006D1150,
+    (void (*)(Enemy *t))func_006D20F0, (void (*)(Enemy *t))tick_actor_6f18a0_primary_four,
+};
+#endif
+
+#ifndef VERSION_F2
+void Thanatos_Attack();
+void Thanatos_Chase();
+void Thanatos_ComeIntoRoom(Enemy *t);
+void Thanatos_GoToNextRoom(Enemy *t);
+void Thanatos_Hidden(Enemy *t);
+void Thanatos_Hurt();
+void Thanatos_PauseAfterEntryStep();
+void Thanatos_ReturnHomeStep();
+void Thanatos_Roam(Enemy *t);
+void Thanatos_RouteAheadStep();
+void Thanatos_SetUp(Enemy *t);
+void Thanatos_StepDoorBreakthrough();
+void Thanatos_TurnAndWaitStep();
+void Thanatos_Wait();
+void Thanatos_WanderStep(Enemy *t);
+void func_006C23B0();
+void func_006C3940(Enemy *t);
+#endif
+
+#ifndef VERSION_F2
+/* Actions. */
+void (*D_00707AB0[11])(Enemy *t) = {
+    (void (*)(Enemy *t))Thanatos_SetUp, (void (*)(Enemy *t))Thanatos_Roam, (void (*)(Enemy *t))Thanatos_Attack,
+    (void (*)(Enemy *t))Thanatos_Hurt, (void (*)(Enemy *t))tick_actor_6f18a0_primary_four,
+    (void (*)(Enemy *t))Thanatos_Wait, (void (*)(Enemy *t))Thanatos_Chase, (void (*)(Enemy *t))func_006C23B0,
+    (void (*)(Enemy *t))Thanatos_GoToNextRoom, (void (*)(Enemy *t))Thanatos_ComeIntoRoom,
+    (void (*)(Enemy *t))Thanatos_Hidden,
+};
+
+/* Roaming. */
+void (*jtbl_00707AE0[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Thanatos_WanderStep, (void (*)(Enemy *t))Thanatos_TurnAndWaitStep,
+    (void (*)(Enemy *t))Thanatos_RouteAheadStep, (void (*)(Enemy *t))Thanatos_RouteAheadStep,
+    (void (*)(Enemy *t))Thanatos_ReturnHomeStep,
+};
+
+/* Entering the room. */
+void (*jtbl_00707B38[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Thanatos_StepDoorBreakthrough, (void (*)(Enemy *t))func_006C3940,
+    (void (*)(Enemy *t))Thanatos_PauseAfterEntryStep,
+};
+#endif
+
 /* match: the divisor is read first.
    File 1 only. */
 static inline s16 S16Val(s16 v) {

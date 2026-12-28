@@ -8,6 +8,10 @@
 #include "enums/scenario.h"
 #include "enemy_type_32_steps_f2.h"
 
+Vec3 D_0071C490 = {
+    10750.0f, 0.0f, 3400.0f,
+};
+
 /* What is in its way within `far` units: 0 nothing, 1 a wall, 2 a wall it stands against, 3 something of the room
    (variant 4 only).
    Runs when Thing_RunDash, Enemy32_StepLieInWait and Enemy32_StepLieInWaitForFlag call it.

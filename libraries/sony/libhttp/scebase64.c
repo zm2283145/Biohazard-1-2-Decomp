@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scebase64.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp): the base64 coder and decoder.
    From open-bn (MatteoTurri/open-bn, MIT; its licence is in the LICENSE of this library's folder): src/http/scebase64.c. */
@@ -9,6 +9,16 @@
 #include "http/scebase64.h"
 
 extern const char *g_base64Table;
+
+#ifdef VERSION_F2
+char D_00708F80[80] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+const char *b64str = (const char *)D_00708F80;
+#else
+char D_00719F80[80] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+const char *b64str = (const char *)D_00719F80;
+#endif
 
 // src: OPENBN src/http/scebase64.c sceBASE64Encoder
 int sceBASE64Encoder(unsigned char *src, char *dst, int len) {

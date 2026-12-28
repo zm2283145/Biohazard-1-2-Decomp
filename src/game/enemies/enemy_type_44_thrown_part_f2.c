@@ -6,6 +6,18 @@
 #include "common.h"
 #include "enemy_type_44_thrown_part_f2.h"
 
+const SixPartSizes D_007503E0 = {
+    {-5.0f, 0.0f, 5.0f, -6.0f, 0.0f, 6.0f},
+};
+
+const SixPartSizes D_00750400 = {
+    {-3.0f, 0.0f, -3.0f, 0.0f, -3.0f, 0.0f},
+};
+
+const SixPartSizes D_00750420 = {
+    {500.0f, 600.0f, 700.0f, 450.0f, 600.0f, 750.0f},
+};
+
 /* An angle in radians as the game keeps it, 0x10000 for a whole turn.
    File 2 only. */
 static inline s16 Angle_FromRadians(f32 a) {

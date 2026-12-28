@@ -230,8 +230,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `ResultScreen_RunOnline` | Runs an online game's results screen, a step a call: 0 sets the work up (time, events, players) and starts the music and the drawing; 1 runs the pages ... |
 | `ResultScreen_DrawPlayersDifficulty` | Draws the first page of an online game's results: our name, the mode and difficulty, the share of events found, the time with its rank, the facts and the ... |
 
-### [results_sprites.c](results_sprites.c)
-
 ### [room_change.c](room_change.c)
 
 | Function | What it does |

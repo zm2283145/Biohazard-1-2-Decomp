@@ -13,7 +13,6 @@ typedef struct {
     s16 z;
 } Angles16;
 
-extern s8 D_006F7700[][8];
 extern u8 gFrameStep;
 extern DrawObjFull gPlayers[];
 
@@ -24,6 +23,13 @@ s32 Enemy_GetRawPlayerAngle(DrawObjFull *t, s8 p);
 void func_00346DE0(DrawObjFull *o, DrawObjFull *p, s16 *ang);
 u8 Char_IsOutOfGame(DrawObjFull *p, s32 a);
 s32 test_actor_category_two_substate_forty_one_candidate(DrawObjFull *o);
+
+/* Short waits in 60ths of a second. */
+s8 D_006F7700[8][8] = {
+    {1, 1, 1, 1, 2, 2, 2, 2},         {2, 2, 2, 2, 3, 3, 3, 3},         {3, 3, 3, 4, 4, 4, 2, 2},
+    {4, 4, 4, 5, 5, 5, 6, 6},         {6, 6, 6, 7, 7, 7, 8, 8},         {8, 8, 8, 9, 9, 9, 10, 10},
+    {12, 12, 12, 11, 11, 11, 10, 10}, {15, 15, 15, 16, 16, 16, 17, 17},
+};
 
 /* Queues the enemy for this frame's later work (request 2, 7), unless bit 2 of 0x54A says not.
    Both games. */

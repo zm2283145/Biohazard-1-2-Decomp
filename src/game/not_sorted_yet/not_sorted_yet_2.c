@@ -231,6 +231,31 @@ f32 Char_GetFloorDistance(DrawObjFull *o, f32 *to);
 void Char_TurnToward(DrawObjFull *o, s32 a);
 
 s32 Char_PickAimTarget(DrawObjFull *o);
+
+#ifndef VERSION_F2
+u8 D_006D54B0[16] = {
+    0x10, 0, 0, 0, 0xFC, 2, 0xFC, 2, 0x10, 0, 0, 0, 0xFD, 2, 0xFD, 2,
+};
+#endif
+
+f32 D_006D7560[8] = {
+    13.0f, 13.0f, 13.0f, 13.0f, 13.0f, 13.0f,
+    13.0f, 13.0f,
+};
+
+f32 D_006D7580[8] = {
+    3.0f, 3.0f, 3.0f, 3.0f, 3.0f, 3.0f,
+    3.0f, 3.0f,
+};
+
+#ifdef VERSION_F2
+Vec4f D_00719910 = { 0.6f, 0.9f, 0.6f, 1.0f };
+#else
+Tbl8 D_006D79D0 = {
+    { 688, 688, 689, 734, 734, 734, 734, 734 },
+};
+#endif
+
 #ifdef VERSION_F2
 DrawObjFull *func_0063E0D0(u8 id);
 void get_angles_between_bones(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang);
@@ -2461,3 +2486,17 @@ void construct_type1a_effect_copying_parent_matrix_candidate(DrawObjFull *o) {
         p->flags = 0x8193;
     }
 }
+
+IkVec3A D_006D7550 = {
+    { 1.0f, 1.0f, 1.0f },
+};
+
+Burst19Def D_006D7D20[7] = {
+    { 0xC1, 3, 1, { 0, 1, 0, 1, 0, 2, 0, 1 } },
+    { 0xC1, 5, 3, { 0, 1, 2, 0, 1, 2, 0, 1 } },
+    { 0xC1, 7, 3, { 0, 1, 2, 3, 4, 0, 3, 4 } },
+    { 0x63, 3, 1, { 0x0A, 9, 8, 7, 6, 7, 8, 7 } },
+    { 0x63, 5, 3, { 9, 0x0A, 8, 7, 0x0A, 9, 8, 7 } },
+    { 0x63, 0x0C, 0, { 0x14, 0x0D, 0x12, 0x0B, 0x10, 9, 0x0E, 7 } },
+    { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
+};

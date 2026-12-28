@@ -53,6 +53,34 @@ extern FaceMotionSlot D_0070F7B0[];
 extern FaceMotionTarget D_0070F770[];
 extern FaceMotionBank D_0070F670[];
 
+u8 D_006D5A50[16] = {
+    0, 0, 0, 0, 0x28, 0, 0x14, 0, 0x3C, 0, 0x23, 0, 0x64, 0, 0x37, 0,
+};
+
+u8 D_006D5A60[32] = {
+    0, 0, 0, 0, 0x1E, 0, 0x22, 0, 0x64, 0, 0x44, 0, 0x46, 0, 0x84, 0, 0, 0, 0xB5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+#ifdef VERSION_F2
+u8 D_006D5A80[48] = {
+    0,    0,    0,    0,    0x14, 0,    0x22, 0,    0x32, 0,    0x44, 0,    0x14, 0, 0x84, 0, 0, 0, 0xB5, 0, 0, 0, 0, 0,
+    0x14, 0x14, 0x16, 0x15, 0x14, 0x14, 0x14, 0x14, 0x17, 0x16, 0x1B, 0x15, 0x14, 0, 0,    0, 0, 0, 0,    0, 0, 0, 0, 0,
+};
+#else
+u8 D_006D5A80[48] = {
+    0,    0,    0,    0,    0x14, 0,    0x22, 0,    0x32, 0, 0x44, 0, 0x14, 0, 0x84, 0, 0, 0, 0xB5, 0, 0, 0, 0, 0,
+    0x14, 0x14, 0x16, 0x15, 0x14, 0x14, 0x14, 0x14, 0x17, 0, 0,    0, 0,    0, 0,    0, 0, 0, 0,    0, 0, 0, 0, 0,
+};
+#endif
+
+char D_0070B910[32] = "data\\rom\\motion\\face\\hp%02d.mat";
+
+char D_0070B930[32] = "data\\rom\\motion\\face\\hn%02d.mat";
+
+char D_0070B950[32] = "FACE MOT NUM OVER";
+
+char D_0070B970[64] = "data\\rom\\motion\\face\\r%03d\\lip%02d_%02d_%01d.bin";
+
 /* Claims a free face-motion slot for owner and binds its target index and five track pointers from the bank. */
 /* match: optimization_level 4 keeps the scaled slot offset live across the inner target and bank loops. */
 /* Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves.

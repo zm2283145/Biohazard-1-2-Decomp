@@ -20,6 +20,13 @@ extern u8 D_0074C908[][5];
 extern s16 gSharedLoopCounter;
 void func_006D47F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 
+/* Animation bank for each of the five layers, by variation. */
+u8 D_00707B88[3][5] = {
+    { 0, 0, 0, 0, 0 },
+    { 1, 0, 0, 0, 0 },
+    { 0, 1, 1, 1, 1 },
+};
+
 /* Same as GMutant_SetMotion with the tables D_0074CC14 and D_0074C908, after passing the motion to func_006D47F0.
    File 2 only. */
 void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend) {

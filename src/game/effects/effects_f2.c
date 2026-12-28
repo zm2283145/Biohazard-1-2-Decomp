@@ -267,3 +267,10 @@ void func_00563740(SparkFxF2 *p) {
     p->timer0 = 5;
     p->unkF0 = D_002491C0;
 }
+
+void Effect_Release();
+
+void (*jtbl_00717CE8[3])(Obj250L *) = {
+    (void (*)(Obj250L *))func_00563740, (void (*)(Obj250L *))Effect_UpdateDriftingFragment,
+    (void (*)(Obj250L *))Effect_Release,
+};

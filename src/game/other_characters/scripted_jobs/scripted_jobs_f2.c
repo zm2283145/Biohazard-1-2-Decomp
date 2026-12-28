@@ -37,6 +37,11 @@ extern u8 D_0074ED34[];
 extern u8 D_0074ED38[];
 extern f32 D_00249324;
 
+Vec3 D_0074ED50[6] = {
+    {7630.0f, 1500.0f, 3806.0f}, {7213.0f, 1600.0f, 3796.0f}, {6793.0f, 1600.0f, 4216.0f},
+    {6753.0f, 1600.0f, 5565.0f}, {6843.0f, 1600.0f, 6555.0f}, {7000.0f, 1600.0f, 7563.0f},
+};
+
 /* State 5 (File 1's set_no_hit_timer_and_restore_saved_pose): makes the character impossible to hit (no-hit timer
    0xFF) and restores its saved pose step by step. File 2's scripted-character update (func_006F80B0) runs it every
    frame while the character is in this state.

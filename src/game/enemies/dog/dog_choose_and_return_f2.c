@@ -8,6 +8,8 @@
 #include "dog_choose_and_return_f2.h"
 #include "enums/act_dog.h"
 
+f32 D_006DA9A0[4] = { 150.0f, 100.0f, 200.0f, 300.0f };
+
 /* Sets how the enemy's set stands, here and for the others.
    File 2 only. */
 static inline void EnemySet_SetStepAndTell(ActorF2 *o, u8 n) {

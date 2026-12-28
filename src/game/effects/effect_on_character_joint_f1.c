@@ -13,6 +13,11 @@ extern f32 D_006D5720[];        /* per character: two heights */
 u16 func_005445D0(f32 *p);
 void Effect_UpdateStandard(Obj250L *e);
 
+f32 D_006D5720[24] = {
+    16.0f, 3.0f, 16.1f, 5.8f, 15.7f, 2.0f, 16.1f, 4.2f, 17.3f, 3.6f,  14.6f, 1.1f,
+    15.4f, 1.9f, 14.0f, 1.2f, 0.0f,  5.0f, 0.0f,  5.0f, 0.0f,  10.0f, 15.0f, 50.0f,
+};
+
 /* Runs effect e while the current room's flag is set and its character stands in a sound area of one of two kinds:
    puts it on one of three joints, lifted by a height for that character, and then updates it as the standard
    sampled effect.

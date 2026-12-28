@@ -111,3 +111,9 @@ void signal_category_nine_variant(Job *job) {
     PlayerFlag_Put(0x59, 1, job->player);
     Job_Clear(job);
 }
+
+#ifndef VERSION_F2
+EffectRow D_00708450[1] = {
+    { { 0, 0xA0, 0x9A, 0x45, 0, 0x80, 4, 0x44, 0, 0xE0, 0x14, 0x46 } },
+};
+#endif

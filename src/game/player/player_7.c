@@ -51,6 +51,21 @@ void Char_SendOwnState(DrawObjFull *o, u8 kind);
 
 void instantiate_table_driven_render_effect_or_delayed_effect_spawner(s32 id, s32 on, f32 *pos, s16 *rot);
 
+#ifndef VERSION_F2
+u8 D_006D5930[16] = {
+    0x10, 0, 0, 0, 0x64, 0, 0x64, 0, 0x10, 0, 0, 0, 0x64, 0, 0x64, 0,
+};
+
+u8 D_006D5940[16] = {
+    16, 0, 0, 0, 100, 0, 100, 0, 0, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+u8 D_006D5950[16] = {
+    0x10, 0, 0, 0, 0x79, 3, 0x79, 3, 0x10, 0, 0, 0, 0x7A, 3, 0x7A, 3,
+};
+#endif
+
 /* Puts the actor in substate 0xBC when a control bit is held, or in 0xBB when its metric has changed; returns 1
    for 0xBC and 0 otherwise.
    File 1 only. */

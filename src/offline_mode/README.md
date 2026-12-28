@@ -73,23 +73,7 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `sync_host_sub` | Acts on a message passed on from slot `to`, by its type (data[3]): 0 an item request (answered), 1 a time reply, 2 another player's actor position, 3 a ... |
 | `func_00821B10` | (Offline) player 0 leaves room (gone 0: tells the others its room; else it leaves room's list D_0083B960, when unk5) |
 
-### [single_const_tables_f1.c](single_const_tables_f1.c)
-
-**File 1 only.**
-
-### [single_const_tables_f2.c](single_const_tables_f2.c)
-
-**File 2 only.**
-
 ### [single_messages.c](single_messages.c)
-
-### [single_ptr_tables_f1.c](single_ptr_tables_f1.c)
-
-**File 1 only.**
-
-### [single_ptr_tables_f2.c](single_ptr_tables_f2.c)
-
-**File 2 only.**
 
 ### [single_table_data_f1.c](single_table_data_f1.c)
 

@@ -32,6 +32,13 @@ void QueenLeech_ChooseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 s32 QueenLeech_YieldToRoomOwner(Thing *t);
 
+/* QueenLeech_PickRandomAction uses the first two bytes as action and step.
+   Repeated entries give the three attack steps their relative chances. */
+u8 D_006FB920[16][4] = {
+    {2, 0}, {2, 0}, {2, 0}, {2, 0}, {2, 0}, {2, 0}, {2, 0}, {2, 1},
+    {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 2}, {2, 2}, {1, 0, 0, 1},
+};
+
 /* NOT USED BY FILE 2: its own is in game/enemies/queen_leech/queen_leech_helpers_f2.c. */
 /* Starts a motion with a blend of the given length from a frame (a motion that is playing already plays on) and
    turns its tracks on.

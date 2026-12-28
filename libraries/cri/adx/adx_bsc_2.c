@@ -20,9 +20,9 @@
 #include "cri/stdio_4.h"
 #include "cri/string_5.h"
 
-extern Sint16 adxb_def_k0;
+Sint16 adxb_def_k0 = 0;
 
-extern Sint16 adxb_def_km;
+Sint16 adxb_def_km = 0;
 
 extern Sint16 adxb_def_ka;
 

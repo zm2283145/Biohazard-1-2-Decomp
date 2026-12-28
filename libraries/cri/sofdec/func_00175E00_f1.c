@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -g2 -G0
+// cc: ee-gcc2.96 -O2 -g2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > sofdec > func_00175E00_f1.c */
 /* CRI Sofdec timer: where the audio starts.
    From a matched decomp.me scratch (decomp.me/scratch/dTob1). */
@@ -83,8 +83,8 @@ typedef struct {
 
 typedef SF_TIM_OBJ *SFTIM;
 
-extern Sint32 sftim_a_sample;
-extern Sint32 sftim_as_pts;
+Sint32 sftim_a_sample = 0;
+Sint32 sftim_as_pts __attribute__((aligned(8))) = 0;
 
 /* The first audio sample: the audio's time stamp, in 22,500ths of a second, as samples at sample_frequency; both are
    left in globals. -1 when there is no time stamp. */

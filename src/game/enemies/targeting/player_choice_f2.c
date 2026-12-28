@@ -6,6 +6,47 @@
 #include "common.h"
 #include "player_choice_f2.h"
 
+/* Indexed by target choice and enemy set row. For choice 1, a leading 4
+   switches to choice 2 and the four priorities follow that marker. */
+u8 D_0073C220[3][8][5] = {
+    {
+        {0, 1, 2, 3, 0xFF},
+        {3, 2, 1, 0, 0xFF},
+        {1, 3, 0, 2, 0xFF},
+        {2, 1, 3, 0, 0xFF},
+        {0, 1, 2, 3, 0xFF},
+        {3, 2, 1, 0, 0xFF},
+        {1, 3, 0, 2, 0xFF},
+        {2, 1, 3, 0, 0xFF},
+    },
+    {
+        {0, 1, 2, 3, 4},
+        {3, 2, 1, 0, 4},
+        {1, 3, 0, 2, 4},
+        {2, 1, 3, 0, 4},
+        {4, 0, 1, 2, 3},
+        {4, 3, 2, 1, 0},
+        {4, 1, 3, 0, 2},
+        {4, 2, 1, 3, 0},
+    },
+    {
+        {0, 1, 2, 3, 0xFF},
+        {3, 2, 1, 0, 0xFF},
+        {1, 3, 0, 2, 0xFF},
+        {2, 1, 3, 0, 0xFF},
+        {0, 1, 2, 3, 0xFF},
+        {3, 2, 1, 0, 0xFF},
+        {1, 3, 0, 2, 0xFF},
+        {2, 1, 3, 0, 0xFF},
+    },
+};
+
+u16 D_0073C2D0[96] = {
+    0,   0,   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    300, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,   0,   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* Picks a player as the target, by the order the enemy wants them in; at once when one is near who does not have status
    flag 0x800.
    Runs when Thing_PickTarget calls it.

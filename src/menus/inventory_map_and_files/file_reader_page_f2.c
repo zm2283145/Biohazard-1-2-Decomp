@@ -113,3 +113,16 @@ void FileReader_DrawTextPageF2(void) {
         }
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u32 D_00740AF0[8] = {
+    0x80808080U, 0x80008000U, 0x80000080U, 0x80802080U, 0x80808020U, 0x80008080U, 0x00000000U, 0x00000000U,
+};
+
+char D_00755248[] = "\201u%s\201v";
+
+char D_00755250[16] =
+    "%d/%d\0\0\0"
+    "%3.02f";

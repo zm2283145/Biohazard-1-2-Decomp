@@ -27,6 +27,9 @@ void *memset(void *p, s32 c, u32 n);
 void ItemObj_Update(ItemObj *o);
 f32 evaluate_float_time_pairs_linear_and_mark_end_candidate(u8 *data, s16 frame, s32 n, s32 *end);
 void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate(ItemObj *o);
+
+char D_0070BEE0[40] = "data/rom/motion/weapon/wp%02d.wmd";
+
 #ifdef VERSION_F1
 /* File 1 only. */
 void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate(ItemObj *o) {

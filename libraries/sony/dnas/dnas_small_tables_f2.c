@@ -14,18 +14,9 @@ typedef struct {
 
 extern char D_0074C8F0[];
 extern char D_0074C8F8[];
-extern char D_0074C390[];
 extern char D_0074D9A0[];
 extern char D_0074D9D8[];
-extern char D_0074DB50[];
-extern char D_0074DB58[];
-extern char D_0074DB60[];
 extern char D_0074DD10[];
-extern char f2_func_006D6A78[];
-extern char func_006D64E8[];
-extern char func_006D6538[];
-extern char func_006E6028[];
-extern char func_006E6160[];
 extern char func_006E74B0[];
 extern char func_006E74B8[];
 extern char func_006E74E8[];
@@ -54,10 +45,6 @@ extern char func_006EE978[];
 extern char func_006EEEB8[];
 extern char func_006EEF08[];
 extern char func_006EF630[];
-extern char func_006F4CD0[];
-extern char func_006F4CE0[];
-extern char func_006F4D48[];
-extern char func_006F5940[];
 extern char func_006FA6D8[];
 extern char func_006FA720[];
 extern char func_006FA728[];
@@ -162,16 +149,6 @@ char D_0074CAB0[] = "keyUsage";
 char D_0074CBD0[] = "Netscape Renewal Url";
 
 char D_0074D8E0[] = "RC4 part of RCOM 1.1.0 06-Mar-2001";
-
-char D_0074F440[] = "RC4-64-MD5";
-
-char D_0074F470[] = "SSLv3";
-
-char D_0074F4A0[] = "RSA";
-
-char D_0074F4C0[] = "MD5";
-
-char D_0074F4F0[] = "3DES";
 
 char D_0074F6B0[] = "(NONE)";
 

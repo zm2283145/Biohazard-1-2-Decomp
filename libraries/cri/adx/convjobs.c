@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > convjobs.c */
 /* CRI ADXPD: the jobs that decode blocks of ADX samples.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/convjobs.c. */
@@ -6,8 +6,9 @@
 #include "cri/string_2.h"
 #include "cri/adxdcd.h"
 
-extern int adxpd_odd_block_error;
 AdxPdObj adxpd_obj[ADXPD_MAX_OBJ] = {0};
+
+int adxpd_odd_block_error __attribute__((aligned(8))) = 0;
 
 /* Clears all decode jobs. */
 // src: DW4 src/cri/convjobs.c ADXPD_Init

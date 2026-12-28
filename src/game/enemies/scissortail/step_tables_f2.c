@@ -13,31 +13,6 @@ EnemyStep D_0071F660[6] = {
     (EnemyStep)dispatch_step_62D530,
 };
 
-/* Movement. */
-EnemyStep D_0071F680[13] = {
-    func_0062A330,
-    func_0062A430,
-    Scissortail_WalkRoute,
-    (EnemyStep)func_0062A6D0,
-    tick_motion_hold_reselect,
-    (EnemyStep)tick_variant_motion_hold,
-    func_0062AAB0,
-    func_0062AC70,
-    tick_motion_turn_10,
-    func_0062AF50,
-    func_0062B160,
-    Scissortail_StepSurfaceTurn,
-    (EnemyStep)func_0062B5F0,
-};
-
-/* Attacks. */
-EnemyStep jtbl_006DE630[4] = {
-    (EnemyStep)play_target_motion_then_respond,
-    func_0062B8A0,
-    Scissortail_LeapDownAttack,
-    Scissortail_GrabTarget,
-};
-
 /* After a hit. */
 ActorDStep jtbl_0071F6D0[6] = {
     play_category_motion_then_follow_up,
@@ -47,7 +22,3 @@ ActorDStep jtbl_0071F6D0[6] = {
     (ActorDStep)Scissortail_KnockbackAndFall,
     (ActorDStep)Scissortail_StepBackAndFall,
 };
-
-/* These steps scale their forward offsets before rotating them by the heading. */
-Vec3 D_0071F728 = { 0.0f, 0.0f, 60.0f };
-Vec3 D_0071F738 = { 0.0f, 0.0f, -14.0f };

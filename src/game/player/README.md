@@ -19,14 +19,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [action_tables_f1.c](action_tables_f1.c)
-
-**File 1 only.**
-
-### [action_tables_f2.c](action_tables_f2.c)
-
-**File 2 only.**
-
 ### [actor_start_motion_track_f2.c](actor_start_motion_track_f2.c)
 
 **File 2 only.**
@@ -405,8 +397,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Actor_StepFall` | Falls: into water, to the floor or into a pit, and gets up, swims or is gone there |
 | `Char_DieFromBlowAhead` | Action 4, step 4: turns to whoever hit it, staggers and dies; a blow from behind only knocks it down |
 | `Char_StepCollapse` | Goes down with no health left and lies there |
-
-### [ground_vectors.c](ground_vectors.c)
 
 ### [hanging_bones_f1.c](hanging_bones_f1.c)
 

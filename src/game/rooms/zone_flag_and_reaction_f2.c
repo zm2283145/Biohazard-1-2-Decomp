@@ -360,3 +360,20 @@ void Zone_ShowMessageOnEntryF2(MessageZoneF2 *z) {
         z->on = 0;
     }
 }
+
+void Item_RunTextTask();
+void func_0058F690();
+void func_0058FA30();
+void Job_RunClaimSteps();
+void func_00590440();
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+void (*D_0071881C[1])() = {
+    func_0058F690,
+};
+
+void (*D_00718820[4])() = {
+    Item_RunTextTask, func_0058FA30, Job_RunClaimSteps, func_00590440,
+};

@@ -40,6 +40,82 @@ extern u8 gFrameStep;
 s16 Enemy_RandomWaitFrames(void);
 void seed_actor_variant(Thing *t);
 
+#ifndef VERSION_F2
+void func_005DB7E0();
+void tick_actor_60bd20_primary_effect();
+void tick_actor_60bd20_primary_four_effect();
+#endif
+void Enemy30_ApproachStep(Enemy *t);
+void Enemy30_TurnToTargetStep(Enemy *t);
+void Type30_BallisticEntry();
+void Type30_FallFromTarget();
+void Type30_JumpAndAttach();
+void Type30_LatchAndRelease();
+void Type30_LeapAtTarget();
+void start_chase_rotated();
+void tick_actor_60bd20_primary_four_flags(Enemy *t);
+void tick_actor_60bd20_primary_four_resume(Enemy *t);
+void tick_actor_60bd20_primary_four_secondary(Enemy *t);
+void tick_actor_60bd20_primary_three(Enemy *t);
+void tick_actor_60bd20_primary_three_recoil(Enemy *t);
+void tick_actor_60bd20_secondary_one_motion0(Enemy *t);
+void tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate(Enemy *t);
+void tick_chase_turn();
+void tick_fade_timer();
+void tick_offset_start();
+void tick_roam();
+void tick_shrink_timer();
+#ifdef VERSION_F2
+void Enemy30_FallOtherWayStep();
+void Enemy30_FallWithEffectsStep();
+void func_005E1D20();
+#endif
+
+/* Movement. */
+void (*D_006DACD0[9])(Enemy *t) = {
+    (void (*)(Enemy *t))Type30_BallisticEntry, (void (*)(Enemy *t))tick_actor_60bd20_secondary_one_motion0,
+    (void (*)(Enemy *t))tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate,
+    (void (*)(Enemy *t))tick_roam, (void (*)(Enemy *t))start_chase_rotated, (void (*)(Enemy *t))Enemy30_ApproachStep,
+    (void (*)(Enemy *t))tick_chase_turn, (void (*)(Enemy *t))Enemy30_TurnToTargetStep,
+#ifdef VERSION_F2
+    (void (*)(Enemy *t))func_005E1D20,
+#else
+    (void (*)(Enemy *t))func_005DB7E0,
+#endif
+};
+
+/* Attacking. */
+void (*D_006DACF8[3])(Enemy *t) = {
+    (void (*)(Enemy *t))Type30_LeapAtTarget, (void (*)(Enemy *t))Type30_LatchAndRelease,
+    (void (*)(Enemy *t))Type30_JumpAndAttach,
+};
+
+/* Action 3. */
+void (*D_006DAD08[3])(Enemy *t) = {
+    (void (*)(Enemy *t))tick_actor_60bd20_primary_three, (void (*)(Enemy *t))tick_actor_60bd20_primary_three_recoil,
+    (void (*)(Enemy *t))Type30_FallFromTarget,
+};
+
+#ifdef VERSION_F2
+/* Death. */
+void (*D_006DAD20[8])(Enemy *t) = {
+    (void (*)(Enemy *t))tick_offset_start, (void (*)(Enemy *t))tick_actor_60bd20_primary_four_flags,
+    (void (*)(Enemy *t))Enemy30_FallWithEffectsStep, (void (*)(Enemy *t))tick_shrink_timer,
+    (void (*)(Enemy *t))tick_actor_60bd20_primary_four_secondary,
+    (void (*)(Enemy *t))tick_actor_60bd20_primary_four_resume, (void (*)(Enemy *t))Enemy30_FallOtherWayStep,
+    (void (*)(Enemy *t))tick_fade_timer,
+};
+#else
+/* Death. */
+void (*D_006DAD20[8])(Enemy *t) = {
+    (void (*)(Enemy *t))tick_offset_start, (void (*)(Enemy *t))tick_actor_60bd20_primary_four_flags,
+    (void (*)(Enemy *t))tick_actor_60bd20_primary_four_effect, (void (*)(Enemy *t))tick_shrink_timer,
+    (void (*)(Enemy *t))tick_actor_60bd20_primary_four_secondary,
+    (void (*)(Enemy *t))tick_actor_60bd20_primary_four_resume, (void (*)(Enemy *t))tick_actor_60bd20_primary_effect,
+    (void (*)(Enemy *t))tick_fade_timer,
+};
+#endif
+
 /* Updates the actor's contact, looks for a target in phases 4 to 7, shows it on its first frame, and runs the
    handler for its current phase.
    Both games. */

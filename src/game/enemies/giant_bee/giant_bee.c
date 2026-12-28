@@ -75,12 +75,55 @@ void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Th
 void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 a, f32 b);
 #endif
 
-extern Vec3 D_006FC280;
-extern Vec3 D_006FC290;
 s32 func_00346C50(f32 *a, f32 *b);
 void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *q);
 void PointToPoint(f32 *out, f32 *a, f32 *b);
 void flQuatMul(f32 *a, f32 *b, f32 *out);
+
+/* GiantBee_FindWall probes along both horizontal axes. */
+WallProbes D_006FC250 = { {
+    { 1000.0f, 0.0f, 0.0f },
+    { -1000.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1000.0f },
+    { 0.0f, 0.0f, -1000.0f },
+} };
+
+Vec3 D_006FC280 = { 0.0f, 1.0f, 0.0f };
+
+Vec3 D_006FC290 = { 0.0f, -1.0f, 0.0f };
+
+void GiantBee_FadeAwayStep(Enemy *t);
+void GiantBee_GetUpStep();
+void GiantBee_Respawn(Enemy *t);
+#ifdef VERSION_F2
+extern unsigned char GiantBee_DieInAir[];
+void GiantBee_DieOnFloorStep();
+void GiantBee_FallAndLandStep(Enemy *t);
+void GiantBee_FallAndLandStepCopy(Enemy *t);
+void GiantBee_FallFromCeilingStep();
+void GiantBee_FallFromWallStep();
+void GiantBee_FlinchInAirStep(Enemy *t);
+void GiantBee_SinkToFloor();
+void GiantBee_StaggerStep(Enemy *t);
+#endif
+
+/* Down. */
+void (*jtbl_006FC1B0[3])(Enemy *) = {
+    (void (*)(Enemy *))GiantBee_FadeAwayStep, (void (*)(Enemy *))GiantBee_GetUpStep,
+    (void (*)(Enemy *))GiantBee_Respawn,
+};
+
+#ifdef VERSION_F2
+/* After a hit. */
+void (*jtbl_006FC180[11])(Enemy *) = {
+    (void (*)(Enemy *))GiantBee_FallAndLandStep, (void (*)(Enemy *))GiantBee_FallAndLandStepCopy,
+    (void (*)(Enemy *))GiantBee_FallAndLandStepCopy, (void (*)(Enemy *))GiantBee_FlinchInAirStep,
+    (void (*)(Enemy *))GiantBee_SinkToFloor, (void (*)(Enemy *))GiantBee_SinkToFloor,
+    (void (*)(Enemy *))GiantBee_StaggerStep, (void (*)(Enemy *))GiantBee_FallFromWallStep,
+    (void (*)(Enemy *))GiantBee_FallFromCeilingStep, (void (*)(Enemy *))GiantBee_DieOnFloorStep,
+    (void (*)(Enemy *))GiantBee_DieInAir,
+};
+#endif
 
 /* Action 1, step 0: idles for a number of cycles. When a target comes into sight it waits a moment and then picks
    how to go for it; when the cycles are up it picks another idle action.

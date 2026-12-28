@@ -51,11 +51,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate` | Appends one textured map tile sprite packet scaled to the screen width from the map draw state's cached UVs, palette and RGBA, and returns the next free packet ... |
 | `set_files_background_draw_list` | Remembers where the files screen background's draw list starts (0x50 bytes into the background) |
 | `find_npc_model_name_index` | The index of id in D_00358F00; -1 when it is not there |
-| `reload_map_if_loaded` | Reloads the map, when there is one |
+| `reload_map_if_loaded` |  |
 | `String_CopyInverted` | Copies src to dst with every byte inverted (at most its length), then a 0 |
-| `load_loading_message` | Points the load message area (D_0023BFC8) at the room's dlmsg%03d.dat (1 to 0x2000 bytes, from the disc or the scenario archive) in mode 0, or at the room's ... |
+| `load_loading_message` |  |
 | `clear_text_window` | Clears the text window |
-| `copy_controller_to_menu_input` | copy_controller_to_menu_input: copy controller to menu state |
+| `copy_controller_to_menu_input` | SLES_515.89 has File 2's form: the held buttons are the local player's (the first player's when the session is not mode 1 or 2), and no two buttons are swapped |
 | `reset_ui_state_for_previous_subpage` | In modes 0 to 2 (D_00723F9F): clears the first four bytes and byte 0x33B4 of the menu state (D_00720BE0) |
 | `func_006AC490` | Whether a menu page is open: never while gGame.unk63 is 0, and the page with state 2 only when gGame.unk1E is set |
 | `Menu_IsOptionsPageOpen` | Whether the options screen is the open menu page |
@@ -251,7 +251,7 @@ Drafts that do not match the game yet: `mark_room_seen`.
 
 | Function | What it does |
 |---|---|
-| `setup_image_packet_buffers` | Lays out the map screen's picture upload buffer from `base`: two GS packet lists (one per display buffer) that upload the picture's colour tables, whose alpha ... |
+| `setup_image_packet_buffers` |  |
 | `setup_file_image_packet_buffers` | The same for the file screen's picture: its sizes, the halved palette alpha and the two packet lists; returns the first free address after the buffer, aligned ... |
 | `project_player_to_map_view` | Puts player's place on the view's map in out (x, y); 0 when no map is loaded or the map is not placed |
 | `cycle_ui_subpage` | Steps the current sub-page forward (input 1) or back (input 2) with wrap-around over 0..2: remembers the old page, resets the state of the page it leaves, ... |
@@ -273,7 +273,7 @@ Drafts that do not match the game yet: `mark_room_seen`.
 | Function | What it does |
 |---|---|
 | `test_room_seen` | Tells whether the map is loaded and has seen the given room |
-| `load_item_message_files` | Loads the map display's pictures and message table, with the map definition when which is 1 and the files screen's otherwise; -1 loads again whichever was ... |
+| `load_item_message_files` |  |
 | `func_006AB9D0` | Returns the first string of entry n of the special items' message table, stored with every byte inverted, decoded into D_00720770; NULL when the table is not ... |
 | `copy_special_item_description` | The same for the entry's second string (at 0x18), decoded into D_00720680 |
 | `Char_PlayVoiceStream` | Starts the character's voice stream, picked by its kind |
@@ -575,7 +575,7 @@ Drafts that do not match the game yet: `draw_screen_tab_strip`, `place_inventory
 | Function | What it does |
 |---|---|
 | `advance_msg_hdr` | advance_msg_hdr: reads the load-message count before advancing past the 8-byte header |
-| `func_006ABD70` | Opens the text window with a load message: mode 0 picks the text of this room and kind from the load message file (shown for 0x17 frames), any other mode the ... |
+| `func_006ABD70` |  |
 
 ### [map_doors_draw.c](map_doors_draw.c)
 

@@ -39,8 +39,6 @@ void Zombie_GoAroundObstacleStart(Thing *t);
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
-extern Vec3 D_00726A90;
-extern Vec3 D_00726AE0;
 extern f32 kTwoPi;
 
 /* match: the original leaves a second pointer in a1 when it calls flvecRotY, so this file declares it with one more
@@ -101,6 +99,10 @@ extern PlayerRow D_0071A054[];
 void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 a, s32 b, Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(s32 id);
+
+Vec3 D_00726A90 = { 0.0f, 0.0f, -14.0f };
+
+Vec3 D_00726AE0 = { 0.0f, 0.0f, -14.0f };
 
 /* File 2 only. */
 void Zombie_GoAroundObstacleStart(Thing *t) {

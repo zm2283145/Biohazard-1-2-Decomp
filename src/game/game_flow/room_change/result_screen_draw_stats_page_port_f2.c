@@ -6,6 +6,8 @@
 
 #include "result_screen_draw_stats_page_decls.h"
 
+const char D_0070AB88[] = "%3d";
+
 /* Draws the results screen's stats page once a frame while you look at it (ResultScreen_RunOnline calls it): the
    panels, fourteen headings, twelve numbers and the names of the special items you found. Headings 5 and 6 show only
    while their mark in the score records (D_00389694) is clear. The first six numbers are percentages (five worked

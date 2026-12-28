@@ -25,8 +25,6 @@ s32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
 extern DrawObjFull gPlayers[];
 extern s8 D_0023BE14;
 
-extern u8 D_00750000[][5];
-extern u8 D_007501F0[][5];
 extern s16 D_24B2D0;
 extern s16 D_24B2F8;
 extern s16 D_0071A0A4[][3];
@@ -34,6 +32,18 @@ void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_c
     s32 blend, f32 start);
 void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
+
+u8 D_00750000[3][5] = {
+    { 0, 0, 0, 0, 0 },
+    { 1, 0, 0, 0, 0 },
+    { 0, 1, 1, 1, 1 },
+};
+
+u8 D_007501F0[3][5] = {
+    { 0, 0, 0, 0, 0 },
+    { 1, 0, 0, 0, 0 },
+    { 0, 1, 1, 1, 1 },
+};
 
 /* Op 0x156 (File 2): as File 1's, with one more test: 8 passes when the player is in the game and the room that
    D_003065B2 names is args[3], else it falls into test 4; test 6 reads status bit 0x40 where File 1 reads 0x20.

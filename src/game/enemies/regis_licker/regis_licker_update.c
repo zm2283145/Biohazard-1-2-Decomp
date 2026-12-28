@@ -35,6 +35,24 @@ void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks();
 void RegisLicker_SetAction(Thing *t, s32 act, s32 step);
 
+KnockDef D_006D64E0[2] = {
+    {6000, 3750, 6},
+    {-6000, -3750, 6},
+};
+
+void RegisLicker_Init();
+void RegisLicker_RunAttackAction();
+void RegisLicker_RunDownAction();
+void RegisLicker_RunHurtAction();
+void RegisLicker_RunIdleAction();
+
+/* Actions. */
+void (*D_006D6490[5])(Enemy *t) = {
+    (void (*)(Enemy *t))RegisLicker_Init, (void (*)(Enemy *t))RegisLicker_RunIdleAction,
+    (void (*)(Enemy *t))RegisLicker_RunAttackAction, (void (*)(Enemy *t))RegisLicker_RunHurtAction,
+    (void (*)(Enemy *t))RegisLicker_RunDownAction,
+};
+
 #ifdef VERSION_F1
 /* match: the AND through a helper loads the table word and the bit in the original's order.
    File 1 only. */

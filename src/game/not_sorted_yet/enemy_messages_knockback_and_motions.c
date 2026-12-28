@@ -80,6 +80,44 @@ void Enemy_StartSetTimerByDifficulty(Thing *t, u8 a);
 s32 get_first_room_owner(u16 slot);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start, f32 blend);
 
+extern u8 D_0070E440[];
+#ifndef VERSION_F2
+extern u8 D_0070E480[];
+#endif
+
+u32 D_006D6160[16] = {
+    0x00000300U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_006D61A0[16] = {
+    0x00000200U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+#ifdef VERSION_F2
+u32 D_00718290[16] = {
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000001U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u8 *D_006D61E0[4] = {
+    (u8 *)D_006D6160, D_0070E440, (u8 *)D_006D61A0, (u8 *)D_00718290,
+};
+#else
+u8 *D_006D61E0[4] = {
+    (u8 *)D_006D6160, D_0070E440, (u8 *)D_006D61A0, D_0070E480,
+};
+#endif
+
+AxisVec D_006D61F0 = {
+    { 0.0f, 1.0f, 0.0f },
+};
+
+AxisVec D_006D6200 = {
+    { 0.0f, -1.0f, 0.0f },
+};
+
 /* In an online game, tells the other players about an enemy (event se; 0 means none) when its message has something
    new.
    Both games. */

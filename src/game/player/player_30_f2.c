@@ -29,7 +29,6 @@ extern EnemySet gEnemySets[];
 extern u8 gFrameStep;
 extern s32 gNavNodeCount;
 extern Bytes2 D_249ADC;
-extern f32 D_0071C4A0[];
 extern f32 gEnemySpeeds[][3];
 
 s8 tick_actor_animation_tracks_candidate(ActorD *a, f32 speed);
@@ -115,8 +114,6 @@ extern u8 gRoomObjects[][0x40];
 extern u8 gRoomGrid[];
 extern s8 D_4912C8[];
 extern u8 gWeapons[][0x44];
-extern f32 D_006E6C50[];
-extern f32 D_00728430[];
 extern union {
     u8 _non_gp[16];
     struct { u8 _pad[0x1]; u8 v[1][16]; } f_D_007530B1;
@@ -201,6 +198,19 @@ extern union {
 #define jtbl_0074FF90 (D_0074FF80.f_jtbl_0074FF90.v)
 extern void (*jtbl_24A410)(Thing *t);
 extern void (*jtbl_24A570)(Thing *t);
+
+f32 D_0071C4A0[4] = {
+    10750.0f, 0.0f, 4500.0f, 0.0f,
+};
+
+f32 D_00728430[4] = {
+    1.0f, 1.0f, 0.800000012f, 0.800000012f,
+};
+
+f32 D_006E6C50[8] = {
+    50.0f, 50.0f, 40.0f, 50.0f, 30.0f, 20.0f,
+    20.0f, 50.0f,
+};
 
 /* Idle step handler: step 0 starts motion 0 and, right after action 0, arms a wait of 60 ticks; a variant 4 enemy goes
    to step 2. Step 1 hands over to func_005D8C20 after the timer at 0xE has counted that many passes of the animation,
@@ -1640,3 +1650,7 @@ void func_006FB9F0(Job *j) {
     }
     Job_Clear(j);
 }
+
+Times16 D_0074EF10 = {
+    { { 9000, 3600, 1800, 1800 }, { 3600, 1500, 1350, 600 } },
+};

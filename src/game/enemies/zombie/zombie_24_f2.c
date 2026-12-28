@@ -7,6 +7,29 @@
 #include "gamedecl.h"
 #include "enemy_ai.h"
 
+Vec3 D_006E5680 = { 0.0f, 0.0f, 20.0f };
+
+void Zombie_FadeOut();
+void Zombie_FadeWait();
+void Zombie_HideAndPlayWaitMotion();
+void Zombie_LieDownA(Enemy *t);
+void Zombie_LieDownB(Enemy *t);
+void Zombie_RespawnAtRoomPoint();
+
+/* Zombie_RunWaitStepA */
+void (*jtbl_00726C20[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_LieDownA, (void (*)(Enemy *t))Zombie_FadeWait, (void (*)(Enemy *t))Zombie_FadeOut,
+    (void (*)(Enemy *t))Zombie_RespawnAtRoomPoint, (void (*)(Enemy *t))Zombie_LieDownA,
+    (void (*)(Enemy *t))Zombie_HideAndPlayWaitMotion,
+};
+
+/* Zombie_RunWaitStepB */
+void (*jtbl_00726C40[6])(Enemy *t) = {
+    (void (*)(Enemy *t))Zombie_LieDownB, (void (*)(Enemy *t))Zombie_FadeWait, (void (*)(Enemy *t))Zombie_FadeOut,
+    (void (*)(Enemy *t))Zombie_RespawnAtRoomPoint, (void (*)(Enemy *t))Zombie_LieDownB,
+    (void (*)(Enemy *t))Zombie_HideAndPlayWaitMotion,
+};
+
 /* Tells whether event flag id is set.
    File 2 only. */
 static inline s32 EvFlag_IsSet(s32 id) {

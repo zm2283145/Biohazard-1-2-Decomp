@@ -147,8 +147,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `run_enemy_action_handler` | Runs the handler for an enemy's action and passes its event on; an enemy that has been hit goes to action 2 first when this machine owns the room |
 | `tick_enemy_wait_step` | Counts down an enemy's wait step |
 
-### [enemy_route_timers.c](enemy_route_timers.c)
-
 ### [enemy_set_route_steps_f2.c](enemy_set_route_steps_f2.c)
 
 **File 2 only.**
@@ -428,14 +426,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Room_StepVariantEActor` | Runs a crow/variant-E enemy's per-frame hit, floor-height, action table, displacement, and sync steps |
 
-### [room_switch_tables_f1.c](room_switch_tables_f1.c)
-
-**File 1 only.**
-
-### [room_switch_tables_f2.c](room_switch_tables_f2.c)
-
-**File 2 only.**
-
 ### [room_timed_jobs_f2.c](room_timed_jobs_f2.c)
 
 **File 2 only.**
@@ -553,14 +543,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `reset_runtime_route_point_records_and_count_candidate` | Clears the 32 route point records, marks each one's link as unset and resets the count |
 
-### [scenario_callbacks_f1.c](scenario_callbacks_f1.c)
-
-**File 1 only.**
-
-### [scenario_callbacks_f2.c](scenario_callbacks_f2.c)
-
-**File 2 only.**
-
 ### [scenario_flag_jobs_f2.c](scenario_flag_jobs_f2.c)
 
 **File 2 only.**
@@ -646,14 +628,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Job_ShowModelsTurnAndMove` | Shows two models turn, and then a third one move, through two cameras; the player is held for as long |
-
-### [variant_yaw_tables_f1.c](variant_yaw_tables_f1.c)
-
-**File 1 only.**
-
-### [variant_yaw_tables_f2.c](variant_yaw_tables_f2.c)
-
-**File 2 only.**
 
 ### [zone_flag_and_reaction_f2.c](zone_flag_and_reaction_f2.c)
 

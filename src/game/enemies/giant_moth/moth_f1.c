@@ -64,15 +64,12 @@ extern void *D_0023AB58[];
 extern void *D_0023AB5C[];
 extern u8 gFrameStep; /* frames per game frame */
 extern u16 gOptionsScenario[]; /* the scenario, then the room */
-extern u8 D_006D8B50[];
 extern void (*D_006D8B60[])(Thing *t); /* its actions */
 extern void (*D_006D8B80[])(Thing *t); /* the steps of action 1 */
 extern void (*jtbl_23A968)(Thing *t);  /* the steps of action 2 */
 extern void (*jtbl_006D8C20[])(Thing *t); /* the steps of action 3 */
 extern void (*jtbl_23A96C)(Thing *t);  /* the steps of action 4 */
-extern s32 D_006D8C40[];
 extern ColorSource *D_006F4CA4[];
-extern QuadSet D_006D8C60;
 extern EnemySet gEnemySets[];
 
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
@@ -119,6 +116,79 @@ void Moth_SideStep(Thing *t, s32 falling);
 void Moth_StartTimers(Thing *t);
 void Moth_EmitEffectAndShot(Thing *t);
 s32 Moth_HurtMotion(Thing *t);
+
+void Moth_Attack(Enemy *t);
+void Moth_Gone(Enemy *t);
+void Moth_Hurt(Enemy *t);
+void Moth_Init(Enemy *t);
+void Moth_Move(Enemy *t);
+
+u8 D_006D8B50[16] = {
+    112, 23, 166, 14, 6, 0, 144, 232, 90, 241, 6, 0,
+    0, 0, 0, 0,
+};
+
+/* Actions. */
+void (*D_006D8B60[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Moth_Init, (void (*)(Enemy *t))Moth_Move, (void (*)(Enemy *t))Moth_Attack,
+    (void (*)(Enemy *t))Moth_Hurt, (void (*)(Enemy *t))Moth_Gone,
+};
+
+s32 D_006D8C40[8] = {
+    1, 1, 1, 1, 2, 3, 5, 6,
+};
+
+/* Moth_StayOutsideWalls tests these three vertical quads in room 0x18.
+   Each pair of XYZ points runs from the top of a wall to the bottom. */
+QuadSet D_006D8C60 = { {
+    {
+        2210.0f, -980.0f, 2460.0f, 2210.0f, -1400.0f, 2460.0f,
+        2390.0f, -980.0f, 2460.0f, 2390.0f, -1400.0f, 2460.0f,
+    },
+    {
+        2106.0f, -980.0f, 3102.0f, 2106.0f, -1400.0f, 3102.0f,
+        1996.0f, -980.0f, 2992.0f, 1996.0f, -1400.0f, 2992.0f,
+    },
+    {
+        2606.0f, -980.0f, 2992.0f, 2606.0f, -1400.0f, 2992.0f,
+        2486.0f, -980.0f, 3102.0f, 2486.0f, -1400.0f, 3102.0f,
+    },
+} };
+
+#include "hit_shapes.h"
+
+void Moth_DieInAir();
+void Moth_DieOnWall(Enemy *t);
+void Moth_FlyAndPerch();
+void Moth_GlideToSentPose(Enemy *t);
+void Moth_HurtInAir(Enemy *t);
+void Moth_HurtInAir2(Enemy *t);
+void Moth_HurtInAir3(Enemy *t);
+void Moth_HurtOnWall(Enemy *t);
+void Moth_Idle(Enemy *t);
+void Moth_KnockedOffWall(Enemy *t);
+void Moth_KnockedOffWallFast(Enemy *t);
+void Moth_LeaveWall(Enemy *t);
+void Moth_SwoopAcrossPit();
+
+/* Movement. */
+void (*D_006D8B80[5])(Enemy *t) = {
+    (void (*)(Enemy *t))Moth_Idle, (void (*)(Enemy *t))Moth_LeaveWall, (void (*)(Enemy *t))Moth_FlyAndPerch,
+    (void (*)(Enemy *t))Moth_SwoopAcrossPit, (void (*)(Enemy *t))Moth_GlideToSentPose,
+};
+
+/* After a hit. */
+void (*jtbl_006D8C20[8])(Enemy *t) = {
+    (void (*)(Enemy *t))Moth_HurtOnWall, (void (*)(Enemy *t))Moth_KnockedOffWall,
+    (void (*)(Enemy *t))Moth_KnockedOffWallFast, (void (*)(Enemy *t))Moth_HurtInAir,
+    (void (*)(Enemy *t))Moth_HurtInAir2, (void (*)(Enemy *t))Moth_HurtInAir3, (void (*)(Enemy *t))Moth_DieInAir,
+    (void (*)(Enemy *t))Moth_DieOnWall,
+};
+
+ShadowDef D_006DAF40 = {
+    HIT_SHAPE_SPHERE, 60, { 25, NO_BONE }, { NO_BONE, NO_BONE },
+    { { 0.0f, 0.0f, -20.0f } },
+};
 
 /* match: gives its argument back, so that it is loaded first (Moth_GlideToSentPose).
    File 1 only. */

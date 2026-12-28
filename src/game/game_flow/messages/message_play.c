@@ -41,6 +41,34 @@ void interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candi
 void MsgCam_UpdateCut(void);
 void optionally_send_scene_ack_tuple_then_apply_local_ack_candidate(s16 *m);
 
+#ifndef VERSION_F2
+extern u8 MsgPlay_RunDueActions[];
+extern u8 MsgPlay_StartDueCues[];
+extern u8 MsgPlay_StartDueVibrations[];
+extern u8 Msg_RunCameraCuts[];
+extern u8 Msg_RunEffects[];
+extern u8 Msg_RunEmptySlot[];
+extern u8 Msg_RunLightChanges[];
+extern u8 Msg_RunRoomLights[];
+extern u8 Msg_RunSectionMoves[];
+extern u8 Msg_RunSetMoves[];
+extern u8 Msg_RunThingMoves[];
+void Msg_CheckSkipRequest(void);
+#endif
+
+#ifndef VERSION_F2
+void (*D_006D8A70[16])(void) = {
+    (void (*)(void))Msg_RunSectionMoves,   (void (*)(void))Msg_RunSetMoves,
+    (void (*)(void))Msg_RunThingMoves,     (void (*)(void))Msg_RunEffects,
+    (void (*)(void))MsgPlay_StartDueCues,  (void (*)(void))Msg_RunLightChanges,
+    (void (*)(void))MsgPlay_RunDueActions, (void (*)(void))MsgPlay_StartDueVibrations,
+    (void (*)(void))Msg_RunCameraCuts,     (void (*)(void))Msg_RunRoomLights,
+    (void (*)(void))Msg_RunEmptySlot,      (void (*)(void))Msg_RunEmptySlot,
+    (void (*)(void))Msg_RunEmptySlot,      (void (*)(void))Msg_RunEmptySlot,
+    (void (*)(void))Msg_RunEmptySlot,      (void (*)(void))Msg_CheckSkipRequest,
+};
+#endif
+
 /* File 1: resumes stream channel 1 (File 2's twin is StreamChannel0_Resume in event_messages_f2.c).
    File 1 only. */
 void Msg_ResumeStream(void) {

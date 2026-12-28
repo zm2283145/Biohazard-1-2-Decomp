@@ -23,6 +23,20 @@ void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
 u16 random_number(s32 n);
 
+#ifndef VERSION_F2
+ScenarioFlagQuad D_006D5E80[16] = {
+    {{0, 0, 0, 1}}, {{0, 0, 1, 1}}, {{0, 1, 1, 1}}, {{0, 1, 1, 1}}, {{0, 0, 1, 0}}, {{0, 1, 0, 1}},
+    {{1, 1, 0, 1}}, {{1, 0, 1, 0}}, {{0, 1, 0, 0}}, {{1, 0, 0, 1}}, {{1, 0, 1, 1}}, {{0, 1, 0, 1}},
+    {{1, 0, 0, 0}}, {{0, 1, 1, 0}}, {{1, 1, 1, 0}}, {{1, 1, 1, 0}},
+};
+
+ScenarioFlagQuad D_006D5EC0[16] = {
+    {{1, 0, 0, 0}}, {{0, 0, 0, 1}}, {{1, 0, 0, 0}}, {{0, 0, 0, 0}}, {{1, 1, 0, 0}}, {{0, 0, 1, 1}},
+    {{1, 1, 0, 0}}, {{0, 1, 0, 1}}, {{1, 1, 1, 0}}, {{0, 1, 1, 1}}, {{1, 1, 1, 0}}, {{1, 0, 1, 0}},
+    {{1, 1, 1, 1}}, {{1, 1, 1, 1}}, {{1, 1, 1, 1}}, {{1, 1, 1, 1}},
+};
+#endif
+
 /* Picks one of 22 8-flag scenario presets (0x1F2..0x1F9), sets player flag 0x5E, and sets one of 0x20..0x23.
    File 1 only. */
 void Job_RandomizeEightFlags(Job *j) {

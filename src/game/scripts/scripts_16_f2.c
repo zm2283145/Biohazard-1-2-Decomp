@@ -51,7 +51,6 @@ typedef struct {
     f32 off[3];
 } MatrixAdjust;
 
-extern MatrixAdjust D_006E3530[];
 extern u8 D_00470090[];
 
 u8 resolve_resource_byte_id_table32(u8 model);
@@ -86,6 +85,17 @@ extern s32 gScriptIfDepth[];
 extern u8 D_0048BF51[];
 extern u32 gScriptCounters[];
 void Script_SkipFalseIf();
+
+MatrixAdjust D_006E3530[8] = {
+    {{0.0f, -2.792527f, 0.0f}, {0.0f, 0.0f, 0.0f}},
+    {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 23.51646f}},
+    {{0.8f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}},
+    {{0.0f, -1.708981f, 0.0f}, {0.0f, 0.0f, 0.0f}},
+    {{-0.087266f, 0.0f, 1.570796f}, {-30.0f, -25.0f, 0.0f}},
+    {{0.0f, -0.191986f, 0.0f}, {0.0f, -258.8f, 0.0f}},
+    {{0.0f, 0.0f, 0.113446f}, {0.0f, -77.0f, 115.5f}},
+    {{3.612832f, 0.0f, 0.0f}, {0.0f, -77.0f, 115.5f}},
+};
 
 /* match: passing both values through parameters keeps the compiler's operand order of the equality tests.
    File 2 only. */

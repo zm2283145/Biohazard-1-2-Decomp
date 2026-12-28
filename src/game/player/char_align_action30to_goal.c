@@ -36,6 +36,15 @@ s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull
         activate_actor_animation_track_banks(a); \
     } while (0)
 
+#ifndef VERSION_F2
+u8 D_006D5970[16] = {
+    0x10, 0, 0, 0, 0x86, 3, 0x86, 3, 0x10, 0, 0, 0, 0x82, 3, 0x82, 3,
+};
+
+u8 D_006D5990[16] = {
+    0x10, 0, 0, 0, 0x98, 3, 0x98, 3, 0x10, 0, 0, 0, 0x7E, 3, 0x7E, 3,
+};
+#endif
 
 /* Action 0x30: eases the character to its saved goal plus motion root travel, plays out the motion, and finishes.
    File 1 only. */

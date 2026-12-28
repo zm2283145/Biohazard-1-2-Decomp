@@ -169,6 +169,20 @@ void RoomCam_SetPath(RoomCam *c);
 f32 Math_EaseBetween(f32 from, f32 to, f32 t, f32 ease);
 f32 func_00590AE0(f32 lens);
 
+u8 D_006D6CD0[4][4] = {
+    { 0, 7, 1, 6 },
+    { 0, 5, 3, 6 },
+    { 1, 6, 0, 7 },
+    { 3, 6, 0, 5 },
+};
+
+u8 D_006D6CE0[4][4] = {
+    { 0, 5, 3, 6 },
+    { 1, 6, 0, 7 },
+    { 3, 6, 0, 5 },
+    { 0, 7, 1, 6 },
+};
+
 /* Sets the room's cameras up from f.
    Both games. */
 void RoomCam_SetUp(RoomCamFile *f) {

@@ -122,7 +122,7 @@ void TentacleTip_GlideToSentPose(DrawObjFull *o);
 /* Death. */
 void TentacleTip_DieMotionA(DrawObjFull *o);
 void TentacleTip_DieMotionB(DrawObjFull *o);
-void func_005BBE30(Thing *t);
+void TentacleTip_StepShrinkAway(Thing *t);
 #endif
 
 /* Hidden. */
