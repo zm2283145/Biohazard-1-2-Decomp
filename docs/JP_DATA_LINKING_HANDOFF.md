@@ -78,6 +78,31 @@ makes them again. The README lists what went wrong.
 - These cannot move into code yet: `dvci_vtbl` and `htci_vtbl` in File 2, and the tables of `vfprintf_r.c` and
   `crypto_access.c`.
 
+## US and PAL functions that lost their match
+
+A run of all five discs, made just before the last fix in this batch, compared `main` as recorded at `cfffd9d0` with this
+batch and the File 1 and File 2 lobby batches together. Each disc gained 77 to 154 matches from `region_objects.py` and
+lost 2 to 6. One loss, `func_0054D050` in `title.c` on the US discs, was a changed order of locals. It is fixed, and its
+code was compared with the disc again, but the five-disc run was not repeated.
+
+The other 11 **still compile to the disc's exact code**. `region_objects.py` rejects them, because it also has to confirm
+the address of every name a function uses. The table moves changed none of the files these functions are in.
+
+| Function | Discs | What is known |
+|---|---|---|
+| `collect_contact_identities` | US File 1 (both), US and PAL File 2 | `D_008B9120` is used at two addresses 0x10 apart. On File 2 nothing else confirms `MatchPlayer_Get` either |
+| `show_three_line_notice` | US File 1 (both), US File 2 | `gPressCircleText` is used at two addresses 0x20 apart |
+| `RoomSearch_EditText` | US File 1 (both) | `Chat_CanSend` is used at two addresses |
+| `CharSelect_Step` | US File 1 (both) | `gMenuPadHeld` is used at two addresses |
+| `func_003478F0` | PAL File 2 | `D_00281DBC` is used at two addresses, and nothing else confirms `D_0024B004` |
+| `on_user_mini_data_answer` | US and PAL File 2 | Not looked into |
+| `func_00542F40`, `choose_config_and_route`, `Ncm_menu_disp_req` | PAL File 2 | Not looked into |
+| `func_0034CF90`, `restore_saved_players` | PAL File 1 | Not looked into |
+
+Where one name has two addresses, one of the two functions probably uses a different variable on that disc. Give that
+variable its own name there, and both functions should count. The details were read on US File 1 v1.01, US File 2 and the
+PAL discs, not on US File 1 v2.00.
+
 ## Checks before a push
 
 1. Set up from nothing: delete `asm/`, `build/` and `assets/`, then `python configure.py f1 f2`. An old setup hides errors.

@@ -7409,11 +7409,11 @@ void func_0054BFF0(void *items, s32 n, u32 color);
 void func_0054D050(void) {
 #if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
     /* match: the disc's code needs this order of the locals */
+    Sprite2D *q;
     s32 id;
     s32 tex;
     s32 i;
     s16 u;
-    Sprite2D *q;
     s32 j;
     s32 x;
     s32 y;
