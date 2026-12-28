@@ -57,3 +57,98 @@ File 2 reads the two weights one byte earlier than the struct's File 2 offsets (
 - Keep `VER()` strictly numeric (`VER_LABEL(f1, f2)` for functions/labels/fields, `ENM_VER` / `ENM` for enemy offsets, `CHR_VER` / `CHR` for character/NPC offsets).
 - Full 7-disc staging order: `python configure.py f1 f2`, `python -I tools/build.py f1 f2` (`19/19 OK`), `python -I tools/functions.py --from-disc`, `python -I tools/bytematch.py build/verify/stage`, `python -I tools/region_objects.py` (before `us_gameplay.py`), `python -I tools/us_gameplay.py --all-regions`, `python -I tools/region_progress.py --stage-us --stage-pal`.
 - Verify `0` lost functions across all 7 discs before pushing, and delete `build/`, `asm/`, `linker_scripts/`, `assets/` and scratch files afterward.
+
+## US and PAL File 2 lobby client (state on 2026-12-27)
+
+This section covers `SLUS_209.84` and `SLES_533.19`, module `netwk`, sources under `src/online/lobby/` and
+`regional/online/`.
+
+### What is done
+
+- Batches one to eight are on `main`. Batches seven and eight add 88 lobby client functions that fit US File 2 when
+  the Japanese sources are compiled with the regional defines (1,275 to 1,363 of 2,065 compiled functions), and five
+  functions that only the US and PAL discs have (`regional/online/lobby_front_f2.c`: `ListRefresh_Tick`,
+  `ListRefresh_Start`, `ListRefresh_Stop`, `ListRefresh_Take`, `FrontTexts_Setup`).
+- `tools/region_only.py --diff`: US File 2 599 verified and 7 not, PAL File 2 691 verified and 7 not. The 7 are
+  `App_ReadText`, `App_OnList`, `App_OnPlayers`, `SnapOptions_Size`, `UsGame_ReadSettings2`, and the rows
+  `UsLobby_SetEntering` and `UsLobby_GetLastId`, which are kept for their callers.
+- The counts on the site come from the last regeneration and do not include batches seven and eight yet.
+
+### How the two crediting paths work
+
+1. `tools/region_objects.py` compiles the Japanese C sources with the regional defines (US File 2:
+   `-DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST -DVERSION_F2_US`, PAL File 2: `-DVERSION_F2_PAL`, and `VERSION_F2` for
+   both) and credits each function that fits the disc. A difference between the discs goes in the Japanese source
+   under these defines. The Japanese build must stay byte-identical.
+2. `tools/region_only.py` checks the functions listed in `config/regional/<version>.csv` (`module,address,name,source`;
+   an empty source is a label only). Their sources are under `regional/`.
+
+Macros for the differences, in `include/netwk_ver.h` unless noted: `F2_WEST(jp, west)`, `F2_REG(jp, us, pal)`,
+`NETF2_ID_LEN` (8 or 16), `NET_ID_LEN`, `BY_GAME(f1, f2)`, `F1_US(jp, us)`, `NET_RES(res)`, `PAD_OK`, `PAD_BACK`.
+
+### Layout differences found on the US and PAL File 2 discs
+
+- User ids are 16 bytes (8 on the Japanese disc). Many lookups compare names in place of ids.
+- The front work `gNetFront` is 0x63A4 bytes on US and 0x54DC on PAL (0x79F4 Japanese). The three long texts moved
+  out of it into the screen work memory; `FrontTexts_Setup` sets the three pointers at `gNetFront + 0x8F0`.
+- Room record: 0x3B0 bytes (0x3A8), id at 0x309C, name at 0x30AC, data at 0x30C0. Room member area: 0xEC0 bytes.
+- Player chunk rows start at +0xC90D8 with stride 0x830 (0xC3048 and 0x820). Chat log at +0xC8000, lines 0x31 long.
+- Plaza entries are 0x1E4 bytes. Mail record stride is 0xA5. `NetMiniData` is at work + 0x1E50.
+- The discs have a list refresh timer (`lobby_front_f2.c`). PAL scales the wait by 0.84 in 50 Hz mode.
+- West drops mail: the plaza menu has four entries after the lobbies, and message targets always go to the player
+  search. The game start steps do not log out of the lobby server.
+- Browser: a fade byte is tested beside `styleWait`, the forward button is 0x20, the keyboard is at 66.0f.
+
+### What is left on US File 2 (about 700 compiled lobby functions do not fit yet)
+
+Next in line, with what is known:
+
+- `yn_netcnf_setup_devwork` (`network_settings/settings_files.c`, US 0x5FDFB0): the US disc does not call
+  `yn_hard_status_check`. It sets `combo->kind` inline: 1 when `strcmp(vendor, "SCE") == 0` and
+  `strcmp(product, <string at 0x640330, "Ethernet (Networ…">) == 0`, else 2. Not written yet.
+- `List_MoveCursor` (0x5B2B30), `BrowserCache_Init` (0x5B6850, one extra `sb zero, 0x682F50`), `func_0059A980`
+  (0x5D58A0), `MoveAndTransSet` (0x5A7280), `Page_ScrollInput` (0x5AD710): small differences, not started.
+- `UsGame_ReadSettings2` (US 0x5A2D98, PAL 0x5C3094): argument order differs, several forms tried.
+- `set_MAX_Y_SIZE`, `get_center_data`: the disc has one `nop` fewer.
+- `LobbyConnect_StepStart`: the US function at 0x5F3EC0 is different code.
+- `Link_Follow`: the US disc adds link kinds. Chat sending (`ChatLog_AddMessage`, `run_chat_line`), the word filter
+  and the `CnfWork_*` functions (the US disc uses a static work) are larger rewrites.
+- 41 runs of US code have no Japanese counterpart yet. They belong in `regional/online/lobby_front_f2.c` with rows
+  in the two lists.
+- PAL File 2: the lobby client has not had its own pass. Most US forms apply through `F2_WEST`; PAL-only values go
+  in `F2_REG`. The PAL front end restart has extra calls.
+
+### mwcc forms that solved near misses
+
+- `switch (x) { case 0: break; default: return; }` gives `beqz +3 / b end` where `if (x != 0) return;` does not.
+- `if (a == 0 || a[0] == 0) return;` gives a threaded branch with its own return jump.
+- Swapping two local declarations swaps their saved registers. A pointer the disc keeps in a register needs its own
+  local (`id = e->id`, `name = m.name`), set where the disc sets it (for example in the `for` initializer).
+- Float operand order matters: `scale * w->timer` is not `w->timer * scale`.
+- To stop a constant fold: `(u32)(p + 0x177C) + 0x3F & ~0x3F`.
+- A call through a function pointer cast becomes `jalr`. Change the prototype under the regional define instead and
+  add an explicit cast at the other call sites.
+- `tools/region_only.py` cannot resolve a float literal. Use an `extern const` with a label row in the list.
+- A struct member with length 0 is an error. Wrap it in `#if`.
+
+### How to run the checks
+
+```
+rm -rf asm && mkdir asm
+python -I configure.py f1 f2
+python -I tools/build.py f1 f2            # expect 19 lines with OK
+python -I tools/functions.py --from-disc
+python -I tools/bytematch.py build && python -I tools/bytematch.py verify && python -I tools/bytematch.py stage
+python -I tools/region_objects.py SLUS_209.84 SLES_533.19
+python -I tools/us_gameplay.py SLUS_209.84 SLES_533.19
+python -I tools/region_only.py --diff SLUS_209.84
+python -I tools/region_only.py --diff SLES_533.19
+```
+
+`region_objects.py` stops with "stale JP progress metadata" when a source changed after the bytematch stage; rerun
+the stage. The files under `config/progress` and `PROGRESS.md` are generated. Do not commit them with source
+changes: `git checkout origin/main -- config/progress PROGRESS.md`, then `git add regional config/regional src include`.
+
+Files other work is changing at the same time (ask before editing):
+`src/online/lobby/network_settings/network_screens.c`, `menus/online_front_end_small.c`, and for
+`regional/online/lobby_us_f1.c` only edits under the File 2 defines.
