@@ -311,7 +311,8 @@ void cnLBS_Get_ServerMessage(void *);
    Both games. */
 void PlazaList_OnResult(NET_RES(res)) {
     NET_RES_TAKE(res)
-#ifdef VERSION_F1_US    /* match: US File 1 reads the second byte where it is used */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+/* match: US File 1 and File 2's US and PAL discs read the second byte where it is used */
 #define PLAZA_SUB res.unk1[0]
 #else
 #define PLAZA_SUB sub
@@ -561,13 +562,14 @@ void RoomMembers_TakeAllRooms(NET_RES(res)) {
 #else
     if (gNetFront[0] != 6) {
 #endif
-        memset(gRoomMembers, 0, F1_US(0xEA0, 0xEC0));
+        memset(gRoomMembers, 0, US_F1(0xEC0, 0xEA0));
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)gNetFront + i * F1_US(0x3A8, 0x3B0);
+                u8 *r = (u8 *)gNetFront + i * US_F1(0x3B0, 0x3A8);
 
-                cnLBS_Get_RoomMemberList(i, r + BY_GAME(F1_US(0x2C24, 0x2E34), 0x2E6C), r + BY_GAME(F1_US(0x2C2C, 0x2E44), 0x2E74),
-                        r + BY_GAME(F1_US(0x2C40, 0x2E58), 0x2E88));
+                cnLBS_Get_RoomMemberList(i, r + BY_GAME(F1_US(0x2C24, 0x2E34), F2_WEST(0x2E6C, 0x309C)),
+                        r + BY_GAME(F1_US(0x2C2C, 0x2E44), F2_WEST(0x2E74, 0x30AC)),
+                        r + BY_GAME(F1_US(0x2C40, 0x2E58), F2_WEST(0x2E88, 0x30C0)));
             }
         }
     }

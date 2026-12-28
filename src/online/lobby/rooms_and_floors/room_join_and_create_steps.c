@@ -503,7 +503,7 @@ void Room_Make(NetFrontWork *w) {
         w->step3 = 1;
         start_request_timeout();
         w->awaitedRequest = 0xD;
-        d = (NetMiniData *)((u8 *)w + 0x1C40);
+        d = (NetMiniData *)((u8 *)w + F2_WEST(0x1C40, 0x1E50));
         memset(d, 0, sizeof(NetMiniData));
         build_play_statistics(d);
         /* match: as File 1, the entry read through the byte view */
@@ -511,6 +511,10 @@ void Room_Make(NetFrontWork *w) {
         d->kind = (s8)v->e[*(s16 *)&gNetFront[4]].kind;
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
+#if defined(NETFRONT_REGIONAL)
+        d->unkD0 = 0;
+        d->unkD2 = 0;
+#endif
         PersonalData_RequestSendF2(d, sizeof(NetMiniData), handle_short_record_send_answer);
         break;
     case 2:
@@ -1042,7 +1046,7 @@ void func_005AE130(u8 *b) {
         w->step3 = 1;
         start_request_timeout();
         w->awaitedRequest = 0xD;
-        d = (NetMiniData *)(b + 0x1C40);
+        d = (NetMiniData *)(b + F2_WEST(0x1C40, 0x1E50));
         memset(d, 0, sizeof(NetMiniData));
         build_play_statistics(d);
         /* match: as File 1, the entry read through the byte view */
@@ -1050,6 +1054,10 @@ void func_005AE130(u8 *b) {
         d->kind = (s8)v->e[*(s16 *)&gNetFront[4]].kind;
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
+#if defined(NETFRONT_REGIONAL)
+        d->unkD0 = 0;
+        d->unkD2 = 0;
+#endif
         PersonalData_RequestSendF2(d, sizeof(NetMiniData), handle_short_record_send_answer);
         /* fallthrough */
     case 1:

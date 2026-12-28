@@ -99,7 +99,7 @@ void Room_StepMakeAndEnter(NetFrontWork *w) {
     case 0:
         start_request_timeout();
         w->awaitedRequest = 0xD;
-        room = (NetMiniData *)((u8 *)w + 0x1C40);
+        room = (NetMiniData *)((u8 *)w + F2_WEST(0x1C40, 0x1E50));
         memset(room, 0, sizeof(NetMiniData));
         build_play_statistics(room);
         room->id = D_0062E23C[0];
@@ -136,6 +136,10 @@ void Room_StepMakeAndEnter(NetFrontWork *w) {
                 w->step3++;
             } else if (w->unk974 <= 0) {
                 w->step3++;
+#if defined(NETFRONT_REGIONAL)
+                /* the wait ran out: the US and PAL discs close the room */
+                { int UsLobby_CloseRoom(int property, void (*cb)()); UsLobby_CloseRoom(0, 0); }
+#endif
             }
         }
         break;

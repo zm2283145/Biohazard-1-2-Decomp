@@ -170,7 +170,7 @@ void Download_StepFiles(NetF2Work *w) {
     case 1:
         w->unk76B2++;
         start_request_timeout();
-        async_request_begin((u32)gOptions.script + 0x2100, advance_download_sub_step);
+        async_request_begin((u32)gOptions.script + F2_WEST(0x2100, 0x8000), advance_download_sub_step);
         break;
     case 2:
         wait_request_or_leave();

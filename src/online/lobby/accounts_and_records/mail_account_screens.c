@@ -539,6 +539,14 @@ s32 AccountFolder_RunMenu(s8 *screen, s8 *state) {
     case 0:
         cursor_nav_byte((s8 *)&m->unk7[0], (u8)(gAccountCount - 1), 1);
         if (input_pressed(PAD_OK) != 0) {
+#if defined(NETFRONT_REGIONAL)
+            /* the US and PAL discs take any row */
+            m->step++;
+            D_008B90A3[0] = 0;
+            request_bank12_sound_by_event(1);
+            w->unk450 = 0;
+            m->wait = 8;
+#else
             if (atoi(gAccountTexts + (s8)m->unk7[0] * 0x21 + 0x266C) != 0) {
                 m->step++;
                 D_008B90A3[0] = 0;
@@ -548,6 +556,7 @@ s32 AccountFolder_RunMenu(s8 *screen, s8 *state) {
             } else {
                 request_bank12_sound_by_event(2);
             }
+#endif
         } else if (input_pressed(PAD_BACK) != 0) {
             m->screen = 4;
             m->step = 0;

@@ -437,6 +437,14 @@ void Link_Follow(s32 i) {
     if (gBrowserState->styleWait != 0) {
         return;
     }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    switch (gBrowserState->fade) {     /* nor during a fade, on the US and PAL discs */
+    case 0:
+        break;
+    default:
+        return;
+    }
+#endif
     if (strlen(PAGE_OBJ(i)->s1) == 0) {
         return;
     }
@@ -630,6 +638,14 @@ void Form_Submit(s32 button) {
     if (gBrowserState->styleWait != 0) {
         return;
     }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    switch (gBrowserState->fade) {     /* nor during a fade, on the US and PAL discs */
+    case 0:
+        break;
+    default:
+        return;
+    }
+#endif
     for (i = button; i > 0; i--) {
         if (PAGE_OBJ(i)->kind == PAGE_OBJ_FORM) {
             if ((u8)PAGE_OBJ(i)->s1[0] == 0 && gBrowserWork->fixedRoute == 0) {

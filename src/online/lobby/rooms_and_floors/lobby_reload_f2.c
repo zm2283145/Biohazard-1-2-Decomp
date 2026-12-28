@@ -6,15 +6,15 @@
 #include "options.h"
 
 typedef struct {
-    u8 unk0[0x2E6C];
-    char id[8];                     /* 0x2E6C */
+    u8 unk0[F2_WEST(0x2E6C, 0x30AC)];
+    char id[8];                     /* 0x2E6C: the id; the US and PAL discs go by the name, at 0x30AC */
 } F2RoomAt;
 typedef struct {
     u8 unk0[0x44C];
     s8 unk44C;                      /* 0x44C: the room picked */
-    u8 unk44D[0x900 - 0x44D];
-    s8 unk900;                      /* 0x900: the room shown */
-    u8 unk901[0x3D0C - 0x901];
+    u8 unk44D[F2_WEST(0x900, 0x908) - 0x44D];
+    s8 unk900;                      /* 0x900: the room shown (US and PAL: 0x908) */
+    u8 unk901[F2_WEST(0x3D0C - 0x901, 0x3F6C - 0x909)];
     char own[8];                    /* 0x3D0C: our room's name */
 } F2ChoiceWork;
 
@@ -62,7 +62,7 @@ s32 MemberList_ShiftShown(F2ChoiceWork *w) {
             request_bank12_sound_by_event(0);
         } else {
             /* match: the room offset first, then the work */
-            s32 off = w->unk900 * 0x3A8;
+            s32 off = w->unk900 * F2_WEST(0x3A8, 0x3B0);
             F2RoomAt *room = (F2RoomAt *)(off + (s32)w);
 
             if (room->id[0] == 0) {
@@ -84,7 +84,7 @@ s32 MemberList_ShiftShown(F2ChoiceWork *w) {
             request_bank12_sound_by_event(0);
         } else {
             /* match: the room offset first, then the work */
-            s32 off = w->unk900 * 0x3A8;
+            s32 off = w->unk900 * F2_WEST(0x3A8, 0x3B0);
             F2RoomAt *room = (F2RoomAt *)(off + (s32)w);
 
             if (room->id[0] == 0) {

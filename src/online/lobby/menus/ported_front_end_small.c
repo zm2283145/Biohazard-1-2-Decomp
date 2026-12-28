@@ -33,6 +33,9 @@ extern s16 D_008B90A8[];
 void cnLBS_Set_BattleResult(void *src);
 
 
+/* An offset in File 1, in File 2, and on File 2's US and PAL discs, where the texts are shorter. */
+#define NSW(f1, f2, west) BY_GAME(f1, F2_WEST(f2, west))
+
 typedef struct {
     u8 unk_0x0[0xE];
     s8 unk_0xE;
@@ -42,20 +45,22 @@ typedef struct {
     s16 unk_0x18;                   /* 0x18 */
     u8 unk_0x1A[BY_GAME(0x456, 0x45A) - 0x1A];
     s8 unk_0x456;                   /* 0x456 / 0x45A */
-    u8 unk_0x457[BY_GAME(0x534, 0x548) - BY_GAME(0x457, 0x45B)];
-    s32 unk_0x534;                  /* 0x534 / 0x548 */
-    s32 unk_0x538;                  /* 0x538 / 0x54C */
-    u8 unk_0x53C[BY_GAME(0x5C8, 0x5E4) - BY_GAME(0x53C, 0x550)];
-    char screenText[BY_GAME(0x4BF0 - 0x5C8, 0x4E38 - 0x5E4)]; /* 0x5C8 / 0x5E4: the message screen's text */
-    u8 level;                       /* 0x4BF0 / 0x4E38: the top information's level */
+    u8 unk_0x457[NSW(0x534, 0x548, 0x550) - BY_GAME(0x457, 0x45B)];
+    s32 unk_0x534;                  /* 0x534 / 0x548 / 0x550 */
+    s32 unk_0x538;                  /* 0x538 / 0x54C / 0x554 */
+    u8 unk_0x53C[NSW(0x5C8, 0x5E4, 0x5EC) - NSW(0x53C, 0x550, 0x558)];
+    char screenText[NSW(0x4BF0 - 0x5C8, 0x4E38 - 0x5E4, 0x4092 - 0x5EC)]; /* 0x5C8 / 0x5E4 / 0x5EC: the message screen's text */
+    u8 level;                       /* 0x4BF0 / 0x4E38 / 0x4092: the top information's level */
     u8 unk_0x4BF1[3];
-    char message[BY_GAME(0xA578 - 0x4BF4, 0x66AC - 0x4E3C)]; /* 0x4BF4 / 0x4E3C: the top information */
-    u8 warnLevel;                   /* 0xA578 / 0x66AC: the login warning's level (test_notice_priority) */
+    char message[NSW(0xA578 - 0x4BF4, 0x66AC - 0x4E3C, 0x5190 - 0x4096)]; /* 0x4BF4 / 0x4E3C / 0x4096: the top information */
+    u8 warnLevel;                   /* 0xA578 / 0x66AC / 0x5190: the login warning's level (test_notice_priority) */
     u8 unk_0xA579;
-    u16 warnWait;                   /* 0xA57A / 0x66AE: seconds before the warning can be closed */
-    char warnText[0x300];           /* 0xA57C / 0x66B0: the login warning */
+    u16 warnWait;                   /* 0xA57A / 0x66AE / 0x5192: seconds before the warning can be closed */
+    char warnText[F2_WEST(0x300, 0xE)]; /* 0xA57C / 0x66B0 / 0x5194: the login warning */
+#if !(defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
     u8 unk_0xA87C[BY_GAME(0xB57C - 0xA87C, 0x76BC - 0x69B0)];
-    u8 unk_0xB57C[0x31C];           /* 0xB57C / 0x76BC */
+#endif
+    u8 unk_0xB57C[0x31C];           /* 0xB57C / 0x76BC / 0x51A2 */
 } NetSessionTextWork;
 
 typedef struct { char id[8]; char handle[0x14]; u8 prop[0xF0]; } NetLeaver;
@@ -135,7 +140,7 @@ void LobbyLogin_RunStep(NetSessionTextWork *w) {
     case 0:
         cnLBS_Init_LoginLobbyServer();
         memset(w->unk_0xB57C, 0, sizeof(w->unk_0xB57C));
-        memset(&w->warnLevel, 0, 0x1004);
+        memset(&w->warnLevel, 0, F2_WEST(0x1004, 6));
         memset(&w->level, 0, 0x1004);
         cnLBS_Set_CallBackNoticeEvent(1, BY_GAME(ServerMessage_BlockOnScreens, RoomScreen_NoteUpdate));
         cnLBS_Set_CallBackNoticeEvent(2, flag_server_notice_1);
@@ -193,6 +198,9 @@ void LobbyLogin_RunStep(NetSessionTextWork *w) {
         cnLBS_Set_LoginFirstData(&first);
 #ifdef VERSION_F2
         BattleResult_RecordF2(w);
+#if defined(NETFRONT_REGIONAL)
+        Lb_mix_init_member();
+#endif
 #else
         record_battle_result(w);
         Movie_PlaySmallLoop();
@@ -277,7 +285,7 @@ void LoginWarning_RunStep(NetSessionTextWork *w) {
                 }
             }
         } else {
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(F2_WEST(0x20, 0x10)) != 0) {
                 w->step++;
                 request_bank12_sound_by_event(1);
             }
@@ -285,7 +293,7 @@ void LoginWarning_RunStep(NetSessionTextWork *w) {
 #ifdef VERSION_F2
             ui_draw_set_size(0x14);
 #endif
-            draw_lobby_text(0xD2, 0x160, 2, gPressCircleText);
+            draw_lobby_text(F2_WEST(0xD2, 0xA0), 0x160, 2, gPressCircleText);
         }
         break;
     case 5:

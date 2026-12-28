@@ -19,7 +19,12 @@ typedef struct {
     u8 unk4[0x10];                  /* 0x04 */
     s32 unk14;                      /* 0x14 */
     s32 unk18;                      /* 0x18 */
+#if defined(NETFRONT_REGIONAL)
+    u8 unk1C[0x18];                 /* 0x1C */
+    char name[0x1B0];               /* 0x34; the US and PAL entry is 0x1E4 bytes */
+#else
     char name[0x20];                /* 0x1C */
+#endif
 } F2Record; /* 0x3C */
 
 /* Returns one of the plaza settings tables: 0 is the live one, 2 the saved copy.
@@ -31,49 +36,49 @@ u8 *PlazaTable_Get(s32 table) {
 /* Returns plaza i's kind (the entry's first byte).
    File 2 only. */
 u8 PlazaTable_GetKind(u16 i) {
-    return PlazaTable_Get(0)[i * F2_WEST(0x3C, 0x24)];
+    return PlazaTable_Get(0)[i * F2_WEST(0x3C, 0x1E4)];
 }
 
 /* Returns the first word of plaza i's allowed scenarios.
    File 2 only. */
 s32 PlazaTable_GetScenarioMask(u16 i) {
-    return *(s32 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 0x14);
+    return *(s32 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x1E4) + 0x14);
 }
 
 /* Returns the second word of plaza i's allowed scenarios.
    File 2 only. */
 s32 PlazaTable_GetScenarioMask2(u16 i) {
-    return *(s32 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 0x18);
+    return *(s32 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x1E4) + 0x18);
 }
 
 /* Returns plaza i's allowed characters, a bit mask.
    File 2 only. */
 u8 PlazaTable_GetCharacterMask(u16 i) {
-    return PlazaTable_Get(0)[i * F2_WEST(0x3C, 0x24) + 3];
+    return PlazaTable_Get(0)[i * F2_WEST(0x3C, 0x1E4) + 3];
 }
 
 /* Returns plaza i's allowed NPCs, 16 bytes of bits.
    File 2 only. */
 u8 *PlazaTable_GetNpcMask(u16 i) {
-    return PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 4;
+    return PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x1E4) + 4;
 }
 
 /* Returns the value that says what bars entry to plaza i.
    File 2 only. */
 s8 PlazaTable_GetEntryBar(u16 i) {
-    return *(s8 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 1);
+    return *(s8 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x1E4) + 1);
 }
 
 /* Returns the third byte of plaza i's entry; what it sets is not known.
    File 2 only. */
 s8 PlazaTable_GetByte2(u16 i) {
-    return *(s8 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 2);
+    return *(s8 *)(PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x1E4) + 2);
 }
 
 /* Returns plaza i's name.
    File 2 only. */
 u8 *PlazaTable_GetName(u16 i) {
-    return PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x24) + 0x1C;
+    return PlazaTable_Get(0) + i * F2_WEST(0x3C, 0x1E4) + F2_WEST(0x1C, 0x34);
 }
 
 /* Returns the fourth byte after the ten entries; what it sets is not known.
@@ -112,7 +117,7 @@ s32 PlazaTable_IsEntryChanged(s32 i) {
 
     a = (F2Record *)PlazaTable_Get(0);
     a += i;
-    b = (F2Record *)PlazaTable_Get(2);
+    b = (F2Record *)PlazaTable_Get(F2_WEST(2, 1));
     b += i;
     if (a->unk0 != b->unk0) {
         return 1;

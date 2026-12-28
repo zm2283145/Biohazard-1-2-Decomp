@@ -453,7 +453,7 @@ void func_005B2040(NetFrontWork *w) {
         l->cur = w->unk448;
         w->countdown = 0xA;
         PlayRecord_FillPage(w);
-        memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 1:
@@ -463,7 +463,7 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         PlayRecord_FillPage(w);
-        memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -477,7 +477,7 @@ void func_005B2040(NetFrontWork *w) {
         }
         if (MemberList_ShiftShown(w) != 0) {
             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-            memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+            memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         } else if (input_pressed(0x80) != 0) {
             (*(s8 *)&w->unk97B)++;
             *(s8 *)&w->unk97B &= 3;
@@ -553,7 +553,7 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         func_005B5420(w);
-        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
+        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, US_F1(0xD4, 0xD0));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -566,7 +566,7 @@ void func_005B2040(NetFrontWork *w) {
         } else {
             if (MemberView_Step(w) != 0) {
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, US_F1(0xD4, 0xD0));
             } else if (input_pressed(0x80) != 0) {
                 (*(s8 *)&w->unk97B)++;
                 *(s8 *)&w->unk97B &= 3;
@@ -759,8 +759,8 @@ void Room_FillOwnRecord(NetFrontWork *w) {
     D_0023C1C8 = 0;
     l->cur = 0;
     for (i = 0; i < 4; i++) {
-        /* US File 1 knows the rooms by the handle after the id */
-        if (strcmp(F1_US(l->rec[i].name, l->rec[i].unk288), l->own) == 0) {
+        /* US File 1 and File 2's US and PAL discs know the rooms' members by the second text */
+        if (strcmp(US_F1(l->rec[i].unk288, l->rec[i].name), l->own) == 0) {
             l->cur = i;
             l->unk496 = i;
             w->unk15 = i;
@@ -768,10 +768,10 @@ void Room_FillOwnRecord(NetFrontWork *w) {
         }
     }
     l->unk448 = l->cur;
-    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
+    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_WEST(0xC3048, 0xC90D8)));
     p += l->cur;
     memset(p, 0, sizeof(NetPlayerRec));
-#ifdef VERSION_F1_US    /* US File 1 keeps the id after the handle */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))    /* these discs keep the id after the handle */
     strcpy(p->name + 0x10, l->rec[l->cur].name);
     strcpy(p->name, l->rec[l->cur].unk288);
 #else
@@ -782,8 +782,8 @@ void Room_FillOwnRecord(NetFrontWork *w) {
     p->unk1 = 4;
     p->unk3 = 1;
     w->step++;
-    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), 0xC50C8)), p, sizeof(NetPlayerRec));
-    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), F2_WEST(0xC50C8, 0xCB198))), p, sizeof(NetPlayerRec));
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, US_F1(0xD4, 0xD0));
     memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
     fade_screen_in(0, 1);
     RoomDetail_Build(w);
@@ -997,12 +997,18 @@ void Widget_PickPicture(u8 *o) {
         if (((s8 *)o)[3] == 0) {
             *(s16 *)(o + 0x22) = BY_GAME(0x36, 0x38);
         } else {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+            o[1] = 0;                   /* the US and PAL discs also set the widget's second byte */
+#endif
             *(s16 *)(o + 0x22) = BY_GAME(0x38, 0x3A);
         }
     } else {
         if (((s8 *)o)[3] == 0) {
             *(s16 *)(o + 0x22) = BY_GAME(0x35, 0x37);
         } else {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+            o[1] = 1;
+#endif
             *(s16 *)(o + 0x22) = BY_GAME(0x37, 0x39);
         }
     }
@@ -1269,7 +1275,7 @@ void func_005BB050(NetWidget *w) {
     case 0:
         w->step++;
     case 1:
-        if (D_00630E54[w->channel * F1_US(0x3A8, 0x3B0)] != 0) {
+        if (D_00630E54[w->channel * US_F1(0x3B0, 0x3A8)] != 0) {
             if (D_0062EB06[0] == w->unk3) {
                 ui_draw_set_color(0xF);
             } else {
@@ -1366,13 +1372,13 @@ void func_005BB280(s8 *w) {
     case 0:
         w[4]++;
     case 1:
-        if (D_00630E54[(u8)w[2] * F1_US(0x3A8, 0x3B0)] == 0) {
+        if (D_00630E54[(u8)w[2] * US_F1(0x3B0, 0x3A8)] == 0) {
             w[1] = 0;
         } else {
             w[1] = 1;
-            slot = (u8 *)gNetFront + (u8)w[2] * F1_US(0x3A8, 0x3B0);
-            row = slot + BY_GAME(F1_US(0x2C40, 0x2E58), 0x2E88);
-            if (*(s16 *)(slot + BY_GAME(F1_US(0x2D0A, 0x2F22), 0x2F52)) == 0) {
+            slot = (u8 *)gNetFront + (u8)w[2] * US_F1(0x3B0, 0x3A8);
+            row = slot + BY_GAME(F1_US(0x2C40, 0x2E58), F2_WEST(0x2E88, 0x30C0));
+            if (*(s16 *)(slot + BY_GAME(F1_US(0x2D0A, 0x2F22), F2_WEST(0x2F52, 0x318A))) == 0) {
                 *(s16 *)(w + 0x22) = *(s16 *)(row + 0xC8) + BY_GAME(0xB9, 0xCE);
             } else {
                 *(s16 *)(w + 0x22) = BY_GAME(0xC1, 0xD6);
@@ -1416,33 +1422,35 @@ void func_005B6670(u8 *w) {
 /* Appends a received chunk to the slot with this name, starting the slot's state by whether more follows.
    Both games. */
 void Chat_AppendChunk(u8 *msg) {
-    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
+    /* the ids are 16 bytes on the US and PAL discs of File 2, so a row is 0x10 longer and the body 8 further in */
+    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_WEST(0xC3048, 0xC90D8)));
     s32 i = 0;
     s32 found = -1;
     u8 *body;
     s32 length;
     u8 *to;
 
-    /* US File 1: the row is found by a second name 0x10 bytes in, and the message's name is 0x10 bytes, not 8. */
-    for (; i < 4; i++, row += 0x820 + F1_US(0, 0x10)) {
-        if (strcmp((char *)row + 4 + F1_US(0, 0x10), (char *)msg) == 0) {
+    /* US File 1 and File 2's US and PAL discs: the row is found by a second name 0x10 bytes in, and the message's
+       name is 0x10 bytes, not 8. */
+    for (; i < 4; i++, row += 0x820 + US_F1(0x10, 0)) {
+        if (strcmp((char *)row + 4 + US_F1(0x10, 0), (char *)msg) == 0) {
             found = i;
             break;
         }
     }
     if (found >= 0) {
-        body = msg + F1_US(8, 0x10);
-        if (*(s32 *)(msg + F1_US(0xC, 0x14)) != 0) {
+        body = msg + US_F1(0x10, 8);
+        if (*(s32 *)(msg + US_F1(0x14, 0xC)) != 0) {
             row[1] = 2;
         } else {
             row[1] = 4;
             row[3] = 1;
         }
         length = *(s32 *)(body + 8);
-        *(s32 *)(row + 0x1C + F1_US(0, 0x10)) += length;
-        to = row + 0x20 + F1_US(0, 0x10);
-        to += *(s32 *)(row + 0x18 + F1_US(0, 0x10));
-        *(s32 *)(row + 0x18 + F1_US(0, 0x10)) += length;
+        *(s32 *)(row + 0x1C + US_F1(0x10, 0)) += length;
+        to = row + 0x20 + US_F1(0x10, 0);
+        to += *(s32 *)(row + 0x18 + US_F1(0x10, 0));
+        *(s32 *)(row + 0x18 + US_F1(0x10, 0)) += length;
         memcpy(to, body + 0xC, length);
     }
 }

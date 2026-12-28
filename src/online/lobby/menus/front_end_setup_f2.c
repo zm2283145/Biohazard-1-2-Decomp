@@ -110,8 +110,8 @@ void FrontEnd_ClearFlags(void) {
 /* Sets the online front end up from scratch: clears its work, sets up sound, palette, avatars and overlay callbacks, and installs draw_overlay_pool_and_avatars as the render callback.
    File 2 only. */
 void FrontEnd_Setup(void) {
-    *(s8 *)0x3137A0 = 0;
-    memset(gNetFront, 0, 0x79F4);
+    *(s8 *)F2_REG(0x3137A0, 0x300940, 0x343560) = 0;
+    memset(gNetFront, 0, F2_REG(0x79F4, 0x63A4, 0x54DC));
     FrontEnd_ClearFade();
     fade_screen_out(0, 1);
     set_background_colour(0);
@@ -122,6 +122,9 @@ void FrontEnd_Setup(void) {
     Loading_DrawPictureThrice();
     Lobby_LoadFontAndDictionary();
     reset_net_session_state();
+#if defined(NETFRONT_REGIONAL)
+    { void FrontTexts_Setup(void); FrontTexts_Setup(); }
+#endif
     clear_frame_callbacks();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
     Lobby_InitKeyboard();
@@ -136,8 +139,11 @@ void FrontEnd_Setup(void) {
    File 2 only. */
 void FrontEnd_Restart(void) {
     func_00540080();
-    *(s8 *)0x3137A0 = 0;
-    memset(gNetFront, 0, 0x79F4);
+    *(s8 *)F2_REG(0x3137A0, 0x300940, 0x343560) = 0;
+    memset(gNetFront, 0, F2_REG(0x79F4, 0x63A4, 0x54DC));
+#if defined(NETFRONT_REGIONAL)
+    { void FrontTexts_Setup(void); FrontTexts_Setup(); }
+#endif
     FrontEnd_ClearFade();
     fade_screen_out(0, 1);
     set_background_colour(0);
@@ -153,6 +159,10 @@ void FrontEnd_Restart(void) {
     Lobby_InitKeyboard();
     func_0059A980();
     AccountScreens_Restart();
+#if defined(NETFRONT_REGIONAL)
+    gLobbyScreen[0] = 0;
+    gLobbyScreenStep[0] = 0;
+#endif
 }
 
 /* Loads the front end's picture, font and conversion dictionary, a step a frame.
@@ -187,9 +197,21 @@ void FrontEnd_LoadAssets(void) {
 
 /* Runs one frame of the lobby front end.
    File 2 only. */
+#if defined(NETFRONT_REGIONAL)
+/* the US and PAL discs hold the session socket's lock for the frame */
+void Lobby_RunFrontEnd(void) {
+    void SessionSocket_LockIfRunning(void);
+    void SessionSocket_UnlockIfRunning(void);
+
+    SessionSocket_LockIfRunning();
+    func_00540500();
+    SessionSocket_UnlockIfRunning();
+}
+#else
 s32 Lobby_RunFrontEnd(void) {
     return func_00540500();
 }
+#endif
 
 /* Frees the lobby's pictures and effects and goes to the game start screen.
    File 2 only. */
@@ -201,7 +223,7 @@ void FrontEnd_OpenGameStart(void) {
     LobbyConnect_ResetRetries();
     gLobbyScreenStep[0] = 0;
     gLobbyScreen[0] = 5;
-    *(s32 *)0x86BD9C = 0;
+    *(s32 *)F2_REG(0x86BD9C, 0x8AB05C, 0x874F7C) = 0;
 }
 
 /* Returns the low byte of the main program's boot state.
@@ -234,6 +256,9 @@ s32 get_boot_state(void) {
 /* Clears the effect work.
    File 2 only. */
 void Effect_ClearWork(void) {
+#if defined(NETFRONT_REGIONAL)
+    { void free_image_buffer(void); free_image_buffer(); }
+#endif
     clear_frame_callbacks();
 }
 

@@ -429,13 +429,18 @@ s32 ConnectionEnded_RunLeaveSteps(NetFrontWork *w, u8 kind) {
         case 3:
         case 4:
         case 5:
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        case 6:     /* the US and PAL discs leave the lobby for this kind too */
+#endif
             w->unk429 = 2;
             w->awaitedRequest = BY_GAME(0x1F, 0x20);
             LobbyReq_LobbyLeave(handle_logout_answer);
             break;
+#if !(defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
         case 6:
             w->unk429 = 3;
             break;
+#endif
         }
         break;
     case 2:
@@ -634,7 +639,7 @@ void func_005A9570(s32 other, u8 kind) {
         switch (kind) {
         case 1:
         case 3:
-            y = 0x11B;
+            y = F2_WEST(0x11B, 352.0f);
             break;
         case 5:
             y = 352.0f;
@@ -651,7 +656,7 @@ void func_005A9570(s32 other, u8 kind) {
         switch (kind) {
         case 1:
         case 3:
-            y = 0x11B;
+            y = F2_WEST(0x11B, 352.0f);
             break;
         case 5:
             y = 352.0f;

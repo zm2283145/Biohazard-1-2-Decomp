@@ -944,7 +944,7 @@ void hk_key_r_cursor(void) {
         if ((u8)lpSKey->kana[0] != 0) {
             if (CursorBefore(lpSKey->kanaPos, lpSKey->kana)) {
                 if (!hk_ctrl_key_ck()) {
-                    lpSKey->kanaPos += F1_US(2, 1);  /* US File 1 types single bytes */
+                    lpSKey->kanaPos += US_F1(1, 2);  /* one byte a letter on US File 1 and File 2's US and PAL discs */
                 } else {
                     lpSKey->kanaPos = strlen(lpSKey->kana);
                 }
@@ -953,7 +953,7 @@ void hk_key_r_cursor(void) {
             }
         } else if (lpSKey->textPos < (u16)strlen(lpSKey->text)) {
             if (!hk_ctrl_key_ck()) {
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
                 lpSKey->textPos++;
 #else
                 u16 *cursor = &lpSKey->textPos;
@@ -997,7 +997,7 @@ void hk_key_l_cursor(void) {
         if ((u8)lpSKey->kana[0] != 0) {
             if (lpSKey->kanaPos != 0) {
                 if (!hk_ctrl_key_ck()) {
-                    lpSKey->kanaPos -= F1_US(2, 1);
+                    lpSKey->kanaPos -= US_F1(1, 2);
                 } else {
                     lpSKey->kanaPos = 0;
                 }
@@ -1006,7 +1006,7 @@ void hk_key_l_cursor(void) {
             }
         } else if (lpSKey->textPos != 0) {
             if (!hk_ctrl_key_ck()) {
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
                 lpSKey->textPos--;
 #else
                 u16 *cursor = &lpSKey->textPos;

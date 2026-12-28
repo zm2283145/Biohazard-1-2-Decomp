@@ -25,7 +25,11 @@ void Lb_eat_to_eat(void);
 void LobbyPage_RequestReload(void);
 void Lobby_DrawTextAlignedPlain(s32 x, s32 y, u8 align, char *s);
 void Lobby_InitKeyboard(void);
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+void Lobby_RunFrontEnd(void);
+#else
 s32 Lobby_RunFrontEnd(void);
+#endif
 void MenuScreen_Open(NetF2Work *work);
 void Message_StripTags(char *src, char *dst);
 void NetScreens_LoadTextures(s32 *a, s32 *b);

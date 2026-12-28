@@ -11,7 +11,7 @@ void *memset(void *dst, int c, u32 n);
 #include "netwk_f2_mail.h"
 void List_BuildSearchRows(NetF2Dialog *, s32);
 
-typedef struct { u8 unk0[8]; u8 on; u8 unk9; s16 frames; } F2Timer;
+typedef struct { u8 unk0[NETF2_ID_LEN]; u8 on; u8 unk9; s16 frames; } F2Timer;
 
 extern NetF2Friend tmp_friend_data[];
 extern F2Timer f2_D_006AE420[];
@@ -79,7 +79,7 @@ s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
         }
         for (i = 0; i < m; i++) {
             if (f2_D_006AE420[d->top + i].frames <= 0) {
-                FriendCheck_SetNext(&tmp_friend_data[d->top + i], (s8)(d->top + i));
+                FriendCheck_SetNext(F2_WEST(&tmp_friend_data[d->top + i], (void *)tmp_friend_data[d->top + i].name), (s8)(d->top + i));
                 return 0;
             }
         }
@@ -94,12 +94,12 @@ s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
         d->state++;
         d->step = 0;
         request_bank12_sound_by_event(1);
-        strncpy(w->edit.id, tmp_friend_data[d->top + d->sel].id, 8);
+        strncpy(w->edit.id, tmp_friend_data[d->top + d->sel].id, NETF2_ID_LEN);
         strncpy(w->edit.name, tmp_friend_data[d->top + d->sel].name, 0x10);
     } else if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         return 1;
-    } else if (d->count != 0 && input_pressed(0x200) != 0) {
+    } else if (d->count != 0 && input_pressed(F2_WEST(0x200, 0x20)) != 0) {
         d->state = 3;
         d->step = 0;
         d->sub = 0;

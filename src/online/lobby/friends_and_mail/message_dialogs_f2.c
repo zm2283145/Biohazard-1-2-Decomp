@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: the friends page's dialog (asking the server where a friend is), the user search's steps (finding
    which lobby each of three ids is in), and the widgets of their lists. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
@@ -126,7 +127,9 @@ s32 MsgDialog_StepMenu(NetF2Work *w, NetF2Dialog *d) {
         d->step++;
         break;
     case 1:
+#if !defined(NETFRONT_REGIONAL)
         cursor_nav_byte(d->unkE, 1, 3);
+#endif
         if (input_pressed(PAD_OK) != 0) {
             d->step++;
             d->timer = 8;
@@ -164,8 +167,8 @@ s32 FriendPage_StepDelete(NetF2Work *w, NetF2Dialog *d) {
         w->yesNoCursor = 1;
         d->timer = 0x10;
         spawn_message_widget_with_data(0x3C, &w->yesNoCursor, &tmp_friend_data[d->top + d->sel]);
-        memset(&w->edit, 0, 0x9D);
-        strncpy(w->edit.id, tmp_friend_data[d->top + d->sel].id, 8);
+        memset(&w->edit, 0, F2_WEST(0x9D, 0xA5));
+        strncpy(w->edit.id, tmp_friend_data[d->top + d->sel].id, NETF2_ID_LEN);
         strncpy(w->edit.name, tmp_friend_data[d->top + d->sel].name, 0x10);
         break;
     case 1:
@@ -208,7 +211,7 @@ s32 FriendPage_StepDelete(NetF2Work *w, NetF2Dialog *d) {
         /* match: the row and the one after it as two locals (written in one expression the sum adds the other way) */
         pos = d->top + d->sel;
         next = pos + 1;
-        memcpy(&tmp_friend_data[pos], &tmp_friend_data[next], (0x32 - next) * 0x30);
+        memcpy(&tmp_friend_data[pos], &tmp_friend_data[next], (0x32 - next) * F2_WEST(0x30, 0x38));
         memset(&tmp_friend_data[0x31], 0, sizeof(NetF2Friend));
         d->step++;
         d->sub = 0;

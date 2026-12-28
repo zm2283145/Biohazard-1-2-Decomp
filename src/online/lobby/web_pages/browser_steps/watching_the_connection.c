@@ -35,7 +35,7 @@ void Browser_CheckConnection(void) {
             case 1:
             case 2:
                 gBrowserWork->netError = 1;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) && !defined(NETFRONT_REGIONAL)
                 f2_D_0024B324 = 0;
 #endif
                 if (strncmp((char *)gBrowserWork->startUrl, gOwnPagePrefix, strlen(gOwnPagePrefix)) != 0) {

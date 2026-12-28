@@ -205,6 +205,14 @@ void hk_key_backspace(void) {
    File 1 JP/US + File 2 only.
    Both games. */
 void hk_key_dakuten(void) {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    /* no voiced marks on the US and PAL discs */
+    if (lpSKey->converting == 0) {
+        if (!hk_kanainp_ck()) {
+            sk_cmd_input((u8 *)lpSKey->key);
+        }
+    }
+#else
     if (lpSKey->converting == 0) {
         if (hk_kanainp_ck()) {
             cmd_dakuten();
@@ -212,6 +220,7 @@ void hk_key_dakuten(void) {
         }
         sk_cmd_input((u8 *)lpSKey->key);
     }
+#endif
 }
 
 /* hk_key_handakuten: hard keyboard, key half-voicing mark.
@@ -220,6 +229,14 @@ void hk_key_dakuten(void) {
    File 1 JP/US + File 2 only.
    Both games. */
 void hk_key_handakuten(void) {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    /* no voiced marks on the US and PAL discs */
+    if (lpSKey->converting == 0) {
+        if (!hk_kanainp_ck()) {
+            sk_cmd_input((u8 *)lpSKey->key);
+        }
+    }
+#else
     if (lpSKey->converting == 0) {
         if (hk_kanainp_ck()) {
             cmd_handakuten();
@@ -227,6 +244,7 @@ void hk_key_handakuten(void) {
         }
         sk_cmd_input((u8 *)lpSKey->key);
     }
+#endif
 }
 
 /* hk_key_f1: hard keyboard, key F1.

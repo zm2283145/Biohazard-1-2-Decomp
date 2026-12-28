@@ -385,7 +385,8 @@ void leave_lobby_for_game(NetFrontWork *w) {
         }
         break;
     case 3:
-#ifdef VERSION_F1_US    /* US File 1 does not log out of the lobby server here */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+        /* US File 1 and File 2's US and PAL discs stay logged in */
         if (--w->countdown < 0) {
             w->step2 = 5;
         }
@@ -465,7 +466,8 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         }
         break;
     case 3:
-#ifdef VERSION_F1_US    /* US File 1 does not log out of the lobby server here */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
+        /* US File 1 and File 2's US and PAL discs stay logged in */
         if (--w->countdown < 0) {
             w->step2 = 5;
         }

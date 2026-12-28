@@ -261,16 +261,21 @@ void RoomSlots_TakePlayers(NetResult res) {
     NetListedView *slot;
 
     if (gNetFront[0] != 6) {
-        memset(gRoomMembers, 0, 0xEA0);
+        memset(gRoomMembers, 0, 4 * sizeof(NetRoomRec));
         if (res.val == 0) {
-            row = (u8 *)(D_00313814[0] + 0xC3048);
-            for (i = 0; i < 4; i++, row += 0x820) {
+            row = (u8 *)(D_00313814[0] + F2_WEST(0xC3048, 0xC90D8));
+            for (i = 0; i < 4; i++, row += F2_WEST(0x820, 0x830)) {
                 /* match: the view is moved by a record, so that each member keeps its whole offset; rec[i] adds rec's
                    offset first */
                 slot = (NetListedView *)((u8 *)gNetFront + i * sizeof(NetRoomRec));
                 Cnet_GetAnnexMember((u16)i, slot->rec[0].name, slot->rec[0].unk288, slot->rec[0].info);
-                memset(row, 0, 0x820);
+                memset(row, 0, F2_WEST(0x820, 0x830));
+#if defined(NETFRONT_REGIONAL)
+                strcpy((char *)row + 0x14, slot->rec[0].name);
+                strcpy((char *)row + 4, slot->rec[0].unk288);
+#else
                 strcpy((char *)row + 4, slot->rec[0].name);
+#endif
                 if ((s8)row[4] != 0) {
                     row[0] = 1;
                     row[1] = 1;

@@ -30,7 +30,11 @@ extern char tmp_friend_data[];
 void NetFront_ResetBackground();
 void cnLBS_Read_RoomMemberList(s32, void *);
 void LobbyReq_Level2Name(u16, void *);
+#if defined(NETFRONT_REGIONAL)
+void Lobby_AskRoomTimeLeft(s32, void *);        /* the US and PAL discs pass the room as it is */
+#else
 void Lobby_AskRoomTimeLeft(u16, void *);
+#endif
 void cnLBS_Read_MatchEntryJoinUser(u16, void *);
 int Lobby_AskMatchEntry();
 void LobbyReq_EnterLevels(u16, s32, s32, void *);
@@ -158,7 +162,7 @@ void Room_EnterScreen(void) {
     n = gLobbyFloor[0];
     cnLBS_Read_RoomMemberList(n, handle_room_member_slots_answer);
     LobbyReq_Level2Name(n, handle_room_user_count_answer);
-    Lobby_AskRoomTimeLeft(n, func_005B3DB0);
+    Lobby_AskRoomTimeLeft((u16)n, func_005B3DB0);
     cnLBS_Read_MatchEntryJoinUser(n, handle_match_entry_answer);
     cnLBS_Read_RoomJoinInfo(n, handle_room_join_info_answer);
 }
@@ -320,7 +324,9 @@ void Room_StepReadMembers(NetF2Work *w) {
    match start.
    File 2 only. */
 void Room_StepStartChoice(NetF2Work *w) {
+#if !defined(NETFRONT_REGIONAL)
     func_005D2B90();
+#endif
     switch (w->step3) {
     case 0:
         w->step3++;
@@ -404,6 +410,23 @@ void Room_RequestLists(void) {
     NetFront_ResetBackground(gNetFront);
     D_0062E684[0] = 0;
     D_0062E765[0] = 1;
+#if defined(NETFRONT_REGIONAL)
+    /* the US and PAL discs clear the member records here and ask for the time left and who has joined only */
+    D_0062E682[0] = 0;
+    {
+        extern u8 gRoomMembers[];
+        void *memset(void *, int, unsigned int);
+
+        memset(gRoomMembers, 0, 0xEC0);
+    }
+    gRoomRestTime[0] = 0;
+    D_0062E76C[0] = 0x3C;
+    D_0062E770[0] = 0x14;
+    D_0062E767[0] = 0;
+    n = gLobbyFloor[0];
+    Lobby_AskRoomTimeLeft(n, handle_room_count_answer);
+    cnLBS_Read_MatchEntryJoinUser(n, MatchEntry_TakeJoinAnswer);
+#else
     D_0062E76C[0] = 0x3C;
     D_0062E770[0] = 0x14;
     D_0062E682[0] = 0;
@@ -414,4 +437,5 @@ void Room_RequestLists(void) {
     LobbyReq_Level2Name(n, RoomMembers_TakeAnswer);
     Lobby_AskRoomTimeLeft(n, handle_room_count_answer);
     cnLBS_Read_MatchEntryJoinUser(n, MatchEntry_TakeJoinAnswer);
+#endif
 }

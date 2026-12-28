@@ -118,9 +118,13 @@ void draw_header_label(NetWidget *w) {
                     PlazaTable_GetName((ClassInfo_by39[0] - 1) & 0xFFFF));
             draw_lobby_text(0x30, 0x30, 0, buf);
             if (PlazaTable_GetEntryBar((ClassInfo_by39[0] - 1) & 0xFFFF) & 0xFF) {
+#if defined(NETFRONT_REGIONAL)
+                sprintf(buf, f2_D_005F1360, *D_005DCEE0[0], D_0062E6D5[0]);
+#else
                 sprintf(buf, f2_D_005F1360, *D_005DCEE0[0], D_0062E6D5[0], *D_005DCDA0[0]);
+#endif
                 ui_draw_set_size(0x10);
-                draw_lobby_text(0x1D0, 0x30, 0, buf);
+                draw_lobby_text(F2_WEST(0x1D0, 0x178), 0x30, 0, buf);
             }
         } else if ((u16)w->pic & 0x4000) {
             ui_draw_set_size(0x1C);

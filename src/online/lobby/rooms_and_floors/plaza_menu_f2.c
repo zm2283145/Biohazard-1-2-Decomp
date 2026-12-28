@@ -167,6 +167,21 @@ void PlazaMenu_TakeChoice(NetF2Work *w) {
     } else {
         w->unk1046 = w->menuCursor;
         switch (w->menuCursor - n) {
+#if defined(NETFRONT_REGIONAL)
+        /* the US and PAL menu has no mailbox and no menu screen */
+        case 0:
+            FriendPage_Open(w);
+            break;
+        case 1:
+            PlayerList_Reset(w);
+            break;
+        case 2:
+            UserSearch_OpenFromMenu(w);
+            break;
+        case 3:
+            PersonalData_Open(w);
+            break;
+#else
         case 0:
             Mailbox_Open(w);
             break;
@@ -185,6 +200,7 @@ void PlazaMenu_TakeChoice(NetF2Work *w) {
         case 5:
             PersonalData_Open(w);
             break;
+#endif
         }
     }
 }
@@ -263,7 +279,11 @@ void PlazaMenu_DrawPlayerCounts(NetWidget *w) {
             ui_draw_set_size(l->size);
             ui_draw_set_color((s8)l->unk2);
             PlazaList_ReadPlayerCounts(ClassInfo_by39[0], score);
+#if defined(NETFRONT_REGIONAL)
+            sprintf(buf, f2_D_005F8DF8, l[0].text, score[0], l[1].text, score[1]);
+#else
             sprintf(buf, f2_D_005F8DF8, score[0], l[0].text, l[1].text, score[1], l[0].text);
+#endif
             draw_lobby_text(l->x, l->y, l->align, buf);
             ChatWindow_DrawRowsF2(0);
         } else if ((u8)k == 1) {
