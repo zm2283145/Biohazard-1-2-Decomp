@@ -896,8 +896,8 @@ void EnemySet_MoveToRoomAndTell(EnemySet *rec, s32 room, f32 *pos, s32 value);
 s32 func_0069C4C0(void *e, RelocTimers *r);
 
 
-/* When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that
-   finds rooms with fewer than two other leechmen, open, and with what the try's mask asks of them, then a random one of
+/* When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first i that
+   finds rooms with fewer than two other leechmen, open, and with what the i's mask asks of them, then a random one of
    those. It also restarts the wait from the weighted table, and the resource refresh time. Returns 1 when it moved
    it.
    File 1 only. */
@@ -911,7 +911,6 @@ s32 func_0069C4C0(void *e_arg, RelocTimers *r) {
     s32 n;
     s32 point;
     s32 f;
-    s32 try;
     s8 mode;
     EnemySet *e = (EnemySet *)e_arg;
     EnemySet *s;
@@ -968,7 +967,7 @@ s32 func_0069C4C0(void *e_arg, RelocTimers *r) {
         }
         flags[j] = f;
     }
-    for (try = 0; try < 5; try++) {
+    for (i = 0; i < 5; i++) {
         n = 0;
         for (j = 0; D_006FD0A0[j] > 0; j++) {
             if ((s8)Leechman_IsRoomClosed(e->flag, D_006FD0A0[j])) {
@@ -977,12 +976,12 @@ s32 func_0069C4C0(void *e_arg, RelocTimers *r) {
             if (count[D_006FD0A0[j]] >= 2) {
                 continue;
             }
-            if ((masks.m[try] & flags[j]) == masks.m[try]) {
+            if ((masks.m[i] & flags[j]) == masks.m[i]) {
                 rooms[n++] = D_006FD0A0[j];
             }
         }
         if (n > 0) {
-            mode = try;
+            mode = i;
             goto found;
         }
     }

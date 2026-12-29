@@ -452,15 +452,15 @@ s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(u8 *o, f32 *of
 #pragma push
 #pragma optimization_level 3 /* match: -O3 matches the original prologue and saved registers in both games */
 s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 *from, f32 *to, f32 *n, f32 r, f32 *push, f32 *q, u32 want, u32 skip, s32 open) {
-    CollSweep sw;
-    CollVec p;
-    CollTri *recent[20];
     s32 found;
+    CollSweep sw;
+    CollTri *recent[20];
+    s32 cells;
     s32 nrecent;
     s32 nhit;
     CollTri **list;
     CollTri *t;
-    s32 cells;
+    CollVec p;
     s32 quad;
     s32 i;
     s32 j;

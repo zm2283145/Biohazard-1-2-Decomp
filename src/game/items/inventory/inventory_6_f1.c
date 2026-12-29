@@ -3,6 +3,7 @@
    differs; the original assembly still builds. */
 
 #include "common.h"
+s32 disabled_feature_query_zero(s32 id);
 #include "object.h"
 #include "effect.h"
 #include "item.h"
@@ -23,8 +24,16 @@ s32 consume_type19a_quantity(ItemSlot *it, ItemSlot *target, s16 id) {
     }
     if (id >= 0) {
         ItemSlot_SetItem(target, id);
+#ifdef VERSION_F1_PAL
+        r = 1;
+        if (disabled_feature_query_zero(0x4E) != 0) {
+            it->count++;
+        }
+        it->count--;
+#else
         it->count--;
         r = 1;
+#endif
         if (it->count <= 0) {
             ItemSlot_UseUp(it->index);
             r = 2;

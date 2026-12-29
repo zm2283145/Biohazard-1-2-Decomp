@@ -70,10 +70,8 @@ s32 script_op_give_partner_item(s16 *args) {
         return 0;
     }
     for (i = 0; i < D_0023BE14; i++) {
-        DrawObjFull *p = &gPlayers[i];
-
-        if (p->active != 0 && who == p->character) {
-            obj = p;
+        if (gPlayers[i].active != 0 && who == gPlayers[i].character) {
+            obj = &gPlayers[i];
             break;
         }
     }

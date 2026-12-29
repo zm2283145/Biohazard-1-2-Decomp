@@ -1128,7 +1128,7 @@ void clear_text_window(void) {
     gOptions.unk3E = 0;
 }
 
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 extern s16 gMenuInputPad[];    /* D_00720BE0.pad, by its own address (the disc's code does not go through m) */
 s32 is_session_submode_1_or_2(void);
 #endif
@@ -1137,8 +1137,8 @@ s32 is_session_submode_1_or_2(void);
    Copies the pad's held buttons, repeats and both sticks into the menu state (D_00720BE0), first swapping the two
    buttons that the chosen button layout (gOptions.buttonType) swaps.
    File 1 only. */
-#ifdef VERSION_F1_PAL
-/* SLES_515.89 has File 2's form: the held buttons are the local player's (the first player's when the session is
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+/* SLES_515.89 and SLUS_207.65 have File 2's form: the held buttons are the local player's (the first player's when the session is
    not mode 1 or 2), and no two buttons are swapped. */
 void copy_controller_to_menu_input(void) {
     Ctrl *c;

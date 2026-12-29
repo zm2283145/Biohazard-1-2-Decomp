@@ -1202,6 +1202,20 @@ void select_actor_resource_action_exit_by_locality_and_flag2_candidate(DrawObjFu
 void InteractionJob_Run(Job *a) {
     DrawObjFull *p = &gPlayers[a->player];
 
+#ifdef VERSION_F1_US
+    if ((p->status & 0x20000) || FIELD(p, u8, 0x54F) == 0x16 || FIELD(p, u8, 0x54F) == 0x3B) {
+        request_or_release_timed_claim_slot_using_local_session_owner(a->args[2], 0, 0);
+        Actor_QueueReaction(p, 0);
+        a->step = 4;
+        FIELD(a, s16, 0xC) = 0;
+    }
+    if (p->isNpc == 0) {
+        D_0048C019[0] = 3;
+    } else {
+        D_0048C019[0] = 2;
+    }
+    ((void (*)(Job *, DrawObjFull *))jtbl_006D5DB0[a->step])(a, p);
+#else
     if (p->status & 0x20000) {
         a->step = 4;
         FIELD(a, s16, 0xC) = 0;
@@ -1212,6 +1226,7 @@ void InteractionJob_Run(Job *a) {
         D_0048C019[0] = 2;
     }
     jtbl_006D5DB0[a->step](a);
+#endif
 }
 
 /* Starts an interaction job at step 1, with step 5 to go back to, and starts reaction 5 for the character.

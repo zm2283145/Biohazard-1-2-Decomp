@@ -460,18 +460,18 @@ void draw_file_text_page(void) {
    text bank at D_0023BFB4 with the selection bars on the chosen row and the scroll arrows.
    File 1 only. */
 void draw_file_reader_page(void) {
-    UiSprite s;
-    u8 text[0x100];
+    s32 *p;
     UiSprite *q;
+    UiSprite s;
     s16 *py;
-    s32 j;
-    s32 size;
+    s32 i;
     s32 shown;
     u8 *base;
-    s32 *p;
-    s16 *ys;
-    s32 i;
+    s32 size;
+    s32 j;
     s32 count;
+    s16 *ys;
+    u8 text[0x100];
 
     set_font_square_size(0x14);
     set_active_font_packed_rgba(0x80808080);

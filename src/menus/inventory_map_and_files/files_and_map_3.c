@@ -3,6 +3,7 @@
    screen and the position records. File 2 draws the options screen from here too. */
 
 #include "common.h"
+s32 measure_text_width(const char *s);
 #include "menu_ver.h"
 #include "ver.h"
 #include "sce.h"
@@ -762,6 +763,9 @@ void draw_message_subtitle(void) {
             w->timer = 0;
             return;
         }
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US_200)
+        if (gOptions.unk3 != 2) {
+#endif
         set_active_font_draw_order(-2);
         set_font_square_size(0x18);
         set_active_font_palette_index(0);
@@ -775,18 +779,30 @@ void draw_message_subtitle(void) {
         eol = strchr(line, 0xA);
         if (eol != NULL) {
             *eol = 0;
+#ifdef VERSION_F1_PAL
+            len = measure_text_width(line);
+#else
             len = strlen(line);
+#endif
             width = 0x280 - len * 0xC;
             set_active_font_cursor_xy(width / 2, 0x150);
             next = draw_expanded_glyphs_with_shadow(
                     line, w->speakerGlyphs, 0);
             strcpy(line, strchr(w->speaker, 0xA) + 1);
+#ifdef VERSION_F1_PAL
+            len = measure_text_width(line);
+#else
             len = strlen(line);
+#endif
             width = 0x280 - len * 0xC;
             set_active_font_cursor_xy(width / 2, 0x168);
             draw_expanded_glyphs_with_shadow(line, next, 0);
         } else {
+#ifdef VERSION_F1_PAL
+            len = measure_text_width(w->speaker);
+#else
             len = strlen(w->speaker);
+#endif
             width = 0x280 - len * 0xC;
             set_active_font_cursor_xy(width / 2, 0x150);
             draw_expanded_glyphs_with_shadow(
@@ -794,6 +810,52 @@ void draw_message_subtitle(void) {
         }
         set_active_font_cursor_xy(0x228, 0x40);
         draw_expanded_glyphs_with_shadow(w->text, w->textGlyphs, 1);
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US_200)
+        } else {
+            set_active_font_draw_order(-2);
+            set_font_square_size(0x18);
+            set_active_font_palette_index(0);
+            if (w->timer >= 0x15) {
+                set_active_font_packed_rgba(0x80808080);
+            } else {
+                set_active_font_packed_rgba(((u8)(w->timer * 6) << 24) | 0x808080);
+            }
+            set_active_font_cursor_xy(0x40, 0x154);
+            strcpy(line, w->speaker);
+            eol = strchr(line, 0xA);
+            if (eol != NULL) {
+                *eol = 0;
+#ifdef VERSION_F1_PAL
+                len = measure_text_width(line);
+#else
+                len = strlen(line);
+#endif
+                width = 0x280 - len * 0xC;
+                set_active_font_cursor_xy(width / 2, 0x150);
+                draw_text_at_cursor(line);
+                strcpy(line, strchr(w->speaker, 0xA) + 1);
+#ifdef VERSION_F1_PAL
+                len = measure_text_width(line);
+#else
+                len = strlen(line);
+#endif
+                width = 0x280 - len * 0xC;
+                set_active_font_cursor_xy(width / 2, 0x168);
+                draw_text_at_cursor(line);
+            } else {
+#ifdef VERSION_F1_PAL
+                len = measure_text_width(w->speaker);
+#else
+                len = strlen(w->speaker);
+#endif
+                width = 0x280 - len * 0xC;
+                set_active_font_cursor_xy(width / 2, 0x150);
+                draw_text_at_cursor(w->speaker);
+            }
+            set_active_font_cursor_xy(0x228, 0x40);
+            draw_text_at_cursor(w->text);
+        }
+#endif
     }
 }
 

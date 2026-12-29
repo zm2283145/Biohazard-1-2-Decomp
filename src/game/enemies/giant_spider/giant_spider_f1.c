@@ -47,7 +47,13 @@ void GiantSpider_StartDownAfterHit(Thing *t);
 s32 GiantSpider_IsBlockedByUnclimbableWall(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+extern void *D_0023B0E8;
+extern void *D_0023B0EC;
+extern void *D_0023B0F0;
+#else
 extern void *D_0023B0E8[];
+#endif
 extern f32 D_0047092C[];
 extern u8 D_0071A050[];
 s16 Spider_TraceNearestWall(Thing *t, f32 *normal, f32 *hit);
@@ -123,9 +129,15 @@ void GiantSpider_Init(Thing *t) {
     t->moveScale = 1.0f;
     t->unkC80 = 0;
     t->motion = -1;
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+    t->shadowDef = D_0023B0E8;
+    t->hitShape = D_0023B0EC;
+    *(Vec4f *)&t->unkC70 = *(Vec4f *)D_0023B0F0;
+#else
     t->shadowDef = D_0023B0E8[0];
     t->hitShape = D_0023B0E8[1];
     *(Vec4f *)&t->unkC70 = *(Vec4f *)D_0023B0E8[2];
+#endif
     *(Vec4f *)t->sphere = *(Vec4f *)&t->unkC70;
     *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;
     t->enemyFlags |= 0xC4;

@@ -21,7 +21,7 @@
 #include "job.h"
 #include "camera.h"
 #include "src/game/game_flow/room_change/game_phases.h"
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 #include "boot_info.h"
 
 s32 func_0034B080(u16 scenario);    /* SLES_515.89: the file a scenario was started from */
@@ -54,7 +54,7 @@ void go_to_network_screens_second_task(void);
 /* Phase 8: puts the players back in the room: reloads the scene, fades in and goes to phase 2.
    File 1 only. */
 void GamePhase_ReturnToRoom(void) {
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
     DrawObjFull *o;
     s32 i;
     BootInfo *slot;     /* match: the record's address plus i, in a local declared before the scenario */
@@ -64,23 +64,18 @@ void GamePhase_ReturnToRoom(void) {
     gOptions.unk10[2] = 1;
     gGame.unk64 = 1;
     Room_ReloadResources();
-#ifndef VERSION_F1_US
-    /* The US discs do not bring a saved world back here. */
     restore_saved_world();
     D_002F88D0[0] = 0;
-#endif
     Room_FinishLoading();
     gGame.unk64 = 0;
     Camera_SetDefaults();
-#ifndef VERSION_F1_US
     func_0034F050();
-#endif
     LevelFade_FromColour(0x10, 0xFF000000);
     GamePhase_Enter(GAME_PHASE_PLAYING);
     AdxDelete__Fv();
     select_font6_reset_text_workspace();
     gOptions.unk10[2] = 0;
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
     /* SLES_515.89 then notes who is playing in the boot info, as File 2's resume phase does. */
     gBootInfoRecord.playerCount = 1;
     gBootInfoRecord.difficulty = gGame.difficulty;
@@ -98,8 +93,10 @@ void GamePhase_ReturnToRoom(void) {
         gBootInfoRecord.partnerModel[i] = o->npcModel;
     }
     gBootInfoRecord.partnerCount = (u8)gGame.unkBF - 1;
+#ifdef VERSION_F1_PAL
     gBootInfoRecord.file = func_0034B080(scenario);
     gOptions.unkB = 1;
+#endif
 #endif
 }
 

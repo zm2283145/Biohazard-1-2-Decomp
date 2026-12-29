@@ -2552,6 +2552,28 @@ s32 compare_four_task_digit_bytes_against_code(u8 *task, u8 *code) {
 
 /* Both games. */
 void display_at_most_two_indexed_resource(s32 msg, u16 color, s32 mode) {
+#ifdef VERSION_F1_PAL
+    u8 *base = D_0030660C[0];
+    PackEntry *e = (PackEntry *)((s32)(base + msg * sizeof(PackEntry)) + 4);
+    s32 n;
+    s32 i;
+    s32 y;
+    s32 *p;
+
+    if (e != NULL && e->offset != 0 && (n = e->count) != 0) {
+        p = (s32 *)(base + e->offset);
+        y = 0x17C;
+        for (i = 0; i < n; i++) {
+            if (*p != 0) {
+                create_text_message_unless_suppressed(mode, 0x50, y, color, 0x18, base + *p);
+            }
+            y += 28;
+            p++;
+        }
+        apply_eight_text_bank_auxiliary_bit_commands_except_selector_two_candidate(0, msg);
+    }
+}
+#else
     s32 *p;
     s32 n;
 
@@ -2571,6 +2593,7 @@ void display_at_most_two_indexed_resource(s32 msg, u16 color, s32 mode) {
         apply_eight_text_bank_auxiliary_bit_commands_except_selector_two_candidate(0, msg);
     }
 }
+#endif
 
 /* Shows vol lines of the text table ch, for file frames, with priority 0.
    Both games. */
