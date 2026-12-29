@@ -2,6 +2,7 @@
 /* FILE 1 ONLY, PAL DISC | menus > records_pages_f1.c */
 #include "common.h"
 #include "syssave.h"
+#include "options.h"
 
 /* The records' pages as the PAL disc writes them: text of the chosen language, and one set of records (the Japanese and US
    discs keep one for network play and one for single play). */
@@ -372,4 +373,58 @@ s32 format_single_play_special_item(void) {
     line += 2;
     FOUND_GROUP(D_0054F4B8, 140);
     return line + 1;
+}
+
+typedef struct {
+    s16 id;
+    s8 kind;
+    s8 flip;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} CollectionPromptSprite;
+
+extern char ***D_0054D560[], ***D_0054D580[], ***D_0054D5A0[];
+extern char **D_0054D5C0[], **D_0054D5E0[], **D_0054D600[], **D_0054D620[], **D_0054D640[], **D_0054D660[];
+extern CollectionPromptSprite *D_0054D680[];
+
+char **get_record_description(s32 n) {
+    return D_0054D560[gOptions.language][n];
+}
+
+char **get_costume_description(s32 n) {
+    return D_0054D580[gOptions.language][n];
+}
+
+char **get_costume_condition(s32 n) {
+    return D_0054D5A0[gOptions.language][n];
+}
+
+char **get_costume_note(void) {
+    return D_0054D5C0[gOptions.language];
+}
+
+char **get_movie_group_names(void) {
+    return D_0054D5E0[gOptions.language];
+}
+
+char **get_movie_names(void) {
+    return D_0054D600[gOptions.language];
+}
+
+char **get_sound_track_names(void) {
+    return D_0054D620[gOptions.language];
+}
+
+char **get_collection_text(void) {
+    return D_0054D640[gOptions.language];
+}
+
+char **get_prize_picture_files(void) {
+    return D_0054D660[gOptions.language];
+}
+
+CollectionPromptSprite *get_collection_prompt_sprites(s32 n) {
+    return D_0054D680[gOptions.language] + n;
 }

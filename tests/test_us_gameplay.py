@@ -305,10 +305,18 @@ class UsGameplayLiterals(unittest.TestCase):
 
 
     def test_pal_layouts_selects_disambiguated_dual_address_symbol(self):
-        fa1 = ug.Function("fn1", "src/a.c", Path(), bytes(32), [], b"", set())
-        fa2 = ug.Function("fn2", "src/a.c", Path(), bytes(32), [], b"", set())
-        early = [(0x570000, fa1, {"D_00239D7C": 0x710000}), (0x570100, fa2, {"D_00239D7C": 0x710020})]
-        late = [(0x570000, fa1, {"D_00239D7C": 0x710000}), (0x570100, fa2, {"gOtherAccel": 0x710020})]
+        fa = ug.Function("fa", "src/a.c", Path(), bytes(32), [], b"", set())
+        fb1 = ug.Function("fb1", "src/b.c", Path(), bytes(32), [], b"", set())
+        fb2 = ug.Function("fb2", "src/b.c", Path(), bytes(32), [], b"", set())
+        early = [
+            (0x570000, fa, {"D_00239D7C": 0x710020}),
+            (0x570100, fb1, {"D_00239D7C": 0x710000}),
+            (0x570200, fb2, {"D_00239D7C": 0x710000}),
+        ]
+        late = [
+            (0x570000, fa, {"gOtherAccel": 0x710020}),
+            (0x570100, fb1, {"D_00239D7C": 0x710000}),
+        ]
         self.assertEqual(ug.pal_layouts(early, late), {"src/a.c"})
 
 

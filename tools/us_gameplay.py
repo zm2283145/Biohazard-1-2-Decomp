@@ -1731,25 +1731,27 @@ def pal_layouts(early, late):
     the two builds name differently (VER_LABEL) at the same address is the same reference. A label the existing
     placements already put at different addresses can never be confirmed (corroborate), so an existing placement
     that refers to one earns nothing and need not be kept."""
-    def creditable_set(rows):
-        seen = defaultdict(set)
-        for _, _, refs in rows:
-            for name, address in refs.items():
-                seen[name].add(address)
-        return {(f.source, f.name) for _, f, refs in rows
-                if all(n.startswith(".") or len(seen[n]) < 2 for n in refs)}
-
+    seen = defaultdict(set)
+    for start, f, refs in early:
+        for name, address in refs.items():
+            seen[name].add(address)
     def index(rows):
         return {(f.source, f.name): (start, len(f.code), sorted(refs.values())) for start, f, refs in rows}
 
+    def items_index(rows):
+        return {(f.source, f.name): sorted(refs.items()) for _, f, refs in rows}
+
     before, after = index(early), index(late)
+    early_items, late_items = items_index(early), items_index(late)
     added = {source for source, name in after.keys() - before.keys()}
-    creditable, creditable_after = creditable_set(early), creditable_set(late)
+    creditable = {(f.source, f.name) for start, f, refs in early
+                  if all(n.startswith(".") or len(seen[n]) < 2 for n in refs)}
     conflicts = {key[0] for key, value in before.items() if key in creditable and after.get(key) != value}
-    # A source that keeps its placements but moves or disambiguates an uncreditable one's references may resolve it.
+    # A source that keeps its placements but moves or renames an uncreditable one's references may resolve the ambiguity.
     moved = {key[0] for key, value in before.items() if key not in creditable and after.get(key, value) != value}
-    resolved = {source for source, _ in creditable_after - creditable}
-    return (added | moved | resolved) - conflicts
+    renamed = {key[0] for key, value in before.items()
+               if key not in creditable and after.get(key) == value and late_items.get(key) != early_items.get(key)}
+    return (added | moved | renamed) - conflicts
 
 
 def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=(), same_game=None):

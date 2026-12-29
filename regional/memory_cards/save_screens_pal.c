@@ -1908,11 +1908,7 @@ void fill_save_header(u8 *p) {
     p[0x18] = gAutosaveOn[0];
 }
 
-/* Copies the game records into the save image. */
-void write_game_records_to_save(u8 *b) {
-    memset(b, 0, 4);
-    memcpy(b, gSystemSave, RECORDS_SIZE);
-}
+void write_game_records_to_save(u8 *b);
 
 /* Copies the suspended game into the save image. */
 void write_suspended_game_to_save(u8 *b) {

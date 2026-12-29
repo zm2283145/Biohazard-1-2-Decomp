@@ -414,12 +414,12 @@ char **get_special_item_text(void) {
 }
 
 /* Returns the collection screen heading strings in the current language. */
-char **get_collection_heading_text(void) {
+char **get_records_page_labels(void) {
     return gPalCollectionHeadingTexts[gOptions.language];
 }
 
 /* Returns the play-record category tab names in the current language. */
-char **get_play_record_tab_names(void) {
+char **get_records_button_labels(void) {
     return gPalPlayRecordTabNames[gOptions.language];
 }
 

@@ -10,6 +10,7 @@
 #include "common.h"
 #include "game.h"
 #include "sgltext.h"
+#include "options.h"
 
 typedef struct {
     s16 x, y, w, h;
@@ -287,7 +288,7 @@ extern SpritePairs D_0072B320;          /* the note's title */
 extern SglSprite D_0072B32C[];
 extern s32 D_0072B340[];                /* per language, the title's width on the screen */
 extern s32 D_0072B360[];                /* and in its picture */
-#define NOTE_TITLE 0
+#define NOTE_TITLE 103
 #define CURSOR_SPRITES 5
 #define TEXT_LENGTH(s) measure_text_width(s)
 s32 measure_text_width(const char *s);
@@ -741,6 +742,8 @@ void draw_results_note(void) {
     title.x = v;
     draw_single_sprites(&title, 1, 0xFFFFFFFF, 0);
     draw_single_sprites(D_0072B32C, 1, 0xFFFFFFFF, 0);
+#elif defined(VERSION_F1_US)
+    draw_single_sprites(&D_0083AF00[1], 0x15, 0xFFFFFFFF, 0);
 #else
     draw_single_sprites(D_0083AF0C, 0x15, 0xFFFFFFFF, 0);
 #endif
@@ -805,7 +808,7 @@ void draw_single_sprites(SglSprite *s, s32 n, u32 color, s32 opaque) {
 #ifdef VERSION_F1_PAL
             qp = &q;
             if (s->id == 1) {   /* the title is wider in one language */
-                if (gOptionsLanguage[0] == 1) {
+                if (gOptions.language == 1) {
                     d->w = 0xC8;
                 } else {
                     d->w = 0xC0;

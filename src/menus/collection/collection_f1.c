@@ -3271,6 +3271,13 @@ s32 format_network_play_special_item(void) {
 extern u32 D_00305DF4[][8];
 extern u32 D_00305E54[][8];
 
+#ifdef VERSION_F1_PAL
+typedef struct {
+    u8 unk0[0x235C];
+    u32 found[2][8];
+} PalFoundSave;
+#endif
+
 /* 1 when who (-1: the first) has bit in D_00305DF4.
    File 1 only. */
 s32 test_collection_entry_available_bit(s8 who, u16 bit) {
@@ -3282,7 +3289,11 @@ s32 test_collection_entry_available_bit(s8 who, u16 bit) {
     } else {
         w = who;
     }
+#ifdef VERSION_F1_PAL
+    word = ((PalFoundSave *)&gSystemSave)->found[w][(u32)bit >> 5];
+#else
     word = D_00305DF4[w][(u32)bit >> 5];
+#endif
     if (word & (1 << (bit & 0x1F))) {
         return 1;
     }
@@ -3693,16 +3704,16 @@ void apply_purchased_collection_unlocks(MenuState *m) {
             if (test_collection_entry_purchased_bit(e->who, e->bit)) {
                 switch (*bit) {
                 case 0xAB:
-                    gSystemSave.unk4[0x1F] |= 4;
+                    gSystemSave.unk4[JP_PAL_F1(0x1F, 0x1B)] |= 4;
                     break;
                 case 0xAC:
-                    gSystemSave.unk4[0x1F] |= 8;
+                    gSystemSave.unk4[JP_PAL_F1(0x1F, 0x1B)] |= 8;
                     break;
                 case 0xAF:
-                    gSystemSave.unk4[0x1B] |= 4;
+                    gSystemSave.unk4[JP_PAL_F1(0x1B, 0x19)] |= 4;
                     break;
                 case 0xB0:
-                    gSystemSave.unk4[0x1B] |= 1;
+                    gSystemSave.unk4[JP_PAL_F1(0x1B, 0x19)] |= 1;
                     break;
                 }
             }
@@ -4524,7 +4535,7 @@ void func_00552840(DemoScreenWork *work) {
             func_0054BFF0(&box, 1, D_0023A44C);
         }
     }
-    func_0054BFF0(&D_0055A660[25], JP_WEST(0xA, 5), -1);
+    func_0054BFF0(&D_0055A660[JP_WEST(25, 30)], JP_WEST(0xA, 5), -1);
     box = D_0055A660[35];
     n = (s32)((DemoScreenWork *)D_0023BE40)->list.bar;
     if (n >= 0) {

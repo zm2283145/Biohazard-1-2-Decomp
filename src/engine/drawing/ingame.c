@@ -653,9 +653,9 @@ void Character_QueueHeldItemParts(s8 *held, void *tbl, void *obj) {
             SORTED.obj = o;
             SORTED.model = model;
             SORTED.part = i;
-            xf = &anim->alphaXf[i];
-            SORTED.m = *(Mat44 *)((FlBone **)body->blocks)[xf->bone];
-            flvecApplyMat33(pos, xf->v, (f32 *)&SORTED.m);
+            xf = anim->alphaXf;
+            SORTED.m = *(Mat44 *)((FlBone **)body->blocks)[xf[i].bone];
+            flvecApplyMat33(pos, xf[i].v, (f32 *)&SORTED.m);
             pos[0] += SORTED.m.m[3][0];
             pos[1] += SORTED.m.m[3][1];
             pos[2] += SORTED.m.m[3][2];
@@ -1532,7 +1532,11 @@ void func_003479E0(void) {
     D_0023BCE0 = 0;
     D_0023BCEC = flPs2State.width;
     /* match: the shift unsigned, so unk4C is loaded first */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+    D_0023BCF8 = D_0023BCF4 = D_0023BCF0 = gOptions.workMemory + ((u32)flPs2State.dispBuffer << 18);
+#else
     D_0023BCF8 = D_0023BCF0 = D_0023BCF4 = gOptions.workMemory + ((u32)flPs2State.dispBuffer << 18);
+#endif
     start = D_0023BCF4;
     if (D_0023BCD4 != 0) {
         open_shadow_packet();

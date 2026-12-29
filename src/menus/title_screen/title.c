@@ -2910,6 +2910,8 @@ void run_select_state_machine(TitleWork *w) {
         draw_text_at_cursor((u8 *)D_005595D0[3]);
         set_active_font_cursor_xy(0x118, 0xE0);
 #endif
+#endif
+#ifndef VERSION_F1_PAL
         if (s->sel == 0) {
             set_active_font_packed_rgba(0x80000080);
             draw_text_at_cursor((u8 *)D_005606A0);
