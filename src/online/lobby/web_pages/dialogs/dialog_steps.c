@@ -597,7 +597,7 @@ void QuitPage_Run(void) {
                     return;
                 }
             }
-            bs_end_type = 0;
+            bs_end_type = F1_US(0, -1);
             To_QuitMain_Init(0);
             break;
         case 1:

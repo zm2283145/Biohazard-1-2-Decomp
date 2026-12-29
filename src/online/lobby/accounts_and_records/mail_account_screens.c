@@ -763,7 +763,7 @@ void AccountPage_Start(void) {
 }
 
 /* Ends the transfer: File 2 has one routine of its own (Screen_GfxReset) where File 1 makes two calls. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
 #define NET_END_TRANSFER() Screen_GfxReset()
 #else
 #define NET_END_TRANSFER() do { close_browser_and_restore_font(); set_active_font_render_flag(1); } while (0)

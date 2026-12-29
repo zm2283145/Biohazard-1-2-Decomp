@@ -1414,6 +1414,14 @@ void func_005D29E0(NET_RES(res)) {
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 7 && res.val != 2) {
         if (res.val == 0) {
             Cnet_GetLobbyCount(gLobbyCount);
+#ifdef VERSION_F1_US
+            if (*(u16 *)gLobbyCount == 0) {
+                gNetFrontAwaitedRequest[0] = 0;
+                request_modal_close_by_id_or_all_marker(0x4C);
+                reset_to_frontend_mode_11(gNetFront);
+                return;
+            }
+#endif
             for (i = 0; i < *(u16 *)gLobbyCount; i++) {
                 lobby = gLobbyList + i * 0x15C;
                 *(u16 *)lobby = i + 1;
@@ -1426,7 +1434,12 @@ void func_005D29E0(NET_RES(res)) {
             gNetFrontStep2[0]++;
         } else {
             gNetFrontAwaitedRequest[0] = 0;
+#ifdef VERSION_F1_US
+            request_modal_close_by_id_or_all_marker(0x4C);
+            reset_to_frontend_mode_11(gNetFront);
+#else
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+#endif
         }
     }
 }

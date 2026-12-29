@@ -62,7 +62,7 @@ int measure_text_width(); /* no parameter list: the files that use it declare it
 
 /* How a lobby callback that does not read its result takes it: by value in Japan, by address on the US and PAL
    discs of File 2 (NETFRONT_REGIONAL), as their callers pass it. */
-#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
 #define CNET_RES_IN(res) CNET_RES *res
 #else
 #define CNET_RES_IN(res) CNET_RES res

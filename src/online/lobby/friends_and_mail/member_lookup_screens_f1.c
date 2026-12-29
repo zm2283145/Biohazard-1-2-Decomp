@@ -12,6 +12,7 @@
 /* The member lookup menu's entries: US File 1 has three. */
 #define LOOKUP_ROWS US_F1(3, 4)
 #include "netwk_lobby_screens.h"
+#include "netwk_ext_decls.h"
 
 s16 D_005E9BE0[8][2] = {
     { 0, 0 },
@@ -184,19 +185,25 @@ void init_member_id_keyboard(u8 *w, s8 *step) {
    either way it goes back to the menu and closes the keyboard.
    File 1 only. */
 void func_005B7590(u8 *w, s8 *step) {
+#ifndef VERSION_F1_US
     s32 i;
+#endif
     NetPadState *pad = &gNetPad;
-    s32 r = SoftKeyboard_move(w + NFU(0xF0A), pad->unk0, pad->unk8 | pad->unk10);
+    s32 r = SoftKeyboard_move(w + F1_US(0xF0A, 0xF6A), pad->unk0, pad->unk8 | pad->unk10);
 
     switch ((s8)r) {
     case 0:
         break;
     case 1:
+#ifdef VERSION_F1_US
+        find_first_name_row((NetListName *)tmp_friend_data, 0x32, (char *)w + 0xF6A);
+#else
         memset(w + NFU(0xF12), 0, 0x14);
         i = find_first_name_row((NetListName *)tmp_friend_data, 0x32, (char *)w + NFU(0xF0A));
         if (i != -1) {
             strncpy((char *)w + NFU(0xF12), (char *)&((NetListName *)tmp_friend_data)[i].name[NET_ID_LEN], 0x10);
         }
+#endif
     case -1:
         step[0] = 1;
         step[1] = 0;
@@ -216,6 +223,7 @@ void func_005B7D30();
    request, 4 goes back to the menu.
    File 1 only. */
 s32 func_005B7680(void *w, s8 *p) {
+#ifndef VERSION_F1_US
     switch (p[1]) {
     case 0:
         func_005B7720();
@@ -233,6 +241,7 @@ s32 func_005B7680(void *w, s8 *p) {
         func_005B7D30();
         break;
     }
+#endif
     return -1;
 }
 
@@ -449,10 +458,20 @@ void func_005B7E40(u8 *w, s8 *step) {
 void func_005B7EC0(u8 *w, s8 *p) {
     switch ((s8)get_member_lookup_async_result_byte(0)) {
     case 0:
+#ifdef VERSION_F1_US
+        if (--*(s32 *)(p + 0x18) > 0) {
+            break;
+        }
+        /* fallthrough */
+#else
         break;
+#endif
     case 1:
         p[1] = 3;
         p[2] = 0;
+#ifdef VERSION_F1_US
+        sprintf((char *)w + NFU(0x5C8), D_us_006251E0);
+#endif
         *(s32 *)(p + 0x18) = 6;
         request_modal_close_by_id_or_all_marker(0x4C);
         request_bank12_sound_by_event(5);
@@ -580,17 +599,35 @@ void func_005B8150(NetFrontWork *w, s8 *step) {
     step[2] = 0;
     step[6] = 0;
     step[0xC] = 1;
+#ifdef VERSION_F1_US
+    spawn_menu_widgets_from_table(0x15, 1, (u8 *)step + 6, 1);
+#else
     if (func_005B80E0(w, step) == 0) {
         spawn_menu_widgets_from_table(0x15, 1, (u8 *)step + 6, 2);
     } else {
         spawn_menu_widgets_from_table(0x13, 1, (u8 *)step + 6, 2);
     }
+#endif
 }
 
 /* Moves the join question's cursor; confirm on the first entry follows the member when we can (else a refusal sound),
    confirm on the second backs out to the failure step, cancel picks the second entry.
    File 1 only. */
 void func_005B81C0(NetFrontWork *w, s8 *step) {
+#ifdef VERSION_F1_US
+    if (input_confirm_pressed() != 0) {
+        step[1] = 5;
+        step[2] = 2;
+        request_bank12_sound_by_event(1);
+        *(s32 *)(step + 0x18) = 8;
+    } else if (input_cancel_pressed() != 0) {
+        step[1] = 5;
+        step[2] = 2;
+        request_bank12_sound_by_event(1);
+        *(s32 *)(step + 0x18) = 8;
+    }
+}
+#else
     if (step[6] == 0) {
         if (input_pressed(0x80008) != 0) {
             step[6] = 1;
@@ -625,6 +662,8 @@ void func_005B81C0(NetFrontWork *w, s8 *step) {
         }
     }
 }
+
+#endif
 
 typedef struct { u8 unk0; s8 unk1; u8 unk2; u8 pad3[0x15]; s32 unk18; } ObStepTimer;
 
@@ -821,10 +860,14 @@ void func_005B8890(NET_RES(res)) {
 /* Returns 1 when the typed member ID is exactly 6 characters long.
    File 1 only. */
 s32 UserSearch_IsIdLengthValid(u8 *o) {
+#ifdef VERSION_F1_US
+    return ((s8 *)o)[0xF6A] != 0;
+#else
     if (((s8 *)o)[NFU(0xF0A)] != 0 && strlen((char *)o + NFU(0xF0A)) == 6) {
         return 1;
     }
     return 0;
+#endif
 }
 
 void func_005B89C0(NET_RES_T);

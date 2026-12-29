@@ -85,8 +85,8 @@ s32 run_configuration_name_editor_then_two_update_finish_delay(NameEditor *w, s3
         switch (answer) {
         case 0:
             break;
-#ifdef VERSION_F2
-        /* File 2 keeps a cancelled name too */
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
+        /* File 2 and US File 1 keep a cancelled name too */
         case 1:
         case -1:
             Text_CensorEntry(gLoginUsers.names[w->slot], 0x14);

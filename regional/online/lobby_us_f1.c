@@ -186,6 +186,8 @@ void UsLobby_OnGameList();                      /* 0x588DF0 */
 #define UsLobby_GetLastNumber cnLBS_Get_AllocationProgressCount
 #define UsLobby_SetSettings cnLBS_Set_BattleResult
 #define UsLobby_GetLobbyStatus Cnet_GetLobbyStatusAt
+#define UsLobby_GetLobbyCount Cnet_GetLobbyCount
+#define UsAnnex_GetPlayerCount Room_GetRestTime
 #endif
 
 /* Notes which place is being entered at one level. */

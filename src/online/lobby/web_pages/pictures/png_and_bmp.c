@@ -14,6 +14,7 @@
 #endif
 
 #include "capcom/common_9.h"
+#include "netwk_ver.h"
 #include "capcom/html.h"
 #include "capcom/texture.h"
 #include "capcom/heap.h"
@@ -1082,6 +1083,15 @@ s32 NetAutoLoad(void) {
 
     switch (net_common_w.sub) {
     case 0:
+#ifdef VERSION_F1_US
+        net_common_w.timer = 20;
+        net_common_w.sub++;
+        net_common_w.unk3 = 0;
+        net_common_w.unk79 = 0;
+        err_status_no_card = 0;
+        err_status_no_file = 0;
+        err_status_ng_err = 0;
+#else
         net_common_w.timer = 20;
         net_common_w.unk3 = 0;
         err_status_no_card = 0;
@@ -1089,17 +1099,18 @@ s32 NetAutoLoad(void) {
         err_status_no_file = 0;
         net_common_w.unk79 = 0;
         err_status_ng_err = 0;
+#endif
         McActInit(0);
         break;
     case 1:
-        Ncm_mssage_disp_req(0x7B);
+        Ncm_mssage_disp_req(NET_MSG(0x7B));
         if (--net_common_w.timer > 0) {
             net_common_w.sub++;
             McActSave0Set(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000, 1);
         }
         break;
     case 2:
-        Ncm_mssage_disp_req(0x7B);
+        Ncm_mssage_disp_req(NET_MSG(0x7B));
         McActMain();
         net_common_w.wait = McActResult();
         switch (net_common_w.wait) {
@@ -1134,7 +1145,7 @@ s32 NetAutoLoad(void) {
         }
         break;
     case 3:
-        Ncm_mssage_disp_req(0x7C);
+        Ncm_mssage_disp_req(NET_MSG(0x7C));
         if (--net_common_w.timer > 0) {
             net_common_w.sub++;
             McActLoadSet(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
@@ -1171,7 +1182,7 @@ s32 NetAutoLoad(void) {
         }
         break;
     case 5:
-        Ncm_mssage_disp_req(0x7D);
+        Ncm_mssage_disp_req(NET_MSG(0x7D));
         if (--net_common_w.timer <= 0) {
             net_common_w.sub++;
         } else if (net_common_w.timer < 0xF0) {
@@ -1184,7 +1195,7 @@ s32 NetAutoLoad(void) {
         r = 1;
         break;
     case 10:
-        Ncm_mssage_disp_req(0x80);
+        Ncm_mssage_disp_req(NET_MSG(0x80));
         if (--net_common_w.wait <= 0) {
             u = net_common_w.sub;
             net_common_w.timer = 300;
@@ -1192,7 +1203,7 @@ s32 NetAutoLoad(void) {
         }
         break;
     case 11:
-        Ncm_mssage_disp_req(0x80);
+        Ncm_mssage_disp_req(NET_MSG(0x80));
         if (--net_common_w.timer <= 0) {
             net_common_w.sub++;
         } else if (net_common_w.timer < 0xF0) {
@@ -1205,7 +1216,7 @@ s32 NetAutoLoad(void) {
         r = -1;
         break;
     case 20:
-        Ncm_mssage_disp_req(0x7F);
+        Ncm_mssage_disp_req(NET_MSG(0x7F));
         if (--net_common_w.wait <= 0) {
             u = net_common_w.sub;
             net_common_w.timer = 300;
@@ -1213,7 +1224,7 @@ s32 NetAutoLoad(void) {
         }
         break;
     case 21:
-        Ncm_mssage_disp_req(0x7F);
+        Ncm_mssage_disp_req(NET_MSG(0x7F));
         if (--net_common_w.timer <= 0) {
             net_common_w.sub++;
         } else if (net_common_w.timer < 0xF0) {
@@ -1226,7 +1237,7 @@ s32 NetAutoLoad(void) {
         r = -1;
         break;
     case 30:
-        Ncm_mssage_disp_req(0x7E);
+        Ncm_mssage_disp_req(NET_MSG(0x7E));
         if (--net_common_w.wait <= 0) {
             u = net_common_w.sub;
             net_common_w.timer = 300;
@@ -1234,7 +1245,7 @@ s32 NetAutoLoad(void) {
         }
         break;
     case 31:
-        Ncm_mssage_disp_req(0x7E);
+        Ncm_mssage_disp_req(NET_MSG(0x7E));
         if (--net_common_w.timer <= 0) {
             net_common_w.sub++;
         } else if (net_common_w.timer < 0xF0) {
@@ -1247,7 +1258,7 @@ s32 NetAutoLoad(void) {
         r = -1;
         break;
     case 40:
-        Ncm_mssage_disp_req(0x86);
+        Ncm_mssage_disp_req(NET_MSG(0x86));
         if (--net_common_w.wait <= 0) {
             u = net_common_w.sub;
             net_common_w.timer = 300;
@@ -1255,7 +1266,7 @@ s32 NetAutoLoad(void) {
         }
         break;
     case 41:
-        Ncm_mssage_disp_req(0x7E);
+        Ncm_mssage_disp_req(NET_MSG(0x7E));
         if (--net_common_w.timer <= 0) {
             net_common_w.sub++;
         } else if (net_common_w.timer < 0xF0) {

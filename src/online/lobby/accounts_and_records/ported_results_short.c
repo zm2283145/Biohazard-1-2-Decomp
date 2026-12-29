@@ -23,6 +23,7 @@ void func_005AF970(NetResult);
 #define MEMBER_VIEW_STEP MemberView_Step
 #endif
 void func_005AF970();
+void Lobby_ReadRoomName(u16, u8 *);
 
 /* Reads the chosen plaza's room rules from the server, then copies the rooms found into the room list and fills the
    scenario pick list.
@@ -66,7 +67,7 @@ void RoomEntry_ReadRules(NetFrontWork *w) {
         *(u8 *)gNetAreaList = list.data[0];
         D_005FFF41[0] = list.data[1];
         D_005FFF94[0] = list.data[2];
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
         if (*(u8 *)gNetAreaList == 0) {
             Lobby_ReadRoomName((u16)id, PlazaInfo[id - 1].name);
         }

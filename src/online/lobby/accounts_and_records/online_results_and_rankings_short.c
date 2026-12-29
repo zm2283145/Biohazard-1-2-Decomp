@@ -644,10 +644,14 @@ void handle_leave_lobby_answer(NET_RES(r)) {
         if (r.val == 0) {
             FrontEnd_ResetToSecondScreen();
         } else {
+#ifdef VERSION_F1_US
+            enter_screen_mode(4);
+#else
             gNetFrontStep2[0] = 0;
             gNetFrontStep3[0] = 0;
             gNetFrontStep4[0] = 0;
             request_modal_close_by_id_or_all_marker(0x4C);
+#endif
         }
     }
 }
@@ -724,8 +728,8 @@ void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 extern u8 gRoomMembers[];
 void cnLBS_Get_RoomMemberList(u16, u8 *, u8 *, u8 *);
 
-typedef struct { char name[BY_GAME(0x3A8, F2_WEST(0x3A8, 0x3B0))]; } NetSlotName;
-typedef struct { u8 unk0[BY_GAME(0x2C24, F2_WEST(0x2E6C, 0x30AC))]; NetSlotName slots[4]; } NetSlotsView;
+typedef struct { char name[sizeof(NetRoomRec)]; } NetSlotName;
+typedef struct { u8 unk0[BY_GAME(F1_US(0x2C24, 0x2E44), F2_WEST(0x2E6C, 0x30AC))]; NetSlotName slots[4]; } NetSlotsView;
 extern char D_00631CF4[];
 int strcmp(const char *, const char *);
 
@@ -795,13 +799,13 @@ void handle_room_member_slots_answer(NET_RES(res)) {
     s32 i;
 
     if (gNetFront[0] != 6) {
-        memset(gRoomMembers, 0, F2_WEST(0xEA0, 0xEC0));
+        memset(gRoomMembers, 0, 4 * sizeof(NetRoomRec));
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)gNetFront + i * F2_WEST(0x3A8, 0x3B0);
+                u8 *r = (u8 *)gNetFront + i * sizeof(NetRoomRec);
 
-                cnLBS_Get_RoomMemberList(i, r + BY_GAME(0x2C24, F2_WEST(0x2E6C, 0x309C)), r + BY_GAME(0x2C2C, F2_WEST(0x2E74, 0x30AC)),
-                        r + BY_GAME(0x2C40, F2_WEST(0x2E88, 0x30C0)));
+                cnLBS_Get_RoomMemberList(i, r + BY_GAME(F1_US(0x2C24, 0x2E34), F2_WEST(0x2E6C, 0x309C)), r + BY_GAME(F1_US(0x2C2C, 0x2E44), F2_WEST(0x2E74, 0x30AC)),
+                        r + BY_GAME(F1_US(0x2C40, 0x2E58), F2_WEST(0x2E88, 0x30C0)));
             }
         }
     }
@@ -1127,14 +1131,17 @@ void handle_room_member_names_answer(NET_RES(res)) {
     u8 *slot;
 
     if (gNetFront[0] != 6) {
-        memset(gRoomMembers, 0, F2_WEST(0xEA0, 0xEC0));
+        memset(gRoomMembers, 0, 4 * sizeof(NetRoomRec));
         if (res.val == 0) {
             row = (u8 *)(gScreenWorkMem[0] + 0xD8588);
-            for (i = 0; i < 4; i++, row += 0x820) {
-                slot = (u8 *)gNetFront + i * F2_WEST(0x3A8, 0x3B0);
-                Cnet_GetAnnexMember(i, slot + 0x2C24, slot + 0x2C2C, slot + 0x2C40);
-                memset(row, 0, 0x820);
-                strcpy((char *)row + 4, (char *)slot + 0x2C24);
+            for (i = 0; i < 4; i++, row += sizeof(NetPlayerRec)) {
+                slot = (u8 *)gNetFront + i * sizeof(NetRoomRec);
+                Cnet_GetAnnexMember(i, slot + F1_US(0x2C24, 0x2E34), slot + F1_US(0x2C2C, 0x2E44), slot + F1_US(0x2C40, 0x2E58));
+                memset(row, 0, sizeof(NetPlayerRec));
+#ifdef VERSION_F1_US
+                strcpy((char *)row + 0x14, (char *)slot + 0x2E34);
+#endif
+                strcpy((char *)row + 4, (char *)slot + F1_US(0x2C24, 0x2E44));
                 if ((s8)row[4] != 0) {
                     row[0] = 1;
                     row[1] = 1;
@@ -1161,6 +1168,15 @@ void handle_lobby_list_answer(NET_RES(res)) {
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 7 && res.val != 2) {
         if (res.val == 0) {
             Cnet_GetLobbyCount(gLobbyCount);
+#ifdef VERSION_F1_US
+            if (*(u16 *)gLobbyCount == 0) {
+                gNetFrontAwaitedRequest[0] = 0;
+                cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+                gNetFrontStep2[0] = 0;
+                gNetFrontStep[0] = 9;
+                return;
+            }
+#endif
             for (i = 0; i < *(u16 *)gLobbyCount; i++) {
                 lobby = gLobbyList + i * 0x15C;
                 *(u16 *)lobby = i + 1;
@@ -1174,6 +1190,10 @@ void handle_lobby_list_answer(NET_RES(res)) {
         } else {
             gNetFrontAwaitedRequest[0] = 0;
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+#ifdef VERSION_F1_US
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep[0] = 9;
+#endif
         }
     }
 }

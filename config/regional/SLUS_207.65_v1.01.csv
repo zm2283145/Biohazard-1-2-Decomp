@@ -60,7 +60,7 @@ netwk,0x5883B0,cnLBS_Read_RoomMemberList,regional/online/lobby_us_f1.c
 netwk,0x588490,cnLBS_Get_RoomMemberList,regional/online/lobby_us_f1.c
 netwk,0x588590,LobbyReq_EnterLevels,regional/online/lobby_us_f1.c
 netwk,0x5886C0,Lobby_AskRoomTimeLeft,regional/online/lobby_us_f1.c
-netwk,0x588730,UsAnnex_GetPlayerCount,regional/online/lobby_us_f1.c
+netwk,0x588730,Room_GetRestTime,regional/online/lobby_us_f1.c
 netwk,0x588750,UsLobby_OnPlazaList,regional/online/lobby_us_f1.c
 netwk,0x588830,__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
 netwk,0x5889F0,UsLobby_OnLobbyList,regional/online/lobby_us_f1.c
@@ -770,7 +770,7 @@ netwk,0x584FF0,cnLBS_Read_PersonalRecord,regional/online/lobby_us_f1.c
 netwk,0x585100,LobbyRecord_CopyPersonal,regional/online/lobby_us_f1.c
 netwk,0x5855D0,cnLBS_RecvData,regional/online/lobby_us_f1.c
 netwk,0x585C80,UsLobby_DisconnectStep,regional/online/lobby_us_f1.c
-netwk,0x586A10,UsLobby_GetLobbyCount,regional/online/lobby_us_f1.c
+netwk,0x586A10,Cnet_GetLobbyCount,regional/online/lobby_us_f1.c
 netwk,0x586D10,Cnet_GetLobbyStatusAt,regional/online/lobby_us_f1.c
 netwk,0x58AAF0,UsLobby_StartFind,regional/online/lobby_us_f1.c
 netwk,0x58ABA0,UsLobby_OnFoundWorld,regional/online/lobby_us_f1.c

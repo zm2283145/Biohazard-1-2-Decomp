@@ -9,6 +9,10 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+#include "netwk_ext_decls.h"
+#ifdef VERSION_F1_US
+void AccountScreens_Leave(void);
+#endif
 
 void create_predefined_modal_text_callback();
 
@@ -98,6 +102,7 @@ void ConnEnded_RunSteps(NetFrontWork *w) {
             w->step4++;
             configure_stream_channel_level_ramp(0, 0, 0x10);
             FADE_OUT_SOUND();
+            NET_ROOMS_STEP(w);
         } else {
             w->step4 = 2;
             configure_stream_channel_level_ramp(0, 0, 0x10);
@@ -135,13 +140,18 @@ void ConnEnded_RunSteps(NetFrontWork *w) {
     case 4:
         if (ConnectionEnded_RunLeaveSteps(w, w->unk94B) != 0) {
             w->step4++;
+#ifndef VERSION_F1_US
             CpInetTcpAbort(gConnSocket[0]);
             CpInetTcpDelete(gConnSocket);
+#endif
         }
         break;
     case 5:
         w->step4++;
         FADE_OUT_SOUND();
+#ifdef VERSION_F1_US
+        clear_frame_callbacks();
+#endif
         break;
     case 6:
         if (is_fade_idle() != 0) {
@@ -157,7 +167,11 @@ void ConnEnded_RunSteps(NetFrontWork *w) {
         break;
     case 7:
         if (w->unk94B == 0 || w->unk94B == 2) {
+#ifdef VERSION_F1_US
+            AccountScreens_Leave();
+#else
             AccountPage_Start();
+#endif
         } else if (w->unk94B == 1) {
             gBrowserKeepAccount = 0;
             clr_move_work();
@@ -296,12 +310,16 @@ void func_005A9280(NetFrontWork *w) {
    out of online mode and the others reload the lobby page.
    File 1 only. */
 void func_005A9280(NetFrontWork *w) {
+#ifdef VERSION_F1_US
+    s32 kind;
+#endif
     switch (w->step4) {
     case 0:
         w->step4++;
         configure_stream_channel_level_ramp(0, 0, 0x10);
         FrontEnd_ClearFade();
         fade_screen_in(0, 1);
+        NET_ROOMS_STEP(w);
         w->step4 = 4;
         break;
     case 1:
@@ -345,8 +363,10 @@ void func_005A9280(NetFrontWork *w) {
             } else {
                 w->step4++;
             }
+#ifndef VERSION_F1_US
             CpInetTcpAbort(gConnSocket[0]);
             CpInetTcpDelete(gConnSocket);
+#endif
         }
         break;
     case 8:
@@ -354,16 +374,23 @@ void func_005A9280(NetFrontWork *w) {
             w->step4 = 0xA;
             request_bank12_sound_by_event(1);
             fade_screen_out(0, 0xA);
+#ifdef VERSION_F1_US
+            clear_frame_callbacks();
+            break;
+#endif
         }
         if ((u32)(w->unk94B - 3) <= 1 || w->unk94B == 6) {
             ui_draw_set_color(4);
-            draw_lobby_text(0xD2, 0x11B, 2, D_005DE1F4[0][0]);
+            draw_lobby_text(JP_US(0xD2, 0xA0), 0x11B, 2, D_005DE1F4[0][0]);
         }
         break;
     case 9:
         if (--w->countdown <= 0) {
             w->step4++;
             fade_screen_out(0, 0xA);
+#ifdef VERSION_F1_US
+            clear_frame_callbacks();
+#endif
         }
         break;
     case 10:
@@ -371,11 +398,36 @@ void func_005A9280(NetFrontWork *w) {
             clear_overlay_callback_pool();
             clear_lobby_avatar_slots();
             request_modal_close_by_id_or_all_marker(0x4C);
+#ifndef VERSION_F1_US
             Movie_EndAndLoadFont();
+#endif
             w->step4++;
             w->countdown = 4;
         }
         break;
+#ifdef VERSION_F1_US
+    case 11:
+        if (--w->countdown != 0) {
+            break;
+        }
+        Movie_EndAndLoadFont();
+        w->countdown = 0xA;
+        w->step4++;
+        /* fallthrough */
+    case 12:
+        if (--w->countdown <= 0) {
+            kind = w->unk94B;
+            if (kind == 7) {
+                AccountScreens_Leave();
+            } else if (kind == 8) {
+                us_func_609C80();
+            } else {
+                gBrowserKeepAccount = 0;
+                clr_move_work();
+            }
+        }
+        break;
+#else
     case 11:
         if (--w->countdown <= 0) {
             if (w->unk94B == 7) {
@@ -386,6 +438,7 @@ void func_005A9280(NetFrontWork *w) {
             }
         }
         break;
+#endif
     }
 }
 #endif
@@ -429,6 +482,9 @@ s32 ConnectionEnded_RunLeaveSteps(NetFrontWork *w, u8 kind) {
         case 3:
         case 4:
         case 5:
+#ifdef VERSION_F1_US
+        case 8:
+#endif
 #if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
         case 6:     /* the US and PAL discs leave the lobby for this kind too */
 #endif
@@ -439,6 +495,10 @@ s32 ConnectionEnded_RunLeaveSteps(NetFrontWork *w, u8 kind) {
 #if !(defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
         case 6:
             w->unk429 = 3;
+#ifdef VERSION_F1_US
+            w->awaitedRequest = 0x1F;
+            LobbyReq_LobbyLeave(handle_logout_answer);
+#endif
             break;
 #endif
         }
@@ -472,6 +532,9 @@ s32 ConnectionEnded_RunLeaveSteps(NetFrontWork *w, u8 kind) {
         case 6:
 #endif
         case 7:
+#ifdef VERSION_F1_US
+        case 8:
+#endif
             r = 1;
             break;
         case 1:

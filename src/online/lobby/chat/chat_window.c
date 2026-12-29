@@ -127,6 +127,9 @@ void clear_chat_log(void) {
    kind 2 the message. A digit in the mark picks one of eight colours.
    File 1 JP/US + File 2 only.
    Both games. */
+#ifdef VERSION_F1_US
+extern char D_0062FC14[];
+#endif
 void ChatLog_SetLineColour(s32 i, u8 kind) {
     u8 *work = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD7640, F2_WEST(0xC2100, 0xC8000)));
     s32 c;                          /* match: held unmasked, each use takes its byte */
@@ -144,7 +147,7 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
         c = work[i + 0xEE4 + F2_WEST(0, 0x190)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4)) {
             /* the sender's id in Japan; its name on File 2's US and PAL discs */
-            if (strcmp((char *)work + i * F2_WEST(0x10, 0x11) + F2_WEST(0, 0x320), D_0062FC0C) == 0) {
+            if (strcmp((char *)work + i * US_F1(0x11, 0x10) + US_F1(0x320, 0), F1_US(D_0062FC0C, D_0062FC14)) == 0) {
                 ui_draw_set_color(0x15);
             } else {
                 ui_draw_set_color(0x11);
@@ -175,7 +178,9 @@ void mask_dictionary_terms(char *text);
    File 1 JP/US + File 2 only.
    Both games. */
 s32 Chat_CanSend(char *text) {
+#ifndef VERSION_F1_US
     u16 c;
+#endif
     s32 i;
     s32 found;
     s32 length;
@@ -183,12 +188,20 @@ s32 Chat_CanSend(char *text) {
     length = strlen(text);
     found = 0;
     i = 0;
+#ifdef VERSION_F1_US
+    for (; i < length; i++) {
+        if ((u8)text[i] != ' ') {
+            found |= 1;
+        }
+    }
+#else
     for (length /= 2; i < length; i++) {
         c = (u16)((u8)text[i * 2] << 8) | (u8)text[i * 2 + 1];
         if (c != 0x8140) {
             found |= 1;
         }
     }
+#endif
     if (!found) {
         return 0;
     }
