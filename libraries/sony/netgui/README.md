@@ -16,6 +16,7 @@ Built into the main executable, NETWK.BIN. A file whose name ends in `_f1` or `_
 
 | File | Game | Functions |
 |---|---|---|
+| [callback_reg.c](callback_reg.c) | US and PAL only | `sce_callback_function` |
 | [func_002D9D28.c](func_002D9D28.c) | Both games | `func_002D9D28` |
 | [func_002D9D68.c](func_002D9D68.c) | Both games | `func_002D9D68` |
 | [func_002D9E30.c](func_002D9E30.c) | Both games | `func_002D9E30` |
@@ -33,5 +34,6 @@ Built into the main executable, NETWK.BIN. A file whose name ends in `_f1` or `_
 | [func_002DACD8.c](func_002DACD8.c) | Both games | `func_002DACD8` |
 | [func_002DAFD0.c](func_002DAFD0.c) | Both games | `func_002DAFD0` |
 | [func_002DB028.c](func_002DB028.c) | Both games | `func_002DB028` |
+| [netifmc2_reg.c](netifmc2_reg.c) | US and PAL only | `initialize_mc2_socket`, `create_mc2_socket`, `delete_mc2_socket`, `my_open`, `my_read` and 2 more |
 
 Made by `tools/signs.py`.

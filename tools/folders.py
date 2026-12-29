@@ -20,9 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 LIBRARIES = ROOT / "libraries"
 BOTH = "both"
+REGIONAL = "reg"
 ONLY = {"SLPM_654.28": "f1", "SLPM_656.92": "f2"}
-GAME_SUFFIX = re.compile(r"_(f[12])(?=\.\w+$)")
-SIGNS = {BOTH: "BOTH GAMES", "f1": "FILE 1 ONLY", "f2": "FILE 2 ONLY"}
+GAME_SUFFIX = re.compile(r"_(f[12]|reg)(?=\.\w+$)")
+SIGNS = {BOTH: "BOTH GAMES", "f1": "FILE 1 ONLY", "f2": "FILE 2 ONLY", REGIONAL: "US AND PAL ONLY"}
 PROGRAMS = {                                 # program: what the lists and pages call it
     "game": "game",
     "main": "engine",

@@ -64,7 +64,33 @@ def _cross_game_donors(version, spec, inputs):
     return bytematch.staged_rows(other_path, other_game)
 
 
-def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_donors=None):
+def regional_library_rows():
+    """Rows for `libraries/**/*_reg.c` archive units linked only into US or PAL builds."""
+    import signs
+
+    out = defaultdict(list)
+    for path in sorted(folders.LIBRARIES.rglob("*_reg.c")):
+        if folders.owner(path) != folders.REGIONAL:
+            continue
+        module = folders.program_of(path)
+        rel = path.relative_to(ROOT).as_posix()
+        for fn_name, _ in signs.functions(path)[0]:
+            out[module].append(dict(name=fn_name, source=rel, status="library",
+                                    draft="False", shared_skip="False", size=24, address=0))
+    return dict(out)
+
+
+def _regional_only_donors(inputs):
+    manifest_path = ROOT / "config/progress/manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("inputs") != inputs:
+        return {}
+    return regional_library_rows()
+
+
+def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_donors=None, regional_donors=None):
     """Check compact evidence without a disc or build directory. Optional retail = sections(version)."""
     spec = VERSIONS[version]
     expected = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"])
@@ -75,6 +101,8 @@ def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_dono
         raise ValueError(f"{version}: no linked objects")
     if cross_donors is None:
         cross_donors = _cross_game_donors(version, spec, inputs)
+    if regional_donors is None:
+        regional_donors = _regional_only_donors(inputs)
     result, incomplete = {}, set()
     for name, group in evidence["modules"].items():
         if name == "game" or name not in donors or name not in spec["sizes"]:
@@ -113,7 +141,8 @@ def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_dono
                 raise ValueError(f"{version}: mismatched retail data for {name}")
         primary = {(r["source"], r["name"]): r for r in donors[name] if eligible(r)}
         secondary = {(r["source"], r["name"]): r for r in (cross_donors or {}).get(name, ()) if eligible(r)}
-        rows, seen, used_secondary, end = [], set(), set(), base
+        reg_only = {(r["source"], r["name"]): r for r in (regional_donors or {}).get(name, ()) if eligible(r)}
+        rows, seen, used_secondary, used_regional, end = [], set(), set(), set(), base
         for match in group["matches"]:
             if (not isinstance(match, dict) or set(match) != {"name", "source", "address", "size"}
                     or not isinstance(match["name"], str) or not isinstance(match["source"], str)):
@@ -125,6 +154,10 @@ def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_dono
                 row = secondary.get(key)
                 if row is not None:
                     used_secondary.add(match["source"])
+                else:
+                    row = reg_only.get(key)
+                    if row is not None:
+                        used_regional.add(match["source"])
             # A regional rebuild without small-data addressing can be longer than the Japanese code.
             if (not row or symbol in seen
                     or type(start) is not int or type(length) is not int or start % 4 or length % 4
@@ -147,6 +180,8 @@ def validated_rows(version, evidence, inputs, donors, retail=None, *, cross_dono
         incomplete.update(r["source"] for r in donors[name] if r["source"] in used and r["name"] not in seen)
         incomplete.update(r["source"] for r in (cross_donors or {}).get(name, ())
                           if r["source"] in used_secondary and r["name"] not in seen)
+        incomplete.update(r["source"] for r in (regional_donors or {}).get(name, ())
+                          if r["source"] in used_regional and r["name"] not in seen)
         result[name] = rows
     return result, incomplete
 
@@ -192,8 +227,9 @@ def rodata_matches(f, start, symbols, data, data_base):
     if present != {sl.sym for sl in slices}:
         return False
     spans = []
+    new_syms = dict(symbols)
     for sl in slices:
-        taddr = symbols[sl.sym]
+        taddr = new_syms[sl.sym]
         if taddr % 4:
             return False
         offset = taddr - data_base
@@ -201,18 +237,29 @@ def rodata_matches(f, start, symbols, data, data_base):
             return False
         expected = bytearray(sl.data)
         for r_off, kind, sym in sl.relocations:
-            if (kind != "R_MIPS_32" or sym not in (f.name, ".text." + f.name)
-                    or r_off % 4 or not 0 <= r_off <= len(expected) - 4):
+            if kind != "R_MIPS_32" or r_off % 4 or not 0 <= r_off <= len(expected) - 4:
                 return False
             delta, = struct.unpack_from("<I", expected, r_off)
-            if delta % 4 or delta >= len(f.code):
+            if sym in (f.name, ".text." + f.name):
+                if delta % 4 or delta >= len(f.code):
+                    return False
+                struct.pack_into("<I", expected, r_off, start + delta)
+            elif re.fullmatch(r"[a-zA-Z_]\w*", sym):
+                actual_word, = struct.unpack_from("<I", data, offset + r_off)
+                target = (actual_word - delta) & 0xffffffff
+                if not 0x100000 <= target < 0x2000000 or new_syms.setdefault(sym, target) != target:
+                    return False
+                struct.pack_into("<I", expected, r_off, actual_word)
+            else:
                 return False
-            struct.pack_into("<I", expected, r_off, start + delta)
         if data[offset:offset + len(expected)] != expected:
             return False
         spans.append((taddr, taddr + len(expected)))
     spans.sort()
-    return all(b[0] >= a[1] for a, b in zip(spans, spans[1:]))
+    if not all(b[0] >= a[1] for a, b in zip(spans, spans[1:])):
+        return False
+    symbols.update(new_syms)
+    return True
 
 
 def compiled_functions(elf, module, rows, base, text, data=b""):
@@ -318,10 +365,15 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
                 if mapped_ro is not None and sec_nm == ro_section and (name, len(tbytes), obj) not in mapped_ro:
                     ok_ro = False
                     break
-                s_rels = tuple(rels[sec_nm])
-                if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in s_rels):
+                s_rels = tuple(
+                    (o, k, s[6:] if s[6:] in statics and s.startswith(".text.") else s)
+                    for o, k, s in rels[sec_nm]
+                )
+                if any(k != "R_MIPS_32" or (s not in (name, section) and not re.fullmatch(r"[a-zA-Z_]\w*", s))
+                       for _, k, s in s_rels):
                     ok_ro = False
                     break
+                fn_local |= ({s for _, _, s in s_rels if s in local or s in statics} - {name, section})
                 s_defs = tuple(mwo_sections.defined_objects(obj, sec_nm))
                 slices.append(RoSlice(sym, sec_nm, tbytes, s_rels, s_defs))
             if not ok_ro:
@@ -401,6 +453,94 @@ def regional_functions(game, elf, module, rows, region):
     """
     yield from _compile_mwcc_module(game, elf, module, rows, REGION_DEFINES.get((game, region), ""), region,
                                     region=region)
+
+
+def _assign_single_gcc_rodata(obj):
+    """If an ee-gcc `-ffunction-sections` object has one `.rodata` section referenced by
+    exactly one `.text.<fn>` section, rename `.rodata` to `.rodata.<fn>`."""
+    p = Path(obj)
+    d = bytearray(p.read_bytes())
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    str_sh = shdrs[e_shstrndx]
+    raw_names = bytes(d[str_sh[4]:str_sh[4] + str_sh[5]])
+    sec_names = [raw_names[s[0]:raw_names.index(b"\0", s[0])].decode() for s in shdrs]
+    if sec_names.count(".rodata") != 1:
+        return
+    ro_idx = sec_names.index(".rodata")
+    sym_idx = next((i for i, s in enumerate(shdrs) if s[1] == SHT_SYMTAB), None)
+    if sym_idx is None:
+        return
+    sym_sh = shdrs[sym_idx]
+    ro_syms = {
+        k for k in range(sym_sh[5] // 16)
+        if struct.unpack_from("<H", d, sym_sh[4] + k * 16 + 14)[0] == ro_idx
+    }
+    users = set()
+    for i, s in enumerate(shdrs):
+        if s[1] == SHT_REL and s[6] == sym_idx and sec_names[i].startswith(".rel.text."):
+            for k in range(s[5] // 8):
+                _, r_info = struct.unpack_from("<II", d, s[4] + k * 8)
+                if (r_info >> 8) in ro_syms:
+                    users.add(sec_names[i].removeprefix(".rel.text."))
+    if len(users) != 1:
+        return
+    (owner,) = users
+    new_names = bytearray(raw_names)
+    shdrs[ro_idx][0] = len(new_names)
+    new_names += f".rodata.{owner}".encode() + b"\0"
+    if ".rel.rodata" in sec_names:
+        r_idx = sec_names.index(".rel.rodata")
+        shdrs[r_idx][0] = len(new_names)
+        new_names += f".rel.rodata.{owner}".encode() + b"\0"
+    if len(d) % 4:
+        d.extend(b"\0" * (4 - len(d) % 4))
+    str_sh[4], str_sh[5] = len(d), len(new_names)
+    d.extend(new_names)
+    for i, s in enumerate(shdrs):
+        struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
+    p.write_bytes(d)
+
+
+def compile_regional_library_functions(region):
+    """Compile `libraries/**/*_reg.c` regional-only SDK donors for `region`."""
+    import eegcc
+
+    rows_by_mod = regional_library_rows()
+    if not rows_by_mod:
+        return {}
+    defines = ["-DVERSION_PAL"] if region == "PAL" else []
+    jobs = []
+    targets = []
+    for module, rows in sorted(rows_by_mod.items()):
+        by_src = defaultdict(list)
+        for r in rows:
+            by_src[r["source"]].append(r)
+        for source, members in sorted(by_src.items()):
+            cc, flags = build.compiler_for(ROOT / source, "f1")
+            if not eegcc.is_eegcc(cc):
+                continue
+            variants = [(cc, "base")]
+            if region == "PAL" and cc.startswith("ee-gcc2.9-"):
+                variants.append(("ee-gcc2.96", "gcc296"))
+            for vcc, tag in variants:
+                obj = OUT / "reg_only" / region / tag / module / (source.replace("/", "_") + ".o")
+                obj.parent.mkdir(parents=True, exist_ok=True)
+                jobs.append((vcc, flags, source, str(obj), defines))
+                targets.append((module, tag, obj, members))
+    if jobs:
+        failed = eegcc.run_batch(jobs)
+        if failed:
+            raise SystemExit(f"regional library compile failed: {failed}")
+    out = defaultdict(lambda: defaultdict(list))
+    for module, tag, obj, members in targets:
+        mwo_sections.rename_to_symbols(obj)
+        _assign_single_gcc_rodata(obj)
+        mwo_sections.number_rodata(obj)
+        for _, fn in object_functions(obj, members, "REGIONAL", None, b"\x00"):
+            out[module][tag].append(fn)
+    return {m: [lst for _, lst in sorted(by_tag.items())] for m, by_tag in out.items()}
 
 
 def extra_regional_variants(game, elf, module, rows, region, jp_data):
@@ -687,7 +827,7 @@ def placements(functions, base, text, data=b"", unique_out=None):
         return (address in starts and (k == len(calls) or calls[k] >= address + len(f.code))
                 and rodata_matches(f, address, symbols, data, data_base))
 
-    games = {f.game for f in functions}
+    games = {f.game for f in functions if f.game != "REGIONAL"}
     game = games.pop() if len(games) == 1 else None
     for _ in range(2):
         extra = [p for p in called_placements(functions, placed, base, text, calls, 4) if not ro_slices_of(p[1])]
@@ -1052,7 +1192,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None, *
     yield from exact_syscall_thunks(jp["main"], retail["main"], uses, main_syms)
     yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols, span=0x1000,
                             confirmed={n: a for n, (a, owner) in (main_confirmed or {}).items() if owner != module})
-    yield from data_brackets(game, jp_imgs, us_imgs, uses, symbols, span=0x1000)
+    yield from data_brackets(game, jp_imgs, us_imgs, uses, symbols, span=0x3000)
     yield from shift_clusters(game, jp_imgs, us_imgs, uses, symbols, max_span=0x800)
     yield from text_pointers(game, jp_imgs, us_imgs, uses, symbols)
     yield from main_pooled_constants(game, module, jp, retail, uses, symbols)
@@ -1131,10 +1271,29 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None, *
             yield from shift_clusters(og, ojp_imgs, ous_imgs, uses, osyms, max_span=0x800)
 
 
-def corroborate_objects(placements, evidence=None, confirmed_out=None, unique=(), lone_out=None):
+def _authoritative_targets(placements, uses, pre_confirmed=None):
+    """Addresses proven either by an earlier resident module or by a unique placed
+    non-local definition corroborated by at least one independent caller."""
+    defs = defaultdict(list)
+    for start, f, _ in placements:
+        if f.name not in f.local:
+            defs[f.name].append(start)
+    out = {}
+    if pre_confirmed:
+        for name, addr in pre_confirmed.items():
+            if addr in uses.get(name, ()):
+                out[name] = addr
+    for name, addrs in defs.items():
+        if len(addrs) == 1 and len(uses.get(name, {}).get(addrs[0], ())) >= 2:
+            out.setdefault(name, addrs[0])
+    return out
+
+
+def corroborate_objects(placements, evidence=None, confirmed_out=None, unique=(), lone_out=None, *, pre_confirmed=None):
     """Corroborate external addresses across placements, supporting 0..N rodata slices per function.
     unique and lone_out as in us_gameplay.corroborate: a function whose code fits one place only may rest on a
     lone reference, and lone_out receives its name."""
+    placements = list(placements)
     uses = defaultdict(lambda: defaultdict(set))
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
@@ -1147,6 +1306,20 @@ def corroborate_objects(placements, evidence=None, confirmed_out=None, unique=()
         for name, address in symbols.items():
             if name not in own or name.startswith(".rodata."):
                 uses[name][address].add(start)
+    auth = _authoritative_targets(placements, uses, pre_confirmed)
+    if auth:
+        outliers = {
+            start for start, f, symbols in placements
+            if any(name in auth and addr != auth[name]
+                   for name, addr in symbols.items() if name not in own_ro_syms(f))
+        }
+        for name, seen in list(uses.items()):
+            if name in auth:
+                uses[name] = defaultdict(set, {auth[name]: seen[auth[name]] | {"authoritative"}})
+            elif outliers and len(seen) > 1:
+                cleaned = defaultdict(set, {a: srcs for a, srcs in seen.items() if srcs - outliers})
+                if cleaned:
+                    uses[name] = cleaned
     if evidence is not None:
         for _ in range(4):
             found = [(name, a) for name, a in list(evidence(uses)) if "retail" not in uses[name][a]]
@@ -1260,7 +1433,7 @@ def rewrite_elf_for_selection(src_obj, dst_obj, kept_funcs, sym_renames):
                 sym_remap[k] = new_idx_for_old[nm]
             elif (st_info & 0xf) == STT_SECTION and st_shndx in sec_to_old:
                 sym_remap[k] = new_idx_for_old[sec_to_old[st_shndx]]
-        kept_rel_secs = {".rel.text." + fn for fn in kept_funcs}
+        kept_rel_secs = {".rel.text." + fn for fn in kept_funcs} | {".rel" + r for r in kept_ro_secs}
         for i, s in enumerate(shdrs):
             if s[1] == SHT_REL and s[6] == sym_idx and sec_names[i] in kept_rel_secs:
                 for k in range(s[5] // 8):
@@ -1395,14 +1568,17 @@ def link_object_module(directory, image, load, size, selected):
             raise ValueError(f"missing linked section: {sec}")
 
 
-def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=None, *, game=None, elf=None):
+def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=None, *,
+           game=None, elf=None, pre_confirmed=None):
     """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
     unique, lone = set(), set()
     placed = list(placements(functions, base, text, data, unique))
     if game and elf and directory.name != "main":
         placed = private_module_constants(placed, game, elf, directory.name, base + len(text),
                                           base + len(text) + len(data), directory)
-    selected = exclude_overlapping_tables(list(corroborate_objects(placed, evidence, confirmed, unique, lone)))
+    selected = exclude_overlapping_tables(
+        list(corroborate_objects(placed, evidence, confirmed, unique, lone, pre_confirmed=pre_confirmed))
+    )
     while selected:
         ro_included = {sl.section for _, _, _, tlist in selected for _, sl in tlist}
         closed = [(a, f, refs, tlist) for a, f, refs, tlist in selected
@@ -1449,6 +1625,9 @@ def main(versions):
     compiled_by_game = {}
     regional_by_game = {}
     extra_by_game = {}
+    reg_lib_rows = regional_library_rows()
+    all_regions = sorted({r for rs in needed_regions.values() for r in rs})
+    reg_lib_by_region = {r: compile_regional_library_functions(r) for r in all_regions}
     for game, donor in bytematch.VERSIONS.items():
         if game not in needed_regions:
             continue
@@ -1499,8 +1678,8 @@ def main(versions):
                 if name not in functions:
                     continue
                 cross_game = []
+                own_jp_addr = {r["name"]: r["address"] for r in donors[name]}
                 if name in ofunctions:
-                    own_jp_addr = {r["name"]: r["address"] for r in donors[name]}
                     for osrc in (ofunctions[name], regional_by_game[other_game, reg][name]):
                         adapted = []
                         for g in osrc:
@@ -1511,6 +1690,13 @@ def main(versions):
                             h.ro_slices = ro_slices_of(g)
                             adapted.append(h)
                         cross_game.append(adapted)
+                for reg_pool in reg_lib_by_region.get(reg, {}).get(name, ()):
+                    adapted = []
+                    for g in reg_pool:
+                        h = replace(g, game=elf, jp_address=own_jp_addr[g.name]) if g.name in own_jp_addr else g
+                        h.ro_slices = ro_slices_of(g)
+                        adapted.append(h)
+                    cross_game.append(adapted)
                 conf_in = dict(main_confirmed)
                 if name == "nethttp":
                     for k, v in netwk_confirmed.items():
@@ -1520,8 +1706,10 @@ def main(versions):
                 candidates = choose_layouts(functions[name], regional_by_game[game, reg][name],
                                             base, text, data, extra_by_game[game, reg][name], cross_game)
                 found = {}
+                pre_conf = {k: v[0] for k, v in conf_in.items()} if conf_in else None
                 group = relink(directory / name, candidates, base, text, data, evidence,
-                               found if name in RESIDENT or name == "netwk" else None, game=game, elf=elf)
+                               found if name in RESIDENT or name == "netwk" else None,
+                               game=game, elf=elf, pre_confirmed=pre_conf)
                 if name in RESIDENT:
                     for symbol, address in found.items():
                         main_confirmed.setdefault(symbol, (address, name))
@@ -1542,7 +1730,8 @@ def main(versions):
             (directory / "confirmed.json").write_text(
                 json.dumps({n: a for n, (a, _) in sorted(main_confirmed.items())}, separators=(",", ":")) + "\n")
             doc = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"], modules=modules)
-            rows, _ = validated_rows(version, doc, inputs, donors, retail, cross_donors=odonors)
+            rows, _ = validated_rows(version, doc, inputs, donors, retail,
+                                     cross_donors=odonors, regional_donors=reg_lib_rows)
             total = sum(len(group) for group in rows.values())
             count = sum(r["size"] for group in rows.values() for r in group)
             ro_bytes = sum(t["size"] for group in modules.values() for t in group.get("tables", ()))

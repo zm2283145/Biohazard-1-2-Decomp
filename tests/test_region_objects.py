@@ -392,5 +392,47 @@ class RegionalObjects(unittest.TestCase):
         self.assertEqual((got.get("twin_a"), got.get("twin_b")), (twin_a_va, twin_b_va))
 
 
+    def test_regional_only_donor_validation_and_external_rodata(self):
+        import folders
+
+        self.assertEqual(folders.owner("libraries/open_source/newlib/signal_reg.c"), folders.REGIONAL)
+        self.assertEqual(folders.built_for("libraries/open_source/newlib/signal_reg.c"), folders.REGIONAL)
+        reg = {
+            "main": [
+                dict(name="_init_signal_r", address=0, source="libraries/open_source/newlib/signal_reg.c",
+                     size=24, status="library", draft="False", shared_skip="False"),
+                dict(name="_signal_r", address=0, source="libraries/open_source/newlib/signal_reg.c",
+                     size=24, status="library", draft="False", shared_skip="False"),
+            ]
+        }
+        one_match = dict(name="_init_signal_r", address=self.base + 48,
+                         source="libraries/open_source/newlib/signal_reg.c", size=32)
+        both_matches = [
+            one_match,
+            dict(name="_signal_r", address=self.base + 80,
+                 source="libraries/open_source/newlib/signal_reg.c", size=32),
+        ]
+        doc_partial = dict(self.doc, modules={"main": dict(self.module, matches=[self.link, one_match])})
+        doc_complete = dict(self.doc, modules={"main": dict(self.module, matches=[self.link, *both_matches])})
+        with patch.dict(objects.VERSIONS, test=self.spec):
+            rows_p, inc_p = objects.validated_rows("test", doc_partial, "source", {"main": self.rows},
+                                                   cross_donors={}, regional_donors=reg)
+            rows_c, inc_c = objects.validated_rows("test", doc_complete, "source", {"main": self.rows},
+                                                   cross_donors={}, regional_donors=reg)
+        self.assertEqual([r["status"] for r in rows_p["main"]], ["shared", "library"])
+        self.assertIn("libraries/open_source/newlib/signal_reg.c", inc_p)
+        self.assertNotIn("libraries/open_source/newlib/signal_reg.c", inc_c)
+
+        # External R_MIPS_32 relocations in .rodata.<fn> bind callback targets cleanly.
+        sl = objects.RoSlice(".rodata.fn", ".rodata.fn", bytes(8),
+                             ((0, "R_MIPS_32", "cb_a"), (4, "R_MIPS_32", "cb_b")))
+        fn = Function("fn", "src/fn.c", Path("fn.o"), bytes(32), [], b"", set())
+        fn.ro_slices = (sl,)
+        data_blob = struct.pack("<II", 0x140100, 0x140200)
+        syms = {".rodata.fn": 0x200000}
+        self.assertTrue(objects.rodata_matches(fn, 0x100100, syms, data_blob, 0x200000))
+        self.assertEqual((syms["cb_a"], syms["cb_b"]), (0x140100, 0x140200))
+
+
 if __name__ == "__main__":
     unittest.main()

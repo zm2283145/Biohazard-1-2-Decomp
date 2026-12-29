@@ -3,6 +3,14 @@
 #include "drawlist.h"
 #include "options.h"
 
+#ifdef VERSION_F1_PAL
+/* Sets both the width and height of the characters on the current text draw list. */
+void set_font_square_size(s32 size) {
+    gTextDrawList->size = size;
+    gTextDrawList->height = size;
+}
+#endif
+
 /* Sets the width of the characters and their height, on the list that text goes to now. */
 void set_font_width_and_height(s32 width, s32 height) {
     gTextDrawList->size = width;

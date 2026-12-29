@@ -15,7 +15,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | Function | What it does |
 |---|---|
 | `load_archive_pictures_to_memory` |  |
-| `localize_file_name` | Puts the language's suffix in front of a file name's extension |
 
 ### [helpers_own1_f2.c](helpers_own1_f2.c)
 
@@ -71,7 +70,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `release_system_block` | Frees a block of the system allocator |
 | `forward_analog_select_switch` | Stores the setting that fixes the analog mode (calls tarPADFixedAnalogSelectSwitch) |
 | `signal_semaphore_from_interrupt` | Signals a semaphore from an interrupt callback |
-| `tick_sync_counter` | Asks for the display swap (D_00281E10), or, while the delay D_0024AC1C runs, counts that down instead |
+| `tick_sync_counter` | Asks for the display swap, or, while the delay D_0024AC1C runs, counts that down instead |
 | `open_archive_member_by_name` | Opens an archive member by name in one of two archives and returns its handle, or 0 when it is not found |
 | `reset_session_state` | Clears the options and session state (0x100 bytes from gOptions) and the heap checkpoints |
 | `release_room_resources` | Releases the room's models, motions and cached resources, including overlay 2's groups when it is loaded |
@@ -172,7 +171,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `draw_fade_overlay` | Draws the full-screen fade in its colour with its level as the alpha, when it is shown and not zero (File 1's LevelFade_Draw) |
 | `draw_brightness_overlay` | The brightness option: above 0x80 the screen is brightened (added white, alpha level - 0x80), below it darkened (black, alpha (0x80 - level) \* 2); 0x80 draws ... |
 | `draw_screen_effects_f2` | The frame's screen effects (File 1's Fade_DrawFullAndArea): clears the screen to black, draws the fade to black when the first option is 0, then the coloured ... |
-| `draw_save_yes_no_choice_no_shadow` | The save screen's yes/no choice drawn without the text's shadow, for mode 4 |
 | `draw_save_yes_no_choice` | Draws the save screen's yes/no choice, the chosen one in red (File 1's draw_yes_no_choice), after the string D_00243830 or D_00243838 |
 | `load_next_timed_text` | Loads the next entry of a menu's list: its two numbers, and up to two of its message strings |
 | `func_001C2930` | Runs the timed message list one frame: waits for the entry's start frame, shows its lines until its end frame, then loads the next one |

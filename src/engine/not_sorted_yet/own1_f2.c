@@ -21,7 +21,7 @@ void load_overlay(s32 id);
 #endif
 extern s32 D_0024AD48;
 extern s32 D_0024ADC0;
-extern s32 D_00281E10[];
+extern struct { u8 pad0[0x60]; s32 swapRequest; } flPs2State;
 extern s32 D_002F8894[];
 extern s32 gSystemSave[];
 extern s32 gSavedOptions[];
@@ -119,11 +119,11 @@ void signal_semaphore_from_interrupt(s32 sema) {
     iSignalSema(sema);
 }
 
-/* Asks for the display swap (D_00281E10), or, while the delay D_0024AC1C runs, counts that down instead.
+/* Asks for the display swap, or, while the delay D_0024AC1C runs, counts that down instead.
    File 2 only. */
 void tick_sync_counter(void) {
     if (D_0024AC1C == 0) {
-        D_00281E10[0] = 1;
+        flPs2State.swapRequest = 1;
         return;
     }
     D_0024AC1C -= 1;

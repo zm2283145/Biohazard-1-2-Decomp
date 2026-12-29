@@ -151,12 +151,12 @@ void go_to_network_screens(void) {
     request_overlays(3, OVL_ONLINE);
 }
 
-/* Goes to the network screens through their other task, with overlays 3 and 7.
+/* Goes to the network screens through their other task, with NETWK and the online game overlay.
    File 1 only. */
 void go_to_network_screens_second_task(void) {
     get_session_mode_byte();
     replace_resident_callback_slot(D_599730, 4);
-    request_overlays(3, 7);
+    request_overlays(3, OVL_ONLINE);
 }
 
 /* Returns the flag that holds back all tasks but those in slots 13-15.

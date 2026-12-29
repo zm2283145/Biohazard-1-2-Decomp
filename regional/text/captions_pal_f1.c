@@ -188,3 +188,257 @@ void draw_controller_notice(void) {
     }
     set_active_font_no_shadow(0);
 }
+
+/* Per-language string and table getters for PAL File 1. */
+extern char **gPalInteractionPrompts[];
+extern char **gPalItemRejectionTexts[];
+extern char **gPalInventoryActionHelp[];
+extern char **gPalInventoryMenuLabels[];
+extern char **gPalYesNoLabels[];
+extern char **gPalDefaultCharacterNames[];
+extern char **gPalSecondCharacterNames[];
+extern char **gPalCardMessageGroups[];
+extern char **gPalModeAndDifficultyLabels[];
+extern char **gPalScenarioDescriptions[];
+extern char **gPalResultsHeadingGroups[];
+extern char **gPalRefreshRateTexts[];
+extern char **gPalLanguageScreenTexts[];
+extern char **gPalLanguageScreenHints[];
+extern char **gPalOptionsMenuTexts[];
+extern char **gPalButtonActionNames[];
+extern char **gPalButtonLayoutLists[];
+extern char **gPalBrightnessTexts[];
+extern char **gPalScreenAdjustTexts[];
+extern char **gPalSoundSettingsTexts[];
+extern char **gPalSaveLoadSettingsTexts[];
+extern char **gPalCostumeTypeNames[];
+extern char **gPalCharacterProfileTexts[];
+extern char **gPalSuspendedSavePrompts[];
+extern char **gPalDifficultyNames[];
+extern char **gPalPartnerModeNames[];
+extern char **gPalQuitGamePrompts[];
+extern char **gPalInGameButtonHints[];
+extern char **gPalInGameOptionsTexts[];
+extern char **gPalSaveGamePrompts[];
+extern char **gPalNoKeyGoalsTexts[];
+extern char **gPalPlayRecordTexts[];
+extern char **gPalScenarioRecordTexts[];
+extern char **gPalBattleRecordTexts[];
+extern char **gPalSpecialRecordTexts[];
+extern char **gPalSpecialItemRecordTexts[];
+extern char **gPalCollectionHeadingTexts[];
+extern char **gPalPlayRecordTabNames[];
+extern char **gPalScenarioHeadings[];
+extern char **gPalScenarioShortNames[];
+extern char **gPalViolenceWarningTexts[];
+extern char **gPalTitleCopyrightTexts[];
+
+/* Returns interaction prompt id in the current language. */
+char *get_interaction_prompt_string(s32 n) {
+    return gPalInteractionPrompts[gOptions.language][n];
+}
+
+/* Returns item-use rejection message id in the current language. */
+char *get_item_use_rejection_text_unchecked(s32 n) {
+    return gPalItemRejectionTexts[gOptions.language][n];
+}
+
+/* Returns inventory action help text n in the current language. */
+char *get_inventory_action_help_text_unchecked(s32 n) {
+    return gPalInventoryActionHelp[gOptions.language][n];
+}
+
+/* Returns inventory menu label n in the current language. */
+char *get_inventory_menu_label(s32 n) {
+    return gPalInventoryMenuLabels[gOptions.language][n];
+}
+
+/* Returns yes/no label n in the current language. */
+char *get_plain_yes_no_label_unchecked(s32 n) {
+    return gPalYesNoLabels[gOptions.language][n];
+}
+
+/* Returns default character name n in the current language. */
+char *get_default_character_name_unchecked(s32 n) {
+    return gPalDefaultCharacterNames[gOptions.language][n];
+}
+
+/* Returns entry n of the second character-name table in the current language. */
+char *get_scenario_name(s32 n) {
+    return gPalSecondCharacterNames[gOptions.language][n];
+}
+
+/* Returns memory-card message group id in the current language. */
+char *get_card_message_group(s32 n) {
+    return gPalCardMessageGroups[gOptions.language][n];
+}
+
+/* Returns mode or difficulty label n in the current language. */
+char *get_mode_and_difficulty_label(s32 n) {
+    return gPalModeAndDifficultyLabels[gOptions.language][n];
+}
+
+/* Returns scenario description line group n in the current language. */
+char *get_scenario_description_lines(s32 n) {
+    return gPalScenarioDescriptions[gOptions.language][n];
+}
+
+/* Returns results-screen heading group n in the current language. */
+char *get_results_heading_group(s32 n) {
+    return gPalResultsHeadingGroups[gOptions.language][n];
+}
+
+/* Returns the refresh-rate selector strings in the current language. */
+char **get_refresh_rate_text(void) {
+    return gPalRefreshRateTexts[gOptions.language];
+}
+
+/* Returns the language-selection labels in the current language. */
+char **get_language_screen_text(void) {
+    return gPalLanguageScreenTexts[gOptions.language];
+}
+
+/* Returns the language-selection prompt lines in the current language. */
+char **get_language_screen_hint(void) {
+    return gPalLanguageScreenHints[gOptions.language];
+}
+
+/* Returns the options menu labels in the current language. */
+char **get_options_menu_text(void) {
+    return gPalOptionsMenuTexts[gOptions.language];
+}
+
+/* Returns the controller button action names in the current language. */
+char **get_button_action_names(void) {
+    return gPalButtonActionNames[gOptions.language];
+}
+
+/* Returns the controller button layout tables in the current language. */
+char **get_button_layout_lists(void) {
+    return gPalButtonLayoutLists[gOptions.language];
+}
+
+/* Returns the brightness screen strings in the current language. */
+char **get_brightness_screen_text(void) {
+    return gPalBrightnessTexts[gOptions.language];
+}
+
+/* Returns the screen-position adjustment strings in the current language. */
+char **get_screen_adjust_text(void) {
+    return gPalScreenAdjustTexts[gOptions.language];
+}
+
+/* Returns the sound settings strings in the current language. */
+char **get_sound_settings_text(void) {
+    return gPalSoundSettingsTexts[gOptions.language];
+}
+
+/* Returns the save/load settings strings in the current language. */
+char **get_save_load_settings_text(void) {
+    return gPalSaveLoadSettingsTexts[gOptions.language];
+}
+
+/* Returns the character costume type labels in the current language. */
+char **get_costume_type_names(void) {
+    return gPalCostumeTypeNames[gOptions.language];
+}
+
+/* Returns the character select profile strings in the current language. */
+char **get_character_profile_text(void) {
+    return gPalCharacterProfileTexts[gOptions.language];
+}
+
+/* Returns the suspended-scenario load prompt strings in the current language. */
+char **get_suspended_save_prompt_text(void) {
+    return gPalSuspendedSavePrompts[gOptions.language];
+}
+
+/* Returns the difficulty level names in the current language. */
+char **get_difficulty_names(void) {
+    return gPalDifficultyNames[gOptions.language];
+}
+
+/* Returns the partner mode names in the current language. */
+char **get_partner_mode_names(void) {
+    return gPalPartnerModeNames[gOptions.language];
+}
+
+/* Returns the in-game quit confirmation strings in the current language. */
+char **func_1C1D40(void) {
+    return gPalQuitGamePrompts[gOptions.language];
+}
+
+/* Returns the in-game controller button hints in the current language. */
+char **get_button_hint_text(void) {
+    return gPalInGameButtonHints[gOptions.language];
+}
+
+/* Returns the in-game options screen labels in the current language. */
+char **get_in_game_options_text(void) {
+    return gPalInGameOptionsTexts[gOptions.language];
+}
+
+/* Returns the in-game save confirmation strings in the current language. */
+char **func_1C1DA0(void) {
+    return gPalSaveGamePrompts[gOptions.language];
+}
+
+/* Returns the empty key-goals notice in the current language. */
+char **get_no_key_goals_text(void) {
+    return gPalNoKeyGoalsTexts[gOptions.language];
+}
+
+/* Returns the general play-record strings in the current language. */
+char **get_play_record_text(void) {
+    return gPalPlayRecordTexts[gOptions.language];
+}
+
+/* Returns the scenario play-record strings in the current language. */
+char **get_scenario_record_text(void) {
+    return gPalScenarioRecordTexts[gOptions.language];
+}
+
+/* Returns the battle and coop play-record strings in the current language. */
+char **get_battle_record_text(void) {
+    return gPalBattleRecordTexts[gOptions.language];
+}
+
+/* Returns the special-achievement record strings in the current language. */
+char **get_special_record_text(void) {
+    return gPalSpecialRecordTexts[gOptions.language];
+}
+
+/* Returns the special-item record strings in the current language. */
+char **get_special_item_text(void) {
+    return gPalSpecialItemRecordTexts[gOptions.language];
+}
+
+/* Returns the collection screen heading strings in the current language. */
+char **get_collection_heading_text(void) {
+    return gPalCollectionHeadingTexts[gOptions.language];
+}
+
+/* Returns the play-record category tab names in the current language. */
+char **get_play_record_tab_names(void) {
+    return gPalPlayRecordTabNames[gOptions.language];
+}
+
+/* Returns scenario heading n in the current language. */
+char *get_scenario_heading(s32 n) {
+    return gPalScenarioHeadings[gOptions.language][n];
+}
+
+/* Returns padded scenario short name n in the current language. */
+char *get_scenario_short_name(s32 n) {
+    return gPalScenarioShortNames[gOptions.language][n];
+}
+
+/* Returns the boot violence-warning lines in the current language. */
+char **get_violence_warning_text(void) {
+    return gPalViolenceWarningTexts[gOptions.language];
+}
+
+/* Returns the title-screen copyright strings in the current language. */
+char **func_1B5D60(void) {
+    return gPalTitleCopyrightTexts[gOptions.language];
+}

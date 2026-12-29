@@ -19,7 +19,8 @@ import where  # noqa: E402
 
 TOPS = (folders.SRC, folders.LIBRARIES)
 CC = re.compile(r"\s*// cc:[^\n]*\n")                        # picks the compiler; has to stay the first line
-SIGN = re.compile(r"/\* (?:FILE [12] ONLY|BOTH GAMES) \| [^\n]* \*/\n")
+SIGN = re.compile(r"/\* (?:FILE [12] ONLY|BOTH GAMES|US AND PAL ONLY) \| [^\n]* \*/\n")
+SIGN_PROSE = {folders.REGIONAL: "US and PAL only"}
 NAMED = 5                                                    # functions named in a library file's row
 
 
@@ -114,7 +115,8 @@ def readme(here, titles, counts):
         for p in files:
             names = [f"`{n}`" for n, _ in functions(p)[0]]
             more = f" and {len(names) - NAMED} more" if len(names) > NAMED else ""
-            game = folders.SIGNS[folders.built_for(p)].capitalize()
+            whose = folders.built_for(p)
+            game = SIGN_PROSE.get(whose, folders.SIGNS[whose].capitalize())
             out.append(f"| [{p.name}]({p.name}) | {game} | {', '.join(names[:NAMED])}{more} |")
         out.append("")
     elif files:

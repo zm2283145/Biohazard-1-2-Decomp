@@ -94,6 +94,7 @@ Built into the main executable, NETDNAS.BIN, the disc check installer (File 2). 
 | [s_atan.c](s_atan.c) | Both games | `atan` |
 | [sf_atan_tables.c](sf_atan_tables.c) | Both games |  |
 | [sf_scalbn.c](sf_scalbn.c) | Both games |  |
+| [signal_reg.c](signal_reg.c) | US and PAL only | `_init_signal_r`, `_signal_r`, `_raise_r`, `__sigtramp_r`, `raise` and 5 more |
 | [sprintf.c](sprintf.c) | Both games | `_sprintf_r`, `sprintf` |
 | [sscanf_0_eofread.c](sscanf_0_eofread.c) | Both games | `eofread` |
 | [sscanf_0_sscanf.c](sscanf_0_sscanf.c) | Both games | `sscanf` |

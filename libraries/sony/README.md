@@ -20,7 +20,7 @@ Built into the main executable, NETWK.BIN, NETHTTP.BIN, NETDNAS.BIN, the disc ch
 | [libipu/](libipu) | The image processing unit | 7 |
 | [libkernl/](libkernl) | The PlayStation 2 kernel: threads, interrupts, modules, files | 301 |
 | [libmc/](libmc) | Memory cards | 10 |
-| [libmc2/](libmc2) | Memory cards, the second library, with its file system | 161 |
+| [libmc2/](libmc2) | Memory cards, the second library, with its file system | 171 |
 | [libmpeg/](libmpeg) | Sony's MPEG video | 132 |
 | [libnetcnfif/](libnetcnfif) |  | 38 |
 | [libpad2/](libpad2) | Controllers, the second library | 12 |
@@ -30,7 +30,7 @@ Built into the main executable, NETWK.BIN, NETHTTP.BIN, NETDNAS.BIN, the disc ch
 | [libvu0/](libvu0) | Vector maths on the vector unit | 64 |
 | [loadfile/](loadfile) | Loading modules | 2 |
 | [medius/](medius) | Sony's online game library | 1 |
-| [netgui/](netgui) | Sony's network settings screens and network configuration library (netcnfif) | 22 |
+| [netgui/](netgui) | Sony's network settings screens and network configuration library (netcnfif) | 30 |
 | [not_identified/](not_identified) | Sony code whose library nobody has worked out | 80 |
 
 ## Files here
