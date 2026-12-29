@@ -1128,10 +1128,19 @@ s32 run_network_start_steps(void) {
 /* Clears two steps of the network screens and marks the screens as ready.
    File 1 JP/US + File 2 only.
    Both games. */
+#ifdef VERSION_F1_US
+void set_active_font_render_flag(s32);
+void set_active_font_no_shadow(s32);
+#endif
 void ms_net_patch_set_init(void) {
     D_0068C749[0] = 0;
     D_0068C74A[0] = 0;
     gNetReadyFlag[0] = 1;
+#ifdef VERSION_F1_US
+    load_font_and_start_text_list(7);
+    set_active_font_render_flag(0);
+    set_active_font_no_shadow(1);
+#endif
 }
 
 #ifdef VERSION_F2
@@ -2564,6 +2573,19 @@ void Ncm_spr_D_MENU_set(s8 a, s8 b) {
    Both games. */
 // src: MH1 0x0026C640
 void Ncm_spr_CON_AN_set(s32 unused) {
+#ifdef VERSION_F1_US
+    if (unused == 0) {
+        net_common_w.parts |= 0x1000;
+    } else {
+        net_common_w.parts |= 0x10000000;
+    }
+    net_common_w.unk38[0] = 0;
+    net_common_w.unk38[1] = 0;
+    net_common_w.unk38[2] = 0;
+    net_common_w.unk38[3] = 0;
+    net_common_w.unk38[4] = 0;
+    net_common_w.unk38[5] = 0;
+#else
     net_common_w.unk38[0] = 0;
     net_common_w.unk38[1] = 0;
     net_common_w.unk38[2] = 0;
@@ -2571,6 +2593,7 @@ void Ncm_spr_CON_AN_set(s32 unused) {
     net_common_w.unk38[4] = 0;
     net_common_w.unk38[5] = 0;
     net_common_w.parts |= 0x1000;
+#endif
 }
 
 /* Shows the progress bar.

@@ -183,10 +183,18 @@ void Avatar_UpdateHangingBones(DrawObjFull *avatar) {
     s8 *bones;
 
     if (avatar->character == CHARACTER_CINDY && avatar->costume == 0) {
+#ifdef VERSION_F1_US
+        if (avatar->form == 1) {
+            bones = D_0023B410;
+        } else {
+            bones = D_0023B408;
+        }
+#else
         bones = D_0023B408;
         if (avatar->form == 1) {
             bones = D_0023B410;
         }
+#endif
         for (i = 0; i < 4; i++) {
             /* match: the bone table is stepped through as bytes (as an array of pointers the adds swap) */
             from[i] = *(FlBone **)&((Slot1468 *)avatar->model)->blockTable[bones[i] * 4];

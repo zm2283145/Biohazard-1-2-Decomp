@@ -247,7 +247,7 @@ void PlayRecord_FillPage(NetFrontWork *w) {
     s32 k;
     char *name;
 
-    st = (NetMiniData *)(gScreenWorkMem[0] + NET_MEM_SHOWN_INFO);
+    st = (NetMiniData *)(gScreenWorkMem[0] + F1_US(NET_MEM_SHOWN_INFO, 0xDD740));
     own = (NetMiniData *)((u8 *)w + NET_FRONT_MINI_DATA);
     w->unk97A = 0;
     row = (NetNameRow *)(gScreenWorkMem[0] + BY_GAME(0xDC688, 0xC7148));
@@ -635,13 +635,13 @@ void MemberList_DrawTexts(NetWidget *o) {
         length = strlen(line[1].text);
         sprintf(buf, BY_GAME(D_005FA5F8, f2_D_005F9080), D_00631CF4);
         draw_lobby_text(line[1].x + line[1].size / 2 * length, line[1].y, line[1].align, buf);
-        ui_draw_set_size(line[2].size);
-        ui_draw_set_color((s8)line[2].unk2);
-        draw_lobby_text(line[2].x, line[2].y, line[2].align, line[2].text);
+        ui_draw_set_size(line[F1_US(2, 1)].size);
+        ui_draw_set_color((s8)line[F1_US(2, 1)].unk2);
+        draw_lobby_text(line[F1_US(2, 1)].x, line[F1_US(2, 1)].y, line[F1_US(2, 1)].align, line[2].text);
         ui_draw_set_color(0x11);
         length = strlen(line[2].text);
         sprintf(buf, BY_GAME(D_005FA5F8, f2_D_005F9080), BY_GAME(D_00631CFC, D_00631B04));
-        draw_lobby_text(line[2].x + line[2].size / 2 * length, line[2].y, line[2].align, buf);
+        draw_lobby_text(line[F1_US(2, 1)].x + line[F1_US(2, 1)].size / 2 * length, line[F1_US(2, 1)].y, line[F1_US(2, 1)].align, buf);
         ui_draw_set_size(line[3].size);
         ui_draw_set_color((s8)line[3].unk2);
         draw_lobby_text(line[3].x, line[3].y, line[3].align, line[3].text);
@@ -698,9 +698,15 @@ void RoomDetail_DrawText(NetWidget *o) {
         ui_draw_set_color((s8)line[0].unk2);
         sprintf(buf, D_005FA620, (u16)gAnnexPlayerCount[0], line[0].text);
         draw_lobby_text(line[0].x, line[0].y, line[0].align, buf);
-        ui_draw_set_size(line[2].size);
-        ui_draw_set_color((s8)line[2].unk2);
-        draw_lobby_text(line[2].x, line[2].y + 1, line[2].align, *D_005DE2DC[0]);
+        ui_draw_set_size(line[F1_US(2, 1)].size);
+        ui_draw_set_color((s8)line[F1_US(2, 1)].unk2);
+        draw_lobby_text(line[F1_US(2, 1)].x, line[F1_US(2, 1)].y + 1, line[F1_US(2, 1)].align, *D_005DE2DC[0]);
+#ifdef VERSION_F1_US
+        ui_draw_set_color(0);
+        draw_lobby_text(0x4C, 0xC8, 0, *D_005DE248[0]);
+        ui_draw_set_color(0x11);
+        draw_lobby_text(0xBA, 0xC8, 0, D_00631CFC);
+#else
         ui_draw_set_size(0x14);
         ui_draw_set_color(0);
         draw_lobby_text(0x50, 0xC8, 0, *D_005DE248[0]);
@@ -710,24 +716,25 @@ void RoomDetail_DrawText(NetWidget *o) {
         draw_lobby_text(0xC4, 0xC8, 0, *D_005DE24C[0]);
         ui_draw_set_color(0x11);
         draw_lobby_text(0xEC, 0xC8, 0, D_00631CFC);
-        info = (NetMiniData *)(gScreenWorkMem[0] + NET_MEM_SHOWN_INFO);
+#endif
+        info = (NetMiniData *)(gScreenWorkMem[0] + F1_US(NET_MEM_SHOWN_INFO, 0xDD740));
         ui_draw_set_color(0);
         sprintf(buf, D_005FA630, *D_005DE260[0]);
-        draw_lobby_text(line[5].x, 0xC8, 0, buf);
+        draw_lobby_text(line[F1_US(5, 3)].x, 0xC8, 0, buf);
         ui_draw_set_color(0x15);
         length = strlen(buf);
         if (info->kind == 0) {
             sprintf(buf, D_005FA610, get_scenario_name(info->id), D_005DE358[info->sub]);
-            draw_lobby_text(line[5].x + line[5].size / 2 * length, 0xC8, 0, buf);
+            draw_lobby_text(line[F1_US(5, 3)].x + line[F1_US(5, 3)].size / 2 * length, 0xC8, 0, buf);
         } else {
             if ((k = lookup_id_to_index(info->id)) >= 0) {
                 if ((name = get_alternate_character_name(k)) != NULL) {
-                    draw_lobby_text(line[5].x + line[5].size / 2 * length, 0xC8, 0, name);
+                    draw_lobby_text(line[F1_US(5, 3)].x + line[F1_US(5, 3)].size / 2 * length, 0xC8, 0, name);
                 }
             }
         }
         ui_draw_set_size(0x10);
-        rec = (NetPlayerRec *)(gScreenWorkMem[0] + NET_MEM_SHOWN_REC);
+        rec = (NetPlayerRec *)(gScreenWorkMem[0] + F1_US(NET_MEM_SHOWN_REC, 0xDA648));
         if (rec->unk3 != 0) {
             for (i = 0; i < 5; i++) {
                 get_result_text_line((AQRESULT *)rec->unk20, D_0023C1C8 + i, buf);

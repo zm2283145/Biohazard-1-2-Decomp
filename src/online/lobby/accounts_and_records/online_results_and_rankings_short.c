@@ -101,7 +101,12 @@ s32 run_chat_line(void) {
                 }
                 break;
             case 1:
+#ifdef VERSION_F1_US
+                func_005A8E20(D_0062E778);
+                if (strlen(D_0062E778) != 0) {
+#else
                 if (func_005A8E20(D_0062E778) != 0 && strlen(D_0062E778) != 0) {
+#endif
                     SendChat();
                 }
                 D_0062E243[0] = 0;

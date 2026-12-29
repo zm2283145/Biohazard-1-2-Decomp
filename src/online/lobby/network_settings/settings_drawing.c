@@ -2950,6 +2950,26 @@ s16 yn_center_x(char *str, s32 w) {
     text = (u8 *)str;
     half = 0;
     full = 0;
+#ifdef VERSION_F1_US
+    for (i = 0; i < 512; i++) {
+        if (*text == 0) {
+            break;
+        }
+        if (*text >= 0xF0) {
+            text += 3;
+            full++;
+        } else if (*text >= 0xE0) {
+            text += 2;
+            full++;
+        } else if (*text >= 0xC0) {
+            text++;
+            half++;
+        } else {
+            half++;
+        }
+        text++;
+    }
+#else
     for (i = 0; i < 256; i++) {
         if (*text == 0) {
             break;
@@ -2962,6 +2982,7 @@ s16 yn_center_x(char *str, s32 w) {
         }
         text++;
     }
+#endif
     return (640 - w * full - w * half / 2) / 2;
 }
 
@@ -2970,7 +2991,29 @@ s16 yn_center_x(char *str, s32 w) {
    File 1 JP/US + File 2 only.
    Both games. */
 s32 Yn_Strlen(char *s) {
+#ifdef VERSION_F1_US
+    u8 *text = (u8 *)s;
+    s32 n = 0;
+    s32 i;
+
+    for (i = 0; i < 512; i++) {
+        if (*text == 0) {
+            break;
+        }
+        if (*text >= 0xF0) {
+            text += 3;
+        } else if (*text >= 0xE0) {
+            text += 2;
+        } else if (*text >= 0xC0) {
+            text++;
+        }
+        text++;
+        n++;
+    }
+    return n;
+#else
     return strlen(s);
+#endif
 }
 
 /* Copies src to dst for printing: doubles each % sign, keeps two-byte characters whole and, when src is over max

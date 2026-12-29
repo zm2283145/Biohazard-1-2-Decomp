@@ -919,8 +919,8 @@ void place_room_config_field_frames(NetWidget *w) {
     }
 }
 
-typedef struct { u8 unk0[0xC8]; s16 unkC8; s16 unkCA; u8 unkCC[0x3A8 - 0xCC]; } NetRoom3A8;
-typedef struct { u8 unk0[BY_GAME(0x2C40, 0x2E88)]; NetRoom3A8 rooms[8]; } NetRoomView;
+typedef struct { u8 unk0[0xC8]; s16 unkC8; s16 unkCA; u8 unkCC[sizeof(NetRoomRec) - 0xCC]; } NetRoom3A8;
+typedef struct { u8 unk0[BY_GAME(F1_US(0x2C40, 0x2E58), 0x2E88)]; NetRoom3A8 rooms[8]; } NetRoomView;
 
 /* The two arrows beside the room entry dialog's current line, fading in and out. On the questions the right arrow
    sits just past the line's text; a line with nothing to choose hides both. On the buttons below they show for the
@@ -1003,7 +1003,7 @@ void RoomEntry_PulseArrows(NetWidget *w) {
 void MemberIcon_Show(u8 *o) {
     NetRoom3A8 *r;
 
-    if (D_00630E54[*(s8 *)(o + 3) * 0x3A8] == 0) {
+    if (D_00630E54[*(s8 *)(o + 3) * sizeof(NetRoomRec)] == 0) {
         o[1] = 0;
     } else {
         o[1] = 1;
@@ -1059,7 +1059,7 @@ void RoomSummary_DrawTexts(s8 *w) {
         w[1] = 1;
     }
     if ((u8)w[2] == 1 && w[3] >= 0 && w[3] < 8) {
-        if (D_00630E54[w[3] * 0x3A8] == 0) {
+        if (D_00630E54[w[3] * sizeof(NetRoomRec)] == 0) {
             w[1] = 0;
         } else {
             w[1] = 1;
@@ -1116,8 +1116,10 @@ void RoomSummary_DrawTexts(s8 *w) {
         ui_draw_set_size(0x10);
         ui_draw_set_color(0x15);
         draw_lobby_text(0x48, 0x3C, 0, D_005DE258[0][0]);
+#ifndef VERSION_F1_US
         draw_lobby_text(0x130, 0x3C, 0, D_005DE25C[0][0]);
-        draw_lobby_text(0x1D8, 0x3C, 0, D_005DE260[0][0]);
+#endif
+        draw_lobby_text(F1_US(0x1D8, 0x172), 0x3C, 0, D_005DE260[0][0]);
         ui_draw_set_size(0x12);
         for (i = 0, j = 0; i < 4; i++) {
             /* match: the view moved on by i rooms (indexing rec[i] adds the array's offset too early) */
@@ -1127,19 +1129,21 @@ void RoomSummary_DrawTexts(s8 *w) {
                 ui_draw_set_color(0x11);
                 y2 = j * 0x1C + 0x56;
                 draw_lobby_text(0x48, y2, 0, buf);
+#ifndef VERSION_F1_US
                 sprintf(buf, D_005FA4B8, rec->rec[0].name);
                 ui_draw_set_color(0x10);
                 draw_lobby_text(0x130, y2, 0, buf);
+#endif
                 d = (NetMiniData *)rec->rec[0].info;
                 ui_draw_set_color(0);
                 if (d->kind == 0) {
                     sprintf(buf, D_005FA508, get_scenario_name(d->id), D_005DE358[d->sub]);
-                    draw_lobby_text(0x1F8, y2, 0, buf);
+                    draw_lobby_text(F1_US(0x1F8, 0x192), y2, 0, buf);
                 } else {
                     n = lookup_id_to_index(d->id);
                     if (n >= 0) {
                         if ((s = get_alternate_character_name(n)) != NULL) {
-                            draw_lobby_text(0x1F8, y2, 0, s);
+                            draw_lobby_text(F1_US(0x1F8, 0x192), y2, 0, s);
                         }
                     }
                 }
@@ -1186,7 +1190,7 @@ void RoomSummary_DrawTexts(s8 *w) {
     } else {
         ui_draw_set_color(0);
     }
-    draw_lobby_text(0x125, 0x16E, 0, D_005DE1F8[0][0]);
+    draw_lobby_text(F1_US(0x125, 0x113), 0x16E, 0, D_005DE1F8[0][0]);
 }
 
 /* Places a small picture after the chosen name on the room summary page; hidden when no name is chosen.

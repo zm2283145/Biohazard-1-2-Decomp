@@ -7,7 +7,7 @@
 
 /* a listed entry (0x30 bytes) */
 typedef struct {
-    char name[8];                   /* 0x0 */
+    char name[F1_US(8, 0x10)];                   /* 0x0 */
     char second[0x10];              /* 0x8 */
     s32 state;                      /* 0x18: picks the caption */
     u8 unk1C[0x30 - 0x1C];
@@ -63,7 +63,13 @@ void UserList_DrawLine(NetWidget *w) {
         ui_draw_set_size(0x12);
         ui_draw_set_color(0);
         sprintf(buf, D_005FA830, n + 1);
-        draw_lobby_text(w->x + 0x38, w->y + 7, 0, buf);
+        draw_lobby_text(w->x + F1_US(0x38, 0x21), w->y + 7, 0, buf);
+#ifdef VERSION_F1_US
+        ui_draw_set_color(0x10);
+        memset(buf, 0, 0x40);
+        memcpy(buf, D_006A7330[n].second, 0x10);
+        draw_lobby_text(w->x + 0x70, w->y + 7, 0, buf);
+#else
         ui_draw_set_size(0x12);
         ui_draw_set_color(0x10);
         memset(buf, 0, 0x40);
@@ -73,6 +79,7 @@ void UserList_DrawLine(NetWidget *w) {
         memset(buf, 0, 0x40);
         memcpy(buf, D_006A7330[n].second, 0x10);
         draw_lobby_text(w->x + 0xD8, w->y + 7, 0, buf);
+#endif
         len = (s16)strlen(buf); /* match: the length is its own local */
         x = w->x + 0xDE + len * 9;
         if (D_0062EB06[0] == w->unk3) {
