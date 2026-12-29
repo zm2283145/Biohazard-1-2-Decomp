@@ -7,6 +7,7 @@
 #include "capcom/texture.h"
 #include "capcom/heap.h"
 #include "netwk_ver.h"
+#include "netwk_ext_decls.h"
 
 extern s32 gOptionsWorkMemory[];
 void apply_saved_options(void);
@@ -278,9 +279,6 @@ s32 NetSettings_Unscramble(u16 *block) {
 /* Unscrambles the save data loaded into the work memory and copies its parts into the game's settings and caches; -1
    when the block is bad.
    File 1 only. */
-#ifdef VERSION_F1_US
-extern s8 D_us_00323AF7;
-#endif
 s32 NetSettings_Unpack(void) {
     u8 *block = (u8 *)(gOptionsWorkMemory[0] + 0x31F000);
     u8 *header = block + 8;
@@ -293,16 +291,22 @@ s32 NetSettings_Unpack(void) {
     apply_saved_options();
     gAutosaveOn[0] = ((s8 *)header)[0x18];
     gHasSuspendedGame[0] = ((s8 *)header)[0x19];
-#ifdef VERSION_F1_US    /* US File 1 keeps one more byte of the header */
-    D_us_00323AF7 = ((s8 *)header)[0x1A];
+#ifdef VERSION_F1_US_200 /* US File 1 v2.00 unpacks the suspended scenario byte and has no boot info */
+    gSuspendedGameUnk1B[0] = ((s8 *)header)[0x1B];
+#elif defined(VERSION_F1_US) /* US File 1 v1.01 unpacks the HDD file-source option */
+    gFilesFromHddOption[0] = ((s8 *)header)[0x1A];
 #endif
     memcpy(gSystemSave, data, 0x4234);
     if (gHasSuspendedGame[0] != 0) {
         memcpy(gSuspendedGame, data + 0x10000, 0x7000);
+#ifndef VERSION_F1_US_200
         memcpy(gBootInfo, data + 0x17000, 0x30);
+#endif
     } else {
         memset(gSuspendedGame, 0, 0x7000);
+#ifndef VERSION_F1_US_200
         memset(gBootInfo, 0, 0x30);
+#endif
     }
     memcpy(gUpdatePatch, data + 0x2FBC0, 0x8000);
     memcpy(gUpdatePatchInfo, data + 0x37BC0, 0x40);

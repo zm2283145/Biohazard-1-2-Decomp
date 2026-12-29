@@ -20,7 +20,7 @@ netwk,0x585DD0,SetSendStringData,regional/online/lobby_us_f1_packets.c
 netwk,0x585DE0,SetSendStringData2,regional/online/lobby_us_f1_packets.c
 netwk,0x585DF0,SetSendEncodeStringData,regional/online/lobby_us_f1_packets.c
 netwk,0x585E00,Write_Socket,regional/online/lobby_us_f1_packets.c
-netwk,0x586460,UsLobby_SetEntering,regional/online/lobby_us_f1.c
+netwk,0x586460,__cnet_KeepEntryFloorInfo,regional/online/lobby_us_f1.c
 netwk,0x5864B0,UsLobby_ClearPlace,regional/online/lobby_us_f1.c
 netwk,0x586500,__cnet_SetEntryFloorInfo,regional/online/lobby_us_f1.c
 netwk,0x586560,UsLobby_ReportResult,regional/online/lobby_us_f1.c
@@ -41,7 +41,7 @@ netwk,0x587170,UsLobby_OnLobbyExitToPlaza,regional/online/lobby_us_f1.c
 netwk,0x5871E0,cnLBS_LobbyExit,regional/online/lobby_us_f1.c
 netwk,0x5872B0,UsLobby_OnLobbyLeave,regional/online/lobby_us_f1.c
 netwk,0x587330,UsLobby_RequestLobbyLeave,regional/online/lobby_us_f1.c
-netwk,0x587420,UsLobby_GetRoomCount,regional/online/lobby_us_f1.c
+netwk,0x587420,Cnet_GetRoomCount,regional/online/lobby_us_f1.c
 netwk,0x587440,UsLobby_OnGameValue,regional/online/lobby_us_f1.c
 netwk,0x5875A0,LobbyReq_Level2Name,regional/online/lobby_us_f1.c
 netwk,0x5877A0,cnLBS_Read_RoomJoinInfo,regional/online/lobby_us_f1.c
@@ -67,7 +67,7 @@ netwk,0x5889F0,UsLobby_OnLobbyList,regional/online/lobby_us_f1.c
 netwk,0x588BF0,__cnet_bgProg_ReadLobbyAllocation,regional/online/lobby_us_f1.c
 netwk,0x588DF0,UsLobby_OnGameList,regional/online/lobby_us_f1.c
 netwk,0x589040,__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us_f1.c
-netwk,0x589230,UsLobby_GetLastNumber,regional/online/lobby_us_f1.c
+netwk,0x589230,cnLBS_Get_AllocationProgressCount,regional/online/lobby_us_f1.c
 netwk,0x589250,__cnet_bgProg_ReadRoomRule,regional/online/lobby_us_f1.c
 netwk,0x5893A0,UsLobby_OnGameCreated,regional/online/lobby_us_f1.c
 netwk,0x589450,__cnet_bgProg_RoomSetRule,regional/online/lobby_us_f1.c
@@ -765,13 +765,13 @@ netwk,0x584330,UsLobby_OnConnect,regional/online/lobby_us_f1.c
 netwk,0x5845E0,cnLBS_LoginLobbyServer,regional/online/lobby_us_f1.c
 netwk,0x584A30,UsLobby_Unused584A30,regional/online/lobby_us_f1.c
 netwk,0x584E00,cnLBS_Read_TopInformation,regional/online/lobby_us_f1.c
-netwk,0x584FC0,UsLobby_SetSettings,regional/online/lobby_us_f1.c
+netwk,0x584FC0,cnLBS_Set_BattleResult,regional/online/lobby_us_f1.c
 netwk,0x584FF0,cnLBS_Read_PersonalRecord,regional/online/lobby_us_f1.c
 netwk,0x585100,LobbyRecord_CopyPersonal,regional/online/lobby_us_f1.c
 netwk,0x5855D0,cnLBS_RecvData,regional/online/lobby_us_f1.c
 netwk,0x585C80,UsLobby_DisconnectStep,regional/online/lobby_us_f1.c
 netwk,0x586A10,UsLobby_GetLobbyCount,regional/online/lobby_us_f1.c
-netwk,0x586D10,UsLobby_GetLobbyStatus,regional/online/lobby_us_f1.c
+netwk,0x586D10,Cnet_GetLobbyStatusAt,regional/online/lobby_us_f1.c
 netwk,0x58AAF0,UsLobby_StartFind,regional/online/lobby_us_f1.c
 netwk,0x58ABA0,UsLobby_OnFoundWorld,regional/online/lobby_us_f1.c
 netwk,0x58AC20,UsLobby_OnFoundGame,regional/online/lobby_us_f1.c
@@ -862,7 +862,6 @@ main,0x1B0480,update_loading_screen,regional/files_and_disc/online_loading_us.c
 main,0x2B8470,gLoadingLocked,
 main,0x2B8478,gLoadingOnline,
 main,0x2B8480,gLoadingNoPicture,
-main,0x323AF7,D_us_00323AF7,
 main,0x1B4A20,release_big_font,regional/text/big_font_us_f1.c
 main,0x1B4A60,load_big_font,regional/text/big_font_us_f1.c
 main,0x1AA270,read_room_archive_file,regional/files_and_disc/overlays_f1.c

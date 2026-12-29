@@ -99,6 +99,7 @@ extern u8 D_00760618[];
 extern u8 D_00760619[];
 extern s8 D_008B90A3[];
 extern u8 gFilesFromHddOption[];
+extern u8 gSuspendedGameUnk1B[];
 extern u8 gGamePlayerNo[];
 extern u8 gRoomVariant[];
 extern s32 gScriptIfDepth[];
