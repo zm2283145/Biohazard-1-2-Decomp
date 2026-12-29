@@ -33,6 +33,12 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
     log->unkEB2[log->next] = b;
     log->unkEE4[log->next] = c;
     log->unkF16[log->next] = d;
+#ifdef VERSION_F1_US
+    width = strlen(name) + 1 + strlen(text);
+    room = 0x46 - (strlen(name) + 1);
+    if (width > 0x46) {
+        n = 0;
+#else
     if (*from != 0) {
         width = strlen(name) + 7 + strlen(text);
         room = 0x40 - (strlen(name) + 0xD);
@@ -42,6 +48,7 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
     }
     n = 0;
     if (width > 0x40) {
+#endif
         do {
             if (IsLead0(*text)) {
                 if (n + 1 >= room) {

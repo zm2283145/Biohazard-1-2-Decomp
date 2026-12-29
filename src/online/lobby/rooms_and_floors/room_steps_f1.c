@@ -13,7 +13,21 @@
 #include "netwk_ext_decls.h"
 #include "lobby_rooms_and_floors_f1_decls.h"
 #include "options.h"
+#ifdef VERSION_F1_US
+#define SavedMember SavedMember_Jp
+#define tmp_friend_data tmp_friend_data_Jp
+#define D_005FF530 D_005FF530_Jp
+#endif
 #include "room_steps_f1_decls.h"
+#ifdef VERSION_F1_US
+#undef SavedMember
+#undef tmp_friend_data
+#undef D_005FF530
+typedef struct { char id[NET_ID_LEN]; char name[0x10]; u8 unk18[0x18]; } SavedMember;
+extern SavedMember tmp_friend_data[];
+extern SavedMember D_005FF530;
+extern u8 gRoomMembers[];
+#endif
 
 void cnLBS_Read_RoomMemberList(u8, void (*)());
 void Lobby_AskRoomTimeLeft(u16, void (*)());
@@ -64,6 +78,18 @@ void Room_RequestLists(void) {
     NetFront_ResetBackground((u8 *)gNetFront);
     D_0062E684[0] = 0;
     D_0062E682[0] = 0;
+#ifdef VERSION_F1_US
+    D_0062EB7D[0] = 1;
+    D_0062E680[0] = 1;
+    memset(gRoomMembers, 0, 4 * sizeof(NetRoomRec));
+    gRoomRestTime[0] = 0;
+    D_0062EB84[0] = 0x3C;
+    D_0062EB88[0] = 0x14;
+    D_0062EB7F[0] = 0;
+    id = gLobbyFloor[0];
+    Lobby_AskRoomTimeLeft(id, handle_room_count_answer);
+    cnLBS_Read_MatchEntryJoinUser(id, MatchEntry_TakeJoinAnswer);
+#else
     D_0062EB7D[0] = 1;
     D_0062EB84[0] = 0x3C;
     D_0062EB88[0] = 0x14;
@@ -75,6 +101,7 @@ void Room_RequestLists(void) {
     LobbyReq_Level2Name(id, RoomMembers_TakeAnswer);
     Lobby_AskRoomTimeLeft(id, handle_room_count_answer);
     cnLBS_Read_MatchEntryJoinUser(id, MatchEntry_TakeJoinAnswer);
+#endif
 }
 
 /* Picks the room to enter by itself: a waiting room (state 3) with the chosen scenario's bits whose mark (attribute
@@ -169,9 +196,9 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         w[0x43C] = 1;
         m->wait = 0x10;
         create_modal_with_payload(0x3C, &w[0x43C], &tmp_friend_data[m->top + m->cursor]);
-        memset(w + 0xE6C, 0, 0x9D);
-        strncpy((char *)w + 0xE6D, tmp_friend_data[m->top + m->cursor].id, 8);
-        strncpy((char *)w + 0xE75, tmp_friend_data[m->top + m->cursor].name, 0x10);
+        memset(w + F1_US(0xE6C, 0xEB4), 0, sizeof(NetMailLine));
+        strncpy((char *)w + F1_US(0xE6D, 0xEB5), tmp_friend_data[m->top + m->cursor].id, NET_ID_LEN);
+        strncpy((char *)w + F1_US(0xE75, 0xEC5), tmp_friend_data[m->top + m->cursor].name, 0x10);
         break;
     case 1:
         if (--m->wait <= 0) {
@@ -213,8 +240,8 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         /* match: the row and the one after it as two locals (in one expression the sum adds the other way) */
         pos = m->top + m->cursor;
         next = pos + 1;
-        memcpy(&tmp_friend_data[pos], &tmp_friend_data[next], (0x32 - next) * 0x30);
-        memset(&D_005FF530, 0, 0x30);
+        memcpy(&tmp_friend_data[pos], &tmp_friend_data[next], (0x32 - next) * NET_FRIEND_SIZE);
+        memset(&D_005FF530, 0, NET_FRIEND_SIZE);
         m->sub++;
         w[0x456] = 0;
         copy_temp_friends_to_cnfile();

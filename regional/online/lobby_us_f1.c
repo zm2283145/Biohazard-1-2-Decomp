@@ -178,6 +178,18 @@ extern u32 gUsGameCount;                        /* 0x643D48 */
 int Snap_RequestGameList(int connection, int world, void *done);   /* the main executable, 0x1E2FA8 */
 void UsLobby_OnGameList();                      /* 0x588DF0 */
 
+#ifndef VERSION_F2
+/* US File 1 already matches these five functions from the Japanese lobby client sources; give their local copies the
+   same names so tools/region_only.py checks their bytes without counting them twice. */
+#define UsLobby_SetEntering __cnet_KeepEntryFloorInfo
+#define UsLobby_GetRoomCount Cnet_GetRoomCount
+#define UsLobby_GetLastNumber cnLBS_Get_AllocationProgressCount
+#define UsLobby_SetSettings cnLBS_Set_BattleResult
+#define UsLobby_GetLobbyStatus Cnet_GetLobbyStatusAt
+#define UsLobby_GetLobbyCount Cnet_GetLobbyCount
+#define UsAnnex_GetPlayerCount Room_GetRestTime
+#endif
+
 /* Notes which place is being entered at one level. */
 static void UsLobby_SetEntering(int level, int place) {
     switch (level & 0xFF) {
@@ -501,7 +513,7 @@ void UsLobby_OnLobbyList(UsResult *result, UsPlaceList *list) {
     int count;
     int i;
     int n;
-    int j;
+    CNET_PIECE *lp;
     int k;
     int len;
 
@@ -519,15 +531,15 @@ void UsLobby_OnLobbyList(UsResult *result, UsPlaceList *list) {
                 k = n - 1;
                 if (0 <= k && k < 100) {
                     strcpy(UsSys.lobbyWorlds[k].name, place->name);
-                    j = n - 1;
                     UsSys.lobbyWorlds[k].id = place->id;
+                    lp = &CnetSys_w.lobby[n - 1];
                     UsSys.lobbyWorlds[k].players = place->players;
                     UsSys.lobbyWorlds[k].unk18 = place->unk18;
                     UsSys.lobbyWorlds[k].unk14 = place->unk14;
                     UsSys.lobbyWorlds[k].unk1C = place->unk1C;
-                    CnetSys_w.lobby[j].id = n;
-                    CnetSys_w.lobby[j].status = 3;
-                    CnetSys_w.lobby[j].ja = place->players;
+                    lp->id = n;
+                    lp->status = 3;
+                    lp->ja = place->players;
                 }
                 gUsLobbyCount++;
             }
@@ -1957,15 +1969,9 @@ void UsLobby_OnRoomEntry(UsResult *result, UsRefusal *refusal) {
     if (result->status == 0) {
         CnetSys_w.rres = 0;
         __cnet_SetEntryFloorInfo(2);
-#ifdef VERSION_F2
         gUsGameState = 1;
         gUsRoomCountdown = 150;
         gUsRoomEntered = 1;
-#else
-        gUsRoomCountdown = 150;
-        gUsGameState = 1;
-        gUsRoomEntered = 1;
-#endif
     } else if (result->status == 0x27) {
         CnetSys_w.rres = -1;
         if (refusal->reason == 15) {
@@ -4568,8 +4574,9 @@ void UsLobby_OnPlayerLeft(int unused, s32 *who) {
 void UsLobby_OnPlayerLeft(int unused, s32 *who) {
     u32 code;
     int i;
+    UsCnetMember *p;
+    UsCnet *m;
     int n;
-    int m;
 
     US_ANSWERED();
     memset(&gUsNewMember, 0, 0x114);
@@ -4604,11 +4611,12 @@ void UsLobby_OnPlayerLeft(int unused, s32 *who) {
         }
     } else {
         for (i = 0; i < 4; i++) {
-            m = (int)&gUsCnet + i * 0x118;
-            UsFront_59A7A0(m + 0x31F2, (s32 *)&code);
+            m = (UsCnet *)((u8 *)&gUsCnet + i * 0x118);
+            p = m->members;
+            UsFront_59A7A0((int)p, (s32 *)&code);
             if (code == *who) {
-                strncpy(gUsNewMember.id, ((UsCnetMember *)(m + 0x31F2))->id, 0x10);
-                memset((UsCnetMember *)(m + 0x31F2), 0, 0x118);
+                strncpy(gUsNewMember.id, m->members[0].id, 0x10);
+                memset(p, 0, 0x118);
                 CnetSys_w.rres = 0;
                 CnetSys_w.rcat = 0x10;
                 _cnet_Return_CallBack(0x25);

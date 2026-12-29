@@ -250,6 +250,7 @@ void func_005ABAB0(NetWidget *o) {
             ui_draw_set_color((s8)line[0].unk2);
             sprintf(buf, D_005FA380, D_0062DB5E[0], line[0].text);
             draw_lobby_text(line[0].x, line[0].y, line[0].align, buf);
+#ifndef VERSION_F1_US
             ui_draw_set_size(line[1].size);
             ui_draw_set_color((s8)line[1].unk2);
             count = D_0062EBB0[0];
@@ -260,6 +261,7 @@ void func_005ABAB0(NetWidget *o) {
             }
             sprintf(buf, D_005FA388, marked, i);
             draw_lobby_text(line[1].x, line[1].y, line[1].align, buf);
+#endif
             func_005A8650(0);
         } else if ((u8)(s32)kind == 1) {
             if (gChatFocus[0] != 0) {

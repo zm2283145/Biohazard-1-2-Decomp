@@ -6806,6 +6806,7 @@ s32 wait_for_fade_then_advance(u8 *w) {
 s32 Browser_RunFrame(void);
 void close_browser_and_restore_font(void);
 void set_active_font_render_flag(s32);
+void Screen_GfxReset(void);
 
 #ifdef VERSION_F2
 void LobbyPage_RequestReload(void);
@@ -6837,8 +6838,10 @@ s32 func_00541180(NetFrontWork *w) {
         break;
     case 1:
     case -1:
+#ifdef VERSION_F1_US
+        Screen_GfxReset();
+#else
         close_browser_and_restore_font();
-#ifndef VERSION_F1_US   /* US File 1 leaves the flag alone */
         set_active_font_render_flag(1);
 #endif
         w->unk963++;

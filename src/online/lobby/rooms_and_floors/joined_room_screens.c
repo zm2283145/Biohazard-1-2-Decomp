@@ -9,6 +9,7 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+#include "netwk_ext_decls.h"
 extern u8 D_005FFF94[];
 extern u8 gNetAreaList[];
 
@@ -737,11 +738,19 @@ void cnLBS_Read_TimingValue(void (*)());
 void Room_RequestTiming(s8 *w) {
     switch (w[0xF]) {
     case 0:
+#ifdef VERSION_F1_US
+        w[0xF]++;
+        memset((u8 *)(gScreenWorkMem[0] + 0xD8588), 0, 4 * sizeof(NetPlayerRec));
+        start_request_timeout();
+        w[0x42B] = 0x20;
+        cnLBS_Read_TimingValue(handle_timing_value_answer);
+#else
         start_request_timeout();
         w[0x42B] = BY_GAME(0x20, 0x21);
         cnLBS_Read_TimingValue(handle_timing_value_answer);
         w[0xF]++;
         memset((u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048)), 0, sizeof(u8[0x2080]));
+#endif
         break;
     case 1:
         wait_request_or_leave();
@@ -847,9 +856,12 @@ void complete_handoff_exit(CNET_RES_IN(res)) {
 /* Answer to the awaited request (number 0x21 in File 1, 0x22 in File 2): opens the next screen (File 2: the plaza
    list).
    File 1 only. */
-void complete_handoff_exit(CNET_RES res) {
+void complete_handoff_exit(CNET_RES_IN(res)) {
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x21) {
         gNetFrontAwaitedRequest[0] = 0;
+#ifdef VERSION_F1_US
+        clear_stored_session_data();
+#endif
         reset_screen_object_and_close_keyboard(gNetFront);
     }
 }

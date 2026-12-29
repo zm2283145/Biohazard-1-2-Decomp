@@ -454,6 +454,26 @@ void Link_Follow(s32 i) {
     if (strlen(PAGE_OBJ(i)->s1) == 0) {
         return;
     }
+#ifdef VERSION_F1_US
+    if (memcmp(PAGE_OBJ(i)->s1, "AMUSA_MENU_BACK", strlen("AMUSA_MENU_BACK")) == 0) {
+        if (gBrowserState->page == PAGE_LOAD_IMAGES) {
+            To_ReqCancelWait(0xB);
+            return;
+        }
+        bs_end_type = 1;
+        To_QuitMain_Init(0);
+        return;
+    }
+    if (memcmp(PAGE_OBJ(i)->s1, "AMUSA_GAME_BACK", strlen("AMUSA_GAME_BACK")) == 0) {
+        if (gBrowserState->page == PAGE_LOAD_IMAGES) {
+            To_ReqCancelWait(0xC);
+            return;
+        }
+        bs_end_type = 2;
+        To_QuitMain_Init(0);
+        return;
+    }
+#endif
     if (memcmp(PAGE_OBJ(i)->s1, gLinkExit, strlen(gLinkExit)) == 0) {
         if (gBrowserState->page == PAGE_LOAD_IMAGES) {
             return;

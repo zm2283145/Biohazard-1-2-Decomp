@@ -48,11 +48,11 @@ typedef struct {
     u8 unk_0x457[NSW(0x534, 0x548, 0x550) - BY_GAME(0x457, 0x45B)];
     s32 unk_0x534;                  /* 0x534 / 0x548 / 0x550 */
     s32 unk_0x538;                  /* 0x538 / 0x54C / 0x554 */
-    u8 unk_0x53C[NSW(0x5C8, 0x5E4, 0x5EC) - NSW(0x53C, 0x550, 0x558)];
-    char screenText[NSW(0x4BF0 - 0x5C8, 0x4E38 - 0x5E4, 0x4092 - 0x5EC)]; /* 0x5C8 / 0x5E4 / 0x5EC: the message screen's text */
+    u8 unk_0x53C[BY_GAME(F1_US(0x5C8, 0x5D0), F2_WEST(0x5E4, 0x5EC)) - NSW(0x53C, 0x550, 0x558)];
+    char screenText[BY_GAME(F1_US(0x4BF0 - 0x5C8, 0x3E2A - 0x5D0), F2_WEST(0x4E38 - 0x5E4, 0x4092 - 0x5EC))]; /* 0x5C8 / 0x5E4 / 0x5EC: the message screen's text */
     u8 level;                       /* 0x4BF0 / 0x4E38 / 0x4092: the top information's level */
     u8 unk_0x4BF1[3];
-    char message[NSW(0xA578 - 0x4BF4, 0x66AC - 0x4E3C, 0x5190 - 0x4096)]; /* 0x4BF4 / 0x4E3C / 0x4096: the top information */
+    char message[BY_GAME(F1_US(0xA578 - 0x4BF4, 0x4F28 - 0x3E2E), F2_WEST(0x66AC - 0x4E3C, 0x5190 - 0x4096))]; /* 0x4BF4 / 0x4E3C / 0x4096: the top information */
     u8 warnLevel;                   /* 0xA578 / 0x66AC / 0x5190: the login warning's level (test_notice_priority) */
     u8 unk_0xA579;
     u16 warnWait;                   /* 0xA57A / 0x66AE / 0x5192: seconds before the warning can be closed */
@@ -289,7 +289,7 @@ void LoginWarning_RunStep(NetSessionTextWork *w) {
                 }
             }
         } else {
-            if (input_pressed(F2_WEST(0x20, 0x10)) != 0) {
+            if (input_pressed(US_F1(0x10, 0x20)) != 0) {
                 w->step++;
                 request_bank12_sound_by_event(1);
             }
@@ -297,7 +297,7 @@ void LoginWarning_RunStep(NetSessionTextWork *w) {
 #ifdef VERSION_F2
             ui_draw_set_size(0x14);
 #endif
-            draw_lobby_text(F2_WEST(0xD2, 0xA0), 0x160, 2, gPressCircleText);
+            draw_lobby_text(US_F1(0xA0, 0xD2), 0x160, 2, gPressCircleText);
         }
         break;
     case 5:
@@ -328,7 +328,7 @@ void LobbyPatch_RunStep(s8 *w) {
     case 0:
         w[0xF]++;
         w[BY_GAME(0x456, 0x45A)] = 0;
-        cnLBS_Get_PatchInformation(w + BY_GAME(0xB898, F2_WEST(0x79D8, 0x54C0)));
+        cnLBS_Get_PatchInformation(w + BY_GAME(F1_US(0xB898, 0x524C), F2_WEST(0x79D8, 0x54C0)));
         ms_net_patch_set_init();
         fade_screen_out(0, 0xA);
         break;

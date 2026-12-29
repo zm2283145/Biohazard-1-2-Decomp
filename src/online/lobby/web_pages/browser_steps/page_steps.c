@@ -227,7 +227,7 @@ void Browser_StartFirstPage(void) {
     memset(gBrowserState->field3, 0, 0x11);
     gBrowserState->unk32 = 0;
     gBrowserState->menuReached = 0;
-#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+#if (defined(NETFRONT_REGIONAL) && defined(VERSION_F2)) || defined(VERSION_F1_US)
     strncpy((char *)gBrowserState->loginId, gDefaultLoginId, 0x10);
 #else
     strncpy((char *)gBrowserState->loginId, gDefaultLoginId, 0xA);

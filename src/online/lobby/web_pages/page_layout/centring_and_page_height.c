@@ -9,6 +9,9 @@
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
+#ifdef VERSION_F1_US
+#pragma optimize_for_size on
+#endif
 
 /* On the drawing pass, lowers the page's bottom to the pen's when that is further down.
    File 1 JP/US + File 2 only.

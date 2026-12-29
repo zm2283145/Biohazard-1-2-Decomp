@@ -35,6 +35,7 @@ void Browser_Start(u8 mode);
 s32 Browser_RunFrame(void);
 extern u8 *gBrowserState;
 void close_browser_and_restore_font(void);
+void Portal_CloseBrowser(void);
 char *strcpy(char *, const char *);
 void empty_adjacent_archive_startup_hook(void);
 void clr_set_work(void);
@@ -568,20 +569,25 @@ s32 open_portal_page(void) {
         switch (Browser_RunFrame()) {
         case 0:
             break;
+#ifdef VERSION_F1_US
+#define CLOSE_PORTAL_BROWSER() Portal_CloseBrowser()
+#else
+#define CLOSE_PORTAL_BROWSER() close_browser_and_restore_font()
+#endif
         case 1:
             if (gBrowserState[0x2E] == 0) {
                 gBrowserKeepAccount = 0;
-                close_browser_and_restore_font();
+                CLOSE_PORTAL_BROWSER();
                 result = 2;
             } else {
                 gBrowserKeepAccount = 1;
-                close_browser_and_restore_font();
+                CLOSE_PORTAL_BROWSER();
                 result = 1;
             }
             break;
         case -1:
             gBrowserKeepAccount = 0;
-            close_browser_and_restore_font();
+            CLOSE_PORTAL_BROWSER();
             result = -1;
             break;
         }

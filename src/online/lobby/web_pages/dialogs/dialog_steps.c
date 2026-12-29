@@ -33,7 +33,7 @@ void To_ReqCancelWait(s32);
 #define PAGE_CONFIRM() ((gBrowserWork->padPressed & BROWSER_PAD_CONFIRM) || lpSKey->usbKey == USB_KEY_ENTER)
 #define PAGE_CANCEL() ((gBrowserWork->padPressed & BROWSER_PAD_CANCEL) || lpSKey->usbKey == USB_KEY_ESCAPE)
 extern void (*gDialogModeSteps[])(void);
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
 /* start or Esc on a page with the menu and the pointer, no list open, the page in */
 #define PAGE_MENU_PRESSED(flags, page) \
     (((flags & PAGE_STYLE_CANCEL) >> 5) != 0 && (flags & PAGE_STYLE_POINTER) && gBrowserSub->listCount == 0 && \
@@ -297,7 +297,7 @@ void Dialog_PageStep(void) {
     if (!(gBrowserWork->padPressed & BROWSER_PAD_CONFIRM)) {
         Page_Navigate();
     }
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
     if (gBrowserSub->listCount == 0) {
         Page_ScrollInput();
     }
@@ -357,8 +357,12 @@ void Dialog_ChoiceStep(void) {
             }
             gBrowserWork->loginSave += (s8)(gBrowserState->pageKind * 10);
             gBrowserWork->errorKind = 0;
+#ifdef VERSION_F1_US
+            Dialog_ResetBoxState();
+#else
             gBrowserSub->dlgMode = BDLG_MODE_SAVE_LOGIN;
             gBrowserWork->keepLoginStep = 0;
+#endif
             return;
         }
         goto move;
@@ -597,7 +601,7 @@ void QuitPage_Run(void) {
                     return;
                 }
             }
-            bs_end_type = 0;
+            bs_end_type = F1_US(0, -1);
             To_QuitMain_Init(0);
             break;
         case 1:

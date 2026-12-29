@@ -31,10 +31,22 @@ void cnLbc_Set_NgServerId(void) {
    server again (func_005400D0 in File 1, menu_state3_step in File 2). The mail screens, the results and rankings
    screens and File 1's func_005BCE30 call it.
    Both games. */
+#ifdef VERSION_F1_US
+void clear_frame_callbacks(void);
+void register_unique_render_callback_up(void (*)(void));
+void draw_overlay_pool_and_avatars(void);
+#endif
 void Lobby_StartOver(void) {
     LobbyConnect_Reset();
     clear_overlay_callback_pool();
+#ifdef VERSION_F1_US
+    memset(gNetFront, 0, 0x6130);
+    gLobbyScreen[0] = 0;
+    clear_frame_callbacks();
+    register_unique_render_callback_up(draw_overlay_pool_and_avatars);
+#else
     memset(gNetFront, 0, BY_GAME(0xB8B4, 0x79F4));
     gLobbyScreen[0] = 3;
+#endif
     FrontEnd_ClearFade();
 }

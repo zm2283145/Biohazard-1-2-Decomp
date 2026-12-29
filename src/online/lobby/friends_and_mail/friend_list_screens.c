@@ -193,7 +193,7 @@ void update_unread_marker(s8 *w) {
     case 1:
         if (D_0062EBB0[0] > w[3]) {
             w[1] = 1;
-            if (D_0062EBB4[w[3] * F2_WEST(0x9D, 0xA5)] == 0) {
+            if (D_0062EBB4[w[3] * US_F1(0xA5, 0x9D)] == 0) {
                 *(s16 *)(w + 0x22) = BY_GAME(0x7A, 0x82);
             } else {
                 *(s16 *)(w + 0x22) = BY_GAME(0x7B, 0x83);
@@ -246,14 +246,15 @@ s32 FriendList_CountName(NetFriendRow *list, char *name) {
 
 /* Returns 0 when the name is among the 50 pending names or is our own name, otherwise 1.
    Both games. */
+extern char D_0062FC14[];
 s32 FriendList_IsNewName(char *name) {
     s32 i;
 
     for (i = 0; i < 50; i++) {
-        if (strncmp((char *)&D_006A7330[i] + F2_WEST(0, 0x10), name, F2_WEST(8, 0x10)) == 0) {
+        if (strncmp((char *)&D_006A7330[i] + NET_KEY_OFS, name, NET_KEY_LEN) == 0) {
             return 0;
         }
-        if (strcmp(D_0062FC0C, name) == 0) {
+        if (strcmp(F1_US(D_0062FC0C, D_0062FC14), name) == 0) {
             return 0;
         }
     }

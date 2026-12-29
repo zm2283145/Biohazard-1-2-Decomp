@@ -97,6 +97,13 @@ void PlayerSlot_DrawDetails(NetWidget *w) {
         }
         draw_big_text(buf, p->pos[0], p->pos[1], centred, 0x1C);
         ui_draw_set_size(0x10);
+#ifdef VERSION_F1_US
+        draw_big_text(v->match[w->unk3].unk288, p->pos[2], p->pos[3], centred, 0x10);
+        sprintf(buf, D_005FE690);
+        draw_big_text(buf, p->pos[4], p->pos[5], centred, 0x10);
+        sprintf(buf, D_005FE6A0, m->unk4);
+        draw_big_text(buf, p->pos[6], p->pos[7], centred, 0x10);
+#else
         sprintf(buf, v->match[w->unk3].name);
         draw_big_text(buf, p->pos[2], p->pos[3], centred, 0x10);
         Text_WidenToDoubleByte(v->match[w->unk3].unk288, buf);
@@ -105,6 +112,7 @@ void PlayerSlot_DrawDetails(NetWidget *w) {
         draw_big_text(buf, p->pos[6], p->pos[7], centred, 0x10);
         sprintf(buf, D_005FE6A0, m->unk4);
         draw_big_text(buf, p->pos[8], p->pos[9], centred, 0x10);
+#endif
         break;
     case 2:
         release_overlay_callback_record(w);

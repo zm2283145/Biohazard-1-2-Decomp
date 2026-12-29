@@ -593,6 +593,13 @@ s32 AccountFolder_RunMenu(s8 *screen, s8 *state) {
     case 0:
         cursor_nav_byte(&m->cursor, (u8)(*(s32 *)&D_0023C1DC - 1), 1);
         if (input_pressed(PAD_OK) != 0) {
+#ifdef VERSION_F1_US
+            m->step++;
+            D_008B90A3[0] = D_006A7CD0[m->cursor][0];
+            request_bank12_sound_by_event(1);
+            w->unk450 = 0;
+            m->wait = 8;
+#else
             if (atoi(gAccountTexts + D_006A7CD0[m->cursor][1] * 0x21 + 0x266C) != 0) {
                 m->step++;
                 D_008B90A3[0] = D_006A7CD0[m->cursor][0];
@@ -602,6 +609,7 @@ s32 AccountFolder_RunMenu(s8 *screen, s8 *state) {
             } else {
                 request_bank12_sound_by_event(2);
             }
+#endif
         } else if (input_pressed(PAD_BACK) != 0) {
             m->screen = 4;
             m->step = 0;
@@ -763,7 +771,7 @@ void AccountPage_Start(void) {
 }
 
 /* Ends the transfer: File 2 has one routine of its own (Screen_GfxReset) where File 1 makes two calls. */
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
 #define NET_END_TRANSFER() Screen_GfxReset()
 #else
 #define NET_END_TRANSFER() do { close_browser_and_restore_font(); set_active_font_render_flag(1); } while (0)

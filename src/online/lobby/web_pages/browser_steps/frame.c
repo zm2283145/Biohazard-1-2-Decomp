@@ -8,6 +8,7 @@
    function, see page_steps.c), Page_WaitPostThenLeave is page step 15 (see waiting_for_requests_to_end.c). */
 
 #include "capcom/types_4.h"
+#include "netwk_ext_decls.h"
 #include "netwk_browser.h"
 #include "web_pages.h"
 #include "capcom/browser.h"
@@ -67,8 +68,12 @@ void (*gBrowserEndSteps[4])(void) = {
 void close_browser_and_restore_font(void) {
     ImgCache_Clear();
     HttpTaskCleanup();
+#ifdef VERSION_F1_US
+    D_us_002B8480 = 0;
+#else
     gOptionsFontLoaded[0] = 0;
     load_font_and_start_text_list(7);
+#endif
 }
 
 /* On a request to leave the browser, once: cancels the requests and waits for them in a step picked by how far the page
