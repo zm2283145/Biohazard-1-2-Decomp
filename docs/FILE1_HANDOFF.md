@@ -14,23 +14,27 @@ change the Japanese build.
 
 ## Where things stand
 
-Figures from the regeneration on main at 9690897b, before batches 9 and 10 were counted:
+Figures staged on `main` on 2026-12-29 after merging the PAL/US File 1 offline, SDK, gameplay and `netwk` waves:
 
-| Disc | Matching | Total | Left |
-| --- | --- | --- | --- |
-| `SLUS_207.65_v1.01` | 14,055 | 14,613 | 558 |
-| `SLUS_207.65_v2.00` | 14,026 | 14,623 | 597 |
-| `SLES_515.89` | 9,586 | 9,880 | 294 |
+| Disc | Matching | Total | Left | Gameplay matching | Gameplay left |
+| --- | --- | --- | --- | --- | --- |
+| `SLUS_207.65_v1.01` | 14,399 (98.5%) | 14,613 | 214 | 4,529 (99.3%) | 30 |
+| `SLUS_207.65_v2.00` | 14,406 (98.5%) | 14,623 | 217 | 4,529 (99.3%) | 30 |
+| `SLES_515.89` | 9,761 (98.8%) | 9,880 | 119 | 4,484 (98.9%) | 48 |
 
-Batch 9 (22 US File 1 gameplay functions and small fixes) and batch 10 (about 175 functions of the US File 1 lobby
-program, `netwk`) are on main but not counted in that table. The counts move only when the data thread runs the
-regeneration (`tools/region_progress.py --stage-us --stage-pal` after the chain in `docs/CHECKS.md`). This thread
-never committed regenerated files.
+What landed since `f97cf195f`:
 
-What batch 10 covered in the US File 1 lobby: the front end screens, friends and mail, member lists, room making
-and joining, the joined room screens, the keyboard, the network settings screens, and the leave and game start
-steps. All of it was checked on `SLUS_207.65_v1.01` only. `SLUS_207.65_v2.00` shares most of that code, so the next
-regeneration should credit it there as well, but nobody has looked at v2.00's lobby differences on their own.
+- **PAL File 1 (`+72` functions, `191 -> 119` left)**: regional SDK donors (`signal_reg.c`, `mc2_async_reg.c`),
+  `_extensionAndUserData` external `.rodata` callback tables, 44 PAL `main` language/font helpers, 9 `GAME.BIN`
+  functions, 12 `DEMO.BIN` collection/records functions, 2 `SUBMAIN.BIN` functions (`Character_QueueHeldItemParts`,
+  `func_003479E0`) and 2 `SINGLE.BIN` functions (`draw_single_sprites`, `draw_results_note`). All 224 listed
+  regional-only entries on `SLES_515.89` verify (`0` unverified).
+- **US File 1 v1.01 (`+146` functions, `360 -> 214` left) and v2.00 (`+151` functions, `368 -> 217` left)**:
+  regional SDK donors (`signal_reg.c`, `mc2_async_reg.c`, `callback_reg.c`, `netifmc2_reg.c`), 9/10 `GAME.BIN`
+  functions (including `D_00239D7C` dual-address resolution in `not_sorted_yet_12.c`), 2 `SUBMAIN.BIN` functions,
+  `func_00552840` in `DEMO.BIN`, 3 `SINGLE.BIN` functions on v2.00 (`draw_results_note` and its corroborated
+  neighbours), and 126/127 `NETWK.BIN` shared and US-only lobby/network functions (`lobby_front_us_f1.c`,
+  `net_screens_us_f1.c`, `lobby_us_f1.c`, and shared `src/online/lobby/` fits).
 
 ## What is left
 
@@ -85,11 +89,12 @@ that address:
 These fit except for which register or stack slot the compiler chose, or a short run of reordered instructions.
 None has a known fix. All were tried with reordered locals, split expressions and temporaries.
 
-`Enemy_RunKnockbacks`, `Leechman_ChooseItemOrPlayer` (PAL), `script_op_give_partner_item`, `Map_DrawScreen`,
-`Placement_CreateRoomEnemies`, `draw_player_item_grid`, `func_006AA210`, `func_0069C4C0`,
-`draw_file_reader_page`, `get_item_name_text`, `TentacleTip_PickAttachNode`, `InteractionJob_Run` and
-`InteractionJob_QueueMarker`, `copy_controller_to_menu_input`, `func_005A1680`, `Char_GuardBlockFrontHit`,
-`draw_choice_cursor`, `GiantSpider_Init`, `draw_message_subtitle` (v2.00), `set_window_text_jp` (US).
+`Enemy_RunKnockbacks`, `Leechman_ChooseItemOrPlayer` (PAL), `Map_DrawScreen`,
+`Placement_CreateRoomEnemies`, `draw_player_item_grid`, `func_006AA210`,
+`get_item_name_text`, `TentacleTip_PickAttachNode`, `InteractionJob_QueueMarker`,
+`func_005A1680`, `Char_GuardBlockFrontHit`, `set_window_text_jp` (US).
+(`script_op_give_partner_item`, `func_0069C4C0`, `draw_file_reader_page`, `InteractionJob_Run`,
+`copy_controller_to_menu_input`, `draw_choice_cursor`, `GiantSpider_Init` and `draw_message_subtitle` now match.)
 
 What was learned:
 
@@ -156,14 +161,13 @@ Everything runs in the repository root with the Python environment active. The d
    `region_objects.py` stops with "stale JP progress metadata" when the staging steps were skipped.
    `region_only.py VERSION --diff` shows where a listed function differs from the disc.
 
-Results of the last full run on batch 10 (before the merge with the data linking):
+Results of the 2026-12-29 full 7-disc stage on `main`:
 
-- Link check: `SLES_515.89` 4,458 functions (164 resting on a lone reference), `SLUS_207.65_v1.01` 4,520 (149),
-  `SLUS_207.65_v2.00` 4,515 (152).
-- `region_only.py`: v1.01 515 verified and 9 not, v2.00 539 and 7, PAL 147 and 7. The entries not verified were
-  there before batch 10. Three of them: `UsLobby_GetLobbyStatus` (v1.01, its address is not the start of an
-  unmatched function), `UsLobby_OnPlayerLeft` (v2.00, differs at 0x5831BC), `measure_tagged_text_width` (PAL,
-  differs at 0x1AEB98).
+- `us_gameplay.py`: `SLES_515.89` 4,467 functions (149 resting on a lone reference), `SLUS_207.65_v1.01` 4,529 (148),
+  `SLUS_207.65_v2.00` 4,529 (149).
+- `region_only.py`: v1.01 574 verified and 2 not (`SnapOptions_Size`, `UsLobby_OnGameList`), v2.00 613 verified and
+  2 not (`SnapOptions_Size`, `UsLobby_OnGameList`), PAL 224 verified and 0 not (`measure_tagged_text_width`,
+  `UsLobby_GetLobbyStatus`, `UsLobby_OnRoomEntry`, `UsLobby_OnLobbyList` and `UsLobby_OnPlayerLeft` are resolved).
 
 ## How a lobby function was fitted
 

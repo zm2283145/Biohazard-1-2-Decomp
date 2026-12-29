@@ -2040,7 +2040,7 @@ address,size,name,source
 0x644060,28,convert_collision_header_to_type_bit,src/game/rooms/collision/collision.c
 0x644080,352,query_actor_rotated_probe_and_dynamic_two_bit_state_candidate,src/game/rooms/collision/collision.c
 0x6441e0,96,func_005F3370,src/game/rooms/collision/collision_f2.c
-0x644240,1712,,
+0x644240,1712,query_swept_sphere_grid_and_collect_contacts_candidate,src/game/rooms/collision/collision.c
 0x6448f0,2064,Coll_SphereVsTriangle,src/game/rooms/collision/collision.c
 0x645100,3888,,
 0x646030,652,Coll_PushOutVector,src/game/rooms/collision/collision.c

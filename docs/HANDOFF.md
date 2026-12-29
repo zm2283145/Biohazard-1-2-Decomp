@@ -37,9 +37,9 @@ File 2 (`SLPM_656.92`) links all `1,028,224 / 1,028,224` data bytes (`895,018` C
 bytes, `66,432` VU1 microprogram bytes, `50,340` linker alignment bytes and `5,957` verified unreferenced `unused_data`
 bytes). See [JP_DATA_LINKING_HANDOFF.md](JP_DATA_LINKING_HANDOFF.md).
 
-All five US and PAL discs are freshly recounted and staged in [PROGRESS.md](../PROGRESS.md) (`14,253 / 14,613` = `97.5%`
-on US File 1 v1.01, `14,255 / 14,623` = `97.5%` on US File 1 v2.00, `9,689 / 9,880` = `98.1%` on PAL File 1,
-`15,007 / 15,664` = `95.8%` on US File 2 and `14,079 / 15,293` = `92.1%` on PAL File 2), with zero lost functions across
+All five US and PAL discs are freshly recounted and staged in [PROGRESS.md](../PROGRESS.md) (`14,399 / 14,613` = `98.5%`
+on US File 1 v1.01, `14,406 / 14,623` = `98.5%` on US File 1 v2.00, `9,761 / 9,880` = `98.8%` on PAL File 1,
+`15,019 / 15,664` = `95.9%` on US File 2 and `14,088 / 15,293` = `92.1%` on PAL File 2), with zero lost functions across
 all five discs.
 
 ## What is left in the smaller programs
@@ -56,12 +56,11 @@ instructions that differ once the addresses are ignored.
 | `Shop_ApplyAndLeave` | `demo`: PAL File 2 0x5B7580 | Off by 6 at best |
 | `CollectionPicture_ZoomAboutCentre` | `demo`: PAL File 2 0x5AE480 | Off by 5 at best |
 | `MovieSubtitles_Tick` | `demo`: US File 2 0x599550 | Off by 10. The PAL version matches |
-| `run_select_state_machine` in `src/menus/title_screen/title.c` | `demo`: PAL File 1 0x53B6D0, US File 1 v2.00 0x582230 | PAL: right size, 143 registers. US v2.00: 124 bytes too long |
+| `run_select_state_machine` in `src/menus/title_screen/title.c` | `demo`: PAL File 1 0x53B6D0, US File 1 v1.01 0x582100, US File 1 v2.00 0x582230 | Right size on all three discs; saved-register assignment (`$s0..$s3`) differs |
 | ten more select and title functions | `demo`: US File 1 v2.00 0x586690, 0x5857E0, 0x586070, 0x583E40, 0x5744C0, 0x5847F0, 0x57F240, 0x581590, 0x57FCE0, 0x571190 | Not matched |
 | `choose_weighted_admitted_room_node` | `single`: PAL File 2 0x7E3140 | Three stack slots are in another order |
 | `build_movie_sprite_packet` in `src/engine/movies/movie.c` | `submain`: PAL File 2 0x3ABB80 | Not matched |
 | `func_00347D60` in `src/engine/drawing/ingame.c` | `submain`: PAL File 2 0x3B5F90 | Not matched |
-| `Character_QueueHeldItemParts` | `submain`: all five discs (US File 1 0x373F40, PAL File 1 0x334F40, US File 2 0x3906B0) | Not matched |
 | Sony's libhttp alarm handler, 120 bytes | `nethttp`: US File 1 0x6E5C58, US File 2 0x6F2C58, PAL File 2 0x11C5C58 | Looks like a twin of its neighbour. Not confirmed |
 
 `Collection_RunTask` fits US File 2's `demo` at 0x58E420, but may not count yet. That disc keeps second copies of two
@@ -75,18 +74,17 @@ In the main program:
 | `SnapOptions_Size` (`regional/network/snap_options.c`), four discs | Off by 3: the disc loads the count, doubles it, then loads it again. ee-gcc folds every form tried into one load first |
 | `App_OnList`, `App_OnPlayers` (`regional/network/app_client_f2.c`), US and PAL File 2 | `App_OnList` is off by 15. The disc stores `gAppServer.stopped = 1` before it loads anything from `gAppPlayers` |
 | `UsGame_ReadSettings2` (`regional/online/lobby_us_f1.c`), US and PAL File 2 | Listed, not matched |
-| `_extensionAndUserData`, PAL File 1 | Left for the change to `tools/us_gameplay.py` described in File 1's page |
 
-`UsLobby_OnRoomEntry`, `UsLobby_OnLobbyList`, `UsLobby_OnGameList` and `UsLobby_OnPlayerLeft` belong to File 1's page.
+`UsLobby_OnGameList` belongs to File 1's page (`UsLobby_OnRoomEntry`, `UsLobby_OnLobbyList` and `UsLobby_OnPlayerLeft`
+now match on both US File 1 discs). `_extensionAndUserData` on PAL File 1 and the `D_00239D7C` dual-address case in
+`src/game/not_sorted_yet/not_sorted_yet_12.c` (`spawn_linked_effects_72_73_74`, `tick_upward_falling_pose_work`) are
+also resolved and staged.
 
 The eleven functions that had dropped out before the recount are all restored across all five regional discs
 ([JP_DATA_LINKING_HANDOFF.md](JP_DATA_LINKING_HANDOFF.md)).
 
-Two questions were left open:
+One question remains open:
 
-- On both US File 1 discs, `spawn_linked_effects_72_73_74` and `tick_upward_falling_pose_work`
-  (`src/game/not_sorted_yet/not_sorted_yet_12.c`) use one name, `D_00239D7C`, for two addresses. It works on PAL. On US,
-  `tools/us_gameplay.py` picks one setting for the whole file and keeps the plain one. This was not tested further.
 - PAL File 1's game code inside the main program (0x1BEE80 to 0x1C4700) may recur in PAL File 2's main program. Nobody
   has checked.
 
