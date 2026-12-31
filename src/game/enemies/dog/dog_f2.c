@@ -16,6 +16,12 @@
 #include "actor_f2.h"
 
 extern EnemySet gEnemySets[];
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern s32 D_00249CB0[];
+#define DOG_SHADOW_DEF D_00249CB0[0]
+#else
+#define DOG_SHADOW_DEF (*(s32 *)0x249CB0)
+#endif
 extern void (*jtbl_0071C5D0[])(ActorD *a);
 extern void (*jtbl_0071C5F0[])(ActorD *a);
 extern void (*jtbl_0071C610[])(ActorD *a);
@@ -99,7 +105,7 @@ void Dog_RunHurtActionF2(ActorD *a) {
         a->unkCE5 = 0xFF;
         a->unkCE4 = 0xFF;
         a->unkCE7 = 0xFF;
-        a->shadowDef = *(s32 *)0x249CB0;
+        a->shadowDef = DOG_SHADOW_DEF;
     }
     jtbl_0071C5D0[a->act[1]](a);
 }
@@ -152,7 +158,7 @@ void Dog_RunDownActionF2(ActorD *a) {
         a->unkCE5 = 0xFF;
         a->unkCE4 = 0xFF;
         a->unkCE7 = 0xFF;
-        a->shadowDef = *(s32 *)0x249CB0;
+        a->shadowDef = DOG_SHADOW_DEF;
     }
     if (a->hp <= 0) {
         a->noHitTimer = 0xFF;
@@ -208,7 +214,7 @@ void Dog_RunHiddenActionF2(ActorD *a) {
         a->unkCE5 = 0xFF;
         a->unkCE4 = 0xFF;
         a->unkCE7 = 0xFF;
-        a->shadowDef = *(s32 *)0x249CB0;
+        a->shadowDef = DOG_SHADOW_DEF;
     }
     jtbl_0071C610[a->act[1]](a);
 }

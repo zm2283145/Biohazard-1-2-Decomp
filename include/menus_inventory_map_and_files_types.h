@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "ver.h"
+#include "menu_ver.h"
 
 /* A picture of the menu's textures. */
 typedef struct {
@@ -129,7 +130,7 @@ typedef struct {
     u8 pad4D;
     s8 unk4E;
     s8 unk4F;
-    u8 pad50[0x94 - 0x50];
+    u8 pad50[0x94 + INVCELL_EXTRA - 0x50];
     u8 *mark;           /* 0x94: bit 0 of its third byte marks the cell */
 } StorageCell;
 
@@ -268,6 +269,7 @@ typedef struct {
 
 #include "common.h"
 #include "ver.h"
+#include "menu_ver.h"
 
 /* A picture of the menu's textures. */
 typedef struct {
@@ -392,7 +394,7 @@ typedef struct {
     u8 pad4D;
     s8 unk4E;
     s8 unk4F;
-    u8 pad50[0x94 - 0x50];
+    u8 pad50[0x94 + INVCELL_EXTRA - 0x50];
     u8 *mark;           /* 0x94: bit 0 of its third byte marks the cell */
 } StorageCell;
 
@@ -532,6 +534,7 @@ typedef struct {
 
 #include "common.h"
 #include "ver.h"
+#include "menu_ver.h"
 
 /* A picture of the menu's textures. */
 typedef struct {
@@ -574,7 +577,7 @@ typedef struct {
 } Slot3C;
 
 typedef struct {
-    u8 pad[0x33BE];
+    u8 pad[MENU_AT(0x33BE)];
     u8 cur;
     u8 prev;
     s8 unk33C0;
@@ -624,7 +627,7 @@ typedef struct {
 } MapViews;
 
 typedef struct {
-    u8 pad0[0x3048];
+    u8 pad0[MENU_AT(0x3048)];
     u8 a[12];
     s16 b[6];
     u8 pad3060[0x3300 - 0x3060];
@@ -684,7 +687,7 @@ typedef struct {
     u8 pad4D;
     s8 unk4E;
     s8 unk4F;
-    u8 pad50[0x94 - 0x50];
+    u8 pad50[0x94 + INVCELL_EXTRA - 0x50];
     u8 *mark;           /* 0x94: bit 0 of its third byte marks the cell */
 } StorageCell;
 
@@ -722,7 +725,7 @@ typedef struct {
 
 /* The menu's copy of the controls: the local player's buttons, the repeating buttons and the two sticks. */
 typedef struct {
-    u8 pad00[0x32C2];
+    u8 pad00[MENU_AT(0x32C2)];
     s16 buttons; /* 0x32C2 */
     s16 repeat; /* 0x32C4 */
     s16 rx; /* 0x32C6 */
@@ -908,7 +911,7 @@ typedef struct {
 /* The menu page state at D_00720BE0: the step number, the button words and the page turn request. */
 typedef struct {
     u8 step;            /* 0x000 */
-    u8 pad1[0x32C0 - 1];
+    u8 pad1[MENU_AT(0x32C0) - 1];
     u16 pressed;        /* 0x32C0: buttons pressed this frame */
     u16 held;           /* 0x32C2 */
     u16 repeat;         /* 0x32C4: buttons pressed or auto-repeating */
@@ -918,7 +921,7 @@ typedef struct {
 
 /* The list state of the menu that the file pages read (see UiScreen). */
 typedef struct {
-    u8 pad0[0x3074];
+    u8 pad0[MENU_AT(0x3074)];
     s8 unk3074;
     s8 unk3075;
     u8 row;             /* 0x3076: the selected row of the visible window */

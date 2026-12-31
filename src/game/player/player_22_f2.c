@@ -17,7 +17,12 @@
 #include "enemy.h"
 #include "thing.h"
 
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern u8 D_0048BF51[];
+#define CUR D_0048BF51[0]
+#else
 #define CUR (*(u8 *)0x491291)
+#endif
 
 extern s32 gScriptIfDepth[];
 extern u16 D_003065B2[];

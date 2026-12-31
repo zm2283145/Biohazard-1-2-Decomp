@@ -256,9 +256,15 @@ s32 script_op_random_filtered_type_five(u32 *args) {
                     return 0;
                 }
                 if (z->on == 0) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                    { extern u8 D_002F88D0[]; if (D_002F88D0[4] != 0) {
+                        create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate(z);
+                    } }
+#else
                     if (*(u8 *)0x308096 != 0) {
                         create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate(z);
                     }
+#endif
                 }
                 reset_collision_proxy_type_five_contact_status_fields_candidate(z);
                 z->on = 1;

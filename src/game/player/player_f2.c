@@ -202,7 +202,11 @@ void func_0055B2F0(Thing *t) {
         for (gDemoMusicState = 0; gDemoMusicState < 4; gDemoMusicState++) {
             *(s16 *)((u8 *)t + 0xC + gDemoMusicState * 2) = 0;
         }
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        { extern void *D_00249708[]; t->hitShape = D_00249708[0]; }
+#else
         t->hitShape = *(void **)0x249708;
+#endif
     }
 }
 

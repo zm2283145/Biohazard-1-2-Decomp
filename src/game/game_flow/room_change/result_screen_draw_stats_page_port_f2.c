@@ -145,8 +145,13 @@ void ResultScreen_DrawStatsPage(void) {
 
     /* The shared frame, then this page's panels and the cursor. */
     ResultScreen_DrawFrame();
+#ifdef VERSION_F2_US
+    ScreenSprites_Draw(D_006D9C50, 5, 0xFFB712FF, 0);
+    ScreenSprites_Draw(D_006D9C80, 15, -1, 0);
+#else
     ScreenSprites_Draw(D_006D9C50, 4, 0xFFB712FF, 0);
     ScreenSprites_Draw(D_006D9C80, 8, -1, 0);
+#endif
     ScreenSprites_Draw(D_006D9CE0, 10, 0xFF2006C0, 0);
     ScreenSprites_Draw(D_006D9D58, 0x35, -1, 0);
     ResultScreen_DrawCursor();

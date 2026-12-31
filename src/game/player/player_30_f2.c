@@ -524,7 +524,11 @@ void func_005D9440(ActorD *a) {
 void func_005D9490(ActorD *a) {
     s32 step;
 
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    if (D_0048FFF8[0] & 0x40000000) {
+#else
     if (*(s32 *)0x48FFF8 & 0x40000000) { /* event flag 0x5E (in gEventFlags) */
+#endif
         if (a->pos[2] < 4000.0f) {
             Actor_SetAction(a, 1, 0xC);
             return;

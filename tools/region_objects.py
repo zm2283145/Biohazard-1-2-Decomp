@@ -65,7 +65,7 @@ def _cross_game_donors(version, spec, inputs):
 
 
 def regional_library_rows():
-    """Rows for `libraries/**/*_reg.c` archive units linked only into US or PAL builds."""
+    """Rows for `libraries/**/*_reg.c` and `regional/library/**/*_reg.c` archive units linked only into US or PAL builds."""
     import signs
 
     out = defaultdict(list)
@@ -77,6 +77,13 @@ def regional_library_rows():
         for fn_name, _ in signs.functions(path)[0]:
             out[module].append(dict(name=fn_name, source=rel, status="library",
                                     draft="False", shared_skip="False", size=24, address=0))
+    reg_lib_dir = ROOT / "regional/library"
+    if reg_lib_dir.is_dir():
+        for path in sorted(reg_lib_dir.rglob("*_reg.c")):
+            rel = path.relative_to(ROOT).as_posix()
+            for fn_name, _ in signs.functions(path)[0]:
+                out["main"].append(dict(name=fn_name, source=rel, status="library",
+                                        draft="False", shared_skip="False", size=24, address=0))
     return dict(out)
 
 
@@ -401,7 +408,8 @@ EXTRA_REGION_DEFINES = {
 }
 
 
-def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, region=None, allow_fail=False):
+def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, region=None, allow_fail=False,
+                         cc_override=None, skip_ccs=()):
     import os
     from us_gameplay import PAL_BUILD, PAL_OLD_BUILD, regional_flags
 
@@ -414,9 +422,11 @@ def _compile_mwcc_module(game, elf, module, rows, defines_str, subdir, *, region
     output.mkdir(parents=True, exist_ok=True)
     for source, members in sorted(files.items()):
         cc, flags = build.compiler_for(ROOT / source, game)
-        if not cc.startswith("mwcps2"):
+        if not cc.startswith("mwcps2") or cc in skip_ccs:
             continue
-        if (game, region) == ("f2", "PAL") and cc == PAL_OLD_BUILD:
+        if cc_override is not None:
+            cc = cc_override
+        elif (game, region) == ("f2", "PAL") and cc == PAL_OLD_BUILD:
             cc = PAL_BUILD  # PAL File 2 came later and used the July build throughout, as in us_gameplay.py
         if "-sdatathreshold" in flags:
             flags = re.sub(r"-sdatathreshold\s+\S+", "-sdatathreshold 0", flags)
@@ -521,9 +531,10 @@ def compile_regional_library_functions(region):
             cc, flags = build.compiler_for(ROOT / source, "f1")
             if not eegcc.is_eegcc(cc):
                 continue
-            variants = [(cc, "base")]
+            pfx = "regdir_" if source.startswith("regional/") else ""
+            variants = [(cc, f"{pfx}base")]
             if region == "PAL" and cc.startswith("ee-gcc2.9-"):
-                variants.append(("ee-gcc2.96", "gcc296"))
+                variants.append(("ee-gcc2.96", f"{pfx}gcc296"))
             for vcc, tag in variants:
                 obj = OUT / "reg_only" / region / tag / module / (source.replace("/", "_") + ".o")
                 obj.parent.mkdir(parents=True, exist_ok=True)
@@ -547,6 +558,16 @@ def extra_regional_variants(game, elf, module, rows, region, jp_data):
     """Additional regional macro variants (such as Western 16-byte lobby IDs on File 2)
     tried only as per-function fallbacks for unplaced functions."""
     variants = []
+    if region == "PAL" and module != "netwk":
+        from us_gameplay import PAL_BUILD, PAL_OLD_BUILD
+        skip = (PAL_BUILD, PAL_OLD_BUILD) if game == "f2" else (PAL_BUILD,)
+        fns = [f for _, obj, members in _compile_mwcc_module(
+                   game, elf, module, rows, REGION_DEFINES.get((game, region), ""),
+                   f"{region}_palcc", region=region, allow_fail=True,
+                   cc_override=PAL_BUILD, skip_ccs=skip)
+               for _, f in object_functions(obj, members, elf, None, jp_data)]
+        if fns:
+            variants.append(fns)
     for idx, defs_str in enumerate(EXTRA_REGION_DEFINES.get((game, region), ())):
         fns = [f for _, obj, members in _compile_mwcc_module(game, elf, module, rows, defs_str,
                                                              f"{region}_v{idx}", region=region, allow_fail=True)
@@ -565,7 +586,7 @@ def choose_layouts(japanese, regional, base, text, data, fallback=(), cross_game
     current = list(japanese)
     rebuilt = {f.source for f in regional}
     mixed = [f for f in current if f.source not in rebuilt] + list(regional)
-    chosen = pal_layouts(list(placements(current, base, text, data)), list(placements(mixed, base, text, data)))
+    chosen = pal_layouts(list(placements(current, base, text, data)), list(placements(mixed, base, text, data))) & rebuilt
     current = [f for f in current if f.source not in chosen] + [f for f in regional if f.source in chosen]
 
     cur_placed = list(placements(current, base, text, data))
@@ -579,7 +600,6 @@ def choose_layouts(japanese, regional, base, text, data, fallback=(), cross_game
                 f for f in var
                 if f.name not in placed_names
                 and (allow_new_names or f.name in cur_by_name)
-                and (not allow_new_names or f.name not in cur_by_name)
             ]
             if not extra_cands:
                 continue
@@ -988,8 +1008,8 @@ def main_pooled_constants(game, module, jp, retail, uses, main_syms):
         (target, _), = seen.items()
         base_name = name.partition("__")[0]
         s = main_syms.get(base_name)
-        if s is None and game == "f1" and re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
-            s = int(base_name[2:], 16)
+        if s is None and (m := re.fullmatch(r"(?:D|jtbl)_([0-9A-F]{6,8})", base_name)):
+            s = int(m.group(1), 16)
         if s is None or (target & 3) != (s & 3):
             continue
         off = s & 3
@@ -1018,8 +1038,8 @@ def private_module_constants(placements, game, elf, module, data_start, data_end
     def japanese(name):
         if name in main_syms:
             return main_syms[name]
-        m = re.fullmatch(r"D_([0-9A-F]{6,8})", name)
-        return int(m.group(1), 16) if m and game == "f1" else None
+        m = re.fullmatch(r"(?:D|jtbl)_([0-9A-F]{6,8})", name)
+        return int(m.group(1), 16) if m else None
 
     pooled = {name for name, seen in addresses.items()
               if len(seen) > 1 and all(data_start <= a < data_end for a in seen)

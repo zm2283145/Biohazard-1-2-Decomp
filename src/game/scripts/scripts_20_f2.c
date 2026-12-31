@@ -66,7 +66,11 @@ void unbind_model_slot_and_clear_external_pose_pointer(u8 slot);
 s32 func_006720D0(void) {
     s32 i;
 
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 4; i++) {
+#else
     for (i = 3; i >= 0; i--) {
+#endif
         D_0048AC10[0x29C + i] = 0;
     }
     return 0;

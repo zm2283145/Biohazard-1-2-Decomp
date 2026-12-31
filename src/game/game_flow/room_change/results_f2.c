@@ -178,7 +178,11 @@ void ResultScreen_DrawNote(void) {
     while ((c = *text) != 0) {
         if (c == 0xA) {
             line[len] = 0;
+#ifdef VERSION_F2_PAL
+            { s32 measure_text_width(const char *s); n = measure_text_width(line); }
+#else
             n = strlen(line);
+#endif
             x = 0x280 - n * 10;
             set_active_font_cursor_xy(x / 2, y);
             draw_text_at_cursor(line);
@@ -210,7 +214,11 @@ void SaveNotice_Draw(void) {
         set_blend_mode(4, 5);
         Sprite2D_DrawTexRectScreen(D_0071C390);
         if (get_session_mode_byte() == 1 && (*(s8 *)D_0048C006 == 0 || *(s8 *)D_0048C007 == 0)) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            { extern volatile s8 D_0086BD53[]; (void)D_0086BD53[0]; }
+#else
             (void)*(volatile s8 *)0x86BD53; /* match: the original reads this byte and drops it */
+#endif
         }
     }
 }

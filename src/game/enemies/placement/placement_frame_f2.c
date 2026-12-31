@@ -24,7 +24,12 @@ typedef struct {
     f32 x, y, z;
 } VecXyz;
 
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern u8 D_00491190[];
+#define D_00491192 D_00491190[2]
+#else
 #define D_00491192 (*(u8 *)0x491192)
+#endif
 
 extern s16 D_24AFA4; /* how many things are free */
 extern s32 D_24AFA8; /* the list's last */
