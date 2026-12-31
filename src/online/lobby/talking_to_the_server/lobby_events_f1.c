@@ -21,14 +21,14 @@ char *strncpy(char *, const char *, unsigned int);
 
 /* a received message as cnLBS_Get_RecvMessage fills it */
 typedef struct {
-    char id[8];                     /* 0x00 */
-    char name[0x14];                /* 0x08 */
-    char text[0x80];                /* 0x1C */
-} F1Recv; /* 0x9C */
+    char id[NET_ID_LEN];            /* 0x00 */
+    char name[0x14];                /* 0x08 / 0x10 */
+    char text[0x80];                /* 0x1C / 0x24 */
+} F1Recv; /* 0x9C / 0xA4 */
 
-/* the front-end work: the log of received messages starts at 0x984, 0x9D bytes each */
-typedef struct { u8 b[0x9D]; } F1Line;
-typedef struct { u8 pad[0x984]; F1Line line[9]; } F1Work;
+/* the front-end work: the log of received messages starts at 0x984 (0x98C on US), 0x9D (0xA5 on US) bytes each */
+typedef struct { u8 b[F1_US(0x9D, 0xA5)]; } F1Line;
+typedef struct { u8 pad[F1_US(0x984, 0x98C)]; F1Line line[9]; } F1Work;
 
 /* one text line of a lobby layout table: size, colour, position and the string pointer */
 typedef struct {
@@ -2057,11 +2057,11 @@ void func_0054DA20(NET_RES(res)) {
 
     memset(&m, 0, sizeof(m));
     cnLBS_Get_RecvMessage(m.id, m.name, m.text);
-    if (find_first_name_row(D_008B5440, 0x1E, m.id) == -1) {
+    if (find_first_name_row(D_008B5440, 0x1E, F1_US(m.id, m.name)) == -1) {
         for (j = 6, i = 7; i > 0; i--, j--) {
             ((F1Work *)gNetFront)->line[i] = ((F1Work *)gNetFront)->line[j];
         }
-        strncpy(D_0062EBB5, m.id, 8);
+        strncpy(D_0062EBB5, m.id, NET_ID_LEN);
         strncpy(D_0062EBBD, m.name, 0x10);
         strncpy(D_0062EBD1, m.text, 0x80);
         D_0062EBB4[0] = 1;
@@ -2077,12 +2077,12 @@ void func_0054DA20(NET_RES(res)) {
 
 /* the front-end work seen from room i * 0x3A8 on: one of the four rooms it lists */
 typedef struct {
-    u8 unk0[0x2C24];
-    char id[8];                     /* 0x2C24 */
-    char name[0x14];                /* 0x2C2C */
-    u8 data[0xF0];                  /* 0x2C40 */
+    u8 unk0[F1_US(0x2C24, 0x2E34)];
+    char id[NET_ID_LEN];            /* 0x2C24 / 0x2E34 */
+    char name[0x14];                /* 0x2C2C / 0x2E44 */
+    u8 data[0xF0];                  /* 0x2C40 / 0x2E58 */
 } F1RoomAt;
-#define F1_ROOM(i) ((F1RoomAt *)(gNetFront + (i) * 0x3A8))
+#define F1_ROOM(i) ((F1RoomAt *)(gNetFront + (i) * F1_US(0x3A8, 0x3B0)))
 
 /* A member leaving the room (screen 0xE): removes it from the room's member list and from the 0x820-byte records at
    0xD8588 of the data gScreenWorkMem points to, closing the gap.
@@ -2090,7 +2090,12 @@ typedef struct {
    File 1 only. */
 void RoomMember_Leave(NET_RES(res)) {
     NET_RES_TAKE(res)
+#ifdef VERSION_F1_US
+    char id[280];
+    char handle[16];
+#else
     char id[272];
+#endif
     s32 i;
     s32 j;
     u8 *p;
@@ -2102,7 +2107,10 @@ void RoomMember_Leave(NET_RES(res)) {
             F1RoomAt *r = F1_ROOM(i);
 
             if (strcmp(r->id, id) == 0) {
-                memset(r->id, 0, 8);
+#ifdef VERSION_F1_US
+                strncpy(handle, r->name, 0x10);
+#endif
+                memset(r->id, 0, NET_ID_LEN);
                 memset(r->name, 0, 0x10);
                 memset(r->data, 0, 0xF0);
                 break;
@@ -2116,21 +2124,24 @@ void RoomMember_Leave(NET_RES(res)) {
             strcpy(to->name, from->name);
             memcpy(to->data, from->data, 0xF0);
         }
-        memset(D_0063194C, 0, 8);
+        memset(D_0063194C, 0, NET_ID_LEN);
         memset(D_00631954, 0, 0x10);
         memset(D_00631968, 0, 0xF0);
         p = (u8 *)(gScreenWorkMem[0] + 0xD8588);
-        for (i = 0; i < 4; i++, p += 0x820) {
-            if (strcmp((char *)p + 4, id) == 0) {
-                memset(p, 0, 0x820);
+        for (i = 0; i < 4; i++, p += sizeof(NetPlayerRec)) {
+            if (strcmp((char *)p + 4, F1_US(id, handle)) == 0) {
+                memset(p, 0, sizeof(NetPlayerRec));
                 break;
             }
         }
-        q = p + 0x820;
-        for (j = i + 1; i < 4; i++, j++, p += 0x820, q += 0x820) {
-            memcpy(p, q, 0x820);
+        q = p + sizeof(NetPlayerRec);
+        for (j = i + 1; i < 4; i++, j++, p += sizeof(NetPlayerRec), q += sizeof(NetPlayerRec)) {
+            memcpy(p, q, sizeof(NetPlayerRec));
         }
-        memset((u8 *)(gScreenWorkMem[0] + 0xD8588) + 0x1860, 0, 0x820);
+        memset((u8 *)(gScreenWorkMem[0] + 0xD8588) + 3 * sizeof(NetPlayerRec), 0, sizeof(NetPlayerRec));
+#ifdef VERSION_F1_US
+        memset(&((NetListedView *)gNetFront)->picked, 0, sizeof(NetRoomRec));
+#endif
     }
 }
 

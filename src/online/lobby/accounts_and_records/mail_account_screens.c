@@ -175,12 +175,35 @@ s32 AccountList_ChooseCurrent(void) {
     return 0;
 }
 
+#ifdef VERSION_F1_US
+extern char *D_us_00610A90[];
+void clear_frame_callbacks(void);
+void register_unique_render_callback_up(void *);
+void draw_overlay_pool_and_avatars(void);
+#endif
 /* Starts the account screens again from their first state.
    File 1 JP/US + File 2 only.
    Both games. */
 void AccountScreens_Restart(void) {
     memset(gAccountScreensState, 0, 0xC);
     gLobbyScreen[0] = 7;
+#ifdef VERSION_F1_US
+    gAccountCount = 2;
+    *(s32 *)(gAccountList + 0x100) = 1;
+    sprintf(gAccountTexts + 0x2522, "0");
+    sprintf(gAccountTexts + 0x266C, "999");
+    sprintf((char *)gAccountList + 0xD, "DOWN TOWN");
+    sprintf(gAccountTexts + 0x100D, "%s", D_us_00610A90[0]);
+    sprintf(gAccountTexts + 0x1A17, "%s", D_us_00610A90[1]);
+    *(s32 *)(gAccountList + 0x204) = 2;
+    sprintf(gAccountTexts + 0x21 + 0x2522, "0");
+    sprintf(gAccountTexts + 0x21 + 0x266C, "999");
+    sprintf((char *)gAccountList + 0x104 + 0xD, "UP TOWN");
+    sprintf(gAccountTexts + 0x101 + 0x100D, "%s", D_us_00610A90[1]);
+    sprintf(gAccountTexts + 0x101 + 0x1A17, "%s", D_us_00610A90[1]);
+    clear_frame_callbacks();
+    register_unique_render_callback_up(draw_overlay_pool_and_avatars);
+#endif
 }
 
 /* Starts the account screens again at their second state.
@@ -388,6 +411,10 @@ void AccountScreens_RunMenu(s8 *state) {
 
 void AccountPage_StartSecondMode(void);
 
+#ifdef VERSION_F1_US
+void UsLobby_Disconnect(void);
+s32 UsLobby_DisconnectStep(void);
+#endif
 /* Account screens, state 4: waits until the sound has stopped, then clears the widgets and starts the account web page
    in its second mode.
    File 1 JP/US + File 2 only.
@@ -406,8 +433,23 @@ void AccountScreens_OpenPage(s8 *w) {
         FrontEnd_ClearFade();
 #endif
         clear_overlay_callback_pool();
+#ifdef VERSION_F1_US
+        UsLobby_Disconnect();
+        w[1]++;
+        break;
+    case 2:
+        if (UsLobby_DisconnectStep() == 1) {
+            w[1]++;
+        }
+        break;
+    case 3:
+        gBrowserKeepAccount = 0;
+        InetDisconnect_Start();
+        break;
+#else
         AccountPage_StartSecondMode();
         break;
+#endif
     }
 }
 
@@ -749,6 +791,15 @@ void AccountPage_Draw(u8 *w) {
     ui_draw_set_color(0);
     ui_draw_set_size(0x14);
     name = (char *)gAccountList + n * 0x104 + 0xD;
+#ifdef VERSION_F1_US
+    draw_lobby_text(0x140 - (s32)(strlen(name) * 0xA) / 2, 0x48, 0, name);
+    ui_draw_set_color(0);
+    ui_draw_set_size(0x14);
+    {
+        s32 x = 0x140 - (s32)(strlen(D_0023B808[D_006A7CD0[sel[6]][0]]) * 0xA) / 2;
+        draw_lobby_text(x, 0x88, 0, D_0023B808[D_006A7CD0[sel[6]][0]]);
+    }
+#else
     draw_lobby_text(0x140 - (s32)(strlen(name) >> 1) * 0x14 / 2, 0x48, 0, name);
     ui_draw_set_color(0);
     ui_draw_set_size(0x10);
@@ -760,6 +811,7 @@ void AccountPage_Draw(u8 *w) {
     draw_lobby_text(0x168, 0xC0, 0, D_005DE2E4[0][0]);
     sprintf(buf, D_005FA928, rec + 0x266C, D_005DE1DC[0][0]);
     draw_lobby_text(0x198, 0xD0, 0, buf);
+#endif
 }
 
 /* Starts the account web page: sets the account screens to the page state and clears the page's steps.
@@ -893,8 +945,9 @@ void AccountScreens_OpenPage(s8 *state);
    File 1 JP/US + File 2 only.
    Both games. */
 void run_account_screens_frame(void) {
-    u8 *s = gAccountScreensState;
+    u8 *s;
 
+    s = gAccountScreensState;
     switch ((s8)s[0]) {
     case 0:
         AccountScreens_FirstState(s);

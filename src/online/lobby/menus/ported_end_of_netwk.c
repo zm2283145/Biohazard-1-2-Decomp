@@ -263,6 +263,13 @@ void on_match_entry_answer(NetResult);
 #pragma push
 #pragma optimization_level 4
 #define PLAYER_ID(i) (((NetMiniData *)((NetListedView *)w)->rec[i].info)->id)
+#ifdef VERSION_F1_US
+extern u8 gLobbyFloor[];
+void cnLBS_Read_RoomMemberList(u16, void *);
+void LobbyReq_Level2Name(u16, void *);
+void RoomMembers_TakeAllRooms();
+void RoomMembers_TakeAnswer();
+#endif
 /* The match-start steps (unk10): fades out, asks the server, plays the floor's music, brings the other players'
    avatars into the room (activate_lobby_avatar_slot), then ours, and arms the countdown (unk95C) when waiting.
    File 1 JP/US only.
@@ -283,14 +290,24 @@ void MatchStart_Run(NetFrontWork *w) {
     case 1:
         if (--w->countdown < 0) {
             w->countdown = 0;
+#ifdef VERSION_F1_US
+            w->step3 = 8;
+#else
             w->step3++;
+#endif
         }
         break;
     case 2:
         start_request_timeout();
         w->awaitedRequest = 0x16;
+#ifdef VERSION_F1_US
+        w->step3++;
+        w->unk456 = 1;
+        Lobby_AskMatchEntry(1, on_match_entry_answer);
+#else
         Lobby_AskMatchEntry(1, on_match_entry_answer);
         w->step3++;
+#endif
         break;
     case 3:
         wait_request_or_leave();
@@ -330,7 +347,7 @@ void MatchStart_Run(NetFrontWork *w) {
         break;
     case 6:
         if (w->unk94E != 0) {
-            w->unk95C = (gOptionsHalfRate[0] != 0 ? 0x708 : 0xE10) * 2;
+            w->unk95C = (gOptionsHalfRate[0] != 0 ? 0x708 : 0xE10) * F1_US(2, 1);
             w->step2++;
         } else {
             w->step2++;
@@ -340,6 +357,28 @@ void MatchStart_Run(NetFrontWork *w) {
         break;
     case 7:
         break;
+#ifdef VERSION_F1_US
+    /* US refreshes the room member list and names before asking for match entry */
+    case 8:
+        w->step3++;
+        floor = gLobbyFloor[0];
+        start_request_timeout();
+        cnLBS_Read_RoomMemberList((u16)floor, RoomMembers_TakeAllRooms);
+        break;
+    case 9:
+    case 11:
+        wait_request_or_leave();
+        break;
+    case 10:
+        w->step3++;
+        floor = gLobbyFloor[0];
+        start_request_timeout();
+        LobbyReq_Level2Name((u16)floor, RoomMembers_TakeAnswer);
+        break;
+    case 12:
+        w->step3 = 2;
+        break;
+#endif
     }
 }
 #pragma pop
