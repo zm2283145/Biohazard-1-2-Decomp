@@ -8,8 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [action_timers.c](action_timers.c)
-
 ### [actions_f1.c](actions_f1.c)
 
 **File 1 only.**
@@ -157,12 +155,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [hit_shapes.c](hit_shapes.c)
 
-### [motion_data.c](motion_data.c)
-
-### [motion_data_f2.c](motion_data_f2.c)
-
-**File 2 only.**
-
 ### [shared_actions.c](shared_actions.c)
 
 | Function | What it does |
@@ -174,3 +166,5 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GMutant_ChaseAlongRoute` | Follows its target along route waypoints, pivoting in place with motion 4 or 5 when the waypoint lies outside its forward cone and switching to action 2 when ... |
 | `GMutant_TakeHit` | Applies an incoming hit: determines the hit side, doubles weak-point damage, updates enemy set health, and selects death (action 4), flinch/stagger (action 3), ... |
 | `GMutant_RunPendingCues` | Services pending cue bits in cueMask: bit 0 spawns room-local pose work, bit 1 starts the next reaction motion from D_0023ACD8 or D_0023ACE0, and bit 2 ... |
+
+Made by `tools/signs.py`.

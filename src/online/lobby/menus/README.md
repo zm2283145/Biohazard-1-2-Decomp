@@ -89,7 +89,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_005D1AE0` | Step 2 of the quick entry (screen 13): sends our short record, enters the chosen room (up to 0x708 frames for the answer in unk979), asks for ... |
+| `func_005D1AE0` |  |
 | `show_notice_then_return_to_menu` |  |
 | `init_auto_frontend_mode13` | Restarts the front end on screen 13 at its first step, clearing its step counters, the background, the lobby area and floor and the plaza list |
 | `enter_auto_frontend_mode13` | Moves the front end to screen 13 at step 1 (the lobby area stays), clearing the step counters, the floor and the plaza list |
@@ -163,7 +163,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `FrontEnd_Setup` | Sets the online front end up from scratch: clears its work, sets up sound, palette, avatars and overlay callbacks, and installs draw_overlay_pool_and_avatars ... |
 | `FrontEnd_Restart` | Sets the online front end up again without reloading the lobby connection's data |
 | `FrontEnd_LoadAssets` | Loads the front end's picture, font and conversion dictionary, a step a frame |
-| `Lobby_RunFrontEnd` | Runs one frame of the lobby front end |
+| `Lobby_RunFrontEnd` | the US and PAL discs hold the session socket's lock for the frame |
 | `FrontEnd_OpenGameStart` | Frees the lobby's pictures and effects and goes to the game start screen |
 | `read_boot_state_byte` | Returns the low byte of the main program's boot state |
 | `draw_two_overlay_chains` | Updates and draws the two overlay chains |
@@ -184,14 +184,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `lookup_item_label` | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
 
-### [lobby_const_tables_f1.c](lobby_const_tables_f1.c)
-
-**File 1 only.**
-
-### [lobby_const_tables_f2.c](lobby_const_tables_f2.c)
-
-**File 2 only.**
-
 ### [lobby_lights_and_grid_f1.c](lobby_lights_and_grid_f1.c)
 
 **File 1 only.**
@@ -209,14 +201,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `Lobby_PlayMusic` | Plays music 10 on stream 0 (request_stream_or_prior_transition keeps it going if it already plays) |
 
-### [lobby_param_tables_f1.c](lobby_param_tables_f1.c)
-
-**File 1 only.**
-
-### [lobby_param_tables_f2.c](lobby_param_tables_f2.c)
-
-**File 2 only.**
-
 ### [lobby_ptr_tables_f1.c](lobby_ptr_tables_f1.c)
 
 **File 1 only.**
@@ -232,10 +216,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 ### [lobby_small_tables_f2.c](lobby_small_tables_f2.c)
 
 **File 2 only.**
-
-### [lobby_table_data_f1.c](lobby_table_data_f1.c)
-
-**File 1 only.**
 
 ### [lobby_table_data_f2.c](lobby_table_data_f2.c)
 
@@ -392,7 +372,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_00542800` |  |
 | `NetFront_ResetBackground` | Clears the background request flags in the front end work and restarts the lobby background and its burst effect |
 | `FrontEnd_HandleRequests` |  |
-| `FrontEnd_WaitTimers` | Counts down the screen's two timers while it waits on the network: leaves for another screen mode (returning 1) once one runs out, the connection drops or ... |
+| `FrontEnd_WaitTimers` |  |
 | `func_00542B70` |  |
 | `draw_lobby_text` | Draws the string s at (x, y) in one of three text layers chosen by align (0, 1 or 2) |
 | `Lobby_DrawTextAlignedPlain` |  |
@@ -530,7 +510,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `latch_mode_3_4_13_event` |  |
 | `MatchEntry_ReadJoin` |  |
 | `ChatBinary_OnReceive` |  |
-| `CallBack_Event_Login` | The lobby server's answers while logging in (res.val -1 for a refusal, res.id which answer) |
+| `CallBack_Event_Login` |  |
 | `FrontEnd_OnAnswerSubStepOr7` |  |
 | `Annex_ReadPlayerCount` |  |
 | `Room_OtherLeftCallback` | A lobby callback: someone else left the room |
@@ -538,7 +518,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `FrontEnd_OnAnswerSubStep8` |  |
 | `start_request_timeout` | Starts a wait of 0xE10 frames and clears its time-out flag |
 | `wait_request_or_leave` | Counts the wait down by one frame; when it runs out sets the flag, enters screen mode 4 and returns 1 |
-| `record_battle_result` | Fills in the record of the match just played (BattleResult) and hands it to the lobby client to send; also copies the stage numbers to the screen (w) and sets ... |
+| `record_battle_result` |  |
 | `func_0054EFD0` | Which kinds the accounts (gAccountList, 0x104 bytes each, gAccountCount of them) have: 1 for state 1 or 3, 2 for state 2 or 3 |
 | `Caption_Spawn` |  |
 | `func_0054F0E0` |  |

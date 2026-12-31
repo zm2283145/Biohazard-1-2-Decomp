@@ -23,20 +23,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_TickScriptWait` | Evaluates the active scripted command's completion condition (countdown, event flag, goal proximity, or door latch) and advances the zombie's script cursor ... |
 | `Zombie_WaitInitialIncline` | Waits out the enemy set's initial D_006E5650 start delay while matching flat (8), uphill (0xC), or downhill (0xE) idle posture, then enters the zombie's ... |
 
-### [chase_and_grab_data.c](chase_and_grab_data.c)
-
-### [step_offsets_f1.c](step_offsets_f1.c)
-
-**File 1 only.**
-
-### [step_offsets_f2.c](step_offsets_f2.c)
-
-**File 2 only.**
-
-### [substeps_f2.c](substeps_f2.c)
-
-**File 2 only.**
-
 ### [type_45_attack_and_doors_f2.c](type_45_attack_and_doors_f2.c)
 
 **File 2 only.**
@@ -65,10 +51,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy45_GoThroughDoor` | Turns to the door, opens it and leaves the room by it |
 
-### [type_45_hit_shapes_f2.c](type_45_hit_shapes_f2.c)
-
-**File 2 only.**
-
 ### [type_45_motion_events_f2.c](type_45_motion_events_f2.c)
 
 **File 2 only.**
@@ -76,10 +58,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Enemy45_PlayMotionEvents` | Plays the steps and sounds of motions 0x64 to 0x73 on their frames; what it calls out in motion 0x69 goes by what it is doing |
-
-### [type_45_steps_f2.c](type_45_steps_f2.c)
-
-**File 2 only.**
 
 ### [type_45_update_and_choice_f2.c](type_45_update_and_choice_f2.c)
 

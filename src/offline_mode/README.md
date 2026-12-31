@@ -79,10 +79,6 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 
 **File 1 only.**
 
-### [single_table_data_f2.c](single_table_data_f2.c)
-
-**File 2 only.**
-
 ### [stubs_f2.c](stubs_f2.c)
 
 **File 2 only.**

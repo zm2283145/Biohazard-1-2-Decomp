@@ -440,10 +440,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Job_RepeatEffectWhileFlags` | While the job's event flag and world flag are both set, starts effect 6 at our player every args[2] frames; ends when no effect can be made |
 | `Job_SetFlagIfPlayerInZone` | Sets the job's flag when a player in action 1, step 0x2C stands in the zone of kind 0xC with the job's number |
 
-### [room_variant_schedule_f2.c](room_variant_schedule_f2.c)
-
-**File 2 only.**
-
 ### [rooms.c](rooms.c)
 
 | Function | What it does |
@@ -581,10 +577,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `set_room_offset_from_camera` | Puts the room at the x and z offset its current camera needs, taken from a table by the camera's kind; a camera of extern union { extern union { u8 ... |
 | `advance_enemy_set_route` | Sets an enemy set up for its next walk along its route, toward room `to`: steps the route cursor, picks the route points to walk to (the first, then a jittered ... |
 | `start_room_scenario_sound` | Task: in rooms 0x19, 0x1D, 0x1F and 0x20 hands that room's table to func_005AAE20, then frees its own task |
-
-### [scenario_routes_f2.c](scenario_routes_f2.c)
-
-**File 2 only.**
 
 ### [script_job_hooks_f2.c](script_job_hooks_f2.c)
 

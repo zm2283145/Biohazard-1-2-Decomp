@@ -439,7 +439,7 @@ Drafts that do not match the game yet: `func_005D0330`.
 | `PlazaMenu_RunSteps` | The plaza menu (step): fades in and shows its three entries; the first asks for the lobby list and goes on to pick a lobby (5) and enter it, the second opens ... |
 | `select_room_status_route` | Lets the player pick a plaza from the list: confirm opens it by its state (state 3 goes to the joining steps, state 1 to the other list, any other shows a ... |
 | `RoomEntryScreen_Run` | The room entry screen, used to search for a room or make one: first fills the room name in from the plaza's when none is typed; then moves the cursor over its ... |
-| `RoomSearch_EditText` | Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the search screen when it closes; the search ... |
+| `RoomSearch_EditText` |  |
 | `Room_Make` | Makes a room: sends our short record, makes the room from the name, password and choices of the entry screen, sets its attributes (the disc and the mode), ... |
 | `RoomSearch_UpdateRanges` | Sets each list's range from its length, then lets the chosen place of each list narrow the range and place of the lists it links to |
 | `RoomSearch_StepChoice` | Moves the cursor of list n one place left or right, keeping it between its range's ends |

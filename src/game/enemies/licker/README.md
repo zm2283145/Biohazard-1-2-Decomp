@@ -307,12 +307,4 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_StepHeadTrack` | Interpolates clamped head-track angles toward target and updates bone 15 and 21 transforms |
 | `Licker_StepRandomHeadTrack` | Steps the licker's random two-axis head-look cycle (cmd 1 starts a look, cmd 2 returns to neutral, cmd 0 holds) |
 
-### [step_tables_f2.c](step_tables_f2.c)
-
-**File 2 only.**
-
-### [surface_vectors_f2.c](surface_vectors_f2.c)
-
-**File 2 only.**
-
 Made by `tools/signs.py`.

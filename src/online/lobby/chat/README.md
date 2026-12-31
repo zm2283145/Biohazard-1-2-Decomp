@@ -34,7 +34,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `IsLead0` | Whether the byte starts a two-byte Japanese (Shift-JIS) character |
 | `ChatLog_AddMessage` | Adds a chat message to the window, unless PlayerList_MarkSeen says to leave this sender out: a line of at most 66 columns counting the sender's name, the rest ... |
 | `clear_chat_log` | Empties the chat log |
-| `ChatLog_SetLineColour` | Sets the text colour for one line of the chat log: kind 0 the sender's mark, kind 1 the name (our own stands out), kind 2 the message |
+| `ChatLog_SetLineColour` |  |
 | `Chat_CanSend` | Tells whether the text can be sent: 1 once its dictionary terms are masked (mask_dictionary_terms), unless it holds only full-width spaces |
 | `update_chat_row_markers` | Shows the row's button beside it, lower for the second kind, while the pad hint is up |
 | `Text_CensorEntry` | Clears a line that starts with a full-width space; keeps any other |

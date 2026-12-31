@@ -104,7 +104,7 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | `remove_player_from_room` | Takes the player (0-3) out of the room table D_00825810's list for the player's room value unk_0x1E2: later entries move up and the last becomes 0xFF |
 | `handle_shared_object_request` | A received item or event record for player idx: byte 8 says which kind, bytes 0xC and 0xE what; with x nonzero only the player in this console's room (byte 0xD ... |
 | `apply_addressed_peer_actor_transform` | Message 2 for this console: places the player it names |
-| `func_00821B50` | @bug: with host 0 the address string is passed without having been written |
+| `func_00821B50` |  |
 | `func_00821D60` | The session's step with its debug display: while the debug switch of disabled_feature_query_zero (always off) is on, shows the traffic counters, the current ... |
 | `func_00822180` | The session's step, once per new value of read_vblank_counter: polls while joining; once running, adds up the traffic counters (per 0xE10 of that value), takes ... |
 | `receive_session_packets` | Receives once: marks the host's table once, then handles what the library reports: 1 packets (each handed to its sender's work, stopping if one cannot be), 4 a ... |

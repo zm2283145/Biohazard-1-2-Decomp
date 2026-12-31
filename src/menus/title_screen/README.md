@@ -12,10 +12,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-### [demo_const_tables_f2.c](demo_const_tables_f2.c)
-
-**File 2 only.**
-
 ### [demo_sound_tables_f1.c](demo_sound_tables_f1.c)
 
 **File 1 only.**
@@ -145,6 +141,7 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `check_and_latch_start_pressed` | Returns 1 and sets the skip flag when START (pad 0x8000) was pressed this frame |
 | `draw_title_picture` | A picture with texture handle tex |
 | `DrawPicAt` | Draws picture tex with sprite src (copied into s) in the given colour |
+| `DrawPicCentred` | The same, in the middle of the screen |
 | `draw_title_logo` | The title pictures: the logo (0), or the three title parts (1) |
 | `run_splash_screen` | Sub 0: the splash, 160 frames (start skips to the last 20) |
 | `restart_intro_at_sub_1` | Sets the title screen to its second sub-mode and clears its step and counters |
@@ -180,16 +177,16 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `place_scenarios_on_wheel` | Puts the files (scenarios) on the wheel, the current one in front |
 | `start_scenario_wheel_turn` | Starts a turn of the wheel (dir 1: backwards) |
 | `run_scenario_step` | Select step 8: choose a scenario |
-| `go_to_character_step` | Puts the title menu in state 9 with no selection |
+| `go_to_character_step` |  |
 | `hide_scenario_wheel_arrows` | Hides the wheel's arrows |
 | `show_scenario_wheel` | Back from the item list to the wheel |
 | `show_scenario_item_list` | The current file's item list |
 | `step_scenario_wheel_turn` | One frame of the wheel's turn |
 | `fade_scenario_wheel_arrow` | The wheel's arrows (pictures 0x24, 0x25): fade in, hold, fade out |
-| `draw_scenario_step` | Draws the scenario wheel (the files), or the item list |
+| `draw_scenario_step` |  |
 | `func_00548EB0` | A textured rectangle at depth z (0 is the far plane, negative wraps to the near end), as main's Sprite2D_DrawTexRectScreen with its depth passed in |
 | `func_0054C240` | Draws a 7 by 8 grid of the colours D_0055B210 and a red line across it at y 0xC0-0xC1 |
-| `draw_select_pictures` | Draws n of the select screen's pictures: blend mode by kind, mirrored (c) or flipped (d) |
+| `draw_select_pictures` |  |
 | `func_00545A70` | Hides the arrows and the characters' highlights |
 | `go_to_scenario_step` | Puts the title menu in state 8 with no selection |
 | `go_to_partner_step` | Puts the title menu in state 10 with no selection |
@@ -202,13 +199,13 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `run_character_step` | The select screen's character step (state 9): turns the character wheel, goes on to the partner step on confirm and back to the scenario step on cancel |
 | `reset_character_wheel` |  |
 | `start_character_wheel_turn` | Starts a turn of the character wheel (sub 0: to the right) |
-| `draw_character_step` | Draws the character screen (or the item list, sel 6) |
-| `run_partner_step` | The select screen's partner step (state 10): chooses whether the player gets partners (((PartnerBootView \*)gBootInfo)->partnerCount is 0 or 2), goes on to the ... |
+| `draw_character_step` |  |
 | `go_to_difficulty_step` | Puts the title menu in state 11 with no selection |
+| `run_partner_step` | The select screen's partner step (state 10): chooses whether the player gets partners (((PartnerBootView \*)gBootInfo)->partnerCount is 0 or 2), goes on to the ... |
 | `run_difficulty_step` |  |
 | `SelectOpen` | Moves n of the pictures in or out |
-| `draw_partner_step` | Draws the partner screen |
-| `draw_difficulty_step` | Draws the difficulty screen |
+| `draw_partner_step` |  |
+| `draw_difficulty_step` |  |
 | `start_chosen_game` | The title is done: free its textures and start what was chosen |
 | `func_0054A0C0` | Copies the demo work's 16 bytes at 0xC (File 2: 0x14) to gSavedOptions, then apply_saved_options |
 | `request_launch_of_entry_one` | Sets a title screen flag |
@@ -250,3 +247,5 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0055B870` | Fades element 0x18 or 0x19 (the character wheel's arrows) in, holds it and fades it out again, over and over; File 2's twin of CharWheel_FadeArrow (whose ... |
 | `func_0055D3C0` | Moves cursor cur back by step on pad bit 1 and forward on bit 2, within 0 to n - 1, and sounds when it moved; the same code as File 1's Title_MoveListCursor |
 | `func_0055D4B0` | Moves cursor cur back by step on pad bit 4 and forward on bit 8, within 0 to n - 1, and sounds when it moved |
+
+Made by `tools/signs.py`.

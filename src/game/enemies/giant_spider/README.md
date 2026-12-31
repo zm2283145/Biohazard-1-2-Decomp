@@ -176,3 +176,5 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Spider_TraceNearestWall` | Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the wall normal and hit point when requested, and ... |
+
+Made by `tools/signs.py`.

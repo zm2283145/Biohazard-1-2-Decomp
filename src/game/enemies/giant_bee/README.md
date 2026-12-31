@@ -213,16 +213,6 @@ Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 
 ### [hit_shapes.c](hit_shapes.c)
 
-### [step_tables_f1.c](step_tables_f1.c)
-
-**File 1 only.**
-
-### [step_tables_f2.c](step_tables_f2.c)
-
-**File 2 only.**
-
-### [surface_vectors.c](surface_vectors.c)
-
 ### [turn_surface.c](turn_surface.c)
 
 | Function | What it does |

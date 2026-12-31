@@ -131,14 +131,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 
 **File 2 only.**
 
-### [engine_param_tables_f1.c](engine_param_tables_f1.c)
-
-**File 1 only.**
-
-### [engine_param_tables_f2.c](engine_param_tables_f2.c)
-
-**File 2 only.**
-
 ### [engine_small_tables_f1.c](engine_small_tables_f1.c)
 
 **File 1 only.**
@@ -384,7 +376,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `invoke_overlay_810F40_in_mode1` | Calls the overlay's entry at 0x820F30 when the session mode is 1 |
 | `route_session_op_two_zero_args` | A player is in the room now |
 | `route_session_op_810AC0_or_812B80` | Calls the overlay entry for the session mode (0: 0x820AA0, 1: 0x8229C0); modes 2 and 3 do nothing |
-| `route_session_pair_op` | Hands two numbers to the overlay for the session mode; modes 2 and 3 do nothing |
 | `unpause_three_nonnull_stream_channels` | Unpauses the three ADXT streams that are open |
 | `service_stream_volume_ramps` | Volume fades of the three ADX streams, once a frame |
 | `random_number` | Random numbers: 0 the game seed as is, 1 and 3 the next number from each generator (x \* 176 mod 65363), 2 a byte the game keeps |
@@ -443,7 +434,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `load_lobby_player_textures` | Loads the pictures of up to four entries of gLobbyPlayerPictureFiles listed in list (-1: none) into the entries after that |
 | `func_001D5200` | The status screen's textures (the "cockpit") and the room's item pictures |
 | `refresh_spk_spm_resource_tables` | Loads the room's sp and spm speech files into their places in gOptions.speech and binds their tables |
-| `clear_messages_or_speech` | Marks the messages' second part empty, or with 0 the room's speech |
 | `load_named_assets_pair` | Loads two fixed sound banks, into slots 1 and 12 |
 | `load_lobby_sound_bank` | Loads the selected lobby sound bank into slot 12, then starts the reverb effect with the 0x2500 setting |
 
@@ -486,7 +476,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `start_front_end_task` | Goes to the front end as go_to_front_end does, without ending the task that was in slot 4 |
 | `go_to_game` | Goes to the game: its task takes over slot 4 once GAME and NETAQ (online) or SINGLE (offline) are loaded |
 | `go_to_network_screens` | Goes to the network screens: their task takes over slot 4 once NETWK and NETAQ are loaded |
-| `go_to_network_screens_second_task` | Goes to the network screens through their other task, with overlays 3 and 7 |
+| `go_to_network_screens_second_task` | Goes to the network screens through their other task, with NETWK and the online game overlay |
 | `get_callback_scheduler_gate` | Returns the flag that holds back all tasks but those in slots 13-15 |
 | `run_frame_tasks` | Once a frame: loads the overlays asked for, then runs the tasks, the per-frame callbacks and the screen fades |
 | `func_001B69B0` | Empty function |

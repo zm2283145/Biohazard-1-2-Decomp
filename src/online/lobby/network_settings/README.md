@@ -20,7 +20,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `func_00596D80` | Always 1 |
 | `ms_network_sub` | One frame of the network screens: runs the current screen's step (D_005E6AC0), and when it ends picks the next screen from its result; then moves and draws the ... |
-| `connect_to_network` | Brings the network up: shows the connecting window, then connects until it is up or has failed |
+| `connect_to_network` |  |
 | `set_network_start_flags` | Sets the network screens' start-up flags from the saved network byte, and returns it |
 | `open_portal_page` | Opens the portal's top page in the browser and runs the browser until it ends: 1 or 2 when it was left with or without a reason in page, -1 when it failed |
 | `go_to_lobby` | Goes on to the lobby: after the wait its caller set, in frames, releases the network screens' pictures and starts the lobby, then runs the lobby's frame each ... |
@@ -80,7 +80,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `NetMenu_EraseLogin` | Asks whether to erase the saved account login, the cursor on no |
 | `run_join_yes_no` | The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it with up and down, and fades the screen out ... |
 | `run_network_start_steps` | Brings up the network before its screens |
-| `ms_net_patch_set_init` | Clears two steps of the network screens and marks the screens as ready |
+| `ms_net_patch_set_init` |  |
 | `ms_net_patch_set` | File 2's update patch steps at the network start (Monster Hunter's ms_net_patch_set), one a frame: asks whether to look for a patch, loads the DNAS installer, ... |
 | `is_fade_step_done` | Always 1 |
 | `play_cursor_sound` | Plays the sound of a moved cursor |
@@ -158,7 +158,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `NetSettings_RunSession` | Runs the network settings screens one step a frame: sets them up, sets the yes/no font, then runs run_settings_screens until it ends |
-| `Netcnf_CloseScreens` | Closes the netcnf screens and, once the network is ready, resets the sequence's state |
+| `Netcnf_CloseScreens` |  |
 
 ### [network_text.c](network_text.c)
 
@@ -263,7 +263,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `yn_netcnf_ifc_to_work` | Fills the screens' work, cleared first, from Sony's interface data: the PPPoE user and password, or the DHCP host name or fixed addresses, and the DNS servers ... |
 | `yn_netcnf_work_to_dev` | Fills Sony's device data from the screens' work: the adapter's vendor and product, the kind of device and the Ethernet speed setting |
 | `yn_netcnf_dev_to_work` | Copies the adapter's vendor and product from the device data into the screens' work, and the Ethernet speed setting (0 for automatic or unknown) |
-| `yn_netcnf_setup_devwork` | For each combination setting on the card, records its data, vendor and product, what kind of device that is and which attached device matches |
+| `yn_netcnf_setup_devwork` |  |
 | `yn_netcnf_pastdata_check` | Returns the index of the first combo whose data matches the work settings' device identity, login and addresses, or -1 |
 | `yn_netcnf_pastproxy_check` | 0 when two proxy settings are the same (in use, both addresses and both ports), else -1 |
 | `Yn_IsAddressSet` | 1 when any of the four bytes of the IP address is not 0 |

@@ -1198,7 +1198,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `allocate_render_work` | Creates a render work item for an effect resource id and returns it, or NULL when the resource is not found |
 | `dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
 | `classify_command_admission` | Runs the NPC's script phases while it lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
-| `func_0069C4C0` | When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that finds rooms with fewer than two other leechmen, ... |
+| `func_0069C4C0` | When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first i that finds rooms with fewer than two other leechmen, ... |
 | `dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate` | While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or 0 |
 | `update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate` | Runs the giant spider for one frame: keeps its floor and ceiling heights, remembers where it was, measures its target, answers a hit, runs its action, moves it ... |
 
@@ -1968,14 +1968,6 @@ Drafts that do not match the game yet: `func_00661020`.
 | `Npc_UnplaceModel` |  |
 | `Npc_FindByModel` |  |
 | `Npc_DispatchCommandStep` |  |
-
-### [player_param_tables_f1.c](player_param_tables_f1.c)
-
-**File 1 only.**
-
-### [player_param_tables_f2.c](player_param_tables_f2.c)
-
-**File 2 only.**
 
 ### [players_after_update_f2.c](players_after_update_f2.c)
 

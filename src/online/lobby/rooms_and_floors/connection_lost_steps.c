@@ -11,7 +11,7 @@
 #include "netwk_lobby_screens.h"
 #include "netwk_ext_decls.h"
 #ifdef VERSION_F1_US
-void AccountScreens_Leave(void);
+void AccountScreens_Restart(void);
 #endif
 
 void create_predefined_modal_text_callback();
@@ -168,7 +168,7 @@ void ConnEnded_RunSteps(NetFrontWork *w) {
     case 7:
         if (w->unk94B == 0 || w->unk94B == 2) {
 #ifdef VERSION_F1_US
-            AccountScreens_Leave();
+            AccountScreens_Restart();
 #else
             AccountPage_Start();
 #endif
@@ -418,7 +418,7 @@ void func_005A9280(NetFrontWork *w) {
         if (--w->countdown <= 0) {
             kind = w->unk94B;
             if (kind == 7) {
-                AccountScreens_Leave();
+                AccountScreens_Restart();
             } else if (kind == 8) {
                 us_func_609C80();
             } else {

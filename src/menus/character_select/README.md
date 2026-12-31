@@ -62,3 +62,5 @@ See also:
 ### [submain_table_data_f1.c](submain_table_data_f1.c)
 
 **File 1 only.**
+
+Made by `tools/signs.py`.

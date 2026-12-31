@@ -112,3 +112,5 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RegisLicker_CollapseStep` | Action 4, step 0 |
 | `RegisLicker_Update` | Runs the Regis Licker for one frame: keeps its old angles, looks at its target, answers a hit, runs the function of its current action, moves it and tells the ... |
 | `RegisLicker_FallToFloorStep` | Action 4, step 0 |
+
+Made by `tools/signs.py`.

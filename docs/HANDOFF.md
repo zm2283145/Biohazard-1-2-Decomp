@@ -37,9 +37,9 @@ File 2 (`SLPM_656.92`) links all `1,028,224 / 1,028,224` data bytes (`895,018` C
 bytes, `66,432` VU1 microprogram bytes, `50,340` linker alignment bytes and `5,957` verified unreferenced `unused_data`
 bytes). See [JP_DATA_LINKING_HANDOFF.md](JP_DATA_LINKING_HANDOFF.md).
 
-All five US and PAL discs are freshly recounted and staged in [PROGRESS.md](../PROGRESS.md) (`14,399 / 14,613` = `98.5%`
-on US File 1 v1.01, `14,406 / 14,623` = `98.5%` on US File 1 v2.00, `9,761 / 9,880` = `98.8%` on PAL File 1,
-`15,019 / 15,664` = `95.9%` on US File 2 and `14,088 / 15,293` = `92.1%` on PAL File 2), with zero lost functions across
+All five US and PAL discs are freshly recounted and staged in [PROGRESS.md](../PROGRESS.md) (`14,416 / 14,613` = `98.7%`
+on US File 1 v1.01, `14,423 / 14,623` = `98.6%` on US File 1 v2.00, `9,761 / 9,880` = `98.8%` on PAL File 1,
+`15,122 / 15,664` = `96.5%` on US File 2 and `14,305 / 15,293` = `93.5%` on PAL File 2), with zero lost functions across
 all five discs.
 
 ## What is left in the smaller programs
@@ -54,18 +54,12 @@ instructions that differ once the addresses are ignored.
 | `func_005548E0` in `src/menus/collection/` | `demo`: US File 2 0x59ECA0, PAL File 2 0x5BE540 | Registers only. The disc sets `white` to -1 again in both branches |
 | `func_005627B0` | `demo`: PAL File 2 0x5CBB30 | Registers only |
 | `Shop_ApplyAndLeave` | `demo`: PAL File 2 0x5B7580 | Off by 6 at best |
-| `CollectionPicture_ZoomAboutCentre` | `demo`: PAL File 2 0x5AE480 | Off by 5 at best |
 | `MovieSubtitles_Tick` | `demo`: US File 2 0x599550 | Off by 10. The PAL version matches |
 | `run_select_state_machine` in `src/menus/title_screen/title.c` | `demo`: PAL File 1 0x53B6D0, US File 1 v1.01 0x582100, US File 1 v2.00 0x582230 | Right size on all three discs; saved-register assignment (`$s0..$s3`) differs |
-| ten more select and title functions | `demo`: US File 1 v2.00 0x586690, 0x5857E0, 0x586070, 0x583E40, 0x5744C0, 0x5847F0, 0x57F240, 0x581590, 0x57FCE0, 0x571190 | Not matched |
 | `choose_weighted_admitted_room_node` | `single`: PAL File 2 0x7E3140 | Three stack slots are in another order |
 | `build_movie_sprite_packet` in `src/engine/movies/movie.c` | `submain`: PAL File 2 0x3ABB80 | Not matched |
 | `func_00347D60` in `src/engine/drawing/ingame.c` | `submain`: PAL File 2 0x3B5F90 | Not matched |
 | Sony's libhttp alarm handler, 120 bytes | `nethttp`: US File 1 0x6E5C58, US File 2 0x6F2C58, PAL File 2 0x11C5C58 | Looks like a twin of its neighbour. Not confirmed |
-
-`Collection_RunTask` fits US File 2's `demo` at 0x58E420, but may not count yet. That disc keeps second copies of two
-constants (`D_00249198` at 0x5B73C8 and 0x5B7C80, `D_002491EC` at 0x5B73C0 and 0x5B7C78), and one name cannot have two
-addresses.
 
 In the main program:
 

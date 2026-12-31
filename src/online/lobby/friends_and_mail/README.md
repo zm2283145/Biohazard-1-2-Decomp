@@ -23,7 +23,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `update_unread_marker` | Shows the mark beside a row (one of two pictures by the row's flag) when the list has that row, otherwise hides it |
 | `FriendList_PutName` | Puts name and comment in a list of 50 rows: 0 if the name was there, 1 if a free row was taken, -1 if none |
 | `FriendList_CountName` | Adds one to the counter of the friend with this name unless it is at -1; returns 1 if the friend is in the list, else -1 |
-| `FriendList_IsNewName` | Returns 0 when the name is among the 50 pending names or is our own name, otherwise 1 |
+| `FriendList_IsNewName` |  |
 | `count_nonempty_names` | Counts the rows in use from the start of a list; it stops at the first unused row |
 | `find_first_name_row` | Returns the first row whose name matches the first 8 characters of the given name, or -1 |
 | `find_empty_name_slot` | Returns the first unused row of the list, or -1 when every row is in use |

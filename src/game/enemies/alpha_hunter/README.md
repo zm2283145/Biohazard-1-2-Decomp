@@ -8,10 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [action_data_f2.c](action_data_f2.c)
-
-**File 2 only.**
-
 ### [aim_joints.c](aim_joints.c)
 
 | Function | What it does |
@@ -281,10 +277,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_BackHop` | Action 1, step 7: the hunter hops backward |
 | `AlphaHunter_TurnAndPounce` | Action 2, step 4: the pounce |
 | `AlphaHunter_RiseAndDropIn` |  |
-
-### [step_tables_f2.c](step_tables_f2.c)
-
-**File 2 only.**
 
 ### [target_attack_f1.c](target_attack_f1.c)
 

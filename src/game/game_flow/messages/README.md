@@ -82,10 +82,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Msg_RunRoomLights` |  |
 | `Msg_RunEmptySlot` |  |
 
-### [message_frame_steps_f2.c](message_frame_steps_f2.c)
-
-**File 2 only.**
-
 ### [message_load.c](message_load.c)
 
 | Function | What it does |

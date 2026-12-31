@@ -31,10 +31,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [hit_shapes.c](hit_shapes.c)
 
-### [step_tables_f2.c](step_tables_f2.c)
-
-**File 2 only.**
-
 ### [type_30.c](type_30.c)
 
 | Function | What it does |

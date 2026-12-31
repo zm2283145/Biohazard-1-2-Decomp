@@ -14,14 +14,14 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 |---|---|
 | `func_003479A0` | Empties the 20 movie slots: each unused and numbered by its place |
 | `Movie_FreeGsMemory` | Frees the screen-sized video memory block that movie frames and shadow drawing share |
-| `func_003478F0` | GS memory for a full-width 448-line picture |
+| `func_003478F0` |  |
 | `Vram_DeleteAllTextures` | Drops the textures cached in GS memory |
 | `alloc_movie_gs_memory` | GS memory for a w x h movie |
 | `release_movie_gs_memory` | Frees the movies' GS memory when it is held (File 2 first waits for the DMA); with gOptions.unk0 set it takes the full-width picture memory again |
-| `build_movie_upload_packet` | The upload packet: a w x h picture of psm to dbp, as 16x16 IMAGE transfers of 0x40 quadwords each, column by column (their source addresses are filled in per ... |
+| `build_movie_upload_packet` |  |
 | `point_movie_upload_at_frame` | Points the upload packet's macroblock transfers at a frame |
 | `GsXyz` | A GS vertex position: x, y (12.4) and z |
-| `build_movie_sprite_packet` | The sprite packet: the picture at (x, y), w x h on screen |
+| `build_movie_sprite_packet` |  |
 | `rebuild_movie_packets` | (Re)builds the packets for the current picture size |
 | `upload_and_draw_movie_frame` | Uploads frame (unless it's 0, or justDraw) and draws the picture |
 | `draw_movie_frame` | Uploads movie frame `frame` and draws it at w x h, rebuilding the movie's packets first when the size changed |
@@ -32,6 +32,7 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | `Movie_FindMessageMovieId` | The AFS file id of this scenario's message movie name (-1: none; scenario 6: 0) |
 | `Movie_QueueContinue` | Queue the continue movie |
 | `Movie_PlayMessageMovies` | Play the movies of the messages being shown ("&lt;text>_&lt;text>_&lt;speaker>"; kind 0x63: the continue movie); none found stops the player |
+| `set_movie_speed_up` | Whether the movie plays faster: never, on this disc |
 | `Movie_StopPlayback` | Tells the movie player to stop; the player stays loaded (Movie_Destroy removes it) |
 | `Movie_Destroy` | Stops and destroys the player |
 | `update_movie` | Every frame while a movie plays: shows its next frame and runs the player's state (counts frames that fail, and destroys the player after 300 of them or when ... |

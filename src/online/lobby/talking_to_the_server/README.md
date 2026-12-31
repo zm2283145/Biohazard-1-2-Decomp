@@ -390,7 +390,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `cnLbc_Set_NgServerId` | Notes the server of this connection as tried, so it is not chosen again; at most 10 are kept |
-| `Lobby_StartOver` | Starts the lobby over: clears the lobby's work and goes to lobby screen 3, the screen that connects to the lobby server again (func_005400D0 in File 1, ... |
+| `Lobby_StartOver` |  |
 
 ### [lb_cli.c](lb_cli.c)
 
@@ -501,10 +501,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_0054CAC0` | A message from another player: unless the sender is in D_008B5440, moves the kept message lines down one (up to 8), puts the new one first and plays the ... |
 | `RoomMembers_DropLeaver` | A player left: drops them from the four member slots, moves the others up and clears the last |
 | `RoomMember_Leave` | A member leaving the room (screen 0xC): removes it from the room's member list and from the 0x820-byte records at 0xC3048 of the data gScreenWorkMem points to, ... |
-
-### [lobby_modal_tables_f2.c](lobby_modal_tables_f2.c)
-
-**File 2 only.**
 
 ### [lobby_net.c](lobby_net.c)
 

@@ -49,8 +49,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy_ShowHitEffect` | Face back along the hit direction in the horizontal plane |
 
-### [hit_effects.c](hit_effects.c)
-
 ### [player_choice_f1.c](player_choice_f1.c)
 
 **File 1 only.**
@@ -68,10 +66,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_PickBestPlayer` | Picks a player as the target, by the order the enemy wants them in; at once when one is near who does not have status flag 0x800 |
 | `Enemy_LoadTargetPriorities` | Loads the order in which the enemy wants the players, from the row of its set; from row 0 when we play alone |
 | `Enemy_TurnTowardPosF2` | How far an enemy is to turn this frame towards a place: at once when it is out of view or a wall is in the way, else every `frames` frames |
-
-### [target_priorities_f2.c](target_priorities_f2.c)
-
-**File 2 only.**
 
 ### [targeting.c](targeting.c)
 
@@ -171,3 +165,5 @@ Drafts that do not match the game yet: `Enemy_FadeAwareness`.
 | Function | What it does |
 |---|---|
 | `Thing_Notices` | Tells whether thing t notices character o: o must be within farLimit and in t's view, and then either a close, flagged player or one the cached target check or ... |
+
+Made by `tools/signs.py`.

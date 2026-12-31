@@ -28,26 +28,6 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 
 ## Files here
 
-### [enemy_motion_tables_f1.c](enemy_motion_tables_f1.c)
-
-**File 1 only.**
-
-### [enemy_motion_tables_f2.c](enemy_motion_tables_f2.c)
-
-**File 2 only.**
-
-### [ik_npc_tables_f1.c](ik_npc_tables_f1.c)
-
-**File 1 only.**
-
-### [ik_npc_tables_f2.c](ik_npc_tables_f2.c)
-
-**File 2 only.**
-
-### [paired_motions_f2.c](paired_motions_f2.c)
-
-**File 2 only.**
-
 ### [scenario_sebank_tables_f1.c](scenario_sebank_tables_f1.c)
 
 **File 1 only.**

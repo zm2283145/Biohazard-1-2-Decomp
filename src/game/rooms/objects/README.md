@@ -304,10 +304,6 @@ Drafts that do not match the game yet: `RoomObj_AddCollision`.
 | `Grid_StartPush` |  |
 | `Grid_PushWeightOk` |  |
 
-### [place_shapes_f1.c](place_shapes_f1.c)
-
-**File 1 only.**
-
 ### [room_model_keys_f2.c](room_model_keys_f2.c)
 
 **File 2 only.**

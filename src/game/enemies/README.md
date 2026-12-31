@@ -724,10 +724,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy44_HurtSecondPart` | Takes n off the health of the second enemy joined to it, or, when refill is not 0, gives it n percent (at least 25) of its set's health |
 | `Enemy44_StepGrabMotion` | Starts its grab with a sound; at its end it goes on as it likes, and a target it has caught is held |
 
-### [knockback_pairs_f2.c](knockback_pairs_f2.c)
-
-**File 2 only.**
-
 ### [low_detail_zombie.c](low_detail_zombie.c)
 
 Far-off zombies drawn as simple walking models (enemy type 37), so a crowd costs little to draw.

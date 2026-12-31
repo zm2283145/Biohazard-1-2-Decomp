@@ -23,6 +23,16 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `get_record_description` | The lines that describe record n |
+| `get_costume_description` | The lines that describe costume n |
+| `get_costume_condition` | The lines that say how costume n is used |
+| `get_costume_note` | The lines under a costume |
+| `get_movie_group_names` | The names of the groups of movies |
+| `get_movie_names` | The names of the movies |
+| `get_sound_track_names` | The names of the sound tracks |
+| `get_collection_text` | The collection's text |
+| `get_prize_picture_files` | The files of the prize pictures |
+| `get_collection_prompt_sprites` | The prompts' button pictures, from the nth on |
 | `draw_collection_background_and_heading` | Draws the collection menu's background sprites and its heading text |
 | `return_collection_to_interactive` | A menu cursor's reset: state 2, step 2, frame 0 |
 | `draw_collection_reward_points_decimal` | value as decimal digits (strings 0x15 on), right to left from D_0055CF08's place |
@@ -50,6 +60,7 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `step_brightness_screen` | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, ... |
 | `step_position_screen` | The screen position screen: the directions (held: 8 right, 4 left, 2 down, 1 up) move the picture, 0x4000 centres it, Circle (0x10) keeps it |
 | `step_save_data_screen` | The save data screen: save, load, or auto save on and off (left and right on the third line); Circle (0x10) leaves |
+| `run_no_demo_page` | The PAL disc has no network, so no demo page questions either: nothing |
 | `func_0054CBB0` | The demo screen's pages: sets its work up, runs the pages (func_0054C370) until page 100, then goes back to the title |
 | `func_0054CDD0` | Draws the page's boxes (6 once past page 10, 15 before) and its heading centred |
 | `func_0054CEC0` | A page of the demo: its boxes, the bar (page 10 has none), the two prompts and the heading |
@@ -162,12 +173,12 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_0054E9F0` | Loads the picture file of the chosen scenario into the buffer; 0 when it fails |
+| `func_0054E9F0` |  |
 | `MovieSubtitles_Start` |  |
 | `SubtitlePack_Append` | Appends the source's records to the destination, moving their offsets (65535 means none) to the destination's base; an empty last record of the destination is ... |
 | `SubtitlePack_ReadHeader` | Reads a packed file's header into a table: its base, then past the blocks of chunk lists to the record count and the records |
-| `MovieSubtitles_RunFrame` | Once a frame while a movie plays: shows the next subtitle on its frame and ends the box |
-| `MovieSubtitles_Tick` | Once a frame: counts frames (two at 30 fps) and runs the notice's timer |
+| `MovieSubtitles_RunFrame` | The US build has an empty function here |
+| `MovieSubtitles_Tick` | Once a frame: counts frames (two at 30 fps) and runs the notice's timer, a second time when PAL plays at 60 Hz |
 | `CardMessageBox_Draw` | The message box (its 15 pieces) and its three lines, one of two sets of lines by the box's kind |
 
 ### [collection_unlocks_f2.c](collection_unlocks_f2.c)
@@ -183,18 +194,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0054D8F0` | Sets bits in the first unlock byte |
 | `func_0054DC70` | The same as the row text copy for the second list, for the first list |
 | `UnlockList_Build` | Lists the unlocked items of the second screen, keeping the picked one in view |
-
-### [demo_ptr_tables_f1.c](demo_ptr_tables_f1.c)
-
-**File 1 only.**
-
-### [demo_ptr_tables_f2.c](demo_ptr_tables_f2.c)
-
-**File 2 only.**
-
-### [demo_table_data_f2.c](demo_table_data_f2.c)
-
-**File 2 only.**
 
 ### [flags_f2.c](flags_f2.c)
 
@@ -261,7 +260,7 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Travel` | How far the brightness marker moves for v steps |
 | `func_0055D0C0` | The brightness screen: its boxes (the sixth lit brighter), the marker moved by the brightness being set (shown as it goes), seven lines of text (the first ... |
 | `step_data_screen` | The three-line data screen: Circle (0x10) leaves; 0x20 on line 0 or 1 asks about it (func_001C2A50), up and down move, and line 2 is a switch (gAutosaveOn) ... |
-| `func_0055DF80` | The sound screen: its boxes (the picked line's lit), the two volume bars (lit up to each volume), the last two boxes, then the lines (mono or stereo, as sound ... |
+| `func_0055DF80` | PAL's sound screen: the choices' boxes are as wide as their texts, which differ by language |
 | `draw_data_screen` | The data screen: in the menu steps its two answer boxes (the picked line's lit) and lines 0-2 and 6; in the asking steps the frame and the question for the ... |
 | `func_0055EF20` | The confirmation prompt: draws it (draw_file_source_prompt) once faded in, picks with left and right (gFilesFromHddOption), Circle (0x10) accepts; then fades ... |
 | `draw_file_source_prompt` | A confirmation prompt's boxes and lines (gFilesFromHddOption picks the second set) |

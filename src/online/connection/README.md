@@ -365,7 +365,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `CpInetTcpNbCallEnd` | Returns nonzero when the AVE wrapper has no RPC call in flight (Ave_SifCallRpcEnd), taken as an s16 |
 | `CpInetInterfaceProblemEnable` | Turns CpInetInterfaceProblem's checks on (enable nonzero) or off |
 | `CpInetInterfaceProblem` | Checks the connection and returns its problem code (0 for none, else NET_IF_ERR_\*) |
-| `clear_missing_link_problem` | Forgets the problem when it was a missing link, and returns the problem that is left |
 | `CpInetTcpTerminate` | Takes the AVE interface down, clears its started flag, marks the interface down (NET_IF_DOWN) and forgets any connection problem |
 | `CpInetTcpSend` | Sends len bytes of data on sock |
 | `CpInetDnsInitialize` | Starts the resolver with the domain name and two DNS servers (Ave_DnsInit) and marks DNS started |

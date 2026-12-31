@@ -1,7 +1,7 @@
 {
-  "inputs": "cb9abac3e602de631abc15c1f30c976a98a8da5602d7d3cf4c13d489ef4a29cb",
+  "inputs": "1cc81d0074a275aff7fd0e3e8d03ad55c01f05c3eec217928a767750aea16c05",
   "tools": {
-    "us_gameplay.py": "69cfb754c5de1030a8baaea4ac3efa6be69305b99ed805e4d186a763796063a1",
+    "us_gameplay.py": "b40eef6a22d40c5d02d87319d0dd8e802086d91035a0d9e351e569d1e045cb1c",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f5d4df183f3c8779241dc0e91107d0b9c2b81303aaa0af65dad3d03e1ca3802f",
     "region_progress.py": "3c6ddf4d21ffb7a88c3ff607fda71c9750709d941e57c78cacca0b9cc6a33b2b",
@@ -12,9 +12,9 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "8b0e61caed140bd694edddd5d1f45ebfa7de7f17adbc8d70832185077c3345a3",
-    "objects": "8bd5e00e9c1d1df8fe0f5f87e761df1c9c3fcbb7f15d2bddef49865a6a7ce973",
+    "objects": "cb6eba3bcee91d95fa483ad3761e4e5a8529adbdba936ecae787e805494eddce",
     "functions": "4fa1edbfef7b30f6227b94cd399ae6defd8f237916fe01a9f43245de7383eed6",
-    "regional": "65de2faef8a09bb46a882aa76244493d4f970afd410683aa26af032908a6169d",
+    "regional": "84a7e684720decafcbc01b65452512b26fef1d5ee6b8755b448146a453acb344",
     "report": "fcaef6132e03f69f0fdff65f077863ea0c7436ba7cfdaa46cef0d3161f421207",
     "tables": [
       {
@@ -1263,7 +1263,6 @@
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
       "tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate",
-      "tick_upward_falling_pose_work",
       "tick_variant_f_turn_wait",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
       "update_aligned_actor",
@@ -1274,11 +1273,11 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "c88b087e1e607e9cf4b18db3544bb7a1502e058be1228dc26eb723a0dd14b2cf",
-    "objects": "0e3f01c84c65d5e977a64c2c1af919e90d541b87a1d32f524c5d30bfcb64a975",
-    "functions": "7e12ed8624e3100e430df92a81b41794cc67415462c64780e797d6765f104626",
-    "regional": "56f7bdd016ac525205ce4fae01e66b35d15efb2a5072729a7cc6645eaf80f2c9",
-    "report": "992172e14a0aa9d8a29f5166b120ae408eaa2b95a53ef2c8e1e07f10df799b79",
+    "audit": "45c1e57c362edb1daa00c157417f8ddfe3652b6b113ccd71577b104858dd698a",
+    "objects": "c288a0759303e44015f8ace8c6e83d7cb943d13dc133885e8467457f38047a3b",
+    "functions": "de0a5654fb0b8f320b7b0c0dcd4a17b75ceb8505ee6b902965117eff901b0c92",
+    "regional": "298134438a4677d769e308a6bbfaddd98a2763b6298dc171a104321057bf7483",
+    "report": "97fe7b99aff59743aa242e1778aa6560187ad6e7e6d819a5b9458fa2461ec3b4",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
@@ -2066,6 +2065,11 @@
         "size": 36
       },
       {
+        "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
+        "address": 8141264,
+        "size": 24
+      },
+      {
         "name": "Char_TakeIfNearer",
         "address": 8141296,
         "size": 24
@@ -2301,8 +2305,18 @@
         "size": 32
       },
       {
+        "name": "gameplay_ui_update_dispatch",
+        "address": 8144128,
+        "size": 24
+      },
+      {
         "name": "Menu_GetOpenPageNumber",
         "address": 8144160,
+        "size": 24
+      },
+      {
+        "name": "func_006AE420",
+        "address": 8144192,
         "size": 24
       },
       {
@@ -2405,7 +2419,6 @@
       "Enemy_ScoreTargetInView",
       "Enemy_StayAtTargetHead",
       "Enemy_StepHurtMotion",
-      "Enemy_WaitForCharacterInView",
       "Enemy_WritePlaceTiltMsg6",
       "GMutant_Update",
       "GamePhase_ChangeRoom",
@@ -2453,6 +2466,7 @@
       "RoomObj_BuildBlockedGrid",
       "RoomSound_ClearData",
       "Room_FinishLoading",
+      "SaveNotice_Draw",
       "Scenario_LoadAllResources",
       "Scenario_LoadData",
       "Script_Update",
@@ -2476,15 +2490,17 @@
       "apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence",
       "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
       "classify_interaction_status_from_room_masks_and_scene_slot_state_candidate",
-      "copy_map_room_name",
+      "count_found_files",
       "create_class_two_actor_callback",
       "cycle_ui_subpage",
       "dispatch_scene_record_operation",
       "draw_item_file_pages",
+      "draw_menu_backdrop",
       "draw_menu_page",
       "draw_yes_no_question",
       "find_or_claim_first_free_spk_history",
       "find_room_message_block",
+      "format_selected_item_text",
       "func_00547530",
       "func_0055DA90",
       "func_00561940",
@@ -2498,7 +2514,6 @@
       "func_0061FFC0",
       "func_00629DC0",
       "func_00631EE0",
-      "func_00637630",
       "func_00651E10",
       "func_00652B30",
       "func_0067ED70",
@@ -2507,9 +2522,8 @@
       "func_0068D6B0",
       "func_0068F4A0",
       "func_00693B50",
-      "func_006AB010",
-      "func_006AB0C0",
       "func_006ACB10",
+      "func_006AE420",
       "func_006C4300",
       "func_006CCE30",
       "func_006CCEE0",
@@ -2519,13 +2533,14 @@
       "func_006F89F0",
       "func_0070AE60",
       "func_00713D80",
+      "gameplay_ui_update_dispatch",
+      "get_item_cell_text",
       "init_in_game_menu",
       "initialize_or_restore_actor_slot_models",
       "instantiate_scene_global_color_program",
       "instantiate_table_driven_render_effect_or_delayed_effect_spawner",
       "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
       "load_spawn_table_and_place_actors",
-      "load_storage_cells",
       "lookup_halfword_from_one_two_matching",
       "pickup_confirmation_ui_service",
       "postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate",
@@ -2537,6 +2552,7 @@
       "report_item_transfer",
       "request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate",
       "reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate",
+      "reset_ui_state_for_previous_subpage",
       "resolve_scenario_callback_pointer",
       "run_room_item_take_request",
       "script_op_clear_strided_halfword_bank",

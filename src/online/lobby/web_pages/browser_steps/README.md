@@ -19,7 +19,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `To_BodyMain_ActDsp` | Sends the browser to the step that shows the page (mode 1, step 5) |
 | `To_QuitMain_Init` | Sends the browser to its end (mode 2), with mode telling why |
 | `empty_network_screen_step` | Empty |
-| `Net_LoadOverlay` | Leaves the network screens for overlay 5 (mode 0) or 4 (mode 1) once func_0058E1D0 is 0; returns 1 when done |
+| `Net_LoadOverlay` |  |
 
 ### [clearing_the_page.c](clearing_the_page.c)
 

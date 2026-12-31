@@ -16,8 +16,6 @@ submain,0x397e70,16,original
 submain,0x397e80,16,original
 demo,0x58d040,64,original
 demo,0x58d080,80,original
-demo,0x58dfb0,848,original
-demo,0x58e420,608,original
 demo,0x590510,16,original
 demo,0x590520,16,original
 demo,0x590530,16,original
@@ -31,12 +29,9 @@ demo,0x599ec0,48,original
 demo,0x59d860,1936,original
 demo,0x59eca0,2752,original
 demo,0x59f7e0,2544,original
-demo,0x5a6750,688,original
 demo,0x5a9980,1296,original
 demo,0x5a9e90,128,original
 demo,0x5a9f10,992,original
-demo,0x5ab070,752,original
-demo,0x5abe50,512,original
 demo,0x5ac050,1840,original
 demo,0x5ac780,1136,original
 demo,0x5acbf0,480,original
@@ -50,7 +45,6 @@ netwk,0x590460,128,original
 netwk,0x5906b0,992,original
 netwk,0x591d00,1360,original
 netwk,0x592720,64,original
-netwk,0x592a40,608,original
 netwk,0x592ff0,544,original
 netwk,0x593280,336,original
 netwk,0x5933d0,16,original
@@ -258,15 +252,11 @@ netwk,0x5a5850,80,original
 netwk,0x5a5c90,48,original
 netwk,0x5a61a0,48,original
 netwk,0x5a61d0,160,original
-netwk,0x5a7280,592,original
 netwk,0x5a9ff0,288,original
 netwk,0x5aa260,192,original
 netwk,0x5aa400,2192,original
-netwk,0x5aacf0,1040,original
 netwk,0x5ab7d0,16,original
 netwk,0x5abe00,432,original
-netwk,0x5ac740,3648,original
-netwk,0x5ad710,1184,original
 netwk,0x5aead0,3504,original
 netwk,0x5b28b0,240,original
 netwk,0x5b3220,64,original
@@ -371,7 +361,6 @@ netwk,0x5e1c80,16,original
 netwk,0x5e1d80,16,original
 netwk,0x5e2160,1408,original
 netwk,0x5e2750,608,original
-netwk,0x5e2c40,624,original
 netwk,0x5e30a0,992,original
 netwk,0x5e3a90,208,original
 netwk,0x5e3bc0,240,original
@@ -384,7 +373,6 @@ netwk,0x5e5370,192,original
 netwk,0x5e6150,864,original
 netwk,0x5e7510,496,original
 netwk,0x5e9df0,496,original
-netwk,0x5eb630,144,original
 netwk,0x5ece20,1248,original
 netwk,0x5ed700,144,original
 netwk,0x5eda30,800,original
@@ -394,8 +382,6 @@ netwk,0x5ef680,128,original
 netwk,0x5ef810,976,original
 netwk,0x5efe30,736,original
 netwk,0x5f0200,4352,original
-netwk,0x5f1940,592,original
-netwk,0x5f1b90,1520,original
 netwk,0x5f3980,32,original
 netwk,0x5f3da0,32,original
 netwk,0x5f3ec0,96,original
@@ -408,7 +394,6 @@ netwk,0x5f49c0,672,original
 netwk,0x5f4c60,224,original
 netwk,0x5f4d40,48,original
 netwk,0x5f4d70,624,original
-netwk,0x5f4fe0,224,original
 netwk,0x5f50c0,784,original
 netwk,0x5f5a90,512,original
 netwk,0x5f6250,16,original
@@ -428,7 +413,6 @@ netwk,0x603cf0,32,original
 netwk,0x603d10,224,original
 netwk,0x603df0,176,original
 netwk,0x603ea0,16,original
-netwk,0x603eb0,192,original
 netwk,0x606320,752,original
 netwk,0x6069a0,704,original
 netwk,0x6071f0,864,original
@@ -446,11 +430,9 @@ netwk,0x60b1e0,48,original
 netwk,0x60b210,16,original
 netwk,0x60b220,64,original
 netwk,0x60ca70,16,original
-netwk,0x60cb10,64,original
 netwk,0x60cdb0,96,original
 netwk,0x60ce10,1488,original
 netwk,0x60d7a0,32,original
-netwk,0x60d7c0,208,original
 netwk,0x60db40,16,original
 netwk,0x60db50,640,original
 netwk,0x60ddd0,368,original
@@ -465,7 +447,6 @@ netwk,0x612f90,896,original
 netwk,0x613310,1248,original
 netwk,0x613b60,1440,original
 netwk,0x614300,4464,original
-netwk,0x615470,64,original
 netwk,0x615710,2704,original
 netwk,0x616720,432,original
 netwk,0x616950,496,original
@@ -529,8 +510,6 @@ main,0x100220,16,handwritten
 main,0x103750,24,original
 main,0x107a18,152,handwritten
 main,0x107c68,192,handwritten
-main,0x10a538,216,original
-main,0x10a6a8,32,original
 main,0x10a6f0,32,original
 main,0x10a790,24,original
 main,0x10afc0,280,handwritten

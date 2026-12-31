@@ -28,8 +28,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `find_motion` | The id of a motion in a set; bit 0x8000 asks for the first track of a set of whole motions |
 | `Motion_StartWithLayout` |  |
 
-### [animation_speeds.c](animation_speeds.c)
-
 ### [common.c](common.c)
 
 | Function | What it does |

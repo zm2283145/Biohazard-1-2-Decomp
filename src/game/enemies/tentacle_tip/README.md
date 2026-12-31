@@ -23,8 +23,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_PickAttachNode` | Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it |
 | `TentacleTip_FollowAttachNode` | Positions and orients the tentacle tip at its claimed gTentacleAttachNodes bone or limb bone pair |
 
-### [attach_nodes.c](attach_nodes.c)
-
 ### [follow_attach_node_f2.c](follow_attach_node_f2.c)
 
 **File 2 only.**
@@ -63,10 +61,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_PickNearestPlayer` |  |
 | `TentacleTip_DropAndEnterRoom` |  |
 | `TentacleTip_PickAttachNode` | Choose the point on its target's body that the tentacle tip will cling to: the nearest free one of the ten in gTentacleAttachNodes |
-
-### [step_tables_f2.c](step_tables_f2.c)
-
-**File 2 only.**
 
 ### [tentacle_tip.c](tentacle_tip.c)
 

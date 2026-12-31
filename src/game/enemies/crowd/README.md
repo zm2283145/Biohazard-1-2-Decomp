@@ -23,10 +23,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crowd_SwayFigures` | Sways every figure of the crowd along x, by a sine of its phase |
 | `Crowd_TakeFigure` | Takes the next of the 32 figures, cleared and with its type set; NULL when all are used |
 
-### [crowd_layout_f1.c](crowd_layout_f1.c)
-
-**File 1 only.**
-
 ### [crowd_update_f1.c](crowd_update_f1.c)
 
 **File 1 only.**

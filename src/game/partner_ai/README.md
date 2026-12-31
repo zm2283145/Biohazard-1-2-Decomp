@@ -283,14 +283,6 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 |---|---|
 | `Partner_ChooseCapsuleMedicine` | Which item the partner loads an empty capsule shooter with: the hemostat when the player bleeds, else the recovery medicine when the player's health is at or ... |
 
-### [partner_zone_tables_f1.c](partner_zone_tables_f1.c)
-
-**File 1 only.**
-
-### [partner_zone_tables_f2.c](partner_zone_tables_f2.c)
-
-**File 2 only.**
-
 ### [picking_up_items.c](picking_up_items.c)
 
 | Function | What it does |

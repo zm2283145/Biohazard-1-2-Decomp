@@ -55,7 +55,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `String_CopyInverted` | Copies src to dst with every byte inverted (at most its length), then a 0 |
 | `load_loading_message` |  |
 | `clear_text_window` | Clears the text window |
-| `copy_controller_to_menu_input` | SLES_515.89 has File 2's form: the held buttons are the local player's (the first player's when the session is not mode 1 or 2), and no two buttons are swapped |
+| `copy_controller_to_menu_input` | SLES_515.89 and SLUS_207.65 have File 2's form: the held buttons are the local player's (the first player's when the session is not mode 1 or 2), and no two ... |
 | `reset_ui_state_for_previous_subpage` | In modes 0 to 2 (D_00723F9F): clears the first four bytes and byte 0x33B4 of the menu state (D_00720BE0) |
 | `func_006AC490` | Whether a menu page is open: never while gGame.unk63 is 0, and the page with state 2 only when gGame.unk1E is set |
 | `Menu_IsOptionsPageOpen` | Whether the options screen is the open menu page |
@@ -350,8 +350,8 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `load_menu_icon_images` | Loads the menu's two icon pictures (D_0070D9E0 for the item icons, D_0070DA10 for the file icons) into the memory at D_00306620 the first time and sets up ... |
 | `append_item_icon_clut_upload_reference` | Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet |
 | `append_file_clut_upload_reference` | Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet |
-| `func_006AB010` | Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped at 0x5C0 bytes |
-| `func_006AB0C0` | Copies three blocks of inventory menu data from a record into their work areas |
+| `func_006AB010` |  |
+| `func_006AB0C0` | SLUS_207.65 v2.00: a record other than the fixed one first has its three places set to its own blocks |
 | `set_window_text_en` | Puts the message text into the speaker line |
 | `run_item_confirm_screen_a` | Handles the item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on cancel and 1 otherwise |
 | `run_item_confirm_screen_b` | Handles the second item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on cancel and 1 otherwise |

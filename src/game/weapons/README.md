@@ -48,10 +48,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `lower_weapon` | Lowers the weapon: back to the free upper body and its idle motion, blended over `blend` frames |
 | `Char_StepBurstFire` | Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming |
 
-### [damage_tables_f1.c](damage_tables_f1.c)
-
-**File 1 only.**
-
 ### [hit_leave_mark_behind_f2.c](hit_leave_mark_behind_f2.c)
 
 **File 2 only.**
@@ -83,7 +79,5 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepRowOfBlows` | Strikes up to three times, each blow from its own frame on, high, ahead or low as it aims; a blow that hits a wall ends the row |
 | `Char_StepSingleShot` | Fires or throws once, then puts the weapon in place again; with empty hands it stands |
 | `Char_StepAimWhileWalking` | Step 0x32: walks with the weapon drawn, follows the target with it, and fires, again and again with a weapon that can |
-
-### [weapon_tables.c](weapon_tables.c)
 
 Made by `tools/signs.py`.

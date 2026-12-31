@@ -8,22 +8,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 
 ## Files here
 
-### [card_message_tables_f2.c](card_message_tables_f2.c)
-
-**File 2 only.**
-
-### [card_prompt_tables_f2.c](card_prompt_tables_f2.c)
-
-**File 2 only.**
-
-### [extra_char_tables_f1.c](extra_char_tables_f1.c)
-
-**File 1 only.**
-
-### [extra_char_tables_f2.c](extra_char_tables_f2.c)
-
-**File 2 only.**
-
 ### [font.c](font.c)
 
 | Function | What it does |
@@ -76,9 +60,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `draw_text_immediately` |  |
 | `lookup_font_codepoint` | The glyph for a Unicode character: a 256-entry page table at the start of the font, then pages of 256 u16 glyph numbers (+1, 0 = none) |
 | `is_glyph_in_range` |  |
-| `expand_unicode_glyph` |  |
-| `get_next_glyph_buffer` | The picture of a character the font leaves out: none |
-| `draw_unicode_text` | Draws UTF-8 text at the list's position, with a shadow unless that is turned off |
 | `classify_font_char_span` | Returns the number of bytes in the character at s (0 at the end), plus 0x10 when it takes two cells: every two- byte Shift JIS character, a control character, ... |
 | `func_001B5ED0` | Always answers 1 (the lobby code tests it) |
 | `func_001B5EE0` | Does nothing |
@@ -100,10 +81,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `draw_debug_text` | Prints a string at the cursor, wrapping at 640 and stopping below 448 |
 | `append_atlas_glyph_sprite` |  |
 
-### [gallery_label_tables_f2.c](gallery_label_tables_f2.c)
-
-**File 2 only.**
-
 ### [knjsub.c](knjsub.c)
 
 | Function | What it does |
@@ -111,51 +88,11 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `sjis2jis_nec` | Converts a Shift JIS code to a JIS X 0208 code in the NEC arrangement |
 | `ascii2sjis_sce` | Returns the Shift JIS code that Sony's font has for an ASCII or half-width katakana character |
 
-### [language_tables_f2.c](language_tables_f2.c)
-
-**File 2 only.**
-
-### [menu_labels_f1.c](menu_labels_f1.c)
-
-**File 1 only.**
-
-### [menu_prompt_tables_f1.c](menu_prompt_tables_f1.c)
-
-**File 1 only.**
-
-### [option_label_tables_f2.c](option_label_tables_f2.c)
-
-**File 2 only.**
-
-### [ranking_label_tables_f2.c](ranking_label_tables_f2.c)
-
-**File 2 only.**
-
-### [room_archive_label_tables_f1.c](room_archive_label_tables_f1.c)
-
-**File 1 only.**
-
-### [room_archive_label_tables_f2.c](room_archive_label_tables_f2.c)
-
-**File 2 only.**
-
-### [scenario_label_tables_f2.c](scenario_label_tables_f2.c)
-
-**File 2 only.**
-
 ### [sjis_to_jis.c](sjis_to_jis.c)
 
 | Function | What it does |
 |---|---|
 | `Font_SjisToJis` | Converts a Shift JIS code (the first byte gives the row pair, the second the column) to a JIS X 0208 code |
-
-### [status_label_tables_f1.c](status_label_tables_f1.c)
-
-**File 1 only.**
-
-### [story_line_tables_f2.c](story_line_tables_f2.c)
-
-**File 2 only.**
 
 ### [tagged_text.c](tagged_text.c)
 

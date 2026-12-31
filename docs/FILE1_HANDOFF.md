@@ -14,12 +14,12 @@ change the Japanese build.
 
 ## Where things stand
 
-Figures staged on `main` on 2026-12-29 after merging the PAL/US File 1 offline, SDK, gameplay and `netwk` waves:
+Figures staged on `main` on 2026-12-31 after merging Wave 2 (`wave2-offline-all`, `wave2-us-f1-netwk` and `wave2-f2-netwk`):
 
 | Disc | Matching | Total | Left | Gameplay matching | Gameplay left |
 | --- | --- | --- | --- | --- | --- |
-| `SLUS_207.65_v1.01` | 14,399 (98.5%) | 14,613 | 214 | 4,529 (99.3%) | 30 |
-| `SLUS_207.65_v2.00` | 14,406 (98.5%) | 14,623 | 217 | 4,529 (99.3%) | 30 |
+| `SLUS_207.65_v1.01` | 14,416 (98.7%) | 14,613 | 197 | 4,529 (99.3%) | 30 |
+| `SLUS_207.65_v2.00` | 14,423 (98.6%) | 14,623 | 200 | 4,529 (99.3%) | 30 |
 | `SLES_515.89` | 9,761 (98.8%) | 9,880 | 119 | 4,484 (98.9%) | 48 |
 
 What landed since `f97cf195f`:
@@ -29,12 +29,12 @@ What landed since `f97cf195f`:
   functions, 12 `DEMO.BIN` collection/records functions, 2 `SUBMAIN.BIN` functions (`Character_QueueHeldItemParts`,
   `func_003479E0`) and 2 `SINGLE.BIN` functions (`draw_single_sprites`, `draw_results_note`). All 224 listed
   regional-only entries on `SLES_515.89` verify (`0` unverified).
-- **US File 1 v1.01 (`+146` functions, `360 -> 214` left) and v2.00 (`+151` functions, `368 -> 217` left)**:
-  regional SDK donors (`signal_reg.c`, `mc2_async_reg.c`, `callback_reg.c`, `netifmc2_reg.c`), 9/10 `GAME.BIN`
-  functions (including `D_00239D7C` dual-address resolution in `not_sorted_yet_12.c`), 2 `SUBMAIN.BIN` functions,
-  `func_00552840` in `DEMO.BIN`, 3 `SINGLE.BIN` functions on v2.00 (`draw_results_note` and its corroborated
-  neighbours), and 126/127 `NETWK.BIN` shared and US-only lobby/network functions (`lobby_front_us_f1.c`,
-  `net_screens_us_f1.c`, `lobby_us_f1.c`, and shared `src/online/lobby/` fits).
+- **US File 1 v1.01 (`+163` functions, `360 -> 197` left) and v2.00 (`+168` functions, `368 -> 200` left)**:
+  regional SDK donors (`signal_reg.c`, `newlib_raise_reg.c`, `mc2_async_reg.c`, `callback_reg.c`, `netifmc2_reg.c`),
+  9/10 `GAME.BIN` functions (including `D_00239D7C` dual-address resolution in `not_sorted_yet_12.c`), 2 `SUBMAIN.BIN`
+  functions, `func_00552840` in `DEMO.BIN`, 3 `SINGLE.BIN` functions on v2.00 (`draw_results_note` and its corroborated
+  neighbours), and 141/142 `NETWK.BIN` shared and US-only lobby/browser/network functions (`lobby_front_us_f1.c`,
+  `browser_us_f1.c`, `net_screens_us_f1.c`, `lobby_us_f1.c`, and shared `src/online/lobby/` fits).
 
 ## What is left
 
@@ -161,11 +161,11 @@ Everything runs in the repository root with the Python environment active. The d
    `region_objects.py` stops with "stale JP progress metadata" when the staging steps were skipped.
    `region_only.py VERSION --diff` shows where a listed function differs from the disc.
 
-Results of the 2026-12-29 full 7-disc stage on `main`:
+Results of the 2026-12-31 full 7-disc stage on `main`:
 
-- `us_gameplay.py`: `SLES_515.89` 4,467 functions (149 resting on a lone reference), `SLUS_207.65_v1.01` 4,529 (148),
-  `SLUS_207.65_v2.00` 4,529 (149).
-- `region_only.py`: v1.01 574 verified and 2 not (`SnapOptions_Size`, `UsLobby_OnGameList`), v2.00 613 verified and
+- `us_gameplay.py`: `SLES_515.89` 4,467 functions (148 resting on a lone reference), `SLUS_207.65_v1.01` 4,529 (147),
+  `SLUS_207.65_v2.00` 4,529 (148).
+- `region_only.py`: v1.01 580 verified and 2 not (`SnapOptions_Size`, `UsLobby_OnGameList`), v2.00 619 verified and
   2 not (`SnapOptions_Size`, `UsLobby_OnGameList`), PAL 224 verified and 0 not (`measure_tagged_text_width`,
   `UsLobby_GetLobbyStatus`, `UsLobby_OnRoomEntry`, `UsLobby_OnLobbyList` and `UsLobby_OnPlayerLeft` are resolved).
 
