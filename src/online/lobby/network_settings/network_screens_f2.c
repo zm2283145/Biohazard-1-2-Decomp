@@ -72,7 +72,7 @@ s32 stub_return_zero(void) {
 void start_net_screens(void) {
     NetCommonWork *w;
 
-    memset(gNetCnfWork, 0, sizeof(NetCommonWork));
+    memset(gNetCnfWork, 0, F2_WEST(sizeof(NetCommonWork), 0x19C));
     w = gNetCnfWork;
     NetScreens_LoadTextures(w->tex, w->tex2);
 }

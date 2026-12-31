@@ -178,7 +178,11 @@ s32 WriteMail_TypeText(NetF2Work *w, NetF2Dialog *d) {
         d->step++;
         break;
     case 1:
+#ifdef VERSION_F2_PAL
+        switch ((s8)SoftKeyboard_move(w->unkF6C, *(volatile s32 *)&gNetPad[0], gNetPadPressed[0] | gNetPadRepeat[0])) {
+#else
         switch ((s8)SoftKeyboard_move(w->unkF6C, gNetPad[0], gNetPadPressed[0] | gNetPadRepeat[0])) {
+#endif
         case 0:
             break;
         case 1:

@@ -2293,7 +2293,7 @@ s32 net_shot_ok_ck(s32 unused) {
    File 1 JP/US + File 2 only.
    Both games. */
 s32 net_shot_ng_ck(s32 unused) {
-    if (gPadInputPorts->pressed & NET_PAD_BACK) {
+    if (gPadInputPorts->pressed & BY_GAME(NET_PAD_BACK, F2_WEST(NET_PAD_BACK, PAD_BACK))) {
         Lobby_PlayCancelSound();
         return 1;
     }
@@ -2664,12 +2664,16 @@ void Ncm_mssage_disp_req(u8 id) {
     case 0x82: case 0x83: case 0x84: case 0x85: case 0x86: case 0x87: case 0x88: case 0x89:
     case 0x8A: case 0x8B: case 0x8C: case 0x8D: case 0x8E: case 0x8F: case 0x90: case 0x91:
     case 0x92: case 0x93: case 0x94: case 0x95: case 0x96: case 0x97: case 0x98:
-#if defined(VERSION_F2) || defined(VERSION_F1_US)
+#if defined(VERSION_F2) && !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL) || defined(VERSION_F1_US)
     case 0x99:
 #endif
 #ifdef VERSION_F1_US
     case 0x9A: case 0x9B: case 0x9C: case 0xA1: case 0xA2: case 0xA3: case 0xA4: case 0xA5: case 0xA6: case 0xA7:
     case 0xA8: case 0xA9: case 0xAA:
+#endif
+#ifdef VERSION_F2_US
+    case 0x9D: case 0x9E: case 0x9F: case 0xA0: case 0xA1: case 0xA2: case 0xA3: case 0xA4: case 0xA5: case 0xA6:
+    case 0xA8: case 0xA9: case 0xAA: case 0xAB:
 #endif
         if (gNetMsgQueues.countB < 8) {
             gNetMsgQueues.idB[gNetMsgQueues.countB] = id;
@@ -2682,6 +2686,9 @@ void Ncm_mssage_disp_req(u8 id) {
     case 0x38:
 #ifdef VERSION_F1_US
     case 0x9D: case 0x9E: case 0x9F: case 0xA0:
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    case 0x99: case 0x9A: case 0x9B: case 0x9C:
 #endif
         if (gNetMsgQueues.countA < 8) {
             gNetMsgQueues.idA[gNetMsgQueues.countA] = id;
@@ -2799,6 +2806,9 @@ void queue_net_item_kind2(u8 id) {
     case 18:
     case 19:
     case 20:
+#ifdef VERSION_F2_PAL
+    case 21:
+#endif
 #endif
         if (gNetMsgQueues.countB < 8) {
             gNetMsgQueues.idB[gNetMsgQueues.countB] = id;

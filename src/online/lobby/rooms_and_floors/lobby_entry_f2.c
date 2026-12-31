@@ -144,7 +144,15 @@ void Notice_StepConfirm(NetF2Work *w) {
         }
         ui_draw_set_color(4);
         ui_draw_set_size(0x14);
+#ifdef VERSION_F2_PAL
+        {
+            s32 len = measure_text_width(PalLobby_GetText8(0xD));
+
+            draw_lobby_text(0x140 - len * 10 / 2, 0x160, 2, PalLobby_GetText8(0xD));
+        }
+#else
         draw_lobby_text(F2_US(0xD2, 0xA0), 0x160, 2, *D_005DCD94[0]);
+#endif
         break;
     case 1:
         w->unk79D4--;
@@ -216,7 +224,15 @@ void Notice_StepMessage(NetF2Work *w) {
         }
         ui_draw_set_color(4);
         ui_draw_set_size(0x14);
+#ifdef VERSION_F2_PAL
+        {
+            s32 len = measure_text_width(PalLobby_GetText8(0xD));
+
+            draw_lobby_text(0x140 - len * 10 / 2, 0x160, 2, PalLobby_GetText8(0xD));
+        }
+#else
         draw_lobby_text(F2_US(0xD2, 0xA0), 0x160, 2, *D_005DCD94[0]);
+#endif
         break;
     case 2:
         w->unk76B4--;

@@ -94,7 +94,15 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
 #ifdef VERSION_F2
             ui_draw_set_size(0x14);
 #endif
+#ifdef VERSION_F2_PAL
+            {
+                s32 len = measure_text_width(PalLobby_GetText8(0xD));
+
+                draw_lobby_text(0x140 - len * 10 / 2, 0x160, 2, PalLobby_GetText8(0xD));
+            }
+#else
             draw_lobby_text(F1_US(F2_US(0xD2, 0xA0), 0xA0), 0x160, 2, gPressCircleText);
+#endif
         }
         break;
     case 6:

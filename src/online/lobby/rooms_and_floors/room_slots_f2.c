@@ -49,7 +49,11 @@ void RoomSlots_DrawMember(NetWidget *w) {
     if (*(u8 *)w->unk10 != 0) {
         ui_draw_set_size(0x12);
         ui_draw_set_color(0);
+#ifdef VERSION_F2_PAL
+        draw_lobby_text(0x93, 0xB0, 3, PalLobby_GetText8(0x5E));
+#else
         draw_lobby_text(0xA0, 0xB0, 3, *D_005DCED8[0]);
+#endif
         if (D_0062E24A[D_0062E234[0]][0] == 0) {
             char *name;
 

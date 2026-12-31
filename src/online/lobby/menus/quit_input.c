@@ -12,6 +12,8 @@
 #include "web_pages.h"
 #include "quit_input_decls.h"
 #include "keyboard.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 
 
 /* What a held direction adds to the choice, by direction number. */
@@ -45,19 +47,33 @@ void QuitMenu_ReadInput(void) {
         gBrowserSub->dlgMode = 0;
         gBrowserWork->dlgPointerState = 1;
     }
-    if ((PRESSED & NET_PAD_OK) || KEY == 0x28) {
+    if ((PRESSED & BY_GAME(NET_PAD_OK, F2_WEST(NET_PAD_OK, PAD_OK))) || KEY == 0x28) {
         play_confirm_sound();
         if (gBrowserState->page == 8) {
             return;
         }
+#ifndef VERSION_F2_PAL
         sel = &gBrowserSub->dlgCursor;
+#endif
         for (i = 0; i < 3; i++) {
+#ifdef VERSION_F2_PAL
+            if (i == gBrowserSub->dlgCursor - 1) {
+#else
             if (i == *sel - 1) {
+#endif
                 switch (i) {
                 case 0:
                     if (gBrowserState->styleWait != 0) {
                         return;
                     }
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+                    switch (gBrowserState->fade) {
+                    case 0:
+                        break;
+                    default:
+                        return;
+                    }
+#endif
                     Dialog_CloseMenu();
                     Page_ReloadOrShow();
                     return;

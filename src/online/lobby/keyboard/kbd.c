@@ -9,6 +9,8 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "sce.h"
 #include "access_ask_kana_kanji_decls.h"
 

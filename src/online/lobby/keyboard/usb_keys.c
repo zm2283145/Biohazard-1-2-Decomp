@@ -10,6 +10,8 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "collection_f2.h"
 #include "netwk_ext_decls.h"
 

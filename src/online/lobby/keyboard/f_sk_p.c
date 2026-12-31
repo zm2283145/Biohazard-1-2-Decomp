@@ -7,6 +7,8 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "f_sk_p_decls.h"
 
 /* match: these tables are declared as Capcom's code reads them, as words: a layout (KbdLayout) is five words, of which

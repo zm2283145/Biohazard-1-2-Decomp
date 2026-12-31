@@ -14,6 +14,8 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "netwk_ver.h"
 #include "src/online/lobby/japanese_typing/ask_engine.h"
 #include "open_source_newlib_decls.h"

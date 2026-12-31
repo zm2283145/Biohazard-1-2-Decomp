@@ -45,12 +45,14 @@ void Lobby_LoadFontAndDictionary(void) {
     set_active_font_render_flag(1);
     load_missing_lobby_textures(0, 0, 0);
     load_named_assets_pair();
+#ifndef VERSION_F2_PAL
     temp_v0 = load_lobby_dictionary_into_workspace();
     if (temp_v0 != 0) {
         AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, F2_WEST(0x32100, 0x38000)), temp_v0);
         return;
     }
     AskRom_SetDictionary(0, 0);
+#endif
 }
 
 extern s8 gLobbyScreenStep[], gNetFront[];

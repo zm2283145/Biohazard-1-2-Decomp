@@ -12,6 +12,8 @@
 #include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "sce.h"
 #include "palettes_and_boards_decls.h"
 

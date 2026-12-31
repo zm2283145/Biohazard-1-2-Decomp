@@ -451,10 +451,11 @@ void DlgPointer_Update(BrowserObj *obj) {
 
 /* Draws layer 6's objects: the dialog box.
    File 1 JP/US + File 2 only. */
+#include "netwk_ver.h"
 #define PAGE_OBJ(i) ((BrowserObj *)gBrowserWork->pageObj[i])
 /* object i again, through the address of its slot taken as a number (see DlgPointer_Draw's match: note) */
 #define PAGE_OBJ_BY_SLOT(i) (*(BrowserObj **)((u32)&gBrowserWork->pageObj[i]))
-#define POINTER_GLOW_STEP BY_GAME(15, 40)   /* how fast the frame's glow pulses (File 2's is faster) */
+#define POINTER_GLOW_STEP BY_GAME(15, F2_REG(40, 40, 15))   /* how fast the frame's glow pulses (File 2's is faster) */
 /* Draws the pointer, or the focus. Nothing on a plain page, nor while the browser's first page is requested, parsed
    or fading in. Without a free pointer the focused object's frame pulses. With one, the pointer is tested against
    the page's links and form fields: the one under it is framed and becomes the focus, and the pointer is drawn

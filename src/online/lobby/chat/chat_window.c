@@ -64,7 +64,11 @@ inline s32 IsLead0(s8 c);
    no player list).
    File 2 only. */
 void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c, s32 d) {
-    char buf[48];
+    char buf[F2_WEST(48, 64)];
+#ifdef VERSION_F2_PAL
+    u32 ch;
+    s32 decode_utf8_character(char *, u32 *);
+#endif
     NetChatLog *log = CHAT_LOG;
     s32 width;
     s32 room;
@@ -79,6 +83,10 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
     log->unkEB2[log->next] = b;
     log->unkEE4[log->next] = c;
     log->unkF16[log->next] = d;
+#if defined(NETFRONT_REGIONAL)
+    width = SHOWN_LENGTH(name) + 1 + SHOWN_LENGTH(text);
+    room = F2_REG(0x42, 0x3C, 0x31) - (SHOWN_LENGTH(name) + 1);
+#else
     if (*from != 0) {
         width = strlen(name) + 7 + strlen(text);
         room = 0x42 - (strlen(name) + 0xD);
@@ -87,8 +95,22 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
         room = 0x42 - (strlen(name) + 1);
     }
     n = 0;
-    if (width > 0x42) {
+#endif
+    if (width > F2_REG(0x42, 0x3C, 0x31)) {
+#if defined(NETFRONT_REGIONAL)
+        n = 0;
+#endif
         do {
+#ifdef VERSION_F2_PAL
+            s32 step = decode_utf8_character(text, &ch);
+
+            if (n + step >= room - 1) {
+                break;
+            }
+            strncpy(buf + n, text, step);
+            n += step;
+            text += step;
+#else
             if (IsLead0(*text)) {
                 if (n + 1 >= room) {
                     break;
@@ -102,6 +124,7 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
                 text++;
                 n++;
             }
+#endif
         } while (n < room);
         buf[n] = 0;
         strcpy(log->line[log->next], buf);
@@ -120,14 +143,14 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
    File 1 JP/US + File 2 only.
    Both games. */
 void clear_chat_log(void) {
-    memset(CHAT_LOG, 0, F2_WEST(0xF48, 0x10D8));
+    memset(CHAT_LOG, 0, F2_REG(0xF48, 0x10D8, 0x142C));
 }
 
 /* Sets the text colour for one line of the chat log: kind 0 the sender's mark, kind 1 the name (our own stands out),
    kind 2 the message. A digit in the mark picks one of eight colours.
    File 1 JP/US + File 2 only.
    Both games. */
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
 extern char D_0062FC14[];
 #endif
 void ChatLog_SetLineColour(s32 i, u8 kind) {
@@ -136,7 +159,7 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
 
     switch (kind) {
     case 0:
-        c = work[i + 0xEB2 + F2_WEST(0, 0x190)];
+        c = work[i + 0xEB2 + F2_REG(0, 0x190, 0x4E4)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4)) {
             ui_draw_set_color(0x10);
         } else {
@@ -144,10 +167,10 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
         }
         break;
     case 1:
-        c = work[i + 0xEE4 + F2_WEST(0, 0x190)];
+        c = work[i + 0xEE4 + F2_REG(0, 0x190, 0x4E4)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4)) {
             /* the sender's id in Japan; its name on File 2's US and PAL discs */
-            if (strcmp((char *)work + i * US_F1(0x11, 0x10) + US_F1(0x320, 0), F1_US(D_0062FC0C, D_0062FC14)) == 0) {
+            if (strcmp((char *)work + i * US_F1(0x11, 0x10) + US_F1(0x320, 0), US_F1(D_0062FC14, D_0062FC0C)) == 0) {
                 ui_draw_set_color(0x15);
             } else {
                 ui_draw_set_color(0x11);
@@ -157,7 +180,7 @@ void ChatLog_SetLineColour(s32 i, u8 kind) {
         }
         break;
     case 2:
-        c = work[i + 0xF16 + F2_WEST(0, 0x190)];
+        c = work[i + 0xF16 + F2_REG(0, 0x190, 0x4E4)];
         if (c == 0 || !(D_002193E9[(u8)c] & 4) || gChatFocus[0] != 0) {
             if (gChatFocus[0] == 0) {
                 ui_draw_set_color(0);
@@ -292,7 +315,11 @@ void mask_dictionary_terms(char *text) {
                             kind = 1;
                         } else {
                             for (i = 0; D_00218290[i] != 0; i += 2) {
+#ifdef VERSION_F2_PAL
+                                if (D_00218290[i] == end[0] && D_00218290[i + 1] == end[1]) {
+#else
                                 if (D_00218290[i] == end[0] && D_00218290[i + 1] == *(char *)((u32)&end[1])) {
+#endif
                                     kind = 1;
                                     break;
                                 }

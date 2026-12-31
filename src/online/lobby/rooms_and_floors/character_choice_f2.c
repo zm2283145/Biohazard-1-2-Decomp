@@ -26,35 +26,44 @@ typedef struct {
 static s32 CharChoice_IsTaken(NetFrontWork *w, s32 idx) {
     NetMiniData *m;
     s32 k;
+#ifdef VERSION_F2_PAL
+#define CC_KIND (((F2ListView *)w)->e[idx].kind)
+#define CC_ID (((F2ListView *)w)->e[idx].id)
+#else
     s8 *kind;
     u8 *id;
 
     kind = &((F2ListView *)w)->e[idx].kind;
     id = &((F2ListView *)w)->e[idx].id;
+#define CC_KIND (*kind)
+#define CC_ID (*id)
+#endif
     for (k = 0; k < 4; k++) {
         m = (NetMiniData *)((NetListedView *)w)->rec[k].info;
         if (((NetListedView *)w)->rec[k].name[0] == 0) {
             continue;
         }
-        if (*kind == 0) {
+        if (CC_KIND == 0) {
             if (m->kind != 0) {
-                if (!(*id == 6 && m->id - 1 == 0x5A)) {
+                if (!(CC_ID == 6 && m->id - 1 == 0x5A)) {
                     continue;
                 }
-            } else if (m->id != *id) {
+            } else if (m->id != CC_ID) {
                 continue;
             }
         } else if (m->kind == 0) {
-            if (!(m->id == 6 && *id - 1 == 0x5A)) {
+            if (!(m->id == 6 && CC_ID - 1 == 0x5A)) {
                 continue;
             }
-        } else if (m->id != *id) {
+        } else if (m->id != CC_ID) {
             continue;
         }
         return 1;
     }
     return 0;
 }
+#undef CC_KIND
+#undef CC_ID
 
 /* Moves the character cursor one step (left goes back, any other direction goes on), passing over the characters
    another member plays: File 2's CharChoice_MoveCursor, which asks CharChoice_IsTaken.
@@ -87,32 +96,41 @@ s32 CharChoice_AllTaken(NetFrontWork *w) {
     s32 i;
     s32 found;
     NetMiniData *m;
+#ifdef VERSION_F2_PAL
+#define CC_KIND (((F2ListView *)w)->e[i].kind)
+#define CC_ID (((F2ListView *)w)->e[i].id)
+#else
     s8 *kind;
     u8 *id;
+#define CC_KIND (*kind)
+#define CC_ID (*id)
+#endif
 
     i = 0;
     do {
+#ifndef VERSION_F2_PAL
         kind = &((F2ListView *)w)->e[i].kind;
         id = &((F2ListView *)w)->e[i].id;
+#endif
         found = 0;
         for (k = 0; k < 4; k++) {
             m = (NetMiniData *)((NetListedView *)w)->rec[k].info;
             if (((NetListedView *)w)->rec[k].name[0] == 0) {
                 continue;
             }
-            if (*kind == 0) {
+            if (CC_KIND == 0) {
                 if (m->kind != 0) {
-                    if (!(*id == 6 && m->id - 1 == 0x5A)) {
+                    if (!(CC_ID == 6 && m->id - 1 == 0x5A)) {
                         continue;
                     }
-                } else if (m->id != *id) {
+                } else if (m->id != CC_ID) {
                     continue;
                 }
             } else if (m->kind == 0) {
-                if (!(m->id == 6 && *id - 1 == 0x5A)) {
+                if (!(m->id == 6 && CC_ID - 1 == 0x5A)) {
                     continue;
                 }
-            } else if (m->id != *id) {
+            } else if (m->id != CC_ID) {
                 continue;
             }
             found = 1;
@@ -128,6 +146,8 @@ s32 CharChoice_AllTaken(NetFrontWork *w) {
 no:
     return 0;
 }
+#undef CC_KIND
+#undef CC_ID
 
 typedef struct { u16 id; u8 val; u8 pad[9]; } IdEntry;
 typedef struct { u8 unk0[8]; u8 unk8[8]; u32 unk10[4]; } F2Unlocks; /* gSystemSave as this list reads it */

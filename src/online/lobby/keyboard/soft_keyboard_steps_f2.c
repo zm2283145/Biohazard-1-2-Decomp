@@ -9,6 +9,8 @@
 #include "netwk_f2.h"
 #include "keyboard_functions.h"
 #include "keyboard.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "sce.h"
 #include "online_lobby_decls.h"
 #include "online_lobby_menus_decls.h"

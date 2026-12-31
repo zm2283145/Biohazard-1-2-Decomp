@@ -8,6 +8,8 @@
 #include "capcom/browser.h"
 #include "keyboard.h"
 #include "netwk_browser.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "lobby_talking_to_the_server_decls.h"
 
 /* page object number i (NetBrowserWork.pageObj holds them as words) */

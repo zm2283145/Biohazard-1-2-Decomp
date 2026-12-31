@@ -100,7 +100,11 @@ void PlazaList_StepRequest(NetFrontWork *w) {
         gLobbyFloor[0] = 0;
         memset(gPlazaInfo, 0, 10 * sizeof(NetPlazaInfo));
         memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
+#ifdef VERSION_F2_PAL
+        for (i = 0; i < 10; i++) {
+#else
         for (i = 9; i >= 0; i--) {
+#endif
             ((NetPlazaInfo *)gPlazaInfo)[i].status = 0;
         }
         w->step2++;
@@ -480,7 +484,11 @@ void RoomList_Open(NetF2Work *w) {
         w->step3++;
         memset(PlazaInfo, 0, 0x28C8);
         memset(w->unk9A4, 0, 0x1E);
+#ifdef VERSION_F2_PAL
+        for (i = 0; i < 30; i++) {
+#else
         for (i = 29; i >= 0; i--) {
+#endif
             PlazaInfo[i].number = i + 1;
         }
         start_request_timeout();

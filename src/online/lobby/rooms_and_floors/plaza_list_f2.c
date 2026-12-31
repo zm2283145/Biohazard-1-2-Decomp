@@ -104,7 +104,11 @@ void PlazaList_StepEnterChosen(NetF2Work *w) {
         gLobbyFloor[0] = 0;
         memset(gPlazaInfo, 0, sizeof(gPlazaInfo));
         memset(gLobbyRecords, 0, F2_WEST(0x1464, 0x828));
+#ifdef VERSION_F2_PAL
+        for (i = 0; i < 10; i++) {
+#else
         for (i = 9; i >= 0; i--) {
+#endif
             gPlazaInfo[i].unkE = 0;
         }
         start_request_timeout();

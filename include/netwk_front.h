@@ -198,7 +198,7 @@ typedef struct NetRoomRec {
 typedef struct {
     char from[50][0x10];            /* 0x0 */
     char name[50][0x11];            /* 0x320 */
-    char line[50][F2_WEST(0x29, 0x31)]; /* 0x672; 8 longer on File 2's US and PAL discs, which moves the rest by 0x190 */
+    char line[50][F2_REG(0x29, 0x31, 0x42)]; /* 0x672; 8 longer on US File 2 and 25 longer on PAL File 2 */
     s32 next;                       /* 0xE74: the entry being filled (advance_chat_window_line moves it on) */
     s32 unkE78;
     s32 unkE7C;

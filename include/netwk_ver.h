@@ -22,6 +22,18 @@
 #ifdef VERSION_F2_PAL
 int measure_text_width(); /* no parameter list: the files that use it declare it with char * or with u8 * */
 #define SHOWN_LENGTH(s) measure_text_width((void *)(s))
+char *PalLobby_GetText0(int);
+void *PalLobby_GetText1(int);
+void *PalLobby_GetText2(int);
+void *PalLobby_GetText3(int);
+void *PalLobby_GetText4(int);
+char *PalLobby_GetText56(int, int);
+char **PalLobby_GetText7(int);
+char *PalLobby_GetText8(int);
+char *PalLobby_GetText9(int);
+char *PalLobby_GetText10(int);
+extern unsigned char gPalVideoMode;
+extern const float gListRefreshScale50;
 #else
 #define SHOWN_LENGTH(s) strlen(s)
 #endif
@@ -128,4 +140,74 @@ int measure_text_width(); /* no parameter list: the files that use it declare it
 #define NET_KEY_OFS US_F1(0x10, 0)
 #define NET_KEY_LEN US_F1(0x10, 8)
 
+#endif
+
+/* PAL File 2's SoftKeyboard (lpSKey) packs repeatKeys as u16 at 0x1A, adds 4 bytes at 0x48..0x4B so text stays at
+   0x4C, and places usbKey..stepKeyLast at 0x49C..0x4A5. */
+#if defined(VERSION_F2_PAL) && defined(USE_PAL_SKEY) && defined(KEYBOARD_H) && !defined(NETWK_PAL_SKEY)
+#define NETWK_PAL_SKEY
+typedef struct SoftKeyboardPal {
+    KbdLayout *layout;
+    KbdKeyPos *keyPos;
+    KbdKey *key;
+    u8 *keyInfo;
+    struct SoftKeyboardSetup *kindConf;
+    f32 keyScale;
+    u16 frame;
+    u16 repeatKeys;
+    s8 repeatWait;
+    u8 inputMode;
+    u8 board;
+    u8 mode;
+    s32 barredBoards;
+    u8 col;
+    u8 row;
+    u8 offGrid;
+    u8 cursorShown;
+    u8 blink;
+    s8 boxCount;
+    u16 textPos;
+    u16 kanaPos;
+    s8 keyIdx;
+    u8 converting;
+    s8 skbActive;
+    s8 open;
+    s8 result;
+    u8 modeFlags;
+    u8 layoutBoxes;
+    u8 freeKeysFailed;
+    s8 symbolMode;
+    s8 polled;
+    s16 y;
+    u16 maxLen;
+    s32 firstShown;
+    f32 x;
+    s32 submitWait;
+    s16 unk48;
+    u8 unk4A;
+    u8 unk4B;
+    char text[0x100];
+    s32 candIdx;
+    s32 candPage;
+    s32 candValue;
+    s32 candCount;
+    s32 candCol;
+    char kana[0x100];
+    char kanaWide[0x100];
+    char clauseBefore[0x4C];
+    char clause[0x78];
+    char clauseAfter[0x78];
+    u8 usbKey;
+    u8 usbPrevKey;
+    u8 usbNewKey;
+    u8 usbMods;
+    u8 usbPrevMods;
+    u8 usbModsDown;
+    u8 kanaInput;
+    u8 repeat;
+    u8 stepKey;
+    u8 stepKeyLast;
+} SoftKeyboardPal;
+#define SoftKeyboard SoftKeyboardPal
+#define lpSKey ((SoftKeyboardPal *)lpSKey)
 #endif

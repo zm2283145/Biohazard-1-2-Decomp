@@ -15,6 +15,8 @@
 #include "capcom/browser.h"
 #include "netwk_browser.h"
 #include "keyboard.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "capcom/kbd.h"
 #include "capcom/libm.h"
 #include "lobby_web_pages_input_and_focus_decls.h"
@@ -24,6 +26,10 @@
 
 /* page object number i (NetBrowserWork.pageObj holds them as words) */
 #define PAGE_OBJ(i) ((BrowserObj *)gBrowserWork->pageObj[i])
+
+#if defined(NETFRONT_REGIONAL)
+extern const f32 kBrowserPi;
+#endif
 
 StickSpeeds D_005E1A50 = {
     {0.0f, 2.0f, 8.0f, 12.0f},
@@ -67,7 +73,11 @@ void Page_Navigate(void) {
         return;
     }
     if ((gBrowserState->style & PAGE_STYLE_POINTER) || gBrowserWork->stickTilt == 0) {
+#if defined(NETFRONT_REGIONAL)
+        angle = kBrowserPi * (u32)gBrowserWork->stickDir / 8.0f;
+#else
         angle = 3.1415927f * (u32)gBrowserWork->stickDir / 8.0f;
+#endif
         gBrowserSub->cursorX += (s16)(speed.v[gBrowserWork->stickTilt] * sinf(angle));
         gBrowserSub->cursorY -= (s16)(speed.v[gBrowserWork->stickTilt] * cosf(angle));
 #ifdef VERSION_F2
@@ -442,6 +452,24 @@ void Page_ScrollInput(void) {
         }
     }
     stepX = stepY = 0;
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+    {
+        s32 tilt = gBrowserWork->stick2Tilt;
+        if (tilt != 0) {
+            u8 dir = gBrowserWork->stick2Dir;
+
+            stepX += dx.v[dir];
+            stepY += dy.v[dir];
+            if ((u8)tilt == BROWSER_STICK_FULL) {
+                gBrowserState->x += stepX * 4;
+                gBrowserState->y += stepY * 4;
+            } else {
+                gBrowserState->x += stepX * 2;
+                gBrowserState->y += stepY * 2;
+            }
+        }
+    }
+#else
     if (gBrowserWork->stick2Tilt != 0) {
         u8 dir = gBrowserWork->stick2Dir;
 
@@ -456,6 +484,7 @@ void Page_ScrollInput(void) {
             gBrowserState->y += stepY * 2;
         }
     }
+#endif
     if (gBrowserWork->padHeld & BROWSER_PAD_SCROLL_UP) {
         Browser_ScrollBy(0, -20);
     }
