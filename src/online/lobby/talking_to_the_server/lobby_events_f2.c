@@ -207,7 +207,15 @@ void RoomMembers_DropLeaver(NetResult res) {
 
             gNetFront[0x45D] = 1;
             memset(&gNetFront[0x5EC], 0, 0x300);
+#ifdef VERSION_F2_PAL
+            {
+                int sprintf(char *, const char *, ...);
+
+                sprintf((char *)&gNetFront[0x5EC], D_us_0063BFF0, ((char **)PalLobby_GetText0(0x89))[2]);
+            }
+#else
             strcpy((char *)&gNetFront[0x5EC], D_us_0063BFF0);
+#endif
             return;
         }
 #endif
@@ -260,7 +268,7 @@ void RoomMember_Leave(NetResult res) {
         memset(D_0063194C, 0, NETF2_ID_LEN);
         memset(D_00631954, 0, 0x10);
         memset(D_00631968, 0, 0xF0);
-        p = (u8 *)(gScreenWorkMem[0] + F2_WEST(0xC3048, 0xC90D8));
+        p = (u8 *)(gScreenWorkMem[0] + F2_REG(0xC3048, 0xC90D8, 0xC942C));
         for (i = 0; i < 4; i++, p += F2_WEST(0x820, 0x830)) {
             if (strcmp((char *)p + 4, F2_WEST(id, name)) == 0) {
                 memset(p, 0, F2_WEST(0x820, 0x830));
@@ -271,6 +279,6 @@ void RoomMember_Leave(NetResult res) {
         for (j = i + 1; i < 4; i++, j++, p += F2_WEST(0x820, 0x830), q += F2_WEST(0x820, 0x830)) {
             memcpy(p, q, F2_WEST(0x820, 0x830));
         }
-        memset((u8 *)(gScreenWorkMem[0] + F2_WEST(0xC3048, 0xC90D8)) + 3 * F2_WEST(0x820, 0x830), 0, F2_WEST(0x820, 0x830));
+        memset((u8 *)(gScreenWorkMem[0] + F2_REG(0xC3048, 0xC90D8, 0xC942C)) + 3 * F2_WEST(0x820, 0x830), 0, F2_WEST(0x820, 0x830));
     }
 }

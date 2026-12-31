@@ -186,7 +186,14 @@ void reset_joined_room_selection(s8 *w) {
         D_0062EB08[0] = 0;
     }
     D_0062EB07[0] = 0;
+#ifdef VERSION_F2_PAL
+    *(s32 *)(w + NF2(0x97C)) = 0x1E;
+    if (gPalVideoMode == 1) {
+        *(s32 *)(w + NF2(0x97C)) = 0x19;
+    }
+#else
     *(s32 *)(w + NF2(0x97C)) = 0x3C;
+#endif
     *(s32 *)(w + NF2(0x980)) = 0x14;
     w[NF2(0x977)] = 0;
 }
@@ -248,7 +255,11 @@ void refresh_joined_room_directory(u8 *b) {
         w->step3++;
         memset(PlazaInfo, 0, 0x28C8);
         memset(gNetAreaList, 0, 0x29555);
+#ifdef VERSION_F2_PAL
+        for (i = 0; i < 30; i++) {
+#else
         for (i = 29; i >= 0; i--) {
+#endif
             ((NetPlazaInfo *)PlazaInfo)[i].unk0 = i + 1;
         }
         start_request_timeout();
@@ -293,7 +304,11 @@ void refresh_joined_room_directory(u8 *b) {
             r->unk98 = s->unk45;
             r->count = s->count;
             r->unk99 = r->unk9A = s->unk47;
+#ifdef VERSION_F2_PAL
+            for (k = 0; k < r->count; k++) {
+#else
             for (n = &r->count, k = 0; k < *n; k++) {
+#endif
                 strcpy(r->member[k], s->member[k]);
             }
         }
@@ -458,7 +473,7 @@ void func_005B2040(NetFrontWork *w) {
         l->cur = w->unk448;
         w->countdown = 0xA;
         PlayRecord_FillPage(w);
-        memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
+        memcpy((void *)(gScreenWorkMem[0] + F2_REG(0xC9180, 0xCF280, 0xCF5C0)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 1:
@@ -468,21 +483,29 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         PlayRecord_FillPage(w);
-        memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
+        memcpy((void *)(gScreenWorkMem[0] + F2_REG(0xC9180, 0xCF280, 0xCF5C0)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
+#ifndef VERSION_F2_PAL
         w->unk962 = 1;
+#endif
         if (w->step4 == 0) {
             softkbd_try_open();
             if (run_chat_line() == 0) {
+#ifdef VERSION_F2_PAL
+                w->unk962 = 1;
+#endif
                 RoomListMenu_RunF2(w);
             }
             break;
         }
+#ifdef VERSION_F2_PAL
+        w->unk962 = 1;
+#endif
         if (MemberList_ShiftShown(w) != 0) {
             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-            memcpy((void *)(gScreenWorkMem[0] + F2_WEST(0xC9180, 0xCF280)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
+            memcpy((void *)(gScreenWorkMem[0] + F2_REG(0xC9180, 0xCF280, 0xCF5C0)), l->rec[l->cur].info, F2_WEST(0xD0, 0xD4));
         } else if (input_pressed(0x80) != 0) {
             (*(s8 *)&w->unk97B)++;
             *(s8 *)&w->unk97B &= 3;
@@ -781,7 +804,7 @@ void Room_FillOwnRecord(NetFrontWork *w) {
         }
     }
     l->unk448 = l->cur;
-    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_WEST(0xC3048, 0xC90D8)));
+    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_REG(0xC3048, 0xC90D8, 0xC942C)));
     p += l->cur;
     memset(p, 0, sizeof(NetPlayerRec));
 #if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))    /* these discs keep the id after the handle */
@@ -795,8 +818,8 @@ void Room_FillOwnRecord(NetFrontWork *w) {
     p->unk1 = 4;
     p->unk3 = 1;
     w->step++;
-    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), F2_WEST(0xC50C8, 0xCB198))), p, sizeof(NetPlayerRec));
-    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), F2_WEST(0xC9180, 0xCF280))), l->rec[l->cur].info, US_F1(0xD4, 0xD0));
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDA608, 0xDA648), F2_REG(0xC50C8, 0xCB198, 0xCB4EC))), p, sizeof(NetPlayerRec));
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), F2_REG(0xC9180, 0xCF280, 0xCF5C0))), l->rec[l->cur].info, US_F1(0xD4, 0xD0));
     memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
     fade_screen_in(0, 1);
     RoomDetail_Build(w);
@@ -1300,7 +1323,7 @@ void func_005BB050(NetWidget *w) {
             ui_draw_set_color(0x11);
             sprintf(buf, D_005FA838, ((NetListedView *)gNetFront)->rec[w->channel].unk288);
             draw_lobby_text(0x48, w->y + 6, 0, buf);
-#ifndef VERSION_F1_US   /* US File 1 shows no id column, and has one line fewer in the table */
+#if !defined(VERSION_F1_US) && !defined(VERSION_F2_PAL)
             ui_draw_set_color(0x10);
             sprintf(buf, D_005FA838, ((NetListedView *)gNetFront)->rec[w->channel].name);
             draw_lobby_text(0x120, w->y + 6, 0, buf);
@@ -1309,19 +1332,20 @@ void func_005BB050(NetWidget *w) {
             ui_draw_set_color(0);
             if (info->unkCA == 0) {
                 sprintf(buf, D_005FA840, get_scenario_name(info->scenario), D_005DE358[info->level]);
-                draw_lobby_text(F1_US(0x1F8, 0x192), w->y + 6, 0, buf);
+                draw_lobby_text(F2_REG(F1_US(0x1F8, 0x192), 0x192, 0x192), w->y + 6, 0, buf);
             } else {
                 if ((k = lookup_id_to_index(info->scenario)) >= 0) {
                     if ((s = get_alternate_character_name(k)) != NULL) {
-                        draw_lobby_text(F1_US(0x1F8, 0x192), w->y + 6, 0, s);
+                        draw_lobby_text(F2_REG(F1_US(0x1F8, 0x192), 0x192, 0x192), w->y + 6, 0, s);
                     }
                 }
             }
         } else {
-            line = (NetListLine *)D_005DDFD8[0];
-            ui_draw_set_size(line[F1_US(4, 3)].size);
-            ui_draw_set_color((s8)line[F1_US(4, 3)].unk2);
-            draw_lobby_text(line[F1_US(4, 3)].x, w->y + 6, line[F1_US(4, 3)].align, line[F1_US(4, 3)].text);
+            line = (NetListLine *)F2_REG(D_005DDFD8[0], D_005DDFD8[0], PalLobby_GetText4(6));
+            ui_draw_set_size(line[F2_REG(F1_US(4, 3), 3, 3)].size);
+            ui_draw_set_color((s8)line[F2_REG(F1_US(4, 3), 3, 3)].unk2);
+            draw_lobby_text(line[F2_REG(F1_US(4, 3), 3, 3)].x, w->y + 6, line[F2_REG(F1_US(4, 3), 3, 3)].align,
+                            line[F2_REG(F1_US(4, 3), 3, 3)].text);
         }
         break;
     }
@@ -1346,31 +1370,33 @@ void func_005BB350(NetWidget *w) {
         if (w->unk3 == 0 && w->channel == 0) {
             ui_draw_set_size(0x10);
             ui_draw_set_color(0x15);
-            draw_lobby_text(0x48, 0x3C, 0, D_005DE254[0][0]);
-            draw_lobby_text(0x130, 0x3C, 0, D_005DE250[0][0]);
+            draw_lobby_text(0x48, 0x3C, 0, F2_REG(D_005DE254[0][0], D_005DE254[0][0], PalLobby_GetText8(0x25)));
+            draw_lobby_text(JP_PAL_F2(0x130, 0x148), 0x3C, 0, F2_REG(D_005DE250[0][0], D_005DE250[0][0], PalLobby_GetText8(0x24)));
             ui_draw_set_size(0x12);
             ui_draw_set_color(0x14);
-            draw_lobby_text(0x48, 0x56, 0, D_005DE1E4[0][0]);
-            draw_lobby_text(0x130, 0x56, 0, D_005FFF52);
+            draw_lobby_text(0x48, 0x56, 0, F2_REG(D_005DE1E4[0][0], D_005DE1E4[0][0], PalLobby_GetText8(9)));
+            draw_lobby_text(JP_PAL_F2(0x130, 0x148), 0x56, 0, D_005FFF52);
             ui_draw_set_size(0x12);
-            draw_lobby_text(0x48, 0x72, 0, D_005DE1E8[0][0]);
+            draw_lobby_text(0x48, 0x72, 0, F2_REG(D_005DE1E8[0][0], D_005DE1E8[0][0], PalLobby_GetText8(0xA)));
             if ((s8)D_0062EB7E[0] != 0 && (s8)D_005FFF42[0] != 0) {
-                draw_lobby_text(0x130, 0x72, 0, D_005FFF42);
+                draw_lobby_text(JP_PAL_F2(0x130, 0x148), 0x72, 0, D_005FFF42);
             } else {
-                draw_lobby_text(0x130, 0x72, 0, D_005DE264[D_005FFF92[0]][0]);
+                draw_lobby_text(JP_PAL_F2(0x130, 0x148), 0x72, 0,
+                                F2_REG(D_005DE264[D_005FFF92[0]][0], D_005DE264[D_005FFF92[0]][0],
+                                       PalLobby_GetText8(D_005FFF92[0] + 0x29)));
             }
             for (i = 0, n = D_005FFF94[0], k = 0; k < n; k++, i++) {
                 memset(buf, 0, sizeof(buf));
                 r = (NetFoundRoom *)(gNetAreaList + i * 0x14A8);
                 y = (k + 2) * 0x1C + 0x56;
                 draw_lobby_text(0x48, y, 0, r->name);
-                draw_lobby_text(0x130, y, 0, r->member[r->unk9A]);
+                draw_lobby_text(JP_PAL_F2(0x130, 0x148), y, 0, r->member[r->unk9A]);
             }
             ui_draw_set_size(0x12);
             ui_draw_set_color(0x14);
-            draw_lobby_text(0x48, 0x152, 0, D_005FA848);
+            draw_lobby_text(0x48, 0x152, 0, F2_REG(D_005FA848, D_005FA848, PalLobby_GetText8(6)));
             if ((s = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != NULL) {
-                draw_lobby_text(0x130, 0x152, 0, s);
+                draw_lobby_text(JP_PAL_F2(0x130, 0x148), 0x152, 0, s);
             }
         }
         break;
@@ -1439,7 +1465,7 @@ void func_005B6670(u8 *w) {
    Both games. */
 void Chat_AppendChunk(u8 *msg) {
     /* the ids are 16 bytes on the US and PAL discs of File 2, so a row is 0x10 longer and the body 8 further in */
-    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_WEST(0xC3048, 0xC90D8)));
+    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, F2_REG(0xC3048, 0xC90D8, 0xC942C)));
     s32 i = 0;
     s32 found = -1;
     u8 *body;
@@ -1462,12 +1488,25 @@ void Chat_AppendChunk(u8 *msg) {
             row[1] = 4;
             row[3] = 1;
         }
+#ifdef VERSION_F2_PAL
+        {
+            s32 *p = (s32 *)(body + 8);
+
+            length = *p++;
+            *(s32 *)(row + 0x2C) += length;
+            to = row + 0x30;
+            to += *(s32 *)(row + 0x28);
+            *(s32 *)(row + 0x28) += length;
+            memcpy(to, p, length);
+        }
+#else
         length = *(s32 *)(body + 8);
         *(s32 *)(row + 0x1C + US_F1(0x10, 0)) += length;
         to = row + 0x20 + US_F1(0x10, 0);
         to += *(s32 *)(row + 0x18 + US_F1(0x10, 0));
         *(s32 *)(row + 0x18 + US_F1(0x10, 0)) += length;
         memcpy(to, body + 0xC, length);
+#endif
     }
 }
 
@@ -1515,7 +1554,7 @@ void func_005BAF50(s8 *w) {
             *(s16 *)(w + 0x3A) = 1;
         }
     case 1:
-        line = D_005DDFD8[(u8)w[2]];
+        line = (s8 *)F2_REG(D_005DDFD8[(u8)w[2]], D_005DDFD8[(u8)w[2]], PalLobby_GetText4((u8)w[2] + 6));
         while (1) {
             ui_draw_set_size(line[1]);
             ui_draw_set_color(line[2]);

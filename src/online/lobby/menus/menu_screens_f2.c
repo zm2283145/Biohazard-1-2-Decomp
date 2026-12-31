@@ -93,6 +93,21 @@ void func_005AF620(NetF2Work *w) {
     for (i = 0; i < F2_WEST(10, 8); i++) {
         t = allocate_first_free_overlay_callback();
         if (t != NULL) {
+#ifdef VERSION_F2_PAL
+            s32 *p = &D_005E8520[i].pic;
+
+            t->inUse = 1;
+            t->drawn = 1;
+            t->pic = *p++;
+            if (*p != 0) {
+                t->unk34 = *p;
+            }
+            p++;
+            t->unk30 = *p++;
+            t->task = (void *)*p++;
+            t->x = *p++;
+            t->y = *p;
+#else
             F2MenuDef *d = &D_005E8520[i];
 
             t->inUse = 1;
@@ -105,6 +120,7 @@ void func_005AF620(NetF2Work *w) {
             t->task = d->task;
             t->x = d->x;
             t->y = d->y;
+#endif
         }
     }
     if ((t = allocate_first_free_overlay_callback()) != NULL) {
@@ -139,6 +155,22 @@ void func_005AF780(NetF2Work *w) {
     for (i = 0; i < F2_WEST(12, 10); i++) {
         t = allocate_first_free_overlay_callback();
         if (t != NULL) {
+#ifdef VERSION_F2_PAL
+            s32 *p = &D_005E8610[i].pic;
+
+            t->inUse = 1;
+            t->drawn = 1;
+            t->pic = *p++;
+            if (*p != 0) {
+                t->unk34 = *p;
+            }
+            p++;
+            t->unk30 = *p++;
+            t->task = (void *)*p++;
+            t->channel = *p++;
+            t->x = *p++;
+            t->y = *p;
+#else
             F2MenuDef2 *d = &D_005E8610[i];
 
             t->inUse = 1;
@@ -152,6 +184,7 @@ void func_005AF780(NetF2Work *w) {
             t->channel = d->unk10;
             t->x = d->x;
             t->y = d->y;
+#endif
         }
     }
     if ((t = allocate_first_free_overlay_callback()) != NULL) {
@@ -178,20 +211,25 @@ void func_005AF780(NetF2Work *w) {
    File 2 only. */
 /* match: the two ways into the line count; separate copies or early returns give other bytes */
 void func_005AF8F0(NetWidget *w) {
+#ifndef VERSION_F2_PAL
     s32 i;
     s32 n;
+#endif
 
     if (gNetFrontStep4[0] != 0 || w->channel != 0) {
         w->flags |= 0x80;
         w->colour = 0xFF808080;
+#ifndef VERSION_F2_PAL
         if ((u16)w->pic == 0x109 || (u16)w->pic == 0x10A) {
             goto count;
         }
+#endif
     } else {
         if ((u16)w->pic != 0x107 && (u16)w->pic != 0x109 && (u16)w->pic != 0x10A) {
             w->flags |= 0x80;
             w->colour = 0xFF808080;
         }
+#ifndef VERSION_F2_PAL
         if ((u16)w->pic == 0x109 || (u16)w->pic == 0x10A) {
         count:
             for (i = 0, n = 0; i < D_0062EBB0[0]; i++) {
@@ -205,6 +243,7 @@ void func_005AF8F0(NetWidget *w) {
                 w->pic = 0x109;
             }
         }
+#endif
     }
 }
 
@@ -220,6 +259,25 @@ void func_005B00C0(NetF2Work *w) {
     for (i = 0; i < F2_WEST(12, 10); i++) {
         t = allocate_first_free_overlay_callback();
         if (t != NULL) {
+#ifdef VERSION_F2_PAL
+            s32 *p = &D_005E8760[i].pic;
+
+            t->inUse = 1;
+            t->drawn = 1;
+            t->pic = *p++;
+            if ((u16)t->pic == 0x67) {
+                t->unk3 = 1;
+            }
+            if (*p != 0) {
+                t->unk34 = *p;
+            }
+            p++;
+            t->unk30 = *p++;
+            t->task = (void *)*p++;
+            t->channel = *p++;
+            t->x = *p++;
+            t->y = *p;
+#else
             F2MenuDef2 *d = &D_005E8760[i];
 
             t->inUse = 1;
@@ -236,6 +294,7 @@ void func_005B00C0(NetF2Work *w) {
             t->channel = d->unk10;
             t->x = d->x;
             t->y = d->y;
+#endif
         }
     }
     Caption_Spawn(0xD, 4, &w->menuCursor);

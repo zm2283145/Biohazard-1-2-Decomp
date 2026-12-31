@@ -315,7 +315,7 @@ void select_room_status_route(NetFrontWork *w) {
         case 3:
             gLobbyFloor[0] = ((NetPlazaInfo *)PlazaInfo)[row].unk0;
             w->step = 2;
-            w->step2 = BY_GAME(5, 6);
+            w->step2 = BY_GAME(5, JP_PAL_F2(6, 0));
             w->step3 = 0;
             w->step4 = 0;
             break;
@@ -392,6 +392,9 @@ void RoomEntryScreen_Run(NetFrontWork *w) {
                 w->step3++;
                 w->step4 = 0;
                 spawn_room_entry_widgets(3);
+#ifdef VERSION_F2_PAL
+                request_bank12_sound_by_event(1);
+#endif
             } else {
                 cur = (s8)w->unk8D0[BY_GAME(7, 8)];
                 if (cur >= 2 && cur < 8) {
@@ -410,6 +413,9 @@ void RoomEntryScreen_Run(NetFrontWork *w) {
             w->step4 = 0;
             clear_overlay_callback_pool();
             spawn_room_entry_widgets(2);
+#ifdef VERSION_F2_PAL
+            request_bank12_sound_by_event(1);
+#endif
         }
         break;
     }
@@ -436,7 +442,7 @@ void RoomSearch_EditText(NetFrontWork *w) {
         case 0:
             w->step3++;
             SoftKeyboard_pos_set(76.0f, 0x118);
-            SoftKeyboard_set(BY_GAME(0, 2), 0, JP_US(0x14, 0xF), (char *)D_005FFF52);
+            SoftKeyboard_set(BY_GAME(0, 2), 0, BY_GAME(JP_US(0x14, 0xF), F2_WEST(0x14, 0xF)), (char *)D_005FFF52);
             break;
         case 1:
             w->step3 = 3;
@@ -450,28 +456,40 @@ void RoomSearch_EditText(NetFrontWork *w) {
         }
         break;
     case 2:
-        switch ((s8)SoftKeyboard_move(D_005FFF52, gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
-        case 0:
-            break;
-        case 1:
-        case -1:
-            Chat_CanSend((char *)D_005FFF52);
-            w->step2 = 2;
-            w->step3 = 0;
-            SoftKeyboard_exit();
-            break;
+        {
+#ifdef VERSION_F2_PAL
+            switch ((s8)SoftKeyboard_move(D_005FFF52, *(volatile s32 *)&gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
+#else
+            switch ((s8)SoftKeyboard_move(D_005FFF52, gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
+#endif
+            case 0:
+                break;
+            case 1:
+            case -1:
+                Chat_CanSend((char *)D_005FFF52);
+                w->step2 = 2;
+                w->step3 = 0;
+                SoftKeyboard_exit();
+                break;
+            }
         }
         break;
     case 3:
-        switch ((s8)SoftKeyboard_move(D_005FFF42, gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
-        case 0:
-            break;
-        case 1:
-        case -1:
-            w->step2 = 2;
-            w->step3 = 0;
-            SoftKeyboard_exit();
-            break;
+        {
+#ifdef VERSION_F2_PAL
+            switch ((s8)SoftKeyboard_move(D_005FFF42, *(volatile s32 *)&gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
+#else
+            switch ((s8)SoftKeyboard_move(D_005FFF42, gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
+#endif
+            case 0:
+                break;
+            case 1:
+            case -1:
+                w->step2 = 2;
+                w->step3 = 0;
+                SoftKeyboard_exit();
+                break;
+            }
         }
         break;
     }
@@ -502,7 +520,11 @@ void func_005AA7C0();
 void Room_Make(NetFrontWork *w) {
     NetListView *v = (NetListView *)w;
     NetMiniData *d;
+#ifdef VERSION_F2_PAL
+    struct { char name[0x21]; char pass[9]; u8 pick[0x20]; } make;
+#else
     NetRoomMake make;
+#endif
     u32 attr;
     s32 i;
 
@@ -520,18 +542,25 @@ void Room_Make(NetFrontWork *w) {
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
 #if defined(NETFRONT_REGIONAL)
-        d->unkD0 = 0;
+        d->unkD0 = F2_REG(0, 0, 1);
         d->unkD2 = 0;
 #endif
         PersonalData_RequestSendF2(d, sizeof(NetMiniData), handle_short_record_send_answer);
         break;
     case 2:
+#ifdef VERSION_F2_PAL
+        w->step3 = 4;
+        start_request_timeout();
+        w->awaitedRequest = 0xE;
+        cnLBS_Set_RoomProperty((D_003065A1[0] == 2 ? 0x20000 : 0x10000) | w->unk6, (int)func_005AA7C0);
+#else
         start_request_timeout();
         w->awaitedRequest = 0xE;
         attr = D_003065A1[0] == 2 ? 0x20000 : 0x10000;
         attr |= D_00306645[0] << 20;
         cnLBS_Set_RoomProperty(attr | w->unk6, (int)func_005AA7C0);
         w->step3 = 3;
+#endif
         break;
     case 4:
         w->step3 = 5;
@@ -794,7 +823,9 @@ void func_005AD680(NetFrontWork *w) {
     s32 k;
     OriginSnapRoom *s;
     NetFoundRoom *r;
+#ifndef VERSION_F2_PAL
     u8 *n;
+#endif
 
     switch (w->step3) {
     case 0:
@@ -833,7 +864,11 @@ void func_005AD680(NetFrontWork *w) {
             r->unk98 = s->unk45;
             r->count = s->count;
             r->unk99 = r->unk9A = s->unk47;
+#ifdef VERSION_F2_PAL
+            for (k = 0; k < r->count; k++) {
+#else
             for (n = &r->count, k = 0; k < *n; k++) {
+#endif
                 strcpy(r->member[k], s->member[k]);
             }
         }
@@ -905,12 +940,18 @@ void func_005AD980(NetFrontWork *w) {
                 w->step3++;
                 w->step4 = 0;
                 spawn_room_entry_widgets(3);
+#ifdef VERSION_F2_PAL
+                request_bank12_sound_by_event(1);
+#endif
             } else if ((s8)w->unk8D0[9] == 0) {
                 if (cursor_nav_byte((s8 *)&w->unk4, (u8)(((NetListView *)w)->count - 1), 1) == 0) {
                     if (input_pressed(PAD_THIRD) != 0) {
                         w->step3++;
                         w->step4 = 0;
                         spawn_room_entry_widgets(3);
+#ifdef VERSION_F2_PAL
+                        request_bank12_sound_by_event(1);
+#endif
                     }
                 } else {
                     CharChoice_MoveCursorF2(w);
@@ -930,6 +971,9 @@ void func_005AD980(NetFrontWork *w) {
         } else if (input_pressed(PAD_THIRD | PAD_BACK) != 0) {
             w->step3 = 0;
             w->step4 = 0;
+#ifdef VERSION_F2_PAL
+            request_bank12_sound_by_event(1);
+#endif
         }
         break;
     }

@@ -8,6 +8,8 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "access_ask_kana_kanji_decls.h"
 #include "online_lobby_friends_and_mail_decls.h"
 #include "f_hk_decls.h"

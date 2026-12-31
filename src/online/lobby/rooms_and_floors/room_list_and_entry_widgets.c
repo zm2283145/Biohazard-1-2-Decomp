@@ -292,6 +292,7 @@ void alloc_room_browser_rows(void) {
         o->task = (void *)RoomList_RowMarkerWidgetCb;
         o->unk3 = i;
         o->unk30 = 1;
+#ifndef VERSION_F2_PAL
         o = (NetWidget *)allocate_first_free_overlay_callback();
         if (o == NULL) {
             return;
@@ -302,6 +303,7 @@ void alloc_room_browser_rows(void) {
         o->task = (void *)update_room_scenario_icon;
         o->unk3 = i;
         o->unk30 = 1;
+#endif
     }
     spawn_menu_widgets_from_table(8, 0, D_0062DCC2, 0);
     spawn_room_header_widget(6);
@@ -890,7 +892,7 @@ void place_room_config_field_frames(NetWidget *w) {
         }
     } else if ((u8)step == 1) {
         w->drawn = 1;
-        w->x = 0x130;
+        w->x = JP_PAL_F2(0x130, 0x148);
         w->y = 0x150;
         n = D_0062E234[0];
         if ((s8)D_0062E24A[n].kind != 0) {
@@ -920,7 +922,7 @@ void place_room_config_field_frames(NetWidget *w) {
 }
 
 typedef struct { u8 unk0[0xC8]; s16 unkC8; s16 unkCA; u8 unkCC[sizeof(NetRoomRec) - 0xCC]; } NetRoom3A8;
-typedef struct { u8 unk0[BY_GAME(F1_US(0x2C40, 0x2E58), 0x2E88)]; NetRoom3A8 rooms[8]; } NetRoomView;
+typedef struct { u8 unk0[BY_GAME(F1_US(0x2C40, 0x2E58), F2_WEST(0x2E88, 0x30C0))]; NetRoom3A8 rooms[8]; } NetRoomView;
 
 /* The two arrows beside the room entry dialog's current line, fading in and out. On the questions the right arrow
    sits just past the line's text; a line with nothing to choose hides both. On the buttons below they show for the
@@ -943,7 +945,7 @@ void RoomEntry_PulseArrows(NetWidget *w) {
         w->colour = -1;
         w->flags |= 0x80;
         if (w->channel == 0) {
-            w->x = 0x110;
+            w->x = JP_PAL_F2(0x110, 0x128);
         }
     case 1:
         if (*(s8 *)D_0062EB7E != 0) {
@@ -969,7 +971,7 @@ void RoomEntry_PulseArrows(NetWidget *w) {
                 w->drawn = 1;
             }
             if (w->channel != 0) {
-                w->x = width + 0x140;
+                w->x = width + JP_PAL_F2(0x140, 0x158);
             }
             w->y = D_005E9AB0[*(s8 *)D_0062EB07];
         } else {
@@ -1202,7 +1204,7 @@ void place_scenario_icon_in_summary(u8 *w) {
     *(s32 *)(w + 0x30) = 0;
     if (read_profile_signed_mode_byte() != 0) {
         if ((s = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != 0) {
-            *(s16 *)(w + 0x26) = strlen(s) * 9 + 0x138;
+            *(s16 *)(w + 0x26) = strlen(s) * 9 + JP_PAL_F2(0x138, 0x150);
             *(s16 *)(w + 0x28) = 0x136;
             w[1] = 1;
             *(s16 *)(w + 0x22) = (s8)read_profile_record_byte_one_when_valid(*(s8 *)gLobbyDialogGrow)

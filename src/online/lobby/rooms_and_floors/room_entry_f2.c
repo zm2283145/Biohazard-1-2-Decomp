@@ -169,9 +169,13 @@ void Room_RunWaiting(NetF2Work *w, s32 busy) {
         Room_StepReadMembers(w, busy);
         break;
     case 1:
+#ifdef VERSION_F2_PAL
+        Room_StepStartChoice(w);
+#else
         if (busy == 0) {
             Room_StepStartChoice(w);
         }
+#endif
         break;
     case 2:
         Room_StepReturnToPlaza(w);

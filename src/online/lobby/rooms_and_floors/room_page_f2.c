@@ -263,7 +263,7 @@ void RoomSlots_TakePlayers(NetResult res) {
     if (gNetFront[0] != 6) {
         memset(gRoomMembers, 0, 4 * sizeof(NetRoomRec));
         if (res.val == 0) {
-            row = (u8 *)(D_00313814[0] + F2_WEST(0xC3048, 0xC90D8));
+            row = (u8 *)(D_00313814[0] + F2_REG(0xC3048, 0xC90D8, 0xC942C));
             for (i = 0; i < 4; i++, row += F2_WEST(0x820, 0x830)) {
                 /* match: the view is moved by a record, so that each member keeps its whole offset; rec[i] adds rec's
                    offset first */

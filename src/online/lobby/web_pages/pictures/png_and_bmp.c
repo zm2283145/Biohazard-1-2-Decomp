@@ -594,11 +594,18 @@ void Png_ReadImage(Image *img, u8 *dst) {
         for (y = 0; y < img->height; y++) {
             if (gPng.height <= y) {
                 for (x = 0; x < img->width; x++) {
+#ifdef VERSION_F2_PAL
+                    *dst++ = 0;
+                    *dst++ = 0;
+                    *dst++ = 0;
+                    *dst++ = 0x80;
+#else
                     dst[0] = 0;
                     dst[1] = 0;
                     dst[2] = 0;
                     dst[3] = 0x80;
                     dst += 4;
+#endif
                 }
             } else {
                 Png_DecodeIdat(row);
@@ -609,14 +616,38 @@ void Png_ReadImage(Image *img, u8 *dst) {
                 for (x = 0; x < img->width; x++) {
                     if (gPng.width <= x) {
                         for (; x < img->width; x++) {
+#ifdef VERSION_F2_PAL
+                            *dst++ = 0;
+                            *dst++ = 0;
+                            *dst++ = 0;
+                            *dst++ = 0x80;
+#else
                             dst[0] = 0;
                             dst[1] = 0;
                             dst[2] = 0;
                             dst[3] = 0x80;
                             dst += 4;
+#endif
                         }
                         break;
                     }
+#ifdef VERSION_F2_PAL
+                    r = *src++;
+                    g = *src++;
+                    b = *src++;
+                    *dst++ = r;
+                    *dst++ = g;
+                    *dst++ = b;
+                    if (gPng.hasTrns) {
+                        if (gPng.trnsR == r && gPng.trnsG == g && gPng.trnsB == b) {
+                            *dst++ = 0;
+                        } else {
+                            *dst++ = 0x80;
+                        }
+                    } else {
+                        *dst++ = 0x80;
+                    }
+#else
                     r = src[0];
                     g = src[1];
                     b = src[2];
@@ -636,6 +667,7 @@ void Png_ReadImage(Image *img, u8 *dst) {
                         dst[3] = 0x80;
                         dst += 4;
                     }
+#endif
                 }
             }
         }
@@ -826,20 +858,40 @@ void copy_bmp_rows_bottom_up(Image *img, u8 *dst, u8 *src, s32 depth, u16 w, u16
         for (y = 0; y < img->height; y++) {
             if (h <= y) {
                 for (x = 0; x < img->width; x++) {
+#ifdef VERSION_F2_PAL
+                    *dst++ = 0;
+                    *dst++ = 0;
+                    *dst++ = 0;
+#else
                     dst[0] = 0;
                     dst[1] = 0;
                     dst[2] = 0;
                     dst += 3;
+#endif
                 }
             } else {
                 for (x = 0; x < img->width; x++) {
                     if (w <= x) {
+#ifdef VERSION_F2_PAL
+                        *dst++ = 0;
+                        *dst++ = 0;
+                        *dst++ = 0;
+#else
                         dst[0] = 0;
                         dst[1] = 0;
                         dst[2] = 0;
                         dst += 3;
+#endif
                     } else {
                         p = src + x * 3 + stride * (h - 1 - y);
+#ifdef VERSION_F2_PAL
+                        b = *p++;
+                        g = *p++;
+                        r = *p;
+                        *dst++ = r;
+                        *dst++ = g;
+                        *dst++ = b;
+#else
                         b = p[0];
                         g = p[1];
                         r = p[2];
@@ -847,6 +899,7 @@ void copy_bmp_rows_bottom_up(Image *img, u8 *dst, u8 *src, s32 depth, u16 w, u16
                         dst[1] = g;
                         dst[2] = b;
                         dst += 3;
+#endif
                     }
                 }
             }
@@ -921,11 +974,19 @@ u32 upload_bmp_palette_to_clut(s32 mode, u8 *bmp) {
     src = bmp + 54; /* past the BMP file and picture headers */
     for (i = 0; i < 256; i++) {
         p = pal + (u16)((u16)((i & 0xE0) + gClutOrder[i & 0x1F]) * 4);
+#ifdef VERSION_F2_PAL
+        p[2] = *src++;
+        p[1] = *src++;
+        p[0] = *src++;
+        p[3] = 0x80;
+        src++;
+#else
         p[2] = src[0];
         p[1] = src[1];
         p[0] = src[2];
         p[3] = 0x80;
         src += 4;
+#endif
     }
     Pal_Upload(handle, mode);
 #ifndef VERSION_F2
@@ -975,10 +1036,16 @@ u32 Png_CreatePalette(s32 mode) {
     src = gPng.palette;
     for (i = 0; i < gPng.paletteCount; i++) {
         p = pal + (u16)((u16)((i & 0xE0) + gClutOrder[i & 0x1F]) * 4);
+#ifdef VERSION_F2_PAL
+        p[0] = *src++;
+        p[1] = *src++;
+        p[2] = *src++;
+#else
         p[0] = src[0];
         p[1] = src[1];
         p[2] = src[2];
         src += 3;
+#endif
         if (gPng.hasTrns) {
             if (i < gPng.trnsCount && gPng.trns[i] != 0xFF) {
                 p[3] = 0;

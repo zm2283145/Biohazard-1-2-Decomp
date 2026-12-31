@@ -3209,7 +3209,7 @@ void draw_screen_pictures(void) {
     flSetRenderState(0x5E, 0x32);
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
-    flSetRenderState(0x63, BY_GAME(0x10000, 0));
+    flSetRenderState(0x63, BY_GAME(0x10000, F2_WEST(0, 0x10000)));
     flSetRenderState(0x6C, 1);
     func_005CD370();
     set_yn_state(-0x30);

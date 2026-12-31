@@ -9,6 +9,8 @@
 #include "capcom/browser.h"
 #include "keyboard.h"
 #include "netwk_browser.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "online_lobby_network_settings_decls.h"
 #include "capcom/html.h"
 #include "list_cursor_and_entries_decls.h"
@@ -27,7 +29,7 @@ void List_MoveCursor(u8 arg0) {
     u8 old;
     NetBrowserWork *base;
 
-#ifdef VERSION_F1_US    /* US File 1 reads the two pointers the other way round */
+#if defined(VERSION_F1_US) || defined(VERSION_F2_PAL) /* US File 1 and PAL File 2 read the two pointers the other way round */
     cur = &gBrowserSub->dlgCursor;
     base = gBrowserWork;
     pad = base->padPressed;

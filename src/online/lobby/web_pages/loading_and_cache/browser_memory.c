@@ -666,14 +666,20 @@ static NetMemCell *BrowserHeap_FindFreeCell(void) {
    Both games. */
 NetMemCell *_inet_mem_get_this_cell(s32 id) {
     NetMemCell *c = gBrowserWork->cells;
+#ifndef VERSION_F2_PAL
     NetMemCell *end = &gBrowserWork->cells[511];
+#endif
 
     do {
         if (c->id == id) {
             return c;
         }
         c = c->next;
+#ifdef VERSION_F2_PAL
+    } while (c != &gBrowserWork->cells[511]);
+#else
     } while (c != end);
+#endif
     return 0;
 }
 
@@ -682,7 +688,9 @@ NetMemCell *_inet_mem_get_this_cell(s32 id) {
    Both games. */
 s32 BsMemAlloc(u32 size) {
     NetMemCell *c;
+#ifndef VERSION_F2_PAL
     NetMemCell *end;
+#endif
     NetMemCell *next;
     NetMemCell *n;
 
@@ -691,7 +699,9 @@ s32 BsMemAlloc(u32 size) {
     }
     size += 0x10 - (size & 0xF);
     c = gBrowserWork->cells;
+#ifndef VERSION_F2_PAL
     end = &gBrowserWork->cells[511];
+#endif
     for (;;) {
         next = c->next;
         if (size <= (u32)(next->id - (c->id + c->used))) {
@@ -705,7 +715,11 @@ s32 BsMemAlloc(u32 size) {
             c->next = n;
             return n->id;
         }
+#ifdef VERSION_F2_PAL
+        if (next == &gBrowserWork->cells[511]) {
+#else
         if (next == end) {
+#endif
             return 0;
         }
         c = next;
@@ -718,10 +732,16 @@ s32 BsMemAlloc(u32 size) {
 void BsMemFree(s32 id) {
     NetMemCell *prev = gBrowserWork->cells;
     NetMemCell *c = prev;
+#ifndef VERSION_F2_PAL
     NetMemCell *end = &gBrowserWork->cells[511];
+#endif
 
     while (1) {
+#ifdef VERSION_F2_PAL
+        if (c->next == &gBrowserWork->cells[511]) {
+#else
         if (c->next == end) {
+#endif
             break;
         }
         c = prev->next;

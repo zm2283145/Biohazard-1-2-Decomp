@@ -12815,6 +12815,13 @@ s32 func_001C1EC0(s32);
 s32 func_001C1EF0(s32);
 /* File 2 only. */
 char *resolve_profile_record_name(s8 i) {
+#ifdef VERSION_F2_PAL
+    if (i > 0xB) {
+        return 0;
+    }
+    sprintf(D_00636F70, f2_D_005F1390, func_001C1EC0(i));
+    return D_00636F70;
+#else
     s32 name;
 
     if (i > 0xB) {
@@ -12823,6 +12830,7 @@ char *resolve_profile_record_name(s8 i) {
     name = func_001C1EC0(i);
     sprintf(D_00636F70, f2_D_005F1390, name, func_001C1EF0(i));
     return D_00636F70;
+#endif
 }
 #else
 /* File 1 only. */
@@ -13498,13 +13506,21 @@ s8 classify_member_field(u8 *w, u8 *limits, s8 n, s8 mode) {
     s8 count;
     s32 j;
 
+#ifdef VERSION_F2_PAL
+    limit = &((u16 *)slot)[mode % 16];
+#else
     limit = (u16 *)(slot + 0x3C) + mode % 16;
+#endif
     for (; i < n; w += US_F1(0x3B0, 0x3A8), i++) {
         memset(slot, 0, US_F1(0xD4, 0xD0));
         memcpy(slot, w + US_F1(0x2A4, 0x29C), US_F1(0xD4, 0xD0));
         count = 0;
         for (j = 0; j < 3; j++) {
+#ifdef VERSION_F2_PAL
+            if (((s8 *)limits)[j + BY_GAME(0xD80, F2_WEST(0x258, 0x12E8))] <= limit[0x1E]) {
+#else
             if (((s8 *)limits)[j + BY_GAME(0xD80, F2_WEST(0x258, 0x12E8))] <= *limit) {
+#endif
                 count = j + 1;
             }
         }

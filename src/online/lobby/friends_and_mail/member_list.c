@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > friends and mail > member_list.c */
 /* NETWK.BIN: the chat member list: the people who have spoken in the chat window, each marked as friend or not. */
 #include "common.h"
+#include "menu_ver.h"
 #include "netwk_ver.h"
 #include "collection_f2.h"
 #include "netwk_f2_screens.h"
@@ -12,8 +13,8 @@
 typedef struct {
     char from[50][0x10];            /* 0x000: each line's sender id */
     char name[50][0x11];            /* 0x320: each line's sender name */
-    u8 unk672[0xE80 - 0x672];
-    u8 marks[50];                   /* 0xE80: the line's mark, 0 for none (drawn by list_line.c) */
+    u8 unk672[BY_GAME(0xE80, F2_REG(0xE80, 0x1010, 0x1364)) - 0x672];
+    u8 marks[50];                   /* 0xE80 / 0x1010 / 0x1364: the line's mark, 0 for none (drawn by list_line.c) */
 } ChatLogSenders;
 
 /* A listed member (0x30 bytes). */
@@ -56,15 +57,15 @@ void MemberList_FillFromChat(u8 *screen) {
     s32 found;
 
     clear_overlay_callback_pool();
-    memset(screen + BY_GAME(NFU(0x8D0), 0x8F8), 0, 0x20);
+    memset(screen + BY_GAME(NFU(0x8D0), NF2(0x8F8)), 0, 0x20);
     memset(D_006A72F0, 0, sizeof(D_006A72F0));
     memset(D_006A7330, 0, sizeof(D_006A7330));
-    list = (NetMemberPage *)(screen + BY_GAME(NFU(0x8D0), 0x8F8));
-    log = (ChatLogSenders *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
+    list = (NetMemberPage *)(screen + BY_GAME(NFU(0x8D0), NF2(0x8F8)));
+    log = (ChatLogSenders *)(gScreenWorkMem[0] + BY_GAME(0xD7640, F2_WEST(0xC2100, 0xC8000)));
     list->count = 0;
     for (i = 0; i < 50; i++) {
-        /* US File 1 knows a friend by the handle, not the id. */
-#ifdef VERSION_F1_US
+        /* US File 1 and Western File 2 know a friend by the handle, not the id. */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
 #define CHAT_KEY(i) log->name[i]
         if (log->name[i][0] != 0 && FriendList_IsNewName(log->name[i]) != 0) {
 #else
@@ -104,7 +105,7 @@ void MemberList_FillFromChat(u8 *screen) {
 s32 MemberPage_AddFriends(u8 *w) {
     s32 i;
     s32 added;
-    NetMemberPage *p = (NetMemberPage *)(w + BY_GAME(NFU(0x8D0), 0x8F8));
+    NetMemberPage *p = (NetMemberPage *)(w + BY_GAME(NFU(0x8D0), NF2(0x8F8)));
     NetMember *m;
     s32 r;
 
@@ -136,7 +137,7 @@ s32 MemberPage_AddFriends(u8 *w) {
                     }
                 }
             }
-            if (input_pressed(NET_PAD_BACK) != 0) {
+            if (input_pressed(BY_GAME(NET_PAD_BACK, F2_WEST(NET_PAD_BACK, PAD_BACK))) != 0) {
                 p->step++;
                 p->sub = 0;
                 request_bank12_sound_by_event(2);
@@ -172,12 +173,12 @@ s32 MemberPage_AddFriends(u8 *w) {
             break;
         case 2:
             cursor_nav_byte(&w[0x43C], 1, 3);
-            if (input_pressed(NET_PAD_OK) != 0) {
+            if (input_pressed(BY_GAME(NET_PAD_OK, F2_WEST(NET_PAD_OK, PAD_OK))) != 0) {
                 p->sub++;
                 w[0x43F] = 1;
                 p->wait = 8;
                 request_bank12_sound_by_event(1);
-            } else if (input_pressed(NET_PAD_BACK) != 0) {
+            } else if (input_pressed(BY_GAME(NET_PAD_BACK, F2_WEST(NET_PAD_BACK, PAD_BACK))) != 0) {
                 request_bank12_sound_by_event(2);
                 p->step = 0;
                 p->sub = 0;
@@ -210,13 +211,13 @@ s32 MemberPage_AddFriends(u8 *w) {
     case 2:
         added = 0;
         for (i = 0; i < p->count; i++) {
-#ifdef VERSION_F1_US    /* US File 1 counts by the handle, and keeps that pointer */
+#if defined(VERSION_F1_US) || (defined(NETFRONT_REGIONAL) && defined(VERSION_F2))
             char *handle;
 
             m = &D_006A7330[i];
             if (m->state != 0 && FriendList_PutName(tmp_friend_data, m->id, handle = m->handle) != -1) {
                 added = 1;
-                if ((s8)w[0] == 0xE) {
+                if ((s8)w[0] == BY_GAME(0xE, 0xC)) {
                     FriendList_CountName(tmp_friend_data, handle);
                 }
             }

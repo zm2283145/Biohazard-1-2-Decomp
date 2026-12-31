@@ -70,9 +70,23 @@ void MoveAndTransSet(void) {
     BsWorkMove(LAYER_SOFT_KEYBOARD);
     TransSet(&BsSoftKbdTrans);
     if (gBrowserWork->dlgInputState != 1) {
+#if defined(NETFRONT_REGIONAL) && defined(VERSION_F2)
+        if (gBrowserState->page != PAGE_LOAD_DONE) {
+            BsWorkMove(LAYER_POINTER);
+            TransSet(&BsCursorTrans);
+            BsWorkMove(LAYER_DIALOG);
+            TransSet(&BsDialogTrans);
+        } else {
+            BsWorkMove(LAYER_DIALOG);
+            TransSet(&BsDialogTrans);
+            BsWorkMove(LAYER_POINTER);
+            TransSet(&BsCursorTrans);
+        }
+#else
         BsWorkMove(LAYER_DIALOG);
         TransSet(&BsDialogTrans);
         BsWorkMove(LAYER_POINTER);
         TransSet(&BsCursorTrans);
+#endif
     }
 }

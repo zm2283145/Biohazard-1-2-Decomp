@@ -758,8 +758,14 @@ void yn_utf8_to_sjis(char *dst, char *srcp) {
 
     while ((code = *src) != 0) {
         if (code >= 0x80) {
+#ifdef VERSION_F2_PAL
+            code = src[1] << 8;
+            src += 2;
+            code += *src++;
+#else
             code = (src[1] << 8) + src[2];
             src += 3;
+#endif
             code = utf8_kana_to_sjis(code);
             dst[0] = code >> 8;
             dst[1] = code;
@@ -815,8 +821,13 @@ void yn_sjis_to_utf8(char *dstp, char *srcp) {
             dst[0] = 0xE3;
             n += 3;
             dst[1] = code >> 8;
+#ifdef VERSION_F2_PAL
+            dst += 2;
+            *dst++ = code;
+#else
             dst[2] = code;
             dst += 3;
+#endif
         } else {
             if (n >= 0xFF) {
                 break;

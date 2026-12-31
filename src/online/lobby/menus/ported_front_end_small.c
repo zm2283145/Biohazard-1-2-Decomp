@@ -30,6 +30,7 @@ extern u8 D_008B9110[], D_008B9120[];
 extern s8 D_008B90AA[], D_008B90AB[];
 extern u8 D_008B90A7[];
 extern s16 D_008B90A8[];
+extern u8 D_003063A0[];
 void cnLBS_Set_BattleResult(void *src);
 
 
@@ -63,7 +64,7 @@ typedef struct {
     u8 unk_0xB57C[0x31C];           /* 0xB57C / 0x76BC / 0x51A2 */
 } NetSessionTextWork;
 
-typedef struct { char id[8]; char handle[0x14]; u8 prop[0xF0]; } NetLeaver;
+typedef struct { char id[F2_WEST(8, 0x10)]; char handle[0x14]; u8 prop[0xF0]; } NetLeaver;
 
 
 
@@ -76,16 +77,16 @@ typedef struct BattleResultF2 {
     u32 time1;                  /* 0x08 */
     u8 kind[3];                 /* 0x0C */
     u8 slot[3];                 /* 0x0F */
-    char id[3][8];              /* 0x12 */
-    char handle[3][17];         /* 0x2A */
-    char name[16];              /* 0x5D */
+    char id[3][F2_WEST(8, 0x10)]; /* 0x12 */
+    char handle[3][17];         /* 0x2A / 0x42 */
+    char name[16];              /* 0x5D / 0x75 */
     u8 unk6D;
-    u8 unk6E;                   /* 0x6E: D_0086BDF0 */
-    u8 unk6F;                   /* 0x6F: D_0086BDF1 */
+    u8 unk6E;                   /* 0x6E / 0x86: D_0086BDF0 */
+    u8 unk6F;                   /* 0x6F / 0x87: D_0086BDF1 */
     u8 pad70[2];
-    s16 error;                  /* 0x72 */
+    s16 error;                  /* 0x72 / 0x8A */
     u8 pad74[4];
-    s16 sendPeaks[4];           /* 0x78: gMcsPeakQueueSize and the first three of gMcsSendPeaks */
+    s16 sendPeaks[4];           /* 0x78 / 0x90: gMcsPeakQueueSize and the first three of gMcsSendPeaks */
     u8 pad80[4];
 } BattleResultF2;
 
@@ -297,7 +298,15 @@ void LoginWarning_RunStep(NetSessionTextWork *w) {
 #ifdef VERSION_F2
             ui_draw_set_size(0x14);
 #endif
+#ifdef VERSION_F2_PAL
+            {
+                s32 len = measure_text_width(PalLobby_GetText8(0xD));
+
+                draw_lobby_text(0x140 - len * 10 / 2, 0x160, 2, PalLobby_GetText8(0xD));
+            }
+#else
             draw_lobby_text(US_F1(0xA0, 0xD2), 0x160, 2, gPressCircleText);
+#endif
         }
         break;
     case 5:
@@ -501,20 +510,24 @@ void RoomMembers_TakeJoiner(void) {
     s32 msg[2];
     NetLeaver u;
     struct {
+#if !defined(NETFRONT_REGIONAL)
         u8 unused[16];         /* match: the frame keeps 0x10 bytes below the copy */
+#endif
         NetMiniData mini;
     } copy;
     s32 i;
     NetListedView *at;
     NetMiniData *p;
+#if !defined(NETFRONT_REGIONAL)
     s32 attr;
+#endif
     s16 id;
     s16 kind;
 
     if (gNetFront[0] == 5) {
         cnLBS_Get_RoomLeaveUser(&u);
         if (D_0062EB7E[0] != 0) {
-            msg[1] = 2;
+            msg[1] = F2_WEST(2, 1);
             msg[0] = 0;
             LobbyReq_ChatData(&u, msg, 8, 0);
         }
@@ -527,7 +540,7 @@ void RoomMembers_TakeJoiner(void) {
         kind = copy.mini.kind;
         msg[0] = 0;
         for (i = 0; i < 4; i++) {
-            if (ROOM_AT(i)->rec[0].name[0] == 0) {
+            if (F2_WEST(ROOM_AT(i)->rec[0].name[0], ROOM_AT(i)->rec[0].unk288[0]) == 0) {
                 continue;
             }
             p = (NetMiniData *)ROOM_AT(i)->rec[0].info;
@@ -563,13 +576,14 @@ void RoomMembers_TakeJoiner(void) {
         }
         for (i = 0; i < 4; i++) {
             at = ROOM_AT(i);
-            if (at->rec[0].name[0] == 0) {
+            if (F2_WEST(at->rec[0].name[0], at->rec[0].unk288[0]) == 0) {
                 strcpy(at->rec[0].name, u.id);
                 strcpy(at->rec[0].unk288, u.handle);
                 memcpy(at->rec[0].info, u.prop, 0xF0);
                 break;
             }
         }
+#if !defined(NETFRONT_REGIONAL)
         attr = 0;
         if (gNetFront[0] == 0xE) {
             if (D_0062EB7E[0] != 0) {
@@ -577,6 +591,7 @@ void RoomMembers_TakeJoiner(void) {
                 cnLBS_Set_RoomProperty(attr, 0);
             }
         }
+#endif
     }
 }
 #endif
@@ -591,6 +606,20 @@ void RoomMembers_TakeJoiner(void) {
    caller narrows it before the test).
    File 2 only. */
 void BattleResult_RecordF2(void *arg) {
+#if defined(NETFRONT_REGIONAL)
+    ResultScreen *w = arg;
+    BattleResultF2 r;
+    char id[17];
+    char handle[17];
+    s8 a;
+    s8 b;
+    s32 n;
+    s32 i;
+    s32 k;
+    s8 base;
+    s32 cheated;
+    u8 *boot;
+#else
     BattleResultF2 r;
     char handle[17];
     char id[9];
@@ -603,6 +632,7 @@ void BattleResult_RecordF2(void *arg) {
     s32 cheated;
     ResultScreen *w = arg;
     u8 *boot = (u8 *)&gBootInfo;
+#endif
 
     memset(&r, 0, sizeof(r));
     r.unk6D = D_008B910C[0];
@@ -610,6 +640,9 @@ void BattleResult_RecordF2(void *arg) {
     get_stored_times(&r.time0, &r.time1);
     r.played = r.time0 != 0;
     r.unk1 = D_008B90A3[0];
+#if defined(NETFRONT_REGIONAL)
+    boot = (u8 *)&gBootInfo;
+#endif
     cheated = 0;
     if (boot[1] & 8) {
         cheated = 1;
@@ -641,13 +674,13 @@ void BattleResult_RecordF2(void *arg) {
     r.sendPeaks[0] = gMcsPeakQueueSize;
     r.sendPeaks[1] = gMcsSendPeaks[0];
     r.sendPeaks[2] = gMcsSendPeaks[1];
-    r.sendPeaks[3] = gMcsSendPeaks[2];
+    r.sendPeaks[3] = F2_WEST(gMcsSendPeaks[2], *(u16 *)(D_003063A0 + 0x40));
     for (i = 0, n = 0; i < 4; i++) {
-        memset(id, 0, 9);
+        memset(id, 0, F2_WEST(9, 17));
         memset(handle, 0, 17);
         base = 0;
         MatchPlayer_Get(i, &a, &b, id, handle);
-        if (id[0] != 0 && strcmp(id, (char *)D_008B9120) != 0) {
+        if (F2_WEST(id[0], handle[0]) != 0 && strcmp(F2_WEST(id, handle), (char *)D_008B9120) != 0) {
             r.slot[n] = a;
             if (b != 0) {
                 r.slot[n] += 8;

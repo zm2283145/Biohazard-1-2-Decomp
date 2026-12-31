@@ -49,7 +49,11 @@ void RoomJoin_EnterText(NetFrontWork *w) {
         }
         break;
     case 2:
+#ifdef VERSION_F2_PAL
+        switch ((s8)SoftKeyboard_move(D_005FFF42, *(volatile s32 *)&gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
+#else
         switch ((s8)SoftKeyboard_move(D_005FFF42, gNetPad.unk0, gNetPad.unk8 | gNetPad.unk10)) {
+#endif
         case 0:
             break;
         case 1:

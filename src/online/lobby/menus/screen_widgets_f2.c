@@ -135,7 +135,11 @@ u32 D_005DC350[28] = {
 void TextLine_Draw(NetWidget *widget) {
     ui_draw_set_color(0);
     ui_draw_set_size(0x1C);
+#ifdef VERSION_F2_PAL
+    draw_lobby_text(0x30, 0x14, 0, PalLobby_GetText8(0x15));
+#else
     draw_lobby_text(0x30, 0x14, 0, D_005EC1E8);
+#endif
     widget->flags |= 0x80;
     widget->colour = 0xFF000000;
 }
@@ -150,9 +154,9 @@ void ServerMessageBox_Run(u8 *w) {
         m->step++;
         m->timer = 0x10;
         if ((s8)w[F2_WEST(0x66B0, 0x5194)] != 0) {
-            create_modal_for_tagged_text(0x14, w + F2_WEST(0x66B0, 0x5194));
+            create_modal_for_tagged_text(F2_REG(0x14, 0x14, 0x8014), w + F2_WEST(0x66B0, 0x5194));
         } else if ((s8)w[F2_WEST(0x4E3C, 0x4096)] != 0) {
-            create_modal_for_tagged_text(0x14, w + F2_WEST(0x4E3C, 0x4096));
+            create_modal_for_tagged_text(F2_REG(0x14, 0x14, 0x8014), w + F2_WEST(0x4E3C, 0x4096));
         } else {
             create_predefined_modal_text_callback(-0x70);
         }
@@ -172,7 +176,15 @@ void ServerMessageBox_Run(u8 *w) {
         }
         ui_draw_set_size(0x14);
         ui_draw_set_color(0x15);
+#ifdef VERSION_F2_PAL
+        {
+            s32 len = measure_text_width(PalLobby_GetText8(0x21));
+
+            draw_lobby_text(0x140 - len * 10 / 2, 0x177, 2, PalLobby_GetText8(0x21));
+        }
+#else
         draw_lobby_text(F2_WEST(0xDC, 0xE1), 0x160, 2, *D_005DCDE4[0]);
+#endif
         break;
     case 3:
         m->timer--;
@@ -320,7 +332,11 @@ void Widget_SetOffset(NetWidget *widget) {
 /* Draws the picture of the widget's number.
    File 2 only. */
 void Widget_DrawDisplayList(NetWidget *w) {
+#ifdef VERSION_F2_PAL
+    draw_text_items(PalLobby_GetText3(w->unk3 + 3));
+#else
     draw_text_items(D_005DC3AC[w->unk3]);
+#endif
 }
 
 /* Starts a widget that draws a picture for the target on the given channel.
@@ -426,15 +442,36 @@ void spawn_message_widget_with_data(s32 id, s32 arg, void *data) {
 /* Splits a play time in frames, at 30 a second, into hours (99 at most), minutes and seconds.
    File 2 only. */
 void frames_to_clock_time(u32 frames, u32 *hours, u32 *minutes, u32 *seconds) {
+#ifdef VERSION_F2_PAL
+    u32 fps;
+    u32 h;
+    u32 s;
+    u32 m;
+#else
     u32 h;
     u32 m;
     u32 s;
+#endif
 
     if (frames >= 0xA4CB62) {
         m = 0x3B;
         h = 0x63;
         s = m;
     } else {
+#ifdef VERSION_F2_PAL
+        fps = 30;
+        if (gPalVideoMode == 1) {
+            fps = 25;
+        }
+        m = frames;
+        h = frames / (fps * 3600);
+        m -= h * (fps * 3600);
+        if (h > 99) {
+            h = 99;
+        }
+        m /= fps * 60;
+        s = frames / fps % 60;
+#else
         m = frames;
         h = frames / 108000;
         m -= h * 108000;
@@ -443,6 +480,7 @@ void frames_to_clock_time(u32 frames, u32 *hours, u32 *minutes, u32 *seconds) {
         }
         m /= 1800;
         s = frames / 30 % 60;
+#endif
     }
     *hours = h;
     *minutes = m;

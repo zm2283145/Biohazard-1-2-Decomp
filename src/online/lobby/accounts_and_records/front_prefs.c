@@ -110,6 +110,7 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         w->step = 3;
         w->step2 = 1;
         w->step3 = 0;
+#ifndef VERSION_F2_PAL
         func_0059A980();
         r = load_lobby_dictionary_into_workspace();
         if (r != 0) {
@@ -117,6 +118,7 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         } else {
             AskRom_SetDictionary(0, 0);
         }
+#endif
         break;
     }
 }

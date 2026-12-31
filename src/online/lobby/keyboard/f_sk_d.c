@@ -5,6 +5,8 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "f_sk_d_decls.h"
 #include "countdown_and_sprites_decls.h"
 #include "netwk_ext_decls.h"

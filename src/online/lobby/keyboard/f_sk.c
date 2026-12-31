@@ -26,6 +26,8 @@
 #include "capcom/types_4.h"
 #include "netwk_ver.h"
 #include "keyboard_functions.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "online_lobby_menus_decls.h"
 #include "cri/stdio_2.h"
 #include "netwk_ranking.h"

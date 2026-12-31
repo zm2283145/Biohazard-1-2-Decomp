@@ -17,6 +17,8 @@
 #include "web_pages.h"
 #include "capcom/browser.h"
 #include "keyboard.h"
+#define USE_PAL_SKEY
+#include "netwk_ver.h"
 #include "collection_f2.h"
 #include "online_lobby_menus_decls.h"
 #include "netwk_ext_decls.h"
@@ -357,7 +359,7 @@ void Dialog_ChoiceStep(void) {
             }
             gBrowserWork->loginSave += (s8)(gBrowserState->pageKind * 10);
             gBrowserWork->errorKind = 0;
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F2_PAL)
             Dialog_ResetBoxState();
 #else
             gBrowserSub->dlgMode = BDLG_MODE_SAVE_LOGIN;

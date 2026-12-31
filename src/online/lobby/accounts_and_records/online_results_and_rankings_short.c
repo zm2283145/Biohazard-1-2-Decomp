@@ -49,7 +49,7 @@ s32 open_chat_line_on_key(void) {
 
 extern u32 gScreenWorkMem[];
 extern s8 gChatFocus[];
-typedef struct { u8 pad[0xE74 + F2_WEST(0, 0x190)]; s32 unkE74; s32 unkE78; s32 unkE7C; } NetScroll;
+typedef struct { u8 pad[0xE74 + F2_REG(0, 0x190, 0x4E4)]; s32 unkE74; s32 unkE78; s32 unkE7C; } NetScroll;
 
 extern s8 gChatFocus[], D_0062E243[], D_0062E244[];
 extern char D_0062E778[];

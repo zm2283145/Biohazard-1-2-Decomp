@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: setting the online front end up and taking it down: its work, sound, palette and pictures, the
    connecting state, the way into the game start screen and the image heap. */
 #include "common.h"
+#include "options.h"
 #include "netwk_ver.h"
 #include "netwk_f2.h"
 #include "netwk_widget.h"
@@ -32,7 +33,12 @@ s32 func_00542E90();
 extern s32 draw_overlay_pool_and_avatars[];
 s32 init_lobby_avatar_workspace();
 s32 Menu_SetUpBackdropWidgets();
+#ifdef VERSION_F2_PAL
+void Lobby_InitKeyboard(s32);
+void Frame_RunSystemFrames(s32);
+#else
 void Lobby_InitKeyboard(void);
+#endif
 s32 func_0059A980();
 s32 AccountScreens_Restart();
 s32 FriendTimers_Fill();
@@ -127,7 +133,11 @@ void FrontEnd_Setup(void) {
 #endif
     clear_frame_callbacks();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
+#ifdef VERSION_F2_PAL
+    Lobby_InitKeyboard((s8)gOptions.language);
+#else
     Lobby_InitKeyboard();
+#endif
     func_0059A980();
     func_00542E90();
     cpn_GetCNData();
@@ -156,7 +166,11 @@ void FrontEnd_Restart(void) {
     reset_net_session_state();
     clear_frame_callbacks();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
+#ifdef VERSION_F2_PAL
+    Lobby_InitKeyboard((s8)gOptions.language);
+#else
     Lobby_InitKeyboard();
+#endif
     func_0059A980();
     AccountScreens_Restart();
 #if defined(NETFRONT_REGIONAL)
@@ -179,6 +193,7 @@ void FrontEnd_LoadAssets(void) {
         ((s8 *)w)[0x41B]++;
         break;
     case 1:
+#ifndef VERSION_F2_PAL
         Loading_DrawPictureThrice();
         assets = load_lobby_dictionary_into_workspace();
         if (assets != 0) {
@@ -186,6 +201,7 @@ void FrontEnd_LoadAssets(void) {
         } else {
             AskRom_SetDictionary(0, 0);
         }
+#endif
         w[0x41A] = 1;
         w[0x41B] = 0;
         *(s32 *)(w + NF2(0x550)) = 0xE10;
@@ -256,6 +272,9 @@ s32 get_boot_state(void) {
 /* Clears the effect work.
    File 2 only. */
 void Effect_ClearWork(void) {
+#ifdef VERSION_F2_PAL
+    Frame_RunSystemFrames(3);
+#endif
 #if defined(NETFRONT_REGIONAL)
     { void free_image_buffer(void); free_image_buffer(); }
 #endif
