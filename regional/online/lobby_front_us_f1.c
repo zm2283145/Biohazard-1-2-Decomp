@@ -237,6 +237,36 @@ int UsFront_599BA0(void) {
     return -1;
 }
 
+/* Copies an added or updated SNAP game place into gUsGames and CnetSys_w.room. */
+void us_599BE0(UsPlace *place, u16 idx) {
+    int off;
+    int i;
+
+    i = idx;
+    off = i * sizeof(UsPlace);
+    strcpy((char *)&CnetSys_w + 0x363DC + off, place->name);
+    *(s32 *)((u8 *)&gUsGames[0].id + off) = place->id;
+    *(s32 *)((u8 *)&gUsGames[0].players + off) = place->players;
+    *(s32 *)((u8 *)&gUsGames[0].unk1C + off) = place->unk1C;
+    *(s32 *)((u8 *)&gUsGames[0].unk18 + off) = place->unk18;
+    *(s32 *)((u8 *)&gUsGames[0].unk14 + off) = place->unk14;
+    if (place->players == place->unk1C) {
+        CnetSys_w.room[i].status = 4;
+    } else {
+        CnetSys_w.room[i].status = 3;
+    }
+    CnetSys_w.room[i].id = idx + 1;
+    CnetSys_w.room[i].ri[0] = place->unk1C;
+    CnetSys_w.room[i].ja = place->players;
+    CnetSys_w.room[i].prop = (u32)place->unk18 >> 1;
+    if (CnetSys_w.room[i].prop & 0x8000) {
+        CnetSys_w.room[i].pwinfo = 1;
+    } else {
+        CnetSys_w.room[i].pwinfo = 0;
+    }
+    strcpy(CnetSys_w.room[i].name, place->name);
+}
+
 /* Clears a removed game's slot and marks the room open (status 1). */
 void us_599DD0(u16 roomNo) {
     int r = roomNo;
@@ -709,3 +739,63 @@ void us_59BA40(int unused) {
         }
     }
 }
+
+extern s8 gLobbyScreenStep[];
+extern u8 D_006D8DB0[];
+extern u8 gUsBootAutoMode;
+extern s8 gUsSkipWorldLeave;
+extern u32 gUsMenuPadPressed;
+void ui_draw_set_size(s32);
+void ui_draw_set_color(s32);
+void draw_lobby_text(s32, s32, s32, const char *);
+s32 func_0058E1D0(void);
+
+/* Unused front-end mode prompt retained from US development builds. */
+void us_5F3500(void) {
+    NetFrontWork *w = (NetFrontWork *)D_006D8DB0;
+
+    switch (gLobbyScreenStep[0]) {
+    case 0:
+        if (gUsBootAutoMode == 0) {
+            ((s8 *)w)[0x41B]++;
+            w->countdown = 10;
+        } else {
+            ((s8 *)w)[0x41A] = 1;
+            ((s8 *)w)[0x41B] = 0;
+            return;
+        }
+    case 1:
+        if (--w->countdown < 0) {
+            ((s8 *)w)[0x41B]++;
+            *(volatile s16 *)&w->countdown = 0;
+        } else {
+            break;
+        }
+    case 2:
+        if (gUsMenuPadPressed & 0x10) {
+            gUsSkipWorldLeave = 1;
+            ((s8 *)w)[0x41A] = 1;
+            ((s8 *)w)[0x41B] = 0;
+        } else if (gUsMenuPadPressed & 0x20) {
+            gUsSkipWorldLeave = 0;
+            ((s8 *)w)[0x41A] = 1;
+            ((s8 *)w)[0x41B] = 0;
+        }
+        break;
+    }
+    ui_draw_set_size(0x14);
+    ui_draw_set_color(0);
+    draw_lobby_text(0xFA, 0xBF, 2, "\x83\x56\x83\x69\x83\x8A\x83\x49\x83\x82\x81\x5B\x83\x68\x82\xF0\x8C\xA9\x82\xE9\x82\xC9\x82\xCD\x81\x9B\x82\xF0");
+    draw_lobby_text(0xFF, 0xED, 2, "\x83\x74\x83\x8A\x81\x5B\x83\x82\x81\x5B\x83\x68\x82\xF0\x8C\xA9\x82\xE9\x82\xC9\x82\xCD\x81\x7E\x82\xF0");
+    draw_lobby_text(0x136, 0x11B, 2, "\x89\x9F\x82\xB9");
+}
+
+int us_6017D0(void) {
+    int r = 0;
+
+    if (func_0058E1D0() == 0) {
+        r = 1;
+    }
+    return r;
+}
+

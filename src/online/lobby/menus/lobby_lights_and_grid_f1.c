@@ -125,6 +125,9 @@ void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
     s32 start[2];
     f32 dx;
     f32 dz;
+#ifdef VERSION_F1_US
+    f32 len;
+#endif
     f32 tx;
     f32 tz;
     f32 maxX;
@@ -140,7 +143,12 @@ void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
     }
     PointToPoint((f32 *)&dir, want, prev);
     dir.y = 0.0f;
+#ifdef VERSION_F1_US
+    len = flvecCalcLength(&dir);
+    if (len == 0.0f) {
+#else
     if (flvecCalcLength(&dir) == 0.0f) {
+#endif
         *(Vec3 *)out = *(Vec3 *)want;
         return;
     }
@@ -157,12 +165,17 @@ void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
     *(Vec3 *)&pos = *(Vec3 *)&next;
     maxX = g->x + 50.0f * g->w;
     maxZ = g->z + 50.0f * g->h;
+#ifdef VERSION_F1_US
+#define GRID_EXIT goto done
+#else
+#define GRID_EXIT break
+#endif
     do {
         r = xz_to_grid_coords(cell, (f32 *)&pos, g);
         if (r > 0) {
             if (start[0] == cell[0] && start[1] == cell[1]) {
                 pos = *(Vec3 *)want;
-                break;
+                GRID_EXIT;
             }
             dx = dz = 0.0f;
             if (dir.x > 0.0f) {
@@ -189,7 +202,7 @@ void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
             }
         }
         if (dx == 0.0f && dz == 0.0f) {
-            break;
+            GRID_EXIT;
         }
         if (dx != 0.0f) {
             dx += dir.x - pos.x;
@@ -221,7 +234,7 @@ void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
                     pos.x = next.x;
                     pos.z = want[2];
                 }
-                break;
+                GRID_EXIT;
             }
             pos = next;
         } else {
@@ -240,11 +253,21 @@ void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
                     pos.z = next.z;
                     pos.x = want[0];
                 }
-                break;
+                GRID_EXIT;
             }
             pos = next;
         }
     } while (++i <= 3);
+#undef GRID_EXIT
+#ifdef VERSION_F1_US
+    {
+        f32 flvecCalcDistance(f32 *, f32 *);
+        if (len < flvecCalcDistance(prev, (f32 *)&pos)) {
+            pos = *(Vec3 *)want;
+        }
+    }
+done:
+#endif
     *(Vec3 *)out = pos;
 }
 
