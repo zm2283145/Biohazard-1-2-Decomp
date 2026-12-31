@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "script_args.h"
+#include "script_args.h"
 #include "ver.h"
 #include "actor_f2.h"
 #include "object.h"
@@ -346,9 +347,13 @@ s32 func_0066CE20(s16 *op) {
     s16 count;
     s16 item;
 
+#ifdef VERSION_F2_PAL
+    { s32 *p = (s32 *)op; who = SCR_NEXT(p, 0); item = SCR_NEXT(p, 1); count = SCR_NEXT(p, 2); }
+#else
     who = op[0];
     item = op[2];
     count = op[4];
+#endif
     if (who < 0 || item < 0) {
         return 0;
     }
@@ -877,17 +882,22 @@ s32 func_00672F50(s32 *op) {
     u32 want;
     s32 count;
     u32 i;
+#ifdef VERSION_F2_PAL
+    s32 hit;
+    s32 miss;
+#else
     s32 miss;
     s32 hit;
+#endif
     ActorF2 *player;
     s32 res;
 
     count = 0;
     hit = 1;
     miss = 0;
-    id = op[0];
-    want = op[1];
-    mode = op[2];
+    id = SCR_NEXT(op, 0);
+    want = SCR_NEXT(op, 1);
+    mode = SCR_NEXT(op, 2);
     gScriptIfDepth[D_00491291]++;
     if (id == -1) {
         if (want == *(u32 *)&D_24AFCC) {

@@ -770,15 +770,26 @@ void CollectionPicture_ZoomAboutCentre(void) {
     f32 d;
     f32 right;
     f32 bottom;
+#ifdef VERSION_F2_PAL
+    f32 h = 402.0f;
+#endif
 
     if (gCollectionWork->shown < gCollectionWork->zoom) {
         d = gCollectionWork->zoom - gCollectionWork->shown;
         gCollectionWork->x += 640.0f * d / 2.0f;
+#ifdef VERSION_F2_PAL
+        gCollectionWork->y += d * h / 2.0f;
+#else
         gCollectionWork->y += 402.0f * d / 2.0f;
+#endif
         LimitHigh(&gCollectionWork->x, 0.0f);
         LimitHigh(&gCollectionWork->y, 22.0f);
         right = 640.0f * gCollectionWork->shown + gCollectionWork->x;
+#ifdef VERSION_F2_PAL
+        bottom = gCollectionWork->y + h * gCollectionWork->shown;
+#else
         bottom = 402.0f * gCollectionWork->shown + gCollectionWork->y;
+#endif
         if (right < 640.0f) {
             PullBack(&gCollectionWork->x, right - 640.0f);
         }
@@ -790,9 +801,17 @@ void CollectionPicture_ZoomAboutCentre(void) {
     if (!(gCollectionWork->shown <= gCollectionWork->zoom)) {
         d = gCollectionWork->shown - gCollectionWork->zoom;
         gCollectionWork->x -= 640.0f * d / 2.0f;
+#ifdef VERSION_F2_PAL
+        gCollectionWork->y -= d * h / 2.0f;
+#else
         gCollectionWork->y -= 402.0f * d / 2.0f;
+#endif
         KeepCovered(&gCollectionWork->x, 640.0f * gCollectionWork->shown, 640.0f);
+#ifdef VERSION_F2_PAL
+        KeepCovered(&gCollectionWork->y, h * gCollectionWork->shown, 425);
+#else
         KeepCovered(&gCollectionWork->y, 402.0f * gCollectionWork->shown, 425);
+#endif
     }
 }
 

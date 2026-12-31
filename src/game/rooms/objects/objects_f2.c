@@ -16,8 +16,14 @@
 
 extern RoomObjRec gRoomObjects[];
 extern s8 D_0023BF54;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern u8 gRoomGrid[];
+#define D_0039721C (*(s16 *)(gRoomGrid + 0xC))
+#define D_0039721E (*(s16 *)(gRoomGrid + 0xE))
+#else
 #define D_0039721C (*(s16 *)0x39721C)
 #define D_0039721E (*(s16 *)0x39721E)
+#endif
 extern u32 D_007586C0[][3];
 void *memset(void *p, s32 c, u32 n);
 

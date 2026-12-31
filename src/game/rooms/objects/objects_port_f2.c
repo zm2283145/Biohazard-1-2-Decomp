@@ -38,8 +38,14 @@
 void func_00341EB0(void *a);
 
 extern RoomObjRec gRoomObjects[];
-#define D_0039721C (*(s16 *)0x39721C) /* the room grid's width, in squares */
-#define D_0039721E (*(s16 *)0x39721E) /* the room grid's depth, in squares */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern u8 gRoomGrid[];
+#define D_0039721C (*(s16 *)(gRoomGrid + 0xC))
+#define D_0039721E (*(s16 *)(gRoomGrid + 0xE))
+#else
+#define D_0039721C (*(s16 *)0x39721C)
+#define D_0039721E (*(s16 *)0x39721E)
+#endif
 
 /* An object's model, as func_00688950 reads it: where it stands and its floor's sub-kind. */
 typedef struct {

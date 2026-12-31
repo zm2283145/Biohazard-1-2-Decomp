@@ -2,6 +2,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "thing.h"
 #include "object.h"
 
@@ -291,9 +292,13 @@ s32 func_0066E800(u8 *args) {
     u8 b;
     DrawObjFull *t;
 
+#ifdef VERSION_F2_PAL
+    { u32 *p = (u32 *)args; who = SCR_NEXT(p, 0); a = SCR_NEXT(p, 1); b = SCR_NEXT(p, 2); }
+#else
     who = args[0];
     a = args[4];
     b = args[8];
+#endif
 
     if (who == 4) {
         who = gGamePlayerNo[0];
@@ -330,10 +335,14 @@ s32 func_0066E9B0(u8 *args) {
     u8 mode;
     DrawObjFull *t;
 
+#ifdef VERSION_F2_PAL
+    { u32 *p = (u32 *)args; who = (u8)SCR_NEXT(p, 0); a = SCR_NEXT(p, 1); b = SCR_NEXT(p, 2); mode = SCR_NEXT(p, 3); }
+#else
     who = args[0];
     a = args[4];
     b = args[8];
     mode = args[0xC];
+#endif
     if (who == 4) {
         who = gGamePlayerNo[0];
     }

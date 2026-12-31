@@ -109,7 +109,7 @@ extern f32 D_00239D74;
 extern f32 D_00239D78;
 extern f32 D_00239D7C;
 /* On the US and PAL File 1 discs the falling pose work reads this value from a place of its own. */
-#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
 extern f32 gFallingPoseAccel;
 #else
 #define gFallingPoseAccel D_00239D7C

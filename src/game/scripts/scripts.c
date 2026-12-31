@@ -612,10 +612,18 @@ s32 script_op_sequence_parameter_adapter(u32 *args) {
 s32 Scr_ReleaseCamera(u32 *args) {
     u8 cur = gRoomCameras[0].cur;
 
+#ifdef VERSION_F2_PAL
+    if (gRoomCameras[0].cur == *(u8 *)args) {
+        gRoomCameras[0].unk6 = 0;
+        gRoomCameras[0].cur = 0xFF;
+        gRoomCameras[gRoomCameras[0].cur].unk34 = 0;
+    }
+#else
     if (cur == *(u8 *)args) {
         gRoomCameras[0].unk6 = 0;
         gRoomCameras[cur].unk34 = 0;
     }
+#endif
     return 0;
 }
 
@@ -1507,7 +1515,11 @@ s32 script_op_set_strided_halfword_bank(s32 *args) {
    Op 0x40: Flag word bits (gRoomState, column 0): set, clear, and set/clear telling the others.
    Both games. */
 s32 Scr_FlagWordSet(s32 *args) {
+#ifdef VERSION_F2_PAL
+    FlagWord_Set(args[0], args[1], 0);
+#else
     FlagWord_Set(args[0], *(s32 *)((s32)args + 4), 0);
+#endif
     return 0;
 }
 
@@ -1515,7 +1527,11 @@ s32 Scr_FlagWordSet(s32 *args) {
    Op 0x41.
    Both games. */
 s32 Scr_FlagWordClear(s32 *args) {
+#ifdef VERSION_F2_PAL
+    FlagWord_Clear(args[0], args[1], 0);
+#else
     FlagWord_Clear(args[0], *(s32 *)((s32)args + 4), 0);
+#endif
     return 0;
 }
 
@@ -1523,7 +1539,11 @@ s32 Scr_FlagWordClear(s32 *args) {
    Op 0x42.
    Both games. */
 s32 Scr_FlagWordSetTold(s32 *args) {
+#ifdef VERSION_F2_PAL
+    FlagWord_SetTold(args[0], args[1], 0);
+#else
     FlagWord_SetTold(args[0], *(s32 *)((s32)args + 4), 0);
+#endif
     return 0;
 }
 
@@ -1531,7 +1551,11 @@ s32 Scr_FlagWordSetTold(s32 *args) {
    Op 0x43.
    Both games. */
 s32 Scr_FlagWordClearTold(s32 *args) {
+#ifdef VERSION_F2_PAL
+    FlagWord_ClearTold(args[0], args[1], 0);
+#else
     FlagWord_ClearTold(args[0], *(s32 *)((s32)args + 4), 0);
+#endif
     return 0;
 }
 
@@ -1733,6 +1757,22 @@ s32 script_op_object_action_adapter_6844c0(u32 *args) {
    Op 0x89: A sound at (args[2..4]).
    Both games. */
 s32 script_op_object_position_adapter(u32 *args) {
+#ifdef VERSION_F2_PAL
+    s32 id = (u16)SCR_NEXT(args, 0);
+    f32 pos[3];
+    s32 a;
+    u16 h;
+
+    if (id >= 200) {
+        id = (u16)(gRoomNpcIds[id] + 200);
+    }
+    a = SCR_NEXT(args, 1);
+    pos[0] = (s32)SCR_NEXT(args, 2);
+    pos[1] = (s32)SCR_NEXT(args, 3);
+    pos[2] = (s32)SCR_NEXT(args, 4);
+    h = SCR_NEXT(args, 5);
+    set_inactive_auxiliary_descriptor_room_position_and_heading(id, a, pos, h);
+#else
     s32 id = *(u16 *)args;
     f32 pos[3];
     s32 a;
@@ -1745,6 +1785,7 @@ s32 script_op_object_position_adapter(u32 *args) {
     pos[1] = (s32)args[3];
     pos[2] = (s32)args[4];
     set_inactive_auxiliary_descriptor_room_position_and_heading(id, a, pos, args[5]);
+#endif
     return 0;
 }
 
@@ -1811,7 +1852,11 @@ s32 Scr_SetVar(u32 *args) {
 s32 Scr_ClearVars(u32 *args) {
     s32 i;
 
+#ifdef VERSION_F2_PAL
+    for (i = 0; i < 8; i++) {
+#else
     for (i = VER(3, 7); i >= 0; i--) {
+#endif
         (&gScript.unkC8)[i] = 0;
     }
     return 0;
@@ -2154,12 +2199,23 @@ s32 script_op_set_type_five_indexed_halfword(u32 *args) {
    Op 0x88: The NPC of model args[0] placed at (args[1..3]).
    Both games. */
 s32 Scr_PlaceNpc(u32 *args) {
-    u32 id = args[0];
+    u32 id = SCR_NEXT(args, 0);
+#ifdef VERSION_F2_PAL
+    u32 a1, a2, a3;
 
     if (id >= 200) {
         id = gRoomNpcIds[id] + 200;
     }
+    a1 = SCR_NEXT(args, 1);
+    a2 = SCR_NEXT(args, 2);
+    a3 = SCR_NEXT(args, 3);
+    Npc_PlaceModel(id, a1, a2, a3);
+#else
+    if (id >= 200) {
+        id = gRoomNpcIds[id] + 200;
+    }
     Npc_PlaceModel(id, args[1], args[2], args[3]);
+#endif
     return 0;
 }
 

@@ -16,7 +16,7 @@ typedef struct {
     u8 page[4];
     u8 mode;                /* 0x4: 0 closed, 1 the items, 2 the map, 3 the files list, 4 and 5 the files */
     u8 pad5[0x10 - 5];
-    u8 screen[0x32BC - 0x10]; /* 0x10: the UiScreen */
+    u8 screen[MENU_AT(0x32BC) - 0x10]; /* 0x10: the UiScreen */
     f32 scale;              /* 0x32BC */
 } StatusMenuView;
 

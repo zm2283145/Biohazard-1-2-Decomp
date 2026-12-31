@@ -323,10 +323,10 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             continue  # only a file that names the macro itself can differ from the build shared by both US discs
         cc, flags = build.compiler_for(ROOT / source, game)
         if pal_build:
-            # The PAL disc of File 2 came later than the Japanese one. Where a Japanese file needs the March 2003
-            # build of the compiler, PAL code fits the July build that the rest of the game uses (the March build
-            # writes `addi` for a subtracted constant where the PAL code has `addiu`). Same options otherwise.
-            if cc != PAL_OLD_BUILD:
+            # The PAL disc of File 2 came later than the Japanese one. Where a Japanese file needs an earlier
+            # build of the compiler, PAL code fits the July build that the rest of the game uses (the earlier builds
+            # write `addi` for subtracted constants or jump tables where the PAL code has `addiu`). Same options otherwise.
+            if cc == PAL_BUILD:
                 continue
             cc = PAL_BUILD
         # The regional overlays use absolute loads for small globals that the JP
@@ -1294,6 +1294,8 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
 
     def jp_address(name):
         base_name = name.partition("__")[0]
+        if base_name == "gFallingPoseAccel":
+            base_name = "D_00239D7C"
         if base_name in main_symbols:
             return main_symbols[base_name]
         if re.fullmatch(r"(?:D|jtbl)_[0-9A-F]{6,8}", base_name):
@@ -1767,7 +1769,7 @@ def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=(), same_
         rebuilt = {f.source for f in shared}
         mixed = [f for f in functions if f.source not in rebuilt] + shared
         chosen = pal_layouts(find_placements(functions, overlay, base, size, game),
-                             find_placements(mixed, overlay, base, size, game))
+                             find_placements(mixed, overlay, base, size, game)) & rebuilt
         functions = ([f for f in functions if f.source not in chosen] +
                      [f for f in shared if f.source in chosen])
     return functions
@@ -1781,8 +1783,9 @@ def private_constants(placements, game, data_start, data_end, directory):
     file's references become a symbol of their own (a renamed copy of its object). Each copy
     then needs its own corroboration like any other symbol.
     """
-    symbols = build.symbol_lists(game + ".game")
-    main_base, main_text, main_data = loaded_sections(build.VERSIONS[game]["elf"])["main"]
+    elf = build.VERSIONS[game]["elf"]
+    symbols = {**build.symbol_lists(game + ".game"), **linked_labels(elf, "main")}
+    main_base, main_text, main_data = loaded_sections(elf)["main"]
     main_end = main_base + len(main_text) + len(main_data)
     addresses = defaultdict(set)
     for _, f, refs in placements:
@@ -1793,8 +1796,8 @@ def private_constants(placements, game, data_start, data_end, directory):
     def japanese(name):
         if name in symbols:
             return symbols[name]
-        m = re.fullmatch(r"D_([0-9A-F]{6,8})", name)
-        return int(m.group(1), 16) if m and game == "f1" else None
+        m = re.fullmatch(r"(?:D|jtbl)_([0-9A-F]{6,8})", name)
+        return int(m.group(1), 16) if m else None
 
     pooled = {name for name, seen in addresses.items()
               if len(seen) > 1 and all(data_start <= a < data_end for a in seen)

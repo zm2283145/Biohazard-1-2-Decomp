@@ -4,6 +4,7 @@
 #define INVENTORY_UI_SCREEN_H
 
 #include "common.h"
+#include "menu_ver.h"
 #include "map_view.h"
 
 /* One cell of an item list on the inventory screen (stride 0x98): a player's pocket or a room storage slot. */
@@ -20,7 +21,7 @@ typedef struct InvCell {
     u8 loadKind;
     s8 unk4F;           /* 0x4F */
     u8 unk50[4];
-    char text[0x40];    /* 0x54: what the item is */
+    char text[0x40 + INVCELL_EXTRA]; /* 0x54: what the item is */
     u8 *icon;           /* 0x94: its icon's record (draw_item_icon_entry) */
 } InvCell;
 
@@ -169,6 +170,7 @@ enum MenuListStep {
 #define INVENTORY_UI_SCREEN_H
 
 #include "common.h"
+#include "menu_ver.h"
 #include "map_view.h"
 
 /* One cell of an item list on the inventory screen (stride 0x98): a player's pocket or a room storage slot. */
@@ -185,7 +187,7 @@ typedef struct InvCell {
     u8 unk4E;
     s8 unk4F;           /* 0x4F */
     u8 unk50[4];
-    char text[0x40];    /* 0x54: what the item is */
+    char text[0x40 + INVCELL_EXTRA]; /* 0x54: what the item is */
     u8 *icon;           /* 0x94: its icon's record (draw_item_icon_entry) */
 } InvCell;
 

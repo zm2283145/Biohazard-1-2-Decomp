@@ -318,7 +318,11 @@ void func_0054B4F0(f32 *pos, f32 *ref, f32 *out) {
     if (gRoomObjectsPlaced == 0) {
         *(Vec3 *)out = *(Vec3 *)pos;
     } else {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        { extern u8 gRoomGrid[]; dy = ref[1] - *(f32 *)(gRoomGrid + 4); }
+#else
         dy = ref[1] - *(f32 *)0x397214;
+#endif
         if (dy >= 50.0f && dy <= 250.0f) {
             func_0068C650(pos, ref, out);
         } else {
@@ -456,7 +460,11 @@ void Scenario_RunSpecialStep(void *a) {
 void func_00595390(s16 a, u8 b, f32 d, s16 c) {
     TaskArgs *task;
 
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    { extern u8 D_003AEF75[]; D_003AEF75[2] = 1; }
+#else
     *(u8 *)0x3B31F7 = 1;
+#endif
     task = create_callback_task(NULL, func_005AAB90);
     if (task != NULL) {
         task->unk4 = b;
@@ -464,7 +472,12 @@ void func_00595390(s16 a, u8 b, f32 d, s16 c) {
         task->unk12 = c;
         task->unk70 = d;
     } else {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        extern u8 D_003AEF75[];
+        D_003AEF75[2] = 0;
+#else
         *(u8 *)0x3B31F7 = 0;
+#endif
     }
 }
 #ifdef NON_MATCHING
@@ -574,8 +587,13 @@ void CollisionProxy_StartJobOnTouch(ZoneTouch *z) {
     if (who->type == 0 && is_locally_controlled_actor(who) != 0) {
         install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(
             8, 9, D_00718824[0], who->kind);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        D_3896D0.unk0 = z->unk44;
+        *(s32 *)&D_3896D0.unk4 = z->unk40;
+#else
         *(s32 *)0x3896D0 = z->unk44;
         *(s32 *)0x3896D4 = z->unk40;
+#endif
     }
 }
 

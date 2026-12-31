@@ -207,7 +207,11 @@ void load_door_records_f2(void) {
 void select_loading_message_pack(s32 mode) {
     if (D_0023BB98 != 1) {
         memset(D_007209B0, 0, sizeof(D_007209B0));
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        { extern s32 D_0031388C[]; D_0023BFCC = D_0031388C[0] + 0x16000; }
+#else
         D_0023BFCC = *(s32 *)0x31388C + 0x16000;
+#endif
         if (mode == 0) {
             if (D_0076A6C4[0] == 0) {
                 D_0023BFC8 = 0;

@@ -67,8 +67,14 @@ void RoomObj_AddAllCollision(void);
 extern u32 D_24AFCC;
 extern u8 gPlayers[];
 extern RoomObjRec gRoomObjects[];
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern u8 gRoomGrid[];
+#define D_0039721C (*(s16 *)(gRoomGrid + 0xC))
+#define D_0039721E (*(s16 *)(gRoomGrid + 0xE))
+#else
 #define D_0039721C (*(s16 *)0x39721C)
 #define D_0039721E (*(s16 *)0x39721E)
+#endif
 extern u32 gRoomGridMask[][3];
 /* match: no prototype, one caller passes one argument and another two. */
 s32 func_0068BDF0();

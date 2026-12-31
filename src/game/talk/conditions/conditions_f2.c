@@ -658,7 +658,12 @@ s32 func_005CDC80(CondRecord *r) {
    File 2 only. */
 /* match: the casts give the original's two masks of the value already loaded. */
 s32 func_005CDCE0(TalkCond *c, DrawObjFull *p) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    extern u8 D_003AEF75[];
+    s32 now = *(u16 *)(D_003AEF75 + 7);
+#else
     s32 now = *(u16 *)0x3B31FC;
+#endif
 
     if (now != 0) {
         if (p->type == 0 && p->isNpc != 0) {

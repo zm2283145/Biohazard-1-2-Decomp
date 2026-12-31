@@ -1295,6 +1295,11 @@ extern f32 D_239D30;
 extern f32 D_0239D30;
 extern f32 kTwoPiWalk67;
 extern f32 D_00239CB0;          /* 2 pi, the copy File 2 reads here */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+extern f32 D_2491B4;
+#else
+#define D_2491B4 D_00239CB0
+#endif
 s32 Char_StepToDoorSpot(DrawObjFull *o, s32 a);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, void *root);
 void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total);
@@ -1358,7 +1363,7 @@ void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER_LABEL(D_239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
+        flvecRotY(v, VER_LABEL(D_239D30, D_2491B4) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
         o->moveStart[0] += v[0];
         o->moveStart[1] += *(f32 *)((u8 *)v + 4);
         o->moveStart[2] += *(f32 *)((u8 *)v + 8);

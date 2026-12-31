@@ -2,6 +2,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "object.h"
 #include "thing.h"
 #include "game.h"
@@ -335,9 +336,16 @@ s32 func_006736A0(s32 *args) {
    none does); returns 2 when it skips.
    File 2 only. */
 s32 func_006741B0(u8 *args) {
+#ifdef VERSION_F2_PAL
+    s32 *p = (s32 *)args;
+    u8 room = SCR_NEXT(p, 0);
+    u16 id = SCR_NEXT(p, 1);
+    s32 v = SCR_NEXT(p, 2);
+#else
     u8 room = args[0];
     u16 id = *(u16 *)(args + 4);
     s32 v = *(s32 *)(args + 8);
+#endif
     s8 n;
 
     gScript.ifDepth[(u8)gScript.cur]++;

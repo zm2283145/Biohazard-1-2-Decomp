@@ -2,6 +2,7 @@
 /* Scripts. */
 
 #include "common.h"
+#include "script_args.h"
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
@@ -69,10 +70,21 @@ void (*jtbl_00709270[4])(Enemy *) = {
    the third word set).
    Both games. */
 s32 script_op_condition_flag_bank(u32 *args) {
+#ifdef VERSION_F2_PAL
+    u32 n;
+    u32 bank;
+    s32 flag;
+    u32 *word;
+
+    bank = SCR_NEXT(args, 0);
+    n = SCR_NEXT(args, 1);
+    flag = SCR_NEXT(args, 2);
+#else
     u32 n = args[1];
     u32 bank = args[0];
     s32 flag = args[2];
     u32 *word;
+#endif
 
     if (bank >= 3) {
         return 0;

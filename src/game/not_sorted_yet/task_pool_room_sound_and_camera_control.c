@@ -10661,7 +10661,11 @@ void reset_camera_notification_duration(void) {
     D_003AEF56[0] = 0;
     D_003AEF75[0] = 0;
 #ifdef VERSION_F2
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    ((u8 *)D_003AEF75)[2] = 0;
+#else
     *(u8 *)0x3B31F7 = 0; /* File 2 clears one more byte, at 0x3B31F7 */
+#endif
 #endif
 }
 

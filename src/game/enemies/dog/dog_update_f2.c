@@ -157,7 +157,11 @@ void Dog_RunMoveActionF2(Thing *t) {
         t->color[1] = 0xFF;
         t->color[0] = 0xFF;
         t->color[3] = 0xFF;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        { extern void *D_00249CB0[]; t->shadowDef = D_00249CB0[0]; }
+#else
         t->shadowDef = *(void **)0x249CB0;
+#endif
     }
     D_0071C590[t->act[1]](t);
     if (t->act[1] >= 0 && t->act[1] < 3) {

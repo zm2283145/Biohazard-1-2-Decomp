@@ -430,7 +430,11 @@ s32 func_00671410(s32 *arg) {
 /* Script command: stores the halfword at 0x475078.
    File 2 only. */
 s32 func_00671690(s32 *arg) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    { extern s16 D_00475078[]; D_00475078[0] = *arg; }
+#else
     *(s16 *)0x475078 = *arg;
+#endif
     return 0;
 }
 
@@ -534,7 +538,11 @@ s32 func_00672150(void) {
 /* Script command: sets the id of the item picked last.
    File 2 only. */
 s32 func_00672180(s32 *arg) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    { extern s16 D_00491190[]; D_00491190[0] = *arg; }
+#else
     *(s16 *)0x491190 = *arg;
+#endif
     return 0;
 }
 
